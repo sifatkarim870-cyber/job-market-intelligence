@@ -1602,6 +1602,11 @@ SOURCE_HOME_COUNTRY: dict[str, str] = {
     #: global-remote location and lose their country; the fallback pins them to
     #: the country-level Turkey location.
     "yenibiris": "TR",
+    #: burzarada_hr: Croatia. HZZ Burza rada is Croatia's public employment
+    #:   service portal; its vacancies carry a Croatian town and county
+    #:   ("Varaždinske Toplice, Varaždinska Županija") that may not match
+    #:   ref.cities, so this fallback pins rows to Croatia.
+    "burzarada_hr": "HR",
 }
 
 

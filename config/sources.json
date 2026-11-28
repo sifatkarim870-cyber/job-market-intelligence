@@ -2605,6 +2605,15 @@
       "max_env": "YENIBIRIS_MAX_JOBS_PER_RUN",
       "enabled": true,
       "notes": "Yenibiris (www.yenibiris.com) - Turkiye's generalist job board and the platform's first browser-group Turkish source (kariyer_net and isbul_tr are already built in the html group). robots.txt (HTTP 200, readable only through a real browser) is a generic User-agent: * group that allows / and disallows account/private paths (/uye-girisi*, /ozgecmis/, /api/), a long list of query-string and behavioural paths (including *q=*) and /en/; there is no Crawl-delay, the Sitemap is http://www.yenibiris.com/sitemap.xml, and every path read (/is-ilanlari and the /is-ilani/<slug>/<id> ad pages) is allowed. NO KEY, NO LOGIN, NO COOKIE, NO PROXY; TLS verification stays ON (no verify=False). The board sits behind a Cloudflare managed challenge (cf-mitigated: challenge, a 'Just a moment...' interstitial) that refuses plain requests and every chrome/safari/firefox curl_cffi profile with HTTP 403, robots.txt included; a real undetected Chrome (seleniumbase UC) clears it, so this is a browser-framework source (scripts/run_browser_scraper.py, group browser) in headless2 mode with uc_reconnect_seconds=8, which gives the challenge time to solve. Discovery walks the listing front /is-ilanlari and its ?sayfa=N pager (25 ad links per page), collecting the /is-ilani/<slug>/<id> detail links until max_jobs_per_run=60. Each ad is one rendered detail request whose server-rendered page publishes a schema.org JobPosting JSON-LD block plus a real h1; the board prints 'BENZER TUM ILANLAR' (similar ads) and apply-widget furniture around the body and wraps it in unlabelled layout divs, so the ad is mapped from the block itself (detail_json_ld + detail_json_map, the path the other browser JSON-LD sources already use) rather than read from the DOM: title, company (hiringOrganization, which this board publishes as a BARE STRING, so the map lists both the .name path and the string path), location (jobLocation.address.addressLocality and -Region), description (the block's clean body), posted date and employment type. SOURCE_HOME_COUNTRY pins yenibiris to TR (country_id 25): ref.cities seeds only Istanbul, so the other provinces would otherwise collapse onto the shared global-remote location."
+    },
+    {
+      "code": "burzarada_hr",
+      "group": "html",
+      "script": "scripts/run_burzarada_hr_scraper.py",
+      "timeout": 20,
+      "max_env": "BURZARADA_HR_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "Burza rada HZZ (burzarada.hzz.hr) - Croatia's national public employment service portal (Hrvatski zavod za zapošljavanje). Discovery queries search fronts Posloprimac_RadnaMjesta.aspx?trazi=1&pojam={term}&top=1 across common Croatian occupational terms to collect unique RadnoMjesto_Ispis.aspx?WebSifra={id} vacancy links. Detail pages provide structured Croatian key-value text (Mjesto rada, Vrsta zaposlenja, Radno vrijeme, Natječaj vrijedi od/do, Opis posla/poslova, Poslodavac). SOURCE_HOME_COUNTRY pins burzarada_hr to HR (Croatia); currency EUR."
     }
   ]
 }
