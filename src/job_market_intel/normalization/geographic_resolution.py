@@ -1607,6 +1607,10 @@ SOURCE_HOME_COUNTRY: dict[str, str] = {
     #:   ("Varaždinske Toplice, Varaždinska Županija") that may not match
     #:   ref.cities, so this fallback pins rows to Croatia.
     "burzarada_hr": "HR",
+    #: jobillico_ca: Canada. Jobillico is a Canadian job board whose ads
+    #:   frequently carry Quebec/Ontario municipalities that may not match
+    #:   ref.cities, so this fallback pins rows to Canada.
+    "jobillico_ca": "CA",
 }
 
 

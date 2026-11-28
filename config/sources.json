@@ -2614,6 +2614,15 @@
       "max_env": "BURZARADA_HR_MAX_JOBS_PER_RUN",
       "enabled": true,
       "notes": "Burza rada HZZ (burzarada.hzz.hr) - Croatia's national public employment service portal (Hrvatski zavod za zapošljavanje). Discovery queries search fronts Posloprimac_RadnaMjesta.aspx?trazi=1&pojam={term}&top=1 across common Croatian occupational terms to collect unique RadnoMjesto_Ispis.aspx?WebSifra={id} vacancy links. Detail pages provide structured Croatian key-value text (Mjesto rada, Vrsta zaposlenja, Radno vrijeme, Natječaj vrijedi od/do, Opis posla/poslova, Poslodavac). SOURCE_HOME_COUNTRY pins burzarada_hr to HR (Croatia); currency EUR."
+    },
+    {
+      "code": "jobillico_ca",
+      "group": "browser",
+      "script": "scripts/run_browser_scraper.py",
+      "timeout": 90,
+      "max_env": "JOBILLICO_CA_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "Jobillico (www.jobillico.com) - Canadian job board (strong Quebec/Ontario coverage). Uses SeleniumBase UC (group: browser) to clear Cloudflare managed challenge on /search-jobs?sort=date&ipg={page}. Detail pages (/en/job-offer/<company>/<title>/<id>) publish full Schema.org JobPosting JSON-LD including title, hiringOrganization.name, jobLocation.address, datePosted, employmentType, description, and baseSalary (CAD). SOURCE_HOME_COUNTRY pins jobillico_ca to CA."
     }
   ]
 }
