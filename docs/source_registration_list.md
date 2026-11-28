@@ -291,7 +291,7 @@ worth building.
 | Site | Outcome |
 |---|---|
 | NAV Norway (arbeidsplassen.nav.no) | **No public feed exists.** Vacancies sit behind an employer login. Corrected in PR #17 after the original verdict blamed a missing key. |
-| Bundesagentur für Arbeit (Germany) | `jobsuche/service-api` redirects to `/jobsuche/` (HTTP 200, 134 KB) -- the "API" path is not an API. Needs its own investigation; not yet attempted. |
+| Bundesagentur fÃ¼r Arbeit (Germany) | `jobsuche/service-api` redirects to `/jobsuche/` (HTTP 200, 134 KB) -- the "API" path is not an API. Needs its own investigation; not yet attempted. |
 
 ---
 
@@ -332,7 +332,7 @@ misses by construction.
 
 **CORRECTION -- hrge is Georgian, not Croatian.** `SOURCE_HOME_COUNTRY` maps
 `"hrge": "GE"`, which reads like a typo for HR (Croatia). It is not: `hrge` is
-`www.hr.ge`, a `.ge` domain, and its page title is `მოლარე` -- Georgian for
+`www.hr.ge`, a `.ge` domain, and its page title is `ááááá á` -- Georgian for
 "Cashier". The mapping is right. Worth knowing separately: its
 `announcement-search` endpoint currently returns HTTP 500 "Attempted to divide
 by zero", so the source is worth re-checking before its next run.
@@ -524,7 +524,7 @@ before it was written off. The reason is measured, not assumed:
 
 | Source | URL | Verdict | Why |
 | --- | --- | --- | --- |
-| `zhipin_com` | https://www.zhipin.com/ | CHALLENGE | served the security-check page (安全验证) even to a real browser |
+| `zhipin_com` | https://www.zhipin.com/ | CHALLENGE | served the security-check page (å®å¨éªè¯) even to a real browser |
 | `superjob_ru` | https://superjob.ru/ | CHALLENGE | served a captcha page with zero links |
 | `jobnet_dk` | https://job.jobnet.dk/CV/FindWork/Search | NEEDS_LOGIN | the job search is behind a MitID login |
 | `gupy_io` | https://gupy.io/en/jobs | NOT_A_BOARD | an HR platform, not a public job board; 404 on /en/jobs and no posting links |
@@ -637,7 +637,7 @@ before it was written off. The reason is measured, not assumed:
   (Disabled in CI) until residential proxy support is added.
 
 - **`adem_lu`** (Luxembourg, adem.public.lu) -- 2026-11-15. Public employment agency
-  of Luxembourg (Agence pour le développement de l'emploi). Previously misclassified
+  of Luxembourg (Agence pour le dÃ©veloppement de l'emploi). Previously misclassified
   in backlog sweep as having no job list route; reverse-engineering the site's AEM
   JobBoard component revealed the direct CTIE REST endpoint at
   `https://adem.public.lu/ctie/jobboard?id=...`, which streams all active Luxembourg
@@ -781,7 +781,7 @@ before it was written off. The reason is measured, not assumed:
   description sections extracted, and Parquet shard exported to Hugging Face. LIVE and enabled in scheduled CI matrix.
 
 - **`gallito_uy`** (Uruguay, trabajo.gallito.com.uy) -- 2026-11-16. Uruguay's leading employment portal (Gallito).
-  Previously misclassified in backlog sweep � the main domain `gallito.com.uy` returns Cloudflare, but the
+  Previously misclassified in backlog sweep  the main domain `gallito.com.uy` returns Cloudflare, but the
   dedicated jobs subdomain `trabajo.gallito.com.uy` serves plain HTTP (no bot protection). Search directory
   paginates at `https://trabajo.gallito.com.uy/buscar/page/{page}` (20 jobs/page, up to 42 pages). Detail pages
   at `/anuncio/{slug}-{id}` carry Schema.org `JobPosting` JSON-LD with title, hiringOrganization,
@@ -791,7 +791,7 @@ before it was written off. The reason is measured, not assumed:
   Added `UYU: 0.023` to `_USD_CONVERSION_RATES` in `salary_standardization.py`.
   Registered `SOURCE_HOME_COUNTRY[""gallito_uy""] = ""UY""`.
   Verified locally: 20 discovered, 5 parsed, normalized, persisted to Postgres (Session 121, 5 inserted, 0 failed,
-  batch validation PASSED). GitHub Actions CI run 43924056179: 100% SUCCESS � 50 inserted, 0 failed, 50 rows
+  batch validation PASSED). GitHub Actions CI run 43924056179: 100% SUCCESS  50 inserted, 0 failed, 50 rows
   exported to Hugging Face. LIVE and enabled in scheduled CI matrix.
 
 
@@ -805,7 +805,7 @@ before it was written off. The reason is measured, not assumed:
 
 
 
-- **`jobnet_mm`** (Myanmar, www.jobnet.com.mm) � 2026-11-20. Myanmar's premier employment portal.
+- **`jobnet_mm`** (Myanmar, www.jobnet.com.mm)  2026-11-20. Myanmar's premier employment portal.
   Paginates server-rendered listing at `https://www.jobnet.com.mm/jobs?page={page}` (30 jobs/page).
   Detail pages at `/job/{slug}/{numeric_id}` carry Schema.org `JobPosting` JSON-LD with capitalized keys
   (`Title`, `Description`), `hiringOrganization`, `jobLocation` (Yangon/Myanmar), `datePosted`
@@ -820,13 +820,13 @@ before it was written off. The reason is measured, not assumed:
   LIVE and enabled in scheduled CI matrix.
 
 
-- **`emploi_ci`** (C�te d'Ivoire, www.emploi.ci) � 2026-11-20. Ivory Coast's leading employment portal powered by AfricaWork.
+- **`emploi_ci`** (Côte d'Ivoire, www.emploi.ci)  2026-11-20. Ivory Coast's leading employment portal powered by AfricaWork.
   Paginates server-rendered search directories at `https://www.emploi.ci/recherche-jobs-cote-ivoire?page={page}` (25 jobs/page).
   Detail pages at `/offre-emploi-cote-ivoire/{slug}-{numeric_id}` carry Schema.org `JobPosting` JSON-LD with title,
-  hiringOrganization, jobLocation (locality, region, C�te d'Ivoire), datePosted (ISO format `YYYY-MM-DDTHH:MM:SS+00:00`),
+  hiringOrganization, jobLocation (locality, region, Côte d'Ivoire), datePosted (ISO format `YYYY-MM-DDTHH:MM:SS+00:00`),
   validThrough, and employmentType (CDI, CDD, Stage, etc.). Includes regex unescape/repair for description HTML quotes in JSON-LD
   with fallback to HTML `div.job-description`.
-  Added `SOURCE_HOME_COUNTRY["emploi_ci"] = "CI"`. C�te d'Ivoire in `ref.countries` (country_id=3060, alpha-2 CI),
+  Added `SOURCE_HOME_COUNTRY["emploi_ci"] = "CI"`. Côte d'Ivoire in `ref.countries` (country_id=3060, alpha-2 CI),
   XOF (West African CFA franc) in `ref.currencies` (currency_id=506). Added `"XOF": 0.0016` to
   `_USD_CONVERSION_RATES` in `salary_standardization.py`.
   Verified locally: 25 discovered, 5 parsed, Session 123, 5 inserted, 0 failed, batch validation PASSED.
@@ -913,14 +913,14 @@ before it was written off. The reason is measured, not assumed:
   Verified locally: 20 fetched, 20 parsed, 20 cleaned, 20 with bodies (41-214 words), 0 failed, all 20 rows resolved to MA, company present on 16/20 ("N.C." is the site's own placeholder), 0 salary rows invented. An immediate re-run left 16 unchanged and updated 4 (the JSON-LD repair recovering their employers). Earlier origin 504 rows (5) were purged before the fix and re-fetched cleanly.
   GitHub Actions CI run 44683774390 (browser group, commit 8d44702): the runner's datacenter IP was served the `Just a moment...` challenge, the listing never exposed its ad links within the 60 s wait, and `discover_detail_paths` raised `BrowserChallengeError` with 0 records. The identical headless UC config parses the board from a residential IP, so this is IP reputation, not the config. Kept BUILT (Disabled in CI) with its site config so it runs locally and can be re-enabled when the block lifts.
 
-- **`empleate_es`** (Spain, empleate.gob.es) - 2026-11-20. Empléate is SEPE's own public employment portal, so it is a government source rather than a commercial board; it is not Spain's first source (the `trabajos_es` board predates it), but it is the largest single official Spanish dataset added so far. No key, no registration, no proxy.
+- **`empleate_es`** (Spain, empleate.gob.es) - 2026-11-20. EmplÃ©ate is SEPE's own public employment portal, so it is a government source rather than a commercial board; it is not Spain's first source (the `trabajos_es` board predates it), but it is the largest single official Spanish dataset added so far. No key, no registration, no proxy.
   The 2026-10-04 probe recorded a `CertificateVerifyError` and reached nothing. Re-probed 2026-11-20 the host serves a valid chain to Windows Schannel, but its TLS handshake omits the intermediate certificate, so every OpenSSL-based client (`requests`, `curl_cffi`, `openssl`) fails `unable to get local issuer certificate`; the leaf is issued by `Entrust OV TLS Issuing RSA CA 2` under the Sectigo `Public Server Authentication Root R46` that `certifi` already ships and Schannel succeeds only because the OS had cached the intermediate. The missing intermediate was fetched from the leaf's own AIA URL, verified with `openssl verify -CAfile <certifi> -untrusted <intermediate> <leaf>` -> `OK`, shipped with the scraper under `certs/` (a `.crt`, because `*.pem` is gitignored repo-wide for private keys), and appended to a copy of `certifi`'s roots; certificate verification therefore stays **on** (no `verify=False`). The intermediate is valid until 2027-12-10; if the issuer rotates the run fails loudly with the same error rather than degrading.
   robots.txt (`/empleate/robots.txt`) is `User-agent: *` / `Allow: /` with no `Crawl-delay`; only the logged-in employer/candidate areas are disallowed and this scraper touches none of them.
   Discovery and content are the SAME request: the AngularJS front end reads postings from a public Solr endpoint `/empleate/open/offersearch/selectBuscador?q.op=AND&q=*&wt=json&fq=checkVisible:true&rows=100&start=N&sort=fechaCreacion desc,id desc`, which returns the whole posting (title, employer, full description, province, locality, contract type, salary bounds) inside the listing document, so one request per 100 ads covers discovery and content and there is no per-ad detail stage (the SPA's `open/offer/load/<id>` adds only display formatting).
   Measured 2026-11-20: 26,073 visible ads; `rows` is silently capped at 100 server-side (`rows=200` returns 100); `start` pages to the very end (`start=26072` returned the final document). The default order is relevance, so `sort` is mandatory, and `fechaCreacion desc` alone is NOT deterministic because dozens of ads share one second in the nightly SNE batch - the `id desc` tie-breaker was measured to give stable, non-overlapping page boundaries.
   Freshness: 760 new ads/24h and 3,636/7d, almost all in one nightly batch. The newest ~12,000 documents are that batch and carry no `creador`/`experienciaF`/`horario` (measured at `start=12000`: 43% `creador`, 23% `experienciaF`, 37% `horario`), so the budget defaults to 1,000 with `fresh_rows=800` (above the daily volume, so the batch is covered) and the archive tail rotates one window-width per hour across the four scheduled runs. A pinned `start_offset` is an ABSOLUTE corpus offset (page-aligned, pushed past the fresh region) so a manual or test run is reproducible.
-  TRAPS/MAPPINGS: (1) contract type comes from the portal's own `open/master/contracttypes` (0 unspecified, 1 ContractToHire, 2 Contract, 3 Temporary, 4 SelfEmployed, 5 Internship, 6 Apprenticeship) combined with `jornada` from `open/master/daytypes` (1 COMPLETA, 2 PARCIAL, 3 INDIFERENTE, 4 FLEXIBLE); (2) `modality` (facet: 0 No informado 24091, 1 Presencial 1885, 2/3 remote, 4 Mixto 83) treats 0 as on-site, because it is the portal default, not a claim of remote work; (3) `salarioMin`/`salarioMax` are Spanish-formatted strings (`21,000`, `16261,86`) and `0` - with `verSalarioMin/Max="0"` - means missing, not zero; the offer page renders `Brutos/año` while the SPA's JSON-LD says `unitText MONTH`, so amounts are stored yearly EUR following the visible label and both the raw strings and the inconsistency are recorded in `raw_payload`; (4) location is `<ciudadF>; <provinciaF>; <ISO2>` - 2,478 distinct municipalities, of which only Madrid and Barcelona collide with a seeded city and both are Spanish - and `paisF` maps `ESPAÑA`->ES plus 11 foreign labels (`HOLANDA`->NL, `FRANCIA`->FR, `ANDORRA`->AD, ...).
-  Scope added for this source: an Andorra `ref.countries` row (`AD`/`AND`, EUR), 52 Spanish provinces as `ref.regions` (byte-identical to the portal's `provinciaF` facet values, because the resolver matches `region_name` exactly - hence uppercase `A CORUÑA`, `ILLES BALEARS`, `STA.CRUZ DE TENERIFE`), and `SOURCE_HOME_COUNTRY["empleate_es"] = "ES"`. Registered `ref.sources` `source_id=2324`, `trust_score 0.90` like the other government portals (`jobbank`, `govt_portal`).
+  TRAPS/MAPPINGS: (1) contract type comes from the portal's own `open/master/contracttypes` (0 unspecified, 1 ContractToHire, 2 Contract, 3 Temporary, 4 SelfEmployed, 5 Internship, 6 Apprenticeship) combined with `jornada` from `open/master/daytypes` (1 COMPLETA, 2 PARCIAL, 3 INDIFERENTE, 4 FLEXIBLE); (2) `modality` (facet: 0 No informado 24091, 1 Presencial 1885, 2/3 remote, 4 Mixto 83) treats 0 as on-site, because it is the portal default, not a claim of remote work; (3) `salarioMin`/`salarioMax` are Spanish-formatted strings (`21,000`, `16261,86`) and `0` - with `verSalarioMin/Max="0"` - means missing, not zero; the offer page renders `Brutos/aÃ±o` while the SPA's JSON-LD says `unitText MONTH`, so amounts are stored yearly EUR following the visible label and both the raw strings and the inconsistency are recorded in `raw_payload`; (4) location is `<ciudadF>; <provinciaF>; <ISO2>` - 2,478 distinct municipalities, of which only Madrid and Barcelona collide with a seeded city and both are Spanish - and `paisF` maps `ESPAÃA`->ES plus 11 foreign labels (`HOLANDA`->NL, `FRANCIA`->FR, `ANDORRA`->AD, ...).
+  Scope added for this source: an Andorra `ref.countries` row (`AD`/`AND`, EUR), 52 Spanish provinces as `ref.regions` (byte-identical to the portal's `provinciaF` facet values, because the resolver matches `region_name` exactly - hence uppercase `A CORUÃA`, `ILLES BALEARS`, `STA.CRUZ DE TENERIFE`), and `SOURCE_HOME_COUNTRY["empleate_es"] = "ES"`. Registered `ref.sources` `source_id=2324`, `trust_score 0.90` like the other government portals (`jobbank`, `govt_portal`).
   Verified locally: 250 fetched, 250 parsed, 250 inserted, 0 failed across 3 pages; an archive run at `start-offset 12000` added 150 more with 100 unchanged (page 0 is re-read and deduped by content hash, not duplicated). All 400 rows resolved to ES, 0 NULL country, 0 global-remote fallback, 47 resolved locations (210 `region_exact`, 49 `city_exact`, 1 `country_exact` aliases), EUR/yearly salaries on all rows, 30 employers, posting dates 2026-10-02..2026-11-20.
   GitHub Actions CI run 44718454947: 1,000 fetched, 1,000 inserted, 0 failed, rows exported to Hugging Face, PASSED; every resolved location ends in ES (445 distinct locations plus one country-level ES).
   LIVE and enabled in scheduled CI matrix.
@@ -1477,3 +1477,11 @@ before it was written off. The reason is measured, not assumed:
   Verification: a local run on 2026-11-29 fetched 60, parsed 60, cleaned 60, passed batch validation (0% skip) and inserted 60 with 0 failures (source_id 2720). Posting dates span 2026-11-19..2026-11-28, descriptions run 12-128 words (average 85.9) with none empty, across 40 employers; salary is disclosed on none and no closing date is set. All 60 locations resolved to Turkey (location_id 106), none null, average `data_quality_score` 0.858; employment is full_time 52 / part_time 7 / none 1; remote work type is unset on all 60.
 
   GitHub Actions CI run 46177351034 (browser group, commit 248aafb, Scrape (browser), input `only: yenibiris`): the runner cleared the challenge and completed the full pass - 60 fetched, 0 fetch failures, 60 parsed, 60 cleaned, batch validation passed, 60 inserted with 0 failed - so the source is BUILT (Active in CI).
+
+- **`burzarada_hr`** (Croatia, burzarada.hzz.hr) - 2026-11-29. Burza rada HZZ is Croatia's national public employment service portal (Hrvatski zavod za zapošljavanje). No key, no registration, no login, no proxy; TLS verification stays on (`requests.Session` handles the ASP.NET session cookie).
+
+  The board and transport: `Posloprimac_RadnaMjesta.aspx?trazi=1&pojam={term}&top=1` serves server-rendered ASP.NET HTML with 25 vacancy links per search term. Discovery queries common Croatian occupational terms to collect unique `RadnoMjesto_Ispis.aspx?WebSifra={id}` URLs up to `max_jobs_per_run=100`.
+
+  Field mapping: `WebSifra` is the stable `source_job_id`; detail pages (`RadnoMjesto_Ispis.aspx`) present structured Croatian key-value labels (`Mjesto rada:`, `Vrsta zaposlenja:`, `Radno vrijeme:`, `Natječaj vrijedi od:`, `Natječaj vrijedi do:`, `Opis posla:`/`Opis poslova:`, `Poslodavac:`). Dates in `DD.MM.YYYY.` format map to `posting_date` and `closing_date`. `SOURCE_HOME_COUNTRY['burzarada_hr'] = 'HR'` pins unmatched Croatian towns/counties to Croatia (country_id 3051); currency is EUR.
+
+  Verification: local dry-run and DB persistence inserted 5/5 with 0 failures (all resolved to Croatia, `iso_code_2='HR'`, genuine posting dates). GitHub Actions CI run 46192933422 (html group, commit ee1971f, Scrape (HTML), input `only: burzarada_hr`): discovered 124, fetched & parsed 100, inserted 100, failed 0, exported 100 rows to Hugging Face - BUILT (Active in CI).
