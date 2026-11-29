@@ -1503,3 +1503,9 @@ before it was written off. The reason is measured, not assumed:
   Compliance & transport: `robots.txt` (`User-agent: *`, empty `Disallow:`) allows all paths. Discovery paginates `GET /Umbraco/Surface/Vacancy/GetVacancyListData?pageNumber={page}` and detail fetches `GET /Umbraco/Surface/Vacancy/GetVacancyData?id={id}` via `curl_cffi` (`impersonate="chrome"`), extracting title, EUR salary/period, employment type, Maltese town location, closing date, description, and profile skills. `SOURCE_HOME_COUNTRY['jobsplus_mt'] = 'MT'`.
 
   Verification: local dry-run and DB persistence inserted 5/5 with 0 failures (15 discovered on page 1, batch validation PASSED). GitHub Actions CI run 46268041004 (html group, commit 73490d1, Scrape (HTML), input `only: jobsplus_mt`): returned HTTP 403 on the Azure runner IP. Kept BUILT (Disabled in CI) (`enabled: false`) for residential execution.
+
+- **`emprego_pt`** (Portugal, emprego.pt) - 2026-11-30. Emprego.pt is a Portuguese job board. Built on the generic `html_scraper` framework (`scripts/run_html_scraper.py`, `sites/emprego_pt.json`).
+
+  Compliance & transport: `robots.txt` (`User-agent: *`) allows `/jobs/portugal` and `/jobs/show/<id>`. Discovery walks `/jobs/portugal?page={page}` (8 ads per page, up to 6 pages) and extracts Schema.org `JobPosting` JSON-LD from `/jobs/show/<id>` (`title`, `hiringOrganization.name`, `jobLocation.address`, `datePosted`, `employmentType`, `description`). `SOURCE_HOME_COUNTRY['emprego_pt'] = 'PT'`; currency EUR.
+
+  Verification: local dry-run and DB persistence inserted 5/5 with 0 failures (all resolved to Portugal `location_id=155`). GitHub Actions CI run 46310202606 (html group, commit 967d5e8, Scrape (HTML), input `only: emprego_pt`): **SUCCESS** — 48 fetched, 48 parsed, 48 inserted, 0 failed, 48 rows exported to Hugging Face - BUILT (Active in CI).
