@@ -2639,8 +2639,8 @@
       "script": "scripts/run_jobsplus_mt_scraper.py",
       "timeout": 25,
       "max_env": "JOBSPLUS_MT_MAX_JOBS_PER_RUN",
-      "enabled": true,
-      "notes": "Jobsplus (jobsplus.gov.mt) - Malta's national public employment service portal. robots.txt allows all paths. Discovery paginates GET /Umbraco/Surface/Vacancy/GetVacancyListData?pageNumber={page} and detail fetches GET /Umbraco/Surface/Vacancy/GetVacancyData?id={id} via curl_cffi (impersonate=chrome), extracting title, EUR salary/period, employment type, location, closing date, description, and skills. SOURCE_HOME_COUNTRY pins jobsplus_mt to MT."
+      "enabled": false,
+      "notes": "Jobsplus (jobsplus.gov.mt) - Malta's national public employment service portal. robots.txt allows all paths. Discovery paginates GET /Umbraco/Surface/Vacancy/GetVacancyListData?pageNumber={page} and detail fetches GET /Umbraco/Surface/Vacancy/GetVacancyData?id={id} via curl_cffi (impersonate=chrome), extracting title, EUR salary/period, employment type, location, closing date, description, and skills. SOURCE_HOME_COUNTRY pins jobsplus_mt to MT. Local run 2026-11-29: 5 fetched, 5 parsed, 5 inserted, 0 failed. DISABLED IN CI: GitHub Actions run 46268041004 (Scrape (HTML)) hit HTTP 403 on Azure runner IP."
     }
   ]
 }

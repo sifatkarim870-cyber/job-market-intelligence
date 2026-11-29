@@ -1497,3 +1497,9 @@ before it was written off. The reason is measured, not assumed:
   Compliance & transport: `robots.txt` `User-agent: *` allows `/ofertas-trabajo` and `/of-i<id>` detail pages. Discovery walks `/ofertas-trabajo?page={page}` (3 scrolls per page) and collects `/of-i<id>` links (`detail_url_strip_query: true`). Detail pages extract BEM CSS selectors (`.ij-OfferDetailHeader-companyLogo-companyName`, `.ij-OfferDetailHeader-detailsList-item`, `.ij-OfferDetailDescription-Paragarph`, `.ij-OfferDetailRequirements-requiredSkills`). `SOURCE_HOME_COUNTRY['infojobs_es'] = 'ES'`; currency EUR.
 
   Verification: local dry-run and DB persistence inserted 5/5 with 0 failures. GitHub Actions CI run 46234187668 (browser group, commit ae5848a, Scrape (browser), input `only: infojobs_es`): **SUCCESS** — 54 fetched, 54 parsed, 54 inserted, 0 failed, 54 rows exported to Hugging Face - BUILT (Active in CI).
+
+- **`jobsplus_mt`** (Malta, jobsplus.gov.mt) - 2026-11-29. Jobsplus is Malta's national public employment service portal. Built as a bespoke `html`-group scraper (`scripts/run_jobsplus_mt_scraper.py`, `src/job_market_intel/scrapers/jobsplus_mt/`).
+
+  Compliance & transport: `robots.txt` (`User-agent: *`, empty `Disallow:`) allows all paths. Discovery paginates `GET /Umbraco/Surface/Vacancy/GetVacancyListData?pageNumber={page}` and detail fetches `GET /Umbraco/Surface/Vacancy/GetVacancyData?id={id}` via `curl_cffi` (`impersonate="chrome"`), extracting title, EUR salary/period, employment type, Maltese town location, closing date, description, and profile skills. `SOURCE_HOME_COUNTRY['jobsplus_mt'] = 'MT'`.
+
+  Verification: local dry-run and DB persistence inserted 5/5 with 0 failures (15 discovered on page 1, batch validation PASSED). GitHub Actions CI run 46268041004 (html group, commit 73490d1, Scrape (HTML), input `only: jobsplus_mt`): returned HTTP 403 on the Azure runner IP. Kept BUILT (Disabled in CI) (`enabled: false`) for residential execution.
