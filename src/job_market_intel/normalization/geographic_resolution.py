@@ -1619,6 +1619,10 @@ SOURCE_HOME_COUNTRY: dict[str, str] = {
     #:   its vacancies name Maltese towns ("IN-NAXXAR, MALTA") not seeded in
     #:   ref.cities, so this fallback pins rows to Malta.
     "jobsplus_mt": "MT",
+    #: emprego_pt: Portugal. Emprego.pt ads carry Portuguese municipalities
+    #:   ("Faro", "Braga") that may not match ref.cities, so this fallback
+    #:   pins rows to Portugal.
+    "emprego_pt": "PT",
 }
 
 
