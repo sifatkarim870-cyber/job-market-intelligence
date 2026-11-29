@@ -2621,8 +2621,8 @@
       "script": "scripts/run_browser_scraper.py",
       "timeout": 90,
       "max_env": "JOBILLICO_CA_MAX_JOBS_PER_RUN",
-      "enabled": true,
-      "notes": "Jobillico (www.jobillico.com) - Canadian job board (strong Quebec/Ontario coverage). Uses SeleniumBase UC (group: browser) to clear Cloudflare managed challenge on /search-jobs?sort=date&ipg={page}. Detail pages (/en/job-offer/<company>/<title>/<id>) publish full Schema.org JobPosting JSON-LD including title, hiringOrganization.name, jobLocation.address, datePosted, employmentType, description, and baseSalary (CAD). SOURCE_HOME_COUNTRY pins jobillico_ca to CA."
+      "enabled": false,
+      "notes": "Jobillico (www.jobillico.com) - Canadian job board (strong Quebec/Ontario coverage). Uses SeleniumBase UC (group: browser) to clear Cloudflare managed challenge on /search-jobs?sort=date&ipg={page}. Detail pages (/en/job-offer/<company>/<title>/<id>) publish full Schema.org JobPosting JSON-LD including title, hiringOrganization.name, jobLocation.address, datePosted, employmentType, description, and baseSalary (CAD). SOURCE_HOME_COUNTRY pins jobillico_ca to CA. Local run 2026-11-29: 5 fetched, 5 parsed, 5 inserted, 0 failed. DISABLED IN CI: GitHub Actions run 46194956493 (Scrape (browser)) hit Cloudflare challenge-platform on Azure runner IP ('never showed a[href*=/job-offer/]')."
     }
   ]
 }
