@@ -1615,6 +1615,10 @@ SOURCE_HOME_COUNTRY: dict[str, str] = {
     #:   names ("Madrid ( Madrid )") that may not match ref.cities, so this
     #:   fallback pins rows to Spain.
     "infojobs_es": "ES",
+    #: jobsplus_mt: Malta. Jobsplus is Malta's national employment portal;
+    #:   its vacancies name Maltese towns ("IN-NAXXAR, MALTA") not seeded in
+    #:   ref.cities, so this fallback pins rows to Malta.
+    "jobsplus_mt": "MT",
 }
 
 
