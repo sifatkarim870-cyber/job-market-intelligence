@@ -1611,6 +1611,10 @@ SOURCE_HOME_COUNTRY: dict[str, str] = {
     #:   frequently carry Quebec/Ontario municipalities that may not match
     #:   ref.cities, so this fallback pins rows to Canada.
     "jobillico_ca": "CA",
+    #: infojobs_es: Spain. InfoJobs Spain ads print Spanish province/town
+    #:   names ("Madrid ( Madrid )") that may not match ref.cities, so this
+    #:   fallback pins rows to Spain.
+    "infojobs_es": "ES",
 }
 
 

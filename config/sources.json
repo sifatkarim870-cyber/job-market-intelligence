@@ -2623,6 +2623,15 @@
       "max_env": "JOBILLICO_CA_MAX_JOBS_PER_RUN",
       "enabled": false,
       "notes": "Jobillico (www.jobillico.com) - Canadian job board (strong Quebec/Ontario coverage). Uses SeleniumBase UC (group: browser) to clear Cloudflare managed challenge on /search-jobs?sort=date&ipg={page}. Detail pages (/en/job-offer/<company>/<title>/<id>) publish full Schema.org JobPosting JSON-LD including title, hiringOrganization.name, jobLocation.address, datePosted, employmentType, description, and baseSalary (CAD). SOURCE_HOME_COUNTRY pins jobillico_ca to CA. Local run 2026-11-29: 5 fetched, 5 parsed, 5 inserted, 0 failed. DISABLED IN CI: GitHub Actions run 46194956493 (Scrape (browser)) hit Cloudflare challenge-platform on Azure runner IP ('never showed a[href*=/job-offer/]')."
+    },
+    {
+      "code": "infojobs_es",
+      "group": "browser",
+      "script": "scripts/run_browser_scraper.py",
+      "timeout": 90,
+      "max_env": "INFOJOBS_ES_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "InfoJobs Spain (www.infojobs.net) - Spain's largest private job board. Uses SeleniumBase UC (group: browser) on /ofertas-trabajo?page={page} (3 scrolls) and /of-i<id> detail pages, extracting BEM CSS selectors (.ij-OfferDetailHeader-companyLogo-companyName, .ij-OfferDetailHeader-detailsList-item, .ij-OfferDetailDescription-Paragarph, .ij-OfferDetailRequirements-requiredSkills). SOURCE_HOME_COUNTRY pins infojobs_es to ES; currency EUR."
     }
   ]
 }
