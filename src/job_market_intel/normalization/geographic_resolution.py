@@ -1627,6 +1627,10 @@ SOURCE_HOME_COUNTRY: dict[str, str] = {
     #:   cities ("Tananarive") not seeded in ref.cities, so this fallback
     #:   pins rows to Madagascar.
     "portaljob_mg": "MG",
+    #: hh_kg: Kyrgyzstan. HeadHunter Kyrgyzstan (area=48) ads carry Kyrgyz
+    #:   cities ("Бишкек") not seeded in ref.cities, so this fallback pins
+    #:   rows to Kyrgyzstan.
+    "hh_kg": "KG",
 }
 
 

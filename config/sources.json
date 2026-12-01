@@ -2659,6 +2659,15 @@
       "max_env": "PORTALJOB_MG_MAX_JOBS_PER_RUN",
       "enabled": true,
       "notes": "PortalJob Madagascar (www.portaljob-madagascar.com) - Madagascar's leading job board (replaces NXDOMAIN emploi.mg). Uses SeleniumBase UC (group: browser) on /emploi/liste?page={page} and /emploi/view/<slug><id>, extracting Schema.org JobPosting JSON-LD (title, hiringOrganization.name, jobLocation.address, datePosted, employmentType, description). SOURCE_HOME_COUNTRY pins portaljob_mg to MG; currency MGA."
+    },
+    {
+      "code": "hh_kg",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 25,
+      "max_env": "HH_KG_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "HeadHunter Kyrgyzstan (hh.kg / hh.ru?area=48) - Kyrgyzstan's HeadHunter edition (area=48, Bishkek and regions). Built on the generic html_scraper framework (same pattern as hh_kz, hh_uz, hh_ru), parsing Schema.org JobPosting JSON-LD from /vacancy/<id>. SOURCE_HOME_COUNTRY pins hh_kg to KG; currency KGS."
     }
   ]
 }
