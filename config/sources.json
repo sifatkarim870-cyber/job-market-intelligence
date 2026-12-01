@@ -2650,6 +2650,15 @@
       "max_env": "EMPREGO_PT_MAX_JOBS_PER_RUN",
       "enabled": true,
       "notes": "Emprego.pt (www.emprego.pt) - Portuguese job board. robots.txt allows /jobs/portugal and /jobs/show/<id>. Built on the generic html_scraper framework: walks /jobs/portugal?page={page} (8 ads per page) and extracts Schema.org JobPosting JSON-LD from /jobs/show/<id> (title, hiringOrganization.name, jobLocation.address, datePosted, employmentType, description). SOURCE_HOME_COUNTRY pins emprego_pt to PT; currency EUR."
+    },
+    {
+      "code": "portaljob_mg",
+      "group": "browser",
+      "script": "scripts/run_browser_scraper.py",
+      "timeout": 90,
+      "max_env": "PORTALJOB_MG_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "PortalJob Madagascar (www.portaljob-madagascar.com) - Madagascar's leading job board (replaces NXDOMAIN emploi.mg). Uses SeleniumBase UC (group: browser) on /emploi/liste?page={page} and /emploi/view/<slug><id>, extracting Schema.org JobPosting JSON-LD (title, hiringOrganization.name, jobLocation.address, datePosted, employmentType, description). SOURCE_HOME_COUNTRY pins portaljob_mg to MG; currency MGA."
     }
   ]
 }

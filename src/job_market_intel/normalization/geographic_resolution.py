@@ -1623,6 +1623,10 @@ SOURCE_HOME_COUNTRY: dict[str, str] = {
     #:   ("Faro", "Braga") that may not match ref.cities, so this fallback
     #:   pins rows to Portugal.
     "emprego_pt": "PT",
+    #: portaljob_mg: Madagascar. PortalJob Madagascar ads carry Malagasy
+    #:   cities ("Tananarive") not seeded in ref.cities, so this fallback
+    #:   pins rows to Madagascar.
+    "portaljob_mg": "MG",
 }
 
 
