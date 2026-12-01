@@ -1515,3 +1515,9 @@ before it was written off. The reason is measured, not assumed:
   Compliance & transport: Discovery walks `/emploi/liste?page={page}` and collects `/emploi/view/<slug><id>` links. Detail pages publish a full Schema.org `JobPosting` JSON-LD block (`title`, `hiringOrganization.name`, `jobLocation.address`, `datePosted`, `employmentType`, `description`). `SOURCE_HOME_COUNTRY['portaljob_mg'] = 'MG'`; currency MGA.
 
   Verification: local dry-run and DB persistence inserted 5/5 with 0 failures (resolved to Madagascar `location_id=1097`). GitHub Actions CI run 46596530239 (browser group, commit ce6cb18, Scrape (browser), input `only: portaljob_mg`): **SUCCESS** — 60 fetched, 60 parsed, 60 inserted, 0 failed, 60 rows exported to Hugging Face - BUILT (Active in CI).
+
+- **`hh_kg`** (Kyrgyzstan, hh.kg / hh.ru?area=48) - 2026-12-01. HeadHunter Kyrgyzstan is Kyrgyzstan's HeadHunter edition (Bishkek and regions, `area=48`). Built on the generic `html_scraper` framework (`scripts/run_html_scraper.py`, `sites/hh_kg.json`), mirroring `hh_kz`, `hh_uz`, and `hh_ru`.
+
+  Compliance & transport: Discovery walks `https://hh.ru/search/vacancy?area=48&page={offset}` (20 ads per page) and extracts Schema.org `JobPosting` JSON-LD from `/vacancy/<id>` (`title`, `hiringOrganization.name`, `jobLocation.address`, `datePosted`, `employmentType`, `description`). `SOURCE_HOME_COUNTRY['hh_kg'] = 'KG'`; currency KGS.
+
+  Verification: local dry-run and DB persistence inserted 5/5 with 0 failures (`country_exact` → Kyrgyzstan `location_id=1098`). GitHub Actions CI run 46609409699 (html group, commit 569a506, Scrape (HTML), input `only: hh_kg`): **SUCCESS** — 60 fetched, 60 parsed, 60 inserted, 0 failed, 60 rows exported to Hugging Face - BUILT (Active in CI).
