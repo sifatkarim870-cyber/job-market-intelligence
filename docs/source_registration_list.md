@@ -1509,3 +1509,9 @@ before it was written off. The reason is measured, not assumed:
   Compliance & transport: `robots.txt` (`User-agent: *`) allows `/jobs/portugal` and `/jobs/show/<id>`. Discovery walks `/jobs/portugal?page={page}` (8 ads per page, up to 6 pages) and extracts Schema.org `JobPosting` JSON-LD from `/jobs/show/<id>` (`title`, `hiringOrganization.name`, `jobLocation.address`, `datePosted`, `employmentType`, `description`). `SOURCE_HOME_COUNTRY['emprego_pt'] = 'PT'`; currency EUR.
 
   Verification: local dry-run and DB persistence inserted 5/5 with 0 failures (all resolved to Portugal `location_id=155`). GitHub Actions CI run 46310202606 (html group, commit 967d5e8, Scrape (HTML), input `only: emprego_pt`): **SUCCESS** — 48 fetched, 48 parsed, 48 inserted, 0 failed, 48 rows exported to Hugging Face - BUILT (Active in CI).
+
+- **`portaljob_mg`** (Madagascar, portaljob-madagascar.com) - 2026-12-01. PortalJob Madagascar is Madagascar's leading job board (replacing NXDOMAIN `emploi.mg`). Built on the generic `browser_scraper` framework (`scripts/run_browser_scraper.py`, SeleniumBase UC, `headless2`, `uc_reconnect_seconds=8`).
+
+  Compliance & transport: Discovery walks `/emploi/liste?page={page}` and collects `/emploi/view/<slug><id>` links. Detail pages publish a full Schema.org `JobPosting` JSON-LD block (`title`, `hiringOrganization.name`, `jobLocation.address`, `datePosted`, `employmentType`, `description`). `SOURCE_HOME_COUNTRY['portaljob_mg'] = 'MG'`; currency MGA.
+
+  Verification: local dry-run and DB persistence inserted 5/5 with 0 failures (resolved to Madagascar `location_id=1097`). GitHub Actions CI run 46596530239 (browser group, commit ce6cb18, Scrape (browser), input `only: portaljob_mg`): **SUCCESS** — 60 fetched, 60 parsed, 60 inserted, 0 failed, 60 rows exported to Hugging Face - BUILT (Active in CI).
