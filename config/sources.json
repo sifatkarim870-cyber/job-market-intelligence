@@ -2694,7 +2694,7 @@
       "timeout": 25,
       "max_env": "GOZAMBIAJOBS_MAX_JOBS_PER_RUN",
       "enabled": true,
-      "notes": "Go Zambia Jobs (gozambiajobs.com) - Zambian national job board. Built on the generic html_scraper framework: walks /jobs?page={page} (30 cards per page, links carry class 'job-details-link') and reads the schema.org JobPosting JSON-LD from /jobs/<id>-<slug> (title, hiringOrganization.name, jobLocation.address, datePosted, validThrough, employmentType, description). SOURCE_HOME_COUNTRY pins gozambiajobs to ZM; currency ZMW."
+      "notes": "Go Zambia Jobs (gozambiajobs.com) - Zambian national job board. Built on the generic html_scraper framework: walks /jobs?page={page} (30 cards per page, links carry class 'job-details-link') and reads the schema.org JobPosting JSON-LD from /jobs/<id>-<slug> (title, hiringOrganization.name, jobLocation.address, datePosted, validThrough, employmentType, description). SOURCE_HOME_COUNTRY pins gozambiajobs to ZM; currency ZMW. Local run 2026-12-03: 5 fetched, 5 inserted, 0 failed. GitHub Actions CI run 46977897108 (Scrape (HTML), only=gozambiajobs, max_jobs=20) inserted 58, 0 failed, and exported 58 rows to Hugging Face. Enabled."
     }
   ]
 }
