@@ -2722,6 +2722,15 @@
       "max_env": "MYJOBMAG_KE_MAX_JOBS_PER_RUN",
       "enabled": true,
       "notes": "MyJobMag Kenya (www.myjobmag.co.ke) - Kenyan edition of the MyJobMag board. Built on the generic html_scraper framework: walks /page/{page} and reads the schema.org JobPosting JSON-LD from /job/<slug>-<id> (title, hiringOrganization.name, jobLocation.address, datePosted, validThrough, employmentType, description). SOURCE_HOME_COUNTRY pins myjobmag_ke to KE; currency KES. Local run 2026-12-03: 5 inserted, 0 failed. CI run 46984562466 (Scrape (HTML), only=myjobmag_ke, max_jobs=20): 51 inserted, 4 updated, 0 failed; 55 rows exported to Hugging Face. Enabled."
+    },
+    {
+      "code": "cyprusjobs",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 25,
+      "max_env": "CYPRUSJOBS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "CyprusJobs (www.cyprusjobs.com) - Cypriot national job board. Built on the generic html_scraper framework: reads the /en/ listing and the schema.org JobPosting JSON-LD from /en/job/<id>/<slug> (title, hiringOrganization.name, jobLocation.address, datePosted, validThrough, employmentType, description, baseSalary in EUR). The board is small, so the front page is the listing. SOURCE_HOME_COUNTRY pins cyprusjobs to CY; currency EUR."
     }
   ]
 }
