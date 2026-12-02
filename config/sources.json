@@ -2703,7 +2703,7 @@
       "timeout": 25,
       "max_env": "BOTSWANAJOBS_MAX_JOBS_PER_RUN",
       "enabled": true,
-      "notes": "Botswana Jobs (botswanajobs.co.bw) - Botswana national job board (WordPress). Built on the generic html_scraper framework: walks /jobs/page/{page}/ and reads the schema.org JobPosting JSON-LD from /job/<slug>/ (title, hiringOrganization.name, jobLocation.address, datePosted, description). robots.txt allows the job paths for User-agent: *; it also lists some named AI crawlers as disallowed (GPTBot-style), which the project owner may want to review given the corpus is AI-training-oriented. SOURCE_HOME_COUNTRY pins botswanajobs to BW; currency BWP (pula)."
+      "notes": "Botswana Jobs (botswanajobs.co.bw) - Botswana national job board (WordPress). Built on the generic html_scraper framework: walks /jobs/page/{page}/ and reads the schema.org JobPosting JSON-LD from /job/<slug>/ (title, hiringOrganization.name, jobLocation.address, datePosted, description). robots.txt allows the job paths for User-agent: *; it also lists some named AI crawlers as disallowed (GPTBot-style), which the project owner may want to review given the corpus is AI-training-oriented. SOURCE_HOME_COUNTRY pins botswanajobs to BW; currency BWP (pula). Local run 2026-12-03: 5 fetched, 5 inserted, 0 failed. GitHub Actions CI run 46979510879 (Scrape (HTML), only=botswanajobs) inserted and exported rows to Hugging Face. Enabled."
     }
   ]
 }
