@@ -2731,6 +2731,24 @@
       "max_env": "CYPRUSJOBS_MAX_JOBS_PER_RUN",
       "enabled": true,
       "notes": "CyprusJobs (www.cyprusjobs.com) - Cypriot national job board. Built on the generic html_scraper framework: reads the /en/ listing and the schema.org JobPosting JSON-LD from /en/job/<id>/<slug> (title, hiringOrganization.name, jobLocation.address, datePosted, validThrough, employmentType, description, baseSalary in EUR). The board is small, so the front page is the listing. SOURCE_HOME_COUNTRY pins cyprusjobs to CY; currency EUR. Local run 2026-12-03: 5 inserted, 0 failed. CI run 46986536581 (Scrape (HTML), only=cyprusjobs, max_jobs=20) inserted and exported rows to Hugging Face. Enabled."
+    },
+    {
+      "code": "jobware",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 25,
+      "max_env": "JOBWARE_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "Jobware (jobware.de) - German national job board. Built on the generic html_scraper framework: walks /jobs?page={page} (20 cards per page) and reads the schema.org JobPosting JSON-LD from /job/<slug>-<id> (title, hiringOrganization.name, jobLocation.address, datePosted, validThrough, employmentType, description, baseSalary in EUR). SOURCE_HOME_COUNTRY pins jobware to DE; currency EUR."
+    },
+    {
+      "code": "trinidadjob",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 25,
+      "max_env": "TRINIDADJOB_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "TrinidadJob (trinidadjob.com) - Trinidad and Tobago job board. Built on the generic html_scraper framework: reads the home listing and the schema.org JobPosting JSON-LD from /job/<slug> (title, hiringOrganization.name, jobLocation.address, datePosted, validThrough, employmentType, description). SOURCE_HOME_COUNTRY pins trinidadjob to TT; currency TTD."
     }
   ]
 }
