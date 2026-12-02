@@ -2757,7 +2757,7 @@
       "timeout": 25,
       "max_env": "RABOTA_KZ_MAX_JOBS_PER_RUN",
       "enabled": true,
-      "notes": "Rabota.kz (rabota.kz) - Kazakhstani job board (separate from the HeadHunter hh.kz edition already built). Built on the generic html_scraper framework: walks /job/list?page={page} and reads the schema.org JobPosting JSON-LD from /job/list/<id> (title, hiringOrganization.name, jobLocation.address, datePosted, validThrough, employmentType, description, baseSalary in KZT). SOURCE_HOME_COUNTRY pins rabota_kz to KZ; currency KZT."
+      "notes": "Rabota.kz (rabota.kz) - Kazakhstani job board (separate from the HeadHunter hh.kz edition already built). Built on the generic html_scraper framework: walks /job/list?page={page} and reads the schema.org JobPosting JSON-LD from /job/list/<id> (title, hiringOrganization.name, jobLocation.address, datePosted, validThrough, employmentType, description, baseSalary in KZT). SOURCE_HOME_COUNTRY pins rabota_kz to KZ; currency KZT. Local run 2026-12-03: 5 inserted (1 dropped, empty description), 0 failed. CI run 46991878580 (only=rabota_kz, max_jobs=20): 36 rows exported to Hugging Face. Enabled."
     }
   ]
 }
