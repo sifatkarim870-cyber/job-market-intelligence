@@ -2739,7 +2739,7 @@
       "timeout": 25,
       "max_env": "JOBWARE_MAX_JOBS_PER_RUN",
       "enabled": true,
-      "notes": "Jobware (jobware.de) - German national job board. Built on the generic html_scraper framework: walks /jobs?page={page} (20 cards per page) and reads the schema.org JobPosting JSON-LD from /job/<slug>-<id> (title, hiringOrganization.name, jobLocation.address, datePosted, validThrough, employmentType, description, baseSalary in EUR). SOURCE_HOME_COUNTRY pins jobware to DE; currency EUR."
+      "notes": "Jobware (jobware.de) - German national job board. Built on the generic html_scraper framework: walks /jobs?page={page} (20 cards per page) and reads the schema.org JobPosting JSON-LD from /job/<slug>-<id> (title, hiringOrganization.name, jobLocation.address, datePosted, validThrough, employmentType, description, baseSalary in EUR). SOURCE_HOME_COUNTRY pins jobware to DE; currency EUR. Local run 2026-12-03: 5 inserted, 0 failed. CI run 46988900225 (Scrape (HTML), only=jobware, max_jobs=20): exported 60 rows to Hugging Face. Enabled."
     },
     {
       "code": "trinidadjob",
@@ -2748,7 +2748,7 @@
       "timeout": 25,
       "max_env": "TRINIDADJOB_MAX_JOBS_PER_RUN",
       "enabled": true,
-      "notes": "TrinidadJob (trinidadjob.com) - Trinidad and Tobago job board. Built on the generic html_scraper framework: reads the home listing and the schema.org JobPosting JSON-LD from /job/<slug> (title, hiringOrganization.name, jobLocation.address, datePosted, validThrough, employmentType, description). SOURCE_HOME_COUNTRY pins trinidadjob to TT; currency TTD."
+      "notes": "TrinidadJob (trinidadjob.com) - Trinidad and Tobago job board. Built on the generic html_scraper framework: reads the home listing and the schema.org JobPosting JSON-LD from /job/<slug> (title, hiringOrganization.name, jobLocation.address, datePosted, validThrough, employmentType, description). SOURCE_HOME_COUNTRY pins trinidadjob to TT; currency TTD. Local run 2026-12-03: 5 inserted, 0 failed. CI run 46988910053 (Scrape (HTML), only=trinidadjob, max_jobs=20): exported 6 rows to Hugging Face. Enabled."
     }
   ]
 }
