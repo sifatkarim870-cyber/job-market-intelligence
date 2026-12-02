@@ -1,0 +1,54 @@
+{
+  "source_code": "myjobmag_ng",
+  "source_name": "MyJobMag (Nigeria)",
+  "country": "Nigeria",
+  "base_url": "https://www.myjobmag.com",
+  "listing_path": "",
+  "listing_pagination": "/page/{page}",
+  "max_pages": 5,
+  "max_jobs_per_run": 60,
+  "min_expected_jobs": 1,
+  "selectors": {
+    "job_card": "",
+    "job_link": "a[href*='/job/']",
+    "job_title": "h1",
+    "company": "#company",
+    "location": "#location",
+    "description": "#description",
+    "posted_date": "#posted_date",
+    "salary": "#salary",
+    "employment_type": "#employment_type",
+    "skills": ""
+  },
+  "title_priority": "h1,og:title,title-tag,selector",
+  "detail_url_pattern": "/job/",
+  "id_from_url": true,
+  "id_url_regex": "-([0-9]+)$",
+  "detail_json_ld": true,
+  "detail_json_map": {
+    "title": "title",
+    "company": "hiringOrganization.name",
+    "location": [
+      "jobLocation.address.addressLocality",
+      "jobLocation.address.addressRegion"
+    ],
+    "description": "description",
+    "posted_date": "datePosted",
+    "employment_type": "employmentType"
+  },
+  "detail_json_salary": {
+    "currency": "baseSalary.currency",
+    "min": "baseSalary.value.minValue",
+    "max": "baseSalary.value.maxValue",
+    "value": "baseSalary.value.value",
+    "unit": "baseSalary.value.unitText"
+  },
+  "impersonate": "chrome",
+  "user_agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/124.0.0.0 Safari/537.36",
+  "request_timeout_seconds": 30,
+  "inter_request_delay_seconds": 1.0,
+  "currency_iso_code": "NGN",
+  "pay_period": "monthly",
+  "country_fallback": "Nigeria",
+  "min_description_chars": 80
+}
