@@ -2712,7 +2712,7 @@
       "timeout": 25,
       "max_env": "MYJOBMAG_NG_MAX_JOBS_PER_RUN",
       "enabled": true,
-      "notes": "MyJobMag (www.myjobmag.com) - Nigerian national job board. Built on the generic html_scraper framework: walks /page/{page} and reads the schema.org JobPosting JSON-LD from /job/<slug>-<id> (title, hiringOrganization.name, jobLocation.address, datePosted, validThrough, employmentType, description, baseSalary in NGN). SOURCE_HOME_COUNTRY pins myjobmag_ng to NG; currency NGN."
+      "notes": "MyJobMag (www.myjobmag.com) - Nigerian national job board. Built on the generic html_scraper framework: walks /page/{page} and reads the schema.org JobPosting JSON-LD from /job/<slug>-<id> (title, hiringOrganization.name, jobLocation.address, datePosted, validThrough, employmentType, description, baseSalary in NGN). SOURCE_HOME_COUNTRY pins myjobmag_ng to NG; currency NGN. Local run 2026-12-03: 4 inserted, 0 failed. CI run 46984552761 (Scrape (HTML), only=myjobmag_ng, max_jobs=20): 42 inserted, 11 updated, 0 failed; 53 rows exported to Hugging Face. Enabled."
     },
     {
       "code": "myjobmag_ke",
@@ -2721,7 +2721,7 @@
       "timeout": 25,
       "max_env": "MYJOBMAG_KE_MAX_JOBS_PER_RUN",
       "enabled": true,
-      "notes": "MyJobMag Kenya (www.myjobmag.co.ke) - Kenyan edition of the MyJobMag board. Built on the generic html_scraper framework: walks /page/{page} and reads the schema.org JobPosting JSON-LD from /job/<slug>-<id> (title, hiringOrganization.name, jobLocation.address, datePosted, validThrough, employmentType, description). SOURCE_HOME_COUNTRY pins myjobmag_ke to KE; currency KES."
+      "notes": "MyJobMag Kenya (www.myjobmag.co.ke) - Kenyan edition of the MyJobMag board. Built on the generic html_scraper framework: walks /page/{page} and reads the schema.org JobPosting JSON-LD from /job/<slug>-<id> (title, hiringOrganization.name, jobLocation.address, datePosted, validThrough, employmentType, description). SOURCE_HOME_COUNTRY pins myjobmag_ke to KE; currency KES. Local run 2026-12-03: 5 inserted, 0 failed. CI run 46984562466 (Scrape (HTML), only=myjobmag_ke, max_jobs=20): 51 inserted, 4 updated, 0 failed; 55 rows exported to Hugging Face. Enabled."
     }
   ]
 }
