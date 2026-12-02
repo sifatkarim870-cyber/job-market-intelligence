@@ -933,8 +933,12 @@ class HtmlScraperClient:
         if not template:
             return ""
         offset = (page - 1) * self._site_config.listing_page_size
+        #: APIs that page by an inclusive item range (France Travail's
+        #: ``"range": "0-149"``) need the last index as well as the first.
+        offset_end = offset + self._site_config.listing_page_size - 1
         return (
             template.replace("{limit}", str(self._site_config.listing_page_size))
+            .replace("{offset_end}", str(offset_end))
             .replace("{offset}", str(offset))
             .replace("{zero_page}", str(page - 1))
             .replace("{page}", str(page))

@@ -385,6 +385,21 @@ def test_post_listing_body_keeps_its_json_braces() -> None:
     }
 
 
+def test_post_listing_body_renders_an_inclusive_offset_end() -> None:
+    """France Travail pages by an inclusive range: ``"range": "0-149"``.
+
+    ``{offset}`` alone cannot express the end index, so the client also
+    substitutes ``{offset_end}`` = offset + page_size - 1.
+    """
+    client = _post_client(
+        listing_json_body='{"range":"{offset}-{offset_end}","tri":1}',
+        listing_page_size=150,
+    )
+
+    assert json.loads(client._listing_body(1)) == {"range": "0-149", "tri": 1}
+    assert json.loads(client._listing_body(3)) == {"range": "300-449", "tri": 1}
+
+
 def test_post_listing_sends_the_body_and_reads_the_records(monkeypatch) -> None:
     client = _post_client()
     sent: list[tuple[str, str]] = []

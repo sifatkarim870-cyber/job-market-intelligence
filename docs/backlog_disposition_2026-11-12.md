@@ -561,3 +561,22 @@ in the matrix.
 - **emprego.pt / Emprego.pt** (Portugal) - BUILT (Active in CI) 2026-11-30: Portuguese job board (`emprego_pt`, `group: html`, `html_scraper` config `sites/emprego_pt.json`). Walks `/jobs/portugal?page={page}` and parses Schema.org `JobPosting` JSON-LD from `/jobs/show/<id>`. Local DB run inserted 5/5; GitHub Actions CI run 46310202606 (`Scrape (HTML)`, `only=emprego_pt`) fetched 48, parsed 48, inserted 48, and exported 48 rows to Hugging Face.
 - **portaljob-madagascar.com / PortalJob Madagascar** (Madagascar) - BUILT (Active in CI) 2026-12-01: Madagascar's leading job board (`portaljob_mg`, `group: browser`, `browser_scraper` config `sites/portaljob_mg.json`), replacing NXDOMAIN `emploi.mg`. Walks `/emploi/liste?page={page}` and parses Schema.org `JobPosting` JSON-LD from `/emploi/view/<slug><id>`. Local DB run inserted 5/5; GitHub Actions CI run 46596530239 (`Scrape (browser)`, `only=portaljob_mg`) fetched 60, parsed 60, inserted 60, and exported 60 rows to Hugging Face.
 - **hh.kg / HeadHunter KG** (Kyrgyzstan) - BUILT (Active in CI) 2026-12-01: Kyrgyzstan's HeadHunter edition (`hh_kg`, `group: html`, `html_scraper` config `sites/hh_kg.json`, `area=48`). Walks `https://hh.ru/search/vacancy?area=48&page={offset}` and parses Schema.org `JobPosting` JSON-LD from `/vacancy/<id>`. Local DB run inserted 5/5; GitHub Actions CI run 46609409699 (`Scrape (HTML)`, `only=hh_kg`) fetched 60, parsed 60, inserted 60, and exported 60 rows to Hugging Face.
+
+## 2026-12-02 recheck — the last 10 "other" backlog rows
+
+The 10 rows classified as "other" on 2026-11-12 were re-probed on 2026-12-02.
+
+| Domain | Measured state | Disposition |
+|---|---|---|
+| francetravail.fr | public search API `api.francetravail.fr/exp-rechercheoffre/public/v2/offres/recherche` (POST, no auth); detail pages `/offres/recherche/detail/<idOffre>` | **BUILT** — `francetravail_fr` (html, enabled). Local run: 5 fetched / 5 parsed / 5 inserted, 0 failed. |
+| infojobs.it | site states "Questa piattaforma è ufficialmente chiusa e non più disponibile" | NOT BUILDABLE — platform closed |
+| job.mn | NXDOMAIN; sibling `jobs.mn` fails TLS (certificate subject mismatch) | NOT BUILDABLE — domain dead |
+| jobsbotswana.com | HTTP 200, 114-byte JS redirect to `/lander` | NOT BUILDABLE — parked lander |
+| jobs.kg | Next.js parked/for-sale page (`/buy/<domain>` links); `/vacancies` 404 | NOT BUILDABLE — domain parked |
+| au.jora.com | alive with clean markup, but `robots.txt` is `User-agent: *` / `Disallow: /` | NOT BUILDABLE — robots disallows crawling |
+| posao.me | HTTP 200 "POSAO.ME dolazi uskoro" (coming soon) | NOT BUILDABLE — placeholder |
+| tyomarkkinatori.fi | job data served only via `/api/`; `robots.txt` disallows `/api/` and `/*/api/` | NOT BUILDABLE — robots disallows the data path |
+| ugandajobline.com | NXDOMAIN (bare and `www`) | NOT BUILDABLE — domain dead |
+| work.kz | parked domain-for-sale (domaineasy.com) | NOT BUILDABLE — domain parked |
+
+Net: 1 of the 10 built (`francetravail_fr`); 9 have measured, non-code blockers.
