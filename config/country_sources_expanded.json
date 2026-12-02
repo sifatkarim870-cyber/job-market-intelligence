@@ -2,14 +2,14 @@
  "generated": "2026-12-03",
  "method": "curated national/regional boards + aggregator country editions; DNS + HTTP validated",
  "counts": {
-  "total": 470,
+  "total": 762,
   "countries": 197,
-  "national": 58,
-  "regional": 68,
-  "government": 3,
-  "aggregator": 341,
-  "verified": 324,
-  "bot_blocked": 146
+  "national": 156,
+  "regional": 252,
+  "government": 11,
+  "aggregator": 343,
+  "verified": 555,
+  "bot_blocked": 207
  },
  "entries": [
   {
@@ -25,6 +25,17 @@
   },
   {
    "region": "Africa",
+   "country": "Algeria",
+   "name": "Bayt (Algeria)",
+   "domain": "bayt.com",
+   "kind": "regional",
+   "http": 200,
+   "status": "verified",
+   "note": "MENA",
+   "title": ""
+  },
+  {
+   "region": "Africa",
    "country": "Angola",
    "name": "Jobartis",
    "domain": "jobartis.com",
@@ -33,6 +44,17 @@
    "status": "verified",
    "note": "Lusophone Africa",
    "title": "Vagas Emprego | Jobartis Emprego | Emprego em Angola"
+  },
+  {
+   "region": "Africa",
+   "country": "Benin",
+   "name": "ConcoursN",
+   "domain": "concoursn.com",
+   "kind": "national",
+   "http": 200,
+   "status": "verified",
+   "note": "public-sector exams",
+   "title": "Concoursn, Bourse, Stages, Emploi - Concoursn.com"
   },
   {
    "region": "Africa",
@@ -55,6 +77,28 @@
    "status": "verified",
    "note": "general",
    "title": "Botswana Jobs"
+  },
+  {
+   "region": "Africa",
+   "country": "Botswana",
+   "name": "Careers24 (Botswana)",
+   "domain": "careers24.com",
+   "kind": "regional",
+   "http": 200,
+   "status": "verified",
+   "note": "Southern Africa",
+   "title": "careers24 | Find &amp; Apply For Jobs &amp; Vacancies Online"
+  },
+  {
+   "region": "Africa",
+   "country": "Botswana",
+   "name": "PNet (Botswana)",
+   "domain": "pnet.co.za",
+   "kind": "regional",
+   "http": 403,
+   "status": "bot-blocked",
+   "note": "Southern Africa",
+   "title": "Access Denied"
   },
   {
    "region": "Africa",
@@ -114,6 +158,17 @@
   {
    "region": "Africa",
    "country": "Central African Republic",
+   "name": "Centrafrique Presse Emploi",
+   "domain": "centrafrique-presse.com",
+   "kind": "national",
+   "http": 200,
+   "status": "verified",
+   "note": "classifieds",
+   "title": "Gaming and Playing - Just My Daily Game"
+  },
+  {
+   "region": "Africa",
+   "country": "Central African Republic",
    "name": "Optioncarriere RCA",
    "domain": "optioncarriere.cf",
    "kind": "aggregator",
@@ -121,6 +176,17 @@
    "status": "verified",
    "note": "aggregator",
    "title": "Optioncarriere"
+  },
+  {
+   "region": "Africa",
+   "country": "Chad",
+   "name": "Emploi.td",
+   "domain": "emploi.td",
+   "kind": "national",
+   "http": 403,
+   "status": "bot-blocked",
+   "note": "general",
+   "title": "Just a moment..."
   },
   {
    "region": "Africa",
@@ -157,6 +223,28 @@
   },
   {
    "region": "Africa",
+   "country": "Congo (Democratic Republic)",
+   "name": "Optioncarriere RDC",
+   "domain": "optioncarriere.cd",
+   "kind": "aggregator",
+   "http": 200,
+   "status": "verified",
+   "note": "aggregator",
+   "title": "Optioncarriere"
+  },
+  {
+   "region": "Africa",
+   "country": "Congo (Republic)",
+   "name": "Congo Emploi",
+   "domain": "congoemploi.com",
+   "kind": "national",
+   "http": 403,
+   "status": "bot-blocked",
+   "note": "general",
+   "title": "403 Forbidden"
+  },
+  {
+   "region": "Africa",
    "country": "Congo (Republic)",
    "name": "LinkedIn Jobs (Congo (Republic))",
    "domain": "linkedin.com",
@@ -187,6 +275,39 @@
    "status": "verified",
    "note": "MENA",
    "title": ""
+  },
+  {
+   "region": "Africa",
+   "country": "Egypt",
+   "name": "Akhtaboot (Egypt)",
+   "domain": "akhtaboot.com",
+   "kind": "regional",
+   "http": 200,
+   "status": "verified",
+   "note": "MENA",
+   "title": "Akhtaboot Jobs"
+  },
+  {
+   "region": "Africa",
+   "country": "Egypt",
+   "name": "Bayt (Egypt)",
+   "domain": "bayt.com",
+   "kind": "regional",
+   "http": 200,
+   "status": "verified",
+   "note": "MENA",
+   "title": ""
+  },
+  {
+   "region": "Africa",
+   "country": "Egypt",
+   "name": "NaukriGulf (Egypt)",
+   "domain": "naukrigulf.com",
+   "kind": "regional",
+   "http": 200,
+   "status": "verified",
+   "note": "Gulf/South Asia",
+   "title": "Naukrigulf"
   },
   {
    "region": "Africa",
@@ -279,6 +400,17 @@
   {
    "region": "Africa",
    "country": "Gabon",
+   "name": "Emploi.ga",
+   "domain": "emploi.ga",
+   "kind": "national",
+   "http": 403,
+   "status": "bot-blocked",
+   "note": "general",
+   "title": "Just a moment..."
+  },
+  {
+   "region": "Africa",
+   "country": "Gabon",
    "name": "LinkedIn Jobs (Gabon)",
    "domain": "linkedin.com",
    "kind": "aggregator",
@@ -286,6 +418,17 @@
    "status": "verified",
    "note": "global aggregator (country-filtered search)",
    "title": "LinkedIn"
+  },
+  {
+   "region": "Africa",
+   "country": "Gambia",
+   "name": "Jobs.gm",
+   "domain": "jobs.gm",
+   "kind": "national",
+   "http": 200,
+   "status": "verified",
+   "note": "general",
+   "title": "Jobs.gm — Coming Soon"
   },
   {
    "region": "Africa",
@@ -301,6 +444,17 @@
   {
    "region": "Africa",
    "country": "Ghana",
+   "name": "Jobsearch Ghana",
+   "domain": "jobsearchgh.com",
+   "kind": "national",
+   "http": 403,
+   "status": "bot-blocked",
+   "note": "general",
+   "title": "Just a moment..."
+  },
+  {
+   "region": "Africa",
+   "country": "Ghana",
    "name": "Jobsinghana",
    "domain": "jobsinghana.com",
    "kind": "national",
@@ -308,6 +462,28 @@
    "status": "verified",
    "note": "general",
    "title": "JobsInGhana - Home"
+  },
+  {
+   "region": "Africa",
+   "country": "Ghana",
+   "name": "Fuzu (Ghana)",
+   "domain": "fuzu.com",
+   "kind": "regional",
+   "http": 200,
+   "status": "verified",
+   "note": "East/West Africa",
+   "title": "Find Jobs, Career Guidance &amp; Opportunities | Fuzu"
+  },
+  {
+   "region": "Africa",
+   "country": "Ghana",
+   "name": "Jobberman (Ghana)",
+   "domain": "jobberman.com",
+   "kind": "regional",
+   "http": 200,
+   "status": "verified",
+   "note": "West Africa",
+   "title": ""
   },
   {
    "region": "Africa",
@@ -345,6 +521,17 @@
   {
    "region": "Africa",
    "country": "Kenya",
+   "name": "Jobs in Kenya",
+   "domain": "jobsinkenya.co.ke",
+   "kind": "national",
+   "http": 200,
+   "status": "verified",
+   "note": "general",
+   "title": "Jobs in Kenya .co .ke :: Jobs in Kenya .co .ke"
+  },
+  {
+   "region": "Africa",
+   "country": "Kenya",
    "name": "MyJobMag Kenya",
    "domain": "myjobmag.co.ke",
    "kind": "national",
@@ -356,6 +543,17 @@
   {
    "region": "Africa",
    "country": "Kenya",
+   "name": "BrighterMonday (Kenya)",
+   "domain": "brightermonday.co.ke",
+   "kind": "regional",
+   "http": 200,
+   "status": "verified",
+   "note": "East Africa",
+   "title": ""
+  },
+  {
+   "region": "Africa",
+   "country": "Kenya",
    "name": "Fuzu",
    "domain": "fuzu.com",
    "kind": "regional",
@@ -363,6 +561,17 @@
    "status": "verified",
    "note": "East Africa",
    "title": "Find Jobs, Career Guidance &amp; Opportunities | Fuzu"
+  },
+  {
+   "region": "Africa",
+   "country": "Kenya",
+   "name": "MyJobMag (Kenya)",
+   "domain": "myjobmag.com",
+   "kind": "regional",
+   "http": 200,
+   "status": "verified",
+   "note": "West/East Africa",
+   "title": "Jobs in Nigeria 2026 - Latest Job Vacancies in Nigeria | MyJobMag"
   },
   {
    "region": "Africa",
@@ -400,6 +609,17 @@
   {
    "region": "Africa",
    "country": "Libya",
+   "name": "Bayt (Libya)",
+   "domain": "bayt.com",
+   "kind": "regional",
+   "http": 200,
+   "status": "verified",
+   "note": "MENA",
+   "title": ""
+  },
+  {
+   "region": "Africa",
+   "country": "Libya",
    "name": "LinkedIn Jobs (Libya)",
    "domain": "linkedin.com",
    "kind": "aggregator",
@@ -407,6 +627,17 @@
    "status": "verified",
    "note": "global aggregator (country-filtered search)",
    "title": "LinkedIn"
+  },
+  {
+   "region": "Africa",
+   "country": "Madagascar",
+   "name": "Job Madagascar",
+   "domain": "jobmadagascar.com",
+   "kind": "national",
+   "http": 200,
+   "status": "verified",
+   "note": "general",
+   "title": "jobmadagascar.com"
   },
   {
    "region": "Africa",
@@ -444,6 +675,17 @@
   {
    "region": "Africa",
    "country": "Mauritania",
+   "name": "Bayt (Mauritania)",
+   "domain": "bayt.com",
+   "kind": "regional",
+   "http": 200,
+   "status": "verified",
+   "note": "MENA",
+   "title": ""
+  },
+  {
+   "region": "Africa",
+   "country": "Mauritania",
    "name": "LinkedIn Jobs (Mauritania)",
    "domain": "linkedin.com",
    "kind": "aggregator",
@@ -473,6 +715,17 @@
    "status": "verified",
    "note": "classifieds",
    "title": "MAROC ANNONCE | ANNONCE MAROC sur MarocAnnonces.com le site officiel"
+  },
+  {
+   "region": "Africa",
+   "country": "Morocco",
+   "name": "Bayt (Morocco)",
+   "domain": "bayt.com",
+   "kind": "regional",
+   "http": 200,
+   "status": "verified",
+   "note": "MENA",
+   "title": ""
   },
   {
    "region": "Africa",
@@ -521,6 +774,28 @@
   {
    "region": "Africa",
    "country": "Namibia",
+   "name": "Careers24 (Namibia)",
+   "domain": "careers24.com",
+   "kind": "regional",
+   "http": 200,
+   "status": "verified",
+   "note": "Southern Africa",
+   "title": "careers24 | Find &amp; Apply For Jobs &amp; Vacancies Online"
+  },
+  {
+   "region": "Africa",
+   "country": "Namibia",
+   "name": "PNet (Namibia)",
+   "domain": "pnet.co.za",
+   "kind": "regional",
+   "http": 403,
+   "status": "bot-blocked",
+   "note": "Southern Africa",
+   "title": "Access Denied"
+  },
+  {
+   "region": "Africa",
+   "country": "Namibia",
    "name": "LinkedIn Jobs (Namibia)",
    "domain": "linkedin.com",
    "kind": "aggregator",
@@ -528,6 +803,17 @@
    "status": "verified",
    "note": "global aggregator (country-filtered search)",
    "title": "LinkedIn"
+  },
+  {
+   "region": "Africa",
+   "country": "Niger",
+   "name": "Niger Emploi",
+   "domain": "nigeremploi.com",
+   "kind": "national",
+   "http": 200,
+   "status": "verified",
+   "note": "general",
+   "title": "NigerEmploi.com 1er portail de recrutement et d'opportunités d'affaires"
   },
   {
    "region": "Africa",
@@ -543,6 +829,17 @@
   {
    "region": "Africa",
    "country": "Nigeria",
+   "name": "Jobzilla Nigeria",
+   "domain": "jobzilla.ng",
+   "kind": "national",
+   "http": 200,
+   "status": "verified",
+   "note": "general",
+   "title": "Jobzilla - Careers in Nigeria"
+  },
+  {
+   "region": "Africa",
+   "country": "Nigeria",
    "name": "MyJobMag",
    "domain": "myjobmag.com",
    "kind": "national",
@@ -550,6 +847,28 @@
    "status": "verified",
    "note": "general",
    "title": "Jobs in Nigeria 2026 - Latest Job Vacancies in Nigeria | MyJobMag"
+  },
+  {
+   "region": "Africa",
+   "country": "Nigeria",
+   "name": "Fuzu (Nigeria)",
+   "domain": "fuzu.com",
+   "kind": "regional",
+   "http": 200,
+   "status": "verified",
+   "note": "East/West Africa",
+   "title": "Find Jobs, Career Guidance &amp; Opportunities | Fuzu"
+  },
+  {
+   "region": "Africa",
+   "country": "Nigeria",
+   "name": "Jobberman (Nigeria)",
+   "domain": "jobberman.com",
+   "kind": "regional",
+   "http": 200,
+   "status": "verified",
+   "note": "West Africa",
+   "title": ""
   },
   {
    "region": "Africa",
@@ -608,6 +927,50 @@
   },
   {
    "region": "Africa",
+   "country": "Rwanda",
+   "name": "Rwanda Job",
+   "domain": "rwandajob.com",
+   "kind": "national",
+   "http": 403,
+   "status": "bot-blocked",
+   "note": "general",
+   "title": "Just a moment..."
+  },
+  {
+   "region": "Africa",
+   "country": "Rwanda",
+   "name": "BrighterMonday (Rwanda)",
+   "domain": "brightermonday.co.ke",
+   "kind": "regional",
+   "http": 200,
+   "status": "verified",
+   "note": "East Africa",
+   "title": ""
+  },
+  {
+   "region": "Africa",
+   "country": "Rwanda",
+   "name": "Fuzu (Rwanda)",
+   "domain": "fuzu.com",
+   "kind": "regional",
+   "http": 200,
+   "status": "verified",
+   "note": "East/West Africa",
+   "title": "Find Jobs, Career Guidance &amp; Opportunities | Fuzu"
+  },
+  {
+   "region": "Africa",
+   "country": "Senegal",
+   "name": "Senegal Emploi",
+   "domain": "senegalemploi.com",
+   "kind": "national",
+   "http": 200,
+   "status": "verified",
+   "note": "general",
+   "title": "Site en construction"
+  },
+  {
+   "region": "Africa",
    "country": "Senegal",
    "name": "LinkedIn Jobs (Senegal)",
    "domain": "linkedin.com",
@@ -642,6 +1005,28 @@
   {
    "region": "Africa",
    "country": "Somalia",
+   "name": "Somali Jobs",
+   "domain": "somalijobs.com",
+   "kind": "national",
+   "http": 200,
+   "status": "verified",
+   "note": "general",
+   "title": "Home - Somali Jobs - somalijobs - somalia jobs - somalijobs net"
+  },
+  {
+   "region": "Africa",
+   "country": "Somalia",
+   "name": "Bayt (Somalia)",
+   "domain": "bayt.com",
+   "kind": "regional",
+   "http": 200,
+   "status": "verified",
+   "note": "MENA",
+   "title": ""
+  },
+  {
+   "region": "Africa",
+   "country": "Somalia",
    "name": "LinkedIn Jobs (Somalia)",
    "domain": "linkedin.com",
    "kind": "aggregator",
@@ -653,6 +1038,17 @@
   {
    "region": "Africa",
    "country": "South Africa",
+   "name": "Best Jobs SA",
+   "domain": "bestjobs.co.za",
+   "kind": "national",
+   "http": 200,
+   "status": "verified",
+   "note": "general",
+   "title": "Best job opportunities | Announcement"
+  },
+  {
+   "region": "Africa",
+   "country": "South Africa",
    "name": "Gumtree Jobs",
    "domain": "gumtree.co.za",
    "kind": "national",
@@ -660,6 +1056,39 @@
    "status": "bot-blocked",
    "note": "classifieds",
    "title": "Just a moment..."
+  },
+  {
+   "region": "Africa",
+   "country": "South Africa",
+   "name": "Jobmail",
+   "domain": "jobmail.co.za",
+   "kind": "national",
+   "http": 200,
+   "status": "verified",
+   "note": "general",
+   "title": "Job Mail | Find and apply for job vacancies online"
+  },
+  {
+   "region": "Africa",
+   "country": "South Africa",
+   "name": "Careers24 (South Africa)",
+   "domain": "careers24.com",
+   "kind": "regional",
+   "http": 200,
+   "status": "verified",
+   "note": "Southern Africa",
+   "title": "careers24 | Find &amp; Apply For Jobs &amp; Vacancies Online"
+  },
+  {
+   "region": "Africa",
+   "country": "South Africa",
+   "name": "PNet (South Africa)",
+   "domain": "pnet.co.za",
+   "kind": "regional",
+   "http": 403,
+   "status": "bot-blocked",
+   "note": "Southern Africa",
+   "title": "Access Denied"
   },
   {
    "region": "Africa",
@@ -752,6 +1181,17 @@
   {
    "region": "Africa",
    "country": "Sudan",
+   "name": "Bayt (Sudan)",
+   "domain": "bayt.com",
+   "kind": "regional",
+   "http": 200,
+   "status": "verified",
+   "note": "MENA",
+   "title": ""
+  },
+  {
+   "region": "Africa",
+   "country": "Sudan",
    "name": "LinkedIn Jobs (Sudan)",
    "domain": "linkedin.com",
    "kind": "aggregator",
@@ -774,6 +1214,17 @@
   {
    "region": "Africa",
    "country": "Tanzania",
+   "name": "BrighterMonday (Tanzania)",
+   "domain": "brightermonday.co.ke",
+   "kind": "regional",
+   "http": 200,
+   "status": "verified",
+   "note": "East Africa",
+   "title": ""
+  },
+  {
+   "region": "Africa",
+   "country": "Tanzania",
    "name": "Fuzu Tanzania",
    "domain": "fuzu.com",
    "kind": "regional",
@@ -785,6 +1236,17 @@
   {
    "region": "Africa",
    "country": "Togo",
+   "name": "Togo Emploi",
+   "domain": "togoemploi.com",
+   "kind": "national",
+   "http": 200,
+   "status": "verified",
+   "note": "general",
+   "title": "EmploiTogo — L&#039;emploi, ton avenir"
+  },
+  {
+   "region": "Africa",
+   "country": "Togo",
    "name": "LinkedIn Jobs (Togo)",
    "domain": "linkedin.com",
    "kind": "aggregator",
@@ -792,6 +1254,39 @@
    "status": "verified",
    "note": "global aggregator (country-filtered search)",
    "title": "LinkedIn"
+  },
+  {
+   "region": "Africa",
+   "country": "Tunisia",
+   "name": "Emploi Tunisie",
+   "domain": "emploitunisie.com",
+   "kind": "national",
+   "http": 403,
+   "status": "bot-blocked",
+   "note": "general",
+   "title": "Just a moment..."
+  },
+  {
+   "region": "Africa",
+   "country": "Tunisia",
+   "name": "Tunisie Emploi",
+   "domain": "tunisieemploi.com",
+   "kind": "national",
+   "http": 200,
+   "status": "verified",
+   "note": "general",
+   "title": "Tunisie : emploi, offres de travail et recrutement"
+  },
+  {
+   "region": "Africa",
+   "country": "Tunisia",
+   "name": "Bayt (Tunisia)",
+   "domain": "bayt.com",
+   "kind": "regional",
+   "http": 200,
+   "status": "verified",
+   "note": "MENA",
+   "title": ""
   },
   {
    "region": "Africa",
@@ -817,6 +1312,28 @@
   },
   {
    "region": "Africa",
+   "country": "Uganda",
+   "name": "BrighterMonday (Uganda)",
+   "domain": "brightermonday.co.ke",
+   "kind": "regional",
+   "http": 200,
+   "status": "verified",
+   "note": "East Africa",
+   "title": ""
+  },
+  {
+   "region": "Africa",
+   "country": "Uganda",
+   "name": "Fuzu (Uganda)",
+   "domain": "fuzu.com",
+   "kind": "regional",
+   "http": 200,
+   "status": "verified",
+   "note": "East/West Africa",
+   "title": "Find Jobs, Career Guidance &amp; Opportunities | Fuzu"
+  },
+  {
+   "region": "Africa",
    "country": "Zambia",
    "name": "GoZambiaJobs",
    "domain": "gozambiajobs.com",
@@ -825,6 +1342,28 @@
    "status": "verified",
    "note": "general",
    "title": "Go Zambia Jobs – Zambia’s #1 Job Search - Jobs in Zambia"
+  },
+  {
+   "region": "Africa",
+   "country": "Zambia",
+   "name": "Zambia Jobs",
+   "domain": "zambiajobs.com",
+   "kind": "national",
+   "http": 200,
+   "status": "verified",
+   "note": "general",
+   "title": ""
+  },
+  {
+   "region": "Africa",
+   "country": "Zambia",
+   "name": "BrighterMonday (Zambia)",
+   "domain": "brightermonday.co.ke",
+   "kind": "regional",
+   "http": 200,
+   "status": "verified",
+   "note": "East Africa",
+   "title": ""
   },
   {
    "region": "Africa",
@@ -858,6 +1397,39 @@
    "status": "verified",
    "note": "Caribbean",
    "title": "Caribbean Jobs, Sales Jobs, IT Jobs, Marketing Jobs, Legal Jobs - caribbeanjobs.com"
+  },
+  {
+   "region": "Americas",
+   "country": "Argentina",
+   "name": "Clarin Empleos",
+   "domain": "empleos.clarin.com",
+   "kind": "national",
+   "http": 200,
+   "status": "verified",
+   "note": "classifieds",
+   "title": "Empleo y Mercado Laboral - Clarín.com"
+  },
+  {
+   "region": "Americas",
+   "country": "Argentina",
+   "name": "Bumeran (Argentina)",
+   "domain": "bumeran.com",
+   "kind": "regional",
+   "http": 200,
+   "status": "verified",
+   "note": "Latin America",
+   "title": "Bumeran"
+  },
+  {
+   "region": "Americas",
+   "country": "Argentina",
+   "name": "Computrabajo (Argentina)",
+   "domain": "computrabajo.com",
+   "kind": "regional",
+   "http": 200,
+   "status": "verified",
+   "note": "Latin America",
+   "title": "Bolsa de trabajo, ofertas de trabajo | Buscar empleo en Computrabajo"
   },
   {
    "region": "Americas",
@@ -950,6 +1522,17 @@
   {
    "region": "Americas",
    "country": "Bolivia",
+   "name": "Computrabajo (Bolivia)",
+   "domain": "computrabajo.com",
+   "kind": "regional",
+   "http": 200,
+   "status": "verified",
+   "note": "Latin America",
+   "title": "Bolsa de trabajo, ofertas de trabajo | Buscar empleo en Computrabajo"
+  },
+  {
+   "region": "Americas",
+   "country": "Bolivia",
    "name": "Computrabajo Bolivia",
    "domain": "computrabajo.com.bo",
    "kind": "regional",
@@ -1038,6 +1621,28 @@
   {
    "region": "Americas",
    "country": "Canada",
+   "name": "CareerBeacon",
+   "domain": "careerbeacon.com",
+   "kind": "national",
+   "http": 403,
+   "status": "bot-blocked",
+   "note": "general",
+   "title": "Just a moment..."
+  },
+  {
+   "region": "Americas",
+   "country": "Canada",
+   "name": "Eluta",
+   "domain": "eluta.ca",
+   "kind": "national",
+   "http": 403,
+   "status": "bot-blocked",
+   "note": "general",
+   "title": "Forbidden"
+  },
+  {
+   "region": "Americas",
+   "country": "Canada",
    "name": "Workopolis",
    "domain": "workopolis.com",
    "kind": "national",
@@ -1045,6 +1650,17 @@
    "status": "verified",
    "note": "general",
    "title": "Job Search Engine | Workopolis"
+  },
+  {
+   "region": "Americas",
+   "country": "Canada",
+   "name": "Jobillico (Canada)",
+   "domain": "jobillico.com",
+   "kind": "regional",
+   "http": 403,
+   "status": "bot-blocked",
+   "note": "Canada",
+   "title": "Just a moment..."
   },
   {
    "region": "Americas",
@@ -1104,6 +1720,39 @@
   {
    "region": "Americas",
    "country": "Chile",
+   "name": "Laborum",
+   "domain": "laborum.cl",
+   "kind": "national",
+   "http": 200,
+   "status": "verified",
+   "note": "general",
+   "title": ""
+  },
+  {
+   "region": "Americas",
+   "country": "Chile",
+   "name": "Bumeran (Chile)",
+   "domain": "bumeran.com",
+   "kind": "regional",
+   "http": 200,
+   "status": "verified",
+   "note": "Latin America",
+   "title": "Bumeran"
+  },
+  {
+   "region": "Americas",
+   "country": "Chile",
+   "name": "Computrabajo (Chile)",
+   "domain": "computrabajo.com",
+   "kind": "regional",
+   "http": 200,
+   "status": "verified",
+   "note": "Latin America",
+   "title": "Bolsa de trabajo, ofertas de trabajo | Buscar empleo en Computrabajo"
+  },
+  {
+   "region": "Americas",
+   "country": "Chile",
    "name": "Computrabajo Chile",
    "domain": "computrabajo.cl",
    "kind": "regional",
@@ -1144,6 +1793,39 @@
    "status": "bot-blocked",
    "note": "global aggregator (country edition)",
    "title": "Just a moment..."
+  },
+  {
+   "region": "Americas",
+   "country": "Colombia",
+   "name": "Elempleo",
+   "domain": "elempleo.com",
+   "kind": "national",
+   "http": 200,
+   "status": "verified",
+   "note": "general",
+   "title": ""
+  },
+  {
+   "region": "Americas",
+   "country": "Colombia",
+   "name": "Bumeran (Colombia)",
+   "domain": "bumeran.com",
+   "kind": "regional",
+   "http": 200,
+   "status": "verified",
+   "note": "Latin America",
+   "title": "Bumeran"
+  },
+  {
+   "region": "Americas",
+   "country": "Colombia",
+   "name": "Computrabajo (Colombia)",
+   "domain": "computrabajo.com",
+   "kind": "regional",
+   "http": 200,
+   "status": "verified",
+   "note": "Latin America",
+   "title": "Bolsa de trabajo, ofertas de trabajo | Buscar empleo en Computrabajo"
   },
   {
    "region": "Americas",
@@ -1192,6 +1874,17 @@
   {
    "region": "Americas",
    "country": "Costa Rica",
+   "name": "Computrabajo (Costa Rica)",
+   "domain": "computrabajo.com",
+   "kind": "regional",
+   "http": 200,
+   "status": "verified",
+   "note": "Latin America",
+   "title": "Bolsa de trabajo, ofertas de trabajo | Buscar empleo en Computrabajo"
+  },
+  {
+   "region": "Americas",
+   "country": "Costa Rica",
    "name": "Computrabajo Costa Rica",
    "domain": "computrabajo.co.cr",
    "kind": "regional",
@@ -1199,6 +1892,17 @@
    "status": "bot-blocked",
    "note": "LatAm",
    "title": "403 Forbidden"
+  },
+  {
+   "region": "Americas",
+   "country": "Costa Rica",
+   "name": "Tecoloco (Costa Rica)",
+   "domain": "tecoloco.com",
+   "kind": "regional",
+   "http": 200,
+   "status": "verified",
+   "note": "Central America",
+   "title": "Trabajos, empleos en Tecoloco.com."
   },
   {
    "region": "Americas",
@@ -1236,6 +1940,28 @@
   {
    "region": "Americas",
    "country": "Dominican Republic",
+   "name": "Empleos.do",
+   "domain": "empleos.do",
+   "kind": "national",
+   "http": 200,
+   "status": "verified",
+   "note": "general",
+   "title": "One moment, please..."
+  },
+  {
+   "region": "Americas",
+   "country": "Dominican Republic",
+   "name": "Computrabajo (Dominican Republic)",
+   "domain": "computrabajo.com",
+   "kind": "regional",
+   "http": 200,
+   "status": "verified",
+   "note": "Latin America",
+   "title": "Bolsa de trabajo, ofertas de trabajo | Buscar empleo en Computrabajo"
+  },
+  {
+   "region": "Americas",
+   "country": "Dominican Republic",
    "name": "Computrabajo Dominican Republic",
    "domain": "computrabajo.com.do",
    "kind": "regional",
@@ -1243,6 +1969,39 @@
    "status": "bot-blocked",
    "note": "LatAm",
    "title": "403 Forbidden"
+  },
+  {
+   "region": "Americas",
+   "country": "Dominican Republic",
+   "name": "Tecoloco (Dominican Republic)",
+   "domain": "tecoloco.com",
+   "kind": "regional",
+   "http": 200,
+   "status": "verified",
+   "note": "Central America",
+   "title": "Trabajos, empleos en Tecoloco.com."
+  },
+  {
+   "region": "Americas",
+   "country": "Ecuador",
+   "name": "Bumeran (Ecuador)",
+   "domain": "bumeran.com",
+   "kind": "regional",
+   "http": 200,
+   "status": "verified",
+   "note": "Latin America",
+   "title": "Bumeran"
+  },
+  {
+   "region": "Americas",
+   "country": "Ecuador",
+   "name": "Computrabajo (Ecuador)",
+   "domain": "computrabajo.com",
+   "kind": "regional",
+   "http": 200,
+   "status": "verified",
+   "note": "Latin America",
+   "title": "Bolsa de trabajo, ofertas de trabajo | Buscar empleo en Computrabajo"
   },
   {
    "region": "Americas",
@@ -1280,6 +2039,28 @@
   {
    "region": "Americas",
    "country": "El Salvador",
+   "name": "Empleos.com.sv",
+   "domain": "empleos.com.sv",
+   "kind": "national",
+   "http": 200,
+   "status": "verified",
+   "note": "general",
+   "title": "One moment, please..."
+  },
+  {
+   "region": "Americas",
+   "country": "El Salvador",
+   "name": "Computrabajo (El Salvador)",
+   "domain": "computrabajo.com",
+   "kind": "regional",
+   "http": 200,
+   "status": "verified",
+   "note": "Latin America",
+   "title": "Bolsa de trabajo, ofertas de trabajo | Buscar empleo en Computrabajo"
+  },
+  {
+   "region": "Americas",
+   "country": "El Salvador",
    "name": "Computrabajo El Salvador",
    "domain": "computrabajo.com.sv",
    "kind": "regional",
@@ -1287,6 +2068,17 @@
    "status": "bot-blocked",
    "note": "LatAm",
    "title": "403 Forbidden"
+  },
+  {
+   "region": "Americas",
+   "country": "El Salvador",
+   "name": "Tecoloco (El Salvador)",
+   "domain": "tecoloco.com",
+   "kind": "regional",
+   "http": 200,
+   "status": "verified",
+   "note": "Central America",
+   "title": "Trabajos, empleos en Tecoloco.com."
   },
   {
    "region": "Americas",
@@ -1302,6 +2094,28 @@
   {
    "region": "Americas",
    "country": "Guatemala",
+   "name": "Empleos.com.gt",
+   "domain": "empleos.com.gt",
+   "kind": "national",
+   "http": 200,
+   "status": "verified",
+   "note": "general",
+   "title": "EMPLEOS EN GUATEMALA | Nuevas ofertas de trabajo - NOVIEMBRE 2026 ! Aplica hoy mismo."
+  },
+  {
+   "region": "Americas",
+   "country": "Guatemala",
+   "name": "Computrabajo (Guatemala)",
+   "domain": "computrabajo.com",
+   "kind": "regional",
+   "http": 200,
+   "status": "verified",
+   "note": "Latin America",
+   "title": "Bolsa de trabajo, ofertas de trabajo | Buscar empleo en Computrabajo"
+  },
+  {
+   "region": "Americas",
+   "country": "Guatemala",
    "name": "Computrabajo Guatemala",
    "domain": "computrabajo.com.gt",
    "kind": "regional",
@@ -1309,6 +2123,17 @@
    "status": "bot-blocked",
    "note": "LatAm",
    "title": "403 Forbidden"
+  },
+  {
+   "region": "Americas",
+   "country": "Guatemala",
+   "name": "Tecoloco (Guatemala)",
+   "domain": "tecoloco.com",
+   "kind": "regional",
+   "http": 200,
+   "status": "verified",
+   "note": "Central America",
+   "title": "Trabajos, empleos en Tecoloco.com."
   },
   {
    "region": "Americas",
@@ -1346,6 +2171,28 @@
   {
    "region": "Americas",
    "country": "Honduras",
+   "name": "Empleos.hn",
+   "domain": "empleos.hn",
+   "kind": "national",
+   "http": 403,
+   "status": "bot-blocked",
+   "note": "general",
+   "title": "403 Forbidden"
+  },
+  {
+   "region": "Americas",
+   "country": "Honduras",
+   "name": "Computrabajo (Honduras)",
+   "domain": "computrabajo.com",
+   "kind": "regional",
+   "http": 200,
+   "status": "verified",
+   "note": "Latin America",
+   "title": "Bolsa de trabajo, ofertas de trabajo | Buscar empleo en Computrabajo"
+  },
+  {
+   "region": "Americas",
+   "country": "Honduras",
    "name": "Computrabajo Honduras",
    "domain": "computrabajo.com.hn",
    "kind": "regional",
@@ -1353,6 +2200,28 @@
    "status": "bot-blocked",
    "note": "LatAm",
    "title": "403 Forbidden"
+  },
+  {
+   "region": "Americas",
+   "country": "Honduras",
+   "name": "Tecoloco (Honduras)",
+   "domain": "tecoloco.com",
+   "kind": "regional",
+   "http": 200,
+   "status": "verified",
+   "note": "Central America",
+   "title": "Trabajos, empleos en Tecoloco.com."
+  },
+  {
+   "region": "Americas",
+   "country": "Jamaica",
+   "name": "Jamaica Jobs",
+   "domain": "jamaicajobs.com",
+   "kind": "national",
+   "http": 200,
+   "status": "verified",
+   "note": "general",
+   "title": ""
   },
   {
    "region": "Americas",
@@ -1364,6 +2233,39 @@
    "status": "verified",
    "note": "Caribbean",
    "title": "Caribbean Jobs, Sales Jobs, IT Jobs, Marketing Jobs, Legal Jobs - caribbeanjobs.com"
+  },
+  {
+   "region": "Americas",
+   "country": "Mexico",
+   "name": "Empleo.com.mx",
+   "domain": "empleo.com.mx",
+   "kind": "national",
+   "http": 200,
+   "status": "verified",
+   "note": "general",
+   "title": "Empleo.com.mx"
+  },
+  {
+   "region": "Americas",
+   "country": "Mexico",
+   "name": "Bumeran (Mexico)",
+   "domain": "bumeran.com",
+   "kind": "regional",
+   "http": 200,
+   "status": "verified",
+   "note": "Latin America",
+   "title": "Bumeran"
+  },
+  {
+   "region": "Americas",
+   "country": "Mexico",
+   "name": "Computrabajo (Mexico)",
+   "domain": "computrabajo.com",
+   "kind": "regional",
+   "http": 200,
+   "status": "verified",
+   "note": "Latin America",
+   "title": "Bolsa de trabajo, ofertas de trabajo | Buscar empleo en Computrabajo"
   },
   {
    "region": "Americas",
@@ -1445,6 +2347,17 @@
   {
    "region": "Americas",
    "country": "Nicaragua",
+   "name": "Computrabajo (Nicaragua)",
+   "domain": "computrabajo.com",
+   "kind": "regional",
+   "http": 200,
+   "status": "verified",
+   "note": "Latin America",
+   "title": "Bolsa de trabajo, ofertas de trabajo | Buscar empleo en Computrabajo"
+  },
+  {
+   "region": "Americas",
+   "country": "Nicaragua",
    "name": "Computrabajo Nicaragua",
    "domain": "computrabajo.com.ni",
    "kind": "regional",
@@ -1452,6 +2365,39 @@
    "status": "bot-blocked",
    "note": "LatAm",
    "title": "403 Forbidden"
+  },
+  {
+   "region": "Americas",
+   "country": "Nicaragua",
+   "name": "Tecoloco (Nicaragua)",
+   "domain": "tecoloco.com",
+   "kind": "regional",
+   "http": 200,
+   "status": "verified",
+   "note": "Central America",
+   "title": "Trabajos, empleos en Tecoloco.com."
+  },
+  {
+   "region": "Americas",
+   "country": "Panama",
+   "name": "Bumeran (Panama)",
+   "domain": "bumeran.com",
+   "kind": "regional",
+   "http": 200,
+   "status": "verified",
+   "note": "Latin America",
+   "title": "Bumeran"
+  },
+  {
+   "region": "Americas",
+   "country": "Panama",
+   "name": "Computrabajo (Panama)",
+   "domain": "computrabajo.com",
+   "kind": "regional",
+   "http": 200,
+   "status": "verified",
+   "note": "Latin America",
+   "title": "Bolsa de trabajo, ofertas de trabajo | Buscar empleo en Computrabajo"
   },
   {
    "region": "Americas",
@@ -1467,6 +2413,17 @@
   {
    "region": "Americas",
    "country": "Panama",
+   "name": "Tecoloco (Panama)",
+   "domain": "tecoloco.com",
+   "kind": "regional",
+   "http": 200,
+   "status": "verified",
+   "note": "Central America",
+   "title": "Trabajos, empleos en Tecoloco.com."
+  },
+  {
+   "region": "Americas",
+   "country": "Panama",
    "name": "Indeed (Panama)",
    "domain": "pa.indeed.com",
    "kind": "aggregator",
@@ -1478,6 +2435,17 @@
   {
    "region": "Americas",
    "country": "Paraguay",
+   "name": "Computrabajo (Paraguay)",
+   "domain": "computrabajo.com",
+   "kind": "regional",
+   "http": 200,
+   "status": "verified",
+   "note": "Latin America",
+   "title": "Bolsa de trabajo, ofertas de trabajo | Buscar empleo en Computrabajo"
+  },
+  {
+   "region": "Americas",
+   "country": "Paraguay",
    "name": "Computrabajo Paraguay",
    "domain": "computrabajo.com.py",
    "kind": "regional",
@@ -1485,6 +2453,39 @@
    "status": "bot-blocked",
    "note": "LatAm",
    "title": "403 Forbidden"
+  },
+  {
+   "region": "Americas",
+   "country": "Peru",
+   "name": "Aptitus",
+   "domain": "aptitus.com",
+   "kind": "national",
+   "http": 200,
+   "status": "verified",
+   "note": "general",
+   "title": ""
+  },
+  {
+   "region": "Americas",
+   "country": "Peru",
+   "name": "Bumeran (Peru)",
+   "domain": "bumeran.com",
+   "kind": "regional",
+   "http": 200,
+   "status": "verified",
+   "note": "Latin America",
+   "title": "Bumeran"
+  },
+  {
+   "region": "Americas",
+   "country": "Peru",
+   "name": "Computrabajo (Peru)",
+   "domain": "computrabajo.com",
+   "kind": "regional",
+   "http": 200,
+   "status": "verified",
+   "note": "Latin America",
+   "title": "Bolsa de trabajo, ofertas de trabajo | Buscar empleo en Computrabajo"
   },
   {
    "region": "Americas",
@@ -1588,6 +2589,17 @@
   {
    "region": "Americas",
    "country": "Trinidad and Tobago",
+   "name": "TriniJobs",
+   "domain": "trinijobs.com",
+   "kind": "national",
+   "http": 200,
+   "status": "verified",
+   "note": "general",
+   "title": "Home - Trinidad Jobs"
+  },
+  {
+   "region": "Americas",
+   "country": "Trinidad and Tobago",
    "name": "CaribbeanJobs",
    "domain": "caribbeanjobs.com",
    "kind": "regional",
@@ -1595,6 +2607,50 @@
    "status": "verified",
    "note": "Caribbean",
    "title": "Caribbean Jobs, Sales Jobs, IT Jobs, Marketing Jobs, Legal Jobs - caribbeanjobs.com"
+  },
+  {
+   "region": "Americas",
+   "country": "United States",
+   "name": "Dice",
+   "domain": "dice.com",
+   "kind": "national",
+   "http": 200,
+   "status": "verified",
+   "note": "tech",
+   "title": ""
+  },
+  {
+   "region": "Americas",
+   "country": "United States",
+   "name": "Snagajob",
+   "domain": "snagajob.com",
+   "kind": "national",
+   "http": 403,
+   "status": "bot-blocked",
+   "note": "hourly",
+   "title": "Just a moment..."
+  },
+  {
+   "region": "Americas",
+   "country": "United States",
+   "name": "TheLadders",
+   "domain": "theladders.com",
+   "kind": "national",
+   "http": 403,
+   "status": "bot-blocked",
+   "note": "executives",
+   "title": "Ladders is not available in your region"
+  },
+  {
+   "region": "Americas",
+   "country": "United States",
+   "name": "USAJOBS (United States)",
+   "domain": "usajobs.gov",
+   "kind": "government",
+   "http": 200,
+   "status": "verified",
+   "note": "United States",
+   "title": "USAJOBS - The Federal Government&#x27;s official employment site"
   },
   {
    "region": "Americas",
@@ -1675,6 +2731,28 @@
   },
   {
    "region": "Americas",
+   "country": "United States",
+   "name": "SimplyHired",
+   "domain": "simplyhired.com",
+   "kind": "aggregator",
+   "http": 200,
+   "status": "verified",
+   "note": "aggregator",
+   "title": "Job Search Engine | SimplyHired"
+  },
+  {
+   "region": "Americas",
+   "country": "Uruguay",
+   "name": "Computrabajo (Uruguay)",
+   "domain": "computrabajo.com",
+   "kind": "regional",
+   "http": 200,
+   "status": "verified",
+   "note": "Latin America",
+   "title": "Bolsa de trabajo, ofertas de trabajo | Buscar empleo en Computrabajo"
+  },
+  {
+   "region": "Americas",
    "country": "Uruguay",
    "name": "Computrabajo Uruguay",
    "domain": "computrabajo.com.uy",
@@ -1694,6 +2772,39 @@
    "status": "verified",
    "note": "global aggregator (country edition)",
    "title": "Ofertas de trabajo, bolsa de trabajo | Buscar empleo en Indeed Uruguay"
+  },
+  {
+   "region": "Americas",
+   "country": "Venezuela",
+   "name": "Empleos.com.ve",
+   "domain": "empleos.com.ve",
+   "kind": "national",
+   "http": 200,
+   "status": "verified",
+   "note": "general",
+   "title": "empleos remoto | Empresa de reclutamiento, dedicada a ubicar personal para empresas hispanohablantes"
+  },
+  {
+   "region": "Americas",
+   "country": "Venezuela",
+   "name": "Bumeran (Venezuela)",
+   "domain": "bumeran.com",
+   "kind": "regional",
+   "http": 200,
+   "status": "verified",
+   "note": "Latin America",
+   "title": "Bumeran"
+  },
+  {
+   "region": "Americas",
+   "country": "Venezuela",
+   "name": "Computrabajo (Venezuela)",
+   "domain": "computrabajo.com",
+   "kind": "regional",
+   "http": 200,
+   "status": "verified",
+   "note": "Latin America",
+   "title": "Bolsa de trabajo, ofertas de trabajo | Buscar empleo en Computrabajo"
   },
   {
    "region": "Americas",
@@ -1742,6 +2853,28 @@
   {
    "region": "Asia",
    "country": "Armenia",
+   "name": "Job.am (Armenia)",
+   "domain": "job.am",
+   "kind": "regional",
+   "http": 200,
+   "status": "verified",
+   "note": "Armenia",
+   "title": "Jobs in Yerevan and Armenia․ - Search for jobs and resumes"
+  },
+  {
+   "region": "Asia",
+   "country": "Armenia",
+   "name": "Staff.am (Armenia)",
+   "domain": "staff.am",
+   "kind": "regional",
+   "http": 200,
+   "status": "verified",
+   "note": "Armenia",
+   "title": ""
+  },
+  {
+   "region": "Asia",
+   "country": "Armenia",
    "name": "LinkedIn Jobs (Armenia)",
    "domain": "linkedin.com",
    "kind": "aggregator",
@@ -1753,6 +2886,28 @@
   {
    "region": "Asia",
    "country": "Azerbaijan",
+   "name": "Boss.az (Azerbaijan)",
+   "domain": "boss.az",
+   "kind": "regional",
+   "http": 403,
+   "status": "bot-blocked",
+   "note": "Azerbaijan",
+   "title": "Attention Required! | Cloudflare"
+  },
+  {
+   "region": "Asia",
+   "country": "Azerbaijan",
+   "name": "JobSearch.az (Azerbaijan)",
+   "domain": "jobsearch.az",
+   "kind": "regional",
+   "http": 200,
+   "status": "verified",
+   "note": "Azerbaijan",
+   "title": "JobSearch.az"
+  },
+  {
+   "region": "Asia",
+   "country": "Azerbaijan",
    "name": "Jooble (Azerbaijan)",
    "domain": "az.jooble.org",
    "kind": "aggregator",
@@ -1760,6 +2915,17 @@
    "status": "bot-blocked",
    "note": "global aggregator (country edition)",
    "title": "Just a moment..."
+  },
+  {
+   "region": "Asia",
+   "country": "Bahrain",
+   "name": "Akhtaboot (Bahrain)",
+   "domain": "akhtaboot.com",
+   "kind": "regional",
+   "http": 200,
+   "status": "verified",
+   "note": "MENA",
+   "title": "Akhtaboot Jobs"
   },
   {
    "region": "Asia",
@@ -1782,6 +2948,17 @@
    "status": "verified",
    "note": "Gulf",
    "title": "Jobs in Dubai and Middle East | GulfTalent"
+  },
+  {
+   "region": "Asia",
+   "country": "Bahrain",
+   "name": "NaukriGulf (Bahrain)",
+   "domain": "naukrigulf.com",
+   "kind": "regional",
+   "http": 200,
+   "status": "verified",
+   "note": "Gulf/South Asia",
+   "title": "Naukrigulf"
   },
   {
    "region": "Asia",
@@ -1819,6 +2996,39 @@
   {
    "region": "Asia",
    "country": "Bangladesh",
+   "name": "BD Jobs Today",
+   "domain": "bdjobstoday.com",
+   "kind": "national",
+   "http": 200,
+   "status": "verified",
+   "note": "general",
+   "title": "bdjobs today : Leading Job Site in Bangladesh"
+  },
+  {
+   "region": "Asia",
+   "country": "Bangladesh",
+   "name": "BDJobs (Bangladesh)",
+   "domain": "bdjobs.com",
+   "kind": "regional",
+   "http": 200,
+   "status": "verified",
+   "note": "Bangladesh",
+   "title": "Largest Job Site in Bangladesh, Search Jobs | Bdjobs.com"
+  },
+  {
+   "region": "Asia",
+   "country": "Bangladesh",
+   "name": "NaukriGulf (Bangladesh)",
+   "domain": "naukrigulf.com",
+   "kind": "regional",
+   "http": 200,
+   "status": "verified",
+   "note": "Gulf/South Asia",
+   "title": "Naukrigulf"
+  },
+  {
+   "region": "Asia",
+   "country": "Bangladesh",
    "name": "Careerjet (Bangladesh)",
    "domain": "careerjet.com.bd",
    "kind": "aggregator",
@@ -1826,6 +3036,17 @@
    "status": "verified",
    "note": "global aggregator (country edition)",
    "title": "Careerjet"
+  },
+  {
+   "region": "Asia",
+   "country": "Bhutan",
+   "name": "Druk Jobs",
+   "domain": "drukjobs.com",
+   "kind": "national",
+   "http": 200,
+   "status": "verified",
+   "note": "general",
+   "title": "Bevapigode ufybucibihoq ticepabi ocexonexigizifaf kyky zexa"
   },
   {
    "region": "Asia",
@@ -1841,6 +3062,17 @@
   {
    "region": "Asia",
    "country": "Brunei",
+   "name": "Jobs Brunei",
+   "domain": "jobsbrunei.com",
+   "kind": "national",
+   "http": 403,
+   "status": "bot-blocked",
+   "note": "general",
+   "title": "Attention Required! | Cloudflare"
+  },
+  {
+   "region": "Asia",
+   "country": "Brunei",
    "name": "LinkedIn Jobs (Brunei)",
    "domain": "linkedin.com",
    "kind": "aggregator",
@@ -1852,6 +3084,39 @@
   {
    "region": "Asia",
    "country": "Cambodia",
+   "name": "Khmer24 Jobs",
+   "domain": "khmer24.com",
+   "kind": "national",
+   "http": 200,
+   "status": "verified",
+   "note": "classifieds",
+   "title": "khmer24.com, Buy and Sell Everything In Cambodia"
+  },
+  {
+   "region": "Asia",
+   "country": "Cambodia",
+   "name": "Bongthom (Cambodia)",
+   "domain": "bongthom.com",
+   "kind": "regional",
+   "http": 200,
+   "status": "verified",
+   "note": "Cambodia",
+   "title": "Jobs and Classified Ads in Cambodia"
+  },
+  {
+   "region": "Asia",
+   "country": "Cambodia",
+   "name": "CamHR (Cambodia)",
+   "domain": "camhr.com",
+   "kind": "regional",
+   "http": 200,
+   "status": "verified",
+   "note": "Cambodia",
+   "title": "Cambodia Jobs|Jobs|Job|Employer|Seeker|Recruitment|HR|Work|Employment|Education -- CamHR"
+  },
+  {
+   "region": "Asia",
+   "country": "Cambodia",
    "name": "LinkedIn Jobs (Cambodia)",
    "domain": "linkedin.com",
    "kind": "aggregator",
@@ -1859,6 +3124,17 @@
    "status": "verified",
    "note": "global aggregator (country-filtered search)",
    "title": "LinkedIn"
+  },
+  {
+   "region": "Asia",
+   "country": "China",
+   "name": "58 Jobs",
+   "domain": "58.com",
+   "kind": "national",
+   "http": 200,
+   "status": "verified",
+   "note": "classifieds",
+   "title": "【58同城 58.com】北京分类信息 - 本地 免费 高效"
   },
   {
    "region": "Asia",
@@ -1884,6 +3160,72 @@
   },
   {
    "region": "Asia",
+   "country": "China",
+   "name": "51job (China)",
+   "domain": "51job.com",
+   "kind": "regional",
+   "http": 200,
+   "status": "verified",
+   "note": "China",
+   "title": "招聘网_人才网_找工作_求职_上前程无忧"
+  },
+  {
+   "region": "Asia",
+   "country": "China",
+   "name": "Boss Zhipin (China)",
+   "domain": "zhipin.com",
+   "kind": "regional",
+   "http": 200,
+   "status": "verified",
+   "note": "China",
+   "title": "BOSS直聘-找工作BOSS直聘直接谈！招聘求职找工作！"
+  },
+  {
+   "region": "Asia",
+   "country": "China",
+   "name": "Zhaopin (China)",
+   "domain": "zhaopin.com",
+   "kind": "regional",
+   "http": 200,
+   "status": "verified",
+   "note": "China",
+   "title": "招聘网_人才网_2026年最新招聘信息-智联招聘"
+  },
+  {
+   "region": "Asia",
+   "country": "Georgia",
+   "name": "MyJobs.ge",
+   "domain": "myjobs.ge",
+   "kind": "national",
+   "http": 200,
+   "status": "verified",
+   "note": "general",
+   "title": "ვაკანსიები | მოძებნე სასურველი სამსახური | Myjobs.ge"
+  },
+  {
+   "region": "Asia",
+   "country": "Georgia",
+   "name": "HR.ge (Georgia)",
+   "domain": "hr.ge",
+   "kind": "regional",
+   "http": 200,
+   "status": "verified",
+   "note": "Georgia",
+   "title": "ვაკანსიები, CV-ების ბაზა | HR.ge"
+  },
+  {
+   "region": "Asia",
+   "country": "Georgia",
+   "name": "Jobs.ge (Georgia)",
+   "domain": "jobs.ge",
+   "kind": "regional",
+   "http": 200,
+   "status": "verified",
+   "note": "Georgia",
+   "title": "ჯობს.გე - ვაკანსიები, კონკურსები, ტრენინგები - განცხადებები"
+  },
+  {
+   "region": "Asia",
    "country": "Georgia",
    "name": "LinkedIn Jobs (Georgia)",
    "domain": "linkedin.com",
@@ -1892,6 +3234,17 @@
    "status": "verified",
    "note": "global aggregator (country-filtered search)",
    "title": "LinkedIn"
+  },
+  {
+   "region": "Asia",
+   "country": "India",
+   "name": "Apna",
+   "domain": "apna.co",
+   "kind": "national",
+   "http": 200,
+   "status": "verified",
+   "note": "general",
+   "title": "Search Jobs Online | Hire Candidates | Post a Job | apna.co"
   },
   {
    "region": "Asia",
@@ -1914,6 +3267,50 @@
    "status": "verified",
    "note": "internships",
    "title": "Search Internships, Jobs, &amp; Courses | Hire Candidates | Internshala"
+  },
+  {
+   "region": "Asia",
+   "country": "India",
+   "name": "Naukri (India)",
+   "domain": "naukri.com",
+   "kind": "regional",
+   "http": 200,
+   "status": "verified",
+   "note": "India",
+   "title": "Jobs - Recruitment - Job Search - Employment - Job Vacancies - Naukri.com"
+  },
+  {
+   "region": "Asia",
+   "country": "India",
+   "name": "NaukriGulf (India)",
+   "domain": "naukrigulf.com",
+   "kind": "regional",
+   "http": 200,
+   "status": "verified",
+   "note": "Gulf/South Asia",
+   "title": "Naukrigulf"
+  },
+  {
+   "region": "Asia",
+   "country": "India",
+   "name": "Shine (India)",
+   "domain": "shine.com",
+   "kind": "regional",
+   "http": 200,
+   "status": "verified",
+   "note": "India",
+   "title": "Find Jobs in India | Latest Job Vacancies &amp; Hiring"
+  },
+  {
+   "region": "Asia",
+   "country": "India",
+   "name": "TimesJobs (India)",
+   "domain": "timesjobs.com",
+   "kind": "regional",
+   "http": 200,
+   "status": "verified",
+   "note": "India",
+   "title": "Jobs Search | Recruitment | Employment | Job Vacancies | TimesJobs"
   },
   {
    "region": "Asia",
@@ -2006,6 +3403,28 @@
   {
    "region": "Asia",
    "country": "Indonesia",
+   "name": "Karir.com",
+   "domain": "karir.com",
+   "kind": "national",
+   "http": 200,
+   "status": "verified",
+   "note": "general",
+   "title": "Situs Lowongan Kerja Indonesia | Karir.com"
+  },
+  {
+   "region": "Asia",
+   "country": "Indonesia",
+   "name": "Loker.id",
+   "domain": "loker.id",
+   "kind": "national",
+   "http": 200,
+   "status": "verified",
+   "note": "general",
+   "title": "Lowongan Kerja Desember 2026 di Indonesia - Cari Kerja - Loker.id"
+  },
+  {
+   "region": "Asia",
+   "country": "Indonesia",
    "name": "Kalibrr",
    "domain": "kalibrr.com",
    "kind": "regional",
@@ -2060,6 +3479,28 @@
   },
   {
    "region": "Asia",
+   "country": "Iran",
+   "name": "Jobvision",
+   "domain": "jobvision.ir",
+   "kind": "national",
+   "http": 200,
+   "status": "verified",
+   "note": "general",
+   "title": "استخدام - بزرگترین سایت کاریابی ایران (آذر 1405) | جاب‌ویژن"
+  },
+  {
+   "region": "Asia",
+   "country": "Iraq",
+   "name": "Akhtaboot (Iraq)",
+   "domain": "akhtaboot.com",
+   "kind": "regional",
+   "http": 200,
+   "status": "verified",
+   "note": "MENA",
+   "title": "Akhtaboot Jobs"
+  },
+  {
+   "region": "Asia",
    "country": "Iraq",
    "name": "Bayt Iraq",
    "domain": "bayt.com",
@@ -2068,6 +3509,17 @@
    "status": "verified",
    "note": "MENA",
    "title": ""
+  },
+  {
+   "region": "Asia",
+   "country": "Israel",
+   "name": "Jobnet Israel",
+   "domain": "jobnet.co.il",
+   "kind": "national",
+   "http": 403,
+   "status": "bot-blocked",
+   "note": "general",
+   "title": "Document"
   },
   {
    "region": "Asia",
@@ -2116,6 +3568,28 @@
   {
    "region": "Asia",
    "country": "Japan",
+   "name": "Mynavi",
+   "domain": "mynavi.jp",
+   "kind": "national",
+   "http": 200,
+   "status": "verified",
+   "note": "general",
+   "title": "株式会社マイナビ"
+  },
+  {
+   "region": "Asia",
+   "country": "Japan",
+   "name": "Doda (Japan)",
+   "domain": "doda.jp",
+   "kind": "regional",
+   "http": 200,
+   "status": "verified",
+   "note": "Japan",
+   "title": "転職ならdoda(デューダ) 求人､転職情報満載の転職サイト"
+  },
+  {
+   "region": "Asia",
+   "country": "Japan",
    "name": "Indeed (Japan)",
    "domain": "jp.indeed.com",
    "kind": "aggregator",
@@ -2149,6 +3623,28 @@
   {
    "region": "Asia",
    "country": "Jordan",
+   "name": "Jordan Jobs",
+   "domain": "jordanjobs.com",
+   "kind": "national",
+   "http": 200,
+   "status": "verified",
+   "note": "general",
+   "title": "Domain registered | Dynadot"
+  },
+  {
+   "region": "Asia",
+   "country": "Jordan",
+   "name": "Akhtaboot (Jordan)",
+   "domain": "akhtaboot.com",
+   "kind": "regional",
+   "http": 200,
+   "status": "verified",
+   "note": "MENA",
+   "title": "Akhtaboot Jobs"
+  },
+  {
+   "region": "Asia",
+   "country": "Jordan",
    "name": "Bayt Jordan",
    "domain": "bayt.com",
    "kind": "regional",
@@ -2160,6 +3656,50 @@
   {
    "region": "Asia",
    "country": "Kazakhstan",
+   "name": "Job.kz",
+   "domain": "job.kz",
+   "kind": "national",
+   "http": 200,
+   "status": "verified",
+   "note": "general",
+   "title": "TrustExam"
+  },
+  {
+   "region": "Asia",
+   "country": "Kazakhstan",
+   "name": "Rabota.kz",
+   "domain": "rabota.kz",
+   "kind": "national",
+   "http": 200,
+   "status": "verified",
+   "note": "general",
+   "title": "Работа в Казахстане: свежие вакансии и резюме | rabota.kz"
+  },
+  {
+   "region": "Asia",
+   "country": "Kazakhstan",
+   "name": "Enbek (Kazakhstan)",
+   "domain": "enbek.kz",
+   "kind": "government",
+   "http": 200,
+   "status": "verified",
+   "note": "Kazakhstan",
+   "title": "Электрондық еңбек биржасы | Қазақстанда жұмыс"
+  },
+  {
+   "region": "Asia",
+   "country": "Kazakhstan",
+   "name": "hh (Kazakhstan)",
+   "domain": "hh.ru",
+   "kind": "regional",
+   "http": 200,
+   "status": "verified",
+   "note": "CIS",
+   "title": "Работа в Москве, поиск персонала и публикация вакансий - hh.ru"
+  },
+  {
+   "region": "Asia",
+   "country": "Kazakhstan",
    "name": "Jooble (Kazakhstan)",
    "domain": "kz.jooble.org",
    "kind": "aggregator",
@@ -2167,6 +3707,17 @@
    "status": "bot-blocked",
    "note": "global aggregator (country edition)",
    "title": "Just a moment..."
+  },
+  {
+   "region": "Asia",
+   "country": "Kuwait",
+   "name": "Akhtaboot (Kuwait)",
+   "domain": "akhtaboot.com",
+   "kind": "regional",
+   "http": 200,
+   "status": "verified",
+   "note": "MENA",
+   "title": "Akhtaboot Jobs"
   },
   {
    "region": "Asia",
@@ -2189,6 +3740,17 @@
    "status": "verified",
    "note": "Gulf",
    "title": "Jobs in Dubai and Middle East | GulfTalent"
+  },
+  {
+   "region": "Asia",
+   "country": "Kuwait",
+   "name": "NaukriGulf (Kuwait)",
+   "domain": "naukrigulf.com",
+   "kind": "regional",
+   "http": 200,
+   "status": "verified",
+   "note": "Gulf/South Asia",
+   "title": "Naukrigulf"
   },
   {
    "region": "Asia",
@@ -2236,6 +3798,17 @@
   },
   {
    "region": "Asia",
+   "country": "Kyrgyzstan",
+   "name": "hh (Kyrgyzstan)",
+   "domain": "hh.ru",
+   "kind": "regional",
+   "http": 200,
+   "status": "verified",
+   "note": "CIS",
+   "title": "Работа в Москве, поиск персонала и публикация вакансий - hh.ru"
+  },
+  {
+   "region": "Asia",
    "country": "Laos",
    "name": "108Jobs",
    "domain": "108jobs.com",
@@ -2244,6 +3817,17 @@
    "status": "verified",
    "note": "general",
    "title": "108jobs.com"
+  },
+  {
+   "region": "Asia",
+   "country": "Laos",
+   "name": "Lao Jobs",
+   "domain": "laojobs.com",
+   "kind": "national",
+   "http": 200,
+   "status": "verified",
+   "note": "general",
+   "title": ""
   },
   {
    "region": "Asia",
@@ -2259,6 +3843,17 @@
   {
    "region": "Asia",
    "country": "Lebanon",
+   "name": "Akhtaboot (Lebanon)",
+   "domain": "akhtaboot.com",
+   "kind": "regional",
+   "http": 200,
+   "status": "verified",
+   "note": "MENA",
+   "title": "Akhtaboot Jobs"
+  },
+  {
+   "region": "Asia",
+   "country": "Lebanon",
    "name": "Bayt Lebanon",
    "domain": "bayt.com",
    "kind": "regional",
@@ -2266,6 +3861,17 @@
    "status": "verified",
    "note": "MENA",
    "title": ""
+  },
+  {
+   "region": "Asia",
+   "country": "Malaysia",
+   "name": "JobStore",
+   "domain": "jobstore.com",
+   "kind": "national",
+   "http": 403,
+   "status": "bot-blocked",
+   "note": "general",
+   "title": "Just a moment..."
   },
   {
    "region": "Asia",
@@ -2335,6 +3941,17 @@
   },
   {
    "region": "Asia",
+   "country": "Maldives",
+   "name": "Maldives Jobs",
+   "domain": "maldivesjobs.com",
+   "kind": "national",
+   "http": 200,
+   "status": "verified",
+   "note": "general",
+   "title": "Maldives Jobs: Find Your Next Role in the Maldives"
+  },
+  {
+   "region": "Asia",
    "country": "Mongolia",
    "name": "LinkedIn Jobs (Mongolia)",
    "domain": "linkedin.com",
@@ -2369,6 +3986,39 @@
   {
    "region": "Asia",
    "country": "Nepal",
+   "name": "Kumari Job",
+   "domain": "kumarijob.com",
+   "kind": "national",
+   "http": 200,
+   "status": "verified",
+   "note": "general",
+   "title": "Jobs in Nepal: Latest Vacancies & Openings | Kumari Job"
+  },
+  {
+   "region": "Asia",
+   "country": "Nepal",
+   "name": "JobsNepal (Nepal)",
+   "domain": "jobsnepal.com",
+   "kind": "regional",
+   "http": 200,
+   "status": "verified",
+   "note": "Nepal",
+   "title": "Search Job - Find Jobs, Vacancy in Nepal | JobsNepal"
+  },
+  {
+   "region": "Asia",
+   "country": "Nepal",
+   "name": "MeroJob (Nepal)",
+   "domain": "merojob.com",
+   "kind": "regional",
+   "http": 200,
+   "status": "verified",
+   "note": "Nepal",
+   "title": "Jobs in Nepal | Job Vacancies in Nepal | merojob.com"
+  },
+  {
+   "region": "Asia",
+   "country": "Nepal",
    "name": "LinkedIn Jobs (Nepal)",
    "domain": "linkedin.com",
    "kind": "aggregator",
@@ -2387,6 +4037,17 @@
    "status": "verified",
    "note": "global aggregator (country-filtered search)",
    "title": "LinkedIn"
+  },
+  {
+   "region": "Asia",
+   "country": "Oman",
+   "name": "Akhtaboot Oman",
+   "domain": "akhtaboot.com",
+   "kind": "regional",
+   "http": 200,
+   "status": "verified",
+   "note": "MENA",
+   "title": "Akhtaboot Jobs"
   },
   {
    "region": "Asia",
@@ -2413,6 +4074,17 @@
   {
    "region": "Asia",
    "country": "Oman",
+   "name": "NaukriGulf (Oman)",
+   "domain": "naukrigulf.com",
+   "kind": "regional",
+   "http": 200,
+   "status": "verified",
+   "note": "Gulf/South Asia",
+   "title": "Naukrigulf"
+  },
+  {
+   "region": "Asia",
+   "country": "Oman",
    "name": "Careerjet (Oman)",
    "domain": "careerjet.com.om",
    "kind": "aggregator",
@@ -2435,6 +4107,28 @@
   {
    "region": "Asia",
    "country": "Pakistan",
+   "name": "Jobz.pk",
+   "domain": "jobz.pk",
+   "kind": "national",
+   "http": 403,
+   "status": "bot-blocked",
+   "note": "general",
+   "title": "Just a moment..."
+  },
+  {
+   "region": "Asia",
+   "country": "Pakistan",
+   "name": "Mustakbil (Pakistan)",
+   "domain": "mustakbil.com",
+   "kind": "regional",
+   "http": 200,
+   "status": "verified",
+   "note": "Pakistan",
+   "title": "Find Jobs in Pakistan | Best Jobs Site in Pakistan"
+  },
+  {
+   "region": "Asia",
+   "country": "Pakistan",
    "name": "NaukriGulf",
    "domain": "naukrigulf.com",
    "kind": "regional",
@@ -2442,6 +4136,17 @@
    "status": "verified",
    "note": "Gulf",
    "title": "Naukrigulf"
+  },
+  {
+   "region": "Asia",
+   "country": "Pakistan",
+   "name": "Rozee (Pakistan)",
+   "domain": "rozee.pk",
+   "kind": "regional",
+   "http": 200,
+   "status": "verified",
+   "note": "Pakistan",
+   "title": "Jobs in Pakistan - ROZEE.PK"
   },
   {
    "region": "Asia",
@@ -2479,6 +4184,17 @@
   {
    "region": "Asia",
    "country": "Palestine",
+   "name": "Akhtaboot (Palestine)",
+   "domain": "akhtaboot.com",
+   "kind": "regional",
+   "http": 200,
+   "status": "verified",
+   "note": "MENA",
+   "title": "Akhtaboot Jobs"
+  },
+  {
+   "region": "Asia",
+   "country": "Palestine",
    "name": "Bayt",
    "domain": "bayt.com",
    "kind": "regional",
@@ -2486,6 +4202,50 @@
    "status": "verified",
    "note": "MENA",
    "title": ""
+  },
+  {
+   "region": "Asia",
+   "country": "Palestine",
+   "name": "Jobs.ps (Palestine)",
+   "domain": "jobs.ps",
+   "kind": "regional",
+   "http": 403,
+   "status": "bot-blocked",
+   "note": "Palestine",
+   "title": "Just a moment..."
+  },
+  {
+   "region": "Asia",
+   "country": "Philippines",
+   "name": "Jobsmatic",
+   "domain": "jobsmatic.com",
+   "kind": "national",
+   "http": 200,
+   "status": "verified",
+   "note": "general",
+   "title": "Start Your Business with JobsMatic.com | Deltio - Find Your Perfect Premium Domain Today"
+  },
+  {
+   "region": "Asia",
+   "country": "Philippines",
+   "name": "WorkAbroad",
+   "domain": "workabroad.ph",
+   "kind": "national",
+   "http": 200,
+   "status": "verified",
+   "note": "overseas",
+   "title": "WorkAbroad.ph - Leading overseas job platform in the Philippines"
+  },
+  {
+   "region": "Asia",
+   "country": "Philippines",
+   "name": "NaukriGulf (Philippines)",
+   "domain": "naukrigulf.com",
+   "kind": "regional",
+   "http": 200,
+   "status": "verified",
+   "note": "Gulf/South Asia",
+   "title": "Naukrigulf"
   },
   {
    "region": "Asia",
@@ -2545,6 +4305,17 @@
   {
    "region": "Asia",
    "country": "Qatar",
+   "name": "Akhtaboot (Qatar)",
+   "domain": "akhtaboot.com",
+   "kind": "regional",
+   "http": 200,
+   "status": "verified",
+   "note": "MENA",
+   "title": "Akhtaboot Jobs"
+  },
+  {
+   "region": "Asia",
+   "country": "Qatar",
    "name": "Bayt Qatar",
    "domain": "bayt.com",
    "kind": "regional",
@@ -2563,6 +4334,28 @@
    "status": "verified",
    "note": "Gulf",
    "title": "Jobs in Dubai and Middle East | GulfTalent"
+  },
+  {
+   "region": "Asia",
+   "country": "Qatar",
+   "name": "NaukriGulf (Qatar)",
+   "domain": "naukrigulf.com",
+   "kind": "regional",
+   "http": 200,
+   "status": "verified",
+   "note": "Gulf/South Asia",
+   "title": "Naukrigulf"
+  },
+  {
+   "region": "Asia",
+   "country": "Qatar",
+   "name": "Qatar Living Jobs (Qatar)",
+   "domain": "qatarliving.com",
+   "kind": "regional",
+   "http": 200,
+   "status": "verified",
+   "note": "Qatar",
+   "title": ""
   },
   {
    "region": "Asia",
@@ -2596,6 +4389,28 @@
    "status": "bot-blocked",
    "note": "global aggregator (country edition)",
    "title": "Just a moment..."
+  },
+  {
+   "region": "Asia",
+   "country": "Saudi Arabia",
+   "name": "Saudi Jobs",
+   "domain": "saudijobs.com",
+   "kind": "national",
+   "http": 200,
+   "status": "verified",
+   "note": "general",
+   "title": "Welcome to Saudijobs.com"
+  },
+  {
+   "region": "Asia",
+   "country": "Saudi Arabia",
+   "name": "Akhtaboot (Saudi Arabia)",
+   "domain": "akhtaboot.com",
+   "kind": "regional",
+   "http": 200,
+   "status": "verified",
+   "note": "MENA",
+   "title": "Akhtaboot Jobs"
   },
   {
    "region": "Asia",
@@ -2661,6 +4476,17 @@
    "http": 403,
    "status": "bot-blocked",
    "note": "global aggregator (country edition)",
+   "title": "Just a moment..."
+  },
+  {
+   "region": "Asia",
+   "country": "Singapore",
+   "name": "FastJobs",
+   "domain": "fastjobs.sg",
+   "kind": "national",
+   "http": 403,
+   "status": "bot-blocked",
+   "note": "general",
    "title": "Just a moment..."
   },
   {
@@ -2754,6 +4580,50 @@
   {
    "region": "Asia",
    "country": "South Korea",
+   "name": "Incruit",
+   "domain": "incruit.com",
+   "kind": "national",
+   "http": 200,
+   "status": "verified",
+   "note": "general",
+   "title": "��ũ��Ʈ - �ǽð� ������� ����Ʈ"
+  },
+  {
+   "region": "Asia",
+   "country": "South Korea",
+   "name": "JobKorea (South Korea)",
+   "domain": "jobkorea.co.kr",
+   "kind": "regional",
+   "http": 200,
+   "status": "verified",
+   "note": "South Korea",
+   "title": "잡코리아 | 대한민국 대표 구인구직, 취업 정보 &amp; 채용 플랫폼"
+  },
+  {
+   "region": "Asia",
+   "country": "South Korea",
+   "name": "Saramin (South Korea)",
+   "domain": "saramin.co.kr",
+   "kind": "regional",
+   "http": 200,
+   "status": "verified",
+   "note": "South Korea",
+   "title": "나에게 딱 맞는 커리어만 매치, 사람인! | 취업, 채용, 커리어 매칭 플랫폼"
+  },
+  {
+   "region": "Asia",
+   "country": "South Korea",
+   "name": "Wanted (South Korea)",
+   "domain": "wanted.co.kr",
+   "kind": "regional",
+   "http": 200,
+   "status": "verified",
+   "note": "South Korea",
+   "title": "원티드 - 일하는 사람들의 모든 가능성"
+  },
+  {
+   "region": "Asia",
+   "country": "South Korea",
    "name": "Careerjet (South Korea)",
    "domain": "careerjet.co.kr",
    "kind": "aggregator",
@@ -2798,6 +4668,50 @@
   {
    "region": "Asia",
    "country": "Sri Lanka",
+   "name": "Jobseeker.lk",
+   "domain": "jobseeker.lk",
+   "kind": "national",
+   "http": 200,
+   "status": "verified",
+   "note": "general",
+   "title": "Security Check Required"
+  },
+  {
+   "region": "Asia",
+   "country": "Sri Lanka",
+   "name": "Ikman (Sri Lanka)",
+   "domain": "ikman.lk",
+   "kind": "regional",
+   "http": 200,
+   "status": "verified",
+   "note": "Sri Lanka",
+   "title": "ikman - Electronics, Cars, Property and Jobs in Sri Lanka"
+  },
+  {
+   "region": "Asia",
+   "country": "Sri Lanka",
+   "name": "NaukriGulf (Sri Lanka)",
+   "domain": "naukrigulf.com",
+   "kind": "regional",
+   "http": 200,
+   "status": "verified",
+   "note": "Gulf/South Asia",
+   "title": "Naukrigulf"
+  },
+  {
+   "region": "Asia",
+   "country": "Sri Lanka",
+   "name": "TopJobs (Sri Lanka)",
+   "domain": "topjobs.lk",
+   "kind": "regional",
+   "http": 200,
+   "status": "verified",
+   "note": "Sri Lanka",
+   "title": "topjobs - Sri Lanka Job Network - jobs/vacancies, careers and employment"
+  },
+  {
+   "region": "Asia",
+   "country": "Sri Lanka",
    "name": "LinkedIn Jobs (Sri Lanka)",
    "domain": "linkedin.com",
    "kind": "aggregator",
@@ -2805,6 +4719,28 @@
    "status": "verified",
    "note": "global aggregator (country-filtered search)",
    "title": "LinkedIn"
+  },
+  {
+   "region": "Asia",
+   "country": "Syria",
+   "name": "Syria Jobs",
+   "domain": "syriajobs.com",
+   "kind": "national",
+   "http": 200,
+   "status": "verified",
+   "note": "general",
+   "title": "syriajobs.com"
+  },
+  {
+   "region": "Asia",
+   "country": "Syria",
+   "name": "Akhtaboot (Syria)",
+   "domain": "akhtaboot.com",
+   "kind": "regional",
+   "http": 200,
+   "status": "verified",
+   "note": "MENA",
+   "title": "Akhtaboot Jobs"
   },
   {
    "region": "Asia",
@@ -2827,6 +4763,39 @@
    "status": "verified",
    "note": "general",
    "title": "yes123求職網-人力銀行找工作、找人才，媒合快又有效率"
+  },
+  {
+   "region": "Asia",
+   "country": "Taiwan",
+   "name": "104 Job Bank (Taiwan)",
+   "domain": "104.com.tw",
+   "kind": "regional",
+   "http": 200,
+   "status": "verified",
+   "note": "Taiwan",
+   "title": "104人力銀行－不只找工作、幫你找方向的求職徵才平台"
+  },
+  {
+   "region": "Asia",
+   "country": "Taiwan",
+   "name": "1111 Job Bank (Taiwan)",
+   "domain": "1111.com.tw",
+   "kind": "regional",
+   "http": 200,
+   "status": "verified",
+   "note": "Taiwan",
+   "title": "1111人力銀行-找工作、找人才，最用心服務的求職徵才網站！"
+  },
+  {
+   "region": "Asia",
+   "country": "Taiwan",
+   "name": "518 Job Bank (Taiwan)",
+   "domain": "518.com.tw",
+   "kind": "regional",
+   "http": 200,
+   "status": "verified",
+   "note": "Taiwan",
+   "title": "518熊班 – 找工作和技能交換，打造更全面的求職服務 (原518人力銀行)"
   },
   {
    "region": "Asia",
@@ -2886,6 +4855,50 @@
   {
    "region": "Asia",
    "country": "Thailand",
+   "name": "JobTopGun",
+   "domain": "jobtopgun.com",
+   "kind": "national",
+   "http": 200,
+   "status": "verified",
+   "note": "general",
+   "title": "หางาน สมัครงาน บริษัทชั้นนำ | ดูรีวิวก่อนสมัคร | JOBTOPGUN"
+  },
+  {
+   "region": "Asia",
+   "country": "Thailand",
+   "name": "WorkVenture",
+   "domain": "workventure.com",
+   "kind": "national",
+   "http": 200,
+   "status": "verified",
+   "note": "general",
+   "title": ""
+  },
+  {
+   "region": "Asia",
+   "country": "Thailand",
+   "name": "JobBKK (Thailand)",
+   "domain": "jobbkk.com",
+   "kind": "regional",
+   "http": 200,
+   "status": "verified",
+   "note": "Thailand",
+   "title": "หางาน สมัครงานทุกสายอาชีพ อัปเดตงานใหม่จากบริษัทชั้นนำทุกวัน"
+  },
+  {
+   "region": "Asia",
+   "country": "Thailand",
+   "name": "JobThai (Thailand)",
+   "domain": "jobthai.com",
+   "kind": "regional",
+   "http": 200,
+   "status": "verified",
+   "note": "Thailand",
+   "title": "JobThai - งาน หางาน สมัครงาน อัปเดตงานคุณภาพทุกวันจากบริษัทชั้นนำทั่วไทยและต่างประเทศ"
+  },
+  {
+   "region": "Asia",
+   "country": "Thailand",
    "name": "Careerjet (Thailand)",
    "domain": "careerjet.co.th",
    "kind": "aggregator",
@@ -2915,6 +4928,17 @@
    "status": "bot-blocked",
    "note": "global aggregator (country edition)",
    "title": "Just a moment..."
+  },
+  {
+   "region": "Asia",
+   "country": "Timor-Leste",
+   "name": "Jobs.tl",
+   "domain": "jobs.tl",
+   "kind": "national",
+   "http": 403,
+   "status": "bot-blocked",
+   "note": "general",
+   "title": "Checking your browser before accessing. Just a moment..."
   },
   {
    "region": "Asia",
@@ -2959,6 +4983,28 @@
    "status": "verified",
    "note": "general",
    "title": "İş İlanları & Kariyer Fırsatları Secretcv.com’da!"
+  },
+  {
+   "region": "Asia",
+   "country": "Türkiye",
+   "name": "Yenibiris",
+   "domain": "yenibiris.com",
+   "kind": "national",
+   "http": 403,
+   "status": "bot-blocked",
+   "note": "general",
+   "title": "Just a moment..."
+  },
+  {
+   "region": "Asia",
+   "country": "Türkiye",
+   "name": "İŞKUR",
+   "domain": "iskur.gov.tr",
+   "kind": "government",
+   "http": 200,
+   "status": "verified",
+   "note": "public service",
+   "title": "Ana Sayfa - Türkiye İş Kurumu (İŞKUR)"
   },
   {
    "region": "Asia",
@@ -3018,6 +5064,17 @@
   {
    "region": "Asia",
    "country": "United Arab Emirates",
+   "name": "Akhtaboot UAE",
+   "domain": "akhtaboot.com",
+   "kind": "regional",
+   "http": 200,
+   "status": "verified",
+   "note": "MENA",
+   "title": "Akhtaboot Jobs"
+  },
+  {
+   "region": "Asia",
+   "country": "United Arab Emirates",
    "name": "Bayt UAE",
    "domain": "bayt.com",
    "kind": "regional",
@@ -3025,6 +5082,17 @@
    "status": "verified",
    "note": "MENA",
    "title": ""
+  },
+  {
+   "region": "Asia",
+   "country": "United Arab Emirates",
+   "name": "Dubizzle Jobs (United Arab Emirates)",
+   "domain": "dubizzle.com",
+   "kind": "regional",
+   "http": 200,
+   "status": "verified",
+   "note": "UAE",
+   "title": "Pardon Our Interruption"
   },
   {
    "region": "Asia",
@@ -3106,6 +5174,28 @@
   {
    "region": "Asia",
    "country": "Uzbekistan",
+   "name": "hh (Uzbekistan)",
+   "domain": "hh.ru",
+   "kind": "regional",
+   "http": 200,
+   "status": "verified",
+   "note": "CIS",
+   "title": "Работа в Москве, поиск персонала и публикация вакансий - hh.ru"
+  },
+  {
+   "region": "Asia",
+   "country": "Uzbekistan",
+   "name": "OLX (Uzbekistan)",
+   "domain": "olx.uz",
+   "kind": "regional",
+   "http": 200,
+   "status": "verified",
+   "note": "Uzbekistan",
+   "title": "Доска объявлений OLX.uz, ранее Torg: сайт объявлений в Узбекистане - купля/продажа бу товаров на OLX.uz"
+  },
+  {
+   "region": "Asia",
+   "country": "Uzbekistan",
    "name": "Jooble (Uzbekistan)",
    "domain": "uz.jooble.org",
    "kind": "aggregator",
@@ -3113,6 +5203,61 @@
    "status": "bot-blocked",
    "note": "global aggregator (country edition)",
    "title": "Just a moment..."
+  },
+  {
+   "region": "Asia",
+   "country": "Vietnam",
+   "name": "TimViecNhanh",
+   "domain": "timviecnhanh.com",
+   "kind": "national",
+   "http": 403,
+   "status": "bot-blocked",
+   "note": "general",
+   "title": "Attention Required! | Cloudflare"
+  },
+  {
+   "region": "Asia",
+   "country": "Vietnam",
+   "name": "ViecLam24h",
+   "domain": "vieclam24h.vn",
+   "kind": "national",
+   "http": 200,
+   "status": "verified",
+   "note": "general",
+   "title": "Tìm việc làm nhanh, tuyển dụng hiệu quả tại Việc Làm 24h"
+  },
+  {
+   "region": "Asia",
+   "country": "Vietnam",
+   "name": "CareerViet (Vietnam)",
+   "domain": "careerviet.vn",
+   "kind": "regional",
+   "http": 200,
+   "status": "verified",
+   "note": "Vietnam",
+   "title": "Tìm việc làm và tuyển dụng hiệu quả nhất tại CareerViet.vn"
+  },
+  {
+   "region": "Asia",
+   "country": "Vietnam",
+   "name": "TopCV (Vietnam)",
+   "domain": "topcv.vn",
+   "kind": "regional",
+   "http": 200,
+   "status": "verified",
+   "note": "Vietnam",
+   "title": "TopCV - CV xịn việc làm chất - Tạo CV & Tìm việc miễn phí"
+  },
+  {
+   "region": "Asia",
+   "country": "Vietnam",
+   "name": "VietnamWorks (Vietnam)",
+   "domain": "vietnamworks.com",
+   "kind": "regional",
+   "http": 200,
+   "status": "verified",
+   "note": "Vietnam",
+   "title": "Nền tảng Việc làm chất lượng &amp; Tuyển dụng hiệu quả, nhanh chóng - VietnamWorks"
   },
   {
    "region": "Asia",
@@ -3178,6 +5323,50 @@
    "http": 403,
    "status": "bot-blocked",
    "note": "general",
+   "title": "Access Denied"
+  },
+  {
+   "region": "Europe",
+   "country": "Austria",
+   "name": "Willhaben Jobs",
+   "domain": "willhaben.at",
+   "kind": "national",
+   "http": 200,
+   "status": "verified",
+   "note": "classifieds",
+   "title": "Kostenlose Kleinanzeigen, Immobilien, Gebrauchtwagen, Jobs - willhaben"
+  },
+  {
+   "region": "Europe",
+   "country": "Austria",
+   "name": "AMS (Austria)",
+   "domain": "ams.at",
+   "kind": "government",
+   "http": 200,
+   "status": "verified",
+   "note": "Austria",
+   "title": "Service für Arbeitsuchende » online informieren | AMS"
+  },
+  {
+   "region": "Europe",
+   "country": "Austria",
+   "name": "Karriere.at (Austria)",
+   "domain": "karriere.at",
+   "kind": "regional",
+   "http": 200,
+   "status": "verified",
+   "note": "Austria",
+   "title": "karriere.at: Jobs - Jobsuche - Jobbörse - Stellenangebote"
+  },
+  {
+   "region": "Europe",
+   "country": "Austria",
+   "name": "StepStone (Austria)",
+   "domain": "stepstone.de",
+   "kind": "regional",
+   "http": 403,
+   "status": "bot-blocked",
+   "note": "Europe",
    "title": "Access Denied"
   },
   {
@@ -3259,6 +5448,39 @@
   },
   {
    "region": "Europe",
+   "country": "Belarus",
+   "name": "Praca.by",
+   "domain": "praca.by",
+   "kind": "national",
+   "http": 200,
+   "status": "verified",
+   "note": "general",
+   "title": "Работа в Беларуси | Поиск свежих вакансий"
+  },
+  {
+   "region": "Europe",
+   "country": "Belarus",
+   "name": "hh (Belarus)",
+   "domain": "hh.ru",
+   "kind": "regional",
+   "http": 200,
+   "status": "verified",
+   "note": "CIS",
+   "title": "Работа в Москве, поиск персонала и публикация вакансий - hh.ru"
+  },
+  {
+   "region": "Europe",
+   "country": "Belarus",
+   "name": "Rabota.by (Belarus)",
+   "domain": "rabota.by",
+   "kind": "regional",
+   "http": 200,
+   "status": "verified",
+   "note": "Belarus",
+   "title": "Работа в Минске, свежие вакансии - rabota.by"
+  },
+  {
+   "region": "Europe",
    "country": "Belgium",
    "name": "StepStone Belgium",
    "domain": "stepstone.be",
@@ -3266,6 +5488,28 @@
    "http": 403,
    "status": "bot-blocked",
    "note": "general",
+   "title": "Access Denied"
+  },
+  {
+   "region": "Europe",
+   "country": "Belgium",
+   "name": "Jobat (Belgium)",
+   "domain": "jobat.be",
+   "kind": "regional",
+   "http": 200,
+   "status": "verified",
+   "note": "Belgium",
+   "title": "Vacatures zoeken – Offres d’emploi – Find jobs | Jobat.be"
+  },
+  {
+   "region": "Europe",
+   "country": "Belgium",
+   "name": "StepStone (Belgium)",
+   "domain": "stepstone.de",
+   "kind": "regional",
+   "http": 403,
+   "status": "bot-blocked",
+   "note": "Europe",
    "title": "Access Denied"
   },
   {
@@ -3369,6 +5613,39 @@
   },
   {
    "region": "Europe",
+   "country": "Bosnia and Herzegovina",
+   "name": "MojPosao.ba (Bosnia and Herzegovina)",
+   "domain": "mojposao.ba",
+   "kind": "regional",
+   "http": 200,
+   "status": "verified",
+   "note": "Bosnia",
+   "title": "MojPosao.ba - Posao i savjeti za razvoj karijere"
+  },
+  {
+   "region": "Europe",
+   "country": "Bosnia and Herzegovina",
+   "name": "Posao.ba (Bosnia and Herzegovina)",
+   "domain": "posao.ba",
+   "kind": "regional",
+   "http": 200,
+   "status": "verified",
+   "note": "Bosnia",
+   "title": "SERDA.BA - Sarajevska regionalna razvojna agencija"
+  },
+  {
+   "region": "Europe",
+   "country": "Bulgaria",
+   "name": "Rabota.bg",
+   "domain": "rabota.bg",
+   "kind": "national",
+   "http": 200,
+   "status": "verified",
+   "note": "general",
+   "title": "Работа.БГ – Обяви за Работа в България и Чужбина в Rabota.bg"
+  },
+  {
+   "region": "Europe",
    "country": "Bulgaria",
    "name": "Careerjet (Bulgaria)",
    "domain": "careerjet.bg",
@@ -3413,6 +5690,17 @@
   },
   {
    "region": "Europe",
+   "country": "Croatia",
+   "name": "Posao.hr (Croatia)",
+   "domain": "posao.hr",
+   "kind": "regional",
+   "http": 200,
+   "status": "verified",
+   "note": "Croatia",
+   "title": "posao.hr - The fastest way to work in Croatia!"
+  },
+  {
+   "region": "Europe",
    "country": "Cyprus",
    "name": "CyprusJobs",
    "domain": "cyprusjobs.com",
@@ -3421,6 +5709,28 @@
    "status": "verified",
    "note": "general",
    "title": "Jobs in Cyprus - Cyprus Jobs"
+  },
+  {
+   "region": "Europe",
+   "country": "Czech Republic",
+   "name": "Kariera.cz",
+   "domain": "kariera.cz",
+   "kind": "national",
+   "http": 200,
+   "status": "verified",
+   "note": "general",
+   "title": "KARIERA.CZ | Práce, brigády"
+  },
+  {
+   "region": "Europe",
+   "country": "Czech Republic",
+   "name": "Profesia (Czech Republic)",
+   "domain": "profesia.sk",
+   "kind": "regional",
+   "http": 403,
+   "status": "bot-blocked",
+   "note": "Czechia/Slovakia",
+   "title": "ERROR: The request could not be satisfied"
   },
   {
    "region": "Europe",
@@ -3465,6 +5775,50 @@
    "status": "bot-blocked",
    "note": "global aggregator (country edition)",
    "title": "Just a moment..."
+  },
+  {
+   "region": "Europe",
+   "country": "Denmark",
+   "name": "Jobbank.dk",
+   "domain": "jobbank.dk",
+   "kind": "national",
+   "http": 403,
+   "status": "bot-blocked",
+   "note": "general",
+   "title": "Just a moment..."
+  },
+  {
+   "region": "Europe",
+   "country": "Denmark",
+   "name": "Jobnet (Denmark)",
+   "domain": "jobnet.dk",
+   "kind": "government",
+   "http": 200,
+   "status": "verified",
+   "note": "Denmark",
+   "title": "Jobnet"
+  },
+  {
+   "region": "Europe",
+   "country": "Denmark",
+   "name": "Jobindex (Denmark)",
+   "domain": "jobindex.dk",
+   "kind": "regional",
+   "http": 200,
+   "status": "verified",
+   "note": "Denmark",
+   "title": "Alle job samlet ét sted – søg nyt job her | Jobindex"
+  },
+  {
+   "region": "Europe",
+   "country": "Denmark",
+   "name": "StepStone (Denmark)",
+   "domain": "stepstone.de",
+   "kind": "regional",
+   "http": 403,
+   "status": "bot-blocked",
+   "note": "Europe",
+   "title": "Access Denied"
   },
   {
    "region": "Europe",
@@ -3535,6 +5889,17 @@
   {
    "region": "Europe",
    "country": "Estonia",
+   "name": "Job.ee",
+   "domain": "job.ee",
+   "kind": "national",
+   "http": 200,
+   "status": "verified",
+   "note": "general",
+   "title": "Page Not Found"
+  },
+  {
+   "region": "Europe",
+   "country": "Estonia",
    "name": "LinkedIn Jobs (Estonia)",
    "domain": "linkedin.com",
    "kind": "aggregator",
@@ -3542,6 +5907,28 @@
    "status": "verified",
    "note": "global aggregator (country-filtered search)",
    "title": "LinkedIn"
+  },
+  {
+   "region": "Europe",
+   "country": "Finland",
+   "name": "Duunitori (Finland)",
+   "domain": "duunitori.fi",
+   "kind": "regional",
+   "http": 403,
+   "status": "bot-blocked",
+   "note": "Finland",
+   "title": "Just a moment..."
+  },
+  {
+   "region": "Europe",
+   "country": "Finland",
+   "name": "StepStone (Finland)",
+   "domain": "stepstone.de",
+   "kind": "regional",
+   "http": 403,
+   "status": "bot-blocked",
+   "note": "Europe",
+   "title": "Access Denied"
   },
   {
    "region": "Europe",
@@ -3623,6 +6010,28 @@
   {
    "region": "Europe",
    "country": "France",
+   "name": "Cadremploi",
+   "domain": "cadremploi.fr",
+   "kind": "national",
+   "http": 200,
+   "status": "verified",
+   "note": "executives",
+   "title": "Cadremploi : Offres d’Emploi cadres, CV, Conseils, Actualité | Partout en France"
+  },
+  {
+   "region": "Europe",
+   "country": "France",
+   "name": "HelloWork",
+   "domain": "hellowork.com",
+   "kind": "national",
+   "http": 200,
+   "status": "verified",
+   "note": "general",
+   "title": "Hellowork | Offres Emploi, Alerte mail, CV et Recrutement en France"
+  },
+  {
+   "region": "Europe",
+   "country": "France",
    "name": "Welcome to the Jungle",
    "domain": "welcometothejungle.com",
    "kind": "national",
@@ -3630,6 +6039,17 @@
    "status": "verified",
    "note": "tech/startups",
    "title": "Welcome to the Jungle — Work with the company you belong to"
+  },
+  {
+   "region": "Europe",
+   "country": "France",
+   "name": "StepStone (France)",
+   "domain": "stepstone.de",
+   "kind": "regional",
+   "http": 403,
+   "status": "bot-blocked",
+   "note": "Europe",
+   "title": "Access Denied"
   },
   {
    "region": "Europe",
@@ -3722,6 +6142,17 @@
   {
    "region": "Europe",
    "country": "Germany",
+   "name": "Jobware",
+   "domain": "jobware.de",
+   "kind": "national",
+   "http": 200,
+   "status": "verified",
+   "note": "general",
+   "title": "Jobs &amp; Stellenangebote - Jobware, da hab&#39; ich den Job her!"
+  },
+  {
+   "region": "Europe",
+   "country": "Germany",
    "name": "XING Jobs",
    "domain": "xing.com",
    "kind": "national",
@@ -3729,6 +6160,17 @@
    "status": "verified",
    "note": "professional",
    "title": "Find the right job for you. Or get found!"
+  },
+  {
+   "region": "Europe",
+   "country": "Germany",
+   "name": "StepStone (Germany)",
+   "domain": "stepstone.de",
+   "kind": "regional",
+   "http": 403,
+   "status": "bot-blocked",
+   "note": "Europe",
+   "title": "Access Denied"
   },
   {
    "region": "Europe",
@@ -3810,6 +6252,28 @@
   {
    "region": "Europe",
    "country": "Greece",
+   "name": "Career.gr",
+   "domain": "career.gr",
+   "kind": "national",
+   "http": 200,
+   "status": "verified",
+   "note": "general",
+   "title": "career.gr"
+  },
+  {
+   "region": "Europe",
+   "country": "Greece",
+   "name": "JobSearch.gr",
+   "domain": "jobsearch.gr",
+   "kind": "national",
+   "http": 200,
+   "status": "verified",
+   "note": "general",
+   "title": "Υπό κατασκευή | Papaki"
+  },
+  {
+   "region": "Europe",
+   "country": "Greece",
    "name": "Careerjet (Greece)",
    "domain": "careerjet.gr",
    "kind": "aggregator",
@@ -3839,6 +6303,17 @@
    "status": "bot-blocked",
    "note": "global aggregator (country edition)",
    "title": "Just a moment..."
+  },
+  {
+   "region": "Europe",
+   "country": "Hungary",
+   "name": "CVonline",
+   "domain": "cvonline.hu",
+   "kind": "national",
+   "http": 200,
+   "status": "verified",
+   "note": "general",
+   "title": "Bot Check"
   },
   {
    "region": "Europe",
@@ -3887,6 +6362,17 @@
   {
    "region": "Europe",
    "country": "Iceland",
+   "name": "Job.is",
+   "domain": "job.is",
+   "kind": "national",
+   "http": 429,
+   "status": "bot-blocked",
+   "note": "general",
+   "title": "Vercel Security Checkpoint"
+  },
+  {
+   "region": "Europe",
+   "country": "Iceland",
    "name": "LinkedIn Jobs (Iceland)",
    "domain": "linkedin.com",
    "kind": "aggregator",
@@ -3894,6 +6380,28 @@
    "status": "verified",
    "note": "global aggregator (country-filtered search)",
    "title": "LinkedIn"
+  },
+  {
+   "region": "Europe",
+   "country": "Ireland",
+   "name": "JobsIreland",
+   "domain": "jobsireland.ie",
+   "kind": "government",
+   "http": 200,
+   "status": "verified",
+   "note": "public service",
+   "title": ""
+  },
+  {
+   "region": "Europe",
+   "country": "Ireland",
+   "name": "IrishJobs (Ireland)",
+   "domain": "irishjobs.ie",
+   "kind": "regional",
+   "http": 403,
+   "status": "bot-blocked",
+   "note": "Ireland",
+   "title": "Access Denied"
   },
   {
    "region": "Europe",
@@ -3949,6 +6457,17 @@
    "status": "bot-blocked",
    "note": "global aggregator (country edition)",
    "title": "Just a moment..."
+  },
+  {
+   "region": "Europe",
+   "country": "Italy",
+   "name": "StepStone (Italy)",
+   "domain": "stepstone.de",
+   "kind": "regional",
+   "http": 403,
+   "status": "bot-blocked",
+   "note": "Europe",
+   "title": "Access Denied"
   },
   {
    "region": "Europe",
@@ -4029,6 +6548,39 @@
   },
   {
    "region": "Europe",
+   "country": "Kosovo",
+   "name": "KosovaJob (Kosovo)",
+   "domain": "kosovajob.com",
+   "kind": "regional",
+   "http": 200,
+   "status": "verified",
+   "note": "Kosovo",
+   "title": "Kerko Pune: Oferta dhe Vende Pune &bull; KosovaJob"
+  },
+  {
+   "region": "Europe",
+   "country": "Latvia",
+   "name": "CV.lv (Latvia)",
+   "domain": "cv.lv",
+   "kind": "regional",
+   "http": 403,
+   "status": "bot-blocked",
+   "note": "Latvia",
+   "title": "ERROR: The request could not be satisfied"
+  },
+  {
+   "region": "Europe",
+   "country": "Latvia",
+   "name": "CVmarket (Latvia)",
+   "domain": "cvmarket.lv",
+   "kind": "regional",
+   "http": 403,
+   "status": "bot-blocked",
+   "note": "Baltics",
+   "title": "Service Unavailable"
+  },
+  {
+   "region": "Europe",
    "country": "Latvia",
    "name": "LinkedIn Jobs (Latvia)",
    "domain": "linkedin.com",
@@ -4037,6 +6589,17 @@
    "status": "verified",
    "note": "global aggregator (country-filtered search)",
    "title": "LinkedIn"
+  },
+  {
+   "region": "Europe",
+   "country": "Liechtenstein",
+   "name": "Stellen.li",
+   "domain": "stellen.li",
+   "kind": "national",
+   "http": 200,
+   "status": "verified",
+   "note": "general",
+   "title": "Job search on jobs.ch, the leading online job portal on the Swiss market"
   },
   {
    "region": "Europe",
@@ -4052,6 +6615,17 @@
   {
    "region": "Europe",
    "country": "Lithuania",
+   "name": "Darbo.lt",
+   "domain": "darbo.lt",
+   "kind": "national",
+   "http": 200,
+   "status": "verified",
+   "note": "general",
+   "title": "Nemokami darbo skelbimai"
+  },
+  {
+   "region": "Europe",
+   "country": "Lithuania",
    "name": "UZT",
    "domain": "uzt.lt",
    "kind": "government",
@@ -4059,6 +6633,61 @@
    "status": "bot-blocked",
    "note": "public service",
    "title": "Just a moment..."
+  },
+  {
+   "region": "Europe",
+   "country": "Lithuania",
+   "name": "CVbankas (Lithuania)",
+   "domain": "cvbankas.lt",
+   "kind": "regional",
+   "http": 200,
+   "status": "verified",
+   "note": "Lithuania",
+   "title": "Šiandienos darbo skelbimai | CVbankas.lt"
+  },
+  {
+   "region": "Europe",
+   "country": "Lithuania",
+   "name": "CVmarket (Lithuania)",
+   "domain": "cvmarket.lv",
+   "kind": "regional",
+   "http": 403,
+   "status": "bot-blocked",
+   "note": "Baltics",
+   "title": "Service Unavailable"
+  },
+  {
+   "region": "Europe",
+   "country": "Luxembourg",
+   "name": "Jobs.lu (Luxembourg)",
+   "domain": "jobs.lu",
+   "kind": "regional",
+   "http": 403,
+   "status": "bot-blocked",
+   "note": "Luxembourg",
+   "title": "Access Denied"
+  },
+  {
+   "region": "Europe",
+   "country": "Luxembourg",
+   "name": "Moovijob (Luxembourg)",
+   "domain": "moovijob.com",
+   "kind": "regional",
+   "http": 403,
+   "status": "bot-blocked",
+   "note": "Luxembourg",
+   "title": "Just a moment..."
+  },
+  {
+   "region": "Europe",
+   "country": "Luxembourg",
+   "name": "StepStone (Luxembourg)",
+   "domain": "stepstone.de",
+   "kind": "regional",
+   "http": 403,
+   "status": "bot-blocked",
+   "note": "Europe",
+   "title": "Access Denied"
   },
   {
    "region": "Europe",
@@ -4070,6 +6699,28 @@
    "status": "bot-blocked",
    "note": "global aggregator (country edition)",
    "title": "Access Denied"
+  },
+  {
+   "region": "Europe",
+   "country": "Malta",
+   "name": "JobsPlus (Malta)",
+   "domain": "jobsplus.gov.mt",
+   "kind": "government",
+   "http": 200,
+   "status": "verified",
+   "note": "Malta",
+   "title": "Job Search Malta: Unlock Your Professional Potential"
+  },
+  {
+   "region": "Europe",
+   "country": "Malta",
+   "name": "KeepMePosted (Malta)",
+   "domain": "keepmeposted.com.mt",
+   "kind": "regional",
+   "http": 403,
+   "status": "bot-blocked",
+   "note": "Malta",
+   "title": "Attention Required! | Cloudflare"
   },
   {
    "region": "Europe",
@@ -4095,6 +6746,17 @@
   },
   {
    "region": "Europe",
+   "country": "Moldova",
+   "name": "Rabota.md (Moldova)",
+   "domain": "rabota.md",
+   "kind": "regional",
+   "http": 200,
+   "status": "verified",
+   "note": "Moldova",
+   "title": "Lucru în Moldova - 15 557 job|15 557 joburi|15 557 joburi în Chișinău pe site-ul de joburi — Rabota.md"
+  },
+  {
+   "region": "Europe",
    "country": "Monaco",
    "name": "LinkedIn Jobs (Monaco)",
    "domain": "linkedin.com",
@@ -4114,6 +6776,28 @@
    "status": "verified",
    "note": "general",
    "title": "Poslovi u Crnoj Gori i regionu | Zaposli.ME"
+  },
+  {
+   "region": "Europe",
+   "country": "Netherlands",
+   "name": "Jobbird",
+   "domain": "jobbird.nl",
+   "kind": "national",
+   "http": 200,
+   "status": "verified",
+   "note": "general",
+   "title": "Vind vacatures en plaats je cv bij de #1 vacaturebank"
+  },
+  {
+   "region": "Europe",
+   "country": "Netherlands",
+   "name": "StepStone (Netherlands)",
+   "domain": "stepstone.de",
+   "kind": "regional",
+   "http": 403,
+   "status": "bot-blocked",
+   "note": "Europe",
+   "title": "Access Denied"
   },
   {
    "region": "Europe",
@@ -4206,6 +6890,17 @@
   {
    "region": "Europe",
    "country": "North Macedonia",
+   "name": "Job.mk",
+   "domain": "job.mk",
+   "kind": "national",
+   "http": 200,
+   "status": "verified",
+   "note": "general",
+   "title": ""
+  },
+  {
+   "region": "Europe",
+   "country": "North Macedonia",
    "name": "Vrabotuvanje",
    "domain": "vrabotuvanje.com.mk",
    "kind": "national",
@@ -4213,6 +6908,39 @@
    "status": "verified",
    "note": "general",
    "title": "Vrabotuvanje - Работа и кариера на едно место - Rabota i kariera na edno mesto - Вработување"
+  },
+  {
+   "region": "Europe",
+   "country": "North Macedonia",
+   "name": "Kariera.mk (North Macedonia)",
+   "domain": "kariera.mk",
+   "kind": "regional",
+   "http": 200,
+   "status": "verified",
+   "note": "North Macedonia",
+   "title": "KARIERA.mk - Огласи за работа"
+  },
+  {
+   "region": "Europe",
+   "country": "Norway",
+   "name": "Finn (Norway)",
+   "domain": "finn.no",
+   "kind": "regional",
+   "http": 200,
+   "status": "verified",
+   "note": "Norway",
+   "title": "FINN.no – mulighetenes marked"
+  },
+  {
+   "region": "Europe",
+   "country": "Norway",
+   "name": "StepStone (Norway)",
+   "domain": "stepstone.de",
+   "kind": "regional",
+   "http": 403,
+   "status": "bot-blocked",
+   "note": "Europe",
+   "title": "Access Denied"
   },
   {
    "region": "Europe",
@@ -4279,6 +7007,39 @@
    "status": "verified",
    "note": "classifieds",
    "title": "Ogłoszenia - Sprzedam, kupię na OLX.pl"
+  },
+  {
+   "region": "Europe",
+   "country": "Poland",
+   "name": "Praca.pl",
+   "domain": "praca.pl",
+   "kind": "national",
+   "http": 200,
+   "status": "verified",
+   "note": "general",
+   "title": "Praca.pl - Oferty pracy - praca dla Ciebie od zaraz"
+  },
+  {
+   "region": "Europe",
+   "country": "Poland",
+   "name": "Pracuj (Poland)",
+   "domain": "pracuj.pl",
+   "kind": "regional",
+   "http": 403,
+   "status": "bot-blocked",
+   "note": "Poland",
+   "title": "Just a moment..."
+  },
+  {
+   "region": "Europe",
+   "country": "Poland",
+   "name": "StepStone (Poland)",
+   "domain": "stepstone.de",
+   "kind": "regional",
+   "http": 403,
+   "status": "bot-blocked",
+   "note": "Europe",
+   "title": "Access Denied"
   },
   {
    "region": "Europe",
@@ -4360,6 +7121,17 @@
   {
    "region": "Europe",
    "country": "Portugal",
+   "name": "Net-Empregos (Portugal)",
+   "domain": "net-empregos.com",
+   "kind": "regional",
+   "http": 200,
+   "status": "verified",
+   "note": "Portugal",
+   "title": "Net-Empregos - O maior portal de Emprego de Portugal"
+  },
+  {
+   "region": "Europe",
+   "country": "Portugal",
    "name": "Careerjet (Portugal)",
    "domain": "careerjet.pt",
    "kind": "aggregator",
@@ -4426,6 +7198,28 @@
   {
    "region": "Europe",
    "country": "Romania",
+   "name": "Joburi.ro",
+   "domain": "joburi.ro",
+   "kind": "national",
+   "http": 200,
+   "status": "verified",
+   "note": "general",
+   "title": "Contactează proprietar"
+  },
+  {
+   "region": "Europe",
+   "country": "Romania",
+   "name": "eJobs (Romania)",
+   "domain": "ejobs.ro",
+   "kind": "regional",
+   "http": 403,
+   "status": "bot-blocked",
+   "note": "Romania",
+   "title": "Attention Required! | Cloudflare"
+  },
+  {
+   "region": "Europe",
+   "country": "Romania",
    "name": "Careerjet (Romania)",
    "domain": "careerjet.ro",
    "kind": "aggregator",
@@ -4477,6 +7271,39 @@
    "status": "bot-blocked",
    "note": "classifieds",
    "title": "Доступ ограничен: проблема с IP"
+  },
+  {
+   "region": "Europe",
+   "country": "Russia",
+   "name": "Rabota.ru",
+   "domain": "rabota.ru",
+   "kind": "national",
+   "http": 403,
+   "status": "bot-blocked",
+   "note": "general",
+   "title": ""
+  },
+  {
+   "region": "Europe",
+   "country": "Russia",
+   "name": "hh (Russia)",
+   "domain": "hh.ru",
+   "kind": "regional",
+   "http": 200,
+   "status": "verified",
+   "note": "CIS",
+   "title": "Работа в Москве, поиск персонала и публикация вакансий - hh.ru"
+  },
+  {
+   "region": "Europe",
+   "country": "Russia",
+   "name": "SuperJob (Russia)",
+   "domain": "superjob.ru",
+   "kind": "regional",
+   "http": 200,
+   "status": "verified",
+   "note": "Russia",
+   "title": "Captcha"
   },
   {
    "region": "Europe",
@@ -4536,6 +7363,17 @@
   {
    "region": "Europe",
    "country": "Serbia",
+   "name": "HelloWorld",
+   "domain": "helloworld.rs",
+   "kind": "national",
+   "http": 200,
+   "status": "verified",
+   "note": "tech",
+   "title": ""
+  },
+  {
+   "region": "Europe",
+   "country": "Serbia",
    "name": "LinkedIn Jobs (Serbia)",
    "domain": "linkedin.com",
    "kind": "aggregator",
@@ -4543,6 +7381,28 @@
    "status": "verified",
    "note": "global aggregator (country-filtered search)",
    "title": "LinkedIn"
+  },
+  {
+   "region": "Europe",
+   "country": "Slovakia",
+   "name": "Kariera.sk",
+   "domain": "kariera.sk",
+   "kind": "national",
+   "http": 200,
+   "status": "verified",
+   "note": "general",
+   "title": "Ponuka práce na Kariera.sk | Vyber si kariéru srdcom"
+  },
+  {
+   "region": "Europe",
+   "country": "Slovakia",
+   "name": "Profesia (Slovakia)",
+   "domain": "profesia.sk",
+   "kind": "regional",
+   "http": 403,
+   "status": "bot-blocked",
+   "note": "Czechia/Slovakia",
+   "title": "ERROR: The request could not be satisfied"
   },
   {
    "region": "Europe",
@@ -4569,6 +7429,17 @@
   {
    "region": "Europe",
    "country": "Slovenia",
+   "name": "Optius",
+   "domain": "optius.com",
+   "kind": "national",
+   "http": 200,
+   "status": "verified",
+   "note": "general",
+   "title": "Optius.com - Zaposlitev, prosta delovna mesta in kariera"
+  },
+  {
+   "region": "Europe",
+   "country": "Slovenia",
    "name": "ZRSZ",
    "domain": "zrsz.si",
    "kind": "government",
@@ -4576,6 +7447,28 @@
    "status": "verified",
    "note": "public service",
    "title": "Iskalci zaposlitve - Zavod Republike Slovenije za zaposlovanje"
+  },
+  {
+   "region": "Europe",
+   "country": "Slovenia",
+   "name": "MojeDelo (Slovenia)",
+   "domain": "mojedelo.com",
+   "kind": "regional",
+   "http": 200,
+   "status": "verified",
+   "note": "Slovenia",
+   "title": "Moje delo"
+  },
+  {
+   "region": "Europe",
+   "country": "Spain",
+   "name": "Empleate",
+   "domain": "empleate.es",
+   "kind": "national",
+   "http": 200,
+   "status": "verified",
+   "note": "general",
+   "title": "empleate.es"
   },
   {
    "region": "Europe",
@@ -4587,6 +7480,28 @@
    "status": "bot-blocked",
    "note": "general",
    "title": "Service unavailable"
+  },
+  {
+   "region": "Europe",
+   "country": "Spain",
+   "name": "InfoJobs (Spain)",
+   "domain": "infojobs.net",
+   "kind": "regional",
+   "http": 200,
+   "status": "verified",
+   "note": "Iberia",
+   "title": "InfoJobs - Bolsa de trabajo, ofertas de empleo"
+  },
+  {
+   "region": "Europe",
+   "country": "Spain",
+   "name": "StepStone (Spain)",
+   "domain": "stepstone.de",
+   "kind": "regional",
+   "http": 403,
+   "status": "bot-blocked",
+   "note": "Europe",
+   "title": "Access Denied"
   },
   {
    "region": "Europe",
@@ -4679,6 +7594,39 @@
   {
    "region": "Europe",
    "country": "Sweden",
+   "name": "Jobbland",
+   "domain": "jobbland.se",
+   "kind": "national",
+   "http": 403,
+   "status": "bot-blocked",
+   "note": "general",
+   "title": "Just a moment..."
+  },
+  {
+   "region": "Europe",
+   "country": "Sweden",
+   "name": "Arbetsformedlingen (Sweden)",
+   "domain": "arbetsformedlingen.se",
+   "kind": "government",
+   "http": 200,
+   "status": "verified",
+   "note": "Sweden",
+   "title": "Arbetsförmedlingen.se - Arbetsförmedlingen"
+  },
+  {
+   "region": "Europe",
+   "country": "Sweden",
+   "name": "StepStone (Sweden)",
+   "domain": "stepstone.de",
+   "kind": "regional",
+   "http": 403,
+   "status": "bot-blocked",
+   "note": "Europe",
+   "title": "Access Denied"
+  },
+  {
+   "region": "Europe",
+   "country": "Sweden",
    "name": "Careerjet (Sweden)",
    "domain": "careerjet.se",
    "kind": "aggregator",
@@ -4730,6 +7678,50 @@
    "status": "bot-blocked",
    "note": "global aggregator (country edition)",
    "title": "Just a moment..."
+  },
+  {
+   "region": "Europe",
+   "country": "Switzerland",
+   "name": "JobScout24",
+   "domain": "jobscout24.ch",
+   "kind": "national",
+   "http": 403,
+   "status": "bot-blocked",
+   "note": "general",
+   "title": "ERROR: The request could not be satisfied"
+  },
+  {
+   "region": "Europe",
+   "country": "Switzerland",
+   "name": "Jobs.ch (Switzerland)",
+   "domain": "jobs.ch",
+   "kind": "regional",
+   "http": 200,
+   "status": "verified",
+   "note": "Switzerland",
+   "title": "Job search on jobs.ch, the leading online job portal on the Swiss market"
+  },
+  {
+   "region": "Europe",
+   "country": "Switzerland",
+   "name": "Jobup (Switzerland)",
+   "domain": "jobup.ch",
+   "kind": "regional",
+   "http": 200,
+   "status": "verified",
+   "note": "Switzerland",
+   "title": "All job offers available in French-speaking Switzerland on jobup.ch"
+  },
+  {
+   "region": "Europe",
+   "country": "Switzerland",
+   "name": "StepStone (Switzerland)",
+   "domain": "stepstone.de",
+   "kind": "regional",
+   "http": 403,
+   "status": "bot-blocked",
+   "note": "Europe",
+   "title": "Access Denied"
   },
   {
    "region": "Europe",
@@ -4844,6 +7836,39 @@
   {
    "region": "Europe",
    "country": "United Kingdom",
+   "name": "CV-Library (United Kingdom)",
+   "domain": "cv-library.co.uk",
+   "kind": "regional",
+   "http": 403,
+   "status": "bot-blocked",
+   "note": "United Kingdom",
+   "title": ""
+  },
+  {
+   "region": "Europe",
+   "country": "United Kingdom",
+   "name": "Reed (United Kingdom)",
+   "domain": "reed.co.uk",
+   "kind": "regional",
+   "http": 403,
+   "status": "bot-blocked",
+   "note": "United Kingdom",
+   "title": "Just a moment..."
+  },
+  {
+   "region": "Europe",
+   "country": "United Kingdom",
+   "name": "Totaljobs (United Kingdom)",
+   "domain": "totaljobs.com",
+   "kind": "regional",
+   "http": 403,
+   "status": "bot-blocked",
+   "note": "United Kingdom",
+   "title": "Access Denied"
+  },
+  {
+   "region": "Europe",
+   "country": "United Kingdom",
    "name": "Adzuna (United Kingdom)",
    "domain": "adzuna.co.uk",
    "kind": "aggregator",
@@ -4943,6 +7968,17 @@
   {
    "region": "Oceania",
    "country": "Australia",
+   "name": "SEEK (Australia)",
+   "domain": "seek.com.au",
+   "kind": "regional",
+   "http": 403,
+   "status": "bot-blocked",
+   "note": "Australia",
+   "title": "SEEK - Australia's no. 1 jobs, employment, career and recruitment site"
+  },
+  {
+   "region": "Oceania",
+   "country": "Australia",
    "name": "Adzuna (Australia)",
    "domain": "adzuna.com.au",
    "kind": "aggregator",
@@ -5009,6 +8045,28 @@
   {
    "region": "Oceania",
    "country": "Fiji",
+   "name": "Jobs Fiji",
+   "domain": "jobsfiji.com",
+   "kind": "national",
+   "http": 200,
+   "status": "verified",
+   "note": "general",
+   "title": "Jobs in Fiji | FijiCareers"
+  },
+  {
+   "region": "Oceania",
+   "country": "Fiji",
+   "name": "Pacific Jobs (Fiji)",
+   "domain": "pacificjobs.com",
+   "kind": "regional",
+   "http": 200,
+   "status": "verified",
+   "note": "Pacific",
+   "title": "Loading..."
+  },
+  {
+   "region": "Oceania",
+   "country": "Fiji",
    "name": "LinkedIn Jobs (Fiji)",
    "domain": "linkedin.com",
    "kind": "aggregator",
@@ -5016,6 +8074,17 @@
    "status": "verified",
    "note": "global aggregator (country-filtered search)",
    "title": "LinkedIn"
+  },
+  {
+   "region": "Oceania",
+   "country": "Kiribati",
+   "name": "Pacific Jobs (Kiribati)",
+   "domain": "pacificjobs.com",
+   "kind": "regional",
+   "http": 200,
+   "status": "verified",
+   "note": "Pacific",
+   "title": "Loading..."
   },
   {
    "region": "Oceania",
@@ -5031,6 +8100,17 @@
   {
    "region": "Oceania",
    "country": "Marshall Islands",
+   "name": "Pacific Jobs (Marshall Islands)",
+   "domain": "pacificjobs.com",
+   "kind": "regional",
+   "http": 200,
+   "status": "verified",
+   "note": "Pacific",
+   "title": "Loading..."
+  },
+  {
+   "region": "Oceania",
+   "country": "Marshall Islands",
    "name": "LinkedIn Jobs (Marshall Islands)",
    "domain": "linkedin.com",
    "kind": "aggregator",
@@ -5038,6 +8118,17 @@
    "status": "verified",
    "note": "global aggregator (country-filtered search)",
    "title": "LinkedIn"
+  },
+  {
+   "region": "Oceania",
+   "country": "Micronesia (FSM)",
+   "name": "Pacific Jobs (Micronesia (FSM))",
+   "domain": "pacificjobs.com",
+   "kind": "regional",
+   "http": 200,
+   "status": "verified",
+   "note": "Pacific",
+   "title": "Loading..."
   },
   {
    "region": "Oceania",
@@ -5053,6 +8144,17 @@
   {
    "region": "Oceania",
    "country": "Nauru",
+   "name": "Pacific Jobs (Nauru)",
+   "domain": "pacificjobs.com",
+   "kind": "regional",
+   "http": 200,
+   "status": "verified",
+   "note": "Pacific",
+   "title": "Loading..."
+  },
+  {
+   "region": "Oceania",
+   "country": "Nauru",
    "name": "LinkedIn Jobs (Nauru)",
    "domain": "linkedin.com",
    "kind": "aggregator",
@@ -5060,6 +8162,28 @@
    "status": "verified",
    "note": "global aggregator (country-filtered search)",
    "title": "LinkedIn"
+  },
+  {
+   "region": "Oceania",
+   "country": "New Zealand",
+   "name": "SEEK NZ (New Zealand)",
+   "domain": "seek.co.nz",
+   "kind": "regional",
+   "http": 403,
+   "status": "bot-blocked",
+   "note": "New Zealand",
+   "title": "Just a moment... | SEEK"
+  },
+  {
+   "region": "Oceania",
+   "country": "New Zealand",
+   "name": "Trade Me Jobs (New Zealand)",
+   "domain": "trademe.co.nz",
+   "kind": "regional",
+   "http": 200,
+   "status": "verified",
+   "note": "New Zealand",
+   "title": "Trade Me"
   },
   {
    "region": "Oceania",
@@ -5108,6 +8232,17 @@
   {
    "region": "Oceania",
    "country": "Palau",
+   "name": "Pacific Jobs (Palau)",
+   "domain": "pacificjobs.com",
+   "kind": "regional",
+   "http": 200,
+   "status": "verified",
+   "note": "Pacific",
+   "title": "Loading..."
+  },
+  {
+   "region": "Oceania",
+   "country": "Palau",
    "name": "LinkedIn Jobs (Palau)",
    "domain": "linkedin.com",
    "kind": "aggregator",
@@ -5115,6 +8250,28 @@
    "status": "verified",
    "note": "global aggregator (country-filtered search)",
    "title": "LinkedIn"
+  },
+  {
+   "region": "Oceania",
+   "country": "Papua New Guinea",
+   "name": "PNG Job Search",
+   "domain": "pngjobsearch.com",
+   "kind": "national",
+   "http": 200,
+   "status": "verified",
+   "note": "general",
+   "title": "Welcome pngjobsearch.com - BlueHost.com"
+  },
+  {
+   "region": "Oceania",
+   "country": "Papua New Guinea",
+   "name": "Pacific Jobs (Papua New Guinea)",
+   "domain": "pacificjobs.com",
+   "kind": "regional",
+   "http": 200,
+   "status": "verified",
+   "note": "Pacific",
+   "title": "Loading..."
   },
   {
    "region": "Oceania",
@@ -5130,6 +8287,17 @@
   {
    "region": "Oceania",
    "country": "Samoa",
+   "name": "Pacific Jobs (Samoa)",
+   "domain": "pacificjobs.com",
+   "kind": "regional",
+   "http": 200,
+   "status": "verified",
+   "note": "Pacific",
+   "title": "Loading..."
+  },
+  {
+   "region": "Oceania",
+   "country": "Samoa",
    "name": "LinkedIn Jobs (Samoa)",
    "domain": "linkedin.com",
    "kind": "aggregator",
@@ -5137,6 +8305,17 @@
    "status": "verified",
    "note": "global aggregator (country-filtered search)",
    "title": "LinkedIn"
+  },
+  {
+   "region": "Oceania",
+   "country": "Solomon Islands",
+   "name": "Pacific Jobs (Solomon Islands)",
+   "domain": "pacificjobs.com",
+   "kind": "regional",
+   "http": 200,
+   "status": "verified",
+   "note": "Pacific",
+   "title": "Loading..."
   },
   {
    "region": "Oceania",
@@ -5152,6 +8331,17 @@
   {
    "region": "Oceania",
    "country": "Tonga",
+   "name": "Pacific Jobs (Tonga)",
+   "domain": "pacificjobs.com",
+   "kind": "regional",
+   "http": 200,
+   "status": "verified",
+   "note": "Pacific",
+   "title": "Loading..."
+  },
+  {
+   "region": "Oceania",
+   "country": "Tonga",
    "name": "LinkedIn Jobs (Tonga)",
    "domain": "linkedin.com",
    "kind": "aggregator",
@@ -5163,6 +8353,17 @@
   {
    "region": "Oceania",
    "country": "Tuvalu",
+   "name": "Pacific Jobs (Tuvalu)",
+   "domain": "pacificjobs.com",
+   "kind": "regional",
+   "http": 200,
+   "status": "verified",
+   "note": "Pacific",
+   "title": "Loading..."
+  },
+  {
+   "region": "Oceania",
+   "country": "Tuvalu",
    "name": "LinkedIn Jobs (Tuvalu)",
    "domain": "linkedin.com",
    "kind": "aggregator",
@@ -5170,6 +8371,17 @@
    "status": "verified",
    "note": "global aggregator (country-filtered search)",
    "title": "LinkedIn"
+  },
+  {
+   "region": "Oceania",
+   "country": "Vanuatu",
+   "name": "Pacific Jobs (Vanuatu)",
+   "domain": "pacificjobs.com",
+   "kind": "regional",
+   "http": 200,
+   "status": "verified",
+   "note": "Pacific",
+   "title": "Loading..."
   },
   {
    "region": "Oceania",

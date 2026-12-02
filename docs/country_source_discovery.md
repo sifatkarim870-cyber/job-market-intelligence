@@ -6,10 +6,20 @@ scrapers were built.
 
 ## Result
 
-- **470 additional live sources across all 197 countries.**
-- 324 HTTP-verified (2xx) and 146 reachable but bot-blocked (401/403/405/429).
-- Types: 58 national, 68 regional, 3 government, 341 aggregator country editions.
-- Per region: Europe 162, Asia 129, Americas 80, Africa 76, Oceania 23.
+- **762 additional live sources across all 197 countries.**
+- 555 HTTP-verified (2xx) and 207 reachable but bot-blocked (401/403/405/429).
+- Types: **156 national, 252 regional, 11 government**, 343 aggregator country editions.
+- Per region: Europe 242, Asia 223, Americas 132, Africa 125, Oceania 40.
+
+### Deepening pass (same day)
+
+The first pass was aggregator-heavy (341 of 470). A second pass added independent
+boards: specific national sites, regional networks that genuinely serve a
+country (Bayt, CaribbeanJobs, Computrabajo, BrighterMonday, Fuzu, Jobartis,
+Careers24, PNet, StepStone, etc.) and government portals. Independent sources
+rose from 129 to **419**, and countries with no independent new source fell from
+**90 to 20** (mostly very small markets with no additional online board, which
+keep a LinkedIn country-search entry).
 
 ## Method
 
