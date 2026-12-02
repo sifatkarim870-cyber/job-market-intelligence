@@ -2686,6 +2686,15 @@
       "max_env": "ELEMPLEO_MAX_JOBS_PER_RUN",
       "enabled": true,
       "notes": "Elempleo (www.elempleo.com) - Colombia's largest private job board. Built on the generic html_scraper framework: walks /co/ofertas-empleo?pagina={page} (20 cards per page) and reads the schema.org JobPosting JSON-LD from /co/ofertas-trabajo/<slug>-<id> (title, hiringOrganization.name, jobLocation.address, datePosted, validThrough, employmentType, description, baseSalary in COP). SOURCE_HOME_COUNTRY pins elempleo to CO; currency COP. Local run 2026-12-03: 5 fetched, 5 inserted, 0 failed. GitHub Actions CI run 46975359459 (Scrape (HTML), only=elempleo, max_jobs=20) fetched 60, parsed 60, inserted 60, 0 failed, and exported 60 rows to Hugging Face. Enabled."
+    },
+    {
+      "code": "gozambiajobs",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 25,
+      "max_env": "GOZAMBIAJOBS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "Go Zambia Jobs (gozambiajobs.com) - Zambian national job board. Built on the generic html_scraper framework: walks /jobs?page={page} (30 cards per page, links carry class 'job-details-link') and reads the schema.org JobPosting JSON-LD from /jobs/<id>-<slug> (title, hiringOrganization.name, jobLocation.address, datePosted, validThrough, employmentType, description). SOURCE_HOME_COUNTRY pins gozambiajobs to ZM; currency ZMW."
     }
   ]
 }
