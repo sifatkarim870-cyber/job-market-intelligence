@@ -2676,7 +2676,7 @@
       "timeout": 25,
       "max_env": "FRANCETRAVAIL_FR_MAX_JOBS_PER_RUN",
       "enabled": true,
-      "notes": "France Travail (candidat.francetravail.fr) - France's national public employment service. Built on the generic html_scraper framework against the site's own public, unauthenticated search API (POST api.francetravail.fr/exp-rechercheoffre/public/v2/offres/recherche, range-paged 150 per request). Each listing record already carries title, employer, location, description, contract type, experience and salary text, so detail_json_from_listing maps it directly (no per-ad fetch). Detail pages are /offres/recherche/detail/<idOffre>. SOURCE_HOME_COUNTRY pins francetravail_fr to FR; currency EUR. Parent site: https://francetravail.fr"
+      "notes": "France Travail (candidat.francetravail.fr) - France's national public employment service. Built on the generic html_scraper framework against the site's own public, unauthenticated search API (POST api.francetravail.fr/exp-rechercheoffre/public/v2/offres/recherche, range-paged 150 per request). Each listing record already carries title, employer, location, description, contract type, experience and salary text, so detail_json_from_listing maps it directly (no per-ad fetch). Detail pages are /offres/recherche/detail/<idOffre>. SOURCE_HOME_COUNTRY pins francetravail_fr to FR; currency EUR. Parent site: https://francetravail.fr Local run 2026-12-02: 5 fetched, 5 parsed, 5 inserted, 0 failed. GitHub Actions CI run 46874169226 (Scrape (HTML), only=francetravail_fr) fetched 60, inserted 57 (3 dropped for empty description), 0 failed; the HF shard export hit the account-wide 429 commit quota, so those rows ship on the next export. Enabled."
     }
   ]
 }

@@ -568,7 +568,7 @@ The 10 rows classified as "other" on 2026-11-12 were re-probed on 2026-12-02.
 
 | Domain | Measured state | Disposition |
 |---|---|---|
-| francetravail.fr | public search API `api.francetravail.fr/exp-rechercheoffre/public/v2/offres/recherche` (POST, no auth); detail pages `/offres/recherche/detail/<idOffre>` | **BUILT** — `francetravail_fr` (html, enabled). Local run: 5 fetched / 5 parsed / 5 inserted, 0 failed. |
+| francetravail.fr | public search API `api.francetravail.fr/exp-rechercheoffre/public/v2/offres/recherche` (POST, no auth); detail pages `/offres/recherche/detail/<idOffre>` | **BUILT** — `francetravail_fr` (html, enabled). Local run: 5 fetched / 5 parsed / 5 inserted, 0 failed. CI run 46874169226: fetched 60, inserted 57 (3 dropped for empty description), 0 failed. |
 | infojobs.it | site states "Questa piattaforma è ufficialmente chiusa e non più disponibile" | NOT BUILDABLE — platform closed |
 | job.mn | NXDOMAIN; sibling `jobs.mn` fails TLS (certificate subject mismatch) | NOT BUILDABLE — domain dead |
 | jobsbotswana.com | HTTP 200, 114-byte JS redirect to `/lander` | NOT BUILDABLE — parked lander |
