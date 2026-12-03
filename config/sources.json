@@ -2910,7 +2910,7 @@
       "timeout": 25,
       "max_env": "KHMER24_MAX_JOBS_PER_RUN",
       "enabled": true,
-      "notes": "Khmer24 Jobs (www.khmer24.com) - Cambodian classifieds/jobs site. Generic html_scraper: reads the /jobs listing and the schema.org JobPosting JSON-LD from /km/jobs-<slug>-adid-<id> (title, hiringOrganization.name, jobLocation.address, datePosted, validThrough, employmentType, description, baseSalary USD). SOURCE_HOME_COUNTRY pins khmer24 to KH; currency USD."
+      "notes": "Khmer24 Jobs (www.khmer24.com) - Cambodian classifieds/jobs site. Generic html_scraper: reads the /jobs listing and the schema.org JobPosting JSON-LD from /km/jobs-<slug>-adid-<id> (title, hiringOrganization.name, jobLocation.address, datePosted, validThrough, employmentType, description, baseSalary USD). SOURCE_HOME_COUNTRY pins khmer24 to KH; currency USD. Local run 2026-12-03: 5 inserted. CI run 47030619997 (only=khmer24): 40 rows exported. Enabled."
     }
   ]
 }
