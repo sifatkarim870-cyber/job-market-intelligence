@@ -2803,6 +2803,15 @@
       "max_env": "BRIGHTERMONDAY_RW_MAX_JOBS_PER_RUN",
       "enabled": true,
       "notes": "BrighterMonday Rwanda (www.brightermonday.co.ke/ug/rw) - East African regional job network (TATC Africa). Server-rendered listing /jobs?page={page} with /listings/<slug> detail pages. detail_json_ld is off and detail_json_ld_fill is on: the title/company/description are read from the markup (h1, h2.text-base, article.job__details) while datePosted / validThrough / employmentType are filled from the page's schema.org JobPosting block. SOURCE_HOME_COUNTRY pins brightermonday_rw to RW; currency RWF. Local run 2026-12-03: 5 inserted. CI run 47015175931 (only=brightermonday_rw, max_jobs=20): 60 rows exported to Hugging Face. Enabled."
+    },
+    {
+      "code": "jobscentral_sg",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 25,
+      "max_env": "JOBSCENTRAL_SG_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "JobsCentral (jobscentral.com.sg) - Singapore job board. Built on the generic html_scraper framework: reads the /jobs listing and the schema.org JobPosting JSON-LD from /jobs/<category>/<id> (title, hiringOrganization.name, jobLocation.address, datePosted, validThrough, employmentType, description). SOURCE_HOME_COUNTRY pins jobscentral_sg to SG; currency SGD."
     }
   ]
 }
