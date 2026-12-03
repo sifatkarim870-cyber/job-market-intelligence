@@ -3028,6 +3028,15 @@
       "max_env": "CAREERVIET_MAX_JOBS_PER_RUN",
       "enabled": true,
       "notes": "CareerViet (careerviet.vn) - Vietnamese job board. The listing UI is client-rendered, so discovery uses the sitemap-first mode against /sitemap/job_vi_0.xml and reads the schema.org JobPosting JSON-LD from /vi/tim-viec-lam/<slug>.<hash>.html (title, hiringOrganization.name, jobLocation.address, datePosted, employmentType, description). SOURCE_HOME_COUNTRY pins careerviet to VN; currency VND. CI run 47100726622 (only=careerviet): 60 rows exported. Enabled."
+    },
+    {
+      "code": "topcv",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 25,
+      "max_env": "TOPCV_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "TopCV (www.topcv.vn) - Vietnamese job board. The listing is client-rendered, so discovery uses the sitemap-first mode against /sitemap/jobs.xml (index) and reads the schema.org JobPosting JSON-LD from /viec-lam/<slug>/<id>.html (title, hiringOrganization.name, jobLocation.address, datePosted, employmentType, description). SOURCE_HOME_COUNTRY pins topcv to VN; currency VND."
     }
   ]
 }
