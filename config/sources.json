@@ -2973,7 +2973,7 @@
       "timeout": 25,
       "max_env": "CRYPTO_JOBS_MAX_JOBS_PER_RUN",
       "enabled": true,
-      "notes": "Crypto.jobs (crypto.jobs) - global web3/crypto job board (Paxos Labs network). Generic html_scraper: /jobs listing + schema.org JobPosting JSON-LD from /jobs/<slug>. currency USD."
+      "notes": "Crypto.jobs (crypto.jobs) - global web3/crypto job board (Paxos Labs network). Generic html_scraper: /jobs listing + schema.org JobPosting JSON-LD from /jobs/<slug>. currency USD. CI run 47087315166: rows exported to Hugging Face. Enabled."
     },
     {
       "code": "web3_career",
@@ -2982,7 +2982,7 @@
       "timeout": 25,
       "max_env": "WEB3_CAREER_MAX_JOBS_PER_RUN",
       "enabled": true,
-      "notes": "web3.career - global web3 job board. Generic html_scraper: /remote-jobs?page={page} listing + schema.org JobPosting JSON-LD from /<slug>/<id>. currency USD."
+      "notes": "web3.career - global web3 job board. Generic html_scraper: /remote-jobs?page={page} listing + schema.org JobPosting JSON-LD from /<slug>/<id>. currency USD. CI run 47087306146: rows exported to Hugging Face. Enabled."
     }
   ]
 }
