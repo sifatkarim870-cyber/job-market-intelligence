@@ -3280,6 +3280,15 @@
       "max_env": "DICE_MAX_JOBS_PER_RUN",
       "enabled": true,
       "notes": "Dice (www.dice.com) - US technology job board. Server-rendered listing: /jobs carries ~31 /job-detail/<uuid> anchors per page and ?page={page} walks the pager (pages 1-2 verified disjoint, ~30 each). Each ad publishes a schema.org JobPosting JSON-LD (title, hiringOrganization.name, jobLocation.address with locality/region, datePosted, employmentType, baseSalary, description). detail_json_ld is used with a locality/region/country location list; salary comes from baseSalary (currency USD; value may be a number or min/max). Currency USD; pay_period yearly. SOURCE_HOME_COUNTRY pins dice to US."
+    },
+    {
+      "code": "dribbble_jobs",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 25,
+      "max_env": "DRIBBBLE_JOBS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "Dribbble Jobs (dribbble.com/jobs) - design job board. Server-rendered listing: /jobs carries ~43 unique /jobs/<id>-<slug> anchors (the page also duplicates ~43 more with a ?source= tracking query, excluded by the job_link selector to avoid duplicate ids). No working page parameter was found, so each run covers the current list. Each ad publishes a schema.org JobPosting JSON-LD (title, hiringOrganization.name, jobLocation.address, datePosted, validThrough, employmentType, description). detail_json_ld is used with a locality/country location list. Pay is rarely disclosed. country_fallback is empty so the JSON-LD address decides the country."
     }
   ]
 }
