@@ -2884,6 +2884,15 @@
       "max_env": "TURIJOBS_MAX_JOBS_PER_RUN",
       "enabled": false,
       "notes": "Turijobs (www.turijobs.com) - Spanish hospitality/tourism job board. Generic html_scraper: /es/ofertas-trabajo listing + schema.org JobPosting JSON-LD from /es/oferta/<city>/<slug>. SOURCE_HOME_COUNTRY pins to ES; currency EUR. DISABLED: the listing links are /es/oferta/<city>/<slug>/<id>/aplicar, but that apply URL carries no JobPosting JSON-LD and the canonical /es/oferta/.../<id> returns a soft-404 whose JSON-LD is generic, not the posting. Not buildable via the generic engine as-is."
+    },
+    {
+      "code": "bulldogjob",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 25,
+      "max_env": "BULLDOGJOB_MAX_JOBS_PER_RUN",
+      "enabled": false,
+      "notes": "Bulldogjob (bulldogjob.pl) - Polish IT job board. Generic html_scraper: walks /companies/jobs/s/page,{page} and reads the schema.org JobPosting JSON-LD from /companies/jobs/<id>-<slug> (title, hiringOrganization.name, jobLocation.address, datePosted, employmentType, description). SOURCE_HOME_COUNTRY pins bulldogjob to PL; currency PLN. DISABLED: the /companies/jobs listing is client-rendered (its detail links appear only intermittently), so the generic HTML engine finds no job links. Needs the browser engine."
     }
   ]
 }
