@@ -3226,6 +3226,15 @@
       "max_env": "ANESTHESIAJOBS_MAX_JOBS_PER_RUN",
       "enabled": true,
       "notes": "AnesthesiaJobs.com - US anesthesia/CRNA physician job board. The listing is client-rendered, so discovery uses the sitemap-first mode against /sitemap-jobs.xml (~6,150 /jobs/<id> URLs) and reads the schema.org JobPosting JSON-LD from each detail page (title, hiringOrganization.name, jobLocation.address with locality/region, datePosted, validThrough, employmentType, baseSalary, description). detail_json_ld is used with a locality/region/country location list; salary is captured from baseSalary (currency USD, unitText HOUR). Currency USD; pay_period hourly. SOURCE_HOME_COUNTRY pins anesthesiajobs to US. CI run 47155636339 (only=anesthesiajobs): 60 rows exported. Enabled."
+    },
+    {
+      "code": "gla_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 25,
+      "max_env": "GLA_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "University of Glasgow Jobs (jobs.gla.ac.uk) - in-house UK university board. Server-rendered Rails app: /job-search lists 20 /job/<slug>-<id> anchors (plus /apply and /save_job variants, which the job_link selector excludes); no working page parameter was found, so each run covers the 20 current ads. Each ad publishes a schema.org JobPosting JSON-LD (title, hiringOrganization.name = \"University of Glasgow\", jobLocation.address, datePosted, validThrough, baseSalary, description). detail_json_ld is used with a locality/region/country location list. Currency GBP; pay_period yearly. SOURCE_HOME_COUNTRY pins gla_careers to GB."
     }
   ]
 }
