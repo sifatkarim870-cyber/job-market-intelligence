@@ -3720,7 +3720,7 @@
       "timeout": 30,
       "max_env": "SHIELD_CAREERS_MAX_JOBS_PER_RUN",
       "enabled": true,
-      "notes": "Shield AI Careers - company board via Ashby's keyless public API (posting-api/job-board/shield). detail_company_constant + detail_json_from_listing; base_url https://jobs.ashbyhq.com."
+      "notes": "Shield AI Careers - company board via Ashby's keyless public API (posting-api/job-board/shield). detail_company_constant + detail_json_from_listing; base_url https://jobs.ashbyhq.com. CI run 47215733038: 60 rows exported. Enabled."
     },
     {
       "code": "saronic_careers",
@@ -3729,7 +3729,7 @@
       "timeout": 30,
       "max_env": "SARONIC_CAREERS_MAX_JOBS_PER_RUN",
       "enabled": true,
-      "notes": "Saronic Careers - company board via Ashby's keyless public API (posting-api/job-board/saronic). detail_company_constant + detail_json_from_listing; base_url https://jobs.ashbyhq.com."
+      "notes": "Saronic Careers - company board via Ashby's keyless public API (posting-api/job-board/saronic). detail_company_constant + detail_json_from_listing; base_url https://jobs.ashbyhq.com. CI run 47215750556: 60 rows exported. Enabled."
     },
     {
       "code": "formenergy_careers",
@@ -3738,7 +3738,7 @@
       "timeout": 30,
       "max_env": "FORMENERGY_CAREERS_MAX_JOBS_PER_RUN",
       "enabled": true,
-      "notes": "Form Energy Careers - company board via Ashby's keyless public API (posting-api/job-board/formenergy). detail_company_constant + detail_json_from_listing; base_url https://jobs.ashbyhq.com."
+      "notes": "Form Energy Careers - company board via Ashby's keyless public API (posting-api/job-board/formenergy). detail_company_constant + detail_json_from_listing; base_url https://jobs.ashbyhq.com. CI run 47215768920: 60 rows exported. Enabled."
     },
     {
       "code": "talkiatry_careers",
@@ -3747,7 +3747,7 @@
       "timeout": 30,
       "max_env": "TALKIATRY_CAREERS_MAX_JOBS_PER_RUN",
       "enabled": true,
-      "notes": "Talkiatry Careers - company board via Ashby's keyless public API (posting-api/job-board/talkiatry). detail_company_constant + detail_json_from_listing; base_url https://jobs.ashbyhq.com."
+      "notes": "Talkiatry Careers - company board via Ashby's keyless public API (posting-api/job-board/talkiatry). detail_company_constant + detail_json_from_listing; base_url https://jobs.ashbyhq.com. CI run 47215787050: 60 rows exported. Enabled."
     },
     {
       "code": "cognition_careers",
@@ -3756,7 +3756,7 @@
       "timeout": 30,
       "max_env": "COGNITION_CAREERS_MAX_JOBS_PER_RUN",
       "enabled": true,
-      "notes": "Cognition Careers - company board via Ashby's keyless public API (posting-api/job-board/cognition). detail_company_constant + detail_json_from_listing; base_url https://jobs.ashbyhq.com."
+      "notes": "Cognition Careers - company board via Ashby's keyless public API (posting-api/job-board/cognition). detail_company_constant + detail_json_from_listing; base_url https://jobs.ashbyhq.com. CI run 47215802708: 60 rows exported. Enabled."
     },
     {
       "code": "headway_careers",
@@ -3765,7 +3765,7 @@
       "timeout": 30,
       "max_env": "HEADWAY_CAREERS_MAX_JOBS_PER_RUN",
       "enabled": true,
-      "notes": "Headway Careers - company board via Ashby's keyless public API (posting-api/job-board/headway). detail_company_constant + detail_json_from_listing; base_url https://jobs.ashbyhq.com."
+      "notes": "Headway Careers - company board via Ashby's keyless public API (posting-api/job-board/headway). detail_company_constant + detail_json_from_listing; base_url https://jobs.ashbyhq.com. CI run 47215821885: 59 rows exported. Enabled."
     },
     {
       "code": "spoton_careers",
@@ -3774,7 +3774,7 @@
       "timeout": 30,
       "max_env": "SPOTON_CAREERS_MAX_JOBS_PER_RUN",
       "enabled": true,
-      "notes": "SpotOn Careers - company board via Ashby's keyless public API (posting-api/job-board/spoton). detail_company_constant + detail_json_from_listing; base_url https://jobs.ashbyhq.com."
+      "notes": "SpotOn Careers - company board via Ashby's keyless public API (posting-api/job-board/spoton). detail_company_constant + detail_json_from_listing; base_url https://jobs.ashbyhq.com. CI run 47215838461: 60 rows exported. Enabled."
     },
     {
       "code": "radiant_careers",
@@ -3783,7 +3783,7 @@
       "timeout": 30,
       "max_env": "RADIANT_CAREERS_MAX_JOBS_PER_RUN",
       "enabled": true,
-      "notes": "Radiant Careers - company board via Ashby's keyless public API (posting-api/job-board/radiant). detail_company_constant + detail_json_from_listing; base_url https://jobs.ashbyhq.com."
+      "notes": "Radiant Careers - company board via Ashby's keyless public API (posting-api/job-board/radiant). detail_company_constant + detail_json_from_listing; base_url https://jobs.ashbyhq.com. CI run 47215856632: 51 rows exported. Enabled."
     },
     {
       "code": "suno_careers",
@@ -3792,7 +3792,7 @@
       "timeout": 30,
       "max_env": "SUNO_CAREERS_MAX_JOBS_PER_RUN",
       "enabled": true,
-      "notes": "Suno Careers - company board via Ashby's keyless public API (posting-api/job-board/suno). detail_company_constant + detail_json_from_listing; base_url https://jobs.ashbyhq.com."
+      "notes": "Suno Careers - company board via Ashby's keyless public API (posting-api/job-board/suno). detail_company_constant + detail_json_from_listing; base_url https://jobs.ashbyhq.com. CI run 47215874460: 49 rows exported. Enabled."
     },
     {
       "code": "lemonade_careers",
@@ -3801,7 +3801,7 @@
       "timeout": 30,
       "max_env": "LEMONADE_CAREERS_MAX_JOBS_PER_RUN",
       "enabled": true,
-      "notes": "Lemonade Careers - company board via Ashby's keyless public API (posting-api/job-board/lemonade). detail_company_constant + detail_json_from_listing; base_url https://jobs.ashbyhq.com."
+      "notes": "Lemonade Careers - company board via Ashby's keyless public API (posting-api/job-board/lemonade). detail_company_constant + detail_json_from_listing; base_url https://jobs.ashbyhq.com. CI run 47215892719: 42 rows exported. Enabled."
     },
     {
       "code": "hyperexponential_careers",
@@ -3810,7 +3810,7 @@
       "timeout": 30,
       "max_env": "HYPEREXPONENTIAL_CAREERS_MAX_JOBS_PER_RUN",
       "enabled": true,
-      "notes": "hyperexponential Careers - company board via Ashby's keyless public API (posting-api/job-board/hyperexponential). detail_company_constant + detail_json_from_listing; base_url https://jobs.ashbyhq.com."
+      "notes": "hyperexponential Careers - company board via Ashby's keyless public API (posting-api/job-board/hyperexponential). detail_company_constant + detail_json_from_listing; base_url https://jobs.ashbyhq.com. CI run 47215909564: 37 rows exported. Enabled."
     },
     {
       "code": "alma_careers",
@@ -3819,7 +3819,7 @@
       "timeout": 30,
       "max_env": "ALMA_CAREERS_MAX_JOBS_PER_RUN",
       "enabled": true,
-      "notes": "Alma Careers - company board via Ashby's keyless public API (posting-api/job-board/alma). detail_company_constant + detail_json_from_listing; base_url https://jobs.ashbyhq.com."
+      "notes": "Alma Careers - company board via Ashby's keyless public API (posting-api/job-board/alma). detail_company_constant + detail_json_from_listing; base_url https://jobs.ashbyhq.com. CI run 47215930325: 35 rows exported. Enabled."
     },
     {
       "code": "silver_careers",
@@ -3828,7 +3828,7 @@
       "timeout": 30,
       "max_env": "SILVER_CAREERS_MAX_JOBS_PER_RUN",
       "enabled": true,
-      "notes": "Silver Careers - company board via Ashby's keyless public API (posting-api/job-board/silver). detail_company_constant + detail_json_from_listing; base_url https://jobs.ashbyhq.com."
+      "notes": "Silver Careers - company board via Ashby's keyless public API (posting-api/job-board/silver). detail_company_constant + detail_json_from_listing; base_url https://jobs.ashbyhq.com. CI run 47215949775: 35 rows exported. Enabled."
     },
     {
       "code": "omni_careers",
@@ -3837,7 +3837,7 @@
       "timeout": 30,
       "max_env": "OMNI_CAREERS_MAX_JOBS_PER_RUN",
       "enabled": true,
-      "notes": "Omni Careers - company board via Ashby's keyless public API (posting-api/job-board/omni). detail_company_constant + detail_json_from_listing; base_url https://jobs.ashbyhq.com."
+      "notes": "Omni Careers - company board via Ashby's keyless public API (posting-api/job-board/omni). detail_company_constant + detail_json_from_listing; base_url https://jobs.ashbyhq.com. CI run 47215967430: 31 rows exported. Enabled."
     },
     {
       "code": "kin_careers",
@@ -3846,7 +3846,7 @@
       "timeout": 30,
       "max_env": "KIN_CAREERS_MAX_JOBS_PER_RUN",
       "enabled": true,
-      "notes": "Kin Careers - company board via Ashby's keyless public API (posting-api/job-board/kin). detail_company_constant + detail_json_from_listing; base_url https://jobs.ashbyhq.com."
+      "notes": "Kin Careers - company board via Ashby's keyless public API (posting-api/job-board/kin). detail_company_constant + detail_json_from_listing; base_url https://jobs.ashbyhq.com. CI run 47215986394: 22 rows exported. Enabled."
     },
     {
       "code": "sesame_careers",
@@ -3855,7 +3855,7 @@
       "timeout": 30,
       "max_env": "SESAME_CAREERS_MAX_JOBS_PER_RUN",
       "enabled": true,
-      "notes": "Sesame Careers - company board via Ashby's keyless public API (posting-api/job-board/sesame). detail_company_constant + detail_json_from_listing; base_url https://jobs.ashbyhq.com."
+      "notes": "Sesame Careers - company board via Ashby's keyless public API (posting-api/job-board/sesame). detail_company_constant + detail_json_from_listing; base_url https://jobs.ashbyhq.com. CI run 47216004687: 17 rows exported. Enabled."
     },
     {
       "code": "lightning_careers",
@@ -3864,7 +3864,7 @@
       "timeout": 30,
       "max_env": "LIGHTNING_CAREERS_MAX_JOBS_PER_RUN",
       "enabled": true,
-      "notes": "Lightning Careers - company board via Ashby's keyless public API (posting-api/job-board/lightning). detail_company_constant + detail_json_from_listing; base_url https://jobs.ashbyhq.com."
+      "notes": "Lightning Careers - company board via Ashby's keyless public API (posting-api/job-board/lightning). detail_company_constant + detail_json_from_listing; base_url https://jobs.ashbyhq.com. CI run 47216021558: 14 rows exported. Enabled."
     },
     {
       "code": "character_careers",
@@ -3873,7 +3873,7 @@
       "timeout": 30,
       "max_env": "CHARACTER_CAREERS_MAX_JOBS_PER_RUN",
       "enabled": true,
-      "notes": "Character Careers - company board via Ashby's keyless public API (posting-api/job-board/character). detail_company_constant + detail_json_from_listing; base_url https://jobs.ashbyhq.com."
+      "notes": "Character Careers - company board via Ashby's keyless public API (posting-api/job-board/character). detail_company_constant + detail_json_from_listing; base_url https://jobs.ashbyhq.com. CI run 47216039846: 13 rows exported. Enabled."
     },
     {
       "code": "felix_careers",
@@ -3882,7 +3882,7 @@
       "timeout": 30,
       "max_env": "FELIX_CAREERS_MAX_JOBS_PER_RUN",
       "enabled": true,
-      "notes": "Felix Careers - company board via Ashby's keyless public API (posting-api/job-board/felix). detail_company_constant + detail_json_from_listing; base_url https://jobs.ashbyhq.com."
+      "notes": "Felix Careers - company board via Ashby's keyless public API (posting-api/job-board/felix). detail_company_constant + detail_json_from_listing; base_url https://jobs.ashbyhq.com. CI run 47216057604: 12 rows exported. Enabled."
     },
     {
       "code": "akur8_careers",
@@ -3891,7 +3891,7 @@
       "timeout": 30,
       "max_env": "AKUR8_CAREERS_MAX_JOBS_PER_RUN",
       "enabled": true,
-      "notes": "Akur8 Careers - company board via Ashby's keyless public API (posting-api/job-board/akur8). detail_company_constant + detail_json_from_listing; base_url https://jobs.ashbyhq.com."
+      "notes": "Akur8 Careers - company board via Ashby's keyless public API (posting-api/job-board/akur8). detail_company_constant + detail_json_from_listing; base_url https://jobs.ashbyhq.com. CI run 47216076322: 11 rows exported. Enabled."
     }
   ]
 }
