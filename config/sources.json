@@ -3360,7 +3360,7 @@
       "timeout": 30,
       "max_env": "FAIRYGODBOSS_MAX_JOBS_PER_RUN",
       "enabled": true,
-      "notes": "Fairygodboss (fairygodboss.com) - US job board focused on women and inclusive employers. Server-rendered listing: /jobs carries 20 /jobs/<company>/<slug>-<hash> anchors per page and ?page={page} walks the pager (pages 1-2 verified disjoint). The /jobs/find?job=<uuid> links are the board's own search results and are excluded by the job_link selector. Each ad publishes a schema.org JobPosting JSON-LD (title, hiringOrganization.name, jobLocation.address with locality/region/country, datePosted, validThrough, description). detail_json_ld is used with a locality/region/country location list. Currency USD; pay_period yearly; country_fallback empty so the ad address decides the country."
+      "notes": "Fairygodboss (fairygodboss.com) - US job board focused on women and inclusive employers. Server-rendered listing: /jobs carries 20 /jobs/<company>/<slug>-<hash> anchors per page and ?page={page} walks the pager (pages 1-2 verified disjoint). The /jobs/find?job=<uuid> links are the board's own search results and are excluded by the job_link selector. Each ad publishes a schema.org JobPosting JSON-LD (title, hiringOrganization.name, jobLocation.address with locality/region/country, datePosted, validThrough, description). detail_json_ld is used with a locality/region/country location list. Currency USD; pay_period yearly; country_fallback empty so the ad address decides the country. CI run 47194082989 (only=fairygodboss): 60 rows exported. Enabled."
     }
   ]
 }
