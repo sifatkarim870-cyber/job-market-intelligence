@@ -329,6 +329,35 @@ def test_offset_pagination_uses_page_size() -> None:
     assert client.listing_data_url(3) == "https://api.example.invalid/jobs?limit=20&offset=40"
 
 
+def test_json_cursor_pagination_appends_the_remembered_token() -> None:
+    """A JSON feed can page by an opaque token, not a number.
+
+    Workable's aggregate search answers page 2 to the same URL plus the
+    ``nextPageToken`` the previous response carried, so the client must keep
+    that token and append it as ``&pageToken=<token>`` (URL-encoded).
+    """
+    client = HtmlScraperClient(
+        "unit_test",
+        site_config=_site_config().model_copy(
+            update={
+                "listing_json_url": "https://api.example.invalid/jobs?query=",
+                "listing_pagination": "&pageToken={cursor}",
+                "listing_json_cursor_path": "nextPageToken",
+            }
+        ),
+    )
+
+    assert client.listing_data_url(1) == "https://api.example.invalid/jobs?query="
+    # No token remembered yet: later pages fall back to the bare URL.
+    assert client.listing_data_url(2) == "https://api.example.invalid/jobs?query="
+
+    client._remember_listing_cursor({"nextPageToken": "abc+/="})
+
+    assert client.listing_data_url(2) == (
+        "https://api.example.invalid/jobs?query=&pageToken=abc%2B%2F%3D"
+    )
+
+
 def test_html_offset_pagination_uses_page_size() -> None:
     """Some boards put the item offset in the *path*, not a query string.
 

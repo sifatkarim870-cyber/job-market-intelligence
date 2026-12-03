@@ -956,6 +956,14 @@ class HtmlScraperClient:
         if page <= 1:
             return base
         pagination = self._site_config.listing_pagination
+        if "{cursor}" in pagination:
+            # A JSON feed can page by an opaque token the previous response
+            # carried (Workable's ``nextPageToken``) instead of a number.
+            if not self._listing_cursor:
+                return base
+            return base + pagination.replace(
+                "{cursor}", quote(self._listing_cursor, safe="")
+            )
         if "{offset}" in pagination:
             offset = (page - 1) * self._site_config.listing_page_size
             return base + pagination.format(offset=offset)

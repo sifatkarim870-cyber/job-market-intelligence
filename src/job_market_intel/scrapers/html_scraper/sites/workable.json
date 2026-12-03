@@ -4,7 +4,7 @@
   "country": "United States",
   "base_url": "https://jobs.workable.com",
   "listing_path": "/",
-  "listing_json_url": "https://jobs.workable.com/api/v1/jobs?query=&page={page}",
+  "listing_json_url": "https://jobs.workable.com/api/v1/jobs?query=",
   "listing_json_path": "jobs",
   "listing_json_id_field": "id",
   "listing_json_url_field": "url",
@@ -18,7 +18,7 @@
     "employment_type": "employmentType",
     "job_category": "department"
   },
-  "max_pages": 1,
+  "max_pages": 3,
   "max_jobs_per_run": 60,
   "min_expected_jobs": 1,
   "title_priority": "h1,selector,og:title",
@@ -42,5 +42,7 @@
   "currency_iso_code": "USD",
   "pay_period": "yearly",
   "country_fallback": "",
-  "min_description_chars": 80
+  "min_description_chars": 80,
+  "listing_json_cursor_path": "nextPageToken",
+  "listing_pagination": "&pageToken={cursor}"
 }
