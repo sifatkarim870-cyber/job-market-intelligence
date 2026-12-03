@@ -3207,7 +3207,7 @@
       "timeout": 25,
       "max_env": "RADIOLOGYJOBS_MAX_JOBS_PER_RUN",
       "enabled": true,
-      "notes": "RadiologyJobs.com - US radiology/imaging healthcare job board. The listing is client-rendered, so discovery uses the sitemap-first mode against /sitemap-jobs.xml (~1,200 /job/<uuid>/ URLs) and reads the schema.org JobPosting JSON-LD from each detail page (title, hiringOrganization.name, jobLocation.address with locality/region, datePosted, validThrough, employmentType, baseSalary, description). detail_json_ld is used with a locality/region/country location list; salary is captured from baseSalary (currency USD, value.minValue/maxValue). Currency USD; pay_period weekly. SOURCE_HOME_COUNTRY pins radiologyjobs to US."
+      "notes": "RadiologyJobs.com - US radiology/imaging healthcare job board. The listing is client-rendered, so discovery uses the sitemap-first mode against /sitemap-jobs.xml (~1,200 /job/<uuid>/ URLs) and reads the schema.org JobPosting JSON-LD from each detail page (title, hiringOrganization.name, jobLocation.address with locality/region, datePosted, validThrough, employmentType, baseSalary, description). detail_json_ld is used with a locality/region/country location list; salary is captured from baseSalary (currency USD, value.minValue/maxValue). Currency USD; pay_period weekly. SOURCE_HOME_COUNTRY pins radiologyjobs to US. CI run 47150782748 (only=radiologyjobs): 60 rows exported. Enabled."
     },
     {
       "code": "jobs_nhs_uk",
@@ -3216,7 +3216,7 @@
       "timeout": 30,
       "max_env": "JOBS_NHS_UK_MAX_JOBS_PER_RUN",
       "enabled": true,
-      "notes": "NHS Jobs (www.jobs.nhs.uk) - UK National Health Service national job board. Server-rendered NHS.UK frontend: /candidate/search/results carries 10 /candidate/jobadvert/<ref> anchors per page and ?page={page} walks the pager (pages 1-3 verified disjoint). Detail pages are server-rendered with stable ids: #employer_name_details (employer/trust), #employer_country, #date_posted, #range_salary, #contract_type, plus the full ad body in .nhsuk-grid-column-two-thirds.wrap-paragraphs. The pay range is read from #range_salary with salary_text_regex (\"£32,073 to £39,043 a year\" -> min/max). The visible labels are h3 headings, which the label reader does not scan, so CSS ids are used instead. Currency GBP; pay_period yearly. Location is taken from #employer_country (United Kingdom) because a bare town string misresolves. SOURCE_HOME_COUNTRY pins jobs_nhs_uk to GB."
+      "notes": "NHS Jobs (www.jobs.nhs.uk) - UK National Health Service national job board. Server-rendered NHS.UK frontend: /candidate/search/results carries 10 /candidate/jobadvert/<ref> anchors per page and ?page={page} walks the pager (pages 1-3 verified disjoint). Detail pages are server-rendered with stable ids: #employer_name_details (employer/trust), #employer_country, #date_posted, #range_salary, #contract_type, plus the full ad body in .nhsuk-grid-column-two-thirds.wrap-paragraphs. The pay range is read from #range_salary with salary_text_regex (\"£32,073 to £39,043 a year\" -> min/max). The visible labels are h3 headings, which the label reader does not scan, so CSS ids are used instead. Currency GBP; pay_period yearly. Location is taken from #employer_country (United Kingdom) because a bare town string misresolves. SOURCE_HOME_COUNTRY pins jobs_nhs_uk to GB. CI run 47153061996 (only=jobs_nhs_uk): 59 rows exported. Enabled."
     }
   ]
 }
