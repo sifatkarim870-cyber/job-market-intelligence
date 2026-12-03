@@ -1,0 +1,47 @@
+{
+  "source_code": "jobsinnigeria",
+  "source_name": "Jobs in Nigeria (Nigeria)",
+  "country": "Nigeria",
+  "base_url": "https://jobsinnigeria.careers",
+  "listing_path": "/jobs",
+  "listing_pagination": "/page/{page}/",
+  "max_pages": 3,
+  "max_jobs_per_run": 60,
+  "min_expected_jobs": 1,
+  "selectors": {
+    "job_card": "",
+    "job_link": "a[href^='/jobs/']:not([href*='/jobs/page/'])",
+    "job_title": "h1",
+    "company": "#company",
+    "location": "#location",
+    "description": "#description",
+    "posted_date": "#posted_date",
+    "salary": "#salary",
+    "employment_type": "#employment_type",
+    "skills": ""
+  },
+  "title_priority": "h1,og:title,title-tag,selector",
+  "detail_url_pattern": "/jobs/[^/]+/$",
+  "id_from_url": true,
+  "id_url_regex": "/jobs/([^/]+)/$",
+  "detail_json_ld": true,
+  "detail_json_map": {
+    "title": "title",
+    "company": "hiringOrganization.name",
+    "location": [
+      "jobLocation.address.addressLocality",
+      "jobLocation.address.addressCountry"
+    ],
+    "description": "description",
+    "posted_date": "datePosted",
+    "employment_type": "employmentType"
+  },
+  "impersonate": "chrome",
+  "user_agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/124.0.0.0 Safari/537.36",
+  "request_timeout_seconds": 30,
+  "inter_request_delay_seconds": 1.0,
+  "currency_iso_code": "NGN",
+  "pay_period": "monthly",
+  "country_fallback": "Nigeria",
+  "min_description_chars": 80
+}
