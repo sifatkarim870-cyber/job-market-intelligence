@@ -250,6 +250,14 @@ DEFAULT_COMPANY_SLUGS: list[str] = [
     "newton",  # 4
     "legalist",  # 3
     "capacity",  # 2
+    "onemedical",  # 317
+    "wpp",  # 192
+    "betterhelp",  # 101
+    "tcs",  # 80
+    "honor",  # 16
+    "talkspace",  # 14
+    "modernhealth",  # 6
+    "papa",  # 1
 ]
 
 
