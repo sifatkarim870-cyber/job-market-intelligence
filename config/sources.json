@@ -3163,6 +3163,15 @@
       "max_env": "HCAREERS_MAX_JOBS_PER_RUN",
       "enabled": true,
       "notes": "Hcareers (www.hcareers.com) - US/Canada hospitality job board (hotels, restaurants, resorts). Server-rendered HTML: /jobs carries 12 /jobs/<id>-<slug> anchors per page and ?page={page} walks the pager (pages 1-2 verified disjoint). Each ad publishes a schema.org JobPosting JSON-LD (title, hiringOrganization.name, jobLocation.address, datePosted, validThrough, employmentType, baseSalary, description). detail_json_ld is used; salary is often a descriptive string in baseSalary.value (e.g. \".24 per hour\"). Currency USD; pay_period hourly. SOURCE_HOME_COUNTRY pins hcareers to US."
+    },
+    {
+      "code": "nodesk",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 25,
+      "max_env": "NODESK_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "NoDesk (nodesk.co) - remote-job board. The listing is client-rendered, so discovery uses the sitemap-first mode against /sitemap-jobs.xml (15,000+ /remote-jobs/<slug>/ URLs) and reads the schema.org JobPosting JSON-LD from each detail page (title, hiringOrganization.name, datePosted, employmentType, description; jobLocation is often null because the ads are remote). detail_json_ld is used. country_fallback is empty so remote ads land on the global-remote row. Currency USD; pay_period yearly."
     }
   ]
 }
