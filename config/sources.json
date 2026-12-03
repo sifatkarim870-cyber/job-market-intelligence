@@ -3045,7 +3045,7 @@
       "timeout": 25,
       "max_env": "JOBS_AC_UK_MAX_JOBS_PER_RUN",
       "enabled": true,
-      "notes": "jobs.ac.uk - UK academic/university job board. The listing UI is client-rendered, so discovery uses the sitemap-first mode against /sitemapindex.xml (-> sitemap0.xml) and reads the schema.org JobPosting JSON-LD from /job/<CODE>/<slug> (title, hiringOrganization.name, jobLocation.address, datePosted, validThrough, employmentType, description). Currency GBP; pay_period yearly. SOURCE_HOME_COUNTRY pins jobs_ac_uk to GB."
+      "notes": "jobs.ac.uk - UK academic/university job board. The listing UI is client-rendered, so discovery uses the sitemap-first mode against /sitemapindex.xml (-> sitemap0.xml) and reads the schema.org JobPosting JSON-LD from /job/<CODE>/<slug> (title, hiringOrganization.name, jobLocation.address, datePosted, validThrough, employmentType, description). Currency GBP; pay_period yearly. SOURCE_HOME_COUNTRY pins jobs_ac_uk to GB. CI run 47107410846 (only=jobs_ac_uk): 58 rows exported. Enabled."
     }
   ]
 }
