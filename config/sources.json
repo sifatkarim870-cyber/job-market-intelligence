@@ -2866,6 +2866,24 @@
       "max_env": "JOB_AM_MAX_JOBS_PER_RUN",
       "enabled": true,
       "notes": "Job.am (job.am) - Armenian job board. Built on the generic html_scraper framework: reads the /en/jobs listing and the schema.org JobPosting JSON-LD from /job/<slug>-<id> (title, hiringOrganization.name, jobLocation.address, datePosted, validThrough, employmentType, description). SOURCE_HOME_COUNTRY pins job_am to AM; currency AMD. Local run 2026-12-03: 5 inserted. CI run 47026670304 (only=job_am): 60 rows exported. Enabled."
+    },
+    {
+      "code": "nofluffjobs",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 25,
+      "max_env": "NOFLUFFJOBS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "No Fluff Jobs (nofluffjobs.com) - Polish IT job board. Generic html_scraper: /jobs listing + schema.org JobPosting JSON-LD from /job/<slug>. SOURCE_HOME_COUNTRY pins to PL; currency PLN."
+    },
+    {
+      "code": "turijobs",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 25,
+      "max_env": "TURIJOBS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "Turijobs (www.turijobs.com) - Spanish hospitality/tourism job board. Generic html_scraper: /es/ofertas-trabajo listing + schema.org JobPosting JSON-LD from /es/oferta/<city>/<slug>. SOURCE_HOME_COUNTRY pins to ES; currency EUR."
     }
   ]
 }
