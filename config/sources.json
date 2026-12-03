@@ -3172,6 +3172,15 @@
       "max_env": "NODESK_MAX_JOBS_PER_RUN",
       "enabled": true,
       "notes": "NoDesk (nodesk.co) - remote-job board. The listing is client-rendered, so discovery uses the sitemap-first mode against /sitemap-jobs.xml (15,000+ /remote-jobs/<slug>/ URLs) and reads the schema.org JobPosting JSON-LD from each detail page (title, hiringOrganization.name, datePosted, employmentType, description; jobLocation is often null because the ads are remote). detail_json_ld is used. country_fallback is empty so remote ads land on the global-remote row. Currency USD; pay_period yearly. CI run 47144416812 (only=nodesk): 60 rows exported. Enabled."
+    },
+    {
+      "code": "lawjobs",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 25,
+      "max_env": "LAWJOBS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "LawJobs.com - US legal job board. The listing UI is client-rendered, so discovery uses the sitemap-first mode against /sitemap_active_jobs.xml (~70 active /job/<slug>-<id> URLs) and reads the schema.org JobPosting JSON-LD from each detail page (title, hiringOrganization.name, jobLocation.address, datePosted, validThrough, employmentType, description). detail_json_ld is used with a locality/region/country location list so ads keep their city + state. Currency USD; pay_period yearly. SOURCE_HOME_COUNTRY pins lawjobs to US."
     }
   ]
 }
