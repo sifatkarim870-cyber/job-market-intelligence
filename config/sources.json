@@ -3109,6 +3109,15 @@
       "max_env": "DUKE_CAREERS_MAX_JOBS_PER_RUN",
       "enabled": true,
       "notes": "Duke University / Duke Health Careers (careers.duke.edu) - in-house employer board for Duke (US). Server-rendered iCIMS/CWS HTML with schema.org microdata: /search carries 25 /job/<slug>/<id>/ anchors per page and the iCIMS startrow query pages it (verified ?startrow=25 and ?startrow=50 return disjoint 25-ad sets). Each detail page carries itemprop=title/description/hiringOrganization/datePosted/jobLocation. The config reads company from [itemprop=hiringOrganization]@content (\"Duke Careers\"), location from [itemprop=addressLocality]@content (e.g. Cary/Durham) and the full [itemprop=description] body. datePosted is RFC-822 (\"Thu Dec 03 ...\") so the date parser cannot read it and posting_date falls back to the scrape date. Currency USD; pay_period yearly. Verified locally: batch PASSED."
+    },
+    {
+      "code": "workingnomads",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 25,
+      "max_env": "WORKINGNOMADS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "Working Nomads (www.workingnomads.com) - remote-job board. Keyless public JSON feed: GET https://www.workingnomads.com/api/exposed_jobs/ returns a bare array (~39 live ads) with url/title/description/company_name/category_name/tags/location/pub_date. The config uses listing_json_url + listing_json_path \"\" (bare array), listing_json_id_field/url_field = url (the feed has no numeric id), detail_json_from_listing so no detail request is needed, and maps title, company_name, location, description, pub_date and category_name. The ad URL is the board's /job/go/<id>/ outbound redirect. Country is left to the feed location field (values like USA, Germany, Worldwide / remote). Currency USD; pay_period yearly. Verified locally: 6/6 inserted, batch PASSED."
     }
   ]
 }
