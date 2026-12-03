@@ -2947,6 +2947,15 @@
       "max_env": "TOKYODEV_MAX_JOBS_PER_RUN",
       "enabled": true,
       "notes": "TokyoDev (tokyodev.com) - Japanese IT job board. Generic html_scraper: /jobs listing + schema.org JobPosting JSON-LD from /companies/<company>/jobs/<slug>. SOURCE_HOME_COUNTRY pins to JP; currency JPY. Local run 2026-12-03: inserted. CI run 47036425982: rows exported to Hugging Face. Enabled."
+    },
+    {
+      "code": "absolventa",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 25,
+      "max_env": "ABSOLVENTA_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "Absolventa (www.absolventa.de) - German graduate/entry-level job board. Generic html_scraper: walks /jobs?page={page} and reads the schema.org JobPosting JSON-LD from /stellenangebote/<id>-<slug> (title, hiringOrganization.name, jobLocation.address, datePosted, validThrough, employmentType, description). SOURCE_HOME_COUNTRY pins absolventa to DE; currency EUR."
     }
   ]
 }
