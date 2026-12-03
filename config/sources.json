@@ -2874,7 +2874,7 @@
       "timeout": 25,
       "max_env": "NOFLUFFJOBS_MAX_JOBS_PER_RUN",
       "enabled": true,
-      "notes": "No Fluff Jobs (nofluffjobs.com) - Polish IT job board. Generic html_scraper: /jobs listing + schema.org JobPosting JSON-LD from /job/<slug>. SOURCE_HOME_COUNTRY pins to PL; currency PLN."
+      "notes": "No Fluff Jobs (nofluffjobs.com) - Polish IT job board. Generic html_scraper: /jobs listing + schema.org JobPosting JSON-LD from /job/<slug>. SOURCE_HOME_COUNTRY pins to PL; currency PLN. Local run 2026-12-03: 5 inserted. CI run 47027872175 (only=nofluffjobs): 27 rows exported. Enabled."
     },
     {
       "code": "turijobs",
