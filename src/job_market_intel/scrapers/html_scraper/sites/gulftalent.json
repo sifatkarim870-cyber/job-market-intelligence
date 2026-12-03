@@ -55,7 +55,7 @@
     "unit": "baseSalary.value.unitText"
   },
   "impersonate": "chrome",
-  "user_agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/124.0.0.0 Safari/537.36",
+  "user_agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:128.0) Gecko/20100101 Firefox/128.0",
   "request_timeout_seconds": 30,
   "inter_request_delay_seconds": 1.0,
   "currency_iso_code": "USD",
