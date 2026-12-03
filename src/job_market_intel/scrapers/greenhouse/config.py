@@ -238,6 +238,18 @@ DEFAULT_COMPANY_SLUGS: list[str] = [
     "galaxy",  # 2
     "goodtime",  # 1
     "unqork",  # 1
+    "nice",  # 132
+    "zoominfo",  # 91
+    "jfrog",  # 86
+    "pubmatic",  # 84
+    "6sense",  # 36
+    "bandwidth",  # 31
+    "taboola",  # 29
+    "otter",  # 23
+    "salesloft",  # 19
+    "newton",  # 4
+    "legalist",  # 3
+    "capacity",  # 2
 ]
 
 
