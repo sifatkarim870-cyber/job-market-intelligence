@@ -3279,7 +3279,7 @@
       "timeout": 30,
       "max_env": "DICE_MAX_JOBS_PER_RUN",
       "enabled": true,
-      "notes": "Dice (www.dice.com) - US technology job board. Server-rendered listing: /jobs carries ~31 /job-detail/<uuid> anchors per page and ?page={page} walks the pager (pages 1-2 verified disjoint, ~30 each). Each ad publishes a schema.org JobPosting JSON-LD (title, hiringOrganization.name, jobLocation.address with locality/region, datePosted, employmentType, baseSalary, description). detail_json_ld is used with a locality/region/country location list; salary comes from baseSalary (currency USD; value may be a number or min/max). Currency USD; pay_period yearly. SOURCE_HOME_COUNTRY pins dice to US."
+      "notes": "Dice (www.dice.com) - US technology job board. Server-rendered listing: /jobs carries ~31 /job-detail/<uuid> anchors per page and ?page={page} walks the pager (pages 1-2 verified disjoint, ~30 each). Each ad publishes a schema.org JobPosting JSON-LD (title, hiringOrganization.name, jobLocation.address with locality/region, datePosted, employmentType, baseSalary, description). detail_json_ld is used with a locality/region/country location list; salary comes from baseSalary (currency USD; value may be a number or min/max). Currency USD; pay_period yearly. SOURCE_HOME_COUNTRY pins dice to US. CI run 47174982421 (only=dice, max_jobs=30): 16 rows exported, 44 detail pages carried no JobPosting JSON-LD (partial A/B or challenge on the runner; local 6/6 parsed). Enabled at a lower measured yield."
     },
     {
       "code": "dribbble_jobs",
@@ -3288,7 +3288,7 @@
       "timeout": 25,
       "max_env": "DRIBBBLE_JOBS_MAX_JOBS_PER_RUN",
       "enabled": true,
-      "notes": "Dribbble Jobs (dribbble.com/jobs) - design job board. Server-rendered listing: /jobs carries ~43 unique /jobs/<id>-<slug> anchors (the page also duplicates ~43 more with a ?source= tracking query, excluded by the job_link selector to avoid duplicate ids). No working page parameter was found, so each run covers the current list. Each ad publishes a schema.org JobPosting JSON-LD (title, hiringOrganization.name, jobLocation.address, datePosted, validThrough, employmentType, description). detail_json_ld is used with a locality/country location list. Pay is rarely disclosed. country_fallback is empty so the JSON-LD address decides the country."
+      "notes": "Dribbble Jobs (dribbble.com/jobs) - design job board. Server-rendered listing: /jobs carries ~43 unique /jobs/<id>-<slug> anchors (the page also duplicates ~43 more with a ?source= tracking query, excluded by the job_link selector to avoid duplicate ids). No working page parameter was found, so each run covers the current list. Each ad publishes a schema.org JobPosting JSON-LD (title, hiringOrganization.name, jobLocation.address, datePosted, validThrough, employmentType, description). detail_json_ld is used with a locality/country location list. Pay is rarely disclosed. country_fallback is empty so the JSON-LD address decides the country. CI run 47176177480 (only=dribbble_jobs): 43 rows exported. Enabled."
     },
     {
       "code": "designjobsboard",
@@ -3297,7 +3297,7 @@
       "timeout": 25,
       "max_env": "DESIGNJOBSBOARD_MAX_JOBS_PER_RUN",
       "enabled": true,
-      "notes": "Design Jobs Board (www.designjobsboard.com) - UK/global design job board (WordPress + WP Job Manager). The listing is client-rendered, so discovery uses the sitemap-first mode against /job_listing-sitemap1.xml (~77 /job/<id>/<slug>/ URLs) and reads the schema.org JobPosting JSON-LD from each detail page (title, hiringOrganization.name, jobLocation.address, datePosted, employmentType, description; pay when disclosed). detail_json_ld is used with a locality/country location list. country_fallback is empty so the JSON-LD address decides the country."
+      "notes": "Design Jobs Board (www.designjobsboard.com) - UK/global design job board (WordPress + WP Job Manager). The listing is client-rendered, so discovery uses the sitemap-first mode against /job_listing-sitemap1.xml (~77 /job/<id>/<slug>/ URLs) and reads the schema.org JobPosting JSON-LD from each detail page (title, hiringOrganization.name, jobLocation.address, datePosted, employmentType, description; pay when disclosed). detail_json_ld is used with a locality/country location list. country_fallback is empty so the JSON-LD address decides the country. CI run 47176970166 (only=designjobsboard): 60 rows exported. Enabled."
     }
   ]
 }
