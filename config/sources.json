@@ -4459,6 +4459,195 @@
       "max_env": "VAPI_CAREERS_MAX_JOBS_PER_RUN",
       "enabled": true,
       "notes": "Vapi Careers - company board via Ashby's keyless public API (posting-api/job-board/vapi). detail_company_constant + detail_json_from_listing; base_url https://jobs.ashbyhq.com. CI run 47225378429: 5 rows exported. Enabled."
+    },
+    {
+      "code": "baseten_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 30,
+      "max_env": "BASETEN_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "Baseten Careers - company board via Ashby's keyless public API (posting-api/job-board/baseten). detail_company_constant + detail_json_from_listing; base_url https://jobs.ashbyhq.com."
+    },
+    {
+      "code": "equip_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 30,
+      "max_env": "EQUIP_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "Equip Careers - company board via Ashby's keyless public API (posting-api/job-board/equip). detail_company_constant + detail_json_from_listing; base_url https://jobs.ashbyhq.com."
+    },
+    {
+      "code": "abridge_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 30,
+      "max_env": "ABRIDGE_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "Abridge Careers - company board via Ashby's keyless public API (posting-api/job-board/abridge). detail_company_constant + detail_json_from_listing; base_url https://jobs.ashbyhq.com."
+    },
+    {
+      "code": "hyperbolic_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 30,
+      "max_env": "HYPERBOLIC_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "Hyperbolic Careers - company board via Ashby's keyless public API (posting-api/job-board/hyperbolic). detail_company_constant + detail_json_from_listing; base_url https://jobs.ashbyhq.com."
+    },
+    {
+      "code": "workos_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 30,
+      "max_env": "WORKOS_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "WorkOS Careers - company board via Ashby's keyless public API (posting-api/job-board/workos). detail_company_constant + detail_json_from_listing; base_url https://jobs.ashbyhq.com."
+    },
+    {
+      "code": "weave_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 30,
+      "max_env": "WEAVE_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "Weave Careers - company board via Ashby's keyless public API (posting-api/job-board/weave). detail_company_constant + detail_json_from_listing; base_url https://jobs.ashbyhq.com."
+    },
+    {
+      "code": "tavus_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 30,
+      "max_env": "TAVUS_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "Tavus Careers - company board via Ashby's keyless public API (posting-api/job-board/tavus). detail_company_constant + detail_json_from_listing; base_url https://jobs.ashbyhq.com."
+    },
+    {
+      "code": "warp_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 30,
+      "max_env": "WARP_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "Warp Careers - company board via Ashby's keyless public API (posting-api/job-board/warp). detail_company_constant + detail_json_from_listing; base_url https://jobs.ashbyhq.com."
+    },
+    {
+      "code": "semgrep_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 30,
+      "max_env": "SEMGREP_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "Semgrep Careers - company board via Ashby's keyless public API (posting-api/job-board/semgrep). detail_company_constant + detail_json_from_listing; base_url https://jobs.ashbyhq.com."
+    },
+    {
+      "code": "zilliz_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 30,
+      "max_env": "ZILLIZ_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "Zilliz Careers - company board via Ashby's keyless public API (posting-api/job-board/zilliz). detail_company_constant + detail_json_from_listing; base_url https://jobs.ashbyhq.com."
+    },
+    {
+      "code": "skypilot_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 30,
+      "max_env": "SKYPILOT_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "SkyPilot Careers - company board via Ashby's keyless public API (posting-api/job-board/skypilot). detail_company_constant + detail_json_from_listing; base_url https://jobs.ashbyhq.com."
+    },
+    {
+      "code": "hedra_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 30,
+      "max_env": "HEDRA_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "Hedra Careers - company board via Ashby's keyless public API (posting-api/job-board/hedra). detail_company_constant + detail_json_from_listing; base_url https://jobs.ashbyhq.com."
+    },
+    {
+      "code": "ethyca_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 30,
+      "max_env": "ETHYCA_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "Ethyca Careers - company board via Ashby's keyless public API (posting-api/job-board/ethyca). detail_company_constant + detail_json_from_listing; base_url https://jobs.ashbyhq.com."
+    },
+    {
+      "code": "nabla_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 30,
+      "max_env": "NABLA_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "Nabla Careers - company board via Ashby's keyless public API (posting-api/job-board/nabla). detail_company_constant + detail_json_from_listing; base_url https://jobs.ashbyhq.com."
+    },
+    {
+      "code": "speechmatics_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 30,
+      "max_env": "SPEECHMATICS_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "Speechmatics Careers - company board via Ashby's keyless public API (posting-api/job-board/speechmatics). detail_company_constant + detail_json_from_listing; base_url https://jobs.ashbyhq.com."
+    },
+    {
+      "code": "lance_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 30,
+      "max_env": "LANCE_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "Lance Careers - company board via Ashby's keyless public API (posting-api/job-board/lance). detail_company_constant + detail_json_from_listing; base_url https://jobs.ashbyhq.com."
+    },
+    {
+      "code": "sfcompute_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 30,
+      "max_env": "SFCOMPUTE_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "SF Compute Careers - company board via Ashby's keyless public API (posting-api/job-board/sfcompute). detail_company_constant + detail_json_from_listing; base_url https://jobs.ashbyhq.com."
+    },
+    {
+      "code": "ollama_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 30,
+      "max_env": "OLLAMA_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "Ollama Careers - company board via Ashby's keyless public API (posting-api/job-board/ollama). detail_company_constant + detail_json_from_listing; base_url https://jobs.ashbyhq.com."
+    },
+    {
+      "code": "authzed_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 30,
+      "max_env": "AUTHZED_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "Authzed Careers - company board via Ashby's keyless public API (posting-api/job-board/authzed). detail_company_constant + detail_json_from_listing; base_url https://jobs.ashbyhq.com."
+    },
+    {
+      "code": "extend_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 30,
+      "max_env": "EXTEND_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "Extend Careers - company board via Ashby's keyless public API (posting-api/job-board/extend). detail_company_constant + detail_json_from_listing; base_url https://jobs.ashbyhq.com."
+    },
+    {
+      "code": "inference_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 30,
+      "max_env": "INFERENCE_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "Inference Careers - company board via Ashby's keyless public API (posting-api/job-board/inference). detail_company_constant + detail_json_from_listing; base_url https://jobs.ashbyhq.com."
     }
   ]
 }
