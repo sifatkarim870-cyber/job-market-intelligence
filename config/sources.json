@@ -3019,6 +3019,15 @@
       "max_env": "JOBTOPGUN_MAX_JOBS_PER_RUN",
       "enabled": true,
       "notes": "JobTopGun (www.jobtopgun.com) - Thai job board. The listing UI is client-rendered, so discovery uses the sitemap-first mode against /sitemaps/jobs-snapshot/sitemap/0.xml and reads the schema.org JobPosting JSON-LD from /th/jobs/j<id>-<id> (title, hiringOrganization.name, jobLocation.address, datePosted, validThrough, employmentType, description). SOURCE_HOME_COUNTRY pins jobtopgun to TH; currency THB."
+    },
+    {
+      "code": "careerviet",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 25,
+      "max_env": "CAREERVIET_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "CareerViet (careerviet.vn) - Vietnamese job board. The listing UI is client-rendered, so discovery uses the sitemap-first mode against /sitemap/job_vi_0.xml and reads the schema.org JobPosting JSON-LD from /vi/tim-viec-lam/<slug>.<hash>.html (title, hiringOrganization.name, jobLocation.address, datePosted, employmentType, description). SOURCE_HOME_COUNTRY pins careerviet to VN; currency VND."
     }
   ]
 }
