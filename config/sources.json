@@ -2758,6 +2758,15 @@
       "max_env": "RABOTA_KZ_MAX_JOBS_PER_RUN",
       "enabled": true,
       "notes": "Rabota.kz (rabota.kz) - Kazakhstani job board (separate from the HeadHunter hh.kz edition already built). Built on the generic html_scraper framework: walks /job/list?page={page} and reads the schema.org JobPosting JSON-LD from /job/list/<id> (title, hiringOrganization.name, jobLocation.address, datePosted, validThrough, employmentType, description, baseSalary in KZT). SOURCE_HOME_COUNTRY pins rabota_kz to KZ; currency KZT. Local run 2026-12-03: 5 inserted (1 dropped, empty description), 0 failed. CI run 46991878580 (only=rabota_kz, max_jobs=20): 36 rows exported to Hugging Face. Enabled."
+    },
+    {
+      "code": "emploi_ga",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 25,
+      "max_env": "EMPLOI_GA_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "Emploi Gabon (www.emploi.ga) - Gabonese job board (AfricaWork/AfricaTalents network). Server-rendered HTML, no JSON-LD, so it uses the generic html_scraper CSS selectors: walks /recherche-jobs-gabon?page={page} and reads h1 title, .job-description, .company-description and a location element from /offre-emploi-gabon/<slug>-<id>. SOURCE_HOME_COUNTRY pins emploi_ga to GA; currency XAF."
     }
   ]
 }

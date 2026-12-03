@@ -1,0 +1,39 @@
+{
+  "source_code": "emploi_ga",
+  "source_name": "Emploi Gabon (Gabon)",
+  "country": "Gabon",
+  "base_url": "https://www.emploi.ga",
+  "listing_path": "/recherche-jobs-gabon",
+  "listing_pagination": "?page={page}",
+  "max_pages": 4,
+  "max_jobs_per_run": 60,
+  "min_expected_jobs": 1,
+  "selectors": {
+    "job_card": "",
+    "job_link": "a[href*='/offre-emploi-gabon/']",
+    "job_title": "h1",
+    "company": "",
+    "location": "[class*=location]",
+    "description": ".job-description",
+    "posted_date": ".job-info",
+    "salary": "",
+    "employment_type": "",
+    "skills": ""
+  },
+  "title_priority": "h1,og:title,title-tag,selector",
+  "posted_date_regex": "\\d{2}\\.\\d{2}\\.\\d{4}",
+  "detail_label_map": {
+    "company": "Entreprise"
+  },
+  "detail_url_pattern": "/offre-emploi-gabon/",
+  "id_from_url": true,
+  "id_url_regex": "-([0-9]+)$",
+  "impersonate": "chrome",
+  "user_agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/124.0.0.0 Safari/537.36",
+  "request_timeout_seconds": 30,
+  "inter_request_delay_seconds": 1.0,
+  "currency_iso_code": "XAF",
+  "pay_period": "monthly",
+  "country_fallback": "Gabon",
+  "min_description_chars": 80
+}
