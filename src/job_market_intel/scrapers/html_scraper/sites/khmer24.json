@@ -1,0 +1,54 @@
+{
+  "source_code": "khmer24",
+  "source_name": "Khmer24 Jobs (Cambodia)",
+  "country": "Cambodia",
+  "base_url": "https://www.khmer24.com",
+  "listing_path": "/jobs",
+  "max_pages": 1,
+  "max_jobs_per_run": 60,
+  "min_expected_jobs": 1,
+  "selectors": {
+    "job_card": "",
+    "job_link": "a[href*='-adid-']",
+    "job_title": "h1",
+    "company": "",
+    "location": "",
+    "description": "article",
+    "posted_date": "",
+    "salary": "",
+    "employment_type": "",
+    "skills": ""
+  },
+  "title_priority": "h1,og:title,title-tag,selector",
+  "detail_url_pattern": "-adid-",
+  "id_from_url": true,
+  "id_url_regex": "-adid-(\\d+)",
+  "detail_json_ld": false,
+  "detail_json_ld_fill": true,
+  "detail_json_map": {
+    "title": "title",
+    "company": "hiringOrganization.name",
+    "location": [
+      "jobLocation.address.addressLocality",
+      "jobLocation.address.addressCountry"
+    ],
+    "description": "description",
+    "posted_date": "datePosted",
+    "employment_type": "employmentType"
+  },
+  "detail_json_salary": {
+    "currency": "baseSalary.currency",
+    "min": "baseSalary.value.minValue",
+    "max": "baseSalary.value.maxValue",
+    "value": "baseSalary.value.value",
+    "unit": "baseSalary.value.unitText"
+  },
+  "impersonate": "chrome",
+  "user_agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/124.0.0.0 Safari/537.36",
+  "request_timeout_seconds": 30,
+  "inter_request_delay_seconds": 1.0,
+  "currency_iso_code": "USD",
+  "pay_period": "monthly",
+  "country_fallback": "Cambodia",
+  "min_description_chars": 60
+}
