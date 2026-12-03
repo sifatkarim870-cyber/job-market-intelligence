@@ -3379,6 +3379,69 @@
       "max_env": "PALANTIR_CAREERS_MAX_JOBS_PER_RUN",
       "enabled": true,
       "notes": "Palantir Careers - Palantir Technologies' own global board via Lever's keyless public API (https://api.lever.co/v0/postings/palantir?mode=json, ~303 postings). Uses detail_company_constant (the Lever payload names no employer) with detail_json_from_listing; base_url is https://jobs.lever.co so hostedUrl passes the posting filter. Currency USD; pay_period yearly; country_fallback empty. CI run 47204855031 (only=palantir_careers): 60 rows exported. Enabled."
+    },
+    {
+      "code": "openai_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 30,
+      "max_env": "OPENAI_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "OpenAI Careers - OpenAI's global board via Ashby's keyless public API (posting-api/job-board/openai, ~880 postings). Uses detail_company_constant (the Ashby payload names no employer) and detail_json_from_listing; base_url https://jobs.ashbyhq.com so jobUrl passes the posting filter. Location is the Ashby location plus address.postalAddress.addressCountry."
+    },
+    {
+      "code": "airwallex_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 30,
+      "max_env": "AIRWALLEX_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "Airwallex Careers - global fintech board via Ashby (posting-api/job-board/airwallex, ~510 postings). detail_company_constant + detail_json_from_listing."
+    },
+    {
+      "code": "harvey_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 30,
+      "max_env": "HARVEY_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "Harvey Careers - legal-AI company board via Ashby (posting-api/job-board/harvey, ~370 postings). detail_company_constant + detail_json_from_listing."
+    },
+    {
+      "code": "sierra_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 30,
+      "max_env": "SIERRA_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "Sierra Careers - AI company board via Ashby (posting-api/job-board/sierra, ~200 postings). detail_company_constant + detail_json_from_listing."
+    },
+    {
+      "code": "perplexity_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 30,
+      "max_env": "PERPLEXITY_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "Perplexity AI Careers - board via Ashby (posting-api/job-board/perplexity, ~140 postings). detail_company_constant + detail_json_from_listing."
+    },
+    {
+      "code": "cohere_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 30,
+      "max_env": "COHERE_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "Cohere Careers - AI company board via Ashby (posting-api/job-board/cohere, ~115 postings). detail_company_constant + detail_json_from_listing."
+    },
+    {
+      "code": "elevenlabs_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 30,
+      "max_env": "ELEVENLABS_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "ElevenLabs Careers - AI company board via Ashby (posting-api/job-board/elevenlabs, ~95 postings). detail_company_constant + detail_json_from_listing."
     }
   ]
 }
