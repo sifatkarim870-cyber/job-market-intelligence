@@ -271,6 +271,10 @@ def mapped_json_html(
 
     title = plain(mapping.get("title", ""))
     company = plain(mapping.get("company", ""))
+    if not company.strip():
+        # A per-company ATS feed names the employer only in its URL slug; the
+        # site config supplies the constant so records are not "Unknown".
+        company = escape(unescape(site_config.detail_company_constant.strip()))
     location = escape(unescape(location_of(mapping.get("location", ""))))
     employment_type = plain(mapping.get("employment_type", ""))
     description = text_of(mapping.get("description", ""))

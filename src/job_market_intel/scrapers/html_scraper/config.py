@@ -280,6 +280,14 @@ class SiteConfig(BaseModel):
         default_factory=dict,
         description="Output field -> dotted JSON path (or list of paths to concatenate)",
     )
+    #: Per-company ATS feeds (Lever, Ashby) are parameterised by an employer
+    #: slug but never echo the company name in the payload, so a mapped feed
+    #: would store "Unknown employer" for every ad. This constant fills the
+    #: company only when the map produced no employer.
+    detail_company_constant: str = Field(
+        default="",
+        description="Employer name used when detail_json_map has no company",
+    )
     #: A schema.org ``baseSalary`` is structured -- a currency, a unit and a
     #: min/max or single value -- while :attr:`detail_json_map` can only render
     #: text, so a JSON-LD board's pay read as "not disclosed" even when the ad

@@ -3361,6 +3361,24 @@
       "max_env": "FAIRYGODBOSS_MAX_JOBS_PER_RUN",
       "enabled": true,
       "notes": "Fairygodboss (fairygodboss.com) - US job board focused on women and inclusive employers. Server-rendered listing: /jobs carries 20 /jobs/<company>/<slug>-<hash> anchors per page and ?page={page} walks the pager (pages 1-2 verified disjoint). The /jobs/find?job=<uuid> links are the board's own search results and are excluded by the job_link selector. Each ad publishes a schema.org JobPosting JSON-LD (title, hiringOrganization.name, jobLocation.address with locality/region/country, datePosted, validThrough, description). detail_json_ld is used with a locality/region/country location list. Currency USD; pay_period yearly; country_fallback empty so the ad address decides the country. CI run 47194082989 (only=fairygodboss): 60 rows exported. Enabled."
+    },
+    {
+      "code": "spotify_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 30,
+      "max_env": "SPOTIFY_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "Spotify Careers - Spotify's own global board via Lever's keyless public API (https://api.lever.co/v0/postings/spotify?mode=json, ~106 postings). This is the first per-company ATS source built with the new detail_company_constant feature: the Lever payload carries title, categories.location, categories.commitment, descriptionPlain and createdAt but no employer name, so the config supplies Spotify. detail_json_from_listing is used (no detail request); base_url is https://jobs.lever.co so the quality filter accepts the hostedUrl (jobs.lever.co) as on-site. Currency USD; pay_period yearly; country_fallback empty so the ad location decides the country."
+    },
+    {
+      "code": "palantir_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 30,
+      "max_env": "PALANTIR_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "Palantir Careers - Palantir Technologies' own global board via Lever's keyless public API (https://api.lever.co/v0/postings/palantir?mode=json, ~303 postings). Uses detail_company_constant (the Lever payload names no employer) with detail_json_from_listing; base_url is https://jobs.lever.co so hostedUrl passes the posting filter. Currency USD; pay_period yearly; country_fallback empty."
     }
   ]
 }

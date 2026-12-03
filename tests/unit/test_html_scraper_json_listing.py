@@ -539,6 +539,43 @@ def test_mapped_json_html_carries_the_employment_type() -> None:
     assert "<div id='employment_type'>Purna Waktu</div>" in html
 
 
+def test_json_detail_company_constant_fills_an_unmapped_employer() -> None:
+    """A per-company ATS payload (Lever/Ashby) never echoes its own name.
+
+    The endpoint is parameterised by the employer slug, so the config carries a
+    constant that fills the company div when the map produced none.
+    """
+    client = HtmlScraperClient(
+        "unit_test",
+        site_config=_site_config().model_copy(
+            update={
+                "detail_json_map": {"title": "text"},
+                "detail_company_constant": "Spotify",
+            }
+        ),
+    )
+
+    html = client._json_detail_as_html({"text": "Backend Engineer"}, "https://example.invalid/1")
+
+    assert "<div id='company'>Spotify</div>" in html
+
+
+def test_mapped_company_wins_over_the_constant() -> None:
+    client = HtmlScraperClient(
+        "unit_test",
+        site_config=_site_config().model_copy(
+            update={
+                "detail_json_map": {"company": "org.name"},
+                "detail_company_constant": "Constant",
+            }
+        ),
+    )
+
+    html = client._json_detail_as_html({"org": {"name": "Real Co"}}, "https://example.invalid/1")
+
+    assert "<div id='company'>Real Co</div>" in html
+
+
 def test_json_detail_can_publish_the_postings_canonical_url(monkeypatch) -> None:
     """Some listing APIs know only a numeric id, not the page's own address.
 
