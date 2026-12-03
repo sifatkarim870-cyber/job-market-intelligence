@@ -3081,7 +3081,7 @@
       "timeout": 25,
       "max_env": "CARIBBEANJOBS_MAX_JOBS_PER_RUN",
       "enabled": true,
-      "notes": "CaribbeanJobs.com (www.caribbeanjobs.com) - regional Caribbean job board (Trinidad and Tobago plus Guyana, Jamaica, Barbados, Suriname, etc.). Server-rendered ASP.NET HTML: /ShowResults.aspx carries 25 <slug>-Job-<id>.aspx anchors per page and ?page={page} walks pages (pages 1-2 verified disjoint). Each ad publishes a schema.org JobPosting JSON-LD (title, hiringOrganization.name, jobLocation.address.addressLocality e.g. San Juan/Barataria, datePosted, validThrough, employmentType, baseSalary, description). detail_json_ld is used. Salary is often published as \"Not disclosed\". Currency TTD; pay_period yearly. SOURCE_HOME_COUNTRY is left empty so the JSON-LD locality decides the country per ad."
+      "notes": "CaribbeanJobs.com (www.caribbeanjobs.com) - regional Caribbean job board (Trinidad and Tobago plus Guyana, Jamaica, Barbados, Suriname, etc.). Server-rendered ASP.NET HTML: /ShowResults.aspx carries 25 <slug>-Job-<id>.aspx anchors per page and ?page={page} walks pages (pages 1-2 verified disjoint). Each ad publishes a schema.org JobPosting JSON-LD (title, hiringOrganization.name, jobLocation.address.addressLocality e.g. San Juan/Barataria, datePosted, validThrough, employmentType, baseSalary, description). detail_json_ld is used. Salary is often published as \"Not disclosed\". Currency TTD; pay_period yearly. SOURCE_HOME_COUNTRY is left empty so the JSON-LD locality decides the country per ad. CI run 47116045790 (only=caribbeanjobs): 60 rows exported. Enabled."
     }
   ]
 }
