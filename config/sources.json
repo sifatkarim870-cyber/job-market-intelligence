@@ -3332,8 +3332,8 @@
       "script": "scripts/run_html_scraper.py",
       "timeout": 25,
       "max_env": "DEZEENJOBS_MAX_JOBS_PER_RUN",
-      "enabled": true,
-      "notes": "Dezeen Jobs (www.dezeenjobs.com) - global architecture/design job board. Server-rendered WordPress WP-Job-Manager; discovery uses the sitemap-first mode against /job_listing-sitemap1.xml (168 /job/<slug>-<id>/ URLs) and reads the schema.org JobPosting JSON-LD from each detail page (title, hiringOrganization.name, jobLocation.address, datePosted, employmentType, baseSalary, description). detail_json_ld is used with a locality/country location list; salary comes from baseSalary when disclosed. country_fallback is empty so the ad address decides the country. Currency GBP default; pay_period yearly."
+      "enabled": false,
+      "notes": "Dezeen Jobs (www.dezeenjobs.com) - global architecture/design job board. Server-rendered WordPress WP-Job-Manager; discovery uses the sitemap-first mode against /job_listing-sitemap1.xml (168 /job/<slug>-<id>/ URLs) and reads the schema.org JobPosting JSON-LD from each detail page (title, hiringOrganization.name, jobLocation.address, datePosted, employmentType, baseSalary, description). detail_json_ld is used with a locality/country location list; salary comes from baseSalary when disclosed. country_fallback is empty so the ad address decides the country. Currency GBP default; pay_period yearly. CI run 47182750129 (only=dezeenjobs): the sitemap https://www.dezeenjobs.com/job_listing-sitemap1.xml returned HTTP 403 from the GitHub runner while a residential IP gets 200 (local 6/6 parsed). DISABLED: datacenter-IP block; the sitemap-first config is kept for a residential proxy."
     }
   ]
 }
