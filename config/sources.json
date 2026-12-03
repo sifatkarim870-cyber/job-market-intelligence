@@ -3152,8 +3152,8 @@
       "script": "scripts/run_html_scraper.py",
       "timeout": 40,
       "max_env": "GULFTALENT_MAX_JOBS_PER_RUN",
-      "enabled": true,
-      "notes": "GulfTalent (www.gulftalent.com) - Gulf/Middle East professional job board. Server-rendered HTML: each country front /<country>/jobs carries ~34 /<country>/jobs/<slug>-<id> anchors and the path pager /<country>/jobs/{page} walks further pages (verified /uae/jobs vs /uae/jobs/2 share only promoted cards; city and category links are excluded by the detail_url_pattern). listing_paths cover uae, saudi-arabia, qatar, kuwait, oman, bahrain, egypt, jordan and lebanon. Each ad publishes a schema.org JobPosting JSON-LD (title, hiringOrganization.name, jobLocation.address with addressCountry/localities, datePosted, validThrough, employmentType, description). detail_json_ld is used. country_fallback is empty so each ad keeps its own Gulf country."
+      "enabled": false,
+      "notes": "GulfTalent (www.gulftalent.com) - Gulf/Middle East professional job board. Server-rendered HTML: each country front /<country>/jobs carries ~34 /<country>/jobs/<slug>-<id> anchors and the path pager /<country>/jobs/{page} walks further pages (verified /uae/jobs vs /uae/jobs/2 share only promoted cards; city and category links are excluded by the detail_url_pattern). listing_paths cover uae, saudi-arabia, qatar, kuwait, oman, bahrain, egypt, jordan and lebanon. Each ad publishes a schema.org JobPosting JSON-LD (title, hiringOrganization.name, jobLocation.address with addressCountry/localities, datePosted, validThrough, employmentType, description). detail_json_ld is used. country_fallback is empty so each ad keeps its own Gulf country. DISABLED IN CI 2026-12-03: local run inserts 4-6/6 rows, but the GitHub runner gets HTTP 403 on every listing page (/uae/jobs, /saudi-arabia/jobs, /qatar/jobs, ...) with both the Chrome and Firefox UA strings (CI run 47139162927: 0 records, 9 fetch failures). That is a datacenter-IP block, not a markup change; the config is kept so a residential proxy can re-enable it."
     }
   ]
 }
