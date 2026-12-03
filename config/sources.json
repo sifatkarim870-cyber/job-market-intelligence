@@ -3100,6 +3100,15 @@
       "max_env": "UOFT_CAREERS_MAX_JOBS_PER_RUN",
       "enabled": true,
       "notes": "University of Toronto Careers (jobs.utoronto.ca) - in-house employer board for the University of Toronto (Canada). Server-rendered iCIMS/CWS HTML with schema.org microdata: the listing is /search (50 /job/<slug>/<id>/ anchors per page; the pager is JS but the iCIMS startrow query works, verified /search?startrow=50 returns 50 disjoint ads), and each detail page carries itemprop=title/description/hiringOrganization/datePosted/jobLocation. The config reads company from [itemprop=hiringOrganization]@content (constant \"University of Toronto\"), location from [itemprop=addressLocality]@content (e.g. Toronto/Mississauga) and the full [itemprop=description] body (~1000+ words; it embeds \"Date Posted\" text). The datePosted meta is RFC-822 (\"Sat Nov 28 02:00:00 UTC 2026\") which the date parser cannot read, so posting_date falls back to the scrape date (posting_date_source=scrape_fallback). Currency CAD; pay_period yearly. Verified locally: 6/6 inserted, batch PASSED; rows carry the real University of Toronto employer, city and a full description."
+    },
+    {
+      "code": "duke_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 25,
+      "max_env": "DUKE_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "Duke University / Duke Health Careers (careers.duke.edu) - in-house employer board for Duke (US). Server-rendered iCIMS/CWS HTML with schema.org microdata: /search carries 25 /job/<slug>/<id>/ anchors per page and the iCIMS startrow query pages it (verified ?startrow=25 and ?startrow=50 return disjoint 25-ad sets). Each detail page carries itemprop=title/description/hiringOrganization/datePosted/jobLocation. The config reads company from [itemprop=hiringOrganization]@content (\"Duke Careers\"), location from [itemprop=addressLocality]@content (e.g. Cary/Durham) and the full [itemprop=description] body. datePosted is RFC-822 (\"Thu Dec 03 ...\") so the date parser cannot read it and posting_date falls back to the scrape date. Currency USD; pay_period yearly. Verified locally: batch PASSED."
     }
   ]
 }
