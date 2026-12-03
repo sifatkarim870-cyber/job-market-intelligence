@@ -2848,6 +2848,15 @@
       "max_env": "JOBGURUS_MAX_JOBS_PER_RUN",
       "enabled": true,
       "notes": "Jobgurus (www.jobgurus.com.ng) - Nigerian job board. Server-rendered, no JSON-LD, so uses generic html_scraper CSS selectors: walks /jobs and reads the h1 title and .main-content-section body from /jobs/view/<slug>. SOURCE_HOME_COUNTRY pins jobgurus to NG; currency NGN. Local run 2026-12-03: 5 inserted. CI run 47024418467 (only=jobgurus): 30 rows exported. Enabled."
+    },
+    {
+      "code": "vacancymail",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 25,
+      "max_env": "VACANCYMAIL_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "VacancyMail (www.vacancymail.co.zw) - Zimbabwean job board. The page carries a schema.org JSON-LD block but it is malformed (invalid control characters), so this uses generic html_scraper CSS selectors: walks /jobs?page={page} and reads the h1 title and .content-right-offset body from /jobs/<slug>-<id>/. SOURCE_HOME_COUNTRY pins vacancymail to ZW; currency USD."
     }
   ]
 }
