@@ -3199,6 +3199,15 @@
       "max_env": "WLU_CAREERS_MAX_JOBS_PER_RUN",
       "enabled": true,
       "notes": "Wilfrid Laurier University Careers (careers.wlu.ca) - in-house iCIMS/CWS employer board. /search carries 13 /job/<slug>/<id>/ anchors; startrow=13 returns no rows, so the board currently exposes a single page (13 ads). Detail pages carry schema.org microdata: itemprop=title/description/hiringOrganization/datePosted (addressLocality often absent, so location resolves to Canada). CAD, yearly. CI run 47148902170 (only=wlu_careers): 13 rows exported. Enabled."
+    },
+    {
+      "code": "radiologyjobs",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 25,
+      "max_env": "RADIOLOGYJOBS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "RadiologyJobs.com - US radiology/imaging healthcare job board. The listing is client-rendered, so discovery uses the sitemap-first mode against /sitemap-jobs.xml (~1,200 /job/<uuid>/ URLs) and reads the schema.org JobPosting JSON-LD from each detail page (title, hiringOrganization.name, jobLocation.address with locality/region, datePosted, validThrough, employmentType, baseSalary, description). detail_json_ld is used with a locality/region/country location list; salary is captured from baseSalary (currency USD, value.minValue/maxValue). Currency USD; pay_period weekly. SOURCE_HOME_COUNTRY pins radiologyjobs to US."
     }
   ]
 }

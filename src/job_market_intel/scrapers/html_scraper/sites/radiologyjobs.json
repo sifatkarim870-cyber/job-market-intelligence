@@ -1,0 +1,58 @@
+{
+  "source_code": "radiologyjobs",
+  "source_name": "RadiologyJobs.com",
+  "country": "United States",
+  "base_url": "https://radiologyjobs.com",
+  "listing_path": "/",
+  "listing_sitemap_url": "https://radiologyjobs.com/sitemap-jobs.xml",
+  "listing_sitemap_pattern": "/job/[0-9a-f-]{36}/$",
+  "listing_sitemap_limit": 60,
+  "listing_sitemap_children": 1,
+  "max_pages": 1,
+  "max_jobs_per_run": 60,
+  "min_expected_jobs": 1,
+  "selectors": {
+    "job_card": "",
+    "job_link": "",
+    "job_title": "h1",
+    "company": "#company",
+    "location": "#location",
+    "description": "#description",
+    "posted_date": "#posted_date",
+    "salary": "#salary",
+    "employment_type": "#employment_type",
+    "skills": ""
+  },
+  "title_priority": "h1,og:title,title-tag,selector",
+  "detail_url_pattern": "/job/[0-9a-f-]{36}/$",
+  "id_from_url": true,
+  "id_url_regex": "/job/([0-9a-f-]{36})/",
+  "detail_json_ld": true,
+  "detail_json_map": {
+    "title": "title",
+    "company": "hiringOrganization.name",
+    "location": [
+      "jobLocation.address.addressLocality",
+      "jobLocation.address.addressRegion",
+      "jobLocation.address.addressCountry"
+    ],
+    "description": "description",
+    "posted_date": "datePosted",
+    "employment_type": "employmentType"
+  },
+  "detail_json_salary": {
+    "currency": "baseSalary.currency",
+    "min": "baseSalary.value.minValue",
+    "max": "baseSalary.value.maxValue",
+    "value": "baseSalary.value.value",
+    "unit": "baseSalary.value.unitText"
+  },
+  "impersonate": "chrome",
+  "user_agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/124.0.0.0 Safari/537.36",
+  "request_timeout_seconds": 30,
+  "inter_request_delay_seconds": 1.0,
+  "currency_iso_code": "USD",
+  "pay_period": "weekly",
+  "country_fallback": "United States",
+  "min_description_chars": 80
+}
