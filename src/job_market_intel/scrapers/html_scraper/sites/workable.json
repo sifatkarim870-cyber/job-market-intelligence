@@ -18,7 +18,7 @@
     "employment_type": "employmentType",
     "job_category": "department"
   },
-  "max_pages": 3,
+  "max_pages": 1,
   "max_jobs_per_run": 60,
   "min_expected_jobs": 1,
   "title_priority": "h1,selector,og:title",
