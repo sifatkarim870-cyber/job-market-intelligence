@@ -4648,6 +4648,177 @@
       "max_env": "INFERENCE_CAREERS_MAX_JOBS_PER_RUN",
       "enabled": true,
       "notes": "Inference Careers - company board via Ashby's keyless public API (posting-api/job-board/inference). detail_company_constant + detail_json_from_listing; base_url https://jobs.ashbyhq.com. CI run 47228580186: 5 rows exported. Enabled."
+    },
+    {
+      "code": "gopuff_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 30,
+      "max_env": "GOPUFF_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "Gopuff Careers - company board via Lever's keyless public API (api.lever.co/v0/postings/gopuff?mode=json). detail_company_constant + detail_json_from_listing; base_url https://jobs.lever.co."
+    },
+    {
+      "code": "dnb_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 30,
+      "max_env": "DNB_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "DNB Careers - company board via Lever's keyless public API (api.lever.co/v0/postings/dnb?mode=json). detail_company_constant + detail_json_from_listing; base_url https://jobs.lever.co."
+    },
+    {
+      "code": "lessen_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 30,
+      "max_env": "LESSEN_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "Lessen Careers - company board via Lever's keyless public API (api.lever.co/v0/postings/lessen?mode=json). detail_company_constant + detail_json_from_listing; base_url https://jobs.lever.co."
+    },
+    {
+      "code": "pattern_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 30,
+      "max_env": "PATTERN_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "Pattern Careers - company board via Lever's keyless public API (api.lever.co/v0/postings/pattern?mode=json). detail_company_constant + detail_json_from_listing; base_url https://jobs.lever.co."
+    },
+    {
+      "code": "pointclickcare_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 30,
+      "max_env": "POINTCLICKCARE_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "PointClickCare Careers - company board via Lever's keyless public API (api.lever.co/v0/postings/pointclickcare?mode=json). detail_company_constant + detail_json_from_listing; base_url https://jobs.lever.co."
+    },
+    {
+      "code": "pivotal_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 30,
+      "max_env": "PIVOTAL_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "Pivotal Careers - company board via Lever's keyless public API (api.lever.co/v0/postings/pivotal?mode=json). detail_company_constant + detail_json_from_listing; base_url https://jobs.lever.co."
+    },
+    {
+      "code": "coupa_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 30,
+      "max_env": "COUPA_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "Coupa Careers - company board via Lever's keyless public API (api.lever.co/v0/postings/coupa?mode=json). detail_company_constant + detail_json_from_listing; base_url https://jobs.lever.co."
+    },
+    {
+      "code": "emburse_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 30,
+      "max_env": "EMBURSE_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "Emburse Careers - company board via Lever's keyless public API (api.lever.co/v0/postings/emburse?mode=json). detail_company_constant + detail_json_from_listing; base_url https://jobs.lever.co."
+    },
+    {
+      "code": "nium_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 30,
+      "max_env": "NIUM_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "Nium Careers - company board via Lever's keyless public API (api.lever.co/v0/postings/nium?mode=json). detail_company_constant + detail_json_from_listing; base_url https://jobs.lever.co."
+    },
+    {
+      "code": "capital_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 30,
+      "max_env": "CAPITAL_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "Capital Careers - company board via Lever's keyless public API (api.lever.co/v0/postings/capital?mode=json). detail_company_constant + detail_json_from_listing; base_url https://jobs.lever.co."
+    },
+    {
+      "code": "finix_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 30,
+      "max_env": "FINIX_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "Finix Careers - company board via Lever's keyless public API (api.lever.co/v0/postings/finix?mode=json). detail_company_constant + detail_json_from_listing; base_url https://jobs.lever.co."
+    },
+    {
+      "code": "everbridge_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 30,
+      "max_env": "EVERBRIDGE_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "Everbridge Careers - company board via Lever's keyless public API (api.lever.co/v0/postings/everbridge?mode=json). detail_company_constant + detail_json_from_listing; base_url https://jobs.lever.co."
+    },
+    {
+      "code": "matillion_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 30,
+      "max_env": "MATILLION_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "Matillion Careers - company board via Lever's keyless public API (api.lever.co/v0/postings/matillion?mode=json). detail_company_constant + detail_json_from_listing; base_url https://jobs.lever.co."
+    },
+    {
+      "code": "mindtickle_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 30,
+      "max_env": "MINDTICKLE_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "Mindtickle Careers - company board via Lever's keyless public API (api.lever.co/v0/postings/mindtickle?mode=json). detail_company_constant + detail_json_from_listing; base_url https://jobs.lever.co."
+    },
+    {
+      "code": "perforce_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 30,
+      "max_env": "PERFORCE_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "Perforce Careers - company board via Lever's keyless public API (api.lever.co/v0/postings/perforce?mode=json). detail_company_constant + detail_json_from_listing; base_url https://jobs.lever.co."
+    },
+    {
+      "code": "greenlight_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 30,
+      "max_env": "GREENLIGHT_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "Greenlight Careers - company board via Lever's keyless public API (api.lever.co/v0/postings/greenlight?mode=json). detail_company_constant + detail_json_from_listing; base_url https://jobs.lever.co."
+    },
+    {
+      "code": "openx_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 30,
+      "max_env": "OPENX_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "OpenX Careers - company board via Lever's keyless public API (api.lever.co/v0/postings/openx?mode=json). detail_company_constant + detail_json_from_listing; base_url https://jobs.lever.co."
+    },
+    {
+      "code": "outreach_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 30,
+      "max_env": "OUTREACH_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "Outreach Careers - company board via Lever's keyless public API (api.lever.co/v0/postings/outreach?mode=json). detail_company_constant + detail_json_from_listing; base_url https://jobs.lever.co."
+    },
+    {
+      "code": "bazaarvoice_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 30,
+      "max_env": "BAZAARVOICE_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "Bazaarvoice Careers - company board via Lever's keyless public API (api.lever.co/v0/postings/bazaarvoice?mode=json). detail_company_constant + detail_json_from_listing; base_url https://jobs.lever.co."
     }
   ]
 }
