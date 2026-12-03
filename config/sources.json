@@ -3180,7 +3180,7 @@
       "timeout": 25,
       "max_env": "LAWJOBS_MAX_JOBS_PER_RUN",
       "enabled": true,
-      "notes": "LawJobs.com - US legal job board. The listing UI is client-rendered, so discovery uses the sitemap-first mode against /sitemap_active_jobs.xml (~70 active /job/<slug>-<id> URLs) and reads the schema.org JobPosting JSON-LD from each detail page (title, hiringOrganization.name, jobLocation.address, datePosted, validThrough, employmentType, description). detail_json_ld is used with a locality/region/country location list so ads keep their city + state. Currency USD; pay_period yearly. SOURCE_HOME_COUNTRY pins lawjobs to US."
+      "notes": "LawJobs.com - US legal job board. The listing UI is client-rendered, so discovery uses the sitemap-first mode against /sitemap_active_jobs.xml (~70 active /job/<slug>-<id> URLs) and reads the schema.org JobPosting JSON-LD from each detail page (title, hiringOrganization.name, jobLocation.address, datePosted, validThrough, employmentType, description). detail_json_ld is used with a locality/region/country location list so ads keep their city + state. Currency USD; pay_period yearly. SOURCE_HOME_COUNTRY pins lawjobs to US. CI run 47146674004 (only=lawjobs): 60 rows exported. Enabled."
     },
     {
       "code": "uoguelph_careers",
@@ -3189,7 +3189,7 @@
       "timeout": 25,
       "max_env": "UOGUELPH_CAREERS_MAX_JOBS_PER_RUN",
       "enabled": true,
-      "notes": "University of Guelph Careers (careers.uoguelph.ca) - in-house iCIMS/CWS employer board. /search carries 20 /job/<slug>/<id>/ anchors and ?startrow={offset} pages it with stride 20 (page 1 vs startrow=20 disjoint, 20 each). Detail pages carry schema.org microdata: itemprop=title/description/hiringOrganization/addressLocality/addressRegion/addressCountry/datePosted. Config reads company, city, full description; datePosted is RFC-822 so posting_date falls back to scrape date. CAD, yearly."
+      "notes": "University of Guelph Careers (careers.uoguelph.ca) - in-house iCIMS/CWS employer board. /search carries 20 /job/<slug>/<id>/ anchors and ?startrow={offset} pages it with stride 20 (page 1 vs startrow=20 disjoint, 20 each). Detail pages carry schema.org microdata: itemprop=title/description/hiringOrganization/addressLocality/addressRegion/addressCountry/datePosted. Config reads company, city, full description; datePosted is RFC-822 so posting_date falls back to scrape date. CAD, yearly. CI run 47148101017 (only=uoguelph_careers): 59 rows exported. Enabled."
     },
     {
       "code": "wlu_careers",
@@ -3198,7 +3198,7 @@
       "timeout": 25,
       "max_env": "WLU_CAREERS_MAX_JOBS_PER_RUN",
       "enabled": true,
-      "notes": "Wilfrid Laurier University Careers (careers.wlu.ca) - in-house iCIMS/CWS employer board. /search carries 13 /job/<slug>/<id>/ anchors; startrow=13 returns no rows, so the board currently exposes a single page (13 ads). Detail pages carry schema.org microdata: itemprop=title/description/hiringOrganization/datePosted (addressLocality often absent, so location resolves to Canada). CAD, yearly."
+      "notes": "Wilfrid Laurier University Careers (careers.wlu.ca) - in-house iCIMS/CWS employer board. /search carries 13 /job/<slug>/<id>/ anchors; startrow=13 returns no rows, so the board currently exposes a single page (13 ads). Detail pages carry schema.org microdata: itemprop=title/description/hiringOrganization/datePosted (addressLocality often absent, so location resolves to Canada). CAD, yearly. CI run 47148902170 (only=wlu_careers): 13 rows exported. Enabled."
     }
   ]
 }
