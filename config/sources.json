@@ -3442,6 +3442,141 @@
       "max_env": "ELEVENLABS_CAREERS_MAX_JOBS_PER_RUN",
       "enabled": true,
       "notes": "ElevenLabs Careers - AI company board via Ashby (posting-api/job-board/elevenlabs, ~95 postings). detail_company_constant + detail_json_from_listing. CI run 47209313154 (only=elevenlabs_careers): 60 rows exported. Enabled."
+    },
+    {
+      "code": "notion_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 30,
+      "max_env": "NOTION_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "Notion Careers - company board via Ashby's keyless public API (posting-api/job-board/notion). Uses detail_company_constant (Ashby payloads name no employer) and detail_json_from_listing; base_url https://jobs.ashbyhq.com so jobUrl passes the posting filter; location is the Ashby location plus address.postalAddress.addressCountry."
+    },
+    {
+      "code": "supabase_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 30,
+      "max_env": "SUPABASE_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "Supabase Careers - company board via Ashby's keyless public API (posting-api/job-board/supabase). Uses detail_company_constant (Ashby payloads name no employer) and detail_json_from_listing; base_url https://jobs.ashbyhq.com so jobUrl passes the posting filter; location is the Ashby location plus address.postalAddress.addressCountry."
+    },
+    {
+      "code": "n8n_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 30,
+      "max_env": "N8N_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "n8n Careers - company board via Ashby's keyless public API (posting-api/job-board/n8n). Uses detail_company_constant (Ashby payloads name no employer) and detail_json_from_listing; base_url https://jobs.ashbyhq.com so jobUrl passes the posting filter; location is the Ashby location plus address.postalAddress.addressCountry."
+    },
+    {
+      "code": "socure_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 30,
+      "max_env": "SOCURE_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "Socure Careers - company board via Ashby's keyless public API (posting-api/job-board/socure). Uses detail_company_constant (Ashby payloads name no employer) and detail_json_from_listing; base_url https://jobs.ashbyhq.com so jobUrl passes the posting filter; location is the Ashby location plus address.postalAddress.addressCountry."
+    },
+    {
+      "code": "mollie_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 30,
+      "max_env": "MOLLIE_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "Mollie Careers - company board via Ashby's keyless public API (posting-api/job-board/mollie). Uses detail_company_constant (Ashby payloads name no employer) and detail_json_from_listing; base_url https://jobs.ashbyhq.com so jobUrl passes the posting filter; location is the Ashby location plus address.postalAddress.addressCountry."
+    },
+    {
+      "code": "writer_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 30,
+      "max_env": "WRITER_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "Writer Careers - company board via Ashby's keyless public API (posting-api/job-board/writer). Uses detail_company_constant (Ashby payloads name no employer) and detail_json_from_listing; base_url https://jobs.ashbyhq.com so jobUrl passes the posting filter; location is the Ashby location plus address.postalAddress.addressCountry."
+    },
+    {
+      "code": "moss_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 30,
+      "max_env": "MOSS_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "Moss Careers - company board via Ashby's keyless public API (posting-api/job-board/moss). Uses detail_company_constant (Ashby payloads name no employer) and detail_json_from_listing; base_url https://jobs.ashbyhq.com so jobUrl passes the posting filter; location is the Ashby location plus address.postalAddress.addressCountry."
+    },
+    {
+      "code": "linear_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 30,
+      "max_env": "LINEAR_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "Linear Careers - company board via Ashby's keyless public API (posting-api/job-board/linear). Uses detail_company_constant (Ashby payloads name no employer) and detail_json_from_listing; base_url https://jobs.ashbyhq.com so jobUrl passes the posting filter; location is the Ashby location plus address.postalAddress.addressCountry."
+    },
+    {
+      "code": "paxos_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 30,
+      "max_env": "PAXOS_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "Paxos Careers - company board via Ashby's keyless public API (posting-api/job-board/paxos). Uses detail_company_constant (Ashby payloads name no employer) and detail_json_from_listing; base_url https://jobs.ashbyhq.com so jobUrl passes the posting filter; location is the Ashby location plus address.postalAddress.addressCountry."
+    },
+    {
+      "code": "mesh_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 30,
+      "max_env": "MESH_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "Mesh Careers - company board via Ashby's keyless public API (posting-api/job-board/mesh). Uses detail_company_constant (Ashby payloads name no employer) and detail_json_from_listing; base_url https://jobs.ashbyhq.com so jobUrl passes the posting filter; location is the Ashby location plus address.postalAddress.addressCountry."
+    },
+    {
+      "code": "elliptic_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 30,
+      "max_env": "ELLIPTIC_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "Elliptic Careers - company board via Ashby's keyless public API (posting-api/job-board/elliptic). Uses detail_company_constant (Ashby payloads name no employer) and detail_json_from_listing; base_url https://jobs.ashbyhq.com so jobUrl passes the posting filter; location is the Ashby location plus address.postalAddress.addressCountry."
+    },
+    {
+      "code": "synthesia_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 30,
+      "max_env": "SYNTHESIA_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "Synthesia Careers - company board via Ashby's keyless public API (posting-api/job-board/synthesia). Uses detail_company_constant (Ashby payloads name no employer) and detail_json_from_listing; base_url https://jobs.ashbyhq.com so jobUrl passes the posting filter; location is the Ashby location plus address.postalAddress.addressCountry."
+    },
+    {
+      "code": "trulioo_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 30,
+      "max_env": "TRULIOO_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "Trulioo Careers - company board via Ashby's keyless public API (posting-api/job-board/trulioo). Uses detail_company_constant (Ashby payloads name no employer) and detail_json_from_listing; base_url https://jobs.ashbyhq.com so jobUrl passes the posting filter; location is the Ashby location plus address.postalAddress.addressCountry."
+    },
+    {
+      "code": "gamma_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 30,
+      "max_env": "GAMMA_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "Gamma Careers - company board via Ashby's keyless public API (posting-api/job-board/gamma). Uses detail_company_constant (Ashby payloads name no employer) and detail_json_from_listing; base_url https://jobs.ashbyhq.com so jobUrl passes the posting filter; location is the Ashby location plus address.postalAddress.addressCountry."
+    },
+    {
+      "code": "gainsight_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 30,
+      "max_env": "GAINSIGHT_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "Gainsight Careers - company board via Ashby's keyless public API (posting-api/job-board/gainsight). Uses detail_company_constant (Ashby payloads name no employer) and detail_json_from_listing; base_url https://jobs.ashbyhq.com so jobUrl passes the posting filter; location is the Ashby location plus address.postalAddress.addressCountry."
     }
   ]
 }
