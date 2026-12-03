@@ -1,0 +1,43 @@
+{
+  "source_code": "jobs_nhs_uk",
+  "source_name": "NHS Jobs (UK)",
+  "country": "United Kingdom",
+  "base_url": "https://www.jobs.nhs.uk",
+  "listing_path": "/candidate/search/results",
+  "listing_pagination": "?page={page}",
+  "max_pages": 6,
+  "max_jobs_per_run": 60,
+  "min_expected_jobs": 1,
+  "selectors": {
+    "job_card": "",
+    "job_link": "a[href*='/candidate/jobadvert/']",
+    "job_title": "h1",
+    "company": "#employer_name_details",
+    "location": "#employer_country",
+    "description": ".nhsuk-grid-column-two-thirds.wrap-paragraphs",
+    "posted_date": "#date_posted",
+    "salary": "#range_salary",
+    "employment_type": "#contract_type",
+    "skills": ""
+  },
+  "detail_label_map": {
+    "company": "Employer name",
+    "location": "Address",
+    "posted_date": "Date posted",
+    "salary": "Salary",
+    "employment_type": "Contract"
+  },
+  "title_priority": "h1,og:title,title-tag,selector",
+  "detail_url_pattern": "/candidate/jobadvert/[^/?]+",
+  "id_from_url": true,
+  "id_url_regex": "/candidate/jobadvert/([^/?]+)",
+  "impersonate": "chrome",
+  "user_agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/124.0.0.0 Safari/537.36",
+  "request_timeout_seconds": 30,
+  "inter_request_delay_seconds": 1.0,
+  "currency_iso_code": "GBP",
+  "pay_period": "yearly",
+  "country_fallback": "United Kingdom",
+  "min_description_chars": 80,
+  "salary_text_regex": "\u00a3\\s*(?P<min>[\\d,]+)(?:\\s+to\\s+\u00a3\\s*(?P<max>[\\d,]+))?"
+}
