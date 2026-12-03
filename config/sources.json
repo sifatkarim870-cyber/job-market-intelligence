@@ -3271,6 +3271,15 @@
       "max_env": "WORKABLE_MAX_JOBS_PER_RUN",
       "enabled": true,
       "notes": "Workable (jobs.workable.com) - keyless public API behind Workable's own global job search. GET https://jobs.workable.com/api/v1/jobs?query=&page={page} returns an envelope (totalSize ~175k) with jobs[] across every Workable employer. The listing item already carries everything: title, company.title, description + requirementsSection + benefitsSection (HTML), employmentType, department, locations[] (\"City, State, Country\"), created, and the public url (/view/<id>/<slug>). The config uses listing_json_url + listing_json_path=jobs + url field=url and detail_json_from_listing, so no detail request is needed; description is a template over the three HTML sections and location maps the locations list (comma-joined by the engine). The public URL path has no job keyword, so detail_url_pattern is set to /view/<id>/ to satisfy the posting filter. Currency USD; pay_period yearly; country_fallback empty so the location decides (some rows resolve to the global-remote bucket when the cleaner cannot match the city). Verified locally: 6/6 inserted, batch PASSED; companies/titles/descriptions look correct. CI run 47169864032 (only=workable): 20 rows exported (the API ignores the page parameter, so each run covers the latest 20 postings). Enabled. The engine now supports JSON cursor pagination: listing_json_cursor_path=nextPageToken + listing_pagination=\"&pageToken={cursor}\" walk the cursor, so a run collects 60 postings across 3 pages. CI run 47173074893 (only=workable, max_jobs=60): 60 rows exported. Enabled."
+    },
+    {
+      "code": "dice",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 30,
+      "max_env": "DICE_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "Dice (www.dice.com) - US technology job board. Server-rendered listing: /jobs carries ~31 /job-detail/<uuid> anchors per page and ?page={page} walks the pager (pages 1-2 verified disjoint, ~30 each). Each ad publishes a schema.org JobPosting JSON-LD (title, hiringOrganization.name, jobLocation.address with locality/region, datePosted, employmentType, baseSalary, description). detail_json_ld is used with a locality/region/country location list; salary comes from baseSalary (currency USD; value may be a number or min/max). Currency USD; pay_period yearly. SOURCE_HOME_COUNTRY pins dice to US."
     }
   ]
 }
