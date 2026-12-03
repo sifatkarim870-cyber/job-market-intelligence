@@ -2829,7 +2829,7 @@
       "timeout": 25,
       "max_env": "EMPLOI_TN_MAX_JOBS_PER_RUN",
       "enabled": true,
-      "notes": "Emploi Tunisie (www.emploitunisie.com) - Tunisian job board (AfricaWork/AfricaTalents network, same platform as emploi_ga). Server-rendered: walks /recherche-jobs-tunisie?page={page}, reads h1 title, .job-description, a location element and the Entreprise label from /offre-emploi-tunisie/<slug>-<id>. SOURCE_HOME_COUNTRY pins emploi_tn to TN; currency TND."
+      "notes": "Emploi Tunisie (www.emploitunisie.com) - Tunisian job board (AfricaWork/AfricaTalents network, same platform as emploi_ga). Server-rendered: walks /recherche-jobs-tunisie?page={page}, reads h1 title, .job-description, a location element and the Entreprise label from /offre-emploi-tunisie/<slug>-<id>. SOURCE_HOME_COUNTRY pins emploi_tn to TN; currency TND. Local run 2026-12-03: 5 inserted. CI run 47019328541 (only=emploi_tn): 60 rows exported. Enabled."
     }
   ]
 }
