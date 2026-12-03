@@ -2839,6 +2839,15 @@
       "max_env": "INTERNSHALA_MAX_JOBS_PER_RUN",
       "enabled": true,
       "notes": "Internshala (internshala.com) - Indian internships/fresher-jobs platform. Server-rendered, no JSON-LD, so uses generic html_scraper CSS selectors: walks /jobs/page-{page}/ and reads h1 title, .company_name, #location_names, .text-container description and .salary from /job/detail/<slug>. SOURCE_HOME_COUNTRY pins internshala to IN; currency INR. Local run 2026-12-03: 5 inserted. CI run 47020396976 (only=internshala): 60 rows exported. Enabled."
+    },
+    {
+      "code": "jobgurus",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 25,
+      "max_env": "JOBGURUS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "Jobgurus (www.jobgurus.com.ng) - Nigerian job board. Server-rendered, no JSON-LD, so uses generic html_scraper CSS selectors: walks /jobs and reads the h1 title and .main-content-section body from /jobs/view/<slug>. SOURCE_HOME_COUNTRY pins jobgurus to NG; currency NGN."
     }
   ]
 }
