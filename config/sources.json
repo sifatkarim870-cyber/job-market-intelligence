@@ -3072,7 +3072,7 @@
       "timeout": 25,
       "max_env": "CITYJOBS_NYC_MAX_JOBS_PER_RUN",
       "enabled": true,
-      "notes": "NYC City Jobs (cityjobs.nyc.gov) - official New York City government job board. Server-rendered HTML: /jobs carries 24 /job/<slug>-jid-<id> anchors per page and ?page={page} walks pages with no overlap (verified distinct page 2). Each ad publishes a schema.org JobPosting JSON-LD (title, hiringOrganization.name = \"New York City\", jobLocation.address.addressLocality e.g. QUEENS/Manhattan, datePosted, validThrough, employmentType, description). detail_json_ld is used. Currency USD; pay_period yearly. SOURCE_HOME_COUNTRY pins cityjobs_nyc to US."
+      "notes": "NYC City Jobs (cityjobs.nyc.gov) - official New York City government job board. Server-rendered HTML: /jobs carries 24 /job/<slug>-jid-<id> anchors per page and ?page={page} walks pages with no overlap (verified distinct page 2). Each ad publishes a schema.org JobPosting JSON-LD (title, hiringOrganization.name = \"New York City\", jobLocation.address.addressLocality e.g. QUEENS/Manhattan, datePosted, validThrough, employmentType, description). detail_json_ld is used. Currency USD; pay_period yearly. SOURCE_HOME_COUNTRY pins cityjobs_nyc to US. CI run 47110751431 (only=cityjobs_nyc): 60 rows exported. Enabled."
     }
   ]
 }
