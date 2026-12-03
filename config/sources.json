@@ -2766,7 +2766,7 @@
       "timeout": 25,
       "max_env": "EMPLOI_GA_MAX_JOBS_PER_RUN",
       "enabled": true,
-      "notes": "Emploi Gabon (www.emploi.ga) - Gabonese job board (AfricaWork/AfricaTalents network). Server-rendered HTML, no JSON-LD, so it uses the generic html_scraper CSS selectors: walks /recherche-jobs-gabon?page={page} and reads h1 title, .job-description, .company-description and a location element from /offre-emploi-gabon/<slug>-<id>. SOURCE_HOME_COUNTRY pins emploi_ga to GA; currency XAF."
+      "notes": "Emploi Gabon (www.emploi.ga) - Gabonese job board (AfricaWork/AfricaTalents network). Server-rendered HTML, no JSON-LD, so it uses the generic html_scraper CSS selectors: walks /recherche-jobs-gabon?page={page} and reads h1 title, .job-description, .company-description and a location element from /offre-emploi-gabon/<slug>-<id>. SOURCE_HOME_COUNTRY pins emploi_ga to GA; currency XAF. Local run 2026-12-03: 5 inserted, 0 failed. CI run 47011983762 (only=emploi_ga, max_jobs=20): 60 rows exported to Hugging Face. Enabled."
     }
   ]
 }
