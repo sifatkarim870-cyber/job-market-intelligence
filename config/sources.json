@@ -3000,7 +3000,7 @@
       "timeout": 25,
       "max_env": "ESLBASE_MAX_JOBS_PER_RUN",
       "enabled": true,
-      "notes": "ESLbase (www.eslbase.com) - global TEFL/ESL teaching job board. Generic html_scraper: reads the home listing and the schema.org JobPosting JSON-LD from /job/<slug>/ (title, hiringOrganization.name, jobLocation.address, datePosted, employmentType, description). Currency USD; postings are global TEFL roles."
+      "notes": "ESLbase (www.eslbase.com) - global TEFL/ESL teaching job board. Generic html_scraper: reads the home listing and the schema.org JobPosting JSON-LD from /job/<slug>/ (title, hiringOrganization.name, jobLocation.address, datePosted, employmentType, description). Currency USD; postings are global TEFL roles. CI run 47094315996 (only=eslbase): 11 rows exported. Enabled."
     }
   ]
 }
