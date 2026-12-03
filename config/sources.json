@@ -2920,6 +2920,15 @@
       "max_env": "JOBSINNIGERIA_MAX_JOBS_PER_RUN",
       "enabled": true,
       "notes": "Jobs in Nigeria (jobsinnigeria.careers) - Nigerian job board. Generic html_scraper: walks /jobs/page/{page}/ and reads the schema.org JobPosting JSON-LD from /jobs/<slug>/ (title, hiringOrganization.name, jobLocation.address, datePosted, employmentType, description). SOURCE_HOME_COUNTRY pins jobsinnigeria to NG; currency NGN. Local run 2026-12-03: 5 inserted. CI run 47031352556 (only=jobsinnigeria): 45 rows exported. Enabled."
+    },
+    {
+      "code": "thaijob",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 25,
+      "max_env": "THAIJOB_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "ThaiJob (www.thaijob.com) - Thai job board. Server-rendered, no JSON-LD, so uses generic html_scraper CSS selectors: reads the home listing and the h1 title, [class*=company] and [class*=detail] body from /job/<id>. SOURCE_HOME_COUNTRY pins thaijob to TH; currency THB."
     }
   ]
 }
