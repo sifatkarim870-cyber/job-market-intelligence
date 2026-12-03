@@ -2928,7 +2928,7 @@
       "timeout": 25,
       "max_env": "THAIJOB_MAX_JOBS_PER_RUN",
       "enabled": true,
-      "notes": "ThaiJob (www.thaijob.com) - Thai job board. Server-rendered, no JSON-LD, so uses generic html_scraper CSS selectors: reads the home listing and the h1 title, [class*=company] and [class*=detail] body from /job/<id>. SOURCE_HOME_COUNTRY pins thaijob to TH; currency THB."
+      "notes": "ThaiJob (www.thaijob.com) - Thai job board. Server-rendered, no JSON-LD, so uses generic html_scraper CSS selectors: reads the home listing and the h1 title, [class*=company] and [class*=detail] body from /job/<id>. SOURCE_HOME_COUNTRY pins thaijob to TH; currency THB. Local run 2026-12-03: 5 inserted. CI run 47033142506 (only=thaijob): 10 rows exported. Enabled."
     }
   ]
 }
