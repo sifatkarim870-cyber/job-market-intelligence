@@ -132,6 +132,41 @@ DEFAULT_COMPANY_SLUGS: list[str] = [
     "veracode",  # no longer resolving -- kept, see note
     "airtable",  # no longer resolving -- kept, see note
     "prisma",  # no longer resolving -- kept, see note
+    "braze",  # 376
+    "toast",  # 293
+    "xometry",  # 263
+    "tripactions",  # 241
+    "affirm",  # 219
+    "deliveroo",  # 192
+    "block",  # 181
+    "nuro",  # 104
+    "ripple",  # 101
+    "oura",  # 97
+    "justworks",  # 95
+    "togetherai",  # 82
+    "upstart",  # 73
+    "mercury",  # 68
+    "tanium",  # 64
+    "workato",  # 50
+    "peloton",  # 48
+    "seatgeek",  # 37
+    "starburst",  # 36
+    "tines",  # 31
+    "life360",  # 29
+    "betterment",  # 21
+    "stockx",  # 21
+    "squarespace",  # 19
+    "weee",  # 15
+    "project44",  # 12
+    "cockroachlabs",  # 8
+    "branch",  # 7
+    "public",  # 7
+    "earnest",  # 4
+    "lattice",  # 2
+    "medium",  # 2
+    "bird",  # 1
+    "glide",  # 1
+    "ramp",  # 1
 ]
 
 
@@ -162,7 +197,7 @@ class GreenhouseSettings(BaseSettings):
             "budget is spent, so this also decides how many boards are reached. "
             "Sized from measured CI throughput rather than guessed: greenhouse "
             "saves row-by-row, and commits 250 rows every 7.9-8.9 minutes "
-            "against Neon, i.e. 1.98 s/row. Against the registry's 45-minute "
+            "against a hosted CI database, i.e. 1.98 s/row. Against the registry's 45-minute "
             "step timeout that puts the ceiling at ~1,360 rows, so the previous "
             "default of 2,500 needed 82 minutes and every scheduled run was "
             "killed at 45 -- committing its first 1,250 rows and discarding the "
