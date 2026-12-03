@@ -2929,6 +2929,24 @@
       "max_env": "THAIJOB_MAX_JOBS_PER_RUN",
       "enabled": true,
       "notes": "ThaiJob (www.thaijob.com) - Thai job board. Server-rendered, no JSON-LD, so uses generic html_scraper CSS selectors: reads the home listing and the h1 title, [class*=company] and [class*=detail] body from /job/<id>. SOURCE_HOME_COUNTRY pins thaijob to TH; currency THB. Local run 2026-12-03: 5 inserted. CI run 47033142506 (only=thaijob): 10 rows exported. Enabled."
+    },
+    {
+      "code": "japan_dev",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 25,
+      "max_env": "JAPAN_DEV_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "Japan Dev (japan-dev.com) - Japan IT job board for English-speaking engineers. Generic html_scraper: /jobs listing + schema.org JobPosting JSON-LD from /jobs/<company>/<slug>. SOURCE_HOME_COUNTRY pins to JP; currency JPY."
+    },
+    {
+      "code": "tokyodev",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 25,
+      "max_env": "TOKYODEV_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "TokyoDev (tokyodev.com) - Japanese IT job board. Generic html_scraper: /jobs listing + schema.org JobPosting JSON-LD from /companies/<company>/jobs/<slug>. SOURCE_HOME_COUNTRY pins to JP; currency JPY."
     }
   ]
 }
