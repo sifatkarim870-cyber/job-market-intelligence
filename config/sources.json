@@ -3351,7 +3351,7 @@
       "timeout": 30,
       "max_env": "JOBSALERT_PK_MAX_JOBS_PER_RUN",
       "enabled": true,
-      "notes": "JobsAlert.pk (jobsalert.pk) - Pakistani government/private job board. The listing is a WordPress site; discovery uses the sitemap-first mode against /sitemap_index.xml, following the first two child sitemaps (post-sitemap1/2, ~950+ job posts each) and keeping URLs that end in a numeric post id. Each ad publishes a schema.org JobPosting JSON-LD (title, hiringOrganization.name, jobLocation.address with addressCountry PK + region, datePosted, validThrough, employmentType, baseSalary, description). detail_json_ld is used with a locality/region/country location list; salary comes from baseSalary (PKR). Currency PKR; pay_period monthly. SOURCE_HOME_COUNTRY pins jobsalert_pk to PK."
+      "notes": "JobsAlert.pk (jobsalert.pk) - Pakistani government/private job board. The listing is a WordPress site; discovery uses the sitemap-first mode against /sitemap_index.xml, following the first two child sitemaps (post-sitemap1/2, ~950+ job posts each) and keeping URLs that end in a numeric post id. Each ad publishes a schema.org JobPosting JSON-LD (title, hiringOrganization.name, jobLocation.address with addressCountry PK + region, datePosted, validThrough, employmentType, baseSalary, description). detail_json_ld is used with a locality/region/country location list; salary comes from baseSalary (PKR). Currency PKR; pay_period monthly. SOURCE_HOME_COUNTRY pins jobsalert_pk to PK. CI run 47191716745 (only=jobsalert_pk): 50 rows exported. Enabled."
     }
   ]
 }
