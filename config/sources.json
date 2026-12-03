@@ -3252,7 +3252,7 @@
       "timeout": 25,
       "max_env": "UVA_CAREERS_MAX_JOBS_PER_RUN",
       "enabled": true,
-      "notes": "University of Amsterdam (werkenbij.uva.nl) - in-house Dutch university board. Server-rendered: /vacatures lists 10 /vacatures/<slug>-<id> anchors per page and the pager walks ?o={offset} (stride 10; page 1 vs o=10 verified disjoint, o=20 returns the final 3 of 23 current ads). Each ad publishes a schema.org JobPosting JSON-LD (title, hiringOrganization, jobLocation.address with addressCountry Netherlands + Amsterdam, datePosted, validThrough, baseSalary, description). detail_json_ld is used with a locality/country location list; salary comes from baseSalary (currency EUR, value min/max). Currency EUR; pay_period monthly. SOURCE_HOME_COUNTRY pins uva_careers to NL."
+      "notes": "University of Amsterdam (werkenbij.uva.nl) - in-house Dutch university board. Server-rendered: /vacatures lists 10 /vacatures/<slug>-<id> anchors per page and the pager walks ?o={offset} (stride 10; page 1 vs o=10 verified disjoint, o=20 returns the final 3 of 23 current ads). Each ad publishes a schema.org JobPosting JSON-LD (title, hiringOrganization, jobLocation.address with addressCountry Netherlands + Amsterdam, datePosted, validThrough, baseSalary, description). detail_json_ld is used with a locality/country location list; salary comes from baseSalary (currency EUR, value min/max). Currency EUR; pay_period monthly. SOURCE_HOME_COUNTRY pins uva_careers to NL. CI run 47163667994 (only=uva_careers): 23 rows exported. Enabled."
     }
   ]
 }
