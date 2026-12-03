@@ -2893,6 +2893,15 @@
       "max_env": "BULLDOGJOB_MAX_JOBS_PER_RUN",
       "enabled": false,
       "notes": "Bulldogjob (bulldogjob.pl) - Polish IT job board. Generic html_scraper: walks /companies/jobs/s/page,{page} and reads the schema.org JobPosting JSON-LD from /companies/jobs/<id>-<slug> (title, hiringOrganization.name, jobLocation.address, datePosted, employmentType, description). SOURCE_HOME_COUNTRY pins bulldogjob to PL; currency PLN. DISABLED: the /companies/jobs listing is client-rendered (its detail links appear only intermittently), so the generic HTML engine finds no job links. Needs the browser engine."
+    },
+    {
+      "code": "ish_uz",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 25,
+      "max_env": "ISH_UZ_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "Ish.uz (ish.uz) - Uzbekistani job board. Generic html_scraper: reads the /jobs listing and the schema.org JobPosting JSON-LD from /jobs/<id> (title, hiringOrganization.name, jobLocation.address, datePosted, employmentType, description). SOURCE_HOME_COUNTRY pins ish_uz to UZ; currency UZS."
     }
   ]
 }
