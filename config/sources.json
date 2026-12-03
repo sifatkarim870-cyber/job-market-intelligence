@@ -2856,7 +2856,7 @@
       "timeout": 25,
       "max_env": "VACANCYMAIL_MAX_JOBS_PER_RUN",
       "enabled": true,
-      "notes": "VacancyMail (www.vacancymail.co.zw) - Zimbabwean job board. The page carries a schema.org JSON-LD block but it is malformed (invalid control characters), so this uses generic html_scraper CSS selectors: walks /jobs?page={page} and reads the h1 title and .content-right-offset body from /jobs/<slug>-<id>/. SOURCE_HOME_COUNTRY pins vacancymail to ZW; currency USD."
+      "notes": "VacancyMail (www.vacancymail.co.zw) - Zimbabwean job board. The page carries a schema.org JSON-LD block but it is malformed (invalid control characters), so this uses generic html_scraper CSS selectors: walks /jobs?page={page} and reads the h1 title and .content-right-offset body from /jobs/<slug>-<id>/. SOURCE_HOME_COUNTRY pins vacancymail to ZW; currency USD. Local run 2026-12-03: 4 inserted. CI run 47025599781 (only=vacancymail): 40 rows exported. Enabled."
     }
   ]
 }
