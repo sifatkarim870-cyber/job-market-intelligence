@@ -3055,6 +3055,15 @@
       "max_env": "ACADEMICS_DE_MAX_JOBS_PER_RUN",
       "enabled": true,
       "notes": "academics.de - German academic/university job board (professorships, research and non-academic university roles). Server-rendered HTML: /jobs carries 50 /jobs/<slug>-<id> anchors per page and /jobs?page={page} walks pages with no overlap. Each ad publishes a schema.org JobPosting JSON-LD (title, hiringOrganization.name, jobLocation.address, datePosted, validThrough, employmentType, baseSalary, description). detail_json_ld is used so pay comes from baseSalary (currency EUR, unitText YEAR). SOURCE_HOME_COUNTRY pins academics_de to DE; currency EUR; pay_period yearly. CI run 47108520922 (only=academics_de): 46 rows exported. Enabled."
+    },
+    {
+      "code": "harvard_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 25,
+      "max_env": "HARVARD_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "Harvard University Careers (careers.harvard.edu) - in-house employer board for Harvard University (US). Server-rendered HTML: /jobs carries 12 /job/<slug>-jid-<id> anchors per page and ?page={page} walks pages with no overlap (verified distinct page 2). Each ad publishes a schema.org JobPosting JSON-LD (title, hiringOrganization.name, jobLocation.address.addressLocality e.g. \"Cambridge, MA\", datePosted, validThrough, employmentType, description). detail_json_ld is used. Currency USD; pay_period yearly. SOURCE_HOME_COUNTRY pins harvard_careers to US."
     }
   ]
 }
