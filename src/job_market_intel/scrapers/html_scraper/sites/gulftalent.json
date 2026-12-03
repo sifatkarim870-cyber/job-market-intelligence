@@ -1,0 +1,65 @@
+{
+  "source_code": "gulftalent",
+  "source_name": "GulfTalent",
+  "country": "United Arab Emirates",
+  "base_url": "https://www.gulftalent.com",
+  "listing_path": "/uae/jobs",
+  "listing_paths": [
+    "/saudi-arabia/jobs",
+    "/qatar/jobs",
+    "/kuwait/jobs",
+    "/oman/jobs",
+    "/bahrain/jobs",
+    "/egypt/jobs",
+    "/jordan/jobs",
+    "/lebanon/jobs"
+  ],
+  "listing_pagination": "/{page}",
+  "max_pages": 2,
+  "max_jobs_per_run": 60,
+  "min_expected_jobs": 1,
+  "selectors": {
+    "job_card": "",
+    "job_link": "a[href*='/jobs/']:not([href*='/jobs/city/']):not([href*='/jobs/category/']):not([href*='/jobs/industry/']):not([href*='/jobs/company/']):not([href*='/jobs/seniority/']):not([href*='gulf-nationals']):not([href$='/jobs/city']):not([href$='/jobs/category']):not([href$='/jobs/industry']):not([href$='/jobs/company']):not([href$='/jobs/seniority']):not([href$='/jobs/country']):not([href$='/jobs']):not([href*='/jobs/1']):not([href*='/jobs/2']):not([href*='/jobs/3']):not([href*='/jobs/4']):not([href*='/jobs/5']):not([href*='/jobs/6']):not([href*='/jobs/7']):not([href*='/jobs/8']):not([href*='/jobs/9'])",
+    "job_title": "h1",
+    "company": "#company",
+    "location": "#location",
+    "description": "#description",
+    "posted_date": "#posted_date",
+    "salary": "#salary",
+    "employment_type": "#employment_type",
+    "skills": ""
+  },
+  "title_priority": "h1,og:title,title-tag,selector",
+  "detail_url_pattern": "/[a-z-]+/jobs/[a-z0-9-]+-\\d+$",
+  "id_from_url": true,
+  "id_url_regex": "/jobs/[a-z0-9-]+-(\\d+)$",
+  "detail_json_ld": true,
+  "detail_json_map": {
+    "title": "title",
+    "company": "hiringOrganization.name",
+    "location": [
+      "jobLocation.address.addressLocality",
+      "jobLocation.address.addressRegion",
+      "jobLocation.address.addressCountry"
+    ],
+    "description": "description",
+    "posted_date": "datePosted",
+    "employment_type": "employmentType"
+  },
+  "detail_json_salary": {
+    "currency": "baseSalary.currency",
+    "min": "baseSalary.value.minValue",
+    "max": "baseSalary.value.maxValue",
+    "value": "baseSalary.value.value",
+    "unit": "baseSalary.value.unitText"
+  },
+  "impersonate": "chrome",
+  "user_agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/124.0.0.0 Safari/537.36",
+  "request_timeout_seconds": 30,
+  "inter_request_delay_seconds": 1.0,
+  "currency_iso_code": "USD",
+  "pay_period": "monthly",
+  "country_fallback": "",
+  "min_description_chars": 80
+}
