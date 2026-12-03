@@ -3343,6 +3343,15 @@
       "max_env": "INDIEGAMEJOBS_MAX_JOBS_PER_RUN",
       "enabled": true,
       "notes": "Indie Game Jobs (www.indiegamejobs.com) - indie game industry job board. Server-rendered listing: /jobs carries ~20 /jobs/<slug>-<id> anchors per page and ?page={page} walks the pager (page 2 verified with new ads). Each ad publishes a schema.org JobPosting JSON-LD (title, hiringOrganization.name, jobLocation.address, datePosted, employmentType, description). detail_json_ld is used with a locality/country location list. Pay is rarely disclosed. country_fallback is empty so the ad address decides the country; USD default, pay_period yearly. CI run 47183633025 (only=indiegamejobs): 59 rows exported. Enabled."
+    },
+    {
+      "code": "jobsalert_pk",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 30,
+      "max_env": "JOBSALERT_PK_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "JobsAlert.pk (jobsalert.pk) - Pakistani government/private job board. The listing is a WordPress site; discovery uses the sitemap-first mode against /sitemap_index.xml, following the first two child sitemaps (post-sitemap1/2, ~950+ job posts each) and keeping URLs that end in a numeric post id. Each ad publishes a schema.org JobPosting JSON-LD (title, hiringOrganization.name, jobLocation.address with addressCountry PK + region, datePosted, validThrough, employmentType, baseSalary, description). detail_json_ld is used with a locality/region/country location list; salary comes from baseSalary (PKR). Currency PKR; pay_period monthly. SOURCE_HOME_COUNTRY pins jobsalert_pk to PK."
     }
   ]
 }
