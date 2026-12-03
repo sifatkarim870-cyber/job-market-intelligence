@@ -2992,6 +2992,15 @@
       "max_env": "JOBSINMALTA_MAX_JOBS_PER_RUN",
       "enabled": true,
       "notes": "Jobs in Malta (www.jobsinmalta.com) - Maltese job board. Generic html_scraper: walks /jobs?page={page} and reads the schema.org JobPosting JSON-LD from /job/<category>/<slug>-<id> (title, hiringOrganization.name, jobLocation.address, datePosted, validThrough, employmentType, description). SOURCE_HOME_COUNTRY pins jobsinmalta to MT; currency EUR. CI run 47088698249 (only=jobsinmalta): 20 rows exported. Enabled."
+    },
+    {
+      "code": "eslbase",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 25,
+      "max_env": "ESLBASE_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "ESLbase (www.eslbase.com) - global TEFL/ESL teaching job board. Generic html_scraper: reads the home listing and the schema.org JobPosting JSON-LD from /job/<slug>/ (title, hiringOrganization.name, jobLocation.address, datePosted, employmentType, description). Currency USD; postings are global TEFL roles."
     }
   ]
 }
