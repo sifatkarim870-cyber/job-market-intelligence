@@ -2820,7 +2820,7 @@
       "timeout": 25,
       "max_env": "FUZU_MAX_JOBS_PER_RUN",
       "enabled": true,
-      "notes": "Fuzu (www.fuzu.com) - East/West African job network covering Kenya, Uganda, Tanzania, Rwanda, Nigeria and Ghana via country-scoped /<country>/jobs/<slug> URLs. The listing is server-rendered; detail pages carry a schema.org JobPosting JSON-LD (title, hiringOrganization.name, datePosted, validThrough, employmentType, description). Built on the generic html_scraper framework. Country varies per ad."
+      "notes": "Fuzu (www.fuzu.com) - East/West African job network covering Kenya, Uganda, Tanzania, Rwanda, Nigeria and Ghana via country-scoped /<country>/jobs/<slug> URLs. The listing is server-rendered; detail pages carry a schema.org JobPosting JSON-LD (title, hiringOrganization.name, datePosted, validThrough, employmentType, description). Built on the generic html_scraper framework. Country varies per ad. Local run 2026-12-03: 5 inserted. CI run 47018069203 (only=fuzu): 10 rows exported. Enabled."
     }
   ]
 }
