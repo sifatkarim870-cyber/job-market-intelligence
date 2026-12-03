@@ -2775,7 +2775,7 @@
       "timeout": 25,
       "max_env": "JOBARTIS_MAX_JOBS_PER_RUN",
       "enabled": true,
-      "notes": "Jobartis (m.jobartis.com) - Angola's main national job board (the desktop listing is client-rendered, so discovery uses the server-rendered mobile homepage). Built on the generic html_scraper framework with CSS selectors: h1 title, [class*=company], [class*=description] from /emprego-<slug>. SOURCE_HOME_COUNTRY pins jobartis to AO; currency AOA."
+      "notes": "Jobartis (m.jobartis.com) - Angola's main national job board (the desktop listing is client-rendered, so discovery uses the server-rendered mobile homepage). Built on the generic html_scraper framework with CSS selectors: h1 title, [class*=company], [class*=description] from /emprego-<slug>. SOURCE_HOME_COUNTRY pins jobartis to AO; currency AOA. Local run 2026-12-03: 5 inserted, 0 failed. CI run 47014186904 (only=jobartis, max_jobs=20): 10 rows exported to Hugging Face. Enabled."
     }
   ]
 }
