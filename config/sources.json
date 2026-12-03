@@ -2965,6 +2965,24 @@
       "max_env": "JOBS_HU_MAX_JOBS_PER_RUN",
       "enabled": true,
       "notes": "Jobs.hu (www.jobs.hu) - Hungarian job board. Generic html_scraper: reads the home listing and the schema.org JobPosting JSON-LD from /allasok/<slug>-<id> (title, hiringOrganization.name, jobLocation.address, datePosted, validThrough, description). SOURCE_HOME_COUNTRY pins jobs_hu to HU; currency HUF. Local run 2026-12-03: 6 inserted. CI run 47038644866 (only=jobs_hu): 6 rows exported. Enabled."
+    },
+    {
+      "code": "crypto_jobs",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 25,
+      "max_env": "CRYPTO_JOBS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "Crypto.jobs (crypto.jobs) - global web3/crypto job board (Paxos Labs network). Generic html_scraper: /jobs listing + schema.org JobPosting JSON-LD from /jobs/<slug>. currency USD."
+    },
+    {
+      "code": "web3_career",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 25,
+      "max_env": "WEB3_CAREER_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "web3.career - global web3 job board. Generic html_scraper: /remote-jobs?page={page} listing + schema.org JobPosting JSON-LD from /<slug>/<id>. currency USD."
     }
   ]
 }
