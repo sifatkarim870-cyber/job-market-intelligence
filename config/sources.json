@@ -3306,7 +3306,7 @@
       "timeout": 25,
       "max_env": "ENERGYJOBS_MAX_JOBS_PER_RUN",
       "enabled": true,
-      "notes": "EnergyJobs.com - US energy/utility job board. Server-rendered listing: /jobs carries 60 /jobs/<id>-<slug> anchors (plus /apply and category/location links, excluded by the job_link selector) and ?page={page} walks the pager. Each ad publishes a schema.org JobPosting JSON-LD (title, hiringOrganization.name, jobLocation.address, datePosted, employmentType, description). detail_json_ld is used with a locality/region/country location list. Currency USD; pay_period yearly; country_fallback empty so the ad address decides the country."
+      "notes": "EnergyJobs.com - US energy/utility job board. Server-rendered listing: /jobs carries 60 /jobs/<id>-<slug> anchors (plus /apply and category/location links, excluded by the job_link selector) and ?page={page} walks the pager. Each ad publishes a schema.org JobPosting JSON-LD (title, hiringOrganization.name, jobLocation.address, datePosted, employmentType, description). detail_json_ld is used with a locality/region/country location list. Currency USD; pay_period yearly; country_fallback empty so the ad address decides the country. CI run 47179581908 (only=energyjobs): 60 rows exported. Enabled."
     },
     {
       "code": "archinect_jobs",
@@ -3315,7 +3315,7 @@
       "timeout": 25,
       "max_env": "ARCHINECT_JOBS_MAX_JOBS_PER_RUN",
       "enabled": true,
-      "notes": "Archinect Jobs (archinect.com/jobs) - architecture/design job board. Server-rendered listing: /jobs carries ~79 /jobs/entry/<id>/<slug> anchors; no working page parameter was found, so each run covers the current list (60 capped). Each ad publishes a schema.org JobPosting JSON-LD (title, hiringOrganization.name, jobLocation.address, datePosted, employmentType, baseSalary, description). detail_json_ld is used with a locality/region/country location list. Currency USD; pay_period yearly; country_fallback empty so the ad address decides the country."
+      "notes": "Archinect Jobs (archinect.com/jobs) - architecture/design job board. Server-rendered listing: /jobs carries ~79 /jobs/entry/<id>/<slug> anchors; no working page parameter was found, so each run covers the current list (60 capped). Each ad publishes a schema.org JobPosting JSON-LD (title, hiringOrganization.name, jobLocation.address, datePosted, employmentType, baseSalary, description). detail_json_ld is used with a locality/region/country location list. Currency USD; pay_period yearly; country_fallback empty so the ad address decides the country. CI run 47180482265 (only=archinect_jobs): 30 rows exported. Enabled."
     },
     {
       "code": "charityjob_uk",
@@ -3324,7 +3324,7 @@
       "timeout": 25,
       "max_env": "CHARITYJOB_UK_MAX_JOBS_PER_RUN",
       "enabled": true,
-      "notes": "CharityJob (www.charityjob.co.uk) - UK charity/nonprofit job board. Server-rendered listing: /jobs carries 16 /jobs/<company>/<slug>/<id> anchors per page and ?page={page} walks the pager (pages 1-2 verified disjoint). Each ad publishes a schema.org JobPosting JSON-LD (title, hiringOrganization.name, jobLocation.address with addressCountry GB, datePosted, employmentType, baseSalary, description). detail_json_ld is used with a locality/country location list. Currency GBP; pay_period yearly. SOURCE_HOME_COUNTRY pins charityjob_uk to GB."
+      "notes": "CharityJob (www.charityjob.co.uk) - UK charity/nonprofit job board. Server-rendered listing: /jobs carries 16 /jobs/<company>/<slug>/<id> anchors per page and ?page={page} walks the pager (pages 1-2 verified disjoint). Each ad publishes a schema.org JobPosting JSON-LD (title, hiringOrganization.name, jobLocation.address with addressCountry GB, datePosted, employmentType, baseSalary, description). detail_json_ld is used with a locality/country location list. Currency GBP; pay_period yearly. SOURCE_HOME_COUNTRY pins charityjob_uk to GB. CI run 47181014609 (only=charityjob_uk): 56 rows exported. Enabled."
     }
   ]
 }
