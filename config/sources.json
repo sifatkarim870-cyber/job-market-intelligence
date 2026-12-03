@@ -3253,6 +3253,15 @@
       "max_env": "UVA_CAREERS_MAX_JOBS_PER_RUN",
       "enabled": true,
       "notes": "University of Amsterdam (werkenbij.uva.nl) - in-house Dutch university board. Server-rendered: /vacatures lists 10 /vacatures/<slug>-<id> anchors per page and the pager walks ?o={offset} (stride 10; page 1 vs o=10 verified disjoint, o=20 returns the final 3 of 23 current ads). Each ad publishes a schema.org JobPosting JSON-LD (title, hiringOrganization, jobLocation.address with addressCountry Netherlands + Amsterdam, datePosted, validThrough, baseSalary, description). detail_json_ld is used with a locality/country location list; salary comes from baseSalary (currency EUR, value min/max). Currency EUR; pay_period monthly. SOURCE_HOME_COUNTRY pins uva_careers to NL. CI run 47163667994 (only=uva_careers): 23 rows exported. Enabled."
+    },
+    {
+      "code": "smartrecruiters",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 30,
+      "max_env": "SMARTRECRUITERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "SmartRecruiters (jobs.smartrecruiters.com) - keyless public API behind SmartRecruiters' own global job search. GET https://jobs.smartrecruiters.com/sr-jobs/search?limit=100&offset={offset} returns an envelope (totalFound ~347k) with content[] of postings across every SmartRecruiters employer (SAP, Accor, Wynn, etc.). The listing item carries id, name, company{identifier,name}, releasedDate, location{city,country,fullLocation}, typeOfEmployment.label and BOTH applyUrl (public page) and actions.details (the per-posting API URL). The config uses listing_json_url_field=applyUrl for the canonical link, listing_json_id_field=actions.details and detail_json_url=\"{id}\" so the detail request hits the per-posting API, then maps title, company.name, location.fullLocation, a description template over jobAd.sections.jobDescription/qualifications/additionalInformation, releasedDate and typeOfEmployment.label. posts have no salary. The public applyUrl path (\"<company>/<id>-<slug>\") has no job keyword, so detail_url_pattern is set to that shape to satisfy the posting filter. Currency USD; pay_period yearly; country_fallback is empty so location.fullLocation/country drives the country (global ATS, so some rows resolve to the global-remote bucket). Verified locally: 4/4 inserted, batch PASSED; companies/resorts and posting dates look correct."
     }
   ]
 }
