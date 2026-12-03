@@ -3233,8 +3233,8 @@
       "script": "scripts/run_html_scraper.py",
       "timeout": 25,
       "max_env": "GLA_CAREERS_MAX_JOBS_PER_RUN",
-      "enabled": true,
-      "notes": "University of Glasgow Jobs (jobs.gla.ac.uk) - in-house UK university board. Server-rendered Rails app: /job-search lists 20 /job/<slug>-<id> anchors (plus /apply and /save_job variants, which the job_link selector excludes); no working page parameter was found, so each run covers the 20 current ads. Each ad publishes a schema.org JobPosting JSON-LD (title, hiringOrganization.name = \"University of Glasgow\", jobLocation.address, datePosted, validThrough, baseSalary, description). detail_json_ld is used with a locality/region/country location list. Currency GBP; pay_period yearly. SOURCE_HOME_COUNTRY pins gla_careers to GB."
+      "enabled": false,
+      "notes": "University of Glasgow Jobs (jobs.gla.ac.uk) - in-house UK university board. Server-rendered Rails app: /job-search lists 20 /job/<slug>-<id> anchors (plus /apply and /save_job variants, which the job_link selector excludes); no working page parameter was found, so each run covers the 20 current ads. Each ad publishes a schema.org JobPosting JSON-LD (title, hiringOrganization.name = \"University of Glasgow\", jobLocation.address, datePosted, validThrough, baseSalary, description). detail_json_ld is used with a locality/region/country location list. Currency GBP; pay_period yearly. SOURCE_HOME_COUNTRY pins gla_careers to GB. DISABLED 2026-12-03: after a handful of requests the site answered every /job-search and /job/<slug>-<id> request with HTTP 202 and an interstitial saying JavaScript must be enabled to verify the visitor is not a robot (the job sitemap still returns 200, but detail pages do not). This is a WAF/IP-reputation challenge, not a parser bug; the sitemap-first config is kept for a residential proxy."
     }
   ]
 }
