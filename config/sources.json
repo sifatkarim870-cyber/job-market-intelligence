@@ -2954,8 +2954,8 @@
       "script": "scripts/run_html_scraper.py",
       "timeout": 25,
       "max_env": "ABSOLVENTA_MAX_JOBS_PER_RUN",
-      "enabled": false,
-      "notes": "Absolventa (www.absolventa.de) - German graduate/entry-level job board. Generic html_scraper: walks /jobs?page={page} and reads the schema.org JobPosting JSON-LD from /stellenangebote/<id>-<slug> (title, hiringOrganization.name, jobLocation.address, datePosted, validThrough, employmentType, description). SOURCE_HOME_COUNTRY pins absolventa to DE; currency EUR. DISABLED IN CI: /jobs returns HTTP 405 from the GitHub Actions runner IP (works locally, 20 cards/page). Datacenter-IP block; would need a residential proxy."
+      "enabled": true,
+      "notes": "Absolventa (www.absolventa.de) - German graduate/entry-level job board. Generic html_scraper: walks /jobs?page={page} and reads the schema.org JobPosting JSON-LD from /stellenangebote/<id>-<slug> (title, hiringOrganization.name, jobLocation.address, datePosted, validThrough, employmentType, description). SOURCE_HOME_COUNTRY pins absolventa to DE; currency EUR. DISABLED IN CI: /jobs returns HTTP 405 from the GitHub Actions runner IP (works locally, 20 cards/page). Datacenter-IP block; would need a residential proxy. RE-ENABLED 2026-12-04 via sitemap-first discovery: /sitemap.xml is an index whose sitemap-stellen.xml lists ~19,700 /stellenangebote/<id>-<slug> URLs. The detail pages publish a schema.org JobPosting JSON-LD (title, hiringOrganization.name, jobLocation.address, datePosted, description) and return 200 locally, so discovery no longer touches the /jobs listing that returned HTTP 405 to the runner. Local run: 6/6 parsed, batch PASSED."
     },
     {
       "code": "jobs_hu",

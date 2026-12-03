@@ -3,9 +3,8 @@
   "source_name": "Absolventa (Germany)",
   "country": "Germany",
   "base_url": "https://www.absolventa.de",
-  "listing_path": "/jobs",
-  "listing_pagination": "?page={page}",
-  "max_pages": 3,
+  "listing_path": "/",
+  "max_pages": 1,
   "max_jobs_per_run": 60,
   "min_expected_jobs": 1,
   "selectors": {
@@ -21,9 +20,9 @@
     "skills": ""
   },
   "title_priority": "h1,og:title,title-tag,selector",
-  "detail_url_pattern": "/stellenangebote/\\d+",
+  "detail_url_pattern": "/stellenangebote/[0-9]+-",
   "id_from_url": true,
-  "id_url_regex": "/stellenangebote/(\\d+)",
+  "id_url_regex": "/stellenangebote/([0-9]+)-",
   "detail_json_ld": true,
   "detail_json_map": {
     "title": "title",
@@ -43,5 +42,9 @@
   "currency_iso_code": "EUR",
   "pay_period": "yearly",
   "country_fallback": "Germany",
-  "min_description_chars": 80
+  "min_description_chars": 80,
+  "listing_sitemap_url": "https://www.absolventa.de/sitemap-stellen.xml",
+  "listing_sitemap_pattern": "/stellenangebote/[0-9]+-",
+  "listing_sitemap_limit": 60,
+  "listing_sitemap_children": 1
 }
