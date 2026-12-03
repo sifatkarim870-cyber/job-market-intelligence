@@ -2901,7 +2901,7 @@
       "timeout": 25,
       "max_env": "ISH_UZ_MAX_JOBS_PER_RUN",
       "enabled": true,
-      "notes": "Ish.uz (ish.uz) - Uzbekistani job board. Generic html_scraper: reads the /jobs listing and the schema.org JobPosting JSON-LD from /jobs/<id> (title, hiringOrganization.name, jobLocation.address, datePosted, employmentType, description). SOURCE_HOME_COUNTRY pins ish_uz to UZ; currency UZS."
+      "notes": "Ish.uz (ish.uz) - Uzbekistani job board. Generic html_scraper: reads the /jobs listing and the schema.org JobPosting JSON-LD from /jobs/<id> (title, hiringOrganization.name, jobLocation.address, datePosted, employmentType, description). SOURCE_HOME_COUNTRY pins ish_uz to UZ; currency UZS. CI run 47029829091 (only=ish_uz): 3 rows exported. Enabled."
     }
   ]
 }
