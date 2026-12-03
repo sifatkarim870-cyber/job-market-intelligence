@@ -1,35 +1,14 @@
 {
   "source_code": "mycareersfuture_sg",
-  "source_name": "MyCareersFuture (Singapore)",
+  "source_name": "MyCareersFuture (mycareersfuture.gov.sg)",
   "country": "Singapore",
   "base_url": "https://www.mycareersfuture.gov.sg",
-  "listing_path": "/",
-  "listing_json_url": "https://api.mycareersfuture.gov.sg/v2/jobs?limit=100&page={zero_page}",
-  "listing_json_path": "results",
-  "listing_json_id_field": "uuid",
-  "listing_json_url_template": "https://www.mycareersfuture.gov.sg/job/{id}",
-  "detail_json_from_listing": true,
-  "detail_json_map": {
-    "title": "title",
-    "company": "postedCompany.name",
-    "location": "{address.districts[].location}",
-    "description": "description",
-    "posted_date": "{metadata.newPostingDate}",
-    "employment_type": "{employmentTypes[].employmentType}",
-    "experience_level": "{positionLevels[].position}",
-    "job_category": "{categories[].category}"
-  },
-  "detail_json_salary": {
-    "currency": "",
-    "min": "salary.minimum",
-    "max": "salary.maximum",
-    "value": "",
-    "unit": "salary.type.salaryType"
-  },
-  "max_pages": 2,
+  "listing_path": "",
+  "listing_pagination": "",
+  "max_pages": 1,
+  "listing_page_size": 100,
   "max_jobs_per_run": 60,
   "min_expected_jobs": 1,
-  "title_priority": "h1,selector,og:title",
   "selectors": {
     "job_card": "",
     "job_link": "",
@@ -42,12 +21,38 @@
     "employment_type": "#employment_type",
     "skills": ""
   },
-  "impersonate": "chrome",
-  "user_agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/124.0.0.0 Safari/537.36",
+  "detail_url_pattern": "/job/[^/]+$",
+  "id_from_url": false,
+  "listing_json_url": "https://api.mycareersfuture.gov.sg/v2/jobs?limit=100&page={zero_page}",
+  "listing_json_path": "results",
+  "listing_json_id_field": "uuid",
+  "listing_json_url_field": "metadata.jobDetailsUrl",
+  "detail_json_from_listing": true,
+  "detail_json_map": {
+    "title": "title",
+    "company": "postedCompany.name",
+    "location": [
+      "address.districts[].location",
+      "address.districts[].region"
+    ],
+    "description": [
+      "description"
+    ],
+    "posted_date": "metadata.newPostingDate",
+    "employment_type": "employmentTypes[].employmentType"
+  },
+  "detail_json_salary": {
+    "min": "salary.minimum",
+    "max": "salary.maximum",
+    "unit": "salary.type.salaryType"
+  },
+  "extra_headers": {
+    "Accept": "application/json"
+  },
+  "user_agent": "job-market-intel-research (research@example.org)",
   "request_timeout_seconds": 30,
   "inter_request_delay_seconds": 0.5,
   "currency_iso_code": "SGD",
   "pay_period": "monthly",
-  "country_fallback": "Singapore",
-  "min_description_chars": 80
+  "country_fallback": "Singapore"
 }
