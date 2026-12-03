@@ -3387,7 +3387,7 @@
       "timeout": 30,
       "max_env": "OPENAI_CAREERS_MAX_JOBS_PER_RUN",
       "enabled": true,
-      "notes": "OpenAI Careers - OpenAI's global board via Ashby's keyless public API (posting-api/job-board/openai, ~880 postings). Uses detail_company_constant (the Ashby payload names no employer) and detail_json_from_listing; base_url https://jobs.ashbyhq.com so jobUrl passes the posting filter. Location is the Ashby location plus address.postalAddress.addressCountry."
+      "notes": "OpenAI Careers - OpenAI's global board via Ashby's keyless public API (posting-api/job-board/openai, ~880 postings). Uses detail_company_constant (the Ashby payload names no employer) and detail_json_from_listing; base_url https://jobs.ashbyhq.com so jobUrl passes the posting filter. Location is the Ashby location plus address.postalAddress.addressCountry. CI run 47206581423 (only=openai_careers): 60 rows exported. Enabled."
     },
     {
       "code": "airwallex_careers",
@@ -3396,7 +3396,7 @@
       "timeout": 30,
       "max_env": "AIRWALLEX_CAREERS_MAX_JOBS_PER_RUN",
       "enabled": true,
-      "notes": "Airwallex Careers - global fintech board via Ashby (posting-api/job-board/airwallex, ~510 postings). detail_company_constant + detail_json_from_listing."
+      "notes": "Airwallex Careers - global fintech board via Ashby (posting-api/job-board/airwallex, ~510 postings). detail_company_constant + detail_json_from_listing. CI run 47207028086 (only=airwallex_careers): 60 rows exported. Enabled."
     },
     {
       "code": "harvey_careers",
@@ -3405,7 +3405,7 @@
       "timeout": 30,
       "max_env": "HARVEY_CAREERS_MAX_JOBS_PER_RUN",
       "enabled": true,
-      "notes": "Harvey Careers - legal-AI company board via Ashby (posting-api/job-board/harvey, ~370 postings). detail_company_constant + detail_json_from_listing."
+      "notes": "Harvey Careers - legal-AI company board via Ashby (posting-api/job-board/harvey, ~370 postings). detail_company_constant + detail_json_from_listing. CI run 47207490547 (only=harvey_careers): 60 rows exported. Enabled."
     },
     {
       "code": "sierra_careers",
@@ -3414,7 +3414,7 @@
       "timeout": 30,
       "max_env": "SIERRA_CAREERS_MAX_JOBS_PER_RUN",
       "enabled": true,
-      "notes": "Sierra Careers - AI company board via Ashby (posting-api/job-board/sierra, ~200 postings). detail_company_constant + detail_json_from_listing."
+      "notes": "Sierra Careers - AI company board via Ashby (posting-api/job-board/sierra, ~200 postings). detail_company_constant + detail_json_from_listing. CI run 47207935846 (only=sierra_careers): 60 rows exported. Enabled."
     },
     {
       "code": "perplexity_careers",
@@ -3423,7 +3423,7 @@
       "timeout": 30,
       "max_env": "PERPLEXITY_CAREERS_MAX_JOBS_PER_RUN",
       "enabled": true,
-      "notes": "Perplexity AI Careers - board via Ashby (posting-api/job-board/perplexity, ~140 postings). detail_company_constant + detail_json_from_listing."
+      "notes": "Perplexity AI Careers - board via Ashby (posting-api/job-board/perplexity, ~140 postings). detail_company_constant + detail_json_from_listing. CI run 47208392457 (only=perplexity_careers): 60 rows exported. Enabled."
     },
     {
       "code": "cohere_careers",
@@ -3432,7 +3432,7 @@
       "timeout": 30,
       "max_env": "COHERE_CAREERS_MAX_JOBS_PER_RUN",
       "enabled": true,
-      "notes": "Cohere Careers - AI company board via Ashby (posting-api/job-board/cohere, ~115 postings). detail_company_constant + detail_json_from_listing."
+      "notes": "Cohere Careers - AI company board via Ashby (posting-api/job-board/cohere, ~115 postings). detail_company_constant + detail_json_from_listing. CI run 47208779924 (only=cohere_careers): 60 rows exported. Enabled."
     },
     {
       "code": "elevenlabs_careers",
@@ -3441,7 +3441,7 @@
       "timeout": 30,
       "max_env": "ELEVENLABS_CAREERS_MAX_JOBS_PER_RUN",
       "enabled": true,
-      "notes": "ElevenLabs Careers - AI company board via Ashby (posting-api/job-board/elevenlabs, ~95 postings). detail_company_constant + detail_json_from_listing."
+      "notes": "ElevenLabs Careers - AI company board via Ashby (posting-api/job-board/elevenlabs, ~95 postings). detail_company_constant + detail_json_from_listing. CI run 47209313154 (only=elevenlabs_careers): 60 rows exported. Enabled."
     }
   ]
 }
