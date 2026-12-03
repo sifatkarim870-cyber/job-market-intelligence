@@ -3035,8 +3035,8 @@
       "script": "scripts/run_html_scraper.py",
       "timeout": 25,
       "max_env": "TOPCV_MAX_JOBS_PER_RUN",
-      "enabled": true,
-      "notes": "TopCV (www.topcv.vn) - Vietnamese job board. The listing is client-rendered, so discovery uses the sitemap-first mode against /sitemap/jobs.xml (index) and reads the schema.org JobPosting JSON-LD from /viec-lam/<slug>/<id>.html (title, hiringOrganization.name, jobLocation.address, datePosted, employmentType, description). SOURCE_HOME_COUNTRY pins topcv to VN; currency VND."
+      "enabled": false,
+      "notes": "TopCV (www.topcv.vn) - Vietnamese job board. The listing is client-rendered, so discovery uses the sitemap-first mode against /sitemap/jobs.xml (index) and reads the schema.org JobPosting JSON-LD from /viec-lam/<slug>/<id>.html (title, hiringOrganization.name, jobLocation.address, datePosted, employmentType, description). SOURCE_HOME_COUNTRY pins topcv to VN; currency VND. DISABLED IN CI: the sitemap /sitemap/jobs.xml returns HTTP 403 from the GitHub Actions runner IP (works locally: 5 inserted, 0 failed). Datacenter-IP block; would need a residential proxy."
     }
   ]
 }
