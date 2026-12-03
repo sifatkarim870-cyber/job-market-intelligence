@@ -3010,6 +3010,15 @@
       "max_env": "AIDBOARD_MAX_JOBS_PER_RUN",
       "enabled": true,
       "notes": "AidBoard (www.aidboard.com) - global humanitarian/NGO job board. Generic html_scraper: walks /jobs?f_paged={page}&f_sort=newest and reads the schema.org JobPosting JSON-LD from /job/<slug>-<id>/ (title, hiringOrganization.name, jobLocation.address, datePosted, employmentType, description). Currency USD; roles are global NGO/humanitarian postings. CI run 47095569206 (only=aidboard): 59 rows exported. Enabled."
+    },
+    {
+      "code": "jobtopgun",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 25,
+      "max_env": "JOBTOPGUN_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "JobTopGun (www.jobtopgun.com) - Thai job board. The listing UI is client-rendered, so discovery uses the sitemap-first mode against /sitemaps/jobs-snapshot/sitemap/0.xml and reads the schema.org JobPosting JSON-LD from /th/jobs/j<id>-<id> (title, hiringOrganization.name, jobLocation.address, datePosted, validThrough, employmentType, description). SOURCE_HOME_COUNTRY pins jobtopgun to TH; currency THB."
     }
   ]
 }
