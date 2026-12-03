@@ -2811,7 +2811,7 @@
       "timeout": 25,
       "max_env": "JOBSCENTRAL_SG_MAX_JOBS_PER_RUN",
       "enabled": true,
-      "notes": "JobsCentral (jobscentral.com.sg) - Singapore job board. Built on the generic html_scraper framework: reads the /jobs listing and the schema.org JobPosting JSON-LD from /jobs/<category>/<id> (title, hiringOrganization.name, jobLocation.address, datePosted, validThrough, employmentType, description). SOURCE_HOME_COUNTRY pins jobscentral_sg to SG; currency SGD."
+      "notes": "JobsCentral (jobscentral.com.sg) - Singapore job board. Built on the generic html_scraper framework: reads the /jobs listing and the schema.org JobPosting JSON-LD from /jobs/<category>/<id> (title, hiringOrganization.name, jobLocation.address, datePosted, validThrough, employmentType, description). SOURCE_HOME_COUNTRY pins jobscentral_sg to SG; currency SGD. Local run 2026-12-03: 3 inserted, 0 failed. CI run 47017170393 (only=jobscentral_sg): 3 rows exported. Enabled."
     }
   ]
 }
