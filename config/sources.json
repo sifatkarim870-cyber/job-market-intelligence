@@ -3450,7 +3450,7 @@
       "timeout": 30,
       "max_env": "NOTION_CAREERS_MAX_JOBS_PER_RUN",
       "enabled": true,
-      "notes": "Notion Careers - company board via Ashby's keyless public API (posting-api/job-board/notion). Uses detail_company_constant (Ashby payloads name no employer) and detail_json_from_listing; base_url https://jobs.ashbyhq.com so jobUrl passes the posting filter; location is the Ashby location plus address.postalAddress.addressCountry."
+      "notes": "Notion Careers - company board via Ashby's keyless public API (posting-api/job-board/notion). Uses detail_company_constant (Ashby payloads name no employer) and detail_json_from_listing; base_url https://jobs.ashbyhq.com so jobUrl passes the posting filter; location is the Ashby location plus address.postalAddress.addressCountry. CI run 47211118961 (only=notion_careers): 60 rows exported. Enabled."
     },
     {
       "code": "supabase_careers",
@@ -3459,7 +3459,7 @@
       "timeout": 30,
       "max_env": "SUPABASE_CAREERS_MAX_JOBS_PER_RUN",
       "enabled": true,
-      "notes": "Supabase Careers - company board via Ashby's keyless public API (posting-api/job-board/supabase). Uses detail_company_constant (Ashby payloads name no employer) and detail_json_from_listing; base_url https://jobs.ashbyhq.com so jobUrl passes the posting filter; location is the Ashby location plus address.postalAddress.addressCountry."
+      "notes": "Supabase Careers - company board via Ashby's keyless public API (posting-api/job-board/supabase). Uses detail_company_constant (Ashby payloads name no employer) and detail_json_from_listing; base_url https://jobs.ashbyhq.com so jobUrl passes the posting filter; location is the Ashby location plus address.postalAddress.addressCountry. CI run 47211137338 (only=supabase_careers): 60 rows exported. Enabled."
     },
     {
       "code": "n8n_careers",
@@ -3468,7 +3468,7 @@
       "timeout": 30,
       "max_env": "N8N_CAREERS_MAX_JOBS_PER_RUN",
       "enabled": true,
-      "notes": "n8n Careers - company board via Ashby's keyless public API (posting-api/job-board/n8n). Uses detail_company_constant (Ashby payloads name no employer) and detail_json_from_listing; base_url https://jobs.ashbyhq.com so jobUrl passes the posting filter; location is the Ashby location plus address.postalAddress.addressCountry."
+      "notes": "n8n Careers - company board via Ashby's keyless public API (posting-api/job-board/n8n). Uses detail_company_constant (Ashby payloads name no employer) and detail_json_from_listing; base_url https://jobs.ashbyhq.com so jobUrl passes the posting filter; location is the Ashby location plus address.postalAddress.addressCountry. CI run 47211154359 (only=n8n_careers): 60 rows exported. Enabled."
     },
     {
       "code": "socure_careers",
@@ -3477,7 +3477,7 @@
       "timeout": 30,
       "max_env": "SOCURE_CAREERS_MAX_JOBS_PER_RUN",
       "enabled": true,
-      "notes": "Socure Careers - company board via Ashby's keyless public API (posting-api/job-board/socure). Uses detail_company_constant (Ashby payloads name no employer) and detail_json_from_listing; base_url https://jobs.ashbyhq.com so jobUrl passes the posting filter; location is the Ashby location plus address.postalAddress.addressCountry."
+      "notes": "Socure Careers - company board via Ashby's keyless public API (posting-api/job-board/socure). Uses detail_company_constant (Ashby payloads name no employer) and detail_json_from_listing; base_url https://jobs.ashbyhq.com so jobUrl passes the posting filter; location is the Ashby location plus address.postalAddress.addressCountry. CI run 47211173462 (only=socure_careers): 60 rows exported. Enabled."
     },
     {
       "code": "mollie_careers",
@@ -3486,7 +3486,7 @@
       "timeout": 30,
       "max_env": "MOLLIE_CAREERS_MAX_JOBS_PER_RUN",
       "enabled": true,
-      "notes": "Mollie Careers - company board via Ashby's keyless public API (posting-api/job-board/mollie). Uses detail_company_constant (Ashby payloads name no employer) and detail_json_from_listing; base_url https://jobs.ashbyhq.com so jobUrl passes the posting filter; location is the Ashby location plus address.postalAddress.addressCountry."
+      "notes": "Mollie Careers - company board via Ashby's keyless public API (posting-api/job-board/mollie). Uses detail_company_constant (Ashby payloads name no employer) and detail_json_from_listing; base_url https://jobs.ashbyhq.com so jobUrl passes the posting filter; location is the Ashby location plus address.postalAddress.addressCountry. CI run 47211192507 (only=mollie_careers): 46 rows exported. Enabled."
     },
     {
       "code": "writer_careers",
@@ -3495,7 +3495,7 @@
       "timeout": 30,
       "max_env": "WRITER_CAREERS_MAX_JOBS_PER_RUN",
       "enabled": true,
-      "notes": "Writer Careers - company board via Ashby's keyless public API (posting-api/job-board/writer). Uses detail_company_constant (Ashby payloads name no employer) and detail_json_from_listing; base_url https://jobs.ashbyhq.com so jobUrl passes the posting filter; location is the Ashby location plus address.postalAddress.addressCountry."
+      "notes": "Writer Careers - company board via Ashby's keyless public API (posting-api/job-board/writer). Uses detail_company_constant (Ashby payloads name no employer) and detail_json_from_listing; base_url https://jobs.ashbyhq.com so jobUrl passes the posting filter; location is the Ashby location plus address.postalAddress.addressCountry. CI run 47211209655 (only=writer_careers): 46 rows exported. Enabled."
     },
     {
       "code": "moss_careers",
@@ -3504,7 +3504,7 @@
       "timeout": 30,
       "max_env": "MOSS_CAREERS_MAX_JOBS_PER_RUN",
       "enabled": true,
-      "notes": "Moss Careers - company board via Ashby's keyless public API (posting-api/job-board/moss). Uses detail_company_constant (Ashby payloads name no employer) and detail_json_from_listing; base_url https://jobs.ashbyhq.com so jobUrl passes the posting filter; location is the Ashby location plus address.postalAddress.addressCountry."
+      "notes": "Moss Careers - company board via Ashby's keyless public API (posting-api/job-board/moss). Uses detail_company_constant (Ashby payloads name no employer) and detail_json_from_listing; base_url https://jobs.ashbyhq.com so jobUrl passes the posting filter; location is the Ashby location plus address.postalAddress.addressCountry. CI run 47211228398 (only=moss_careers): 32 rows exported. Enabled."
     },
     {
       "code": "linear_careers",
@@ -3513,7 +3513,7 @@
       "timeout": 30,
       "max_env": "LINEAR_CAREERS_MAX_JOBS_PER_RUN",
       "enabled": true,
-      "notes": "Linear Careers - company board via Ashby's keyless public API (posting-api/job-board/linear). Uses detail_company_constant (Ashby payloads name no employer) and detail_json_from_listing; base_url https://jobs.ashbyhq.com so jobUrl passes the posting filter; location is the Ashby location plus address.postalAddress.addressCountry."
+      "notes": "Linear Careers - company board via Ashby's keyless public API (posting-api/job-board/linear). Uses detail_company_constant (Ashby payloads name no employer) and detail_json_from_listing; base_url https://jobs.ashbyhq.com so jobUrl passes the posting filter; location is the Ashby location plus address.postalAddress.addressCountry. CI run 47211248270 (only=linear_careers): 31 rows exported. Enabled."
     },
     {
       "code": "paxos_careers",
@@ -3522,7 +3522,7 @@
       "timeout": 30,
       "max_env": "PAXOS_CAREERS_MAX_JOBS_PER_RUN",
       "enabled": true,
-      "notes": "Paxos Careers - company board via Ashby's keyless public API (posting-api/job-board/paxos). Uses detail_company_constant (Ashby payloads name no employer) and detail_json_from_listing; base_url https://jobs.ashbyhq.com so jobUrl passes the posting filter; location is the Ashby location plus address.postalAddress.addressCountry."
+      "notes": "Paxos Careers - company board via Ashby's keyless public API (posting-api/job-board/paxos). Uses detail_company_constant (Ashby payloads name no employer) and detail_json_from_listing; base_url https://jobs.ashbyhq.com so jobUrl passes the posting filter; location is the Ashby location plus address.postalAddress.addressCountry. CI run 47211267302 (only=paxos_careers): 26 rows exported. Enabled."
     },
     {
       "code": "mesh_careers",
@@ -3531,7 +3531,7 @@
       "timeout": 30,
       "max_env": "MESH_CAREERS_MAX_JOBS_PER_RUN",
       "enabled": true,
-      "notes": "Mesh Careers - company board via Ashby's keyless public API (posting-api/job-board/mesh). Uses detail_company_constant (Ashby payloads name no employer) and detail_json_from_listing; base_url https://jobs.ashbyhq.com so jobUrl passes the posting filter; location is the Ashby location plus address.postalAddress.addressCountry."
+      "notes": "Mesh Careers - company board via Ashby's keyless public API (posting-api/job-board/mesh). Uses detail_company_constant (Ashby payloads name no employer) and detail_json_from_listing; base_url https://jobs.ashbyhq.com so jobUrl passes the posting filter; location is the Ashby location plus address.postalAddress.addressCountry. CI run 47211287491 (only=mesh_careers): 25 rows exported. Enabled."
     },
     {
       "code": "elliptic_careers",
@@ -3540,7 +3540,7 @@
       "timeout": 30,
       "max_env": "ELLIPTIC_CAREERS_MAX_JOBS_PER_RUN",
       "enabled": true,
-      "notes": "Elliptic Careers - company board via Ashby's keyless public API (posting-api/job-board/elliptic). Uses detail_company_constant (Ashby payloads name no employer) and detail_json_from_listing; base_url https://jobs.ashbyhq.com so jobUrl passes the posting filter; location is the Ashby location plus address.postalAddress.addressCountry."
+      "notes": "Elliptic Careers - company board via Ashby's keyless public API (posting-api/job-board/elliptic). Uses detail_company_constant (Ashby payloads name no employer) and detail_json_from_listing; base_url https://jobs.ashbyhq.com so jobUrl passes the posting filter; location is the Ashby location plus address.postalAddress.addressCountry. CI run 47211305233 (only=elliptic_careers): 22 rows exported. Enabled."
     },
     {
       "code": "synthesia_careers",
@@ -3549,7 +3549,7 @@
       "timeout": 30,
       "max_env": "SYNTHESIA_CAREERS_MAX_JOBS_PER_RUN",
       "enabled": true,
-      "notes": "Synthesia Careers - company board via Ashby's keyless public API (posting-api/job-board/synthesia). Uses detail_company_constant (Ashby payloads name no employer) and detail_json_from_listing; base_url https://jobs.ashbyhq.com so jobUrl passes the posting filter; location is the Ashby location plus address.postalAddress.addressCountry."
+      "notes": "Synthesia Careers - company board via Ashby's keyless public API (posting-api/job-board/synthesia). Uses detail_company_constant (Ashby payloads name no employer) and detail_json_from_listing; base_url https://jobs.ashbyhq.com so jobUrl passes the posting filter; location is the Ashby location plus address.postalAddress.addressCountry. CI run 47211323635 (only=synthesia_careers): 21 rows exported. Enabled."
     },
     {
       "code": "trulioo_careers",
@@ -3558,7 +3558,7 @@
       "timeout": 30,
       "max_env": "TRULIOO_CAREERS_MAX_JOBS_PER_RUN",
       "enabled": true,
-      "notes": "Trulioo Careers - company board via Ashby's keyless public API (posting-api/job-board/trulioo). Uses detail_company_constant (Ashby payloads name no employer) and detail_json_from_listing; base_url https://jobs.ashbyhq.com so jobUrl passes the posting filter; location is the Ashby location plus address.postalAddress.addressCountry."
+      "notes": "Trulioo Careers - company board via Ashby's keyless public API (posting-api/job-board/trulioo). Uses detail_company_constant (Ashby payloads name no employer) and detail_json_from_listing; base_url https://jobs.ashbyhq.com so jobUrl passes the posting filter; location is the Ashby location plus address.postalAddress.addressCountry. CI run 47211340888 (only=trulioo_careers): 21 rows exported. Enabled."
     },
     {
       "code": "gamma_careers",
@@ -3567,7 +3567,7 @@
       "timeout": 30,
       "max_env": "GAMMA_CAREERS_MAX_JOBS_PER_RUN",
       "enabled": true,
-      "notes": "Gamma Careers - company board via Ashby's keyless public API (posting-api/job-board/gamma). Uses detail_company_constant (Ashby payloads name no employer) and detail_json_from_listing; base_url https://jobs.ashbyhq.com so jobUrl passes the posting filter; location is the Ashby location plus address.postalAddress.addressCountry."
+      "notes": "Gamma Careers - company board via Ashby's keyless public API (posting-api/job-board/gamma). Uses detail_company_constant (Ashby payloads name no employer) and detail_json_from_listing; base_url https://jobs.ashbyhq.com so jobUrl passes the posting filter; location is the Ashby location plus address.postalAddress.addressCountry. CI run 47211356442 (only=gamma_careers): 20 rows exported. Enabled."
     },
     {
       "code": "gainsight_careers",
@@ -3576,7 +3576,7 @@
       "timeout": 30,
       "max_env": "GAINSIGHT_CAREERS_MAX_JOBS_PER_RUN",
       "enabled": true,
-      "notes": "Gainsight Careers - company board via Ashby's keyless public API (posting-api/job-board/gainsight). Uses detail_company_constant (Ashby payloads name no employer) and detail_json_from_listing; base_url https://jobs.ashbyhq.com so jobUrl passes the posting filter; location is the Ashby location plus address.postalAddress.addressCountry."
+      "notes": "Gainsight Careers - company board via Ashby's keyless public API (posting-api/job-board/gainsight). Uses detail_company_constant (Ashby payloads name no employer) and detail_json_from_listing; base_url https://jobs.ashbyhq.com so jobUrl passes the posting filter; location is the Ashby location plus address.postalAddress.addressCountry. CI run 47211375301 (only=gainsight_careers): 17 rows exported. Enabled."
     }
   ]
 }
