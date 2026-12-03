@@ -167,6 +167,77 @@ DEFAULT_COMPANY_SLUGS: list[str] = [
     "bird",  # 1
     "glide",  # 1
     "ramp",  # 1
+    "axon",  # 481
+    "relativity",  # 405
+    "coreweave",  # 329
+    "celonis",  # 241
+    "oscar",  # 178
+    "astranis",  # 163
+    "cookunity",  # 134
+    "netskope",  # 130
+    "ionq",  # 105
+    "payoneer",  # 97
+    "onetrust",  # 95
+    "abnormalsecurity",  # 86
+    "tailscale",  # 86
+    "solarwinds",  # 82
+    "carta",  # 81
+    "stackadapt",  # 78
+    "chime",  # 76
+    "inmobi",  # 67
+    "monzo",  # 66
+    "neo4j",  # 62
+    "appsflyer",  # 51
+    "fetch",  # 51
+    "cloudbeds",  # 48
+    "epirus",  # 45
+    "applovin",  # 40
+    "bitwarden",  # 40
+    "everlaw",  # 40
+    "logicmonitor",  # 40
+    "coalition",  # 38
+    "launchdarkly",  # 38
+    "alloy",  # 32
+    "bitpanda",  # 31
+    "figure",  # 31
+    "turing",  # 29
+    "commercetools",  # 27
+    "fieldwire",  # 25
+    "collibra",  # 23
+    "forter",  # 21
+    "aviatrix",  # 20
+    "fairmarkit",  # 18
+    "dataiku",  # 17
+    "fleetio",  # 17
+    "honeycomb",  # 17
+    "amperity",  # 15
+    "dialpad",  # 15
+    "everquote",  # 14
+    "labelbox",  # 14
+    "attain",  # 13
+    "dashlane",  # 13
+    "yotpo",  # 13
+    "blend",  # 12
+    "doximity",  # 12
+    "feedzai",  # 12
+    "kayzen",  # 12
+    "lithic",  # 12
+    "contentstack",  # 11
+    "justanswer",  # 11
+    "pandadoc",  # 11
+    "consensys",  # 10
+    "gemini",  # 10
+    "hive",  # 9
+    "veriff",  # 9
+    "motive",  # 6
+    "ujet",  # 6
+    "lob",  # 5
+    "guild",  # 4
+    "hyperproof",  # 4
+    "route",  # 4
+    "galaxy",  # 2
+    "goodtime",  # 1
+    "unqork",  # 1
 ]
 
 
