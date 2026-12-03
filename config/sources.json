@@ -3027,7 +3027,7 @@
       "timeout": 25,
       "max_env": "CAREERVIET_MAX_JOBS_PER_RUN",
       "enabled": true,
-      "notes": "CareerViet (careerviet.vn) - Vietnamese job board. The listing UI is client-rendered, so discovery uses the sitemap-first mode against /sitemap/job_vi_0.xml and reads the schema.org JobPosting JSON-LD from /vi/tim-viec-lam/<slug>.<hash>.html (title, hiringOrganization.name, jobLocation.address, datePosted, employmentType, description). SOURCE_HOME_COUNTRY pins careerviet to VN; currency VND."
+      "notes": "CareerViet (careerviet.vn) - Vietnamese job board. The listing UI is client-rendered, so discovery uses the sitemap-first mode against /sitemap/job_vi_0.xml and reads the schema.org JobPosting JSON-LD from /vi/tim-viec-lam/<slug>.<hash>.html (title, hiringOrganization.name, jobLocation.address, datePosted, employmentType, description). SOURCE_HOME_COUNTRY pins careerviet to VN; currency VND. CI run 47100726622 (only=careerviet): 60 rows exported. Enabled."
     }
   ]
 }
