@@ -3325,6 +3325,15 @@
       "max_env": "CHARITYJOB_UK_MAX_JOBS_PER_RUN",
       "enabled": true,
       "notes": "CharityJob (www.charityjob.co.uk) - UK charity/nonprofit job board. Server-rendered listing: /jobs carries 16 /jobs/<company>/<slug>/<id> anchors per page and ?page={page} walks the pager (pages 1-2 verified disjoint). Each ad publishes a schema.org JobPosting JSON-LD (title, hiringOrganization.name, jobLocation.address with addressCountry GB, datePosted, employmentType, baseSalary, description). detail_json_ld is used with a locality/country location list. Currency GBP; pay_period yearly. SOURCE_HOME_COUNTRY pins charityjob_uk to GB. CI run 47181014609 (only=charityjob_uk): 56 rows exported. Enabled."
+    },
+    {
+      "code": "dezeenjobs",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 25,
+      "max_env": "DEZEENJOBS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "Dezeen Jobs (www.dezeenjobs.com) - global architecture/design job board. Server-rendered WordPress WP-Job-Manager; discovery uses the sitemap-first mode against /job_listing-sitemap1.xml (168 /job/<slug>-<id>/ URLs) and reads the schema.org JobPosting JSON-LD from each detail page (title, hiringOrganization.name, jobLocation.address, datePosted, employmentType, baseSalary, description). detail_json_ld is used with a locality/country location list; salary comes from baseSalary when disclosed. country_fallback is empty so the ad address decides the country. Currency GBP default; pay_period yearly."
     }
   ]
 }
