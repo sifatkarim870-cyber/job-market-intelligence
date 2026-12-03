@@ -2784,7 +2784,7 @@
       "timeout": 25,
       "max_env": "BRIGHTERMONDAY_KE_MAX_JOBS_PER_RUN",
       "enabled": true,
-      "notes": "BrighterMonday Kenya (www.brightermonday.co.ke/ug/rw) - East African regional job network (TATC Africa). Server-rendered listing /jobs?page={page} with /listings/<slug> detail pages. detail_json_ld is off and detail_json_ld_fill is on: the title/company/description are read from the markup (h1, h2.text-base, article.job__details) while datePosted / validThrough / employmentType are filled from the page's schema.org JobPosting block. SOURCE_HOME_COUNTRY pins brightermonday_ke to KE; currency KES."
+      "notes": "BrighterMonday Kenya (www.brightermonday.co.ke/ug/rw) - East African regional job network (TATC Africa). Server-rendered listing /jobs?page={page} with /listings/<slug> detail pages. detail_json_ld is off and detail_json_ld_fill is on: the title/company/description are read from the markup (h1, h2.text-base, article.job__details) while datePosted / validThrough / employmentType are filled from the page's schema.org JobPosting block. SOURCE_HOME_COUNTRY pins brightermonday_ke to KE; currency KES. Local run 2026-12-03: 5 inserted. CI run 47015162029 (only=brightermonday_ke, max_jobs=20): 60 rows exported to Hugging Face. Enabled."
     },
     {
       "code": "brightermonday_ug",
@@ -2793,7 +2793,7 @@
       "timeout": 25,
       "max_env": "BRIGHTERMONDAY_UG_MAX_JOBS_PER_RUN",
       "enabled": true,
-      "notes": "BrighterMonday Uganda (www.brightermonday.co.ke/ug/rw) - East African regional job network (TATC Africa). Server-rendered listing /jobs?page={page} with /listings/<slug> detail pages. detail_json_ld is off and detail_json_ld_fill is on: the title/company/description are read from the markup (h1, h2.text-base, article.job__details) while datePosted / validThrough / employmentType are filled from the page's schema.org JobPosting block. SOURCE_HOME_COUNTRY pins brightermonday_ug to UG; currency UGX."
+      "notes": "BrighterMonday Uganda (www.brightermonday.co.ke/ug/rw) - East African regional job network (TATC Africa). Server-rendered listing /jobs?page={page} with /listings/<slug> detail pages. detail_json_ld is off and detail_json_ld_fill is on: the title/company/description are read from the markup (h1, h2.text-base, article.job__details) while datePosted / validThrough / employmentType are filled from the page's schema.org JobPosting block. SOURCE_HOME_COUNTRY pins brightermonday_ug to UG; currency UGX. Local run 2026-12-03: 5 inserted. CI run 47015168858 (only=brightermonday_ug, max_jobs=20): 60 rows exported to Hugging Face. Enabled."
     },
     {
       "code": "brightermonday_rw",
@@ -2802,7 +2802,7 @@
       "timeout": 25,
       "max_env": "BRIGHTERMONDAY_RW_MAX_JOBS_PER_RUN",
       "enabled": true,
-      "notes": "BrighterMonday Rwanda (www.brightermonday.co.ke/ug/rw) - East African regional job network (TATC Africa). Server-rendered listing /jobs?page={page} with /listings/<slug> detail pages. detail_json_ld is off and detail_json_ld_fill is on: the title/company/description are read from the markup (h1, h2.text-base, article.job__details) while datePosted / validThrough / employmentType are filled from the page's schema.org JobPosting block. SOURCE_HOME_COUNTRY pins brightermonday_rw to RW; currency RWF."
+      "notes": "BrighterMonday Rwanda (www.brightermonday.co.ke/ug/rw) - East African regional job network (TATC Africa). Server-rendered listing /jobs?page={page} with /listings/<slug> detail pages. detail_json_ld is off and detail_json_ld_fill is on: the title/company/description are read from the markup (h1, h2.text-base, article.job__details) while datePosted / validThrough / employmentType are filled from the page's schema.org JobPosting block. SOURCE_HOME_COUNTRY pins brightermonday_rw to RW; currency RWF. Local run 2026-12-03: 5 inserted. CI run 47015175931 (only=brightermonday_rw, max_jobs=20): 60 rows exported to Hugging Face. Enabled."
     }
   ]
 }
