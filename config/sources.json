@@ -2857,6 +2857,15 @@
       "max_env": "VACANCYMAIL_MAX_JOBS_PER_RUN",
       "enabled": true,
       "notes": "VacancyMail (www.vacancymail.co.zw) - Zimbabwean job board. The page carries a schema.org JSON-LD block but it is malformed (invalid control characters), so this uses generic html_scraper CSS selectors: walks /jobs?page={page} and reads the h1 title and .content-right-offset body from /jobs/<slug>-<id>/. SOURCE_HOME_COUNTRY pins vacancymail to ZW; currency USD. Local run 2026-12-03: 4 inserted. CI run 47025599781 (only=vacancymail): 40 rows exported. Enabled."
+    },
+    {
+      "code": "job_am",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 25,
+      "max_env": "JOB_AM_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "Job.am (job.am) - Armenian job board. Built on the generic html_scraper framework: reads the /en/jobs listing and the schema.org JobPosting JSON-LD from /job/<slug>-<id> (title, hiringOrganization.name, jobLocation.address, datePosted, validThrough, employmentType, description). SOURCE_HOME_COUNTRY pins job_am to AM; currency AMD."
     }
   ]
 }
