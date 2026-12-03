@@ -622,6 +622,45 @@ class HtmlScraperClient:
         except _FETCH_ERRORS as exc:
             raise HtmlScraperFetchError(f"HTTP request failed for {url}: {exc}") from exc
 
+    def _get_bytes(self, url: str) -> bytes:
+        """GET a URL and return the raw body (XML sitemaps may arrive gzipped)."""
+        try:
+            resp = self._transport_with_retry("GET", url)
+            resp.raise_for_status()
+            return resp.content
+        except _FETCH_ERRORS as exc:
+            raise HtmlScraperFetchError(f"HTTP request failed for {url}: {exc}") from exc
+
+    def _sitemap_locs(self, url: str) -> list[str]:
+        """Every ``<loc>`` in a sitemap, inflating gzip and following an index."""
+        import gzip as _gzip
+
+        raw = self._get_bytes(url)
+        if raw[:2] == b"\x1f\x8b":
+            raw = _gzip.decompress(raw)
+        xml = raw.decode("utf-8", "ignore")
+        locs = re.findall(r"<loc>\s*(.*?)\s*</loc>", xml, re.S)
+        if "<sitemapindex" in xml:
+            out: list[str] = []
+            for child in locs[: self._site_config.listing_sitemap_children]:
+                out.extend(self._sitemap_locs(child.strip()))
+            return out
+        return locs
+
+    def _sitemap_jobs(self, page: int) -> list[dict]:
+        """Enumerate postings from a server-rendered XML sitemap.
+
+        Boards that render their listing client-side often still publish a
+        sitemap of every posting, which is far cheaper than driving a browser.
+        """
+        locs = self._sitemap_locs(self._site_config.listing_sitemap_url.strip())
+        pattern = self._site_config.listing_sitemap_pattern.strip()
+        if pattern:
+            locs = [u for u in locs if re.search(pattern, u)]
+        limit = self._site_config.listing_sitemap_limit
+        start = (page - 1) * limit
+        return [{"url": u, "title": ""} for u in locs[start : start + limit]]
+
     def _post_json(self, url: str, body: str) -> str:
         """POST a JSON body and return the response text.
 
@@ -1075,6 +1114,9 @@ class HtmlScraperClient:
                 ) from exc
             self._remember_listing_cursor(payload)
             jobs = self._jobs_from_payload(payload)
+        elif self._site_config.listing_sitemap_url.strip():
+            jobs = self._sitemap_jobs(page)
+            html = ""
         elif (
             self._site_config.listing_json_selector.strip()
             and self._site_config.listing_json_attr.strip()

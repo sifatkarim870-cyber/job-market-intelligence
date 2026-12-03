@@ -400,6 +400,60 @@ def test_post_listing_body_renders_an_inclusive_offset_end() -> None:
     assert json.loads(client._listing_body(3)) == {"range": "300-449", "tri": 1}
 
 
+def test_sitemap_listing_enumerates_locs(monkeypatch) -> None:
+    """A client-side listing plus a server sitemap needs no browser.
+
+    Jobartis renders its listing in JS but publishes every posting in a
+    sitemap; the engine reads the sitemap's <loc> URLs instead.
+    """
+    client = HtmlScraperClient(
+        "unit_test",
+        site_config=_site_config().model_copy(
+            update={
+                "listing_sitemap_url": "https://example.invalid/sitemap.xml",
+                "listing_sitemap_pattern": "/job/",
+                "listing_sitemap_limit": 2,
+            }
+        ),
+    )
+    xml = (
+        "<urlset>"
+        "<url><loc>https://example.invalid/job/1</loc></url>"
+        "<url><loc>https://example.invalid/job/2</loc></url>"
+        "<url><loc>https://example.invalid/blog/x</loc></url>"
+        "<url><loc>https://example.invalid/job/3</loc></url>"
+        "</urlset>"
+    )
+    monkeypatch.setattr(client, "_get_bytes", lambda url: xml.encode("utf-8"))
+
+    assert [j["url"] for j in client._sitemap_jobs(1)] == [
+        "https://example.invalid/job/1",
+        "https://example.invalid/job/2",
+    ]
+    assert [j["url"] for j in client._sitemap_jobs(2)] == ["https://example.invalid/job/3"]
+
+
+def test_sitemap_index_follows_children(monkeypatch) -> None:
+    client = HtmlScraperClient(
+        "unit_test",
+        site_config=_site_config().model_copy(
+            update={
+                "listing_sitemap_url": "https://example.invalid/sitemap.xml",
+                "listing_sitemap_children": 1,
+            }
+        ),
+    )
+    index = "<sitemapindex><sitemap><loc>https://example.invalid/child.xml</loc></sitemap></sitemapindex>"
+    child = "<urlset><url><loc>https://example.invalid/job/9</loc></url></urlset>"
+    monkeypatch.setattr(
+        client,
+        "_get_bytes",
+        lambda url: (index if url.endswith("sitemap.xml") else child).encode("utf-8"),
+    )
+
+    assert [j["url"] for j in client._sitemap_jobs(1)] == ["https://example.invalid/job/9"]
+
+
 def test_post_listing_sends_the_body_and_reads_the_records(monkeypatch) -> None:
     client = _post_client()
     sent: list[tuple[str, str]] = []

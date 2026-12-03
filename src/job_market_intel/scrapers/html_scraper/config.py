@@ -30,9 +30,15 @@ class SelectorConfig(BaseModel):
     salary: str = Field(default="", description="CSS selector for salary")
     skills: str = Field(default="", description="CSS selector for skills list")
     employment_type: str = Field(default="", description="CSS selector for employment type")
-    education_level: str = Field(default="", description="CSS selector for education level requirement")
-    experience_level: str = Field(default="", description="CSS selector for experience level requirement")
-    remote_work_type: str = Field(default="", description="CSS selector for remote / hybrid work type")
+    education_level: str = Field(
+        default="", description="CSS selector for education level requirement"
+    )
+    experience_level: str = Field(
+        default="", description="CSS selector for experience level requirement"
+    )
+    remote_work_type: str = Field(
+        default="", description="CSS selector for remote / hybrid work type"
+    )
     job_category: str = Field(default="", description="CSS selector for job category / industry")
 
 
@@ -139,6 +145,25 @@ class SiteConfig(BaseModel):
     #: template. When set, this dotted field is used verbatim.
     listing_json_url_field: str = Field(
         default="", description="Dotted field in each JSON job holding its detail URL"
+    )
+    #: Some boards render their listing client-side but publish a server-rendered
+    #: XML sitemap of every posting. When set, discovery reads the sitemap's
+    #: ``<loc>`` URLs (inflating a ``.gz`` body, and following a sitemap index)
+    #: instead of a listing page, so no browser is needed to enumerate jobs.
+    listing_sitemap_url: str = Field(
+        default="", description="Sitemap (or sitemap index) URL to enumerate jobs from"
+    )
+    #: Regex a ``<loc>`` URL must match to count as a posting (e.g. ``/emprego-``).
+    listing_sitemap_pattern: str = Field(
+        default="", description="Regex that a sitemap loc URL must match to be a job"
+    )
+    #: Job URLs taken per sitemap page.
+    listing_sitemap_limit: int = Field(
+        default=500, ge=1, description="Max job URLs taken per sitemap page"
+    )
+    #: Child sitemaps followed when the sitemap URL is a sitemap index.
+    listing_sitemap_children: int = Field(
+        default=5, ge=1, description="Child sitemaps followed from a sitemap index"
     )
     #: Some boards make a whole card clickable with JavaScript instead of an
     #: anchor: Serbia's NSZ job search puts
@@ -249,7 +274,7 @@ class SiteConfig(BaseModel):
     #: the page with the mapped block, this keeps the real markup for the
     #: description and only fills fields the CSS selectors left empty.
     detail_json_ld_fill: bool = Field(
-        default=False, description="Fill empty fields from the page's JobPosting JSON-LD"
+        default=True, description="Fill empty fields from the page's JobPosting JSON-LD"
     )
     detail_json_map: dict[str, str | list[str]] = Field(
         default_factory=dict,
