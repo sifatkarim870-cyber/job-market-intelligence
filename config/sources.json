@@ -6169,6 +6169,330 @@
       "max_env": "NUNATAK_CAREERS_MAX_JOBS_PER_RUN",
       "enabled": true,
       "notes": "The Nunatak Group Careers - Personio XML feed (https://nunatak.jobs.personio.de/xml?language=de) parsed via listing_json_xml; detail_json_from_listing. CI run 47298735679: 10 rows exported. Enabled."
+    },
+    {
+      "code": "chgcareers_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 30,
+      "max_env": "CHGCAREERS_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "Castellucci Hospitality Group Careers - Recruitee /api/offers/ (base_url=chgcareers.recruitee.com); detail_json_from_listing."
+    },
+    {
+      "code": "institutminestelecom_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 30,
+      "max_env": "INSTITUTMINESTELECOM_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "Institut Mines-Télécom Careers - Recruitee /api/offers/ (base_url=institutminestelecom.recruitee.com); detail_json_from_listing."
+    },
+    {
+      "code": "centric_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 30,
+      "max_env": "CENTRIC_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "Centric Careers - Recruitee /api/offers/ (base_url=centric.recruitee.com); detail_json_from_listing."
+    },
+    {
+      "code": "erstedigital_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 30,
+      "max_env": "ERSTEDIGITAL_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "Erste Digital GmbH Careers - Recruitee /api/offers/ (base_url=erstedigital.recruitee.com); detail_json_from_listing."
+    },
+    {
+      "code": "eurosparcareers_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 30,
+      "max_env": "EUROSPARCAREERS_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "EUROSPAR Ireland Careers - Recruitee /api/offers/ (base_url=eurosparcareers.recruitee.com); detail_json_from_listing."
+    },
+    {
+      "code": "inovex_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 30,
+      "max_env": "INOVEX_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "inovex GmbH Careers - Recruitee /api/offers/ (base_url=inovex.recruitee.com); detail_json_from_listing."
+    },
+    {
+      "code": "advancedprotectionsystems_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 30,
+      "max_env": "ADVANCEDPROTECTIONSYSTEMS_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "Advanced Protection Systems S.A. Careers - Recruitee /api/offers/ (base_url=advancedprotectionsystems.recruitee.com); detail_json_from_listing."
+    },
+    {
+      "code": "centumtns_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 30,
+      "max_env": "CENTUMTNS_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "MILLIADES Careers - Recruitee /api/offers/ (base_url=careers.milliades.com); detail_json_from_listing."
+    },
+    {
+      "code": "centumts_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 30,
+      "max_env": "CENTUMTS_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "MILLIADES Careers - Recruitee /api/offers/ (base_url=careers.milliades.com); detail_json_from_listing."
+    },
+    {
+      "code": "cb_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 30,
+      "max_env": "CB_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "CB Careers - Recruitee /api/offers/ (base_url=cb.recruitee.com); detail_json_from_listing."
+    },
+    {
+      "code": "faktionbv1_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 30,
+      "max_env": "FAKTIONBV1_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "Faktion BV Careers - Recruitee /api/offers/ (base_url=talent.faktion.com); detail_json_from_listing."
+    },
+    {
+      "code": "ccmeurope_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 30,
+      "max_env": "CCMEUROPE_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "CCM Europe Careers - Recruitee /api/offers/ (base_url=ccmeurope.recruitee.com); detail_json_from_listing."
+    },
+    {
+      "code": "innovativebeautygroup_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 30,
+      "max_env": "INNOVATIVEBEAUTYGROUP_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "Innovative Beauty Group Careers - Recruitee /api/offers/ (base_url=innovativebeautygroup.recruitee.com); detail_json_from_listing."
+    },
+    {
+      "code": "adamsmithinternational1_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 30,
+      "max_env": "ADAMSMITHINTERNATIONAL1_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "Adam Smith International Careers - Recruitee /api/offers/ (base_url=adamsmithinternational1.recruitee.com); detail_json_from_listing."
+    },
+    {
+      "code": "aerodesignworksgmbh_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 30,
+      "max_env": "AERODESIGNWORKSGMBH_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "AeroDesignWorks GmbH Careers - Recruitee /api/offers/ (base_url=aerodesignworksgmbh.recruitee.com); detail_json_from_listing."
+    },
+    {
+      "code": "securonix_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 30,
+      "max_env": "SECURONIX_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "Securonix Careers - BambooHR /careers/list + /careers/{id}/detail; detail_company_constant=Securonix."
+    },
+    {
+      "code": "sentryusa_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 30,
+      "max_env": "SENTRYUSA_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "Sentry Careers - BambooHR /careers/list + /careers/{id}/detail; detail_company_constant=Sentry."
+    },
+    {
+      "code": "creature_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 30,
+      "max_env": "CREATURE_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "Creature Careers - BambooHR /careers/list + /careers/{id}/detail; detail_company_constant=Creature."
+    },
+    {
+      "code": "cunninghamcontracts_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 30,
+      "max_env": "CUNNINGHAMCONTRACTS_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "Cunningham Contracts Careers - BambooHR /careers/list + /careers/{id}/detail; detail_company_constant=Cunningham Contracts."
+    },
+    {
+      "code": "crihelp_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 30,
+      "max_env": "CRIHELP_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "CRI Help Careers - BambooHR /careers/list + /careers/{id}/detail; detail_company_constant=CRI Help."
+    },
+    {
+      "code": "kashainc_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 30,
+      "max_env": "KASHAINC_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "Kasha Careers - BambooHR /careers/list + /careers/{id}/detail; detail_company_constant=Kasha."
+    },
+    {
+      "code": "cubecare_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 30,
+      "max_env": "CUBECARE_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "Cube Care Careers - BambooHR /careers/list + /careers/{id}/detail; detail_company_constant=Cube Care."
+    },
+    {
+      "code": "crownautogroup_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 30,
+      "max_env": "CROWNAUTOGROUP_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "Crown Auto Group Careers - BambooHR /careers/list + /careers/{id}/detail; detail_company_constant=Crown Auto Group."
+    },
+    {
+      "code": "seelllc_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 30,
+      "max_env": "SEELLLC_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "SEEL Careers - BambooHR /careers/list + /careers/{id}/detail; detail_company_constant=SEEL."
+    },
+    {
+      "code": "ctkusa_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 30,
+      "max_env": "CTKUSA_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "CTK USA Careers - BambooHR /careers/list + /careers/{id}/detail; detail_company_constant=CTK USA."
+    },
+    {
+      "code": "selectorsoftware_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 30,
+      "max_env": "SELECTORSOFTWARE_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "Selector Software Careers - BambooHR /careers/list + /careers/{id}/detail; detail_company_constant=Selector Software."
+    },
+    {
+      "code": "servtech_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 30,
+      "max_env": "SERVTECH_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "ServTech Careers - BambooHR /careers/list + /careers/{id}/detail; detail_company_constant=ServTech."
+    },
+    {
+      "code": "kellerbrothers_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 30,
+      "max_env": "KELLERBROTHERS_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "Keller Brothers Careers - BambooHR /careers/list + /careers/{id}/detail; detail_company_constant=Keller Brothers."
+    },
+    {
+      "code": "sestek_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 30,
+      "max_env": "SESTEK_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "Sestek Careers - BambooHR /careers/list + /careers/{id}/detail; detail_company_constant=Sestek."
+    },
+    {
+      "code": "sfpueblo_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 30,
+      "max_env": "SFPUEBLO_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "SF Pueblo Careers - BambooHR /careers/list + /careers/{id}/detail; detail_company_constant=SF Pueblo."
+    },
+    {
+      "code": "seiuusww_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 30,
+      "max_env": "SEIUUSWW_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "SEIU USWW Careers - BambooHR /careers/list + /careers/{id}/detail; detail_company_constant=SEIU USWW."
+    },
+    {
+      "code": "servicetec_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 30,
+      "max_env": "SERVICETEC_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "ServiceTec Careers - BambooHR /careers/list + /careers/{id}/detail; detail_company_constant=ServiceTec."
+    },
+    {
+      "code": "culturecoregroup_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 30,
+      "max_env": "CULTURECOREGROUP_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "Culture Core Group Careers - BambooHR /careers/list + /careers/{id}/detail; detail_company_constant=Culture Core Group."
+    },
+    {
+      "code": "keystonebookkeepers_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 30,
+      "max_env": "KEYSTONEBOOKKEEPERS_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "Keystone Bookkeepers Careers - BambooHR /careers/list + /careers/{id}/detail; detail_company_constant=Keystone Bookkeepers."
+    },
+    {
+      "code": "crwengineeringgroup_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 30,
+      "max_env": "CRWENGINEERINGGROUP_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "CRW Engineering Group Careers - BambooHR /careers/list + /careers/{id}/detail; detail_company_constant=CRW Engineering Group."
+    },
+    {
+      "code": "kchc_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 30,
+      "max_env": "KCHC_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "KCHC Careers - BambooHR /careers/list + /careers/{id}/detail; detail_company_constant=KCHC."
     }
   ]
 }
