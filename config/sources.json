@@ -4827,7 +4827,7 @@
       "timeout": 30,
       "max_env": "ELISEAI_CAREERS_MAX_JOBS_PER_RUN",
       "enabled": true,
-      "notes": "EliseAI Careers - company board via Ashby (posting-api/job-board/eliseai); detail_company_constant + detail_json_from_listing; base_url https://jobs.ashbyhq.com."
+      "notes": "EliseAI Careers - company board via Ashby (posting-api/job-board/eliseai); detail_company_constant + detail_json_from_listing; base_url https://jobs.ashbyhq.com. CI run 47234043051: 60 rows exported. Enabled."
     },
     {
       "code": "parallel_careers",
@@ -4836,7 +4836,7 @@
       "timeout": 30,
       "max_env": "PARALLEL_CAREERS_MAX_JOBS_PER_RUN",
       "enabled": true,
-      "notes": "Parallel Careers - company board via Ashby (posting-api/job-board/parallel); detail_company_constant + detail_json_from_listing; base_url https://jobs.ashbyhq.com."
+      "notes": "Parallel Careers - company board via Ashby (posting-api/job-board/parallel); detail_company_constant + detail_json_from_listing; base_url https://jobs.ashbyhq.com. CI run 47234070411: 44 rows exported. Enabled."
     },
     {
       "code": "float_careers",
@@ -4845,7 +4845,7 @@
       "timeout": 30,
       "max_env": "FLOAT_CAREERS_MAX_JOBS_PER_RUN",
       "enabled": true,
-      "notes": "Float Careers - company board via Ashby (posting-api/job-board/float); detail_company_constant + detail_json_from_listing; base_url https://jobs.ashbyhq.com."
+      "notes": "Float Careers - company board via Ashby (posting-api/job-board/float); detail_company_constant + detail_json_from_listing; base_url https://jobs.ashbyhq.com. CI run 47234097786: 18 rows exported. Enabled."
     }
   ]
 }
