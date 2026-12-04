@@ -4846,6 +4846,42 @@
       "max_env": "FLOAT_CAREERS_MAX_JOBS_PER_RUN",
       "enabled": true,
       "notes": "Float Careers - company board via Ashby (posting-api/job-board/float); detail_company_constant + detail_json_from_listing; base_url https://jobs.ashbyhq.com. CI run 47234097786: 18 rows exported. Enabled."
+    },
+    {
+      "code": "bunq_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 30,
+      "max_env": "BUNQ_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "bunq Careers - bunq's board via Recruitee's keyless public API (https://bunq.recruitee.com/api/offers/). Recruitee offers carry title, company_name, location, description (HTML), created_at and careers_url; detail_json_from_listing is used. base_url is https://careers.bunq.com so the custom-domain careers_url passes the on-site filter; country_fallback empty."
+    },
+    {
+      "code": "humanappeal_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 30,
+      "max_env": "HUMANAPPEAL_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "Human Appeal Careers - BambooHR board. Discovery via https://humanappeal.bamboohr.com/careers/list (JSON result[]), detail via /careers/{id}/detail whose result.jobOpening carries jobOpeningName, location, employmentType and the full description. base_url https://humanappeal.bamboohr.com; detail_company_constant supplies the employer (BambooHR payloads name no company)."
+    },
+    {
+      "code": "wusc_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 30,
+      "max_env": "WUSC_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "WUSC (World University Service of Canada) Careers - BambooHR board (wusc.bamboohr.com). Listing /careers/list JSON, detail /careers/{id}/detail; detail_company_constant supplies the employer."
+    },
+    {
+      "code": "sparkmicrogrants_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 30,
+      "max_env": "SPARKMICROGRANTS_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "Spark MicroGrants Careers - BambooHR board (sparkmicrogrants.bamboohr.com). Listing /careers/list JSON, detail /careers/{id}/detail; detail_company_constant supplies the employer."
     }
   ]
 }
