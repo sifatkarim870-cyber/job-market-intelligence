@@ -5394,7 +5394,7 @@
       "timeout": 60,
       "max_env": "HWP_CAREERS_MAX_JOBS_PER_RUN",
       "enabled": true,
-      "notes": "HWP Substanzbau Careers - Personio XML feed (https://hwp.jobs.personio.de/xml?language=de) parsed via listing_json_xml; detail_json_from_listing maps name/office/jobDescriptions."
+      "notes": "HWP Substanzbau Careers - Personio XML feed (https://hwp.jobs.personio.de/xml?language=de) parsed via listing_json_xml; detail_json_from_listing maps name/office/jobDescriptions. CI run 47265873195: 119 rows exported. Enabled."
     },
     {
       "code": "dataciders_careers",
@@ -5403,7 +5403,7 @@
       "timeout": 60,
       "max_env": "DATACIDERS_CAREERS_MAX_JOBS_PER_RUN",
       "enabled": true,
-      "notes": "Dataciders Careers - Personio XML feed (https://dataciders.jobs.personio.de/xml?language=de) parsed via listing_json_xml; detail_json_from_listing maps name/office/jobDescriptions."
+      "notes": "Dataciders Careers - Personio XML feed (https://dataciders.jobs.personio.de/xml?language=de) parsed via listing_json_xml; detail_json_from_listing maps name/office/jobDescriptions. CI run 47265897643: 33 rows exported. Enabled."
     },
     {
       "code": "intilion_careers",
@@ -5412,7 +5412,7 @@
       "timeout": 60,
       "max_env": "INTILION_CAREERS_MAX_JOBS_PER_RUN",
       "enabled": true,
-      "notes": "INTILION Careers - Personio XML feed (https://intilion.jobs.personio.de/xml?language=de) parsed via listing_json_xml; detail_json_from_listing maps name/office/jobDescriptions."
+      "notes": "INTILION Careers - Personio XML feed (https://intilion.jobs.personio.de/xml?language=de) parsed via listing_json_xml; detail_json_from_listing maps name/office/jobDescriptions. CI run 47265920680: 19 rows exported. Enabled."
     },
     {
       "code": "envelio_careers",
@@ -5421,7 +5421,7 @@
       "timeout": 60,
       "max_env": "ENVELIO_CAREERS_MAX_JOBS_PER_RUN",
       "enabled": true,
-      "notes": "envelio Careers - Personio XML feed (https://envelio.jobs.personio.de/xml?language=de) parsed via listing_json_xml; detail_json_from_listing maps name/office/jobDescriptions."
+      "notes": "envelio Careers - Personio XML feed (https://envelio.jobs.personio.de/xml?language=de) parsed via listing_json_xml; detail_json_from_listing maps name/office/jobDescriptions. CI run 47265944487: 15 rows exported. Enabled."
     },
     {
       "code": "kugler_careers",
@@ -5430,7 +5430,7 @@
       "timeout": 60,
       "max_env": "KUGLER_CAREERS_MAX_JOBS_PER_RUN",
       "enabled": true,
-      "notes": "Kugler Careers - Personio XML feed (https://kugler.jobs.personio.de/xml?language=de) parsed via listing_json_xml; detail_json_from_listing maps name/office/jobDescriptions."
+      "notes": "Kugler Careers - Personio XML feed (https://kugler.jobs.personio.de/xml?language=de) parsed via listing_json_xml; detail_json_from_listing maps name/office/jobDescriptions. CI run 47265967566: 10 rows exported. Enabled."
     }
   ]
 }
