@@ -5089,6 +5089,87 @@
       "max_env": "ETAC_CAREERS_MAX_JOBS_PER_RUN",
       "enabled": true,
       "notes": "Etac Careers - Teamtailor JSON feed (https://etac.teamtailor.com/jobs.json) with embedded _jobposting; detail_json_from_listing. CI run 47255116021: 11 rows exported. Enabled."
+    },
+    {
+      "code": "lagardere_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 30,
+      "max_env": "LAGARDERE_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "Lagardere Careers - Teamtailor JSON feed (https://lagardere.teamtailor.com/jobs.json) with embedded _jobposting; detail_json_from_listing."
+    },
+    {
+      "code": "wienerberger_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 30,
+      "max_env": "WIENERBERGER_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "Wienerberger Careers - Teamtailor JSON feed (https://wienerberger.teamtailor.com/jobs.json) with embedded _jobposting; detail_json_from_listing."
+    },
+    {
+      "code": "sbm_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 30,
+      "max_env": "SBM_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "SBM Offshore Careers - Teamtailor JSON feed (https://sbm.teamtailor.com/jobs.json) with embedded _jobposting; detail_json_from_listing."
+    },
+    {
+      "code": "holcim_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 30,
+      "max_env": "HOLCIM_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "Holcim Careers - Teamtailor JSON feed (https://holcim.teamtailor.com/jobs.json) with embedded _jobposting; detail_json_from_listing."
+    },
+    {
+      "code": "securitas_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 30,
+      "max_env": "SECURITAS_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "Securitas Careers - Teamtailor JSON feed (https://securitas.teamtailor.com/jobs.json) with embedded _jobposting; detail_json_from_listing."
+    },
+    {
+      "code": "vopak_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 30,
+      "max_env": "VOPAK_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "Vopak Careers - Teamtailor JSON feed (https://vopak.teamtailor.com/jobs.json) with embedded _jobposting; detail_json_from_listing."
+    },
+    {
+      "code": "thales_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 30,
+      "max_env": "THALES_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "Thales Careers - Teamtailor JSON feed (https://thales.teamtailor.com/jobs.json) with embedded _jobposting; detail_json_from_listing."
+    },
+    {
+      "code": "bdo_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 30,
+      "max_env": "BDO_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "BDO Careers - Teamtailor JSON feed (https://bdo.teamtailor.com/jobs.json) with embedded _jobposting; detail_json_from_listing."
+    },
+    {
+      "code": "maersk_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 30,
+      "max_env": "MAERSK_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "Maersk Careers - Teamtailor JSON feed (https://maersk.teamtailor.com/jobs.json) with embedded _jobposting; detail_json_from_listing."
     }
   ]
 }
