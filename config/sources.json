@@ -5431,6 +5431,60 @@
       "max_env": "KUGLER_CAREERS_MAX_JOBS_PER_RUN",
       "enabled": true,
       "notes": "Kugler Careers - Personio XML feed (https://kugler.jobs.personio.de/xml?language=de) parsed via listing_json_xml; detail_json_from_listing maps name/office/jobDescriptions. CI run 47265967566: 10 rows exported. Enabled."
+    },
+    {
+      "code": "dfds_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 30,
+      "max_env": "DFDS_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "DFDS Careers - Teamtailor JSON feed (https://dfds.teamtailor.com/jobs.json) with embedded _jobposting; detail_json_from_listing."
+    },
+    {
+      "code": "granlund_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 30,
+      "max_env": "GRANLUND_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "Granlund Careers - Teamtailor JSON feed (https://granlund.teamtailor.com/jobs.json) with embedded _jobposting; detail_json_from_listing."
+    },
+    {
+      "code": "notar_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 30,
+      "max_env": "NOTAR_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "Notar Careers - Teamtailor JSON feed (https://notar.teamtailor.com/jobs.json) with embedded _jobposting; detail_json_from_listing."
+    },
+    {
+      "code": "biisoni_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 30,
+      "max_env": "BIISONI_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "Biisoni Careers - Teamtailor JSON feed (https://biisoni.teamtailor.com/jobs.json) with embedded _jobposting; detail_json_from_listing."
+    },
+    {
+      "code": "pihlajalinna_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 30,
+      "max_env": "PIHLAJALINNA_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "Pihlajalinna Careers - Teamtailor JSON feed (https://pihlajalinna.teamtailor.com/jobs.json) with embedded _jobposting; detail_json_from_listing."
+    },
+    {
+      "code": "patria_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 30,
+      "max_env": "PATRIA_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "Patria Careers - Teamtailor JSON feed (https://patria.teamtailor.com/jobs.json) with embedded _jobposting; detail_json_from_listing."
     }
   ]
 }
