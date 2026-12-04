@@ -5178,7 +5178,7 @@
       "timeout": 30,
       "max_env": "UNITED_CAREERS_MAX_JOBS_PER_RUN",
       "enabled": true,
-      "notes": "United Careers - Teamtailor JSON feed (https://united.teamtailor.com/jobs.json) with embedded _jobposting; detail_json_from_listing."
+      "notes": "United Careers - Teamtailor JSON feed (https://united.teamtailor.com/jobs.json) with embedded _jobposting; detail_json_from_listing. CI run 47259040581: 34 rows exported. Enabled."
     },
     {
       "code": "horizons_careers",
@@ -5187,7 +5187,7 @@
       "timeout": 30,
       "max_env": "HORIZONS_CAREERS_MAX_JOBS_PER_RUN",
       "enabled": true,
-      "notes": "Horizons Careers - BambooHR /careers/list + /careers/{id}/detail; detail_company_constant=Horizons."
+      "notes": "Horizons Careers - BambooHR /careers/list + /careers/{id}/detail; detail_company_constant=Horizons. CI run 47259065164: 19 rows exported. Enabled."
     }
   ]
 }
