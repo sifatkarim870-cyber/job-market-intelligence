@@ -5062,6 +5062,33 @@
       "max_env": "TFBANK_CAREERS_MAX_JOBS_PER_RUN",
       "enabled": true,
       "notes": "TF Bank Careers - Teamtailor JSON feed (https://tfbank.teamtailor.com/jobs.json) with embedded _jobposting; detail_json_from_listing. CI run 47253830197: 18 rows exported. Enabled."
+    },
+    {
+      "code": "amendo_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 30,
+      "max_env": "AMENDO_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "Amendo Careers - Teamtailor JSON feed (https://amendo.teamtailor.com/jobs.json) with embedded _jobposting; detail_json_from_listing."
+    },
+    {
+      "code": "balder_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 30,
+      "max_env": "BALDER_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "Balder Careers - Teamtailor JSON feed (https://balder.teamtailor.com/jobs.json) with embedded _jobposting; detail_json_from_listing."
+    },
+    {
+      "code": "etac_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 30,
+      "max_env": "ETAC_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "Etac Careers - Teamtailor JSON feed (https://etac.teamtailor.com/jobs.json) with embedded _jobposting; detail_json_from_listing."
     }
   ]
 }
