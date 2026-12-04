@@ -18,7 +18,8 @@
     ],
     "description": "content_html",
     "posted_date": "date_published",
-    "employment_type": "_jobposting.employmentType"
+    "employment_type": "_jobposting.employmentType",
+    "closing_date": "_jobposting.validThrough"
   },
   "max_pages": 1,
   "max_jobs_per_run": 60,
