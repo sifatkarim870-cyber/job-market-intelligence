@@ -4882,6 +4882,51 @@
       "max_env": "SPARKMICROGRANTS_CAREERS_MAX_JOBS_PER_RUN",
       "enabled": true,
       "notes": "Spark MicroGrants Careers - BambooHR board (sparkmicrogrants.bamboohr.com). Listing /careers/list JSON, detail /careers/{id}/detail; detail_company_constant supplies the employer. CI run 47236169119: 10 rows exported. Enabled."
+    },
+    {
+      "code": "craftzing_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 30,
+      "max_env": "CRAFTZING_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "Craftzing Careers - Recruitee board (craftzing.recruitee.com/api/offers/). company_name/location/description/created_at carried in the listing; detail_json_from_listing; base_url is the careers_url host."
+    },
+    {
+      "code": "dataroots_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 30,
+      "max_env": "DATAROOTS_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "Dataroots Careers - Recruitee board (dataroots.recruitee.com/api/offers/); base_url https://careers.dataroots.io so the custom-domain careers_url passes the on-site filter. detail_json_from_listing."
+    },
+    {
+      "code": "pact_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 30,
+      "max_env": "PACT_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "Pact Careers - BambooHR board (pact.bamboohr.com). /careers/list JSON + /careers/{id}/detail; detail_company_constant."
+    },
+    {
+      "code": "urban_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 30,
+      "max_env": "URBAN_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "Urban Careers - BambooHR board (urban.bamboohr.com). /careers/list + /careers/{id}/detail; detail_company_constant."
+    },
+    {
+      "code": "msf_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 30,
+      "max_env": "MSF_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "MSF Careers - BambooHR board (msf.bamboohr.com). /careers/list + /careers/{id}/detail; detail_company_constant."
     }
   ]
 }
