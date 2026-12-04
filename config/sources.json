@@ -4945,6 +4945,51 @@
       "max_env": "TIBBER_CAREERS_MAX_JOBS_PER_RUN",
       "enabled": true,
       "notes": "Tibber Careers - Teamtailor JSON feed (https://tibber.teamtailor.com/jobs.json). Same mapping as hemfrid_careers; detail_json_from_listing. Currency SEK; country_fallback empty. CI run 47250860067: 12 rows exported. Enabled."
+    },
+    {
+      "code": "vitrolife_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 30,
+      "max_env": "VITROLIFE_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "Vitrolife Careers - Teamtailor JSON feed (https://vitrolife.teamtailor.com/jobs.json). Items carry an embedded _jobposting schema.org block; detail_json_from_listing maps title, company from _jobposting.hiringOrganization.name, location from _jobposting.jobLocation[].address, content_html, date_published and employmentType."
+    },
+    {
+      "code": "oatly_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 30,
+      "max_env": "OATLY_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "Oatly Careers - Teamtailor JSON feed (https://oatly.teamtailor.com/jobs.json). Items carry an embedded _jobposting schema.org block; detail_json_from_listing maps title, company from _jobposting.hiringOrganization.name, location from _jobposting.jobLocation[].address, content_html, date_published and employmentType."
+    },
+    {
+      "code": "gitguardian_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 30,
+      "max_env": "GITGUARDIAN_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "GitGuardian Careers - Teamtailor JSON feed (https://gitguardian.teamtailor.com/jobs.json). Items carry an embedded _jobposting schema.org block; detail_json_from_listing maps title, company from _jobposting.hiringOrganization.name, location from _jobposting.jobLocation[].address, content_html, date_published and employmentType."
+    },
+    {
+      "code": "deezer_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 30,
+      "max_env": "DEEZER_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "Deezer Careers - Teamtailor JSON feed (https://deezer.teamtailor.com/jobs.json). Items carry an embedded _jobposting schema.org block; detail_json_from_listing maps title, company from _jobposting.hiringOrganization.name, location from _jobposting.jobLocation[].address, content_html, date_published and employmentType."
+    },
+    {
+      "code": "itab_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 30,
+      "max_env": "ITAB_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "ITAB Careers - Teamtailor JSON feed (https://itab.teamtailor.com/jobs.json). Items carry an embedded _jobposting schema.org block; detail_json_from_listing maps title, company from _jobposting.hiringOrganization.name, location from _jobposting.jobLocation[].address, content_html, date_published and employmentType."
     }
   ]
 }
