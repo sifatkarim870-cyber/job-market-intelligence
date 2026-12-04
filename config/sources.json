@@ -5899,6 +5899,177 @@
       "max_env": "MENLO_SYSTEMS_GMBH_CAREERS_MAX_JOBS_PER_RUN",
       "enabled": true,
       "notes": "Menlo Systems Careers - Personio XML feed (https://menlo-systems-gmbh.jobs.personio.de/xml?language=de) parsed via listing_json_xml; detail_json_from_listing. CI run 47285502896: 9 rows exported. Enabled."
+    },
+    {
+      "code": "advantagemedicalstaffing_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 30,
+      "max_env": "ADVANTAGEMEDICALSTAFFING_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "Advantage Medical Staffing Careers - Teamtailor JSON feed (https://advantagemedicalstaffing.teamtailor.com/jobs.json) with embedded _jobposting; detail_json_from_listing."
+    },
+    {
+      "code": "carrieresantagostino_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 30,
+      "max_env": "CARRIERESANTAGOSTINO_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "SANTAGOSTINO Careers - Teamtailor JSON feed (https://carrieresantagostino.teamtailor.com/jobs.json) with embedded _jobposting; detail_json_from_listing."
+    },
+    {
+      "code": "cartrackasiacareerpage_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 30,
+      "max_env": "CARTRACKASIACAREERPAGE_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "Cartrack Careers - Teamtailor JSON feed (https://cartrackasiacareerpage.teamtailor.com/jobs.json) with embedded _jobposting; detail_json_from_listing."
+    },
+    {
+      "code": "birnpartners_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 30,
+      "max_env": "BIRNPARTNERS_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "Birn+Partners Careers - Teamtailor JSON feed (https://birnpartners.teamtailor.com/jobs.json) with embedded _jobposting; detail_json_from_listing."
+    },
+    {
+      "code": "bigbite_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 30,
+      "max_env": "BIGBITE_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "Big Bite Careers - Teamtailor JSON feed (https://bigbite.teamtailor.com/jobs.json) with embedded _jobposting; detail_json_from_listing."
+    },
+    {
+      "code": "beaumarly_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 30,
+      "max_env": "BEAUMARLY_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "Beaumarly Careers - Teamtailor JSON feed (https://beaumarly.teamtailor.com/jobs.json) with embedded _jobposting; detail_json_from_listing."
+    },
+    {
+      "code": "adaptiveteams_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 30,
+      "max_env": "ADAPTIVETEAMS_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "Adaptive Teams Careers - Teamtailor JSON feed (https://adaptiveteams.teamtailor.com/jobs.json) with embedded _jobposting; detail_json_from_listing."
+    },
+    {
+      "code": "bearingpointromania_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 30,
+      "max_env": "BEARINGPOINTROMANIA_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "BearingPoint Romania Careers - Teamtailor JSON feed (https://bearingpointromania.teamtailor.com/jobs.json) with embedded _jobposting; detail_json_from_listing."
+    },
+    {
+      "code": "erstadiakoni_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 30,
+      "max_env": "ERSTADIAKONI_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "Ersta diakoni Careers - Teamtailor JSON feed (https://erstadiakoni.teamtailor.com/jobs.json) with embedded _jobposting; detail_json_from_listing."
+    },
+    {
+      "code": "2care_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 30,
+      "max_env": "SRC_2CARE_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "2Care Careers - Teamtailor JSON feed (https://2care.teamtailor.com/jobs.json) with embedded _jobposting; detail_json_from_listing."
+    },
+    {
+      "code": "enkv_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 30,
+      "max_env": "ENKV_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "ENKV Assistans Careers - Teamtailor JSON feed (https://enkv.teamtailor.com/jobs.json) with embedded _jobposting; detail_json_from_listing."
+    },
+    {
+      "code": "appsfactory_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 30,
+      "max_env": "APPSFACTORY_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "Appsfactory Careers - Teamtailor JSON feed (https://appsfactory.teamtailor.com/jobs.json) with embedded _jobposting; detail_json_from_listing."
+    },
+    {
+      "code": "hectorrailgermany_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 30,
+      "max_env": "HECTORRAILGERMANY_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "Hector Rail Careers - Teamtailor JSON feed (https://hectorrailgermany.teamtailor.com/jobs.json) with embedded _jobposting; detail_json_from_listing."
+    },
+    {
+      "code": "epionaholdinggmbh_1745582936_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 30,
+      "max_env": "EPIONAHOLDINGGMBH_1745582936_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "Epiona Gruppe Careers - Teamtailor JSON feed (https://epionaholdinggmbh-1745582936.teamtailor.com/jobs.json) with embedded _jobposting; detail_json_from_listing."
+    },
+    {
+      "code": "associationgammes_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 30,
+      "max_env": "ASSOCIATIONGAMMES_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "Association Gammes Careers - Teamtailor JSON feed (https://associationgammes.teamtailor.com/jobs.json) with embedded _jobposting; detail_json_from_listing."
+    },
+    {
+      "code": "aleocare_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 30,
+      "max_env": "ALEOCARE_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "Aleo Careers - Teamtailor JSON feed (https://aleocare.teamtailor.com/jobs.json) with embedded _jobposting; detail_json_from_listing."
+    },
+    {
+      "code": "blackbirdcoffeeaps_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 30,
+      "max_env": "BLACKBIRDCOFFEEAPS_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "Blackbird Coffee Careers - Teamtailor JSON feed (https://blackbirdcoffeeaps.teamtailor.com/jobs.json) with embedded _jobposting; detail_json_from_listing."
+    },
+    {
+      "code": "brookeharrisonrecruitment_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 30,
+      "max_env": "BROOKEHARRISONRECRUITMENT_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "Brooke Harrison Recruitment Careers - Teamtailor JSON feed (https://brookeharrisonrecruitment.teamtailor.com/jobs.json) with embedded _jobposting; detail_json_from_listing."
+    },
+    {
+      "code": "alliron_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 30,
+      "max_env": "ALLIRON_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "Líbere Hospitality Group Careers - Teamtailor JSON feed (https://alliron.teamtailor.com/jobs.json) with embedded _jobposting; detail_json_from_listing."
     }
   ]
 }
