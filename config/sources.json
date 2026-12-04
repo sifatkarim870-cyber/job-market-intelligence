@@ -5386,6 +5386,51 @@
       "max_env": "SLB_CAREERS_MAX_JOBS_PER_RUN",
       "enabled": true,
       "notes": "SLB Careers - Personio XML feed (https://slb.jobs.personio.de/xml) parsed via listing_json_xml; detail_json_from_listing maps name/office/jobDescriptions. CI run 47263628376: 10 rows exported. Enabled."
+    },
+    {
+      "code": "hwp_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 60,
+      "max_env": "HWP_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "HWP Substanzbau Careers - Personio XML feed (https://hwp.jobs.personio.de/xml?language=de) parsed via listing_json_xml; detail_json_from_listing maps name/office/jobDescriptions."
+    },
+    {
+      "code": "dataciders_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 60,
+      "max_env": "DATACIDERS_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "Dataciders Careers - Personio XML feed (https://dataciders.jobs.personio.de/xml?language=de) parsed via listing_json_xml; detail_json_from_listing maps name/office/jobDescriptions."
+    },
+    {
+      "code": "intilion_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 60,
+      "max_env": "INTILION_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "INTILION Careers - Personio XML feed (https://intilion.jobs.personio.de/xml?language=de) parsed via listing_json_xml; detail_json_from_listing maps name/office/jobDescriptions."
+    },
+    {
+      "code": "envelio_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 60,
+      "max_env": "ENVELIO_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "envelio Careers - Personio XML feed (https://envelio.jobs.personio.de/xml?language=de) parsed via listing_json_xml; detail_json_from_listing maps name/office/jobDescriptions."
+    },
+    {
+      "code": "kugler_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 60,
+      "max_env": "KUGLER_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "Kugler Careers - Personio XML feed (https://kugler.jobs.personio.de/xml?language=de) parsed via listing_json_xml; detail_json_from_listing maps name/office/jobDescriptions."
     }
   ]
 }
