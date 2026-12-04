@@ -5548,6 +5548,15 @@
       "max_env": "UDG_CAREERS_MAX_JOBS_PER_RUN",
       "enabled": true,
       "notes": "UDG Ludwigsburg Careers - Personio XML feed (https://udg.jobs.personio.de/xml?language=de) parsed via listing_json_xml; detail_json_from_listing. CI run 47269436706: 8 rows exported. Enabled."
+    },
+    {
+      "code": "power_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 30,
+      "max_env": "POWER_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "Power Danmark Careers - Teamtailor JSON feed (https://power.teamtailor.com/jobs.json) with embedded _jobposting; detail_json_from_listing."
     }
   ]
 }
