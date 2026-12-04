@@ -350,7 +350,17 @@ def _resolve_title(
     )
 
 
-_LABEL_FIELDS = ("company", "location", "employment_type", "salary", "posted_date", "education_level", "experience_level", "remote_work_type", "job_category")
+_LABEL_FIELDS = (
+    "company",
+    "location",
+    "employment_type",
+    "salary",
+    "posted_date",
+    "education_level",
+    "experience_level",
+    "remote_work_type",
+    "job_category",
+)
 
 #: Elements that plausibly carry a form-style label. Kept narrow on purpose:
 #: a bare ``div`` holding the word "Location" is usually a heading, while a
@@ -434,11 +444,23 @@ _JSON_LD_FIELDS: dict[str, tuple[str, ...]] = {
     "location": ("jobLocation", "address", "addressLocality"),
     "employment_type": ("employmentType",),
     "posted_date": ("datePosted",),
+    "closing_date": ("validThrough",),
     "education_level": ("educationRequirements",),
     "experience_level": ("experienceRequirements",),
     "remote_work_type": ("jobLocationType",),
     "job_category": ("occupationalCategory",),
 }
+
+
+def _nested_obj_text(node: dict) -> str | None:
+    for candidate_key in ("credentialCategory", "name", "value", "text", "description"):
+        val = node.get(candidate_key)
+        if isinstance(val, str) and val.strip():
+            return val.strip()
+    months = node.get("monthsOfExperience")
+    if months is not None:
+        return f"{months} months experience"
+    return None
 
 
 def _json_ld_value(posting: dict, keys: tuple[str, ...]) -> str | None:
@@ -451,13 +473,110 @@ def _json_ld_value(posting: dict, keys: tuple[str, ...]) -> str | None:
             return None
         node = node.get(key)
     if isinstance(node, list):
+        str_items = [
+            str(x).strip()
+            for x in node
+            if isinstance(x, (str, int, float)) and str(x).strip()
+        ]
+        if str_items:
+            return ", ".join(str_items)
         node = node[0] if node else None
-    if isinstance(node, str):
-        return node.strip() or None
+    if isinstance(node, dict):
+        return _nested_obj_text(node)
+    if isinstance(node, (str, int, float)):
+        val_str = str(node).strip()
+        return val_str or None
     return None
 
 
-def _fill_from_json_ld(html: str, values: dict[str, str | None]) -> dict[str, str | None]:
+def _extract_json_ld_location(posting: dict) -> str | None:
+    """Extract a human-readable location string from JSON-LD jobLocation."""
+    loc = posting.get("jobLocation")
+    if isinstance(loc, list):
+        loc = loc[0] if loc else None
+    if isinstance(loc, str):
+        return loc.strip() or None
+    if not isinstance(loc, dict):
+        return None
+    addr = loc.get("address")
+    if isinstance(addr, str):
+        return addr.strip() or None
+    if isinstance(addr, dict):
+        parts = [
+            str(addr.get("addressLocality") or "").strip(),
+            str(addr.get("addressRegion") or "").strip(),
+            str(addr.get("addressCountry") or "").strip(),
+        ]
+        non_empty = [p for p in parts if p]
+        if non_empty:
+            return ", ".join(non_empty)
+    name = loc.get("name")
+    if isinstance(name, str) and name.strip():
+        return name.strip()
+    return None
+
+
+def _parse_salary_min_max(val: Any) -> tuple[float | None, float | None, str | None]:
+    if isinstance(val, dict):
+        min_val = _as_number(val.get("minValue"))
+        max_val = _as_number(val.get("maxValue"))
+        if min_val is None and max_val is None:
+            min_val = max_val = _as_number(val.get("value"))
+        unit_text = str(val.get("unitText") or "").strip().upper()
+        return min_val, max_val, unit_text or None
+    if isinstance(val, (int, float, str)):
+        single = _as_number(val)
+        return single, single, None
+    return None, None, None
+
+
+def _format_salary_text(
+    min_val: float | None, max_val: float | None, currency: str, unit_text: str | None
+) -> str | None:
+    parts = []
+    if min_val is not None and max_val is not None and min_val != max_val:
+        parts.append(f"{min_val:g} - {max_val:g}")
+    elif min_val is not None:
+        parts.append(f"{min_val:g}")
+    if currency:
+        parts.append(currency)
+    if unit_text:
+        parts.append(f"per {unit_text.lower()}")
+    return " ".join(parts) if parts else None
+
+
+def _extract_json_ld_salary(posting: dict) -> tuple[str | None, dict[str, float | str]]:
+    """Extract salary text and structured bounds from JSON-LD baseSalary/estimatedSalary."""
+    base = posting.get("baseSalary") or posting.get("estimatedSalary")
+    if not base:
+        return None, {}
+    if isinstance(base, str):
+        return base.strip() or None, {}
+    if isinstance(base, (int, float)):
+        return str(base), {"salary_min": float(base), "salary_max": float(base)}
+    if not isinstance(base, dict):
+        return None, {}
+
+    currency = str(base.get("currency") or "").strip().upper()
+    min_val, max_val, unit_text = _parse_salary_min_max(base.get("value"))
+
+    facts: dict[str, float | str] = {}
+    if min_val is not None:
+        facts["salary_min"] = min_val
+    if max_val is not None:
+        facts["salary_max"] = max_val
+    if currency and re.fullmatch(r"[A-Z]{3}", currency):
+        facts["salary_currency"] = currency
+    if unit_text:
+        facts["salary_unit_text"] = unit_text
+
+    text_repr = _format_salary_text(min_val, max_val, currency, unit_text)
+    return text_repr, facts
+
+
+def _fill_from_json_ld(
+    html: str, values: dict[str, str | None]
+) -> tuple[dict[str, str | None], dict[str, float | str]]:
     """Fill empty fields from the page's schema.org ``JobPosting`` block.
 
     See ``SiteConfig.detail_json_ld_fill``. Only gaps are filled, so a CSS
@@ -465,7 +584,7 @@ def _fill_from_json_ld(html: str, values: dict[str, str | None]) -> dict[str, st
     """
     posting = json_ld_job_posting(html)
     if not posting:
-        return values
+        return values, {}
     for field, path in _JSON_LD_FIELDS.items():
         current = values.get(field)
         if current and not (field == "company" and current == "Unknown employer"):
@@ -480,7 +599,21 @@ def _fill_from_json_ld(html: str, values: dict[str, str | None]) -> dict[str, st
             found = _json_ld_value(posting, ("hiringOrganization",))
         if found:
             values[field] = found
-    return values
+
+    # Location fallback if addressLocality was empty
+    if not values.get("location"):
+        loc = _extract_json_ld_location(posting)
+        if loc:
+            values["location"] = loc
+
+    # Salary extraction
+    salary_facts: dict[str, float | str] = {}
+    sal_text, sal_facts = _extract_json_ld_salary(posting)
+    if not values.get("salary") and sal_text:
+        values["salary"] = sal_text
+    salary_facts.update(sal_facts)
+
+    return values, salary_facts
 
 
 def _fill_missing_facts(
@@ -488,12 +621,13 @@ def _fill_missing_facts(
     soup: BeautifulSoup,
     site_config: SiteConfig,
     values: dict[str, str | None],
-) -> dict[str, str | None]:
+) -> tuple[dict[str, str | None], dict[str, float | str]]:
     """Apply every optional fact source: label rows, then a JSON-LD gap-fill."""
     values = _fill_from_labels(soup, site_config.detail_label_map, values)
+    salary_facts: dict[str, float | str] = {}
     if site_config.detail_json_ld_fill:
-        values = _fill_from_json_ld(html, values)
-    return values
+        values, salary_facts = _fill_from_json_ld(html, values)
+    return values, salary_facts
 
 
 def _salary_number(value: Any) -> float | None:
@@ -594,7 +728,9 @@ def _as_number(value: Any) -> float | None:
     return number
 
 
-def _resolve_description(soup: BeautifulSoup, site_config: SiteConfig) -> str | None:
+def _resolve_description(
+    soup: BeautifulSoup, site_config: SiteConfig, html: str = ""
+) -> str | None:
     """The ad body: selector, then a configured label, then a page-wide guess.
 
     A few boards (Slovakia's ÚPSVaR) print the ad body beside a visible
@@ -610,6 +746,12 @@ def _resolve_description(soup: BeautifulSoup, site_config: SiteConfig) -> str | 
     if label_description:
         return label_description
     if not description_label and (not description or len(description) < 200):
+        if html:
+            posting = json_ld_job_posting(html)
+            if posting and posting.get("description"):
+                desc_ld = posting.get("description")
+                if isinstance(desc_ld, str) and len(desc_ld.strip()) >= 50:
+                    return desc_ld.strip()
         return _fallback_description(soup) or description
     return description
 
@@ -630,7 +772,7 @@ def parse_detail(
 
     # The body is read before the title because a board whose ads may omit the
     # title can name the posting from its opening sentence instead.
-    description = _resolve_description(soup, site_config)
+    description = _resolve_description(soup, site_config, html=html)
 
     title, title_source = _resolve_title(
         soup,
@@ -658,7 +800,7 @@ def parse_detail(
     # beside a visible label rather than under a stable class name; and, where
     # configured, a schema.org ``JobPosting`` block that names fields the
     # markup leaves unlabelled (see ``detail_json_ld_fill``).
-    values = _fill_missing_facts(
+    values, json_ld_salary_facts = _fill_missing_facts(
         html,
         soup,
         site_config,
@@ -668,6 +810,7 @@ def parse_detail(
             "employment_type": employment_type,
             "salary": salary,
             "posted_date": posted_date_text,
+            "closing_date": None,
             "education_level": education_level,
             "experience_level": experience_level,
             "remote_work_type": remote_work_type,
@@ -679,6 +822,7 @@ def parse_detail(
     employment_type = values["employment_type"]
     salary = values["salary"]
     posted_date_text = values["posted_date"]
+    closing_date_text = values.get("closing_date")
     education_level = values["education_level"]
     experience_level = values["experience_level"]
     remote_work_type = values["remote_work_type"]
@@ -691,12 +835,14 @@ def parse_detail(
     salary_facts = {
         **_salary_from_text(site_config.salary_text_regex, salary),
         **_structured_salary(soup),
+        **json_ld_salary_facts,
     }
 
     if posted_date_text and site_config.posted_date_regex:
         match = re.search(site_config.posted_date_regex, posted_date_text)
         posted_date_text = match.group(0) if match else posted_date_text
     posted_date = _parse_date(posted_date_text)
+    closing_date = _parse_date(closing_date_text) if closing_date_text else None
 
     # Extract skills as a list
     skills: list[str] = []
@@ -755,7 +901,7 @@ def parse_detail(
         remote_work_type=remote_work_type,
         job_category=job_category,
         posted_date=posted_date,
-        closing_date=None,  # HTML scrapers rarely have closing dates
+        closing_date=closing_date,
         url=url,
         listing_page=listing_page,
         raw=raw_payload,

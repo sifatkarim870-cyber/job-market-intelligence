@@ -14,6 +14,7 @@ from html import escape, unescape
 from html.parser import HTMLParser
 from typing import Any
 from urllib.parse import quote, urljoin, urlparse
+from xml.etree import ElementTree
 
 import requests
 from bs4 import BeautifulSoup
@@ -458,10 +459,46 @@ def _discovery_key(job: dict) -> str:
     return f"url:{job.get('url', '')}"
 
 
+def _xml_local_name(tag: str) -> str:
+    """The tag name without any ``{namespace}`` prefix."""
+    return tag.rsplit("}", 1)[-1]
+
+
+def _xml_element_value(element: Any) -> Any:
+    """Convert one XML element to text, a dict, or a list of either.
+
+    Repeated child tags collapse into a list, which is exactly the shape
+    :meth:`HtmlScraperClient._dotted` and the ``listing_json_*`` mapping expect.
+    """
+    children = list(element)
+    if not children:
+        return (element.text or "").strip()
+    obj: dict[str, Any] = {}
+    for child in children:
+        key = _xml_local_name(child.tag)
+        value = _xml_element_value(child)
+        if key in obj:
+            if not isinstance(obj[key], list):
+                obj[key] = [obj[key]]
+            obj[key].append(value)
+        else:
+            obj[key] = value
+    return obj
+
+
+def _xml_to_obj(text: str) -> Any:
+    """Parse an XML listing feed into nested dicts and lists.
+
+    Personio's ``<co>.jobs.personio.de/xml`` feed is the current user: it
+    carries every posting, description included, and maps onto the ordinary
+    ``listing_json_path`` / ``detail_json_map`` fields once converted.
+    """
+    root = ElementTree.fromstring(text.strip())
+    return {_xml_local_name(root.tag): _xml_element_value(root)}
+
+
 def _inflate_indexed_zlib(payload: Any) -> Any:
     """Decode a ``{"_data_": {"0": 120, "1": 156, ...}}`` zlib envelope.
-
-    The Rwandan e-recruitment API ships its JSON compressed: each byte of a
     zlib stream becomes one value keyed by its position, and the board's own
     bundle reassembles and inflates the bytes with pako before parsing. A
     payload that is not that envelope is returned untouched, so the option
@@ -1118,12 +1155,20 @@ class HtmlScraperClient:
                 html = self._post_json(url, self._listing_body(page))
             else:
                 html = self._get(url)
-            try:
-                payload = self._maybe_inflate(json.loads(html))
-            except json.JSONDecodeError as exc:
-                raise HtmlScraperResponseError(
-                    f"listing JSON endpoint returned non-JSON for page {page}: {exc}"
-                ) from exc
+            if self._site_config.listing_json_xml:
+                try:
+                    payload = self._maybe_inflate(_xml_to_obj(html))
+                except ElementTree.ParseError as exc:
+                    raise HtmlScraperResponseError(
+                        f"listing XML endpoint returned invalid XML for page {page}: {exc}"
+                    ) from exc
+            else:
+                try:
+                    payload = self._maybe_inflate(json.loads(html))
+                except json.JSONDecodeError as exc:
+                    raise HtmlScraperResponseError(
+                        f"listing JSON endpoint returned non-JSON for page {page}: {exc}"
+                    ) from exc
             self._remember_listing_cursor(payload)
             jobs = self._jobs_from_payload(payload)
         elif self._site_config.listing_sitemap_url.strip():

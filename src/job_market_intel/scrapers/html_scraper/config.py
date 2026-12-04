@@ -146,6 +146,14 @@ class SiteConfig(BaseModel):
     listing_json_url_field: str = Field(
         default="", description="Dotted field in each JSON job holding its detail URL"
     )
+    #: A few boards publish their listing as XML rather than JSON (Personio's
+    #: ``<co>.jobs.personio.de/xml`` feed, which already carries every field of
+    #: every posting). When set, the response is parsed with ElementTree into
+    #: the same nested dict/list shape and mapped through the ordinary
+    #: :attr:`listing_json_path` / :attr:`detail_json_map` fields.
+    listing_json_xml: bool = Field(
+        default=False, description="Parse the listing_json_url response as XML, not JSON"
+    )
     #: Some boards render their listing client-side but publish a server-rendered
     #: XML sitemap of every posting. When set, discovery reads the sitemap's
     #: ``<loc>`` URLs (inflating a ``.gz`` body, and following a sitemap index)
