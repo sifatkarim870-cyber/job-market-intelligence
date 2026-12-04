@@ -6501,7 +6501,7 @@
       "timeout": 30,
       "max_env": "EUROBAHN_CAREERS_MAX_JOBS_PER_RUN",
       "enabled": true,
-      "notes": "Eurobahn Careers - softgarden server-rendered listing (a[href*=/job/]) with schema.org JobPosting JSON-LD detail (datePosted + validThrough); detail_json_ld."
+      "notes": "Eurobahn Careers - softgarden server-rendered listing (a[href*=/job/]) with schema.org JobPosting JSON-LD detail (datePosted + validThrough); detail_json_ld. CI run 47317084869: 16 rows exported. Enabled."
     },
     {
       "code": "ewr_karriere_careers",
@@ -6510,7 +6510,7 @@
       "timeout": 30,
       "max_env": "EWR_KARRIERE_CAREERS_MAX_JOBS_PER_RUN",
       "enabled": true,
-      "notes": "EWR Careers - softgarden server-rendered listing (a[href*=/job/]) with schema.org JobPosting JSON-LD detail (datePosted + validThrough); detail_json_ld."
+      "notes": "EWR Careers - softgarden server-rendered listing (a[href*=/job/]) with schema.org JobPosting JSON-LD detail (datePosted + validThrough); detail_json_ld. CI run 47317113222: 17 rows exported. Enabled."
     },
     {
       "code": "ete_jobs_careers",
@@ -6519,7 +6519,7 @@
       "timeout": 30,
       "max_env": "ETE_JOBS_CAREERS_MAX_JOBS_PER_RUN",
       "enabled": true,
-      "notes": "ETE Careers - softgarden server-rendered listing (a[href*=/job/]) with schema.org JobPosting JSON-LD detail (datePosted + validThrough); detail_json_ld."
+      "notes": "ETE Careers - softgarden server-rendered listing (a[href*=/job/]) with schema.org JobPosting JSON-LD detail (datePosted + validThrough); detail_json_ld. CI run 47317142065: 47 rows exported. Enabled."
     }
   ]
 }
