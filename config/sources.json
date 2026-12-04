@@ -61,7 +61,7 @@
       "group": "api",
       "script": "scripts/run_job51_scraper.py",
       "timeout": 20,
-      "max_env": "JOB51_MAX_JOBS_PER_RUN",
+      "max_env": "SRC_JOB51_MAX_JOBS_PER_RUN",
       "enabled": true,
       "notes": "cupid.51job.com search API, 100 jobs per page. code MUST match ref.sources.source_code ('51job', the site's own brand), because export_corpus_shards.py --source filters on it and shares nothing with the Python package name 'job51'. With code='job51' the scraper inserted 23 rows and the exporter then uploaded 0 shards."
     },
@@ -1864,7 +1864,7 @@
       "group": "html",
       "script": "scripts/run_html_scraper.py",
       "timeout": 60,
-      "max_env": "JOBS_518_TW_MAX_JOBS_PER_RUN",
+      "max_env": "SRC_JOBS_518_TW_MAX_JOBS_PER_RUN",
       "enabled": true,
       "notes": "518 熊班 (518.com.tw, Taiwan) - Taiwan; No key, no registration, no proxy, no browser. 518.com.tw is one of Taiwan's large job boards and Taiwan had ZERO postings before this source. The listing is server-rendered: /job-index.html carries the job cards as a.job__title links and pages with ?page={page}; each ad page publishes a full schema.org JobPosting JSON-LD. detail_json_ld reads that block and detail_json_map builds the record - title=title, company=hiringOrganization.name, location=jobLocation.address.addressRegion (city) + addressLocality (district) + addressCountry ('TW'), description=description (rich HTML), posted_date=datePosted, employment_type=employmentType. The ad's stated pay range is mapped through detail_json_salary (min=baseSalary.value.minValue, max=baseSalary.value.maxValue, currency=baseSalary.currency, unit=baseSalary.value.unitText), so the numbers reach the cleaner as data-salary-* attributes and the unit the ad itself states (MONTH/HOUR) drives pay_period. The mapped fields are rendered into the synthetic HTML the parser reads, so the selectors are the framework's synthetic nodes (h1, #company, #location, #description, #posted_date, #employment_type, #salary). base_url is www.518.com.tw (the ad host), with detail_url_pattern '/job-<slug>.html' telling the filter the path shape; id_from_url + id_url_regex 'job-([A-Za-z0-9]+)\\.html' give the stable source_job_id. Taiwan was not in ref.countries, so this adds the ('TW','TWN','Taiwan','Asia','TWD') seed row; TWD already existed. The JSON-LD addressCountry is 'TW', so rows usually resolve on their own; SOURCE_HOME_COUNTRY is set as a safety net. Registered 2026-11-12. Verified 2026-11-12: 31 card links on each of listing pages 1-2 (60 discovered), 60 fetched, 60 parsed, 60 inserted, batch validation PASSED, 0 failures; all 60 rows country Taiwan, dated (2011-04-01..2026-11-12) with a real company name and a stored description (359-1,887 chars); 43 of 60 disclosed a pay range (TWD 196 hourly up to 85,000 monthly). NOTE the location map folds the ads into one ref.locations row keyed (first-seen city/district, country=TW); the country is correct on all rows. CI 2026-11-12 (run 43104745160, SUCCESS): the GitHub Actions datacenter IP reaches both the /job-index.html listing and the 518 ad pages through the framework's default plain transport, so the run fetched 60 records, parsed 60, passed batch validation and persisted 60 (0 failures). Active plain-request source."
     },
@@ -2026,7 +2026,7 @@
       "group": "browser",
       "script": "scripts/run_browser_scraper.py",
       "timeout": 45,
-      "max_env": "104_TW_MAX_JOBS_PER_RUN",
+      "max_env": "SRC_104_TW_MAX_JOBS_PER_RUN",
       "enabled": true,
       "notes": "104 Job Bank (104.com.tw) - Taiwan; No key, no registration, no proxy. 104 is Taiwan's largest job bank. Plain HTTP 403s on Cloudflare TLS fingerprinting; SeleniumBase undetected Chrome renders the listing at https://www.104.com.tw/jobs/search/ without challenge. Every ad publishes a schema.org JobPosting JSON-LD block inside a list container, which detail_json_ld maps: title=title, company=hiringOrganization.name, location=[jobLocation.address.addressLocality, jobLocation.address.addressRegion], description=description, posted_date=datePosted, employment_type=employmentType, salary=baseSalary.value.value. SOURCE_HOME_COUNTRY['104_tw']='TW' added (Taiwan seeded as country_id 5216). Verified locally 2026-11-14: 5 fetched, 5 parsed, 5 cleaned, 5 inserted, batch validation PASSED, 0 failed."
     },
@@ -2035,7 +2035,7 @@
       "group": "browser",
       "script": "scripts/run_browser_scraper.py",
       "timeout": 45,
-      "max_env": "1111_TW_MAX_JOBS_PER_RUN",
+      "max_env": "SRC_1111_TW_MAX_JOBS_PER_RUN",
       "enabled": false,
       "notes": "1111 Job Bank (1111.com.tw) - Taiwan; No key, no registration. 1111 is Taiwan's second largest job portal. Browser scraper (SeleniumBase UC mode) renders search listing at https://www.1111.com.tw/search/job and extracts schema.org JobPosting JSON-LD (title, employer, locality/region, description, datePosted, employmentType, salary). Verified locally: 5 fetched / 5 parsed / 5 cleaned / 5 inserted, batch validation PASSED. DISABLED IN CI 2026-11-14: In GitHub Actions (CI runs 43522012440 and 43618507110), Azure datacenter IP hits 1111.com.tw captcha_ch challenge that never yields job listings (never showed a[href*='/job/']). Kept BUILT (Disabled in CI) so it runs locally or when residential proxy / unblocking is available."
     },
@@ -5557,6 +5557,348 @@
       "max_env": "POWER_CAREERS_MAX_JOBS_PER_RUN",
       "enabled": true,
       "notes": "Power Danmark Careers - Teamtailor JSON feed (https://power.teamtailor.com/jobs.json) with embedded _jobposting; detail_json_from_listing. CI run 47274024263: 47 rows exported. Enabled."
+    },
+    {
+      "code": "1komma5grad_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 45,
+      "max_env": "SRC_1KOMMA5GRAD_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "1KOMMA5° Careers - Personio XML feed (https://1komma5grad.jobs.personio.de/xml?language=de) parsed via listing_json_xml; detail_json_from_listing."
+    },
+    {
+      "code": "1sp_agency_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 45,
+      "max_env": "SRC_1SP_AGENCY_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "FLZR Careers - Personio XML feed (https://1sp-agency.jobs.personio.de/xml?language=de) parsed via listing_json_xml; detail_json_from_listing."
+    },
+    {
+      "code": "voessing_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 45,
+      "max_env": "VOESSING_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "Vössing Careers - Personio XML feed (https://voessing.jobs.personio.de/xml?language=de) parsed via listing_json_xml; detail_json_from_listing."
+    },
+    {
+      "code": "autohaus_bleker_gmbh_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 45,
+      "max_env": "AUTOHAUS_BLEKER_GMBH_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "Autohaus Bleker Careers - Personio XML feed (https://autohaus-bleker-gmbh.jobs.personio.de/xml?language=de) parsed via listing_json_xml; detail_json_from_listing."
+    },
+    {
+      "code": "apoprojekt_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 45,
+      "max_env": "APOPROJEKT_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "apoprojekt Careers - Personio XML feed (https://apoprojekt.jobs.personio.de/xml?language=de) parsed via listing_json_xml; detail_json_from_listing."
+    },
+    {
+      "code": "academia_holding_gmbh_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 45,
+      "max_env": "ACADEMIA_HOLDING_GMBH_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "Academia Careers - Personio XML feed (https://academia-holding-gmbh.jobs.personio.de/xml?language=de) parsed via listing_json_xml; detail_json_from_listing."
+    },
+    {
+      "code": "munerio_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 45,
+      "max_env": "MUNERIO_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "Munerio Consulting Careers - Personio XML feed (https://munerio.jobs.personio.de/xml?language=de) parsed via listing_json_xml; detail_json_from_listing."
+    },
+    {
+      "code": "afc_gruppe_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 45,
+      "max_env": "AFC_GRUPPE_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "AFC Claims Careers - Personio XML feed (https://afc-gruppe.jobs.personio.de/xml?language=de) parsed via listing_json_xml; detail_json_from_listing."
+    },
+    {
+      "code": "veternicum_gmbh_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 45,
+      "max_env": "VETERNICUM_GMBH_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "Frontier Careers - Personio XML feed (https://veternicum-gmbh.jobs.personio.de/xml?language=de) parsed via listing_json_xml; detail_json_from_listing."
+    },
+    {
+      "code": "mynaric_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 45,
+      "max_env": "MYNARIC_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "Mynaric Careers - Personio XML feed (https://mynaric.jobs.personio.de/xml?language=en) parsed via listing_json_xml; detail_json_from_listing."
+    },
+    {
+      "code": "lavera_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 45,
+      "max_env": "LAVERA_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "Laverana Careers - Personio XML feed (https://lavera.jobs.personio.de/xml?language=de) parsed via listing_json_xml; detail_json_from_listing."
+    },
+    {
+      "code": "viu_ventures_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 45,
+      "max_env": "VIU_VENTURES_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "VIU Careers - Personio XML feed (https://viu-ventures.jobs.personio.de/xml?language=de) parsed via listing_json_xml; detail_json_from_listing."
+    },
+    {
+      "code": "erste_hausverwaltung_gmbh_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 45,
+      "max_env": "ERSTE_HAUSVERWALTUNG_GMBH_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "Verwey Hausverwaltung Careers - Personio XML feed (https://erste-hausverwaltung-gmbh.jobs.personio.de/xml?language=de) parsed via listing_json_xml; detail_json_from_listing."
+    },
+    {
+      "code": "orchard_care_group_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 45,
+      "max_env": "ORCHARD_CARE_GROUP_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "Orchard Community Care Careers - Personio XML feed (https://orchard-care-group.jobs.personio.de/xml?language=en) parsed via listing_json_xml; detail_json_from_listing."
+    },
+    {
+      "code": "adragos_pharma_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 45,
+      "max_env": "ADRAGOS_PHARMA_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "Adragos Pharma Careers - Personio XML feed (https://adragos-pharma.jobs.personio.de/xml?language=en) parsed via listing_json_xml; detail_json_from_listing."
+    },
+    {
+      "code": "aktiv_schuh_handelsgesellschaft_mbh_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 45,
+      "max_env": "AKTIV_SCHUH_HANDELSGESELLSCHAFT_MBH_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "Aktiv-Schuh Careers - Personio XML feed (https://aktiv-schuh-handelsgesellschaft-mbh.jobs.personio.de/xml?language=de) parsed via listing_json_xml; detail_json_from_listing."
+    },
+    {
+      "code": "outdooractive_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 45,
+      "max_env": "OUTDOORACTIVE_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "Outdooractive Careers - Personio XML feed (https://outdooractive.jobs.personio.de/xml?language=de) parsed via listing_json_xml; detail_json_from_listing."
+    },
+    {
+      "code": "neumeier_ag_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 45,
+      "max_env": "NEUMEIER_AG_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "Neumeier Careers - Personio XML feed (https://neumeier-ag.jobs.personio.de/xml?language=de) parsed via listing_json_xml; detail_json_from_listing."
+    },
+    {
+      "code": "900grad_steuerberatung_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 45,
+      "max_env": "SRC_900GRAD_STEUERBERATUNG_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "900grad Careers - Personio XML feed (https://900grad-steuerberatung.jobs.personio.de/xml?language=de) parsed via listing_json_xml; detail_json_from_listing."
+    },
+    {
+      "code": "attikon_finanz_ag_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 45,
+      "max_env": "ATTIKON_FINANZ_AG_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "Attikon Careers - Personio XML feed (https://attikon-finanz-ag.jobs.personio.de/xml?language=de) parsed via listing_json_xml; detail_json_from_listing."
+    },
+    {
+      "code": "bucher_group_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 45,
+      "max_env": "BUCHER_GROUP_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "Bucher Leichtbau Careers - Personio XML feed (https://bucher-group.jobs.personio.de/xml?language=de) parsed via listing_json_xml; detail_json_from_listing."
+    },
+    {
+      "code": "vollack_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 45,
+      "max_env": "VOLLACK_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "Vollack Careers - Personio XML feed (https://vollack.jobs.personio.de/xml?language=de) parsed via listing_json_xml; detail_json_from_listing."
+    },
+    {
+      "code": "eraneos_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 45,
+      "max_env": "ERANEOS_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "Eraneos Careers - Personio XML feed (https://eraneos.jobs.personio.de/xml?language=de) parsed via listing_json_xml; detail_json_from_listing."
+    },
+    {
+      "code": "mutabor_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 45,
+      "max_env": "MUTABOR_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "Mutabor Careers - Personio XML feed (https://mutabor.jobs.personio.de/xml?language=de) parsed via listing_json_xml; detail_json_from_listing."
+    },
+    {
+      "code": "oxg_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 45,
+      "max_env": "OXG_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "OXG Careers - Personio XML feed (https://oxg.jobs.personio.de/xml?language=de) parsed via listing_json_xml; detail_json_from_listing."
+    },
+    {
+      "code": "acconsis_gmbh_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 45,
+      "max_env": "ACCONSIS_GMBH_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "Acconsis Careers - Personio XML feed (https://acconsis-gmbh.jobs.personio.de/xml?language=de) parsed via listing_json_xml; detail_json_from_listing."
+    },
+    {
+      "code": "erhardt_unternehmensgruppe_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 45,
+      "max_env": "ERHARDT_UNTERNEHMENSGRUPPE_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "Erhardt Careers - Personio XML feed (https://erhardt-unternehmensgruppe.jobs.personio.de/xml?language=de) parsed via listing_json_xml; detail_json_from_listing."
+    },
+    {
+      "code": "wirtschaftsrat_der_cdu_e_v_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 45,
+      "max_env": "WIRTSCHAFTSRAT_DER_CDU_E_V_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "Wirtschaftsrat Careers - Personio XML feed (https://wirtschaftsrat-der-cdu-e-v.jobs.personio.de/xml?language=de) parsed via listing_json_xml; detail_json_from_listing."
+    },
+    {
+      "code": "woodmark_consulting_ag_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 45,
+      "max_env": "WOODMARK_CONSULTING_AG_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "Woodmark Consulting Careers - Personio XML feed (https://woodmark-consulting-ag.jobs.personio.de/xml?language=de) parsed via listing_json_xml; detail_json_from_listing."
+    },
+    {
+      "code": "42watt_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 45,
+      "max_env": "SRC_42WATT_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "42watt Careers - Personio XML feed (https://42watt.jobs.personio.de/xml?language=de) parsed via listing_json_xml; detail_json_from_listing."
+    },
+    {
+      "code": "membrain_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 45,
+      "max_env": "MEMBRAIN_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "Membrain Careers - Personio XML feed (https://membrain.jobs.personio.de/xml?language=de) parsed via listing_json_xml; detail_json_from_listing."
+    },
+    {
+      "code": "pair_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 45,
+      "max_env": "PAIR_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "PAIR Finance Careers - Personio XML feed (https://pair.jobs.personio.de/xml?language=de) parsed via listing_json_xml; detail_json_from_listing."
+    },
+    {
+      "code": "3pc_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 45,
+      "max_env": "SRC_3PC_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "3pc Careers - Personio XML feed (https://3pc.jobs.personio.de/xml?language=de) parsed via listing_json_xml; detail_json_from_listing."
+    },
+    {
+      "code": "akrd_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 45,
+      "max_env": "AKRD_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "ZP Brunsbüttel Careers - Personio XML feed (https://akrd.jobs.personio.de/xml?language=de) parsed via listing_json_xml; detail_json_from_listing."
+    },
+    {
+      "code": "alzura_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 45,
+      "max_env": "ALZURA_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "ALZURA Careers - Personio XML feed (https://alzura.jobs.personio.de/xml?language=de) parsed via listing_json_xml; detail_json_from_listing."
+    },
+    {
+      "code": "brbappel_partner_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 45,
+      "max_env": "BRBAPPEL_PARTNER_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "BRB Appel & Partner Careers - Personio XML feed (https://brbappel-partner.jobs.personio.de/xml?language=de) parsed via listing_json_xml; detail_json_from_listing."
+    },
+    {
+      "code": "german_airways_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 45,
+      "max_env": "GERMAN_AIRWAYS_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "German Airways Careers - Personio XML feed (https://german-airways.jobs.personio.de/xml?language=de) parsed via listing_json_xml; detail_json_from_listing."
+    },
+    {
+      "code": "menlo_systems_gmbh_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 45,
+      "max_env": "MENLO_SYSTEMS_GMBH_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "Menlo Systems Careers - Personio XML feed (https://menlo-systems-gmbh.jobs.personio.de/xml?language=de) parsed via listing_json_xml; detail_json_from_listing."
     }
   ]
 }
