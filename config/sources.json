@@ -11227,6 +11227,357 @@
       "max_env": "ASHBY_CAREERS_MAX_JOBS_PER_RUN",
       "enabled": true,
       "notes": "Ashby Careers - Ashby posting-api/job-board/ashby (detail_json_from_listing); CC hit ~72 postings. CI run 47405821247: 60 rows exported. Enabled."
+    },
+    {
+      "code": "delinea_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 30,
+      "max_env": "DELINEA_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "Delinea Careers - Ashby posting-api/job-board/delinea (detail_json_from_listing); CC hit ~71 postings."
+    },
+    {
+      "code": "cowboyspace_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 30,
+      "max_env": "COWBOYSPACE_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "Cowboyspace Careers - Ashby posting-api/job-board/cowboyspace (detail_json_from_listing); CC hit ~70 postings."
+    },
+    {
+      "code": "dualentry_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 30,
+      "max_env": "DUALENTRY_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "Dualentry Careers - Ashby posting-api/job-board/dualentry (detail_json_from_listing); CC hit ~68 postings."
+    },
+    {
+      "code": "arrive_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 30,
+      "max_env": "ARRIVE_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "Arrive Careers - Ashby posting-api/job-board/arrive (detail_json_from_listing); CC hit ~67 postings."
+    },
+    {
+      "code": "bedrock_robotics_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 30,
+      "max_env": "BEDROCK_ROBOTICS_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "Bedrock Robotics Careers - Ashby posting-api/job-board/bedrock-robotics (detail_json_from_listing); CC hit ~63 postings."
+    },
+    {
+      "code": "claylabs_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 30,
+      "max_env": "CLAYLABS_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "Claylabs Careers - Ashby posting-api/job-board/claylabs (detail_json_from_listing); CC hit ~62 postings."
+    },
+    {
+      "code": "stack_infrastructure_apac_pte_ltd_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 30,
+      "max_env": "STACK_INFRASTRUCTURE_APAC_PTE_LTD_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "Stack Infrastructure Apac Pte Ltd Careers - Ashby posting-api/job-board/stack-infrastructure-apac-pte-ltd (detail_json_from_listing); CC hit ~61 postings."
+    },
+    {
+      "code": "proxima_fusion_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 30,
+      "max_env": "PROXIMA_FUSION_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "Proxima Fusion Careers - Ashby posting-api/job-board/proxima-fusion (detail_json_from_listing); CC hit ~59 postings."
+    },
+    {
+      "code": "benchling_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 30,
+      "max_env": "BENCHLING_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "Benchling Careers - Ashby posting-api/job-board/benchling (detail_json_from_listing); CC hit ~59 postings."
+    },
+    {
+      "code": "range_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 30,
+      "max_env": "RANGE_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "Range Careers - Ashby posting-api/job-board/range (detail_json_from_listing); CC hit ~58 postings."
+    },
+    {
+      "code": "plaud_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 30,
+      "max_env": "PLAUD_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "Plaud Careers - Ashby posting-api/job-board/plaud (detail_json_from_listing); CC hit ~56 postings."
+    },
+    {
+      "code": "fab2_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 30,
+      "max_env": "FAB2_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "Fab2 Careers - Ashby posting-api/job-board/fab2 (detail_json_from_listing); CC hit ~55 postings."
+    },
+    {
+      "code": "tailor_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 30,
+      "max_env": "TAILOR_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "Tailor Careers - Ashby posting-api/job-board/tailor (detail_json_from_listing); CC hit ~54 postings."
+    },
+    {
+      "code": "chainalysis_careers_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 30,
+      "max_env": "CHAINALYSIS_CAREERS_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "Chainalysis Careers Careers - Ashby posting-api/job-board/chainalysis-careers (detail_json_from_listing); CC hit ~54 postings."
+    },
+    {
+      "code": "camunda_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 30,
+      "max_env": "CAMUNDA_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "Camunda Careers - Ashby posting-api/job-board/camunda (detail_json_from_listing); CC hit ~53 postings."
+    },
+    {
+      "code": "embedding_vc_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 30,
+      "max_env": "EMBEDDING_VC_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "Embedding Vc Careers - Ashby posting-api/job-board/embedding-vc (detail_json_from_listing); CC hit ~52 postings."
+    },
+    {
+      "code": "directive_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 30,
+      "max_env": "DIRECTIVE_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "Directive Careers - Ashby posting-api/job-board/directive (detail_json_from_listing); CC hit ~51 postings."
+    },
+    {
+      "code": "blp_digital_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 30,
+      "max_env": "BLP_DIGITAL_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "Blp Digital Careers - Ashby posting-api/job-board/blp-digital (detail_json_from_listing); CC hit ~51 postings."
+    },
+    {
+      "code": "owner_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 30,
+      "max_env": "OWNER_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "Owner Careers - Ashby posting-api/job-board/owner (detail_json_from_listing); CC hit ~50 postings."
+    },
+    {
+      "code": "clickup_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 30,
+      "max_env": "CLICKUP_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "Clickup Careers - Ashby posting-api/job-board/clickup (detail_json_from_listing); CC hit ~50 postings."
+    },
+    {
+      "code": "amplitude_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 30,
+      "max_env": "AMPLITUDE_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "Amplitude Careers - Ashby posting-api/job-board/amplitude (detail_json_from_listing); CC hit ~50 postings."
+    },
+    {
+      "code": "rho_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 30,
+      "max_env": "RHO_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "Rho Careers - Ashby posting-api/job-board/rho (detail_json_from_listing); CC hit ~49 postings."
+    },
+    {
+      "code": "avelios_medical_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 30,
+      "max_env": "AVELIOS_MEDICAL_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "Avelios Medical Careers - Ashby posting-api/job-board/avelios-medical (detail_json_from_listing); CC hit ~49 postings."
+    },
+    {
+      "code": "rowan_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 30,
+      "max_env": "ROWAN_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "Rowan Careers - Ashby posting-api/job-board/rowan (detail_json_from_listing); CC hit ~48 postings."
+    },
+    {
+      "code": "carwow_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 30,
+      "max_env": "CARWOW_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "Carwow Careers - Ashby posting-api/job-board/carwow (detail_json_from_listing); CC hit ~48 postings."
+    },
+    {
+      "code": "aptura_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 30,
+      "max_env": "APTURA_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "Aptura Careers - Ashby posting-api/job-board/aptura (detail_json_from_listing); CC hit ~48 postings."
+    },
+    {
+      "code": "sarvam_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 30,
+      "max_env": "SARVAM_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "Sarvam Careers - Ashby posting-api/job-board/sarvam (detail_json_from_listing); CC hit ~47 postings."
+    },
+    {
+      "code": "runway_ml_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 30,
+      "max_env": "RUNWAY_ML_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "Runway Ml Careers - Ashby posting-api/job-board/runway-ml (detail_json_from_listing); CC hit ~47 postings."
+    },
+    {
+      "code": "replimune_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 30,
+      "max_env": "REPLIMUNE_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "Replimune Careers - Ashby posting-api/job-board/replimune (detail_json_from_listing); CC hit ~47 postings."
+    },
+    {
+      "code": "egym_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 30,
+      "max_env": "EGYM_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "Egym Careers - Ashby posting-api/job-board/egym (detail_json_from_listing); CC hit ~47 postings."
+    },
+    {
+      "code": "astro_mechanica_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 30,
+      "max_env": "ASTRO_MECHANICA_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "Astro Mechanica Careers - Ashby posting-api/job-board/astro-mechanica (detail_json_from_listing); CC hit ~47 postings."
+    },
+    {
+      "code": "assured_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 30,
+      "max_env": "ASSURED_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "Assured Careers - Ashby posting-api/job-board/assured (detail_json_from_listing); CC hit ~47 postings."
+    },
+    {
+      "code": "rain_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 30,
+      "max_env": "RAIN_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "Rain Careers - Ashby posting-api/job-board/rain (detail_json_from_listing); CC hit ~46 postings."
+    },
+    {
+      "code": "docker_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 30,
+      "max_env": "DOCKER_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "Docker Careers - Ashby posting-api/job-board/docker (detail_json_from_listing); CC hit ~46 postings."
+    },
+    {
+      "code": "bravehealth_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 30,
+      "max_env": "BRAVEHEALTH_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "Bravehealth Careers - Ashby posting-api/job-board/bravehealth (detail_json_from_listing); CC hit ~46 postings."
+    },
+    {
+      "code": "sereact_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 30,
+      "max_env": "SEREACT_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "Sereact Careers - Ashby posting-api/job-board/sereact (detail_json_from_listing); CC hit ~45 postings."
+    },
+    {
+      "code": "physicalintelligence_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 30,
+      "max_env": "PHYSICALINTELLIGENCE_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "Physicalintelligence Careers - Ashby posting-api/job-board/physicalintelligence (detail_json_from_listing); CC hit ~45 postings."
+    },
+    {
+      "code": "bobyard_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 30,
+      "max_env": "BOBYARD_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "Bobyard Careers - Ashby posting-api/job-board/bobyard (detail_json_from_listing); CC hit ~45 postings."
+    },
+    {
+      "code": "aerovect_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 30,
+      "max_env": "AEROVECT_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "Aerovect Careers - Ashby posting-api/job-board/aerovect (detail_json_from_listing); CC hit ~45 postings."
     }
   ]
 }
