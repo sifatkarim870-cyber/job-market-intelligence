@@ -5196,7 +5196,7 @@
       "timeout": 45,
       "max_env": "THERMONDO_CAREERS_MAX_JOBS_PER_RUN",
       "enabled": true,
-      "notes": "Thermondo Careers - Personio XML feed (https://thermondo.jobs.personio.de/xml) parsed via listing_json_xml; the feed carries every posting with description, office and employment type, so no detail fetch (detail_json_from_listing). detail_company_constant=Thermondo."
+      "notes": "Thermondo Careers - Personio XML feed (https://thermondo.jobs.personio.de/xml) parsed via listing_json_xml; the feed carries every posting with description, office and employment type, so no detail fetch (detail_json_from_listing). detail_company_constant=Thermondo. CI run 47260182820: 60 rows exported. Enabled."
     },
     {
       "code": "westwing_careers",
@@ -5205,7 +5205,7 @@
       "timeout": 45,
       "max_env": "WESTWING_CAREERS_MAX_JOBS_PER_RUN",
       "enabled": true,
-      "notes": "Westwing Careers - Personio XML feed (https://westwing.jobs.personio.de/xml) parsed via listing_json_xml; detail_json_from_listing maps name/office/jobDescriptions; detail_company_constant=Westwing."
+      "notes": "Westwing Careers - Personio XML feed (https://westwing.jobs.personio.de/xml) parsed via listing_json_xml; detail_json_from_listing maps name/office/jobDescriptions; detail_company_constant=Westwing. CI run 47260205633: 60 rows exported. Enabled."
     },
     {
       "code": "falk_careers",
@@ -5214,7 +5214,7 @@
       "timeout": 45,
       "max_env": "FALK_CAREERS_MAX_JOBS_PER_RUN",
       "enabled": true,
-      "notes": "FALK Careers - Personio XML feed (https://falk.jobs.personio.de/xml) parsed via listing_json_xml; detail_json_from_listing maps name/office/jobDescriptions; detail_company_constant=FALK."
+      "notes": "FALK Careers - Personio XML feed (https://falk.jobs.personio.de/xml) parsed via listing_json_xml; detail_json_from_listing maps name/office/jobDescriptions; detail_company_constant=FALK. CI run 47260229448: 15 rows exported. Enabled."
     },
     {
       "code": "niederegger_careers",
@@ -5223,7 +5223,7 @@
       "timeout": 45,
       "max_env": "NIEDEREGGER_CAREERS_MAX_JOBS_PER_RUN",
       "enabled": true,
-      "notes": "Niederegger Careers - Personio XML feed (https://niederegger.jobs.personio.de/xml) parsed via listing_json_xml; detail_json_from_listing maps name/office/jobDescriptions; detail_company_constant=Niederegger."
+      "notes": "Niederegger Careers - Personio XML feed (https://niederegger.jobs.personio.de/xml) parsed via listing_json_xml; detail_json_from_listing maps name/office/jobDescriptions; detail_company_constant=Niederegger. CI run 47260252907: 14 rows exported. Enabled."
     }
   ]
 }
