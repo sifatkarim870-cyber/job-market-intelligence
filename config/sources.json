@@ -4656,7 +4656,7 @@
       "timeout": 30,
       "max_env": "GOPUFF_CAREERS_MAX_JOBS_PER_RUN",
       "enabled": true,
-      "notes": "Gopuff Careers - company board via Lever's keyless public API (api.lever.co/v0/postings/gopuff?mode=json). detail_company_constant + detail_json_from_listing; base_url https://jobs.lever.co."
+      "notes": "Gopuff Careers - company board via Lever's keyless public API (api.lever.co/v0/postings/gopuff?mode=json). detail_company_constant + detail_json_from_listing; base_url https://jobs.lever.co. CI run 47230880950: 59 rows exported. Enabled."
     },
     {
       "code": "dnb_careers",
@@ -4665,7 +4665,7 @@
       "timeout": 30,
       "max_env": "DNB_CAREERS_MAX_JOBS_PER_RUN",
       "enabled": true,
-      "notes": "DNB Careers - company board via Lever's keyless public API (api.lever.co/v0/postings/dnb?mode=json). detail_company_constant + detail_json_from_listing; base_url https://jobs.lever.co."
+      "notes": "DNB Careers - company board via Lever's keyless public API (api.lever.co/v0/postings/dnb?mode=json). detail_company_constant + detail_json_from_listing; base_url https://jobs.lever.co. CI run 47230906896: 55 rows exported. Enabled."
     },
     {
       "code": "lessen_careers",
@@ -4674,7 +4674,7 @@
       "timeout": 30,
       "max_env": "LESSEN_CAREERS_MAX_JOBS_PER_RUN",
       "enabled": true,
-      "notes": "Lessen Careers - company board via Lever's keyless public API (api.lever.co/v0/postings/lessen?mode=json). detail_company_constant + detail_json_from_listing; base_url https://jobs.lever.co."
+      "notes": "Lessen Careers - company board via Lever's keyless public API (api.lever.co/v0/postings/lessen?mode=json). detail_company_constant + detail_json_from_listing; base_url https://jobs.lever.co. CI run 47230935869: 60 rows exported. Enabled."
     },
     {
       "code": "pattern_careers",
@@ -4683,7 +4683,7 @@
       "timeout": 30,
       "max_env": "PATTERN_CAREERS_MAX_JOBS_PER_RUN",
       "enabled": true,
-      "notes": "Pattern Careers - company board via Lever's keyless public API (api.lever.co/v0/postings/pattern?mode=json). detail_company_constant + detail_json_from_listing; base_url https://jobs.lever.co."
+      "notes": "Pattern Careers - company board via Lever's keyless public API (api.lever.co/v0/postings/pattern?mode=json). detail_company_constant + detail_json_from_listing; base_url https://jobs.lever.co. CI run 47230966579: 59 rows exported. Enabled."
     },
     {
       "code": "pointclickcare_careers",
@@ -4692,7 +4692,7 @@
       "timeout": 30,
       "max_env": "POINTCLICKCARE_CAREERS_MAX_JOBS_PER_RUN",
       "enabled": true,
-      "notes": "PointClickCare Careers - company board via Lever's keyless public API (api.lever.co/v0/postings/pointclickcare?mode=json). detail_company_constant + detail_json_from_listing; base_url https://jobs.lever.co."
+      "notes": "PointClickCare Careers - company board via Lever's keyless public API (api.lever.co/v0/postings/pointclickcare?mode=json). detail_company_constant + detail_json_from_listing; base_url https://jobs.lever.co. CI run 47230998602: 56 rows exported. Enabled."
     },
     {
       "code": "pivotal_careers",
@@ -4701,7 +4701,7 @@
       "timeout": 30,
       "max_env": "PIVOTAL_CAREERS_MAX_JOBS_PER_RUN",
       "enabled": true,
-      "notes": "Pivotal Careers - company board via Lever's keyless public API (api.lever.co/v0/postings/pivotal?mode=json). detail_company_constant + detail_json_from_listing; base_url https://jobs.lever.co."
+      "notes": "Pivotal Careers - company board via Lever's keyless public API (api.lever.co/v0/postings/pivotal?mode=json). detail_company_constant + detail_json_from_listing; base_url https://jobs.lever.co. CI run 47231031414: 43 rows exported. Enabled."
     },
     {
       "code": "coupa_careers",
@@ -4710,7 +4710,7 @@
       "timeout": 30,
       "max_env": "COUPA_CAREERS_MAX_JOBS_PER_RUN",
       "enabled": true,
-      "notes": "Coupa Careers - company board via Lever's keyless public API (api.lever.co/v0/postings/coupa?mode=json). detail_company_constant + detail_json_from_listing; base_url https://jobs.lever.co."
+      "notes": "Coupa Careers - company board via Lever's keyless public API (api.lever.co/v0/postings/coupa?mode=json). detail_company_constant + detail_json_from_listing; base_url https://jobs.lever.co. CI run 47231059697: 39 rows exported. Enabled."
     },
     {
       "code": "emburse_careers",
@@ -4719,7 +4719,7 @@
       "timeout": 30,
       "max_env": "EMBURSE_CAREERS_MAX_JOBS_PER_RUN",
       "enabled": true,
-      "notes": "Emburse Careers - company board via Lever's keyless public API (api.lever.co/v0/postings/emburse?mode=json). detail_company_constant + detail_json_from_listing; base_url https://jobs.lever.co."
+      "notes": "Emburse Careers - company board via Lever's keyless public API (api.lever.co/v0/postings/emburse?mode=json). detail_company_constant + detail_json_from_listing; base_url https://jobs.lever.co. CI run 47231393121: 38 rows exported. Enabled."
     },
     {
       "code": "nium_careers",
@@ -4728,7 +4728,7 @@
       "timeout": 30,
       "max_env": "NIUM_CAREERS_MAX_JOBS_PER_RUN",
       "enabled": true,
-      "notes": "Nium Careers - company board via Lever's keyless public API (api.lever.co/v0/postings/nium?mode=json). detail_company_constant + detail_json_from_listing; base_url https://jobs.lever.co."
+      "notes": "Nium Careers - company board via Lever's keyless public API (api.lever.co/v0/postings/nium?mode=json). detail_company_constant + detail_json_from_listing; base_url https://jobs.lever.co. CI run 47231420637: 38 rows exported. Enabled."
     },
     {
       "code": "capital_careers",
@@ -4737,7 +4737,7 @@
       "timeout": 30,
       "max_env": "CAPITAL_CAREERS_MAX_JOBS_PER_RUN",
       "enabled": true,
-      "notes": "Capital Careers - company board via Lever's keyless public API (api.lever.co/v0/postings/capital?mode=json). detail_company_constant + detail_json_from_listing; base_url https://jobs.lever.co."
+      "notes": "Capital Careers - company board via Lever's keyless public API (api.lever.co/v0/postings/capital?mode=json). detail_company_constant + detail_json_from_listing; base_url https://jobs.lever.co. CI run 47231447369: 26 rows exported. Enabled."
     },
     {
       "code": "finix_careers",
@@ -4746,7 +4746,7 @@
       "timeout": 30,
       "max_env": "FINIX_CAREERS_MAX_JOBS_PER_RUN",
       "enabled": true,
-      "notes": "Finix Careers - company board via Lever's keyless public API (api.lever.co/v0/postings/finix?mode=json). detail_company_constant + detail_json_from_listing; base_url https://jobs.lever.co."
+      "notes": "Finix Careers - company board via Lever's keyless public API (api.lever.co/v0/postings/finix?mode=json). detail_company_constant + detail_json_from_listing; base_url https://jobs.lever.co. CI run 47231472389: 27 rows exported. Enabled."
     },
     {
       "code": "everbridge_careers",
@@ -4755,7 +4755,7 @@
       "timeout": 30,
       "max_env": "EVERBRIDGE_CAREERS_MAX_JOBS_PER_RUN",
       "enabled": true,
-      "notes": "Everbridge Careers - company board via Lever's keyless public API (api.lever.co/v0/postings/everbridge?mode=json). detail_company_constant + detail_json_from_listing; base_url https://jobs.lever.co."
+      "notes": "Everbridge Careers - company board via Lever's keyless public API (api.lever.co/v0/postings/everbridge?mode=json). detail_company_constant + detail_json_from_listing; base_url https://jobs.lever.co. CI run 47231500687: 22 rows exported. Enabled."
     },
     {
       "code": "matillion_careers",
@@ -4764,7 +4764,7 @@
       "timeout": 30,
       "max_env": "MATILLION_CAREERS_MAX_JOBS_PER_RUN",
       "enabled": true,
-      "notes": "Matillion Careers - company board via Lever's keyless public API (api.lever.co/v0/postings/matillion?mode=json). detail_company_constant + detail_json_from_listing; base_url https://jobs.lever.co."
+      "notes": "Matillion Careers - company board via Lever's keyless public API (api.lever.co/v0/postings/matillion?mode=json). detail_company_constant + detail_json_from_listing; base_url https://jobs.lever.co. CI run 47231527925: 17 rows exported. Enabled."
     },
     {
       "code": "mindtickle_careers",
@@ -4773,7 +4773,7 @@
       "timeout": 30,
       "max_env": "MINDTICKLE_CAREERS_MAX_JOBS_PER_RUN",
       "enabled": true,
-      "notes": "Mindtickle Careers - company board via Lever's keyless public API (api.lever.co/v0/postings/mindtickle?mode=json). detail_company_constant + detail_json_from_listing; base_url https://jobs.lever.co."
+      "notes": "Mindtickle Careers - company board via Lever's keyless public API (api.lever.co/v0/postings/mindtickle?mode=json). detail_company_constant + detail_json_from_listing; base_url https://jobs.lever.co. CI run 47231857258: 16 rows exported. Enabled."
     },
     {
       "code": "perforce_careers",
@@ -4782,7 +4782,7 @@
       "timeout": 30,
       "max_env": "PERFORCE_CAREERS_MAX_JOBS_PER_RUN",
       "enabled": true,
-      "notes": "Perforce Careers - company board via Lever's keyless public API (api.lever.co/v0/postings/perforce?mode=json). detail_company_constant + detail_json_from_listing; base_url https://jobs.lever.co."
+      "notes": "Perforce Careers - company board via Lever's keyless public API (api.lever.co/v0/postings/perforce?mode=json). detail_company_constant + detail_json_from_listing; base_url https://jobs.lever.co. CI run 47231883137: 13 rows exported. Enabled."
     },
     {
       "code": "greenlight_careers",
@@ -4791,7 +4791,7 @@
       "timeout": 30,
       "max_env": "GREENLIGHT_CAREERS_MAX_JOBS_PER_RUN",
       "enabled": true,
-      "notes": "Greenlight Careers - company board via Lever's keyless public API (api.lever.co/v0/postings/greenlight?mode=json). detail_company_constant + detail_json_from_listing; base_url https://jobs.lever.co."
+      "notes": "Greenlight Careers - company board via Lever's keyless public API (api.lever.co/v0/postings/greenlight?mode=json). detail_company_constant + detail_json_from_listing; base_url https://jobs.lever.co. CI run 47231909213: 11 rows exported. Enabled."
     },
     {
       "code": "openx_careers",
@@ -4800,7 +4800,7 @@
       "timeout": 30,
       "max_env": "OPENX_CAREERS_MAX_JOBS_PER_RUN",
       "enabled": true,
-      "notes": "OpenX Careers - company board via Lever's keyless public API (api.lever.co/v0/postings/openx?mode=json). detail_company_constant + detail_json_from_listing; base_url https://jobs.lever.co."
+      "notes": "OpenX Careers - company board via Lever's keyless public API (api.lever.co/v0/postings/openx?mode=json). detail_company_constant + detail_json_from_listing; base_url https://jobs.lever.co. CI run 47231935489: 11 rows exported. Enabled."
     },
     {
       "code": "outreach_careers",
@@ -4809,7 +4809,7 @@
       "timeout": 30,
       "max_env": "OUTREACH_CAREERS_MAX_JOBS_PER_RUN",
       "enabled": true,
-      "notes": "Outreach Careers - company board via Lever's keyless public API (api.lever.co/v0/postings/outreach?mode=json). detail_company_constant + detail_json_from_listing; base_url https://jobs.lever.co."
+      "notes": "Outreach Careers - company board via Lever's keyless public API (api.lever.co/v0/postings/outreach?mode=json). detail_company_constant + detail_json_from_listing; base_url https://jobs.lever.co. CI run 47231960786: 11 rows exported. Enabled."
     },
     {
       "code": "bazaarvoice_careers",
@@ -4818,7 +4818,7 @@
       "timeout": 30,
       "max_env": "BAZAARVOICE_CAREERS_MAX_JOBS_PER_RUN",
       "enabled": true,
-      "notes": "Bazaarvoice Careers - company board via Lever's keyless public API (api.lever.co/v0/postings/bazaarvoice?mode=json). detail_company_constant + detail_json_from_listing; base_url https://jobs.lever.co."
+      "notes": "Bazaarvoice Careers - company board via Lever's keyless public API (api.lever.co/v0/postings/bazaarvoice?mode=json). detail_company_constant + detail_json_from_listing; base_url https://jobs.lever.co. CI run 47231987620: 10 rows exported. Enabled."
     }
   ]
 }
