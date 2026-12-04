@@ -9120,7 +9120,7 @@
       "timeout": 45,
       "max_env": "MERZ_AESTHETICS_CAREERS_MAX_JOBS_PER_RUN",
       "enabled": true,
-      "notes": "Merz Aesthetics Careers - softgarden server-rendered listing + schema.org JobPosting JSON-LD; detail_json_ld. CC hit ~21 links."
+      "notes": "Merz Aesthetics Careers - softgarden server-rendered listing + schema.org JobPosting JSON-LD; detail_json_ld. CC hit ~21 links. CI run 47365784036: 21 rows exported (HF 429 tolerated where shown). Enabled."
     },
     {
       "code": "schwabengarage_careers",
@@ -9129,7 +9129,7 @@
       "timeout": 45,
       "max_env": "SCHWABENGARAGE_CAREERS_MAX_JOBS_PER_RUN",
       "enabled": true,
-      "notes": "Schwabengarage Careers - softgarden server-rendered listing + schema.org JobPosting JSON-LD; detail_json_ld. CC hit ~21 links."
+      "notes": "Schwabengarage Careers - softgarden server-rendered listing + schema.org JobPosting JSON-LD; detail_json_ld. CC hit ~21 links. CI run 47365827606: 21 rows exported (HF 429 tolerated where shown). Enabled."
     },
     {
       "code": "api_web_careers",
@@ -9138,7 +9138,7 @@
       "timeout": 45,
       "max_env": "API_WEB_CAREERS_MAX_JOBS_PER_RUN",
       "enabled": true,
-      "notes": "Api Web Careers - softgarden server-rendered listing + schema.org JobPosting JSON-LD; detail_json_ld. CC hit ~20 links."
+      "notes": "Api Web Careers - softgarden server-rendered listing + schema.org JobPosting JSON-LD; detail_json_ld. CC hit ~20 links. CI run 47365869475: 20 rows exported (HF 429 tolerated where shown). Enabled."
     },
     {
       "code": "beck_careers",
@@ -9147,7 +9147,7 @@
       "timeout": 45,
       "max_env": "BECK_CAREERS_MAX_JOBS_PER_RUN",
       "enabled": true,
-      "notes": "Beck Careers - softgarden server-rendered listing + schema.org JobPosting JSON-LD; detail_json_ld. CC hit ~20 links."
+      "notes": "Beck Careers - softgarden server-rendered listing + schema.org JobPosting JSON-LD; detail_json_ld. CC hit ~20 links. CI run 47365908313: 20 rows exported (HF 429 tolerated where shown). Enabled."
     },
     {
       "code": "bewerbung_pg_careers",
@@ -9156,7 +9156,7 @@
       "timeout": 45,
       "max_env": "BEWERBUNG_PG_CAREERS_MAX_JOBS_PER_RUN",
       "enabled": true,
-      "notes": "Bewerbung Pg Careers - softgarden server-rendered listing + schema.org JobPosting JSON-LD; detail_json_ld. CC hit ~20 links."
+      "notes": "Bewerbung Pg Careers - softgarden server-rendered listing + schema.org JobPosting JSON-LD; detail_json_ld. CC hit ~20 links. CI run 47365950293: 20 rows exported (HF 429 tolerated where shown). Enabled."
     },
     {
       "code": "bhv_kassel_careers",
@@ -9165,7 +9165,7 @@
       "timeout": 45,
       "max_env": "BHV_KASSEL_CAREERS_MAX_JOBS_PER_RUN",
       "enabled": true,
-      "notes": "Bhv Kassel Careers - softgarden server-rendered listing + schema.org JobPosting JSON-LD; detail_json_ld. CC hit ~20 links."
+      "notes": "Bhv Kassel Careers - softgarden server-rendered listing + schema.org JobPosting JSON-LD; detail_json_ld. CC hit ~20 links. CI run 47365991606: 20 rows exported (HF 429 tolerated where shown). Enabled."
     },
     {
       "code": "bluhmsysteme_careers",
@@ -9174,7 +9174,7 @@
       "timeout": 45,
       "max_env": "BLUHMSYSTEME_CAREERS_MAX_JOBS_PER_RUN",
       "enabled": true,
-      "notes": "Bluhmsysteme Careers - softgarden server-rendered listing + schema.org JobPosting JSON-LD; detail_json_ld. CC hit ~20 links."
+      "notes": "Bluhmsysteme Careers - softgarden server-rendered listing + schema.org JobPosting JSON-LD; detail_json_ld. CC hit ~20 links. CI run 47366517984: 20 rows exported (HF 429 tolerated where shown). Enabled."
     },
     {
       "code": "gfo_karriere_zentrale_verwaltung_careers",
@@ -9183,7 +9183,7 @@
       "timeout": 45,
       "max_env": "GFO_KARRIERE_ZENTRALE_VERWALTUNG_CAREERS_MAX_JOBS_PER_RUN",
       "enabled": true,
-      "notes": "Gfo Karriere Zentrale Verwaltung Careers - softgarden server-rendered listing + schema.org JobPosting JSON-LD; detail_json_ld. CC hit ~20 links."
+      "notes": "Gfo Karriere Zentrale Verwaltung Careers - softgarden server-rendered listing + schema.org JobPosting JSON-LD; detail_json_ld. CC hit ~20 links. CI run 47366560412: 20 rows exported (HF 429 tolerated where shown). Enabled."
     },
     {
       "code": "hoermann_gmbh_careers",
@@ -9192,7 +9192,7 @@
       "timeout": 45,
       "max_env": "HOERMANN_GMBH_CAREERS_MAX_JOBS_PER_RUN",
       "enabled": true,
-      "notes": "Hoermann Gmbh Careers - softgarden server-rendered listing + schema.org JobPosting JSON-LD; detail_json_ld. CC hit ~20 links."
+      "notes": "Hoermann Gmbh Careers - softgarden server-rendered listing + schema.org JobPosting JSON-LD; detail_json_ld. CC hit ~20 links. CI run 47366600931: 20 rows exported (HF 429 tolerated where shown). Enabled."
     },
     {
       "code": "julabo_careers",
@@ -9201,7 +9201,7 @@
       "timeout": 45,
       "max_env": "JULABO_CAREERS_MAX_JOBS_PER_RUN",
       "enabled": true,
-      "notes": "Julabo Careers - softgarden server-rendered listing + schema.org JobPosting JSON-LD; detail_json_ld. CC hit ~20 links."
+      "notes": "Julabo Careers - softgarden server-rendered listing + schema.org JobPosting JSON-LD; detail_json_ld. CC hit ~20 links. CI run 47366642663: 20 rows exported (HF 429 tolerated where shown). Enabled."
     },
     {
       "code": "onlystoresnorway_careers",
@@ -9210,7 +9210,7 @@
       "timeout": 45,
       "max_env": "ONLYSTORESNORWAY_CAREERS_MAX_JOBS_PER_RUN",
       "enabled": true,
-      "notes": "Onlystoresnorway Careers - softgarden server-rendered listing + schema.org JobPosting JSON-LD; detail_json_ld. CC hit ~20 links."
+      "notes": "Onlystoresnorway Careers - softgarden server-rendered listing + schema.org JobPosting JSON-LD; detail_json_ld. CC hit ~20 links. CI run 47366682362: 20 rows exported (HF 429 tolerated where shown). Enabled."
     },
     {
       "code": "sanders_backstube_careers",
@@ -9219,7 +9219,7 @@
       "timeout": 45,
       "max_env": "SANDERS_BACKSTUBE_CAREERS_MAX_JOBS_PER_RUN",
       "enabled": true,
-      "notes": "Sanders Backstube Careers - softgarden server-rendered listing + schema.org JobPosting JSON-LD; detail_json_ld. CC hit ~20 links."
+      "notes": "Sanders Backstube Careers - softgarden server-rendered listing + schema.org JobPosting JSON-LD; detail_json_ld. CC hit ~20 links. CI run 47366722517: 20 rows exported (HF 429 tolerated where shown). Enabled."
     },
     {
       "code": "schroeder_teams_careers",
@@ -9228,7 +9228,7 @@
       "timeout": 45,
       "max_env": "SCHROEDER_TEAMS_CAREERS_MAX_JOBS_PER_RUN",
       "enabled": true,
-      "notes": "Schroeder Teams Careers - softgarden server-rendered listing + schema.org JobPosting JSON-LD; detail_json_ld. CC hit ~20 links."
+      "notes": "Schroeder Teams Careers - softgarden server-rendered listing + schema.org JobPosting JSON-LD; detail_json_ld. CC hit ~20 links. CI run 47367228533: 20 rows exported (HF 429 tolerated where shown). Enabled."
     },
     {
       "code": "stiftungsverbund_careers",
@@ -9237,7 +9237,7 @@
       "timeout": 45,
       "max_env": "STIFTUNGSVERBUND_CAREERS_MAX_JOBS_PER_RUN",
       "enabled": true,
-      "notes": "Stiftungsverbund Careers - softgarden server-rendered listing + schema.org JobPosting JSON-LD; detail_json_ld. CC hit ~20 links."
+      "notes": "Stiftungsverbund Careers - softgarden server-rendered listing + schema.org JobPosting JSON-LD; detail_json_ld. CC hit ~20 links. CI run 47367267596: 20 rows exported (HF 429 tolerated where shown). Enabled."
     },
     {
       "code": "ta_careers",
@@ -9246,7 +9246,7 @@
       "timeout": 45,
       "max_env": "TA_CAREERS_MAX_JOBS_PER_RUN",
       "enabled": true,
-      "notes": "Ta Careers - softgarden server-rendered listing + schema.org JobPosting JSON-LD; detail_json_ld. CC hit ~20 links."
+      "notes": "Ta Careers - softgarden server-rendered listing + schema.org JobPosting JSON-LD; detail_json_ld. CC hit ~20 links. CI run 47367308181: 20 rows exported (HF 429 tolerated where shown). Enabled."
     },
     {
       "code": "almato_ag_careers",
@@ -9255,7 +9255,7 @@
       "timeout": 45,
       "max_env": "ALMATO_AG_CAREERS_MAX_JOBS_PER_RUN",
       "enabled": true,
-      "notes": "Almato Ag Careers - softgarden server-rendered listing + schema.org JobPosting JSON-LD; detail_json_ld. CC hit ~19 links."
+      "notes": "Almato Ag Careers - softgarden server-rendered listing + schema.org JobPosting JSON-LD; detail_json_ld. CC hit ~19 links. CI run 47367350210: 19 rows exported (HF 429 tolerated where shown). Enabled."
     },
     {
       "code": "bergzeit_careers",
@@ -9264,7 +9264,7 @@
       "timeout": 45,
       "max_env": "BERGZEIT_CAREERS_MAX_JOBS_PER_RUN",
       "enabled": true,
-      "notes": "Bergzeit Careers - softgarden server-rendered listing + schema.org JobPosting JSON-LD; detail_json_ld. CC hit ~19 links."
+      "notes": "Bergzeit Careers - softgarden server-rendered listing + schema.org JobPosting JSON-LD; detail_json_ld. CC hit ~19 links. CI run 47367390460: 19 rows exported (HF 429 tolerated where shown). Enabled."
     },
     {
       "code": "buss_careers",
@@ -9273,7 +9273,7 @@
       "timeout": 45,
       "max_env": "BUSS_CAREERS_MAX_JOBS_PER_RUN",
       "enabled": true,
-      "notes": "Buss Careers - softgarden server-rendered listing + schema.org JobPosting JSON-LD; detail_json_ld. CC hit ~19 links."
+      "notes": "Buss Careers - softgarden server-rendered listing + schema.org JobPosting JSON-LD; detail_json_ld. CC hit ~19 links. CI run 47367433159: 18 rows exported (HF 429 tolerated where shown). Enabled."
     },
     {
       "code": "co_mensch_careers",
@@ -9282,7 +9282,7 @@
       "timeout": 45,
       "max_env": "CO_MENSCH_CAREERS_MAX_JOBS_PER_RUN",
       "enabled": true,
-      "notes": "Co Mensch Careers - softgarden server-rendered listing + schema.org JobPosting JSON-LD; detail_json_ld. CC hit ~19 links."
+      "notes": "Co Mensch Careers - softgarden server-rendered listing + schema.org JobPosting JSON-LD; detail_json_ld. CC hit ~19 links. CI run 47367932470: 19 rows exported (HF 429 tolerated where shown). Enabled."
     },
     {
       "code": "egfjobs_careers",
@@ -9291,7 +9291,7 @@
       "timeout": 45,
       "max_env": "EGFJOBS_CAREERS_MAX_JOBS_PER_RUN",
       "enabled": true,
-      "notes": "Egfjobs Careers - softgarden server-rendered listing + schema.org JobPosting JSON-LD; detail_json_ld. CC hit ~19 links."
+      "notes": "Egfjobs Careers - softgarden server-rendered listing + schema.org JobPosting JSON-LD; detail_json_ld. CC hit ~19 links. CI run 47367971106: 19 rows exported (HF 429 tolerated where shown). Enabled."
     },
     {
       "code": "fritz_kola_careers",
@@ -9300,7 +9300,7 @@
       "timeout": 45,
       "max_env": "FRITZ_KOLA_CAREERS_MAX_JOBS_PER_RUN",
       "enabled": true,
-      "notes": "Fritz Kola Careers - softgarden server-rendered listing + schema.org JobPosting JSON-LD; detail_json_ld. CC hit ~19 links."
+      "notes": "Fritz Kola Careers - softgarden server-rendered listing + schema.org JobPosting JSON-LD; detail_json_ld. CC hit ~19 links. CI run 47368012040: 19 rows exported (HF 429 tolerated where shown). Enabled."
     },
     {
       "code": "geislingersbg_careers",
@@ -9309,7 +9309,7 @@
       "timeout": 45,
       "max_env": "GEISLINGERSBG_CAREERS_MAX_JOBS_PER_RUN",
       "enabled": true,
-      "notes": "Geislingersbg Careers - softgarden server-rendered listing + schema.org JobPosting JSON-LD; detail_json_ld. CC hit ~19 links."
+      "notes": "Geislingersbg Careers - softgarden server-rendered listing + schema.org JobPosting JSON-LD; detail_json_ld. CC hit ~19 links. CI run 47368051022: 19 rows exported (HF 429 tolerated where shown). Enabled."
     },
     {
       "code": "holtzbrinck_careers_careers",
@@ -9318,7 +9318,7 @@
       "timeout": 45,
       "max_env": "HOLTZBRINCK_CAREERS_CAREERS_MAX_JOBS_PER_RUN",
       "enabled": true,
-      "notes": "Holtzbrinck Careers Careers - softgarden server-rendered listing + schema.org JobPosting JSON-LD; detail_json_ld. CC hit ~19 links."
+      "notes": "Holtzbrinck Careers Careers - softgarden server-rendered listing + schema.org JobPosting JSON-LD; detail_json_ld. CC hit ~19 links. CI run 47368094859: 19 rows exported (HF 429 tolerated where shown). Enabled."
     },
     {
       "code": "lutz_pumpen_careers",
@@ -9327,7 +9327,7 @@
       "timeout": 45,
       "max_env": "LUTZ_PUMPEN_CAREERS_MAX_JOBS_PER_RUN",
       "enabled": true,
-      "notes": "Lutz Pumpen Careers - softgarden server-rendered listing + schema.org JobPosting JSON-LD; detail_json_ld. CC hit ~19 links."
+      "notes": "Lutz Pumpen Careers - softgarden server-rendered listing + schema.org JobPosting JSON-LD; detail_json_ld. CC hit ~19 links. CI run 47368132566: 19 rows exported (HF 429 tolerated where shown). Enabled."
     },
     {
       "code": "maasbau_careers",
@@ -9336,7 +9336,7 @@
       "timeout": 45,
       "max_env": "MAASBAU_CAREERS_MAX_JOBS_PER_RUN",
       "enabled": true,
-      "notes": "Maasbau Careers - softgarden server-rendered listing + schema.org JobPosting JSON-LD; detail_json_ld. CC hit ~19 links."
+      "notes": "Maasbau Careers - softgarden server-rendered listing + schema.org JobPosting JSON-LD; detail_json_ld. CC hit ~19 links. CI run 47368671715: 19 rows exported (HF 429 tolerated where shown). Enabled."
     },
     {
       "code": "merz_careers",
@@ -9345,7 +9345,7 @@
       "timeout": 45,
       "max_env": "MERZ_CAREERS_MAX_JOBS_PER_RUN",
       "enabled": true,
-      "notes": "Merz Careers - softgarden server-rendered listing + schema.org JobPosting JSON-LD; detail_json_ld. CC hit ~19 links."
+      "notes": "Merz Careers - softgarden server-rendered listing + schema.org JobPosting JSON-LD; detail_json_ld. CC hit ~19 links. CI run 47368716636: 19 rows exported (HF 429 tolerated where shown). Enabled."
     },
     {
       "code": "moll_careers",
@@ -9354,7 +9354,7 @@
       "timeout": 45,
       "max_env": "MOLL_CAREERS_MAX_JOBS_PER_RUN",
       "enabled": true,
-      "notes": "Moll Careers - softgarden server-rendered listing + schema.org JobPosting JSON-LD; detail_json_ld. CC hit ~19 links."
+      "notes": "Moll Careers - softgarden server-rendered listing + schema.org JobPosting JSON-LD; detail_json_ld. CC hit ~19 links. CI run 47368756515: 19 rows exported (HF 429 tolerated where shown). Enabled."
     },
     {
       "code": "raiffeisen_stmk_careers",
@@ -9363,7 +9363,7 @@
       "timeout": 45,
       "max_env": "RAIFFEISEN_STMK_CAREERS_MAX_JOBS_PER_RUN",
       "enabled": true,
-      "notes": "Raiffeisen Stmk Careers - softgarden server-rendered listing + schema.org JobPosting JSON-LD; detail_json_ld. CC hit ~19 links."
+      "notes": "Raiffeisen Stmk Careers - softgarden server-rendered listing + schema.org JobPosting JSON-LD; detail_json_ld. CC hit ~19 links. CI run 47368796337: 19 rows exported (HF 429 tolerated where shown). Enabled."
     },
     {
       "code": "secura_protect1_careers",
@@ -9372,7 +9372,7 @@
       "timeout": 45,
       "max_env": "SECURA_PROTECT1_CAREERS_MAX_JOBS_PER_RUN",
       "enabled": true,
-      "notes": "Secura Protect1 Careers - softgarden server-rendered listing + schema.org JobPosting JSON-LD; detail_json_ld. CC hit ~19 links."
+      "notes": "Secura Protect1 Careers - softgarden server-rendered listing + schema.org JobPosting JSON-LD; detail_json_ld. CC hit ~19 links. CI run 47368832696: 19 rows exported (HF 429 tolerated where shown). Enabled."
     },
     {
       "code": "agaplesion_hagen_careers",
@@ -9381,7 +9381,7 @@
       "timeout": 45,
       "max_env": "AGAPLESION_HAGEN_CAREERS_MAX_JOBS_PER_RUN",
       "enabled": true,
-      "notes": "Agaplesion Hagen Careers - softgarden server-rendered listing + schema.org JobPosting JSON-LD; detail_json_ld. CC hit ~18 links."
+      "notes": "Agaplesion Hagen Careers - softgarden server-rendered listing + schema.org JobPosting JSON-LD; detail_json_ld. CC hit ~18 links. CI run 47368873418: 18 rows exported (HF 429 tolerated where shown). Enabled."
     },
     {
       "code": "blum_novotest_careers",
@@ -9390,7 +9390,7 @@
       "timeout": 45,
       "max_env": "BLUM_NOVOTEST_CAREERS_MAX_JOBS_PER_RUN",
       "enabled": true,
-      "notes": "Blum Novotest Careers - softgarden server-rendered listing + schema.org JobPosting JSON-LD; detail_json_ld. CC hit ~18 links."
+      "notes": "Blum Novotest Careers - softgarden server-rendered listing + schema.org JobPosting JSON-LD; detail_json_ld. CC hit ~18 links. CI run 47369433691: 18 rows exported (HF 429 tolerated where shown). Enabled."
     },
     {
       "code": "dr_hahn_careers",
@@ -9399,7 +9399,7 @@
       "timeout": 45,
       "max_env": "DR_HAHN_CAREERS_MAX_JOBS_PER_RUN",
       "enabled": true,
-      "notes": "Dr Hahn Careers - softgarden server-rendered listing + schema.org JobPosting JSON-LD; detail_json_ld. CC hit ~18 links."
+      "notes": "Dr Hahn Careers - softgarden server-rendered listing + schema.org JobPosting JSON-LD; detail_json_ld. CC hit ~18 links. CI run 47369476671: 18 rows exported (HF 429 tolerated where shown). Enabled."
     },
     {
       "code": "flaktgroup_careers",
@@ -9408,7 +9408,7 @@
       "timeout": 45,
       "max_env": "FLAKTGROUP_CAREERS_MAX_JOBS_PER_RUN",
       "enabled": true,
-      "notes": "Flaktgroup Careers - softgarden server-rendered listing + schema.org JobPosting JSON-LD; detail_json_ld. CC hit ~18 links."
+      "notes": "Flaktgroup Careers - softgarden server-rendered listing + schema.org JobPosting JSON-LD; detail_json_ld. CC hit ~18 links. CI run 47369514192: 18 rows exported (HF 429 tolerated where shown). Enabled."
     },
     {
       "code": "jokba_careers",
@@ -9417,7 +9417,7 @@
       "timeout": 45,
       "max_env": "JOKBA_CAREERS_MAX_JOBS_PER_RUN",
       "enabled": true,
-      "notes": "Jokba Careers - softgarden server-rendered listing + schema.org JobPosting JSON-LD; detail_json_ld. CC hit ~18 links."
+      "notes": "Jokba Careers - softgarden server-rendered listing + schema.org JobPosting JSON-LD; detail_json_ld. CC hit ~18 links. CI run 47369558464: 18 rows exported (HF 429 tolerated where shown). Enabled."
     },
     {
       "code": "jugendhilfe_iserlohn_careers",
@@ -9426,7 +9426,7 @@
       "timeout": 45,
       "max_env": "JUGENDHILFE_ISERLOHN_CAREERS_MAX_JOBS_PER_RUN",
       "enabled": true,
-      "notes": "Jugendhilfe Iserlohn Careers - softgarden server-rendered listing + schema.org JobPosting JSON-LD; detail_json_ld. CC hit ~18 links."
+      "notes": "Jugendhilfe Iserlohn Careers - softgarden server-rendered listing + schema.org JobPosting JSON-LD; detail_json_ld. CC hit ~18 links. CI run 47369599991: 18 rows exported (HF 429 tolerated where shown). Enabled."
     },
     {
       "code": "karl_jaspers_klinik_careers",
@@ -9435,7 +9435,7 @@
       "timeout": 45,
       "max_env": "KARL_JASPERS_KLINIK_CAREERS_MAX_JOBS_PER_RUN",
       "enabled": true,
-      "notes": "Karl Jaspers Klinik Careers - softgarden server-rendered listing + schema.org JobPosting JSON-LD; detail_json_ld. CC hit ~18 links."
+      "notes": "Karl Jaspers Klinik Careers - softgarden server-rendered listing + schema.org JobPosting JSON-LD; detail_json_ld. CC hit ~18 links. CI run 47369640742: 18 rows exported (HF 429 tolerated where shown). Enabled."
     },
     {
       "code": "klingconsult_careers",
@@ -9444,7 +9444,7 @@
       "timeout": 45,
       "max_env": "KLINGCONSULT_CAREERS_MAX_JOBS_PER_RUN",
       "enabled": true,
-      "notes": "Klingconsult Careers - softgarden server-rendered listing + schema.org JobPosting JSON-LD; detail_json_ld. CC hit ~18 links."
+      "notes": "Klingconsult Careers - softgarden server-rendered listing + schema.org JobPosting JSON-LD; detail_json_ld. CC hit ~18 links. CI run 47370167802: 18 rows exported (HF 429 tolerated where shown). Enabled."
     },
     {
       "code": "mmm_gmbh_careers",
@@ -9453,7 +9453,7 @@
       "timeout": 45,
       "max_env": "MMM_GMBH_CAREERS_MAX_JOBS_PER_RUN",
       "enabled": true,
-      "notes": "Mmm Gmbh Careers - softgarden server-rendered listing + schema.org JobPosting JSON-LD; detail_json_ld. CC hit ~18 links."
+      "notes": "Mmm Gmbh Careers - softgarden server-rendered listing + schema.org JobPosting JSON-LD; detail_json_ld. CC hit ~18 links. CI run 47370208209: 18 rows exported (HF 429 tolerated where shown). Enabled."
     },
     {
       "code": "paracelsus_klinik_bremen_careers",
@@ -9462,7 +9462,7 @@
       "timeout": 45,
       "max_env": "PARACELSUS_KLINIK_BREMEN_CAREERS_MAX_JOBS_PER_RUN",
       "enabled": true,
-      "notes": "Paracelsus Klinik Bremen Careers - softgarden server-rendered listing + schema.org JobPosting JSON-LD; detail_json_ld. CC hit ~18 links."
+      "notes": "Paracelsus Klinik Bremen Careers - softgarden server-rendered listing + schema.org JobPosting JSON-LD; detail_json_ld. CC hit ~18 links. CI run 47370248480: 18 rows exported (HF 429 tolerated where shown). Enabled."
     },
     {
       "code": "sankt_katharinen_ffm_careers",
@@ -9471,7 +9471,7 @@
       "timeout": 45,
       "max_env": "SANKT_KATHARINEN_FFM_CAREERS_MAX_JOBS_PER_RUN",
       "enabled": true,
-      "notes": "Sankt Katharinen Ffm Careers - softgarden server-rendered listing + schema.org JobPosting JSON-LD; detail_json_ld. CC hit ~18 links."
+      "notes": "Sankt Katharinen Ffm Careers - softgarden server-rendered listing + schema.org JobPosting JSON-LD; detail_json_ld. CC hit ~18 links. CI run 47370288645: 18 rows exported (HF 429 tolerated where shown). Enabled."
     },
     {
       "code": "site_log_careers",
@@ -9480,7 +9480,7 @@
       "timeout": 45,
       "max_env": "SITE_LOG_CAREERS_MAX_JOBS_PER_RUN",
       "enabled": true,
-      "notes": "Site Log Careers - softgarden server-rendered listing + schema.org JobPosting JSON-LD; detail_json_ld. CC hit ~18 links."
+      "notes": "Site Log Careers - softgarden server-rendered listing + schema.org JobPosting JSON-LD; detail_json_ld. CC hit ~18 links. CI run 47370329349: 18 rows exported (HF 429 tolerated where shown). Enabled."
     },
     {
       "code": "trithera_careers",
@@ -9489,7 +9489,7 @@
       "timeout": 45,
       "max_env": "TRITHERA_CAREERS_MAX_JOBS_PER_RUN",
       "enabled": true,
-      "notes": "Trithera Careers - softgarden server-rendered listing + schema.org JobPosting JSON-LD; detail_json_ld. CC hit ~18 links."
+      "notes": "Trithera Careers - softgarden server-rendered listing + schema.org JobPosting JSON-LD; detail_json_ld. CC hit ~18 links. CI run 47370368049: 18 rows exported (HF 429 tolerated where shown). Enabled."
     },
     {
       "code": "vbwien_careers",
@@ -9498,7 +9498,7 @@
       "timeout": 45,
       "max_env": "VBWIEN_CAREERS_MAX_JOBS_PER_RUN",
       "enabled": true,
-      "notes": "Vbwien Careers - softgarden server-rendered listing + schema.org JobPosting JSON-LD; detail_json_ld. CC hit ~18 links."
+      "notes": "Vbwien Careers - softgarden server-rendered listing + schema.org JobPosting JSON-LD; detail_json_ld. CC hit ~18 links. CI run 47370858178: 19 rows exported (HF 429 tolerated where shown). Enabled."
     },
     {
       "code": "zebrafashion_careers",
@@ -9507,7 +9507,7 @@
       "timeout": 45,
       "max_env": "ZEBRAFASHION_CAREERS_MAX_JOBS_PER_RUN",
       "enabled": true,
-      "notes": "Zebrafashion Careers - softgarden server-rendered listing + schema.org JobPosting JSON-LD; detail_json_ld. CC hit ~18 links."
+      "notes": "Zebrafashion Careers - softgarden server-rendered listing + schema.org JobPosting JSON-LD; detail_json_ld. CC hit ~18 links. CI run 47370898268: 18 rows exported (HF 429 tolerated where shown). Enabled."
     },
     {
       "code": "agaplesion_wuppertal_careers",
@@ -9516,7 +9516,7 @@
       "timeout": 45,
       "max_env": "AGAPLESION_WUPPERTAL_CAREERS_MAX_JOBS_PER_RUN",
       "enabled": true,
-      "notes": "Agaplesion Wuppertal Careers - softgarden server-rendered listing + schema.org JobPosting JSON-LD; detail_json_ld. CC hit ~17 links."
+      "notes": "Agaplesion Wuppertal Careers - softgarden server-rendered listing + schema.org JobPosting JSON-LD; detail_json_ld. CC hit ~17 links. CI run 47370939762: 17 rows exported (HF 429 tolerated where shown). Enabled."
     },
     {
       "code": "askanierhaus_careers",
@@ -9525,7 +9525,7 @@
       "timeout": 45,
       "max_env": "ASKANIERHAUS_CAREERS_MAX_JOBS_PER_RUN",
       "enabled": true,
-      "notes": "Askanierhaus Careers - softgarden server-rendered listing + schema.org JobPosting JSON-LD; detail_json_ld. CC hit ~17 links."
+      "notes": "Askanierhaus Careers - softgarden server-rendered listing + schema.org JobPosting JSON-LD; detail_json_ld. CC hit ~17 links. CI run 47370975999: 17 rows exported (HF 429 tolerated where shown). Enabled."
     },
     {
       "code": "bayer04_careers",
@@ -9534,7 +9534,7 @@
       "timeout": 45,
       "max_env": "BAYER04_CAREERS_MAX_JOBS_PER_RUN",
       "enabled": true,
-      "notes": "Bayer04 Careers - softgarden server-rendered listing + schema.org JobPosting JSON-LD; detail_json_ld. CC hit ~17 links."
+      "notes": "Bayer04 Careers - softgarden server-rendered listing + schema.org JobPosting JSON-LD; detail_json_ld. CC hit ~17 links. CI run 47371018931: 16 rows exported (HF 429 tolerated where shown). Enabled."
     },
     {
       "code": "bitkomev_careers",
@@ -9543,7 +9543,7 @@
       "timeout": 45,
       "max_env": "BITKOMEV_CAREERS_MAX_JOBS_PER_RUN",
       "enabled": true,
-      "notes": "Bitkomev Careers - softgarden server-rendered listing + schema.org JobPosting JSON-LD; detail_json_ld. CC hit ~17 links."
+      "notes": "Bitkomev Careers - softgarden server-rendered listing + schema.org JobPosting JSON-LD; detail_json_ld. CC hit ~17 links. CI run 47371062537: 17 rows exported (HF 429 tolerated where shown). Enabled."
     }
   ]
 }
