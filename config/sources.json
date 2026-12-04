@@ -4927,6 +4927,24 @@
       "max_env": "MSF_CAREERS_MAX_JOBS_PER_RUN",
       "enabled": true,
       "notes": "MSF Careers - BambooHR board (msf.bamboohr.com). /careers/list + /careers/{id}/detail; detail_company_constant. CI run 47237677437: 15 rows exported. Enabled."
+    },
+    {
+      "code": "hemfrid_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 30,
+      "max_env": "HEMFRID_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "Hemfrid Careers - Teamtailor JSON feed (https://hemfrid.teamtailor.com/jobs.json). Each feed item carries id, title, url, date_published, content_html and an embedded _jobposting schema.org block; detail_json_from_listing maps title, company from _jobposting.hiringOrganization.name, location from _jobposting.jobLocation[].address, description from content_html, date_published and employmentType. Currency SEK; country_fallback empty."
+    },
+    {
+      "code": "tibber_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 30,
+      "max_env": "TIBBER_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "Tibber Careers - Teamtailor JSON feed (https://tibber.teamtailor.com/jobs.json). Same mapping as hemfrid_careers; detail_json_from_listing. Currency SEK; country_fallback empty."
     }
   ]
 }
