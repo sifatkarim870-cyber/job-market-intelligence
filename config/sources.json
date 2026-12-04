@@ -5224,6 +5224,168 @@
       "max_env": "NIEDEREGGER_CAREERS_MAX_JOBS_PER_RUN",
       "enabled": true,
       "notes": "Niederegger Careers - Personio XML feed (https://niederegger.jobs.personio.de/xml) parsed via listing_json_xml; detail_json_from_listing maps name/office/jobDescriptions; detail_company_constant=Niederegger. CI run 47260252907: 14 rows exported. Enabled."
+    },
+    {
+      "code": "markgraf_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 45,
+      "max_env": "MARKGRAF_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "W. Markgraf Careers - Personio XML feed (https://markgraf.jobs.personio.de/xml) parsed via listing_json_xml; detail_json_from_listing maps name/office/jobDescriptions."
+    },
+    {
+      "code": "mbition_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 45,
+      "max_env": "MBITION_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "MBition Careers - Personio XML feed (https://mbition.jobs.personio.de/xml) parsed via listing_json_xml; detail_json_from_listing maps name/office/jobDescriptions."
+    },
+    {
+      "code": "akquinet_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 45,
+      "max_env": "AKQUINET_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "akquinet Careers - Personio XML feed (https://akquinet.jobs.personio.de/xml) parsed via listing_json_xml; detail_json_from_listing maps name/office/jobDescriptions."
+    },
+    {
+      "code": "gematik_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 45,
+      "max_env": "GEMATIK_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "gematik Careers - Personio XML feed (https://gematik.jobs.personio.de/xml) parsed via listing_json_xml; detail_json_from_listing maps name/office/jobDescriptions."
+    },
+    {
+      "code": "montana_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 45,
+      "max_env": "MONTANA_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "Montana Careers - Personio XML feed (https://montana.jobs.personio.de/xml) parsed via listing_json_xml; detail_json_from_listing maps name/office/jobDescriptions."
+    },
+    {
+      "code": "docuware_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 45,
+      "max_env": "DOCUWARE_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "DocuWare Careers - Personio XML feed (https://docuware.jobs.personio.de/xml) parsed via listing_json_xml; detail_json_from_listing maps name/office/jobDescriptions."
+    },
+    {
+      "code": "huber_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 45,
+      "max_env": "HUBER_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "Huber Parking Careers - Personio XML feed (https://huber.jobs.personio.de/xml) parsed via listing_json_xml; detail_json_from_listing maps name/office/jobDescriptions."
+    },
+    {
+      "code": "drk_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 45,
+      "max_env": "DRK_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "DRK Careers - Personio XML feed (https://drk.jobs.personio.de/xml) parsed via listing_json_xml; detail_json_from_listing maps name/office/jobDescriptions."
+    },
+    {
+      "code": "ksp_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 45,
+      "max_env": "KSP_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "KSP Careers - Personio XML feed (https://ksp.jobs.personio.de/xml) parsed via listing_json_xml; detail_json_from_listing maps name/office/jobDescriptions."
+    },
+    {
+      "code": "hohenstein_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 45,
+      "max_env": "HOHENSTEIN_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "Hohenstein Careers - Personio XML feed (https://hohenstein.jobs.personio.de/xml) parsed via listing_json_xml; detail_json_from_listing maps name/office/jobDescriptions."
+    },
+    {
+      "code": "katjes_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 45,
+      "max_env": "KATJES_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "Katjes Careers - Personio XML feed (https://katjes.jobs.personio.de/xml) parsed via listing_json_xml; detail_json_from_listing maps name/office/jobDescriptions."
+    },
+    {
+      "code": "sgd_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 45,
+      "max_env": "SGD_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "SGD Careers - Personio XML feed (https://sgd.jobs.personio.de/xml) parsed via listing_json_xml; detail_json_from_listing maps name/office/jobDescriptions."
+    },
+    {
+      "code": "buk_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 45,
+      "max_env": "BUK_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "B&K Lauben Careers - Personio XML feed (https://buk.jobs.personio.de/xml) parsed via listing_json_xml; detail_json_from_listing maps name/office/jobDescriptions."
+    },
+    {
+      "code": "softing_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 45,
+      "max_env": "SOFTING_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "Softing Careers - Personio XML feed (https://softing.jobs.personio.de/xml) parsed via listing_json_xml; detail_json_from_listing maps name/office/jobDescriptions."
+    },
+    {
+      "code": "phoenix_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 45,
+      "max_env": "PHOENIX_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "Phoenix Pharma Careers - Personio XML feed (https://phoenix.jobs.personio.de/xml) parsed via listing_json_xml; detail_json_from_listing maps name/office/jobDescriptions."
+    },
+    {
+      "code": "lush_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 45,
+      "max_env": "LUSH_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "Lush Careers - Personio XML feed (https://lush.jobs.personio.de/xml) parsed via listing_json_xml; detail_json_from_listing maps name/office/jobDescriptions."
+    },
+    {
+      "code": "magazino_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 45,
+      "max_env": "MAGAZINO_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "Magazino Careers - Personio XML feed (https://magazino.jobs.personio.de/xml) parsed via listing_json_xml; detail_json_from_listing maps name/office/jobDescriptions."
+    },
+    {
+      "code": "slb_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 45,
+      "max_env": "SLB_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "SLB Careers - Personio XML feed (https://slb.jobs.personio.de/xml) parsed via listing_json_xml; detail_json_from_listing maps name/office/jobDescriptions."
     }
   ]
 }
