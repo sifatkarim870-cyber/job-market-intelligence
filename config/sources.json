@@ -4953,7 +4953,7 @@
       "timeout": 30,
       "max_env": "VITROLIFE_CAREERS_MAX_JOBS_PER_RUN",
       "enabled": true,
-      "notes": "Vitrolife Careers - Teamtailor JSON feed (https://vitrolife.teamtailor.com/jobs.json). Items carry an embedded _jobposting schema.org block; detail_json_from_listing maps title, company from _jobposting.hiringOrganization.name, location from _jobposting.jobLocation[].address, content_html, date_published and employmentType."
+      "notes": "Vitrolife Careers - Teamtailor JSON feed (https://vitrolife.teamtailor.com/jobs.json). Items carry an embedded _jobposting schema.org block; detail_json_from_listing maps title, company from _jobposting.hiringOrganization.name, location from _jobposting.jobLocation[].address, content_html, date_published and employmentType. CI run 47252215972: 30 rows exported. Enabled."
     },
     {
       "code": "oatly_careers",
@@ -4962,7 +4962,7 @@
       "timeout": 30,
       "max_env": "OATLY_CAREERS_MAX_JOBS_PER_RUN",
       "enabled": true,
-      "notes": "Oatly Careers - Teamtailor JSON feed (https://oatly.teamtailor.com/jobs.json). Items carry an embedded _jobposting schema.org block; detail_json_from_listing maps title, company from _jobposting.hiringOrganization.name, location from _jobposting.jobLocation[].address, content_html, date_published and employmentType."
+      "notes": "Oatly Careers - Teamtailor JSON feed (https://oatly.teamtailor.com/jobs.json). Items carry an embedded _jobposting schema.org block; detail_json_from_listing maps title, company from _jobposting.hiringOrganization.name, location from _jobposting.jobLocation[].address, content_html, date_published and employmentType. CI run 47252240284: 23 rows exported. Enabled."
     },
     {
       "code": "gitguardian_careers",
@@ -4971,7 +4971,7 @@
       "timeout": 30,
       "max_env": "GITGUARDIAN_CAREERS_MAX_JOBS_PER_RUN",
       "enabled": true,
-      "notes": "GitGuardian Careers - Teamtailor JSON feed (https://gitguardian.teamtailor.com/jobs.json). Items carry an embedded _jobposting schema.org block; detail_json_from_listing maps title, company from _jobposting.hiringOrganization.name, location from _jobposting.jobLocation[].address, content_html, date_published and employmentType."
+      "notes": "GitGuardian Careers - Teamtailor JSON feed (https://gitguardian.teamtailor.com/jobs.json). Items carry an embedded _jobposting schema.org block; detail_json_from_listing maps title, company from _jobposting.hiringOrganization.name, location from _jobposting.jobLocation[].address, content_html, date_published and employmentType. CI run 47252263540: 21 rows exported. Enabled."
     },
     {
       "code": "deezer_careers",
@@ -4980,7 +4980,7 @@
       "timeout": 30,
       "max_env": "DEEZER_CAREERS_MAX_JOBS_PER_RUN",
       "enabled": true,
-      "notes": "Deezer Careers - Teamtailor JSON feed (https://deezer.teamtailor.com/jobs.json). Items carry an embedded _jobposting schema.org block; detail_json_from_listing maps title, company from _jobposting.hiringOrganization.name, location from _jobposting.jobLocation[].address, content_html, date_published and employmentType."
+      "notes": "Deezer Careers - Teamtailor JSON feed (https://deezer.teamtailor.com/jobs.json). Items carry an embedded _jobposting schema.org block; detail_json_from_listing maps title, company from _jobposting.hiringOrganization.name, location from _jobposting.jobLocation[].address, content_html, date_published and employmentType. CI run 47252287380: 14 rows exported. Enabled."
     },
     {
       "code": "itab_careers",
@@ -4989,7 +4989,7 @@
       "timeout": 30,
       "max_env": "ITAB_CAREERS_MAX_JOBS_PER_RUN",
       "enabled": true,
-      "notes": "ITAB Careers - Teamtailor JSON feed (https://itab.teamtailor.com/jobs.json). Items carry an embedded _jobposting schema.org block; detail_json_from_listing maps title, company from _jobposting.hiringOrganization.name, location from _jobposting.jobLocation[].address, content_html, date_published and employmentType."
+      "notes": "ITAB Careers - Teamtailor JSON feed (https://itab.teamtailor.com/jobs.json). Items carry an embedded _jobposting schema.org block; detail_json_from_listing maps title, company from _jobposting.hiringOrganization.name, location from _jobposting.jobLocation[].address, content_html, date_published and employmentType. CI run 47252310077: 11 rows exported. Enabled."
     }
   ]
 }
