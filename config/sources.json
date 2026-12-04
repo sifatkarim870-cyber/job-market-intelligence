@@ -5232,7 +5232,7 @@
       "timeout": 45,
       "max_env": "MARKGRAF_CAREERS_MAX_JOBS_PER_RUN",
       "enabled": true,
-      "notes": "W. Markgraf Careers - Personio XML feed (https://markgraf.jobs.personio.de/xml) parsed via listing_json_xml; detail_json_from_listing maps name/office/jobDescriptions."
+      "notes": "W. Markgraf Careers - Personio XML feed (https://markgraf.jobs.personio.de/xml) parsed via listing_json_xml; detail_json_from_listing maps name/office/jobDescriptions. CI run 47262588926: 60 rows exported. Enabled."
     },
     {
       "code": "mbition_careers",
@@ -5241,7 +5241,7 @@
       "timeout": 45,
       "max_env": "MBITION_CAREERS_MAX_JOBS_PER_RUN",
       "enabled": true,
-      "notes": "MBition Careers - Personio XML feed (https://mbition.jobs.personio.de/xml) parsed via listing_json_xml; detail_json_from_listing maps name/office/jobDescriptions."
+      "notes": "MBition Careers - Personio XML feed (https://mbition.jobs.personio.de/xml) parsed via listing_json_xml; detail_json_from_listing maps name/office/jobDescriptions. CI run 47264347834: 43 rows exported. Enabled."
     },
     {
       "code": "akquinet_careers",
@@ -5250,7 +5250,7 @@
       "timeout": 45,
       "max_env": "AKQUINET_CAREERS_MAX_JOBS_PER_RUN",
       "enabled": true,
-      "notes": "akquinet Careers - Personio XML feed (https://akquinet.jobs.personio.de/xml) parsed via listing_json_xml; detail_json_from_listing maps name/office/jobDescriptions."
+      "notes": "akquinet Careers - Personio XML feed (https://akquinet.jobs.personio.de/xml) parsed via listing_json_xml; detail_json_from_listing maps name/office/jobDescriptions. CI run 47264371381: 35 rows exported. Enabled."
     },
     {
       "code": "gematik_careers",
@@ -5259,7 +5259,7 @@
       "timeout": 45,
       "max_env": "GEMATIK_CAREERS_MAX_JOBS_PER_RUN",
       "enabled": true,
-      "notes": "gematik Careers - Personio XML feed (https://gematik.jobs.personio.de/xml) parsed via listing_json_xml; detail_json_from_listing maps name/office/jobDescriptions."
+      "notes": "gematik Careers - Personio XML feed (https://gematik.jobs.personio.de/xml) parsed via listing_json_xml; detail_json_from_listing maps name/office/jobDescriptions. CI run 47262651508: 28 rows exported. Enabled."
     },
     {
       "code": "montana_careers",
@@ -5268,7 +5268,7 @@
       "timeout": 45,
       "max_env": "MONTANA_CAREERS_MAX_JOBS_PER_RUN",
       "enabled": true,
-      "notes": "Montana Careers - Personio XML feed (https://montana.jobs.personio.de/xml) parsed via listing_json_xml; detail_json_from_listing maps name/office/jobDescriptions."
+      "notes": "Montana Careers - Personio XML feed (https://montana.jobs.personio.de/xml) parsed via listing_json_xml; detail_json_from_listing maps name/office/jobDescriptions. CI run 47262672758: 24 rows exported. Enabled."
     },
     {
       "code": "docuware_careers",
@@ -5277,7 +5277,7 @@
       "timeout": 45,
       "max_env": "DOCUWARE_CAREERS_MAX_JOBS_PER_RUN",
       "enabled": true,
-      "notes": "DocuWare Careers - Personio XML feed (https://docuware.jobs.personio.de/xml) parsed via listing_json_xml; detail_json_from_listing maps name/office/jobDescriptions."
+      "notes": "DocuWare Careers - Personio XML feed (https://docuware.jobs.personio.de/xml) parsed via listing_json_xml; detail_json_from_listing maps name/office/jobDescriptions. CI run 47264393092: 20 rows exported. Enabled."
     },
     {
       "code": "huber_careers",
@@ -5286,7 +5286,7 @@
       "timeout": 45,
       "max_env": "HUBER_CAREERS_MAX_JOBS_PER_RUN",
       "enabled": true,
-      "notes": "Huber Parking Careers - Personio XML feed (https://huber.jobs.personio.de/xml) parsed via listing_json_xml; detail_json_from_listing maps name/office/jobDescriptions."
+      "notes": "Huber Parking Careers - Personio XML feed (https://huber.jobs.personio.de/xml) parsed via listing_json_xml; detail_json_from_listing maps name/office/jobDescriptions. CI run 47263076290: 14 rows exported. Enabled."
     },
     {
       "code": "drk_careers",
@@ -5295,7 +5295,7 @@
       "timeout": 45,
       "max_env": "DRK_CAREERS_MAX_JOBS_PER_RUN",
       "enabled": true,
-      "notes": "DRK Careers - Personio XML feed (https://drk.jobs.personio.de/xml) parsed via listing_json_xml; detail_json_from_listing maps name/office/jobDescriptions."
+      "notes": "DRK Careers - Personio XML feed (https://drk.jobs.personio.de/xml) parsed via listing_json_xml; detail_json_from_listing maps name/office/jobDescriptions. CI run 47263098709: 20 rows exported. Enabled."
     },
     {
       "code": "ksp_careers",
@@ -5304,7 +5304,7 @@
       "timeout": 45,
       "max_env": "KSP_CAREERS_MAX_JOBS_PER_RUN",
       "enabled": true,
-      "notes": "KSP Careers - Personio XML feed (https://ksp.jobs.personio.de/xml) parsed via listing_json_xml; detail_json_from_listing maps name/office/jobDescriptions."
+      "notes": "KSP Careers - Personio XML feed (https://ksp.jobs.personio.de/xml) parsed via listing_json_xml; detail_json_from_listing maps name/office/jobDescriptions. CI run 47263123039: 17 rows exported. Enabled."
     },
     {
       "code": "hohenstein_careers",
@@ -5313,7 +5313,7 @@
       "timeout": 45,
       "max_env": "HOHENSTEIN_CAREERS_MAX_JOBS_PER_RUN",
       "enabled": true,
-      "notes": "Hohenstein Careers - Personio XML feed (https://hohenstein.jobs.personio.de/xml) parsed via listing_json_xml; detail_json_from_listing maps name/office/jobDescriptions."
+      "notes": "Hohenstein Careers - Personio XML feed (https://hohenstein.jobs.personio.de/xml) parsed via listing_json_xml; detail_json_from_listing maps name/office/jobDescriptions. CI run 47263145156: 16 rows exported. Enabled."
     },
     {
       "code": "katjes_careers",
@@ -5322,7 +5322,7 @@
       "timeout": 45,
       "max_env": "KATJES_CAREERS_MAX_JOBS_PER_RUN",
       "enabled": true,
-      "notes": "Katjes Careers - Personio XML feed (https://katjes.jobs.personio.de/xml) parsed via listing_json_xml; detail_json_from_listing maps name/office/jobDescriptions."
+      "notes": "Katjes Careers - Personio XML feed (https://katjes.jobs.personio.de/xml) parsed via listing_json_xml; detail_json_from_listing maps name/office/jobDescriptions. CI run 47263165850: 16 rows exported. Enabled."
     },
     {
       "code": "sgd_careers",
@@ -5331,7 +5331,7 @@
       "timeout": 45,
       "max_env": "SGD_CAREERS_MAX_JOBS_PER_RUN",
       "enabled": true,
-      "notes": "SGD Careers - Personio XML feed (https://sgd.jobs.personio.de/xml) parsed via listing_json_xml; detail_json_from_listing maps name/office/jobDescriptions."
+      "notes": "SGD Careers - Personio XML feed (https://sgd.jobs.personio.de/xml) parsed via listing_json_xml; detail_json_from_listing maps name/office/jobDescriptions. CI run 47263185674: 16 rows exported. Enabled."
     },
     {
       "code": "buk_careers",
@@ -5340,7 +5340,7 @@
       "timeout": 45,
       "max_env": "BUK_CAREERS_MAX_JOBS_PER_RUN",
       "enabled": true,
-      "notes": "B&K Lauben Careers - Personio XML feed (https://buk.jobs.personio.de/xml) parsed via listing_json_xml; detail_json_from_listing maps name/office/jobDescriptions."
+      "notes": "B&K Lauben Careers - Personio XML feed (https://buk.jobs.personio.de/xml) parsed via listing_json_xml; detail_json_from_listing maps name/office/jobDescriptions. CI run 47263513711: 15 rows exported. Enabled."
     },
     {
       "code": "softing_careers",
@@ -5349,7 +5349,7 @@
       "timeout": 45,
       "max_env": "SOFTING_CAREERS_MAX_JOBS_PER_RUN",
       "enabled": true,
-      "notes": "Softing Careers - Personio XML feed (https://softing.jobs.personio.de/xml) parsed via listing_json_xml; detail_json_from_listing maps name/office/jobDescriptions."
+      "notes": "Softing Careers - Personio XML feed (https://softing.jobs.personio.de/xml) parsed via listing_json_xml; detail_json_from_listing maps name/office/jobDescriptions. CI run 47263538283: 14 rows exported. Enabled."
     },
     {
       "code": "phoenix_careers",
@@ -5358,7 +5358,7 @@
       "timeout": 45,
       "max_env": "PHOENIX_CAREERS_MAX_JOBS_PER_RUN",
       "enabled": true,
-      "notes": "Phoenix Pharma Careers - Personio XML feed (https://phoenix.jobs.personio.de/xml) parsed via listing_json_xml; detail_json_from_listing maps name/office/jobDescriptions."
+      "notes": "Phoenix Pharma Careers - Personio XML feed (https://phoenix.jobs.personio.de/xml) parsed via listing_json_xml; detail_json_from_listing maps name/office/jobDescriptions. CI run 47264416166: 12 rows exported. Enabled."
     },
     {
       "code": "lush_careers",
@@ -5367,7 +5367,7 @@
       "timeout": 45,
       "max_env": "LUSH_CAREERS_MAX_JOBS_PER_RUN",
       "enabled": true,
-      "notes": "Lush Careers - Personio XML feed (https://lush.jobs.personio.de/xml) parsed via listing_json_xml; detail_json_from_listing maps name/office/jobDescriptions."
+      "notes": "Lush Careers - Personio XML feed (https://lush.jobs.personio.de/xml) parsed via listing_json_xml; detail_json_from_listing maps name/office/jobDescriptions. CI run 47263582001: 12 rows exported. Enabled."
     },
     {
       "code": "magazino_careers",
@@ -5376,7 +5376,7 @@
       "timeout": 45,
       "max_env": "MAGAZINO_CAREERS_MAX_JOBS_PER_RUN",
       "enabled": true,
-      "notes": "Magazino Careers - Personio XML feed (https://magazino.jobs.personio.de/xml) parsed via listing_json_xml; detail_json_from_listing maps name/office/jobDescriptions."
+      "notes": "Magazino Careers - Personio XML feed (https://magazino.jobs.personio.de/xml) parsed via listing_json_xml; detail_json_from_listing maps name/office/jobDescriptions. CI run 47263605805: 12 rows exported. Enabled."
     },
     {
       "code": "slb_careers",
@@ -5385,7 +5385,7 @@
       "timeout": 45,
       "max_env": "SLB_CAREERS_MAX_JOBS_PER_RUN",
       "enabled": true,
-      "notes": "SLB Careers - Personio XML feed (https://slb.jobs.personio.de/xml) parsed via listing_json_xml; detail_json_from_listing maps name/office/jobDescriptions."
+      "notes": "SLB Careers - Personio XML feed (https://slb.jobs.personio.de/xml) parsed via listing_json_xml; detail_json_from_listing maps name/office/jobDescriptions. CI run 47263628376: 10 rows exported. Enabled."
     }
   ]
 }
