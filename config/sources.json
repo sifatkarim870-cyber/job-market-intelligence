@@ -6177,7 +6177,7 @@
       "timeout": 30,
       "max_env": "CHGCAREERS_CAREERS_MAX_JOBS_PER_RUN",
       "enabled": true,
-      "notes": "Castellucci Hospitality Group Careers - Recruitee /api/offers/ (base_url=chgcareers.recruitee.com); detail_json_from_listing."
+      "notes": "Castellucci Hospitality Group Careers - Recruitee /api/offers/ (base_url=chgcareers.recruitee.com); detail_json_from_listing. CI run 47311604193: 60 rows exported. Enabled."
     },
     {
       "code": "institutminestelecom_careers",
@@ -6186,7 +6186,7 @@
       "timeout": 30,
       "max_env": "INSTITUTMINESTELECOM_CAREERS_MAX_JOBS_PER_RUN",
       "enabled": true,
-      "notes": "Institut Mines-Télécom Careers - Recruitee /api/offers/ (base_url=institutminestelecom.recruitee.com); detail_json_from_listing."
+      "notes": "Institut Mines-Télécom Careers - Recruitee /api/offers/ (base_url=institutminestelecom.recruitee.com); detail_json_from_listing. CI run 47311630882: 60 rows exported. Enabled."
     },
     {
       "code": "centric_careers",
@@ -6195,7 +6195,7 @@
       "timeout": 30,
       "max_env": "CENTRIC_CAREERS_MAX_JOBS_PER_RUN",
       "enabled": true,
-      "notes": "Centric Careers - Recruitee /api/offers/ (base_url=centric.recruitee.com); detail_json_from_listing."
+      "notes": "Centric Careers - Recruitee /api/offers/ (base_url=centric.recruitee.com); detail_json_from_listing. CI run 47311657990: 60 rows exported. Enabled."
     },
     {
       "code": "erstedigital_careers",
@@ -6204,7 +6204,7 @@
       "timeout": 30,
       "max_env": "ERSTEDIGITAL_CAREERS_MAX_JOBS_PER_RUN",
       "enabled": true,
-      "notes": "Erste Digital GmbH Careers - Recruitee /api/offers/ (base_url=erstedigital.recruitee.com); detail_json_from_listing."
+      "notes": "Erste Digital GmbH Careers - Recruitee /api/offers/ (base_url=erstedigital.recruitee.com); detail_json_from_listing. CI run 47311685776: 44 rows exported. Enabled."
     },
     {
       "code": "eurosparcareers_careers",
@@ -6213,7 +6213,7 @@
       "timeout": 30,
       "max_env": "EUROSPARCAREERS_CAREERS_MAX_JOBS_PER_RUN",
       "enabled": true,
-      "notes": "EUROSPAR Ireland Careers - Recruitee /api/offers/ (base_url=eurosparcareers.recruitee.com); detail_json_from_listing."
+      "notes": "EUROSPAR Ireland Careers - Recruitee /api/offers/ (base_url=eurosparcareers.recruitee.com); detail_json_from_listing. CI run 47311712585: 26 rows exported. Enabled."
     },
     {
       "code": "inovex_careers",
@@ -6222,7 +6222,7 @@
       "timeout": 30,
       "max_env": "INOVEX_CAREERS_MAX_JOBS_PER_RUN",
       "enabled": true,
-      "notes": "inovex GmbH Careers - Recruitee /api/offers/ (base_url=inovex.recruitee.com); detail_json_from_listing."
+      "notes": "inovex GmbH Careers - Recruitee /api/offers/ (base_url=inovex.recruitee.com); detail_json_from_listing. CI run 47311742493: 22 rows exported. Enabled."
     },
     {
       "code": "advancedprotectionsystems_careers",
@@ -6231,7 +6231,7 @@
       "timeout": 30,
       "max_env": "ADVANCEDPROTECTIONSYSTEMS_CAREERS_MAX_JOBS_PER_RUN",
       "enabled": true,
-      "notes": "Advanced Protection Systems S.A. Careers - Recruitee /api/offers/ (base_url=advancedprotectionsystems.recruitee.com); detail_json_from_listing."
+      "notes": "Advanced Protection Systems S.A. Careers - Recruitee /api/offers/ (base_url=advancedprotectionsystems.recruitee.com); detail_json_from_listing. CI run 47311775877: 17 rows exported. Enabled."
     },
     {
       "code": "centumtns_careers",
@@ -6240,7 +6240,7 @@
       "timeout": 30,
       "max_env": "CENTUMTNS_CAREERS_MAX_JOBS_PER_RUN",
       "enabled": true,
-      "notes": "MILLIADES Careers - Recruitee /api/offers/ (base_url=careers.milliades.com); detail_json_from_listing."
+      "notes": "MILLIADES Careers - Recruitee /api/offers/ (base_url=careers.milliades.com); detail_json_from_listing. CI run 47311806924: 17 rows exported. Enabled."
     },
     {
       "code": "centumts_careers",
@@ -6249,7 +6249,7 @@
       "timeout": 30,
       "max_env": "CENTUMTS_CAREERS_MAX_JOBS_PER_RUN",
       "enabled": true,
-      "notes": "MILLIADES Careers - Recruitee /api/offers/ (base_url=careers.milliades.com); detail_json_from_listing."
+      "notes": "MILLIADES Careers - Recruitee /api/offers/ (base_url=careers.milliades.com); detail_json_from_listing. CI run 47312359247: 17 rows exported. Enabled."
     },
     {
       "code": "cb_careers",
@@ -6258,7 +6258,7 @@
       "timeout": 30,
       "max_env": "CB_CAREERS_MAX_JOBS_PER_RUN",
       "enabled": true,
-      "notes": "CB Careers - Recruitee /api/offers/ (base_url=cb.recruitee.com); detail_json_from_listing."
+      "notes": "CB Careers - Recruitee /api/offers/ (base_url=cb.recruitee.com); detail_json_from_listing. CI run 47312388126: 14 rows exported. Enabled."
     },
     {
       "code": "faktionbv1_careers",
@@ -6267,7 +6267,7 @@
       "timeout": 30,
       "max_env": "FAKTIONBV1_CAREERS_MAX_JOBS_PER_RUN",
       "enabled": true,
-      "notes": "Faktion BV Careers - Recruitee /api/offers/ (base_url=talent.faktion.com); detail_json_from_listing."
+      "notes": "Faktion BV Careers - Recruitee /api/offers/ (base_url=talent.faktion.com); detail_json_from_listing. CI run 47312418622: 14 rows exported. Enabled."
     },
     {
       "code": "ccmeurope_careers",
@@ -6276,7 +6276,7 @@
       "timeout": 30,
       "max_env": "CCMEUROPE_CAREERS_MAX_JOBS_PER_RUN",
       "enabled": true,
-      "notes": "CCM Europe Careers - Recruitee /api/offers/ (base_url=ccmeurope.recruitee.com); detail_json_from_listing."
+      "notes": "CCM Europe Careers - Recruitee /api/offers/ (base_url=ccmeurope.recruitee.com); detail_json_from_listing. CI run 47312448032: 13 rows exported. Enabled."
     },
     {
       "code": "innovativebeautygroup_careers",
@@ -6285,7 +6285,7 @@
       "timeout": 30,
       "max_env": "INNOVATIVEBEAUTYGROUP_CAREERS_MAX_JOBS_PER_RUN",
       "enabled": true,
-      "notes": "Innovative Beauty Group Careers - Recruitee /api/offers/ (base_url=innovativebeautygroup.recruitee.com); detail_json_from_listing."
+      "notes": "Innovative Beauty Group Careers - Recruitee /api/offers/ (base_url=innovativebeautygroup.recruitee.com); detail_json_from_listing. CI run 47312475684: 13 rows exported. Enabled."
     },
     {
       "code": "adamsmithinternational1_careers",
@@ -6294,7 +6294,7 @@
       "timeout": 30,
       "max_env": "ADAMSMITHINTERNATIONAL1_CAREERS_MAX_JOBS_PER_RUN",
       "enabled": true,
-      "notes": "Adam Smith International Careers - Recruitee /api/offers/ (base_url=adamsmithinternational1.recruitee.com); detail_json_from_listing."
+      "notes": "Adam Smith International Careers - Recruitee /api/offers/ (base_url=adamsmithinternational1.recruitee.com); detail_json_from_listing. CI run 47312504229: 10 rows exported. Enabled."
     },
     {
       "code": "aerodesignworksgmbh_careers",
@@ -6303,7 +6303,7 @@
       "timeout": 30,
       "max_env": "AERODESIGNWORKSGMBH_CAREERS_MAX_JOBS_PER_RUN",
       "enabled": true,
-      "notes": "AeroDesignWorks GmbH Careers - Recruitee /api/offers/ (base_url=aerodesignworksgmbh.recruitee.com); detail_json_from_listing."
+      "notes": "AeroDesignWorks GmbH Careers - Recruitee /api/offers/ (base_url=aerodesignworksgmbh.recruitee.com); detail_json_from_listing. CI run 47312533385: 10 rows exported. Enabled."
     },
     {
       "code": "securonix_careers",
@@ -6312,7 +6312,7 @@
       "timeout": 30,
       "max_env": "SECURONIX_CAREERS_MAX_JOBS_PER_RUN",
       "enabled": true,
-      "notes": "Securonix Careers - BambooHR /careers/list + /careers/{id}/detail; detail_company_constant=Securonix."
+      "notes": "Securonix Careers - BambooHR /careers/list + /careers/{id}/detail; detail_company_constant=Securonix. CI run 47312564334: 34 rows exported. Enabled."
     },
     {
       "code": "sentryusa_careers",
@@ -6321,7 +6321,7 @@
       "timeout": 30,
       "max_env": "SENTRYUSA_CAREERS_MAX_JOBS_PER_RUN",
       "enabled": true,
-      "notes": "Sentry Careers - BambooHR /careers/list + /careers/{id}/detail; detail_company_constant=Sentry."
+      "notes": "Sentry Careers - BambooHR /careers/list + /careers/{id}/detail; detail_company_constant=Sentry. CI run 47313106631: 27 rows exported. Enabled."
     },
     {
       "code": "creature_careers",
@@ -6330,7 +6330,7 @@
       "timeout": 30,
       "max_env": "CREATURE_CAREERS_MAX_JOBS_PER_RUN",
       "enabled": true,
-      "notes": "Creature Careers - BambooHR /careers/list + /careers/{id}/detail; detail_company_constant=Creature."
+      "notes": "Creature Careers - BambooHR /careers/list + /careers/{id}/detail; detail_company_constant=Creature. CI run 47313133873: 21 rows exported. Enabled."
     },
     {
       "code": "cunninghamcontracts_careers",
@@ -6339,7 +6339,7 @@
       "timeout": 30,
       "max_env": "CUNNINGHAMCONTRACTS_CAREERS_MAX_JOBS_PER_RUN",
       "enabled": true,
-      "notes": "Cunningham Contracts Careers - BambooHR /careers/list + /careers/{id}/detail; detail_company_constant=Cunningham Contracts."
+      "notes": "Cunningham Contracts Careers - BambooHR /careers/list + /careers/{id}/detail; detail_company_constant=Cunningham Contracts. CI run 47313161372: 21 rows exported. Enabled."
     },
     {
       "code": "crihelp_careers",
@@ -6348,7 +6348,7 @@
       "timeout": 30,
       "max_env": "CRIHELP_CAREERS_MAX_JOBS_PER_RUN",
       "enabled": true,
-      "notes": "CRI Help Careers - BambooHR /careers/list + /careers/{id}/detail; detail_company_constant=CRI Help."
+      "notes": "CRI Help Careers - BambooHR /careers/list + /careers/{id}/detail; detail_company_constant=CRI Help. CI run 47313190609: 19 rows exported. Enabled."
     },
     {
       "code": "kashainc_careers",
@@ -6357,7 +6357,7 @@
       "timeout": 30,
       "max_env": "KASHAINC_CAREERS_MAX_JOBS_PER_RUN",
       "enabled": true,
-      "notes": "Kasha Careers - BambooHR /careers/list + /careers/{id}/detail; detail_company_constant=Kasha."
+      "notes": "Kasha Careers - BambooHR /careers/list + /careers/{id}/detail; detail_company_constant=Kasha. CI run 47313220339: 18 rows exported. Enabled."
     },
     {
       "code": "cubecare_careers",
@@ -6366,7 +6366,7 @@
       "timeout": 30,
       "max_env": "CUBECARE_CAREERS_MAX_JOBS_PER_RUN",
       "enabled": true,
-      "notes": "Cube Care Careers - BambooHR /careers/list + /careers/{id}/detail; detail_company_constant=Cube Care."
+      "notes": "Cube Care Careers - BambooHR /careers/list + /careers/{id}/detail; detail_company_constant=Cube Care. CI run 47313249997: 17 rows exported. Enabled."
     },
     {
       "code": "crownautogroup_careers",
@@ -6375,7 +6375,7 @@
       "timeout": 30,
       "max_env": "CROWNAUTOGROUP_CAREERS_MAX_JOBS_PER_RUN",
       "enabled": true,
-      "notes": "Crown Auto Group Careers - BambooHR /careers/list + /careers/{id}/detail; detail_company_constant=Crown Auto Group."
+      "notes": "Crown Auto Group Careers - BambooHR /careers/list + /careers/{id}/detail; detail_company_constant=Crown Auto Group. CI run 47313279762: 15 rows exported. Enabled."
     },
     {
       "code": "seelllc_careers",
@@ -6384,7 +6384,7 @@
       "timeout": 30,
       "max_env": "SEELLLC_CAREERS_MAX_JOBS_PER_RUN",
       "enabled": true,
-      "notes": "SEEL Careers - BambooHR /careers/list + /careers/{id}/detail; detail_company_constant=SEEL."
+      "notes": "SEEL Careers - BambooHR /careers/list + /careers/{id}/detail; detail_company_constant=SEEL. CI run 47313308849: 15 rows exported. Enabled."
     },
     {
       "code": "ctkusa_careers",
@@ -6393,7 +6393,7 @@
       "timeout": 30,
       "max_env": "CTKUSA_CAREERS_MAX_JOBS_PER_RUN",
       "enabled": true,
-      "notes": "CTK USA Careers - BambooHR /careers/list + /careers/{id}/detail; detail_company_constant=CTK USA."
+      "notes": "CTK USA Careers - BambooHR /careers/list + /careers/{id}/detail; detail_company_constant=CTK USA. CI run 47313851932: 14 rows exported. Enabled."
     },
     {
       "code": "selectorsoftware_careers",
@@ -6402,7 +6402,7 @@
       "timeout": 30,
       "max_env": "SELECTORSOFTWARE_CAREERS_MAX_JOBS_PER_RUN",
       "enabled": true,
-      "notes": "Selector Software Careers - BambooHR /careers/list + /careers/{id}/detail; detail_company_constant=Selector Software."
+      "notes": "Selector Software Careers - BambooHR /careers/list + /careers/{id}/detail; detail_company_constant=Selector Software. CI run 47313881728: 14 rows exported. Enabled."
     },
     {
       "code": "servtech_careers",
@@ -6411,7 +6411,7 @@
       "timeout": 30,
       "max_env": "SERVTECH_CAREERS_MAX_JOBS_PER_RUN",
       "enabled": true,
-      "notes": "ServTech Careers - BambooHR /careers/list + /careers/{id}/detail; detail_company_constant=ServTech."
+      "notes": "ServTech Careers - BambooHR /careers/list + /careers/{id}/detail; detail_company_constant=ServTech. CI run 47313910890: 14 rows exported. Enabled."
     },
     {
       "code": "kellerbrothers_careers",
@@ -6420,7 +6420,7 @@
       "timeout": 30,
       "max_env": "KELLERBROTHERS_CAREERS_MAX_JOBS_PER_RUN",
       "enabled": true,
-      "notes": "Keller Brothers Careers - BambooHR /careers/list + /careers/{id}/detail; detail_company_constant=Keller Brothers."
+      "notes": "Keller Brothers Careers - BambooHR /careers/list + /careers/{id}/detail; detail_company_constant=Keller Brothers. CI run 47313940787: 13 rows exported. Enabled."
     },
     {
       "code": "sestek_careers",
@@ -6429,7 +6429,7 @@
       "timeout": 30,
       "max_env": "SESTEK_CAREERS_MAX_JOBS_PER_RUN",
       "enabled": true,
-      "notes": "Sestek Careers - BambooHR /careers/list + /careers/{id}/detail; detail_company_constant=Sestek."
+      "notes": "Sestek Careers - BambooHR /careers/list + /careers/{id}/detail; detail_company_constant=Sestek. CI run 47313969683: 13 rows exported. Enabled."
     },
     {
       "code": "sfpueblo_careers",
@@ -6438,7 +6438,7 @@
       "timeout": 30,
       "max_env": "SFPUEBLO_CAREERS_MAX_JOBS_PER_RUN",
       "enabled": true,
-      "notes": "SF Pueblo Careers - BambooHR /careers/list + /careers/{id}/detail; detail_company_constant=SF Pueblo."
+      "notes": "SF Pueblo Careers - BambooHR /careers/list + /careers/{id}/detail; detail_company_constant=SF Pueblo. CI run 47313997939: 13 rows exported. Enabled."
     },
     {
       "code": "seiuusww_careers",
@@ -6447,7 +6447,7 @@
       "timeout": 30,
       "max_env": "SEIUUSWW_CAREERS_MAX_JOBS_PER_RUN",
       "enabled": true,
-      "notes": "SEIU USWW Careers - BambooHR /careers/list + /careers/{id}/detail; detail_company_constant=SEIU USWW."
+      "notes": "SEIU USWW Careers - BambooHR /careers/list + /careers/{id}/detail; detail_company_constant=SEIU USWW. CI run 47314025657: 12 rows exported. Enabled."
     },
     {
       "code": "servicetec_careers",
@@ -6456,7 +6456,7 @@
       "timeout": 30,
       "max_env": "SERVICETEC_CAREERS_MAX_JOBS_PER_RUN",
       "enabled": true,
-      "notes": "ServiceTec Careers - BambooHR /careers/list + /careers/{id}/detail; detail_company_constant=ServiceTec."
+      "notes": "ServiceTec Careers - BambooHR /careers/list + /careers/{id}/detail; detail_company_constant=ServiceTec. CI run 47314054332: 12 rows exported. Enabled."
     },
     {
       "code": "culturecoregroup_careers",
@@ -6465,7 +6465,7 @@
       "timeout": 30,
       "max_env": "CULTURECOREGROUP_CAREERS_MAX_JOBS_PER_RUN",
       "enabled": true,
-      "notes": "Culture Core Group Careers - BambooHR /careers/list + /careers/{id}/detail; detail_company_constant=Culture Core Group."
+      "notes": "Culture Core Group Careers - BambooHR /careers/list + /careers/{id}/detail; detail_company_constant=Culture Core Group. CI run 47314603777: 11 rows exported. Enabled."
     },
     {
       "code": "keystonebookkeepers_careers",
@@ -6474,7 +6474,7 @@
       "timeout": 30,
       "max_env": "KEYSTONEBOOKKEEPERS_CAREERS_MAX_JOBS_PER_RUN",
       "enabled": true,
-      "notes": "Keystone Bookkeepers Careers - BambooHR /careers/list + /careers/{id}/detail; detail_company_constant=Keystone Bookkeepers."
+      "notes": "Keystone Bookkeepers Careers - BambooHR /careers/list + /careers/{id}/detail; detail_company_constant=Keystone Bookkeepers. CI run 47314631488: 11 rows exported. Enabled."
     },
     {
       "code": "crwengineeringgroup_careers",
@@ -6483,7 +6483,7 @@
       "timeout": 30,
       "max_env": "CRWENGINEERINGGROUP_CAREERS_MAX_JOBS_PER_RUN",
       "enabled": true,
-      "notes": "CRW Engineering Group Careers - BambooHR /careers/list + /careers/{id}/detail; detail_company_constant=CRW Engineering Group."
+      "notes": "CRW Engineering Group Careers - BambooHR /careers/list + /careers/{id}/detail; detail_company_constant=CRW Engineering Group. CI run 47314658889: 10 rows exported. Enabled."
     },
     {
       "code": "kchc_careers",
@@ -6492,7 +6492,7 @@
       "timeout": 30,
       "max_env": "KCHC_CAREERS_MAX_JOBS_PER_RUN",
       "enabled": true,
-      "notes": "KCHC Careers - BambooHR /careers/list + /careers/{id}/detail; detail_company_constant=KCHC."
+      "notes": "KCHC Careers - BambooHR /careers/list + /careers/{id}/detail; detail_company_constant=KCHC. CI run 47314688219: 10 rows exported. Enabled."
     }
   ]
 }
