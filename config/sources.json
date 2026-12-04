@@ -5493,7 +5493,7 @@
       "timeout": 45,
       "max_env": "ADS_CAREERS_MAX_JOBS_PER_RUN",
       "enabled": true,
-      "notes": "ADS Careers - Personio XML feed (https://ads.jobs.personio.de/xml?language=de) parsed via listing_json_xml; detail_json_from_listing."
+      "notes": "ADS Careers - Personio XML feed (https://ads.jobs.personio.de/xml?language=de) parsed via listing_json_xml; detail_json_from_listing. CI run 47268941356: 58 rows exported. Enabled."
     },
     {
       "code": "teamative_careers",
@@ -5502,7 +5502,7 @@
       "timeout": 45,
       "max_env": "TEAMATIVE_CAREERS_MAX_JOBS_PER_RUN",
       "enabled": true,
-      "notes": "teamative Careers - Personio XML feed (https://teamative.jobs.personio.de/xml?language=de) parsed via listing_json_xml; detail_json_from_listing."
+      "notes": "teamative Careers - Personio XML feed (https://teamative.jobs.personio.de/xml?language=de) parsed via listing_json_xml; detail_json_from_listing. CI run 47268964824: 32 rows exported. Enabled."
     },
     {
       "code": "northc_careers",
@@ -5511,7 +5511,7 @@
       "timeout": 45,
       "max_env": "NORTHC_CAREERS_MAX_JOBS_PER_RUN",
       "enabled": true,
-      "notes": "NorthC Careers - Personio XML feed (https://northc.jobs.personio.de/xml?language=en) parsed via listing_json_xml; detail_json_from_listing."
+      "notes": "NorthC Careers - Personio XML feed (https://northc.jobs.personio.de/xml?language=en) parsed via listing_json_xml; detail_json_from_listing. CI run 47268986844: 15 rows exported. Enabled."
     },
     {
       "code": "every_careers",
@@ -5520,7 +5520,7 @@
       "timeout": 45,
       "max_env": "EVERY_CAREERS_MAX_JOBS_PER_RUN",
       "enabled": true,
-      "notes": "Every Careers - Personio XML feed (https://every.jobs.personio.de/xml?language=en) parsed via listing_json_xml; detail_json_from_listing."
+      "notes": "Every Careers - Personio XML feed (https://every.jobs.personio.de/xml?language=en) parsed via listing_json_xml; detail_json_from_listing. CI run 47269007999: 9 rows exported. Enabled."
     },
     {
       "code": "governikus_careers",
@@ -5529,7 +5529,7 @@
       "timeout": 45,
       "max_env": "GOVERNIKUS_CAREERS_MAX_JOBS_PER_RUN",
       "enabled": true,
-      "notes": "Governikus Careers - Personio XML feed (https://governikus.jobs.personio.de/xml?language=de) parsed via listing_json_xml; detail_json_from_listing."
+      "notes": "Governikus Careers - Personio XML feed (https://governikus.jobs.personio.de/xml?language=de) parsed via listing_json_xml; detail_json_from_listing. CI run 47269029627: 10 rows exported. Enabled."
     },
     {
       "code": "open_careers",
@@ -5538,7 +5538,7 @@
       "timeout": 45,
       "max_env": "OPEN_CAREERS_MAX_JOBS_PER_RUN",
       "enabled": true,
-      "notes": "Open Careers - Personio XML feed (https://open.jobs.personio.de/xml?language=en) parsed via listing_json_xml; detail_json_from_listing."
+      "notes": "Open Careers - Personio XML feed (https://open.jobs.personio.de/xml?language=en) parsed via listing_json_xml; detail_json_from_listing. CI run 47269050657: 10 rows exported. Enabled."
     },
     {
       "code": "udg_careers",
@@ -5547,7 +5547,7 @@
       "timeout": 45,
       "max_env": "UDG_CAREERS_MAX_JOBS_PER_RUN",
       "enabled": true,
-      "notes": "UDG Ludwigsburg Careers - Personio XML feed (https://udg.jobs.personio.de/xml?language=de) parsed via listing_json_xml; detail_json_from_listing."
+      "notes": "UDG Ludwigsburg Careers - Personio XML feed (https://udg.jobs.personio.de/xml?language=de) parsed via listing_json_xml; detail_json_from_listing. CI run 47269436706: 8 rows exported. Enabled."
     }
   ]
 }
