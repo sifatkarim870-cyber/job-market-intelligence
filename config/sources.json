@@ -4935,7 +4935,7 @@
       "timeout": 30,
       "max_env": "HEMFRID_CAREERS_MAX_JOBS_PER_RUN",
       "enabled": true,
-      "notes": "Hemfrid Careers - Teamtailor JSON feed (https://hemfrid.teamtailor.com/jobs.json). Each feed item carries id, title, url, date_published, content_html and an embedded _jobposting schema.org block; detail_json_from_listing maps title, company from _jobposting.hiringOrganization.name, location from _jobposting.jobLocation[].address, description from content_html, date_published and employmentType. Currency SEK; country_fallback empty."
+      "notes": "Hemfrid Careers - Teamtailor JSON feed (https://hemfrid.teamtailor.com/jobs.json). Each feed item carries id, title, url, date_published, content_html and an embedded _jobposting schema.org block; detail_json_from_listing maps title, company from _jobposting.hiringOrganization.name, location from _jobposting.jobLocation[].address, description from content_html, date_published and employmentType. Currency SEK; country_fallback empty. CI run 47250833406: 60 rows exported. Enabled."
     },
     {
       "code": "tibber_careers",
@@ -4944,7 +4944,7 @@
       "timeout": 30,
       "max_env": "TIBBER_CAREERS_MAX_JOBS_PER_RUN",
       "enabled": true,
-      "notes": "Tibber Careers - Teamtailor JSON feed (https://tibber.teamtailor.com/jobs.json). Same mapping as hemfrid_careers; detail_json_from_listing. Currency SEK; country_fallback empty."
+      "notes": "Tibber Careers - Teamtailor JSON feed (https://tibber.teamtailor.com/jobs.json). Same mapping as hemfrid_careers; detail_json_from_listing. Currency SEK; country_fallback empty. CI run 47250860067: 12 rows exported. Enabled."
     }
   ]
 }
