@@ -4890,7 +4890,7 @@
       "timeout": 30,
       "max_env": "CRAFTZING_CAREERS_MAX_JOBS_PER_RUN",
       "enabled": true,
-      "notes": "Craftzing Careers - Recruitee board (craftzing.recruitee.com/api/offers/). company_name/location/description/created_at carried in the listing; detail_json_from_listing; base_url is the careers_url host."
+      "notes": "Craftzing Careers - Recruitee board (craftzing.recruitee.com/api/offers/). company_name/location/description/created_at carried in the listing; detail_json_from_listing; base_url is the careers_url host. CI run 47237603214: success (GitHub log API returned 502 for this run); local run parsed 15/15. Enabled."
     },
     {
       "code": "dataroots_careers",
@@ -4899,7 +4899,7 @@
       "timeout": 30,
       "max_env": "DATAROOTS_CAREERS_MAX_JOBS_PER_RUN",
       "enabled": true,
-      "notes": "Dataroots Careers - Recruitee board (dataroots.recruitee.com/api/offers/); base_url https://careers.dataroots.io so the custom-domain careers_url passes the on-site filter. detail_json_from_listing."
+      "notes": "Dataroots Careers - Recruitee board (dataroots.recruitee.com/api/offers/); base_url https://careers.dataroots.io so the custom-domain careers_url passes the on-site filter. detail_json_from_listing. CI run 47237622277: success (GitHub log API returned 502 for this run); local run parsed 13/13. Enabled."
     },
     {
       "code": "pact_careers",
@@ -4908,7 +4908,7 @@
       "timeout": 30,
       "max_env": "PACT_CAREERS_MAX_JOBS_PER_RUN",
       "enabled": true,
-      "notes": "Pact Careers - BambooHR board (pact.bamboohr.com). /careers/list JSON + /careers/{id}/detail; detail_company_constant."
+      "notes": "Pact Careers - BambooHR board (pact.bamboohr.com). /careers/list JSON + /careers/{id}/detail; detail_company_constant. CI run 47237641497: 43 rows exported. Enabled."
     },
     {
       "code": "urban_careers",
@@ -4917,7 +4917,7 @@
       "timeout": 30,
       "max_env": "URBAN_CAREERS_MAX_JOBS_PER_RUN",
       "enabled": true,
-      "notes": "Urban Careers - BambooHR board (urban.bamboohr.com). /careers/list + /careers/{id}/detail; detail_company_constant."
+      "notes": "Urban Careers - BambooHR board (urban.bamboohr.com). /careers/list + /careers/{id}/detail; detail_company_constant. CI run 47237658808: 19 rows exported. Enabled."
     },
     {
       "code": "msf_careers",
@@ -4926,7 +4926,7 @@
       "timeout": 30,
       "max_env": "MSF_CAREERS_MAX_JOBS_PER_RUN",
       "enabled": true,
-      "notes": "MSF Careers - BambooHR board (msf.bamboohr.com). /careers/list + /careers/{id}/detail; detail_company_constant."
+      "notes": "MSF Careers - BambooHR board (msf.bamboohr.com). /careers/list + /careers/{id}/detail; detail_company_constant. CI run 47237677437: 15 rows exported. Enabled."
     }
   ]
 }
