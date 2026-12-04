@@ -4,7 +4,7 @@
   "country": "Germany",
   "base_url": "https://slb.jobs.personio.de",
   "listing_path": "/",
-  "listing_json_url": "https://slb.jobs.personio.de/xml",
+  "listing_json_url": "https://slb.jobs.personio.de/xml?language=de",
   "listing_json_xml": true,
   "listing_json_path": "workzag-jobs.position",
   "listing_json_id_field": "id",
