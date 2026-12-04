@@ -6520,6 +6520,438 @@
       "max_env": "ETE_JOBS_CAREERS_MAX_JOBS_PER_RUN",
       "enabled": true,
       "notes": "ETE Careers - softgarden server-rendered listing (a[href*=/job/]) with schema.org JobPosting JSON-LD detail (datePosted + validThrough); detail_json_ld. CI run 47317142065: 47 rows exported. Enabled."
+    },
+    {
+      "code": "alloheim_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 45,
+      "max_env": "ALLOHEIM_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "Alloheim Careers - softgarden server-rendered listing + schema.org JobPosting JSON-LD (datePosted + validThrough); detail_json_ld. CC hit ~1845 links."
+    },
+    {
+      "code": "zech_management_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 45,
+      "max_env": "ZECH_MANAGEMENT_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "Zech Management Careers - softgarden server-rendered listing + schema.org JobPosting JSON-LD (datePosted + validThrough); detail_json_ld. CC hit ~879 links."
+    },
+    {
+      "code": "dohle_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 45,
+      "max_env": "DOHLE_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "Dohle Careers - softgarden server-rendered listing + schema.org JobPosting JSON-LD (datePosted + validThrough); detail_json_ld. CC hit ~807 links."
+    },
+    {
+      "code": "building_main_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 45,
+      "max_env": "BUILDING_MAIN_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "Building Main Careers - softgarden server-rendered listing + schema.org JobPosting JSON-LD (datePosted + validThrough); detail_json_ld. CC hit ~721 links."
+    },
+    {
+      "code": "globusfachmaerkte_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 45,
+      "max_env": "GLOBUSFACHMAERKTE_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "Globusfachmaerkte Careers - softgarden server-rendered listing + schema.org JobPosting JSON-LD (datePosted + validThrough); detail_json_ld. CC hit ~691 links."
+    },
+    {
+      "code": "agaplesion_jobs_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 45,
+      "max_env": "AGAPLESION_JOBS_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "Agaplesion Jobs Careers - softgarden server-rendered listing + schema.org JobPosting JSON-LD (datePosted + validThrough); detail_json_ld. CC hit ~670 links."
+    },
+    {
+      "code": "kind_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 45,
+      "max_env": "KIND_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "Kind Careers - softgarden server-rendered listing + schema.org JobPosting JSON-LD (datePosted + validThrough); detail_json_ld. CC hit ~624 links."
+    },
+    {
+      "code": "omexom_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 45,
+      "max_env": "OMEXOM_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "Omexom Careers - softgarden server-rendered listing + schema.org JobPosting JSON-LD (datePosted + validThrough); detail_json_ld. CC hit ~591 links."
+    },
+    {
+      "code": "domicil_seniorenresidenzen_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 45,
+      "max_env": "DOMICIL_SENIORENRESIDENZEN_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "Domicil Seniorenresidenzen Careers - softgarden server-rendered listing + schema.org JobPosting JSON-LD (datePosted + validThrough); detail_json_ld. CC hit ~443 links."
+    },
+    {
+      "code": "johanniter_senioren_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 45,
+      "max_env": "JOHANNITER_SENIOREN_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "Johanniter Senioren Careers - softgarden server-rendered listing + schema.org JobPosting JSON-LD (datePosted + validThrough); detail_json_ld. CC hit ~362 links."
+    },
+    {
+      "code": "alldent_zahnzentrum_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 45,
+      "max_env": "ALLDENT_ZAHNZENTRUM_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "Alldent Zahnzentrum Careers - softgarden server-rendered listing + schema.org JobPosting JSON-LD (datePosted + validThrough); detail_json_ld. CC hit ~354 links."
+    },
+    {
+      "code": "johanniter_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 45,
+      "max_env": "JOHANNITER_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "Johanniter Careers - softgarden server-rendered listing + schema.org JobPosting JSON-LD (datePosted + validThrough); detail_json_ld. CC hit ~342 links."
+    },
+    {
+      "code": "rom_technik_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 45,
+      "max_env": "ROM_TECHNIK_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "Rom Technik Careers - softgarden server-rendered listing + schema.org JobPosting JSON-LD (datePosted + validThrough); detail_json_ld. CC hit ~337 links."
+    },
+    {
+      "code": "actemium_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 45,
+      "max_env": "ACTEMIUM_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "Actemium Careers - softgarden server-rendered listing + schema.org JobPosting JSON-LD (datePosted + validThrough); detail_json_ld. CC hit ~274 links."
+    },
+    {
+      "code": "hypoport_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 45,
+      "max_env": "HYPOPORT_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "Hypoport Careers - softgarden server-rendered listing + schema.org JobPosting JSON-LD (datePosted + validThrough); detail_json_ld. CC hit ~256 links."
+    },
+    {
+      "code": "axians_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 45,
+      "max_env": "AXIANS_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "Axians Careers - softgarden server-rendered listing + schema.org JobPosting JSON-LD (datePosted + validThrough); detail_json_ld. CC hit ~238 links."
+    },
+    {
+      "code": "axianshamcos_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 45,
+      "max_env": "AXIANSHAMCOS_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "Axianshamcos Careers - softgarden server-rendered listing + schema.org JobPosting JSON-LD (datePosted + validThrough); detail_json_ld. CC hit ~238 links."
+    },
+    {
+      "code": "hoyer_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 45,
+      "max_env": "HOYER_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "Hoyer Careers - softgarden server-rendered listing + schema.org JobPosting JSON-LD (datePosted + validThrough); detail_json_ld. CC hit ~224 links."
+    },
+    {
+      "code": "guh_group_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 45,
+      "max_env": "GUH_GROUP_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "Guh Group Careers - softgarden server-rendered listing + schema.org JobPosting JSON-LD (datePosted + validThrough); detail_json_ld. CC hit ~220 links."
+    },
+    {
+      "code": "aiutanda_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 45,
+      "max_env": "AIUTANDA_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "Aiutanda Careers - softgarden server-rendered listing + schema.org JobPosting JSON-LD (datePosted + validThrough); detail_json_ld. CC hit ~205 links."
+    },
+    {
+      "code": "christ_corporate_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 45,
+      "max_env": "CHRIST_CORPORATE_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "Christ Corporate Careers - softgarden server-rendered listing + schema.org JobPosting JSON-LD (datePosted + validThrough); detail_json_ld. CC hit ~200 links."
+    },
+    {
+      "code": "wackler_group_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 45,
+      "max_env": "WACKLER_GROUP_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "Wackler Group Careers - softgarden server-rendered listing + schema.org JobPosting JSON-LD (datePosted + validThrough); detail_json_ld. CC hit ~174 links."
+    },
+    {
+      "code": "med360grad1_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 45,
+      "max_env": "MED360GRAD1_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "Med360grad1 Careers - softgarden server-rendered listing + schema.org JobPosting JSON-LD (datePosted + validThrough); detail_json_ld. CC hit ~172 links."
+    },
+    {
+      "code": "meyerwerft_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 45,
+      "max_env": "MEYERWERFT_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "Meyerwerft Careers - softgarden server-rendered listing + schema.org JobPosting JSON-LD (datePosted + validThrough); detail_json_ld. CC hit ~172 links."
+    },
+    {
+      "code": "recura_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 45,
+      "max_env": "RECURA_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "Recura Careers - softgarden server-rendered listing + schema.org JobPosting JSON-LD (datePosted + validThrough); detail_json_ld. CC hit ~169 links."
+    },
+    {
+      "code": "fire_protection_solutions_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 45,
+      "max_env": "FIRE_PROTECTION_SOLUTIONS_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "Fire Protection Solutions Careers - softgarden server-rendered listing + schema.org JobPosting JSON-LD (datePosted + validThrough); detail_json_ld. CC hit ~164 links."
+    },
+    {
+      "code": "spiratec_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 45,
+      "max_env": "SPIRATEC_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "Spiratec Careers - softgarden server-rendered listing + schema.org JobPosting JSON-LD (datePosted + validThrough); detail_json_ld. CC hit ~158 links."
+    },
+    {
+      "code": "grnjobs_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 45,
+      "max_env": "GRNJOBS_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "Grnjobs Careers - softgarden server-rendered listing + schema.org JobPosting JSON-LD (datePosted + validThrough); detail_json_ld. CC hit ~148 links."
+    },
+    {
+      "code": "karriere_gnh_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 45,
+      "max_env": "KARRIERE_GNH_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "Karriere Gnh Careers - softgarden server-rendered listing + schema.org JobPosting JSON-LD (datePosted + validThrough); detail_json_ld. CC hit ~142 links."
+    },
+    {
+      "code": "blume2000_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 45,
+      "max_env": "BLUME2000_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "Blume2000 Careers - softgarden server-rendered listing + schema.org JobPosting JSON-LD (datePosted + validThrough); detail_json_ld. CC hit ~141 links."
+    },
+    {
+      "code": "enzensberg_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 45,
+      "max_env": "ENZENSBERG_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "Enzensberg Careers - softgarden server-rendered listing + schema.org JobPosting JSON-LD (datePosted + validThrough); detail_json_ld. CC hit ~138 links."
+    },
+    {
+      "code": "elin_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 45,
+      "max_env": "ELIN_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "Elin Careers - softgarden server-rendered listing + schema.org JobPosting JSON-LD (datePosted + validThrough); detail_json_ld. CC hit ~137 links."
+    },
+    {
+      "code": "berdingbeton_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 45,
+      "max_env": "BERDINGBETON_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "Berdingbeton Careers - softgarden server-rendered listing + schema.org JobPosting JSON-LD (datePosted + validThrough); detail_json_ld. CC hit ~133 links."
+    },
+    {
+      "code": "baerenschule_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 45,
+      "max_env": "BAERENSCHULE_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "Baerenschule Careers - softgarden server-rendered listing + schema.org JobPosting JSON-LD (datePosted + validThrough); detail_json_ld. CC hit ~131 links."
+    },
+    {
+      "code": "omexom_distribution_management_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 45,
+      "max_env": "OMEXOM_DISTRIBUTION_MANAGEMENT_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "Omexom Distribution Management Careers - softgarden server-rendered listing + schema.org JobPosting JSON-LD (datePosted + validThrough); detail_json_ld. CC hit ~131 links."
+    },
+    {
+      "code": "pichlmayr_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 45,
+      "max_env": "PICHLMAYR_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "Pichlmayr Careers - softgarden server-rendered listing + schema.org JobPosting JSON-LD (datePosted + validThrough); detail_json_ld. CC hit ~131 links."
+    },
+    {
+      "code": "holzland_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 45,
+      "max_env": "HOLZLAND_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "Holzland Careers - softgarden server-rendered listing + schema.org JobPosting JSON-LD (datePosted + validThrough); detail_json_ld. CC hit ~127 links."
+    },
+    {
+      "code": "karriereregiocom_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 45,
+      "max_env": "KARRIEREREGIOCOM_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "Karriereregiocom Careers - softgarden server-rendered listing + schema.org JobPosting JSON-LD (datePosted + validThrough); detail_json_ld. CC hit ~126 links."
+    },
+    {
+      "code": "wavestone_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 45,
+      "max_env": "WAVESTONE_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "Wavestone Careers - softgarden server-rendered listing + schema.org JobPosting JSON-LD (datePosted + validThrough); detail_json_ld. CC hit ~124 links."
+    },
+    {
+      "code": "apm_deutschland_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 45,
+      "max_env": "APM_DEUTSCHLAND_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "Apm Deutschland Careers - softgarden server-rendered listing + schema.org JobPosting JSON-LD (datePosted + validThrough); detail_json_ld. CC hit ~122 links."
+    },
+    {
+      "code": "peterpane_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 45,
+      "max_env": "PETERPANE_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "Peterpane Careers - softgarden server-rendered listing + schema.org JobPosting JSON-LD (datePosted + validThrough); detail_json_ld. CC hit ~122 links."
+    },
+    {
+      "code": "mcpaper_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 45,
+      "max_env": "MCPAPER_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "Mcpaper Careers - softgarden server-rendered listing + schema.org JobPosting JSON-LD (datePosted + validThrough); detail_json_ld. CC hit ~121 links."
+    },
+    {
+      "code": "rs_group_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 45,
+      "max_env": "RS_GROUP_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "Rs Group Careers - softgarden server-rendered listing + schema.org JobPosting JSON-LD (datePosted + validThrough); detail_json_ld. CC hit ~121 links."
+    },
+    {
+      "code": "malzers_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 45,
+      "max_env": "MALZERS_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "Malzers Careers - softgarden server-rendered listing + schema.org JobPosting JSON-LD (datePosted + validThrough); detail_json_ld. CC hit ~119 links."
+    },
+    {
+      "code": "nordfrost_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 45,
+      "max_env": "NORDFROST_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "Nordfrost Careers - softgarden server-rendered listing + schema.org JobPosting JSON-LD (datePosted + validThrough); detail_json_ld. CC hit ~119 links."
+    },
+    {
+      "code": "wh_care_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 45,
+      "max_env": "WH_CARE_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "Wh Care Careers - softgarden server-rendered listing + schema.org JobPosting JSON-LD (datePosted + validThrough); detail_json_ld. CC hit ~119 links."
+    },
+    {
+      "code": "aixtron_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 45,
+      "max_env": "AIXTRON_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "Aixtron Careers - softgarden server-rendered listing + schema.org JobPosting JSON-LD (datePosted + validThrough); detail_json_ld. CC hit ~116 links."
+    },
+    {
+      "code": "hisolutions1_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 45,
+      "max_env": "HISOLUTIONS1_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "Hisolutions1 Careers - softgarden server-rendered listing + schema.org JobPosting JSON-LD (datePosted + validThrough); detail_json_ld. CC hit ~115 links."
     }
   ]
 }
