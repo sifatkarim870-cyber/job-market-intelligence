@@ -5556,7 +5556,7 @@
       "timeout": 30,
       "max_env": "POWER_CAREERS_MAX_JOBS_PER_RUN",
       "enabled": true,
-      "notes": "Power Danmark Careers - Teamtailor JSON feed (https://power.teamtailor.com/jobs.json) with embedded _jobposting; detail_json_from_listing."
+      "notes": "Power Danmark Careers - Teamtailor JSON feed (https://power.teamtailor.com/jobs.json) with embedded _jobposting; detail_json_from_listing. CI run 47274024263: 47 rows exported. Enabled."
     }
   ]
 }
