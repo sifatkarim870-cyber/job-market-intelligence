@@ -4998,7 +4998,7 @@
       "timeout": 30,
       "max_env": "DUSTIN_CAREERS_MAX_JOBS_PER_RUN",
       "enabled": true,
-      "notes": "Dustin Careers - Teamtailor JSON feed (https://dustin.teamtailor.com/jobs.json) with embedded _jobposting; detail_json_from_listing."
+      "notes": "Dustin Careers - Teamtailor JSON feed (https://dustin.teamtailor.com/jobs.json) with embedded _jobposting; detail_json_from_listing. CI run 47253665360: 58 rows exported. Enabled."
     },
     {
       "code": "schibsted_careers",
@@ -5007,7 +5007,7 @@
       "timeout": 30,
       "max_env": "SCHIBSTED_CAREERS_MAX_JOBS_PER_RUN",
       "enabled": true,
-      "notes": "Schibsted Careers - Teamtailor JSON feed (https://schibsted.teamtailor.com/jobs.json) with embedded _jobposting; detail_json_from_listing."
+      "notes": "Schibsted Careers - Teamtailor JSON feed (https://schibsted.teamtailor.com/jobs.json) with embedded _jobposting; detail_json_from_listing. CI run 47253687592: 37 rows exported. Enabled."
     },
     {
       "code": "veidekke_careers",
@@ -5016,7 +5016,7 @@
       "timeout": 30,
       "max_env": "VEIDEKKE_CAREERS_MAX_JOBS_PER_RUN",
       "enabled": true,
-      "notes": "Veidekke Careers - Teamtailor JSON feed (https://veidekke.teamtailor.com/jobs.json) with embedded _jobposting; detail_json_from_listing."
+      "notes": "Veidekke Careers - Teamtailor JSON feed (https://veidekke.teamtailor.com/jobs.json) with embedded _jobposting; detail_json_from_listing. CI run 47253711381: 33 rows exported. Enabled."
     },
     {
       "code": "svevia_careers",
@@ -5025,7 +5025,7 @@
       "timeout": 30,
       "max_env": "SVEVIA_CAREERS_MAX_JOBS_PER_RUN",
       "enabled": true,
-      "notes": "Svevia Careers - Teamtailor JSON feed (https://svevia.teamtailor.com/jobs.json) with embedded _jobposting; detail_json_from_listing."
+      "notes": "Svevia Careers - Teamtailor JSON feed (https://svevia.teamtailor.com/jobs.json) with embedded _jobposting; detail_json_from_listing. CI run 47253734862: 28 rows exported. Enabled."
     },
     {
       "code": "hsb_careers",
@@ -5034,7 +5034,7 @@
       "timeout": 30,
       "max_env": "HSB_CAREERS_MAX_JOBS_PER_RUN",
       "enabled": true,
-      "notes": "HSB Careers - Teamtailor JSON feed (https://hsb.teamtailor.com/jobs.json) with embedded _jobposting; detail_json_from_listing."
+      "notes": "HSB Careers - Teamtailor JSON feed (https://hsb.teamtailor.com/jobs.json) with embedded _jobposting; detail_json_from_listing. CI run 47253759726: 27 rows exported. Enabled."
     },
     {
       "code": "skandia_careers",
@@ -5043,7 +5043,7 @@
       "timeout": 30,
       "max_env": "SKANDIA_CAREERS_MAX_JOBS_PER_RUN",
       "enabled": true,
-      "notes": "Skandia Careers - Teamtailor JSON feed (https://skandia.teamtailor.com/jobs.json) with embedded _jobposting; detail_json_from_listing."
+      "notes": "Skandia Careers - Teamtailor JSON feed (https://skandia.teamtailor.com/jobs.json) with embedded _jobposting; detail_json_from_listing. CI run 47253782985: 25 rows exported. Enabled."
     },
     {
       "code": "transdev_careers",
@@ -5052,7 +5052,7 @@
       "timeout": 30,
       "max_env": "TRANSDEV_CAREERS_MAX_JOBS_PER_RUN",
       "enabled": true,
-      "notes": "Transdev Careers - Teamtailor JSON feed (https://transdev.teamtailor.com/jobs.json) with embedded _jobposting; detail_json_from_listing."
+      "notes": "Transdev Careers - Teamtailor JSON feed (https://transdev.teamtailor.com/jobs.json) with embedded _jobposting; detail_json_from_listing. CI run 47253806411: 21 rows exported. Enabled."
     },
     {
       "code": "tfbank_careers",
@@ -5061,7 +5061,7 @@
       "timeout": 30,
       "max_env": "TFBANK_CAREERS_MAX_JOBS_PER_RUN",
       "enabled": true,
-      "notes": "TF Bank Careers - Teamtailor JSON feed (https://tfbank.teamtailor.com/jobs.json) with embedded _jobposting; detail_json_from_listing."
+      "notes": "TF Bank Careers - Teamtailor JSON feed (https://tfbank.teamtailor.com/jobs.json) with embedded _jobposting; detail_json_from_listing. CI run 47253830197: 18 rows exported. Enabled."
     }
   ]
 }
