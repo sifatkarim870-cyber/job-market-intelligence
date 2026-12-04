@@ -5439,7 +5439,7 @@
       "timeout": 30,
       "max_env": "DFDS_CAREERS_MAX_JOBS_PER_RUN",
       "enabled": true,
-      "notes": "DFDS Careers - Teamtailor JSON feed (https://dfds.teamtailor.com/jobs.json) with embedded _jobposting; detail_json_from_listing."
+      "notes": "DFDS Careers - Teamtailor JSON feed (https://dfds.teamtailor.com/jobs.json) with embedded _jobposting; detail_json_from_listing. CI run 47267083942: 60 rows exported. Enabled."
     },
     {
       "code": "granlund_careers",
@@ -5448,7 +5448,7 @@
       "timeout": 30,
       "max_env": "GRANLUND_CAREERS_MAX_JOBS_PER_RUN",
       "enabled": true,
-      "notes": "Granlund Careers - Teamtailor JSON feed (https://granlund.teamtailor.com/jobs.json) with embedded _jobposting; detail_json_from_listing."
+      "notes": "Granlund Careers - Teamtailor JSON feed (https://granlund.teamtailor.com/jobs.json) with embedded _jobposting; detail_json_from_listing. CI run 47267109065: 55 rows exported. Enabled."
     },
     {
       "code": "notar_careers",
@@ -5457,7 +5457,7 @@
       "timeout": 30,
       "max_env": "NOTAR_CAREERS_MAX_JOBS_PER_RUN",
       "enabled": true,
-      "notes": "Notar Careers - Teamtailor JSON feed (https://notar.teamtailor.com/jobs.json) with embedded _jobposting; detail_json_from_listing."
+      "notes": "Notar Careers - Teamtailor JSON feed (https://notar.teamtailor.com/jobs.json) with embedded _jobposting; detail_json_from_listing. CI run 47267132634: 31 rows exported. Enabled."
     },
     {
       "code": "biisoni_careers",
@@ -5466,7 +5466,7 @@
       "timeout": 30,
       "max_env": "BIISONI_CAREERS_MAX_JOBS_PER_RUN",
       "enabled": true,
-      "notes": "Biisoni Careers - Teamtailor JSON feed (https://biisoni.teamtailor.com/jobs.json) with embedded _jobposting; detail_json_from_listing."
+      "notes": "Biisoni Careers - Teamtailor JSON feed (https://biisoni.teamtailor.com/jobs.json) with embedded _jobposting; detail_json_from_listing. CI run 47267155916: 24 rows exported. Enabled."
     },
     {
       "code": "pihlajalinna_careers",
@@ -5475,7 +5475,7 @@
       "timeout": 30,
       "max_env": "PIHLAJALINNA_CAREERS_MAX_JOBS_PER_RUN",
       "enabled": true,
-      "notes": "Pihlajalinna Careers - Teamtailor JSON feed (https://pihlajalinna.teamtailor.com/jobs.json) with embedded _jobposting; detail_json_from_listing."
+      "notes": "Pihlajalinna Careers - Teamtailor JSON feed (https://pihlajalinna.teamtailor.com/jobs.json) with embedded _jobposting; detail_json_from_listing. CI run 47267180200: 16 rows exported. Enabled."
     },
     {
       "code": "patria_careers",
@@ -5484,7 +5484,7 @@
       "timeout": 30,
       "max_env": "PATRIA_CAREERS_MAX_JOBS_PER_RUN",
       "enabled": true,
-      "notes": "Patria Careers - Teamtailor JSON feed (https://patria.teamtailor.com/jobs.json) with embedded _jobposting; detail_json_from_listing."
+      "notes": "Patria Careers - Teamtailor JSON feed (https://patria.teamtailor.com/jobs.json) with embedded _jobposting; detail_json_from_listing. CI run 47267202909: 13 rows exported. Enabled."
     }
   ]
 }
