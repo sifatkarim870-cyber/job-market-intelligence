@@ -6493,6 +6493,33 @@
       "max_env": "KCHC_CAREERS_MAX_JOBS_PER_RUN",
       "enabled": true,
       "notes": "KCHC Careers - BambooHR /careers/list + /careers/{id}/detail; detail_company_constant=KCHC. CI run 47314688219: 10 rows exported. Enabled."
+    },
+    {
+      "code": "eurobahn_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 30,
+      "max_env": "EUROBAHN_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "Eurobahn Careers - softgarden server-rendered listing (a[href*=/job/]) with schema.org JobPosting JSON-LD detail (datePosted + validThrough); detail_json_ld."
+    },
+    {
+      "code": "ewr_karriere_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 30,
+      "max_env": "EWR_KARRIERE_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "EWR Careers - softgarden server-rendered listing (a[href*=/job/]) with schema.org JobPosting JSON-LD detail (datePosted + validThrough); detail_json_ld."
+    },
+    {
+      "code": "ete_jobs_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 30,
+      "max_env": "ETE_JOBS_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "ETE Careers - softgarden server-rendered listing (a[href*=/job/]) with schema.org JobPosting JSON-LD detail (datePosted + validThrough); detail_json_ld."
     }
   ]
 }

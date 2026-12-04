@@ -280,6 +280,7 @@ def mapped_json_html(
     employment_type = plain(mapping.get("employment_type", ""))
     description = text_of(mapping.get("description", ""))
     posted_date = plain(mapping.get("posted_date", ""))
+    closing_date = plain(mapping.get("closing_date", ""))
     salary = plain(mapping.get("salary", ""))
     salary_attrs, salary_text = _structured_salary_html(site_config, payload, listing)
     if not salary:
@@ -292,6 +293,7 @@ def mapped_json_html(
         f"<div id='employment_type'>{employment_type}</div>"
         f"<div id='description'>{description}</div>"
         f"<div id='posted_date'>{posted_date}</div>"
+        f"<div id='closing_date'>{closing_date}</div>"
         f"<div id='salary'{salary_attrs}>{salary}</div>"
         f"<a href='{escape(url)}'>apply</a>"
         "</body></html>"

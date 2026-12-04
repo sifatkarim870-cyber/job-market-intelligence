@@ -791,6 +791,9 @@ def parse_detail(
     employment_type = _extract_field(soup, sel.employment_type) if sel.employment_type else None
     salary = _extract_field(soup, sel.salary) if sel.salary else None
     posted_date_text = _extract_field(soup, sel.posted_date) if sel.posted_date else None
+    # A JSON-mapped detail renders the mapped deadline into ``#closing_date``
+    # (see ``mapped_json_html``); a plain HTML board simply has no such node.
+    closing_date_text = _extract_field(soup, "#closing_date")
     education_level = _extract_field(soup, sel.education_level) if sel.education_level else None
     experience_level = _extract_field(soup, sel.experience_level) if sel.experience_level else None
     remote_work_type = _extract_field(soup, sel.remote_work_type) if sel.remote_work_type else None
@@ -810,7 +813,7 @@ def parse_detail(
             "employment_type": employment_type,
             "salary": salary,
             "posted_date": posted_date_text,
-            "closing_date": None,
+            "closing_date": closing_date_text,
             "education_level": education_level,
             "experience_level": experience_level,
             "remote_work_type": remote_work_type,
