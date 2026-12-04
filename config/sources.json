@@ -6070,6 +6070,105 @@
       "max_env": "ALLIRON_CAREERS_MAX_JOBS_PER_RUN",
       "enabled": true,
       "notes": "Líbere Hospitality Group Careers - Teamtailor JSON feed (https://alliron.teamtailor.com/jobs.json) with embedded _jobposting; detail_json_from_listing. CI run 47297092451: 9 rows exported. Enabled."
+    },
+    {
+      "code": "adelholzener_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 45,
+      "max_env": "ADELHOLZENER_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "Adelholzener Careers - Personio XML feed (https://adelholzener.jobs.personio.de/xml?language=de) parsed via listing_json_xml; detail_json_from_listing."
+    },
+    {
+      "code": "nussli_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 45,
+      "max_env": "NUSSLI_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "Nüssli Careers - Personio XML feed (https://nussli.jobs.personio.de/xml?language=de) parsed via listing_json_xml; detail_json_from_listing."
+    },
+    {
+      "code": "proteros_biostructures_gmbh_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 45,
+      "max_env": "PROTEROS_BIOSTRUCTURES_GMBH_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "Proteros Biostructures Careers - Personio XML feed (https://proteros-biostructures-gmbh.jobs.personio.de/xml?language=de) parsed via listing_json_xml; detail_json_from_listing."
+    },
+    {
+      "code": "adragos_leipzig_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 45,
+      "max_env": "ADRAGOS_LEIPZIG_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "Adragos Pharma Leipzig Careers - Personio XML feed (https://adragos-leipzig.jobs.personio.de/xml?language=de) parsed via listing_json_xml; detail_json_from_listing."
+    },
+    {
+      "code": "klk_emmerich_gmbh_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 45,
+      "max_env": "KLK_EMMERICH_GMBH_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "KLK Emmerich Careers - Personio XML feed (https://klk-emmerich-gmbh.jobs.personio.de/xml?language=de) parsed via listing_json_xml; detail_json_from_listing."
+    },
+    {
+      "code": "proact_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 45,
+      "max_env": "PROACT_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "Proact Deutschland Careers - Personio XML feed (https://proact.jobs.personio.de/xml?language=de) parsed via listing_json_xml; detail_json_from_listing."
+    },
+    {
+      "code": "kinderwelt_hamburg_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 45,
+      "max_env": "KINDERWELT_HAMBURG_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "Flachsland Zukunftsschulen Careers - Personio XML feed (https://kinderwelt-hamburg.jobs.personio.de/xml?language=de) parsed via listing_json_xml; detail_json_from_listing."
+    },
+    {
+      "code": "klauke_enterprises_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 45,
+      "max_env": "KLAUKE_ENTERPRISES_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "Klauke Careers - Personio XML feed (https://klauke-enterprises.jobs.personio.de/xml?language=de) parsed via listing_json_xml; detail_json_from_listing."
+    },
+    {
+      "code": "klinik_sankt_elisabeth_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 45,
+      "max_env": "KLINIK_SANKT_ELISABETH_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "Klinik Sankt Elisabeth Careers - Personio XML feed (https://klinik-sankt-elisabeth.jobs.personio.de/xml?language=de) parsed via listing_json_xml; detail_json_from_listing."
+    },
+    {
+      "code": "oberender_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 45,
+      "max_env": "OBERENDER_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "Oberender Careers - Personio XML feed (https://oberender.jobs.personio.de/xml?language=de) parsed via listing_json_xml; detail_json_from_listing."
+    },
+    {
+      "code": "nunatak_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 45,
+      "max_env": "NUNATAK_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "The Nunatak Group Careers - Personio XML feed (https://nunatak.jobs.personio.de/xml?language=de) parsed via listing_json_xml; detail_json_from_listing."
     }
   ]
 }
