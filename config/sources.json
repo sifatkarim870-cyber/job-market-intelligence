@@ -4854,7 +4854,7 @@
       "timeout": 30,
       "max_env": "BUNQ_CAREERS_MAX_JOBS_PER_RUN",
       "enabled": true,
-      "notes": "bunq Careers - bunq's board via Recruitee's keyless public API (https://bunq.recruitee.com/api/offers/). Recruitee offers carry title, company_name, location, description (HTML), created_at and careers_url; detail_json_from_listing is used. base_url is https://careers.bunq.com so the custom-domain careers_url passes the on-site filter; country_fallback empty."
+      "notes": "bunq Careers - bunq's board via Recruitee's keyless public API (https://bunq.recruitee.com/api/offers/). Recruitee offers carry title, company_name, location, description (HTML), created_at and careers_url; detail_json_from_listing is used. base_url is https://careers.bunq.com so the custom-domain careers_url passes the on-site filter; country_fallback empty. CI run 47236104296: 16 rows exported. Enabled."
     },
     {
       "code": "humanappeal_careers",
@@ -4863,7 +4863,7 @@
       "timeout": 30,
       "max_env": "HUMANAPPEAL_CAREERS_MAX_JOBS_PER_RUN",
       "enabled": true,
-      "notes": "Human Appeal Careers - BambooHR board. Discovery via https://humanappeal.bamboohr.com/careers/list (JSON result[]), detail via /careers/{id}/detail whose result.jobOpening carries jobOpeningName, location, employmentType and the full description. base_url https://humanappeal.bamboohr.com; detail_company_constant supplies the employer (BambooHR payloads name no company)."
+      "notes": "Human Appeal Careers - BambooHR board. Discovery via https://humanappeal.bamboohr.com/careers/list (JSON result[]), detail via /careers/{id}/detail whose result.jobOpening carries jobOpeningName, location, employmentType and the full description. base_url https://humanappeal.bamboohr.com; detail_company_constant supplies the employer (BambooHR payloads name no company). CI run 47236122637: 40 rows exported. Enabled."
     },
     {
       "code": "wusc_careers",
@@ -4872,7 +4872,7 @@
       "timeout": 30,
       "max_env": "WUSC_CAREERS_MAX_JOBS_PER_RUN",
       "enabled": true,
-      "notes": "WUSC (World University Service of Canada) Careers - BambooHR board (wusc.bamboohr.com). Listing /careers/list JSON, detail /careers/{id}/detail; detail_company_constant supplies the employer."
+      "notes": "WUSC (World University Service of Canada) Careers - BambooHR board (wusc.bamboohr.com). Listing /careers/list JSON, detail /careers/{id}/detail; detail_company_constant supplies the employer. CI run 47236145096: 16 rows exported. Enabled."
     },
     {
       "code": "sparkmicrogrants_careers",
@@ -4881,7 +4881,7 @@
       "timeout": 30,
       "max_env": "SPARKMICROGRANTS_CAREERS_MAX_JOBS_PER_RUN",
       "enabled": true,
-      "notes": "Spark MicroGrants Careers - BambooHR board (sparkmicrogrants.bamboohr.com). Listing /careers/list JSON, detail /careers/{id}/detail; detail_company_constant supplies the employer."
+      "notes": "Spark MicroGrants Careers - BambooHR board (sparkmicrogrants.bamboohr.com). Listing /careers/list JSON, detail /careers/{id}/detail; detail_company_constant supplies the employer. CI run 47236169119: 10 rows exported. Enabled."
     }
   ]
 }
