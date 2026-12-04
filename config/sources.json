@@ -5097,7 +5097,7 @@
       "timeout": 30,
       "max_env": "LAGARDERE_CAREERS_MAX_JOBS_PER_RUN",
       "enabled": true,
-      "notes": "Lagardere Careers - Teamtailor JSON feed (https://lagardere.teamtailor.com/jobs.json) with embedded _jobposting; detail_json_from_listing."
+      "notes": "Lagardere Careers - Teamtailor JSON feed (https://lagardere.teamtailor.com/jobs.json) with embedded _jobposting; detail_json_from_listing. CI run 47256831827: 60 rows exported. Enabled."
     },
     {
       "code": "wienerberger_careers",
@@ -5106,7 +5106,7 @@
       "timeout": 30,
       "max_env": "WIENERBERGER_CAREERS_MAX_JOBS_PER_RUN",
       "enabled": true,
-      "notes": "Wienerberger Careers - Teamtailor JSON feed (https://wienerberger.teamtailor.com/jobs.json) with embedded _jobposting; detail_json_from_listing."
+      "notes": "Wienerberger Careers - Teamtailor JSON feed (https://wienerberger.teamtailor.com/jobs.json) with embedded _jobposting; detail_json_from_listing. CI run 47256857222: 60 rows exported. Enabled."
     },
     {
       "code": "sbm_careers",
@@ -5115,7 +5115,7 @@
       "timeout": 30,
       "max_env": "SBM_CAREERS_MAX_JOBS_PER_RUN",
       "enabled": true,
-      "notes": "SBM Offshore Careers - Teamtailor JSON feed (https://sbm.teamtailor.com/jobs.json) with embedded _jobposting; detail_json_from_listing."
+      "notes": "SBM Offshore Careers - Teamtailor JSON feed (https://sbm.teamtailor.com/jobs.json) with embedded _jobposting; detail_json_from_listing. CI run 47256881348: 60 rows exported. Enabled."
     },
     {
       "code": "holcim_careers",
@@ -5124,7 +5124,7 @@
       "timeout": 30,
       "max_env": "HOLCIM_CAREERS_MAX_JOBS_PER_RUN",
       "enabled": true,
-      "notes": "Holcim Careers - Teamtailor JSON feed (https://holcim.teamtailor.com/jobs.json) with embedded _jobposting; detail_json_from_listing."
+      "notes": "Holcim Careers - Teamtailor JSON feed (https://holcim.teamtailor.com/jobs.json) with embedded _jobposting; detail_json_from_listing. CI run 47256903871: 60 rows exported. Enabled."
     },
     {
       "code": "securitas_careers",
@@ -5133,7 +5133,7 @@
       "timeout": 30,
       "max_env": "SECURITAS_CAREERS_MAX_JOBS_PER_RUN",
       "enabled": true,
-      "notes": "Securitas Careers - Teamtailor JSON feed (https://securitas.teamtailor.com/jobs.json) with embedded _jobposting; detail_json_from_listing."
+      "notes": "Securitas Careers - Teamtailor JSON feed (https://securitas.teamtailor.com/jobs.json) with embedded _jobposting; detail_json_from_listing. CI run 47256926370: 36 rows exported. Enabled."
     },
     {
       "code": "vopak_careers",
@@ -5142,7 +5142,7 @@
       "timeout": 30,
       "max_env": "VOPAK_CAREERS_MAX_JOBS_PER_RUN",
       "enabled": true,
-      "notes": "Vopak Careers - Teamtailor JSON feed (https://vopak.teamtailor.com/jobs.json) with embedded _jobposting; detail_json_from_listing."
+      "notes": "Vopak Careers - Teamtailor JSON feed (https://vopak.teamtailor.com/jobs.json) with embedded _jobposting; detail_json_from_listing. CI run 47256948508: 34 rows exported. Enabled."
     },
     {
       "code": "thales_careers",
@@ -5151,7 +5151,7 @@
       "timeout": 30,
       "max_env": "THALES_CAREERS_MAX_JOBS_PER_RUN",
       "enabled": true,
-      "notes": "Thales Careers - Teamtailor JSON feed (https://thales.teamtailor.com/jobs.json) with embedded _jobposting; detail_json_from_listing."
+      "notes": "Thales Careers - Teamtailor JSON feed (https://thales.teamtailor.com/jobs.json) with embedded _jobposting; detail_json_from_listing. CI run 47256971019: 23 rows exported. Enabled."
     },
     {
       "code": "bdo_careers",
@@ -5160,7 +5160,7 @@
       "timeout": 30,
       "max_env": "BDO_CAREERS_MAX_JOBS_PER_RUN",
       "enabled": true,
-      "notes": "BDO Careers - Teamtailor JSON feed (https://bdo.teamtailor.com/jobs.json) with embedded _jobposting; detail_json_from_listing."
+      "notes": "BDO Careers - Teamtailor JSON feed (https://bdo.teamtailor.com/jobs.json) with embedded _jobposting; detail_json_from_listing. CI run 47256992652: 12 rows exported. Enabled."
     },
     {
       "code": "maersk_careers",
@@ -5169,7 +5169,7 @@
       "timeout": 30,
       "max_env": "MAERSK_CAREERS_MAX_JOBS_PER_RUN",
       "enabled": true,
-      "notes": "Maersk Careers - Teamtailor JSON feed (https://maersk.teamtailor.com/jobs.json) with embedded _jobposting; detail_json_from_listing."
+      "notes": "Maersk Careers - Teamtailor JSON feed (https://maersk.teamtailor.com/jobs.json) with embedded _jobposting; detail_json_from_listing. CI run 47257144129: 10 rows exported. Enabled."
     }
   ]
 }
