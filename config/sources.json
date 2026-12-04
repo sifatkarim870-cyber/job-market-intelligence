@@ -4819,6 +4819,33 @@
       "max_env": "BAZAARVOICE_CAREERS_MAX_JOBS_PER_RUN",
       "enabled": true,
       "notes": "Bazaarvoice Careers - company board via Lever's keyless public API (api.lever.co/v0/postings/bazaarvoice?mode=json). detail_company_constant + detail_json_from_listing; base_url https://jobs.lever.co. CI run 47231987620: 10 rows exported. Enabled."
+    },
+    {
+      "code": "eliseai_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 30,
+      "max_env": "ELISEAI_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "EliseAI Careers - company board via Ashby (posting-api/job-board/eliseai); detail_company_constant + detail_json_from_listing; base_url https://jobs.ashbyhq.com."
+    },
+    {
+      "code": "parallel_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 30,
+      "max_env": "PARALLEL_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "Parallel Careers - company board via Ashby (posting-api/job-board/parallel); detail_company_constant + detail_json_from_listing; base_url https://jobs.ashbyhq.com."
+    },
+    {
+      "code": "float_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 30,
+      "max_env": "FLOAT_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "Float Careers - company board via Ashby (posting-api/job-board/float); detail_company_constant + detail_json_from_listing; base_url https://jobs.ashbyhq.com."
     }
   ]
 }
