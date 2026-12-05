@@ -880,6 +880,47 @@ DEFAULT_COMPANY_SLUGS: list[str] = [
     "polyai",  # 10
     "praxent",  # 10
     "prodigal",  # 10
+    "arco",  # 394
+    "arcodb",  # 159
+    "bethesdahealthgroup",  # 143
+    "artefactlinkedin",  # 138
+    "ascendtogether",  # 101
+    "bondvet",  # 92
+    "artofproblemsolving",  # 83
+    "blackcanyonconsulting",  # 79
+    "betsson",  # 67
+    "aspirehealthalliance",  # 58
+    "appier",  # 56
+    "aspenviewtech",  # 52
+    "bees",  # 48
+    "arcesiumllc",  # 43
+    "ascendhealthcare",  # 41
+    "bluestone",  # 38
+    "bdainc",  # 32
+    "beamtherapeutics",  # 32
+    "arcanaanalytics",  # 30
+    "archerlewisservicesllc",  # 30
+    "arlosolutionsllc",  # 25
+    "arizonaliverhealth",  # 24
+    "bluestone-provider",  # 24
+    "atomicindustriesinc",  # 23
+    "10alabs",  # 22
+    "arcinstitute",  # 21
+    "beyondfinance",  # 21
+    "botauto",  # 20
+    "arcoeducacao",  # 18
+    "attainpartners",  # 18
+    "ashfieldadvisory",  # 17
+    "biohub",  # 16
+    "arionkoder",  # 15
+    "bellbros",  # 15
+    "appfire",  # 13
+    "betterhelpcom",  # 13
+    "blip-global",  # 13
+    "ashfieldmedcomms",  # 11
+    "aputah",  # 10
+    "bluemoonmetals",  # 10
+    "blytheco",  # 10
 ]
 
 
