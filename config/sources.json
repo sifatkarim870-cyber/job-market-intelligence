@@ -21531,7 +21531,7 @@
       "timeout": 45,
       "max_env": "AFG_CAREERS_MAX_JOBS_PER_RUN",
       "enabled": true,
-      "notes": "Afg Careers - BambooHR /careers/list + /careers/{id}/detail; CC hit ~10."
+      "notes": "Afg Careers - BambooHR /careers/list + /careers/{id}/detail; CC hit ~10. CI run 47537239124: 10 rows exported (HF 429 tolerated where shown). Enabled."
     },
     {
       "code": "agilityfeat_careers",
@@ -21540,7 +21540,7 @@
       "timeout": 45,
       "max_env": "AGILITYFEAT_CAREERS_MAX_JOBS_PER_RUN",
       "enabled": true,
-      "notes": "Agilityfeat Careers - BambooHR /careers/list + /careers/{id}/detail; CC hit ~10."
+      "notes": "Agilityfeat Careers - BambooHR /careers/list + /careers/{id}/detail; CC hit ~10. CI run 47537256913: 10 rows exported (HF 429 tolerated where shown). Enabled."
     },
     {
       "code": "aimsolder_careers",
@@ -21549,7 +21549,7 @@
       "timeout": 45,
       "max_env": "AIMSOLDER_CAREERS_MAX_JOBS_PER_RUN",
       "enabled": true,
-      "notes": "Aimsolder Careers - BambooHR /careers/list + /careers/{id}/detail; CC hit ~10."
+      "notes": "Aimsolder Careers - BambooHR /careers/list + /careers/{id}/detail; CC hit ~10. CI run 47537274026: 10 rows exported (HF 429 tolerated where shown). Enabled."
     },
     {
       "code": "aircontrolaz_careers",
@@ -21558,7 +21558,7 @@
       "timeout": 45,
       "max_env": "AIRCONTROLAZ_CAREERS_MAX_JOBS_PER_RUN",
       "enabled": true,
-      "notes": "Aircontrolaz Careers - BambooHR /careers/list + /careers/{id}/detail; CC hit ~10."
+      "notes": "Aircontrolaz Careers - BambooHR /careers/list + /careers/{id}/detail; CC hit ~10. CI run 47537290628: 10 rows exported (HF 429 tolerated where shown). Enabled."
     },
     {
       "code": "akselos_careers",
@@ -21567,7 +21567,7 @@
       "timeout": 45,
       "max_env": "AKSELOS_CAREERS_MAX_JOBS_PER_RUN",
       "enabled": true,
-      "notes": "Akselos Careers - BambooHR /careers/list + /careers/{id}/detail; CC hit ~10."
+      "notes": "Akselos Careers - BambooHR /careers/list + /careers/{id}/detail; CC hit ~10. CI run 47537307973: 10 rows exported (HF 429 tolerated where shown). Enabled."
     },
     {
       "code": "allocator_careers",
@@ -21576,7 +21576,7 @@
       "timeout": 45,
       "max_env": "ALLOCATOR_CAREERS_MAX_JOBS_PER_RUN",
       "enabled": true,
-      "notes": "Allocator Careers - BambooHR /careers/list + /careers/{id}/detail; CC hit ~10."
+      "notes": "Allocator Careers - BambooHR /careers/list + /careers/{id}/detail; CC hit ~10. CI run 47537324063: 10 rows exported (HF 429 tolerated where shown). Enabled."
     },
     {
       "code": "altis_careers",
@@ -21585,7 +21585,7 @@
       "timeout": 45,
       "max_env": "ALTIS_CAREERS_MAX_JOBS_PER_RUN",
       "enabled": true,
-      "notes": "Altis Careers - BambooHR /careers/list + /careers/{id}/detail; CC hit ~10."
+      "notes": "Altis Careers - BambooHR /careers/list + /careers/{id}/detail; CC hit ~10. CI run 47537342170: 10 rows exported (HF 429 tolerated where shown). Enabled."
     },
     {
       "code": "anovasolutions_careers",
@@ -21594,7 +21594,7 @@
       "timeout": 45,
       "max_env": "ANOVASOLUTIONS_CAREERS_MAX_JOBS_PER_RUN",
       "enabled": true,
-      "notes": "Anovasolutions Careers - BambooHR /careers/list + /careers/{id}/detail; CC hit ~10."
+      "notes": "Anovasolutions Careers - BambooHR /careers/list + /careers/{id}/detail; CC hit ~10. CI run 47537359097: 10 rows exported (HF 429 tolerated where shown). Enabled."
     },
     {
       "code": "apfc_careers",
@@ -21603,7 +21603,7 @@
       "timeout": 45,
       "max_env": "APFC_CAREERS_MAX_JOBS_PER_RUN",
       "enabled": true,
-      "notes": "Apfc Careers - BambooHR /careers/list + /careers/{id}/detail; CC hit ~10."
+      "notes": "Apfc Careers - BambooHR /careers/list + /careers/{id}/detail; CC hit ~10. CI run 47537702262: 10 rows exported (HF 429 tolerated where shown). Enabled."
     },
     {
       "code": "atlasinsurancemalta_careers",
@@ -21612,7 +21612,7 @@
       "timeout": 45,
       "max_env": "ATLASINSURANCEMALTA_CAREERS_MAX_JOBS_PER_RUN",
       "enabled": true,
-      "notes": "Atlasinsurancemalta Careers - BambooHR /careers/list + /careers/{id}/detail; CC hit ~10."
+      "notes": "Atlasinsurancemalta Careers - BambooHR /careers/list + /careers/{id}/detail; CC hit ~10. CI run 47537719810: 10 rows exported (HF 429 tolerated where shown). Enabled."
     },
     {
       "code": "avadek_careers",
@@ -21621,7 +21621,7 @@
       "timeout": 45,
       "max_env": "AVADEK_CAREERS_MAX_JOBS_PER_RUN",
       "enabled": true,
-      "notes": "Avadek Careers - BambooHR /careers/list + /careers/{id}/detail; CC hit ~10."
+      "notes": "Avadek Careers - BambooHR /careers/list + /careers/{id}/detail; CC hit ~10. CI run 47537737636: 9 rows exported (HF 429 tolerated where shown). Enabled."
     },
     {
       "code": "avidbots_careers",
@@ -21630,7 +21630,7 @@
       "timeout": 45,
       "max_env": "AVIDBOTS_CAREERS_MAX_JOBS_PER_RUN",
       "enabled": true,
-      "notes": "Avidbots Careers - BambooHR /careers/list + /careers/{id}/detail; CC hit ~10."
+      "notes": "Avidbots Careers - BambooHR /careers/list + /careers/{id}/detail; CC hit ~10. CI run 47537754787: 10 rows exported (HF 429 tolerated where shown). Enabled."
     },
     {
       "code": "bakertillykdn_careers",
@@ -21639,7 +21639,7 @@
       "timeout": 45,
       "max_env": "BAKERTILLYKDN_CAREERS_MAX_JOBS_PER_RUN",
       "enabled": true,
-      "notes": "Bakertillykdn Careers - BambooHR /careers/list + /careers/{id}/detail; CC hit ~10."
+      "notes": "Bakertillykdn Careers - BambooHR /careers/list + /careers/{id}/detail; CC hit ~10. CI run 47537772810: 10 rows exported (HF 429 tolerated where shown). Enabled."
     },
     {
       "code": "baldwin_careers",
@@ -21648,7 +21648,7 @@
       "timeout": 45,
       "max_env": "BALDWIN_CAREERS_MAX_JOBS_PER_RUN",
       "enabled": true,
-      "notes": "Baldwin Careers - BambooHR /careers/list + /careers/{id}/detail; CC hit ~10."
+      "notes": "Baldwin Careers - BambooHR /careers/list + /careers/{id}/detail; CC hit ~10. CI run 47537788659: 10 rows exported (HF 429 tolerated where shown). Enabled."
     },
     {
       "code": "bluesparkenergy_careers",
@@ -21657,7 +21657,7 @@
       "timeout": 45,
       "max_env": "BLUESPARKENERGY_CAREERS_MAX_JOBS_PER_RUN",
       "enabled": true,
-      "notes": "Bluesparkenergy Careers - BambooHR /careers/list + /careers/{id}/detail; CC hit ~10."
+      "notes": "Bluesparkenergy Careers - BambooHR /careers/list + /careers/{id}/detail; CC hit ~10. CI run 47537805016: 10 rows exported (HF 429 tolerated where shown). Enabled."
     },
     {
       "code": "brantfordpoliceservice_careers",
@@ -21665,8 +21665,8 @@
       "script": "scripts/run_html_scraper.py",
       "timeout": 45,
       "max_env": "BRANTFORDPOLICESERVICE_CAREERS_MAX_JOBS_PER_RUN",
-      "enabled": true,
-      "notes": "Brantfordpoliceservice Careers - BambooHR /careers/list + /careers/{id}/detail; CC hit ~10."
+      "enabled": false,
+      "notes": "Brantfordpoliceservice Careers - BambooHR /careers/list + /careers/{id}/detail; CC hit ~10. Disabled 2026-12-05: CI run 47537821624 persisted 0 rows (empty/degraded board)."
     },
     {
       "code": "buildsummit_careers",
@@ -21675,7 +21675,7 @@
       "timeout": 45,
       "max_env": "BUILDSUMMIT_CAREERS_MAX_JOBS_PER_RUN",
       "enabled": true,
-      "notes": "Buildsummit Careers - BambooHR /careers/list + /careers/{id}/detail; CC hit ~10."
+      "notes": "Buildsummit Careers - BambooHR /careers/list + /careers/{id}/detail; CC hit ~10. CI run 47538461431: 10 rows exported (HF 429 tolerated where shown). Enabled."
     },
     {
       "code": "canadawestland_careers",
@@ -21684,7 +21684,7 @@
       "timeout": 45,
       "max_env": "CANADAWESTLAND_CAREERS_MAX_JOBS_PER_RUN",
       "enabled": true,
-      "notes": "Canadawestland Careers - BambooHR /careers/list + /careers/{id}/detail; CC hit ~10."
+      "notes": "Canadawestland Careers - BambooHR /careers/list + /careers/{id}/detail; CC hit ~10. CI run 47538480873: 10 rows exported (HF 429 tolerated where shown). Enabled."
     },
     {
       "code": "centralchurchnyc_careers",
@@ -21693,7 +21693,7 @@
       "timeout": 45,
       "max_env": "CENTRALCHURCHNYC_CAREERS_MAX_JOBS_PER_RUN",
       "enabled": true,
-      "notes": "Centralchurchnyc Careers - BambooHR /careers/list + /careers/{id}/detail; CC hit ~10."
+      "notes": "Centralchurchnyc Careers - BambooHR /careers/list + /careers/{id}/detail; CC hit ~10. CI run 47538503341: 10 rows exported (HF 429 tolerated where shown). Enabled."
     },
     {
       "code": "connellcontractors_careers",
@@ -21702,7 +21702,7 @@
       "timeout": 45,
       "max_env": "CONNELLCONTRACTORS_CAREERS_MAX_JOBS_PER_RUN",
       "enabled": true,
-      "notes": "Connellcontractors Careers - BambooHR /careers/list + /careers/{id}/detail; CC hit ~10."
+      "notes": "Connellcontractors Careers - BambooHR /careers/list + /careers/{id}/detail; CC hit ~10. CI run 47538524503: 10 rows exported (HF 429 tolerated where shown). Enabled."
     },
     {
       "code": "contfinco_careers",
@@ -21711,7 +21711,7 @@
       "timeout": 45,
       "max_env": "CONTFINCO_CAREERS_MAX_JOBS_PER_RUN",
       "enabled": true,
-      "notes": "Contfinco Careers - BambooHR /careers/list + /careers/{id}/detail; CC hit ~10."
+      "notes": "Contfinco Careers - BambooHR /careers/list + /careers/{id}/detail; CC hit ~10. CI run 47538547263: 10 rows exported (HF 429 tolerated where shown). Enabled."
     },
     {
       "code": "coollaw_careers",
@@ -21720,7 +21720,7 @@
       "timeout": 45,
       "max_env": "COOLLAW_CAREERS_MAX_JOBS_PER_RUN",
       "enabled": true,
-      "notes": "Coollaw Careers - BambooHR /careers/list + /careers/{id}/detail; CC hit ~10."
+      "notes": "Coollaw Careers - BambooHR /careers/list + /careers/{id}/detail; CC hit ~10. CI run 47538566417: 10 rows exported (HF 429 tolerated where shown). Enabled."
     },
     {
       "code": "cwafr_careers",
@@ -21729,7 +21729,7 @@
       "timeout": 45,
       "max_env": "CWAFR_CAREERS_MAX_JOBS_PER_RUN",
       "enabled": true,
-      "notes": "Cwafr Careers - BambooHR /careers/list + /careers/{id}/detail; CC hit ~10."
+      "notes": "Cwafr Careers - BambooHR /careers/list + /careers/{id}/detail; CC hit ~10. CI run 47538585111: 10 rows exported (HF 429 tolerated where shown). Enabled."
     },
     {
       "code": "dakwakada_careers",
@@ -21738,7 +21738,7 @@
       "timeout": 45,
       "max_env": "DAKWAKADA_CAREERS_MAX_JOBS_PER_RUN",
       "enabled": true,
-      "notes": "Dakwakada Careers - BambooHR /careers/list + /careers/{id}/detail; CC hit ~10."
+      "notes": "Dakwakada Careers - BambooHR /careers/list + /careers/{id}/detail; CC hit ~10. CI run 47538602788: 10 rows exported (HF 429 tolerated where shown). Enabled."
     },
     {
       "code": "danaid_careers",
@@ -21747,7 +21747,7 @@
       "timeout": 45,
       "max_env": "DANAID_CAREERS_MAX_JOBS_PER_RUN",
       "enabled": true,
-      "notes": "Danaid Careers - BambooHR /careers/list + /careers/{id}/detail; CC hit ~10."
+      "notes": "Danaid Careers - BambooHR /careers/list + /careers/{id}/detail; CC hit ~10. CI run 47538868903: 10 rows exported (HF 429 tolerated where shown). Enabled."
     },
     {
       "code": "delveaccount_careers",
@@ -21756,7 +21756,7 @@
       "timeout": 45,
       "max_env": "DELVEACCOUNT_CAREERS_MAX_JOBS_PER_RUN",
       "enabled": true,
-      "notes": "Delveaccount Careers - BambooHR /careers/list + /careers/{id}/detail; CC hit ~10."
+      "notes": "Delveaccount Careers - BambooHR /careers/list + /careers/{id}/detail; CC hit ~10. CI run 47538885707: 10 rows exported (HF 429 tolerated where shown). Enabled."
     },
     {
       "code": "denizen_careers",
@@ -21765,7 +21765,7 @@
       "timeout": 45,
       "max_env": "DENIZEN_CAREERS_MAX_JOBS_PER_RUN",
       "enabled": true,
-      "notes": "Denizen Careers - BambooHR /careers/list + /careers/{id}/detail; CC hit ~10."
+      "notes": "Denizen Careers - BambooHR /careers/list + /careers/{id}/detail; CC hit ~10. CI run 47538901721: 10 rows exported (HF 429 tolerated where shown). Enabled."
     },
     {
       "code": "denmar_careers",
@@ -21774,7 +21774,7 @@
       "timeout": 45,
       "max_env": "DENMAR_CAREERS_MAX_JOBS_PER_RUN",
       "enabled": true,
-      "notes": "Denmar Careers - BambooHR /careers/list + /careers/{id}/detail; CC hit ~10."
+      "notes": "Denmar Careers - BambooHR /careers/list + /careers/{id}/detail; CC hit ~10. CI run 47538918159: 10 rows exported (HF 429 tolerated where shown). Enabled."
     },
     {
       "code": "disability_careers",
@@ -21783,7 +21783,7 @@
       "timeout": 45,
       "max_env": "DISABILITY_CAREERS_MAX_JOBS_PER_RUN",
       "enabled": true,
-      "notes": "Disability Careers - BambooHR /careers/list + /careers/{id}/detail; CC hit ~10."
+      "notes": "Disability Careers - BambooHR /careers/list + /careers/{id}/detail; CC hit ~10. CI run 47538935497: 10 rows exported (HF 429 tolerated where shown). Enabled."
     },
     {
       "code": "dncfacilityservices_careers",
@@ -21792,7 +21792,7 @@
       "timeout": 45,
       "max_env": "DNCFACILITYSERVICES_CAREERS_MAX_JOBS_PER_RUN",
       "enabled": true,
-      "notes": "Dncfacilityservices Careers - BambooHR /careers/list + /careers/{id}/detail; CC hit ~10."
+      "notes": "Dncfacilityservices Careers - BambooHR /careers/list + /careers/{id}/detail; CC hit ~10. CI run 47538952375: 10 rows exported (HF 429 tolerated where shown). Enabled."
     },
     {
       "code": "doveschoolsoklahoma_careers",
@@ -21801,7 +21801,7 @@
       "timeout": 45,
       "max_env": "DOVESCHOOLSOKLAHOMA_CAREERS_MAX_JOBS_PER_RUN",
       "enabled": true,
-      "notes": "Doveschoolsoklahoma Careers - BambooHR /careers/list + /careers/{id}/detail; CC hit ~10."
+      "notes": "Doveschoolsoklahoma Careers - BambooHR /careers/list + /careers/{id}/detail; CC hit ~10. CI run 47538971278: 10 rows exported (HF 429 tolerated where shown). Enabled."
     },
     {
       "code": "eastwestcenter_careers",
@@ -21810,7 +21810,7 @@
       "timeout": 45,
       "max_env": "EASTWESTCENTER_CAREERS_MAX_JOBS_PER_RUN",
       "enabled": true,
-      "notes": "Eastwestcenter Careers - BambooHR /careers/list + /careers/{id}/detail; CC hit ~10."
+      "notes": "Eastwestcenter Careers - BambooHR /careers/list + /careers/{id}/detail; CC hit ~10. CI run 47538989254: 10 rows exported (HF 429 tolerated where shown). Enabled."
     },
     {
       "code": "edgeuno_careers",
@@ -21819,7 +21819,7 @@
       "timeout": 45,
       "max_env": "EDGEUNO_CAREERS_MAX_JOBS_PER_RUN",
       "enabled": true,
-      "notes": "Edgeuno Careers - BambooHR /careers/list + /careers/{id}/detail; CC hit ~10."
+      "notes": "Edgeuno Careers - BambooHR /careers/list + /careers/{id}/detail; CC hit ~10. CI run 47539247611: 10 rows exported (HF 429 tolerated where shown). Enabled."
     },
     {
       "code": "emeraldcloudlab_careers",
@@ -21828,7 +21828,7 @@
       "timeout": 45,
       "max_env": "EMERALDCLOUDLAB_CAREERS_MAX_JOBS_PER_RUN",
       "enabled": true,
-      "notes": "Emeraldcloudlab Careers - BambooHR /careers/list + /careers/{id}/detail; CC hit ~10."
+      "notes": "Emeraldcloudlab Careers - BambooHR /careers/list + /careers/{id}/detail; CC hit ~10. CI run 47539262904: 10 rows exported (HF 429 tolerated where shown). Enabled."
     },
     {
       "code": "emnacs_careers",
@@ -21837,7 +21837,7 @@
       "timeout": 45,
       "max_env": "EMNACS_CAREERS_MAX_JOBS_PER_RUN",
       "enabled": true,
-      "notes": "Emnacs Careers - BambooHR /careers/list + /careers/{id}/detail; CC hit ~10."
+      "notes": "Emnacs Careers - BambooHR /careers/list + /careers/{id}/detail; CC hit ~10. CI run 47539279020: 10 rows exported (HF 429 tolerated where shown). Enabled."
     },
     {
       "code": "evconstruction_careers",
@@ -21846,7 +21846,7 @@
       "timeout": 45,
       "max_env": "EVCONSTRUCTION_CAREERS_MAX_JOBS_PER_RUN",
       "enabled": true,
-      "notes": "Evconstruction Careers - BambooHR /careers/list + /careers/{id}/detail; CC hit ~10."
+      "notes": "Evconstruction Careers - BambooHR /careers/list + /careers/{id}/detail; CC hit ~10. CI run 47539296109: 10 rows exported (HF 429 tolerated where shown). Enabled."
     },
     {
       "code": "farrin_careers",
@@ -21855,7 +21855,7 @@
       "timeout": 45,
       "max_env": "FARRIN_CAREERS_MAX_JOBS_PER_RUN",
       "enabled": true,
-      "notes": "Farrin Careers - BambooHR /careers/list + /careers/{id}/detail; CC hit ~10."
+      "notes": "Farrin Careers - BambooHR /careers/list + /careers/{id}/detail; CC hit ~10. CI run 47539312552: 10 rows exported (HF 429 tolerated where shown). Enabled."
     },
     {
       "code": "fispan_careers",
@@ -21864,7 +21864,7 @@
       "timeout": 45,
       "max_env": "FISPAN_CAREERS_MAX_JOBS_PER_RUN",
       "enabled": true,
-      "notes": "Fispan Careers - BambooHR /careers/list + /careers/{id}/detail; CC hit ~10."
+      "notes": "Fispan Careers - BambooHR /careers/list + /careers/{id}/detail; CC hit ~10. CI run 47539329085: 10 rows exported (HF 429 tolerated where shown). Enabled."
     },
     {
       "code": "gardensofbabylon_careers",
@@ -21873,7 +21873,7 @@
       "timeout": 45,
       "max_env": "GARDENSOFBABYLON_CAREERS_MAX_JOBS_PER_RUN",
       "enabled": true,
-      "notes": "Gardensofbabylon Careers - BambooHR /careers/list + /careers/{id}/detail; CC hit ~10."
+      "notes": "Gardensofbabylon Careers - BambooHR /careers/list + /careers/{id}/detail; CC hit ~10. CI run 47539343885: 10 rows exported (HF 429 tolerated where shown). Enabled."
     },
     {
       "code": "globaltechmarkets_careers",
@@ -21882,7 +21882,7 @@
       "timeout": 45,
       "max_env": "GLOBALTECHMARKETS_CAREERS_MAX_JOBS_PER_RUN",
       "enabled": true,
-      "notes": "Globaltechmarkets Careers - BambooHR /careers/list + /careers/{id}/detail; CC hit ~10."
+      "notes": "Globaltechmarkets Careers - BambooHR /careers/list + /careers/{id}/detail; CC hit ~10. CI run 47539359118: 10 rows exported (HF 429 tolerated where shown). Enabled."
     },
     {
       "code": "glowacademy_careers",
@@ -21891,7 +21891,7 @@
       "timeout": 45,
       "max_env": "GLOWACADEMY_CAREERS_MAX_JOBS_PER_RUN",
       "enabled": true,
-      "notes": "Glowacademy Careers - BambooHR /careers/list + /careers/{id}/detail; CC hit ~10."
+      "notes": "Glowacademy Careers - BambooHR /careers/list + /careers/{id}/detail; CC hit ~10. CI run 47539729958: 10 rows exported (HF 429 tolerated where shown). Enabled."
     },
     {
       "code": "hcchospital_careers",
@@ -21900,7 +21900,7 @@
       "timeout": 45,
       "max_env": "HCCHOSPITAL_CAREERS_MAX_JOBS_PER_RUN",
       "enabled": true,
-      "notes": "Hcchospital Careers - BambooHR /careers/list + /careers/{id}/detail; CC hit ~10."
+      "notes": "Hcchospital Careers - BambooHR /careers/list + /careers/{id}/detail; CC hit ~10. CI run 47539747772: 10 rows exported (HF 429 tolerated where shown). Enabled."
     },
     {
       "code": "henrypeters_careers",
@@ -21909,7 +21909,7 @@
       "timeout": 45,
       "max_env": "HENRYPETERS_CAREERS_MAX_JOBS_PER_RUN",
       "enabled": true,
-      "notes": "Henrypeters Careers - BambooHR /careers/list + /careers/{id}/detail; CC hit ~10."
+      "notes": "Henrypeters Careers - BambooHR /careers/list + /careers/{id}/detail; CC hit ~10. CI run 47539766211: 10 rows exported (HF 429 tolerated where shown). Enabled."
     },
     {
       "code": "hipowerelectric_careers",
@@ -21918,7 +21918,7 @@
       "timeout": 45,
       "max_env": "HIPOWERELECTRIC_CAREERS_MAX_JOBS_PER_RUN",
       "enabled": true,
-      "notes": "Hipowerelectric Careers - BambooHR /careers/list + /careers/{id}/detail; CC hit ~10."
+      "notes": "Hipowerelectric Careers - BambooHR /careers/list + /careers/{id}/detail; CC hit ~10. CI run 47539783530: 10 rows exported (HF 429 tolerated where shown). Enabled."
     },
     {
       "code": "honeycombes_careers",
@@ -21927,7 +21927,7 @@
       "timeout": 45,
       "max_env": "HONEYCOMBES_CAREERS_MAX_JOBS_PER_RUN",
       "enabled": true,
-      "notes": "Honeycombes Careers - BambooHR /careers/list + /careers/{id}/detail; CC hit ~10."
+      "notes": "Honeycombes Careers - BambooHR /careers/list + /careers/{id}/detail; CC hit ~10. CI run 47539799860: 10 rows exported (HF 429 tolerated where shown). Enabled."
     },
     {
       "code": "ican_careers",
@@ -21936,7 +21936,7 @@
       "timeout": 45,
       "max_env": "ICAN_CAREERS_MAX_JOBS_PER_RUN",
       "enabled": true,
-      "notes": "Ican Careers - BambooHR /careers/list + /careers/{id}/detail; CC hit ~10."
+      "notes": "Ican Careers - BambooHR /careers/list + /careers/{id}/detail; CC hit ~10. CI run 47539817480: 10 rows exported (HF 429 tolerated where shown). Enabled."
     },
     {
       "code": "icmasiapacific_careers",
@@ -21945,7 +21945,7 @@
       "timeout": 45,
       "max_env": "ICMASIAPACIFIC_CAREERS_MAX_JOBS_PER_RUN",
       "enabled": true,
-      "notes": "Icmasiapacific Careers - BambooHR /careers/list + /careers/{id}/detail; CC hit ~10."
+      "notes": "Icmasiapacific Careers - BambooHR /careers/list + /careers/{id}/detail; CC hit ~10. CI run 47539834107: 10 rows exported (HF 429 tolerated where shown). Enabled."
     },
     {
       "code": "insiteenergy_careers",
@@ -21954,7 +21954,7 @@
       "timeout": 45,
       "max_env": "INSITEENERGY_CAREERS_MAX_JOBS_PER_RUN",
       "enabled": true,
-      "notes": "Insiteenergy Careers - BambooHR /careers/list + /careers/{id}/detail; CC hit ~10."
+      "notes": "Insiteenergy Careers - BambooHR /careers/list + /careers/{id}/detail; CC hit ~10. CI run 47539851675: 10 rows exported (HF 429 tolerated where shown). Enabled."
     },
     {
       "code": "insuco_careers",
@@ -21963,7 +21963,7 @@
       "timeout": 45,
       "max_env": "INSUCO_CAREERS_MAX_JOBS_PER_RUN",
       "enabled": true,
-      "notes": "Insuco Careers - BambooHR /careers/list + /careers/{id}/detail; CC hit ~10."
+      "notes": "Insuco Careers - BambooHR /careers/list + /careers/{id}/detail; CC hit ~10. CI run 47540180821: 10 rows exported (HF 429 tolerated where shown). Enabled."
     },
     {
       "code": "lakegregory_careers",
@@ -21972,7 +21972,7 @@
       "timeout": 45,
       "max_env": "LAKEGREGORY_CAREERS_MAX_JOBS_PER_RUN",
       "enabled": true,
-      "notes": "Lakegregory Careers - BambooHR /careers/list + /careers/{id}/detail; CC hit ~10."
+      "notes": "Lakegregory Careers - BambooHR /careers/list + /careers/{id}/detail; CC hit ~10. CI run 47540197876: 10 rows exported (HF 429 tolerated where shown). Enabled."
     },
     {
       "code": "lampire_careers",
@@ -21981,7 +21981,7 @@
       "timeout": 45,
       "max_env": "LAMPIRE_CAREERS_MAX_JOBS_PER_RUN",
       "enabled": true,
-      "notes": "Lampire Careers - BambooHR /careers/list + /careers/{id}/detail; CC hit ~10."
+      "notes": "Lampire Careers - BambooHR /careers/list + /careers/{id}/detail; CC hit ~10. CI run 47540214732: 10 rows exported (HF 429 tolerated where shown). Enabled."
     },
     {
       "code": "lvbhh_careers",
@@ -21990,7 +21990,7 @@
       "timeout": 45,
       "max_env": "LVBHH_CAREERS_MAX_JOBS_PER_RUN",
       "enabled": true,
-      "notes": "Lvbhh Careers - BambooHR /careers/list + /careers/{id}/detail; CC hit ~10."
+      "notes": "Lvbhh Careers - BambooHR /careers/list + /careers/{id}/detail; CC hit ~10. CI run 47540232167: 10 rows exported (HF 429 tolerated where shown). Enabled."
     },
     {
       "code": "mallol_careers",
@@ -21999,7 +21999,7 @@
       "timeout": 45,
       "max_env": "MALLOL_CAREERS_MAX_JOBS_PER_RUN",
       "enabled": true,
-      "notes": "Mallol Careers - BambooHR /careers/list + /careers/{id}/detail; CC hit ~10."
+      "notes": "Mallol Careers - BambooHR /careers/list + /careers/{id}/detail; CC hit ~10. CI run 47540249874: 10 rows exported (HF 429 tolerated where shown). Enabled."
     },
     {
       "code": "matosbuilders_careers",
@@ -22008,7 +22008,7 @@
       "timeout": 45,
       "max_env": "MATOSBUILDERS_CAREERS_MAX_JOBS_PER_RUN",
       "enabled": true,
-      "notes": "Matosbuilders Careers - BambooHR /careers/list + /careers/{id}/detail; CC hit ~10."
+      "notes": "Matosbuilders Careers - BambooHR /careers/list + /careers/{id}/detail; CC hit ~10. CI run 47540266246: 10 rows exported (HF 429 tolerated where shown). Enabled."
     },
     {
       "code": "mccallumrock_careers",
@@ -22017,7 +22017,7 @@
       "timeout": 45,
       "max_env": "MCCALLUMROCK_CAREERS_MAX_JOBS_PER_RUN",
       "enabled": true,
-      "notes": "Mccallumrock Careers - BambooHR /careers/list + /careers/{id}/detail; CC hit ~10."
+      "notes": "Mccallumrock Careers - BambooHR /careers/list + /careers/{id}/detail; CC hit ~10. CI run 47540283579: 10 rows exported (HF 429 tolerated where shown). Enabled."
     },
     {
       "code": "mna_careers",
@@ -22026,7 +22026,7 @@
       "timeout": 45,
       "max_env": "MNA_CAREERS_MAX_JOBS_PER_RUN",
       "enabled": true,
-      "notes": "Mna Careers - BambooHR /careers/list + /careers/{id}/detail; CC hit ~10."
+      "notes": "Mna Careers - BambooHR /careers/list + /careers/{id}/detail; CC hit ~10. CI run 47540301293: 10 rows exported (HF 429 tolerated where shown). Enabled."
     },
     {
       "code": "msfsa_careers",
@@ -22035,7 +22035,7 @@
       "timeout": 45,
       "max_env": "MSFSA_CAREERS_MAX_JOBS_PER_RUN",
       "enabled": true,
-      "notes": "Msfsa Careers - BambooHR /careers/list + /careers/{id}/detail; CC hit ~10."
+      "notes": "Msfsa Careers - BambooHR /careers/list + /careers/{id}/detail; CC hit ~10. CI run 47540586912: 10 rows exported (HF 429 tolerated where shown). Enabled."
     },
     {
       "code": "ncjw_careers",
@@ -22044,7 +22044,7 @@
       "timeout": 45,
       "max_env": "NCJW_CAREERS_MAX_JOBS_PER_RUN",
       "enabled": true,
-      "notes": "Ncjw Careers - BambooHR /careers/list + /careers/{id}/detail; CC hit ~10."
+      "notes": "Ncjw Careers - BambooHR /careers/list + /careers/{id}/detail; CC hit ~10. CI run 47540603193: 10 rows exported (HF 429 tolerated where shown). Enabled."
     },
     {
       "code": "parksbuilding_careers",
@@ -22053,7 +22053,7 @@
       "timeout": 45,
       "max_env": "PARKSBUILDING_CAREERS_MAX_JOBS_PER_RUN",
       "enabled": true,
-      "notes": "Parksbuilding Careers - BambooHR /careers/list + /careers/{id}/detail; CC hit ~10."
+      "notes": "Parksbuilding Careers - BambooHR /careers/list + /careers/{id}/detail; CC hit ~10. CI run 47540619254: 10 rows exported (HF 429 tolerated where shown). Enabled."
     },
     {
       "code": "partnersforruralimpact_careers",
@@ -22062,7 +22062,7 @@
       "timeout": 45,
       "max_env": "PARTNERSFORRURALIMPACT_CAREERS_MAX_JOBS_PER_RUN",
       "enabled": true,
-      "notes": "Partnersforruralimpact Careers - BambooHR /careers/list + /careers/{id}/detail; CC hit ~10."
+      "notes": "Partnersforruralimpact Careers - BambooHR /careers/list + /careers/{id}/detail; CC hit ~10. CI run 47540636619: 10 rows exported (HF 429 tolerated where shown). Enabled."
     },
     {
       "code": "parvco_careers",
@@ -22071,7 +22071,7 @@
       "timeout": 45,
       "max_env": "PARVCO_CAREERS_MAX_JOBS_PER_RUN",
       "enabled": true,
-      "notes": "Parvco Careers - BambooHR /careers/list + /careers/{id}/detail; CC hit ~10."
+      "notes": "Parvco Careers - BambooHR /careers/list + /careers/{id}/detail; CC hit ~10. CI run 47540653953: 10 rows exported (HF 429 tolerated where shown). Enabled."
     },
     {
       "code": "piletilevi_careers",
@@ -22080,7 +22080,7 @@
       "timeout": 45,
       "max_env": "PILETILEVI_CAREERS_MAX_JOBS_PER_RUN",
       "enabled": true,
-      "notes": "Piletilevi Careers - BambooHR /careers/list + /careers/{id}/detail; CC hit ~10."
+      "notes": "Piletilevi Careers - BambooHR /careers/list + /careers/{id}/detail; CC hit ~10. CI run 47540671741: 10 rows exported (HF 429 tolerated where shown). Enabled."
     },
     {
       "code": "platform45_careers",
@@ -22089,7 +22089,7 @@
       "timeout": 45,
       "max_env": "PLATFORM45_CAREERS_MAX_JOBS_PER_RUN",
       "enabled": true,
-      "notes": "Platform45 Careers - BambooHR /careers/list + /careers/{id}/detail; CC hit ~10."
+      "notes": "Platform45 Careers - BambooHR /careers/list + /careers/{id}/detail; CC hit ~10. CI run 47540690292: 10 rows exported (HF 429 tolerated where shown). Enabled."
     },
     {
       "code": "pptsinc_careers",
@@ -22098,7 +22098,7 @@
       "timeout": 45,
       "max_env": "PPTSINC_CAREERS_MAX_JOBS_PER_RUN",
       "enabled": true,
-      "notes": "Pptsinc Careers - BambooHR /careers/list + /careers/{id}/detail; CC hit ~10."
+      "notes": "Pptsinc Careers - BambooHR /careers/list + /careers/{id}/detail; CC hit ~10. CI run 47540709644: 10 rows exported (HF 429 tolerated where shown). Enabled."
     },
     {
       "code": "projectfind_careers",
@@ -22107,7 +22107,7 @@
       "timeout": 45,
       "max_env": "PROJECTFIND_CAREERS_MAX_JOBS_PER_RUN",
       "enabled": true,
-      "notes": "Projectfind Careers - BambooHR /careers/list + /careers/{id}/detail; CC hit ~10."
+      "notes": "Projectfind Careers - BambooHR /careers/list + /careers/{id}/detail; CC hit ~10. CI run 47540992613: 10 rows exported (HF 429 tolerated where shown). Enabled."
     },
     {
       "code": "proslide_careers",
@@ -22116,7 +22116,7 @@
       "timeout": 45,
       "max_env": "PROSLIDE_CAREERS_MAX_JOBS_PER_RUN",
       "enabled": true,
-      "notes": "Proslide Careers - BambooHR /careers/list + /careers/{id}/detail; CC hit ~10."
+      "notes": "Proslide Careers - BambooHR /careers/list + /careers/{id}/detail; CC hit ~10. CI run 47541010802: 10 rows exported (HF 429 tolerated where shown). Enabled."
     },
     {
       "code": "ravenadvisory_careers",
@@ -22125,7 +22125,7 @@
       "timeout": 45,
       "max_env": "RAVENADVISORY_CAREERS_MAX_JOBS_PER_RUN",
       "enabled": true,
-      "notes": "Ravenadvisory Careers - BambooHR /careers/list + /careers/{id}/detail; CC hit ~10."
+      "notes": "Ravenadvisory Careers - BambooHR /careers/list + /careers/{id}/detail; CC hit ~10. CI run 47541029234: 10 rows exported (HF 429 tolerated where shown). Enabled."
     },
     {
       "code": "rovd_careers",
@@ -22134,7 +22134,7 @@
       "timeout": 45,
       "max_env": "ROVD_CAREERS_MAX_JOBS_PER_RUN",
       "enabled": true,
-      "notes": "Rovd Careers - BambooHR /careers/list + /careers/{id}/detail; CC hit ~10."
+      "notes": "Rovd Careers - BambooHR /careers/list + /careers/{id}/detail; CC hit ~10. CI run 47541047694: 10 rows exported (HF 429 tolerated where shown). Enabled."
     },
     {
       "code": "saferidehealth_careers",
@@ -22143,7 +22143,7 @@
       "timeout": 45,
       "max_env": "SAFERIDEHEALTH_CAREERS_MAX_JOBS_PER_RUN",
       "enabled": true,
-      "notes": "Saferidehealth Careers - BambooHR /careers/list + /careers/{id}/detail; CC hit ~10."
+      "notes": "Saferidehealth Careers - BambooHR /careers/list + /careers/{id}/detail; CC hit ~10. CI run 47541066887: 10 rows exported (HF 429 tolerated where shown). Enabled."
     },
     {
       "code": "spineart_careers",
@@ -22152,7 +22152,7 @@
       "timeout": 45,
       "max_env": "SPINEART_CAREERS_MAX_JOBS_PER_RUN",
       "enabled": true,
-      "notes": "Spineart Careers - BambooHR /careers/list + /careers/{id}/detail; CC hit ~10."
+      "notes": "Spineart Careers - BambooHR /careers/list + /careers/{id}/detail; CC hit ~10. CI run 47541085539: 10 rows exported (HF 429 tolerated where shown). Enabled."
     },
     {
       "code": "tantalussystems_careers",
@@ -22161,7 +22161,7 @@
       "timeout": 45,
       "max_env": "TANTALUSSYSTEMS_CAREERS_MAX_JOBS_PER_RUN",
       "enabled": true,
-      "notes": "Tantalussystems Careers - BambooHR /careers/list + /careers/{id}/detail; CC hit ~10."
+      "notes": "Tantalussystems Careers - BambooHR /careers/list + /careers/{id}/detail; CC hit ~10. CI run 47541104639: 10 rows exported (HF 429 tolerated where shown). Enabled."
     },
     {
       "code": "triotech_careers",
@@ -22170,7 +22170,7 @@
       "timeout": 45,
       "max_env": "TRIOTECH_CAREERS_MAX_JOBS_PER_RUN",
       "enabled": true,
-      "notes": "Triotech Careers - BambooHR /careers/list + /careers/{id}/detail; CC hit ~10."
+      "notes": "Triotech Careers - BambooHR /careers/list + /careers/{id}/detail; CC hit ~10. CI run 47541123053: 10 rows exported (HF 429 tolerated where shown). Enabled."
     },
     {
       "code": "twoeightdrilling_careers",
@@ -22179,7 +22179,7 @@
       "timeout": 45,
       "max_env": "TWOEIGHTDRILLING_CAREERS_MAX_JOBS_PER_RUN",
       "enabled": true,
-      "notes": "Twoeightdrilling Careers - BambooHR /careers/list + /careers/{id}/detail; CC hit ~10."
+      "notes": "Twoeightdrilling Careers - BambooHR /careers/list + /careers/{id}/detail; CC hit ~10. CI run 47541395813: 10 rows exported (HF 429 tolerated where shown). Enabled."
     },
     {
       "code": "vendasta_careers",
@@ -22188,7 +22188,7 @@
       "timeout": 45,
       "max_env": "VENDASTA_CAREERS_MAX_JOBS_PER_RUN",
       "enabled": true,
-      "notes": "Vendasta Careers - BambooHR /careers/list + /careers/{id}/detail; CC hit ~10."
+      "notes": "Vendasta Careers - BambooHR /careers/list + /careers/{id}/detail; CC hit ~10. CI run 47541416748: 10 rows exported (HF 429 tolerated where shown). Enabled."
     },
     {
       "code": "waltersgroup_careers",
@@ -22197,7 +22197,7 @@
       "timeout": 45,
       "max_env": "WALTERSGROUP_CAREERS_MAX_JOBS_PER_RUN",
       "enabled": true,
-      "notes": "Waltersgroup Careers - BambooHR /careers/list + /careers/{id}/detail; CC hit ~10."
+      "notes": "Waltersgroup Careers - BambooHR /careers/list + /careers/{id}/detail; CC hit ~10. CI run 47541438552: 10 rows exported (HF 429 tolerated where shown). Enabled."
     },
     {
       "code": "whitecapsfc_careers",
@@ -22206,7 +22206,7 @@
       "timeout": 45,
       "max_env": "WHITECAPSFC_CAREERS_MAX_JOBS_PER_RUN",
       "enabled": true,
-      "notes": "Whitecapsfc Careers - BambooHR /careers/list + /careers/{id}/detail; CC hit ~10."
+      "notes": "Whitecapsfc Careers - BambooHR /careers/list + /careers/{id}/detail; CC hit ~10. CI run 47541460050: 10 rows exported (HF 429 tolerated where shown). Enabled."
     },
     {
       "code": "whitewaterwest_careers",
@@ -22214,8 +22214,8 @@
       "script": "scripts/run_html_scraper.py",
       "timeout": 45,
       "max_env": "WHITEWATERWEST_CAREERS_MAX_JOBS_PER_RUN",
-      "enabled": true,
-      "notes": "Whitewaterwest Careers - BambooHR /careers/list + /careers/{id}/detail; CC hit ~10."
+      "enabled": false,
+      "notes": "Whitewaterwest Careers - BambooHR /careers/list + /careers/{id}/detail; CC hit ~10. Disabled 2026-12-05: CI run 47541489583 persisted 0 rows (empty/degraded board)."
     },
     {
       "code": "wjgroundwater_careers",
@@ -22223,8 +22223,8 @@
       "script": "scripts/run_html_scraper.py",
       "timeout": 45,
       "max_env": "WJGROUNDWATER_CAREERS_MAX_JOBS_PER_RUN",
-      "enabled": true,
-      "notes": "Wjgroundwater Careers - BambooHR /careers/list + /careers/{id}/detail; CC hit ~10."
+      "enabled": false,
+      "notes": "Wjgroundwater Careers - BambooHR /careers/list + /careers/{id}/detail; CC hit ~10. Disabled 2026-12-05: CI run 47541510446 persisted 0 rows (empty/degraded board)."
     },
     {
       "code": "zenus_careers",
@@ -22233,7 +22233,7 @@
       "timeout": 45,
       "max_env": "ZENUS_CAREERS_MAX_JOBS_PER_RUN",
       "enabled": true,
-      "notes": "Zenus Careers - BambooHR /careers/list + /careers/{id}/detail; CC hit ~10."
+      "notes": "Zenus Careers - BambooHR /careers/list + /careers/{id}/detail; CC hit ~10. CI run 47541530259: 10 rows exported (HF 429 tolerated where shown). Enabled."
     }
   ]
 }
