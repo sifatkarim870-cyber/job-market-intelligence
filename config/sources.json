@@ -22234,6 +22234,1086 @@
       "max_env": "ZENUS_CAREERS_MAX_JOBS_PER_RUN",
       "enabled": true,
       "notes": "Zenus Careers - BambooHR /careers/list + /careers/{id}/detail; CC hit ~10. CI run 47541530259: 10 rows exported (HF 429 tolerated where shown). Enabled."
+    },
+    {
+      "code": "rottler_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 45,
+      "max_env": "ROTTLER_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "Rottler Careers - Personio XML feed (https://rottler.jobs.personio.de/xml?language=de) parsed via listing_json_xml; CC hit ~206."
+    },
+    {
+      "code": "bauer_elektroanlagen_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 45,
+      "max_env": "BAUER_ELEKTROANLAGEN_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "Bauer Elektroanlagen Careers - Personio XML feed (https://bauer-elektroanlagen.jobs.personio.de/xml?language=de) parsed via listing_json_xml; CC hit ~175."
+    },
+    {
+      "code": "homeserve_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 45,
+      "max_env": "HOMESERVE_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "Homeserve Careers - Personio XML feed (https://homeserve.jobs.personio.de/xml?language=de) parsed via listing_json_xml; CC hit ~165."
+    },
+    {
+      "code": "pmx_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 45,
+      "max_env": "PMX_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "Pmx Careers - Personio XML feed (https://pmx.jobs.personio.de/xml?language=de) parsed via listing_json_xml; CC hit ~126."
+    },
+    {
+      "code": "cafedelsol_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 45,
+      "max_env": "CAFEDELSOL_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "Cafedelsol Careers - Personio XML feed (https://cafedelsol.jobs.personio.de/xml?language=de) parsed via listing_json_xml; CC hit ~115."
+    },
+    {
+      "code": "friedrich_zufall_gmbh_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 45,
+      "max_env": "FRIEDRICH_ZUFALL_GMBH_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "Friedrich Zufall Gmbh Careers - Personio XML feed (https://friedrich-zufall-gmbh.jobs.personio.de/xml?language=de) parsed via listing_json_xml; CC hit ~81."
+    },
+    {
+      "code": "kitarino_service_gmbh_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 45,
+      "max_env": "KITARINO_SERVICE_GMBH_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "Kitarino Service Gmbh Careers - Personio XML feed (https://kitarino-service-gmbh.jobs.personio.de/xml?language=de) parsed via listing_json_xml; CC hit ~64."
+    },
+    {
+      "code": "bergmanclinics_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 45,
+      "max_env": "BERGMANCLINICS_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "Bergmanclinics Careers - Personio XML feed (https://bergmanclinics.jobs.personio.de/xml?language=de) parsed via listing_json_xml; CC hit ~62."
+    },
+    {
+      "code": "pepco_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 45,
+      "max_env": "PEPCO_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "Pepco Careers - Personio XML feed (https://pepco.jobs.personio.de/xml?language=de) parsed via listing_json_xml; CC hit ~62."
+    },
+    {
+      "code": "mtr_rechtsanwaltsgesellschaft_mbh_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 45,
+      "max_env": "MTR_RECHTSANWALTSGESELLSCHAFT_MBH_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "Mtr Rechtsanwaltsgesellschaft Mbh Careers - Personio XML feed (https://mtr-rechtsanwaltsgesellschaft-mbh.jobs.personio.de/xml?language=de) parsed via listing_json_xml; CC hit ~58."
+    },
+    {
+      "code": "medermis_clinics_gmbh_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 45,
+      "max_env": "MEDERMIS_CLINICS_GMBH_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "Medermis Clinics Gmbh Careers - Personio XML feed (https://medermis-clinics-gmbh.jobs.personio.de/xml?language=de) parsed via listing_json_xml; CC hit ~55."
+    },
+    {
+      "code": "palabra_praxisgruppe_gmbh_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 45,
+      "max_env": "PALABRA_PRAXISGRUPPE_GMBH_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "Palabra Praxisgruppe Gmbh Careers - Personio XML feed (https://palabra-praxisgruppe-gmbh.jobs.personio.de/xml?language=de) parsed via listing_json_xml; CC hit ~48."
+    },
+    {
+      "code": "canal_control_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 45,
+      "max_env": "CANAL_CONTROL_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "Canal Control Careers - Personio XML feed (https://canal-control.jobs.personio.de/xml?language=de) parsed via listing_json_xml; CC hit ~46."
+    },
+    {
+      "code": "fkr_gruppe_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 45,
+      "max_env": "FKR_GRUPPE_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "Fkr Gruppe Careers - Personio XML feed (https://fkr-gruppe.jobs.personio.de/xml?language=de) parsed via listing_json_xml; CC hit ~46."
+    },
+    {
+      "code": "goerg_partnerschaft_von_rechtsanwaelten_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 45,
+      "max_env": "GOERG_PARTNERSCHAFT_VON_RECHTSANWAELTEN_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "Goerg Partnerschaft Von Rechtsanwaelten Careers - Personio XML feed (https://goerg-partnerschaft-von-rechtsanwaelten.jobs.personio.de/xml?language=de) parsed via listing_json_xml; CC hit ~43."
+    },
+    {
+      "code": "rosengarten_gmbh_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 45,
+      "max_env": "ROSENGARTEN_GMBH_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "Rosengarten Gmbh Careers - Personio XML feed (https://rosengarten-gmbh.jobs.personio.de/xml?language=de) parsed via listing_json_xml; CC hit ~39."
+    },
+    {
+      "code": "fieldfisher_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 45,
+      "max_env": "FIELDFISHER_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "Fieldfisher Careers - Personio XML feed (https://fieldfisher.jobs.personio.de/xml?language=de) parsed via listing_json_xml; CC hit ~38."
+    },
+    {
+      "code": "consileon_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 45,
+      "max_env": "CONSILEON_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "Consileon Careers - Personio XML feed (https://consileon.jobs.personio.de/xml?language=de) parsed via listing_json_xml; CC hit ~37."
+    },
+    {
+      "code": "academediaeducation_gmbh_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 45,
+      "max_env": "ACADEMEDIAEDUCATION_GMBH_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "Academediaeducation Gmbh Careers - Personio XML feed (https://academediaeducation-gmbh.jobs.personio.de/xml?language=de) parsed via listing_json_xml; CC hit ~35."
+    },
+    {
+      "code": "magirus_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 45,
+      "max_env": "MAGIRUS_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "Magirus Careers - Personio XML feed (https://magirus.jobs.personio.de/xml?language=de) parsed via listing_json_xml; CC hit ~35."
+    },
+    {
+      "code": "avat_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 45,
+      "max_env": "AVAT_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "Avat Careers - Personio XML feed (https://avat.jobs.personio.de/xml?language=de) parsed via listing_json_xml; CC hit ~34."
+    },
+    {
+      "code": "hass_hatje_gmbh_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 45,
+      "max_env": "HASS_HATJE_GMBH_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "Hass Hatje Gmbh Careers - Personio XML feed (https://hass-hatje-gmbh.jobs.personio.de/xml?language=de) parsed via listing_json_xml; CC hit ~33."
+    },
+    {
+      "code": "manthey_racing_gmbh_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 45,
+      "max_env": "MANTHEY_RACING_GMBH_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "Manthey Racing Gmbh Careers - Personio XML feed (https://manthey-racing-gmbh.jobs.personio.de/xml?language=de) parsed via listing_json_xml; CC hit ~33."
+    },
+    {
+      "code": "blackwave_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 45,
+      "max_env": "BLACKWAVE_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "Blackwave Careers - Personio XML feed (https://blackwave.jobs.personio.de/xml?language=de) parsed via listing_json_xml; CC hit ~32."
+    },
+    {
+      "code": "mai_group_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 45,
+      "max_env": "MAI_GROUP_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "Mai Group Careers - Personio XML feed (https://mai-group.jobs.personio.de/xml?language=de) parsed via listing_json_xml; CC hit ~32."
+    },
+    {
+      "code": "getec_holding_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 45,
+      "max_env": "GETEC_HOLDING_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "Getec Holding Careers - Personio XML feed (https://getec-holding.jobs.personio.de/xml?language=de) parsed via listing_json_xml; CC hit ~31."
+    },
+    {
+      "code": "kremer_naturtalente_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 45,
+      "max_env": "KREMER_NATURTALENTE_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "Kremer Naturtalente Careers - Personio XML feed (https://kremer-naturtalente.jobs.personio.de/xml?language=de) parsed via listing_json_xml; CC hit ~30."
+    },
+    {
+      "code": "lebenshilfe_landshut_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 45,
+      "max_env": "LEBENSHILFE_LANDSHUT_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "Lebenshilfe Landshut Careers - Personio XML feed (https://lebenshilfe-landshut.jobs.personio.de/xml?language=de) parsed via listing_json_xml; CC hit ~30."
+    },
+    {
+      "code": "prime_time_fitness_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 45,
+      "max_env": "PRIME_TIME_FITNESS_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "Prime Time Fitness Careers - Personio XML feed (https://prime-time-fitness.jobs.personio.de/xml?language=de) parsed via listing_json_xml; CC hit ~30."
+    },
+    {
+      "code": "businessangels_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 45,
+      "max_env": "BUSINESSANGELS_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "Businessangels Careers - Personio XML feed (https://businessangels.jobs.personio.de/xml?language=de) parsed via listing_json_xml; CC hit ~28."
+    },
+    {
+      "code": "allane_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 45,
+      "max_env": "ALLANE_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "Allane Careers - Personio XML feed (https://allane.jobs.personio.de/xml?language=de) parsed via listing_json_xml; CC hit ~27."
+    },
+    {
+      "code": "augprien_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 45,
+      "max_env": "AUGPRIEN_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "Augprien Careers - Personio XML feed (https://augprien.jobs.personio.de/xml?language=de) parsed via listing_json_xml; CC hit ~27."
+    },
+    {
+      "code": "forum_berufsbildung_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 45,
+      "max_env": "FORUM_BERUFSBILDUNG_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "Forum Berufsbildung Careers - Personio XML feed (https://forum-berufsbildung.jobs.personio.de/xml?language=de) parsed via listing_json_xml; CC hit ~27."
+    },
+    {
+      "code": "reverion_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 45,
+      "max_env": "REVERION_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "Reverion Careers - Personio XML feed (https://reverion.jobs.personio.de/xml?language=de) parsed via listing_json_xml; CC hit ~27."
+    },
+    {
+      "code": "europ_assistance_services_gmbh_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 45,
+      "max_env": "EUROP_ASSISTANCE_SERVICES_GMBH_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "Europ Assistance Services Gmbh Careers - Personio XML feed (https://europ-assistance-services-gmbh.jobs.personio.de/xml?language=de) parsed via listing_json_xml; CC hit ~26."
+    },
+    {
+      "code": "planet_biogastechnik_gmbh_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 45,
+      "max_env": "PLANET_BIOGASTECHNIK_GMBH_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "Planet Biogastechnik Gmbh Careers - Personio XML feed (https://planet-biogastechnik-gmbh.jobs.personio.de/xml?language=de) parsed via listing_json_xml; CC hit ~26."
+    },
+    {
+      "code": "abf_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 45,
+      "max_env": "ABF_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "Abf Careers - Personio XML feed (https://abf.jobs.personio.de/xml?language=de) parsed via listing_json_xml; CC hit ~25."
+    },
+    {
+      "code": "arqis_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 45,
+      "max_env": "ARQIS_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "Arqis Careers - Personio XML feed (https://arqis.jobs.personio.de/xml?language=de) parsed via listing_json_xml; CC hit ~25."
+    },
+    {
+      "code": "berlinhaus_verwaltung_gmbh_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 45,
+      "max_env": "BERLINHAUS_VERWALTUNG_GMBH_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "Berlinhaus Verwaltung Gmbh Careers - Personio XML feed (https://berlinhaus-verwaltung-gmbh.jobs.personio.de/xml?language=de) parsed via listing_json_xml; CC hit ~25."
+    },
+    {
+      "code": "mediengruppe_bayern_gmbh_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 45,
+      "max_env": "MEDIENGRUPPE_BAYERN_GMBH_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "Mediengruppe Bayern Gmbh Careers - Personio XML feed (https://mediengruppe-bayern-gmbh.jobs.personio.de/xml?language=de) parsed via listing_json_xml; CC hit ~25."
+    },
+    {
+      "code": "pco_online_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 45,
+      "max_env": "PCO_ONLINE_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "Pco Online Careers - Personio XML feed (https://pco-online.jobs.personio.de/xml?language=de) parsed via listing_json_xml; CC hit ~25."
+    },
+    {
+      "code": "alexander_thamm_gmbh_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 45,
+      "max_env": "ALEXANDER_THAMM_GMBH_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "Alexander Thamm Gmbh Careers - Personio XML feed (https://alexander-thamm-gmbh.jobs.personio.de/xml?language=de) parsed via listing_json_xml; CC hit ~24."
+    },
+    {
+      "code": "center_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 45,
+      "max_env": "CENTER_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "Center Careers - Personio XML feed (https://center.jobs.personio.de/xml?language=de) parsed via listing_json_xml; CC hit ~24."
+    },
+    {
+      "code": "driving_sales_group_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 45,
+      "max_env": "DRIVING_SALES_GROUP_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "Driving Sales Group Careers - Personio XML feed (https://driving-sales-group.jobs.personio.de/xml?language=de) parsed via listing_json_xml; CC hit ~24."
+    },
+    {
+      "code": "lehleiter_ag_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 45,
+      "max_env": "LEHLEITER_AG_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "Lehleiter Ag Careers - Personio XML feed (https://lehleiter-ag.jobs.personio.de/xml?language=de) parsed via listing_json_xml; CC hit ~24."
+    },
+    {
+      "code": "autohaus_kahle_gmbh_co_kg_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 45,
+      "max_env": "AUTOHAUS_KAHLE_GMBH_CO_KG_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "Autohaus Kahle Gmbh Co Kg Careers - Personio XML feed (https://autohaus-kahle-gmbh-co-kg.jobs.personio.de/xml?language=de) parsed via listing_json_xml; CC hit ~23."
+    },
+    {
+      "code": "gbc_gruppe_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 45,
+      "max_env": "GBC_GRUPPE_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "Gbc Gruppe Careers - Personio XML feed (https://gbc-gruppe.jobs.personio.de/xml?language=de) parsed via listing_json_xml; CC hit ~23."
+    },
+    {
+      "code": "labor_ls_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 45,
+      "max_env": "LABOR_LS_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "Labor Ls Careers - Personio XML feed (https://labor-ls.jobs.personio.de/xml?language=de) parsed via listing_json_xml; CC hit ~23."
+    },
+    {
+      "code": "1qhealth_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 45,
+      "max_env": "SRC_1QHEALTH_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "1qhealth Careers - Personio XML feed (https://1qhealth.jobs.personio.de/xml?language=de) parsed via listing_json_xml; CC hit ~22."
+    },
+    {
+      "code": "hagos_eg_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 45,
+      "max_env": "HAGOS_EG_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "Hagos Eg Careers - Personio XML feed (https://hagos-eg.jobs.personio.de/xml?language=de) parsed via listing_json_xml; CC hit ~22."
+    },
+    {
+      "code": "liveeo_gmbh_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 45,
+      "max_env": "LIVEEO_GMBH_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "Liveeo Gmbh Careers - Personio XML feed (https://liveeo-gmbh.jobs.personio.de/xml?language=de) parsed via listing_json_xml; CC hit ~22."
+    },
+    {
+      "code": "primedus_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 45,
+      "max_env": "PRIMEDUS_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "Primedus Careers - Personio XML feed (https://primedus.jobs.personio.de/xml?language=de) parsed via listing_json_xml; CC hit ~22."
+    },
+    {
+      "code": "primestar_hospitality_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 45,
+      "max_env": "PRIMESTAR_HOSPITALITY_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "Primestar Hospitality Careers - Personio XML feed (https://primestar-hospitality.jobs.personio.de/xml?language=de) parsed via listing_json_xml; CC hit ~22."
+    },
+    {
+      "code": "bewunder_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 45,
+      "max_env": "BEWUNDER_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "Bewunder Careers - Personio XML feed (https://bewunder.jobs.personio.de/xml?language=de) parsed via listing_json_xml; CC hit ~21."
+    },
+    {
+      "code": "gocomo_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 45,
+      "max_env": "GOCOMO_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "Gocomo Careers - Personio XML feed (https://gocomo.jobs.personio.de/xml?language=de) parsed via listing_json_xml; CC hit ~21."
+    },
+    {
+      "code": "heinz_lackmann_gmbh_co_kg_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 45,
+      "max_env": "HEINZ_LACKMANN_GMBH_CO_KG_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "Heinz Lackmann Gmbh Co Kg Careers - Personio XML feed (https://heinz-lackmann-gmbh-co-kg.jobs.personio.de/xml?language=de) parsed via listing_json_xml; CC hit ~21."
+    },
+    {
+      "code": "zg_zentrum_gesundheit_gmbh_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 45,
+      "max_env": "ZG_ZENTRUM_GESUNDHEIT_GMBH_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "Zg Zentrum Gesundheit Gmbh Careers - Personio XML feed (https://zg-zentrum-gesundheit-gmbh.jobs.personio.de/xml?language=de) parsed via listing_json_xml; CC hit ~21."
+    },
+    {
+      "code": "dymatrix_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 45,
+      "max_env": "DYMATRIX_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "Dymatrix Careers - Personio XML feed (https://dymatrix.jobs.personio.de/xml?language=de) parsed via listing_json_xml; CC hit ~20."
+    },
+    {
+      "code": "firian_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 45,
+      "max_env": "FIRIAN_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "Firian Careers - Personio XML feed (https://firian.jobs.personio.de/xml?language=de) parsed via listing_json_xml; CC hit ~20."
+    },
+    {
+      "code": "mawave_marketing_gmbh_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 45,
+      "max_env": "MAWAVE_MARKETING_GMBH_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "Mawave Marketing Gmbh Careers - Personio XML feed (https://mawave-marketing-gmbh.jobs.personio.de/xml?language=de) parsed via listing_json_xml; CC hit ~20."
+    },
+    {
+      "code": "oxycare_gmbh_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 45,
+      "max_env": "OXYCARE_GMBH_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "Oxycare Gmbh Careers - Personio XML feed (https://oxycare-gmbh.jobs.personio.de/xml?language=de) parsed via listing_json_xml; CC hit ~20."
+    },
+    {
+      "code": "rode_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 45,
+      "max_env": "RODE_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "Rode Careers - Personio XML feed (https://rode.jobs.personio.de/xml?language=de) parsed via listing_json_xml; CC hit ~20."
+    },
+    {
+      "code": "asb_rv_bergisch_land_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 45,
+      "max_env": "ASB_RV_BERGISCH_LAND_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "Asb Rv Bergisch Land Careers - Personio XML feed (https://asb-rv-bergisch-land.jobs.personio.de/xml?language=de) parsed via listing_json_xml; CC hit ~19."
+    },
+    {
+      "code": "blaudirekt_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 45,
+      "max_env": "BLAUDIREKT_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "Blaudirekt Careers - Personio XML feed (https://blaudirekt.jobs.personio.de/xml?language=de) parsed via listing_json_xml; CC hit ~19."
+    },
+    {
+      "code": "chrono24_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 45,
+      "max_env": "CHRONO24_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "Chrono24 Careers - Personio XML feed (https://chrono24.jobs.personio.de/xml?language=de) parsed via listing_json_xml; CC hit ~19."
+    },
+    {
+      "code": "dierck_gruppe_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 45,
+      "max_env": "DIERCK_GRUPPE_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "Dierck Gruppe Careers - Personio XML feed (https://dierck-gruppe.jobs.personio.de/xml?language=de) parsed via listing_json_xml; CC hit ~19."
+    },
+    {
+      "code": "dieseo_gmbh_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 45,
+      "max_env": "DIESEO_GMBH_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "Dieseo Gmbh Careers - Personio XML feed (https://dieseo-gmbh.jobs.personio.de/xml?language=de) parsed via listing_json_xml; CC hit ~19."
+    },
+    {
+      "code": "gebr_lorenzen_1_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 45,
+      "max_env": "GEBR_LORENZEN_1_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "Gebr Lorenzen 1 Careers - Personio XML feed (https://gebr-lorenzen-1.jobs.personio.de/xml?language=de) parsed via listing_json_xml; CC hit ~19."
+    },
+    {
+      "code": "palmberg_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 45,
+      "max_env": "PALMBERG_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "Palmberg Careers - Personio XML feed (https://palmberg.jobs.personio.de/xml?language=de) parsed via listing_json_xml; CC hit ~19."
+    },
+    {
+      "code": "q_energy_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 45,
+      "max_env": "Q_ENERGY_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "Q Energy Careers - Personio XML feed (https://q-energy.jobs.personio.de/xml?language=de) parsed via listing_json_xml; CC hit ~19."
+    },
+    {
+      "code": "rumble_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 45,
+      "max_env": "RUMBLE_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "Rumble Careers - Personio XML feed (https://rumble.jobs.personio.de/xml?language=de) parsed via listing_json_xml; CC hit ~19."
+    },
+    {
+      "code": "21dx_gmbh_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 45,
+      "max_env": "SRC_21DX_GMBH_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "21dx Gmbh Careers - Personio XML feed (https://21dx-gmbh.jobs.personio.de/xml?language=de) parsed via listing_json_xml; CC hit ~18."
+    },
+    {
+      "code": "backhaus_zoller_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 45,
+      "max_env": "BACKHAUS_ZOLLER_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "Backhaus Zoller Careers - Personio XML feed (https://backhaus-zoller.jobs.personio.de/xml?language=de) parsed via listing_json_xml; CC hit ~18."
+    },
+    {
+      "code": "dpa_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 45,
+      "max_env": "DPA_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "Dpa Careers - Personio XML feed (https://dpa.jobs.personio.de/xml?language=de) parsed via listing_json_xml; CC hit ~18."
+    },
+    {
+      "code": "gustavogusto_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 45,
+      "max_env": "GUSTAVOGUSTO_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "Gustavogusto Careers - Personio XML feed (https://gustavogusto.jobs.personio.de/xml?language=de) parsed via listing_json_xml; CC hit ~18."
+    },
+    {
+      "code": "quattron_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 45,
+      "max_env": "QUATTRON_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "Quattron Careers - Personio XML feed (https://quattron.jobs.personio.de/xml?language=de) parsed via listing_json_xml; CC hit ~18."
+    },
+    {
+      "code": "schuermann_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 45,
+      "max_env": "SCHUERMANN_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "Schuermann Careers - Personio XML feed (https://schuermann.jobs.personio.de/xml?language=de) parsed via listing_json_xml; CC hit ~18."
+    },
+    {
+      "code": "aampere_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 45,
+      "max_env": "AAMPERE_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "Aampere Careers - Personio XML feed (https://aampere.jobs.personio.de/xml?language=de) parsed via listing_json_xml; CC hit ~17."
+    },
+    {
+      "code": "audif1_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 45,
+      "max_env": "AUDIF1_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "Audif1 Careers - Personio XML feed (https://audif1.jobs.personio.de/xml?language=de) parsed via listing_json_xml; CC hit ~17."
+    },
+    {
+      "code": "autarcenergy_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 45,
+      "max_env": "AUTARCENERGY_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "Autarcenergy Careers - Personio XML feed (https://autarcenergy.jobs.personio.de/xml?language=de) parsed via listing_json_xml; CC hit ~17."
+    },
+    {
+      "code": "drive_consulting_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 45,
+      "max_env": "DRIVE_CONSULTING_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "Drive Consulting Careers - Personio XML feed (https://drive-consulting.jobs.personio.de/xml?language=de) parsed via listing_json_xml; CC hit ~17."
+    },
+    {
+      "code": "fritz_wahr_energie_gmbh_co_kg_1_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 45,
+      "max_env": "FRITZ_WAHR_ENERGIE_GMBH_CO_KG_1_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "Fritz Wahr Energie Gmbh Co Kg 1 Careers - Personio XML feed (https://fritz-wahr-energie-gmbh-co-kg-1.jobs.personio.de/xml?language=de) parsed via listing_json_xml; CC hit ~17."
+    },
+    {
+      "code": "mbgglobal_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 45,
+      "max_env": "MBGGLOBAL_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "Mbgglobal Careers - Personio XML feed (https://mbgglobal.jobs.personio.de/xml?language=de) parsed via listing_json_xml; CC hit ~17."
+    },
+    {
+      "code": "newflag_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 45,
+      "max_env": "NEWFLAG_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "Newflag Careers - Personio XML feed (https://newflag.jobs.personio.de/xml?language=de) parsed via listing_json_xml; CC hit ~17."
+    },
+    {
+      "code": "peakpeak_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 45,
+      "max_env": "PEAKPEAK_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "Peakpeak Careers - Personio XML feed (https://peakpeak.jobs.personio.de/xml?language=de) parsed via listing_json_xml; CC hit ~17."
+    },
+    {
+      "code": "safetonet_family_store_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 45,
+      "max_env": "SAFETONET_FAMILY_STORE_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "Safetonet Family Store Careers - Personio XML feed (https://safetonet-family-store.jobs.personio.de/xml?language=de) parsed via listing_json_xml; CC hit ~17."
+    },
+    {
+      "code": "schmetterling_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 45,
+      "max_env": "SCHMETTERLING_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "Schmetterling Careers - Personio XML feed (https://schmetterling.jobs.personio.de/xml?language=de) parsed via listing_json_xml; CC hit ~17."
+    },
+    {
+      "code": "wks_technik_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 45,
+      "max_env": "WKS_TECHNIK_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "Wks Technik Careers - Personio XML feed (https://wks-technik.jobs.personio.de/xml?language=de) parsed via listing_json_xml; CC hit ~17."
+    },
+    {
+      "code": "alsterpavillon_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 45,
+      "max_env": "ALSTERPAVILLON_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "Alsterpavillon Careers - Personio XML feed (https://alsterpavillon.jobs.personio.de/xml?language=de) parsed via listing_json_xml; CC hit ~16."
+    },
+    {
+      "code": "apc_ag_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 45,
+      "max_env": "APC_AG_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "Apc Ag Careers - Personio XML feed (https://apc-ag.jobs.personio.de/xml?language=de) parsed via listing_json_xml; CC hit ~16."
+    },
+    {
+      "code": "bertram_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 45,
+      "max_env": "BERTRAM_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "Bertram Careers - Personio XML feed (https://bertram.jobs.personio.de/xml?language=de) parsed via listing_json_xml; CC hit ~16."
+    },
+    {
+      "code": "drachenreiter_ggmbh_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 45,
+      "max_env": "DRACHENREITER_GGMBH_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "Drachenreiter Ggmbh Careers - Personio XML feed (https://drachenreiter-ggmbh.jobs.personio.de/xml?language=de) parsed via listing_json_xml; CC hit ~16."
+    },
+    {
+      "code": "euv_wohnen_gmbh_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 45,
+      "max_env": "EUV_WOHNEN_GMBH_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "Euv Wohnen Gmbh Careers - Personio XML feed (https://euv-wohnen-gmbh.jobs.personio.de/xml?language=de) parsed via listing_json_xml; CC hit ~16."
+    },
+    {
+      "code": "felfel_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 45,
+      "max_env": "FELFEL_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "Felfel Careers - Personio XML feed (https://felfel.jobs.personio.de/xml?language=de) parsed via listing_json_xml; CC hit ~16."
+    },
+    {
+      "code": "fitseveneleven_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 45,
+      "max_env": "FITSEVENELEVEN_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "Fitseveneleven Careers - Personio XML feed (https://fitseveneleven.jobs.personio.de/xml?language=de) parsed via listing_json_xml; CC hit ~16."
+    },
+    {
+      "code": "goodbytz_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 45,
+      "max_env": "GOODBYTZ_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "Goodbytz Careers - Personio XML feed (https://goodbytz.jobs.personio.de/xml?language=de) parsed via listing_json_xml; CC hit ~16."
+    },
+    {
+      "code": "heckner_coaching_gmbh_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 45,
+      "max_env": "HECKNER_COACHING_GMBH_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "Heckner Coaching Gmbh Careers - Personio XML feed (https://heckner-coaching-gmbh.jobs.personio.de/xml?language=de) parsed via listing_json_xml; CC hit ~16."
+    },
+    {
+      "code": "lebenshilfe_wolfsburg_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 45,
+      "max_env": "LEBENSHILFE_WOLFSBURG_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "Lebenshilfe Wolfsburg Careers - Personio XML feed (https://lebenshilfe-wolfsburg.jobs.personio.de/xml?language=de) parsed via listing_json_xml; CC hit ~16."
+    },
+    {
+      "code": "maisenbacher_hort_partner_1_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 45,
+      "max_env": "MAISENBACHER_HORT_PARTNER_1_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "Maisenbacher Hort Partner 1 Careers - Personio XML feed (https://maisenbacher-hort-partner-1.jobs.personio.de/xml?language=de) parsed via listing_json_xml; CC hit ~16."
+    },
+    {
+      "code": "mercanis_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 45,
+      "max_env": "MERCANIS_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "Mercanis Careers - Personio XML feed (https://mercanis.jobs.personio.de/xml?language=de) parsed via listing_json_xml; CC hit ~16."
+    },
+    {
+      "code": "metergrid_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 45,
+      "max_env": "METERGRID_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "Metergrid Careers - Personio XML feed (https://metergrid.jobs.personio.de/xml?language=de) parsed via listing_json_xml; CC hit ~16."
+    },
+    {
+      "code": "pegador_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 45,
+      "max_env": "PEGADOR_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "Pegador Careers - Personio XML feed (https://pegador.jobs.personio.de/xml?language=de) parsed via listing_json_xml; CC hit ~16."
+    },
+    {
+      "code": "penning_sanitaer_handel_gmbh_co_kg_1_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 45,
+      "max_env": "PENNING_SANITAER_HANDEL_GMBH_CO_KG_1_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "Penning Sanitaer Handel Gmbh Co Kg 1 Careers - Personio XML feed (https://penning-sanitaer-handel-gmbh-co-kg-1.jobs.personio.de/xml?language=de) parsed via listing_json_xml; CC hit ~16."
+    },
+    {
+      "code": "reisenthel_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 45,
+      "max_env": "REISENTHEL_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "Reisenthel Careers - Personio XML feed (https://reisenthel.jobs.personio.de/xml?language=de) parsed via listing_json_xml; CC hit ~16."
+    },
+    {
+      "code": "codecentric_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 45,
+      "max_env": "CODECENTRIC_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "Codecentric Careers - Personio XML feed (https://codecentric.jobs.personio.de/xml?language=de) parsed via listing_json_xml; CC hit ~15."
+    },
+    {
+      "code": "gcs_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 45,
+      "max_env": "GCS_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "Gcs Careers - Personio XML feed (https://gcs.jobs.personio.de/xml?language=de) parsed via listing_json_xml; CC hit ~15."
+    },
+    {
+      "code": "hhpberlin_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 45,
+      "max_env": "HHPBERLIN_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "Hhpberlin Careers - Personio XML feed (https://hhpberlin.jobs.personio.de/xml?language=de) parsed via listing_json_xml; CC hit ~15."
+    },
+    {
+      "code": "ramp106_gmbh_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 45,
+      "max_env": "RAMP106_GMBH_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "Ramp106 Gmbh Careers - Personio XML feed (https://ramp106-gmbh.jobs.personio.de/xml?language=de) parsed via listing_json_xml; CC hit ~15."
+    },
+    {
+      "code": "rise_partners_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 45,
+      "max_env": "RISE_PARTNERS_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "Rise Partners Careers - Personio XML feed (https://rise-partners.jobs.personio.de/xml?language=de) parsed via listing_json_xml; CC hit ~15."
+    },
+    {
+      "code": "segmenta_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 45,
+      "max_env": "SEGMENTA_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "Segmenta Careers - Personio XML feed (https://segmenta.jobs.personio.de/xml?language=de) parsed via listing_json_xml; CC hit ~15."
+    },
+    {
+      "code": "adbaker_gmbh_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 45,
+      "max_env": "ADBAKER_GMBH_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "Adbaker Gmbh Careers - Personio XML feed (https://adbaker-gmbh.jobs.personio.de/xml?language=de) parsed via listing_json_xml; CC hit ~14."
+    },
+    {
+      "code": "ampack_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 45,
+      "max_env": "AMPACK_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "Ampack Careers - Personio XML feed (https://ampack.jobs.personio.de/xml?language=de) parsed via listing_json_xml; CC hit ~14."
+    },
+    {
+      "code": "asg_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 45,
+      "max_env": "ASG_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "Asg Careers - Personio XML feed (https://asg.jobs.personio.de/xml?language=de) parsed via listing_json_xml; CC hit ~14."
+    },
+    {
+      "code": "autohaus_zemke_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 45,
+      "max_env": "AUTOHAUS_ZEMKE_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "Autohaus Zemke Careers - Personio XML feed (https://autohaus-zemke.jobs.personio.de/xml?language=de) parsed via listing_json_xml; CC hit ~14."
+    },
+    {
+      "code": "bethanien_kinderdoerfer_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 45,
+      "max_env": "BETHANIEN_KINDERDOERFER_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "Bethanien Kinderdoerfer Careers - Personio XML feed (https://bethanien-kinderdoerfer.jobs.personio.de/xml?language=de) parsed via listing_json_xml; CC hit ~14."
+    },
+    {
+      "code": "briloner_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 45,
+      "max_env": "BRILONER_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "Briloner Careers - Personio XML feed (https://briloner.jobs.personio.de/xml?language=de) parsed via listing_json_xml; CC hit ~14."
+    },
+    {
+      "code": "buchholz_und_partner_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 45,
+      "max_env": "BUCHHOLZ_UND_PARTNER_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "Buchholz Und Partner Careers - Personio XML feed (https://buchholz-und-partner.jobs.personio.de/xml?language=de) parsed via listing_json_xml; CC hit ~14."
+    },
+    {
+      "code": "filics_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 45,
+      "max_env": "FILICS_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "Filics Careers - Personio XML feed (https://filics.jobs.personio.de/xml?language=de) parsed via listing_json_xml; CC hit ~14."
+    },
+    {
+      "code": "gasser_partner_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 45,
+      "max_env": "GASSER_PARTNER_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "Gasser Partner Careers - Personio XML feed (https://gasser-partner.jobs.personio.de/xml?language=de) parsed via listing_json_xml; CC hit ~14."
+    },
+    {
+      "code": "hoffnungstraeger_stiftung_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 45,
+      "max_env": "HOFFNUNGSTRAEGER_STIFTUNG_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "Hoffnungstraeger Stiftung Careers - Personio XML feed (https://hoffnungstraeger-stiftung.jobs.personio.de/xml?language=de) parsed via listing_json_xml; CC hit ~14."
     }
   ]
 }
