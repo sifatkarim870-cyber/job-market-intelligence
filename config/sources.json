@@ -17923,6 +17923,906 @@
       "max_env": "AQUAEXPEDITIONSHR_CAREERS_MAX_JOBS_PER_RUN",
       "enabled": true,
       "notes": "Aquaexpeditionshr Careers - BambooHR /careers/list + /careers/{id}/detail; CC hit ~21. CI run 47500080243: 21 rows exported (HF 429 tolerated where shown). Enabled."
+    },
+    {
+      "code": "bdhall_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 45,
+      "max_env": "BDHALL_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "Bdhall Careers - BambooHR /careers/list + /careers/{id}/detail; CC hit ~21."
+    },
+    {
+      "code": "binsentry_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 45,
+      "max_env": "BINSENTRY_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "Binsentry Careers - BambooHR /careers/list + /careers/{id}/detail; CC hit ~21."
+    },
+    {
+      "code": "centralautomotivegroup_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 45,
+      "max_env": "CENTRALAUTOMOTIVEGROUP_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "Centralautomotivegroup Careers - BambooHR /careers/list + /careers/{id}/detail; CC hit ~21."
+    },
+    {
+      "code": "ctiinc_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 45,
+      "max_env": "CTIINC_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "Ctiinc Careers - BambooHR /careers/list + /careers/{id}/detail; CC hit ~21."
+    },
+    {
+      "code": "dpgsolutionsllc_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 45,
+      "max_env": "DPGSOLUTIONSLLC_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "Dpgsolutionsllc Careers - BambooHR /careers/list + /careers/{id}/detail; CC hit ~21."
+    },
+    {
+      "code": "ecokedu_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 45,
+      "max_env": "ECOKEDU_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "Ecokedu Careers - BambooHR /careers/list + /careers/{id}/detail; CC hit ~21."
+    },
+    {
+      "code": "extremitycare_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 45,
+      "max_env": "EXTREMITYCARE_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "Extremitycare Careers - BambooHR /careers/list + /careers/{id}/detail; CC hit ~21."
+    },
+    {
+      "code": "gillissales_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 45,
+      "max_env": "GILLISSALES_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "Gillissales Careers - BambooHR /careers/list + /careers/{id}/detail; CC hit ~21."
+    },
+    {
+      "code": "infravision_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 45,
+      "max_env": "INFRAVISION_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "Infravision Careers - BambooHR /careers/list + /careers/{id}/detail; CC hit ~21."
+    },
+    {
+      "code": "legato_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 45,
+      "max_env": "LEGATO_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "Legato Careers - BambooHR /careers/list + /careers/{id}/detail; CC hit ~21."
+    },
+    {
+      "code": "medirect_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 45,
+      "max_env": "MEDIRECT_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "Medirect Careers - BambooHR /careers/list + /careers/{id}/detail; CC hit ~21."
+    },
+    {
+      "code": "picateam_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 45,
+      "max_env": "PICATEAM_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "Picateam Careers - BambooHR /careers/list + /careers/{id}/detail; CC hit ~21."
+    },
+    {
+      "code": "profoundmedical_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 45,
+      "max_env": "PROFOUNDMEDICAL_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "Profoundmedical Careers - BambooHR /careers/list + /careers/{id}/detail; CC hit ~21."
+    },
+    {
+      "code": "synergycompanies_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 45,
+      "max_env": "SYNERGYCOMPANIES_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "Synergycompanies Careers - BambooHR /careers/list + /careers/{id}/detail; CC hit ~21."
+    },
+    {
+      "code": "teamchildfund_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 45,
+      "max_env": "TEAMCHILDFUND_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "Teamchildfund Careers - BambooHR /careers/list + /careers/{id}/detail; CC hit ~21."
+    },
+    {
+      "code": "teammpl_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 45,
+      "max_env": "TEAMMPL_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "Teammpl Careers - BambooHR /careers/list + /careers/{id}/detail; CC hit ~21."
+    },
+    {
+      "code": "wellpointe_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 45,
+      "max_env": "WELLPOINTE_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "Wellpointe Careers - BambooHR /careers/list + /careers/{id}/detail; CC hit ~21."
+    },
+    {
+      "code": "3dgsinc_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 45,
+      "max_env": "SRC_3DGSINC_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "3dgsinc Careers - BambooHR /careers/list + /careers/{id}/detail; CC hit ~20."
+    },
+    {
+      "code": "achievebh_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 45,
+      "max_env": "ACHIEVEBH_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "Achievebh Careers - BambooHR /careers/list + /careers/{id}/detail; CC hit ~20."
+    },
+    {
+      "code": "achievelifesciences_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 45,
+      "max_env": "ACHIEVELIFESCIENCES_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "Achievelifesciences Careers - BambooHR /careers/list + /careers/{id}/detail; CC hit ~20."
+    },
+    {
+      "code": "ahcmo_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 45,
+      "max_env": "AHCMO_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "Ahcmo Careers - BambooHR /careers/list + /careers/{id}/detail; CC hit ~20."
+    },
+    {
+      "code": "artelia_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 45,
+      "max_env": "ARTELIA_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "Artelia Careers - BambooHR /careers/list + /careers/{id}/detail; CC hit ~20."
+    },
+    {
+      "code": "cardinaleducation_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 45,
+      "max_env": "CARDINALEDUCATION_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "Cardinaleducation Careers - BambooHR /careers/list + /careers/{id}/detail; CC hit ~20."
+    },
+    {
+      "code": "cecilmotors_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 45,
+      "max_env": "CECILMOTORS_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "Cecilmotors Careers - BambooHR /careers/list + /careers/{id}/detail; CC hit ~20."
+    },
+    {
+      "code": "danacole_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 45,
+      "max_env": "DANACOLE_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "Danacole Careers - BambooHR /careers/list + /careers/{id}/detail; CC hit ~20."
+    },
+    {
+      "code": "emeraldyouth_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 45,
+      "max_env": "EMERALDYOUTH_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "Emeraldyouth Careers - BambooHR /careers/list + /careers/{id}/detail; CC hit ~20."
+    },
+    {
+      "code": "eposnowgroup_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 45,
+      "max_env": "EPOSNOWGROUP_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "Eposnowgroup Careers - BambooHR /careers/list + /careers/{id}/detail; CC hit ~20."
+    },
+    {
+      "code": "equals_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 45,
+      "max_env": "EQUALS_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "Equals Careers - BambooHR /careers/list + /careers/{id}/detail; CC hit ~20."
+    },
+    {
+      "code": "ethosclassical_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 45,
+      "max_env": "ETHOSCLASSICAL_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "Ethosclassical Careers - BambooHR /careers/list + /careers/{id}/detail; CC hit ~20."
+    },
+    {
+      "code": "expocentric_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 45,
+      "max_env": "EXPOCENTRIC_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "Expocentric Careers - BambooHR /careers/list + /careers/{id}/detail; CC hit ~20."
+    },
+    {
+      "code": "fallstech_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 45,
+      "max_env": "FALLSTECH_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "Fallstech Careers - BambooHR /careers/list + /careers/{id}/detail; CC hit ~20."
+    },
+    {
+      "code": "hputx_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 45,
+      "max_env": "HPUTX_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "Hputx Careers - BambooHR /careers/list + /careers/{id}/detail; CC hit ~20."
+    },
+    {
+      "code": "ibabel_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 45,
+      "max_env": "IBABEL_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "Ibabel Careers - BambooHR /careers/list + /careers/{id}/detail; CC hit ~20."
+    },
+    {
+      "code": "languagedoctors_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 45,
+      "max_env": "LANGUAGEDOCTORS_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "Languagedoctors Careers - BambooHR /careers/list + /careers/{id}/detail; CC hit ~20."
+    },
+    {
+      "code": "lariviere_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 45,
+      "max_env": "LARIVIERE_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "Lariviere Careers - BambooHR /careers/list + /careers/{id}/detail; CC hit ~20."
+    },
+    {
+      "code": "mdotm_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 45,
+      "max_env": "MDOTM_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "Mdotm Careers - BambooHR /careers/list + /careers/{id}/detail; CC hit ~20."
+    },
+    {
+      "code": "prairieridge_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 45,
+      "max_env": "PRAIRIERIDGE_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "Prairieridge Careers - BambooHR /careers/list + /careers/{id}/detail; CC hit ~20."
+    },
+    {
+      "code": "quantanite_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 45,
+      "max_env": "QUANTANITE_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "Quantanite Careers - BambooHR /careers/list + /careers/{id}/detail; CC hit ~20."
+    },
+    {
+      "code": "steigerwaldt_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 45,
+      "max_env": "STEIGERWALDT_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "Steigerwaldt Careers - BambooHR /careers/list + /careers/{id}/detail; CC hit ~20."
+    },
+    {
+      "code": "sybridgetech_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 45,
+      "max_env": "SYBRIDGETECH_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "Sybridgetech Careers - BambooHR /careers/list + /careers/{id}/detail; CC hit ~20."
+    },
+    {
+      "code": "bgmgroup_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 45,
+      "max_env": "BGMGROUP_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "Bgmgroup Careers - BambooHR /careers/list + /careers/{id}/detail; CC hit ~19."
+    },
+    {
+      "code": "connectionswellness_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 45,
+      "max_env": "CONNECTIONSWELLNESS_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "Connectionswellness Careers - BambooHR /careers/list + /careers/{id}/detail; CC hit ~19."
+    },
+    {
+      "code": "connollyltd_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 45,
+      "max_env": "CONNOLLYLTD_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "Connollyltd Careers - BambooHR /careers/list + /careers/{id}/detail; CC hit ~19."
+    },
+    {
+      "code": "danaco_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 45,
+      "max_env": "DANACO_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "Danaco Careers - BambooHR /careers/list + /careers/{id}/detail; CC hit ~19."
+    },
+    {
+      "code": "dtpd_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 45,
+      "max_env": "DTPD_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "Dtpd Careers - BambooHR /careers/list + /careers/{id}/detail; CC hit ~19."
+    },
+    {
+      "code": "employhealth_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 45,
+      "max_env": "EMPLOYHEALTH_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "Employhealth Careers - BambooHR /careers/list + /careers/{id}/detail; CC hit ~19."
+    },
+    {
+      "code": "fullcircle_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 45,
+      "max_env": "FULLCIRCLE_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "Fullcircle Careers - BambooHR /careers/list + /careers/{id}/detail; CC hit ~19."
+    },
+    {
+      "code": "highlandscollege_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 45,
+      "max_env": "HIGHLANDSCOLLEGE_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "Highlandscollege Careers - BambooHR /careers/list + /careers/{id}/detail; CC hit ~19."
+    },
+    {
+      "code": "hmd_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 45,
+      "max_env": "HMD_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "Hmd Careers - BambooHR /careers/list + /careers/{id}/detail; CC hit ~19."
+    },
+    {
+      "code": "loftwork_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 45,
+      "max_env": "LOFTWORK_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "Loftwork Careers - BambooHR /careers/list + /careers/{id}/detail; CC hit ~19."
+    },
+    {
+      "code": "merchant1948_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 45,
+      "max_env": "MERCHANT1948_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "Merchant1948 Careers - BambooHR /careers/list + /careers/{id}/detail; CC hit ~19."
+    },
+    {
+      "code": "modusprojects_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 45,
+      "max_env": "MODUSPROJECTS_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "Modusprojects Careers - BambooHR /careers/list + /careers/{id}/detail; CC hit ~19."
+    },
+    {
+      "code": "pacific_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 45,
+      "max_env": "PACIFIC_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "Pacific Careers - BambooHR /careers/list + /careers/{id}/detail; CC hit ~19."
+    },
+    {
+      "code": "pvhgroupinc_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 45,
+      "max_env": "PVHGROUPINC_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "Pvhgroupinc Careers - BambooHR /careers/list + /careers/{id}/detail; CC hit ~19."
+    },
+    {
+      "code": "qs_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 45,
+      "max_env": "QS_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "Qs Careers - BambooHR /careers/list + /careers/{id}/detail; CC hit ~19."
+    },
+    {
+      "code": "richmondindiana_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 45,
+      "max_env": "RICHMONDINDIANA_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "Richmondindiana Careers - BambooHR /careers/list + /careers/{id}/detail; CC hit ~19."
+    },
+    {
+      "code": "westlibertyuniversity_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 45,
+      "max_env": "WESTLIBERTYUNIVERSITY_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "Westlibertyuniversity Careers - BambooHR /careers/list + /careers/{id}/detail; CC hit ~19."
+    },
+    {
+      "code": "321theagency_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 45,
+      "max_env": "SRC_321THEAGENCY_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "321theagency Careers - BambooHR /careers/list + /careers/{id}/detail; CC hit ~18."
+    },
+    {
+      "code": "360vuz_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 45,
+      "max_env": "SRC_360VUZ_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "360vuz Careers - BambooHR /careers/list + /careers/{id}/detail; CC hit ~18."
+    },
+    {
+      "code": "anywheretalent_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 45,
+      "max_env": "ANYWHERETALENT_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "Anywheretalent Careers - BambooHR /careers/list + /careers/{id}/detail; CC hit ~18."
+    },
+    {
+      "code": "applinghealthcare_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 45,
+      "max_env": "APPLINGHEALTHCARE_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "Applinghealthcare Careers - BambooHR /careers/list + /careers/{id}/detail; CC hit ~18."
+    },
+    {
+      "code": "ashesi_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 45,
+      "max_env": "ASHESI_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "Ashesi Careers - BambooHR /careers/list + /careers/{id}/detail; CC hit ~18."
+    },
+    {
+      "code": "ashteadtechnology_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 45,
+      "max_env": "ASHTEADTECHNOLOGY_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "Ashteadtechnology Careers - BambooHR /careers/list + /careers/{id}/detail; CC hit ~18."
+    },
+    {
+      "code": "avantpage_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 45,
+      "max_env": "AVANTPAGE_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "Avantpage Careers - BambooHR /careers/list + /careers/{id}/detail; CC hit ~18."
+    },
+    {
+      "code": "bibliu_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 45,
+      "max_env": "BIBLIU_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "Bibliu Careers - BambooHR /careers/list + /careers/{id}/detail; CC hit ~18."
+    },
+    {
+      "code": "bozarthchevy_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 45,
+      "max_env": "BOZARTHCHEVY_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "Bozarthchevy Careers - BambooHR /careers/list + /careers/{id}/detail; CC hit ~18."
+    },
+    {
+      "code": "bvhc_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 45,
+      "max_env": "BVHC_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "Bvhc Careers - BambooHR /careers/list + /careers/{id}/detail; CC hit ~18."
+    },
+    {
+      "code": "campfireak_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 45,
+      "max_env": "CAMPFIREAK_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "Campfireak Careers - BambooHR /careers/list + /careers/{id}/detail; CC hit ~18."
+    },
+    {
+      "code": "cornelisnetworks_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 45,
+      "max_env": "CORNELISNETWORKS_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "Cornelisnetworks Careers - BambooHR /careers/list + /careers/{id}/detail; CC hit ~18."
+    },
+    {
+      "code": "delawareelevator_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 45,
+      "max_env": "DELAWAREELEVATOR_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "Delawareelevator Careers - BambooHR /careers/list + /careers/{id}/detail; CC hit ~18."
+    },
+    {
+      "code": "doveschoolstulsa_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 45,
+      "max_env": "DOVESCHOOLSTULSA_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "Doveschoolstulsa Careers - BambooHR /careers/list + /careers/{id}/detail; CC hit ~18."
+    },
+    {
+      "code": "ebenezerchildcare_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 45,
+      "max_env": "EBENEZERCHILDCARE_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "Ebenezerchildcare Careers - BambooHR /careers/list + /careers/{id}/detail; CC hit ~18."
+    },
+    {
+      "code": "galvion_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 45,
+      "max_env": "GALVION_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "Galvion Careers - BambooHR /careers/list + /careers/{id}/detail; CC hit ~18."
+    },
+    {
+      "code": "gospooky_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 45,
+      "max_env": "GOSPOOKY_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "Gospooky Careers - BambooHR /careers/list + /careers/{id}/detail; CC hit ~18."
+    },
+    {
+      "code": "gta_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 45,
+      "max_env": "GTA_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "Gta Careers - BambooHR /careers/list + /careers/{id}/detail; CC hit ~18."
+    },
+    {
+      "code": "hakubahotelgroup_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 45,
+      "max_env": "HAKUBAHOTELGROUP_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "Hakubahotelgroup Careers - BambooHR /careers/list + /careers/{id}/detail; CC hit ~18."
+    },
+    {
+      "code": "lemonjuice_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 45,
+      "max_env": "LEMONJUICE_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "Lemonjuice Careers - BambooHR /careers/list + /careers/{id}/detail; CC hit ~18."
+    },
+    {
+      "code": "lightcounseling_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 45,
+      "max_env": "LIGHTCOUNSELING_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "Lightcounseling Careers - BambooHR /careers/list + /careers/{id}/detail; CC hit ~18."
+    },
+    {
+      "code": "lightingmaintenance_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 45,
+      "max_env": "LIGHTINGMAINTENANCE_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "Lightingmaintenance Careers - BambooHR /careers/list + /careers/{id}/detail; CC hit ~18."
+    },
+    {
+      "code": "mackaycontracting_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 45,
+      "max_env": "MACKAYCONTRACTING_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "Mackaycontracting Careers - BambooHR /careers/list + /careers/{id}/detail; CC hit ~18."
+    },
+    {
+      "code": "mcfa_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 45,
+      "max_env": "MCFA_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "Mcfa Careers - BambooHR /careers/list + /careers/{id}/detail; CC hit ~18."
+    },
+    {
+      "code": "murrayco_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 45,
+      "max_env": "MURRAYCO_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "Murrayco Careers - BambooHR /careers/list + /careers/{id}/detail; CC hit ~18."
+    },
+    {
+      "code": "ottawasenators_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 45,
+      "max_env": "OTTAWASENATORS_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "Ottawasenators Careers - BambooHR /careers/list + /careers/{id}/detail; CC hit ~18."
+    },
+    {
+      "code": "piano_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 45,
+      "max_env": "PIANO_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "Piano Careers - BambooHR /careers/list + /careers/{id}/detail; CC hit ~18."
+    },
+    {
+      "code": "renewcapital_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 45,
+      "max_env": "RENEWCAPITAL_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "Renewcapital Careers - BambooHR /careers/list + /careers/{id}/detail; CC hit ~18."
+    },
+    {
+      "code": "s7hd_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 45,
+      "max_env": "S7HD_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "S7hd Careers - BambooHR /careers/list + /careers/{id}/detail; CC hit ~18."
+    },
+    {
+      "code": "stellartech_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 45,
+      "max_env": "STELLARTECH_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "Stellartech Careers - BambooHR /careers/list + /careers/{id}/detail; CC hit ~18."
+    },
+    {
+      "code": "streamlinestudios_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 45,
+      "max_env": "STREAMLINESTUDIOS_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "Streamlinestudios Careers - BambooHR /careers/list + /careers/{id}/detail; CC hit ~18."
+    },
+    {
+      "code": "thelabnyc_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 45,
+      "max_env": "THELABNYC_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "Thelabnyc Careers - BambooHR /careers/list + /careers/{id}/detail; CC hit ~18."
+    },
+    {
+      "code": "thenewgen_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 45,
+      "max_env": "THENEWGEN_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "Thenewgen Careers - BambooHR /careers/list + /careers/{id}/detail; CC hit ~18."
+    },
+    {
+      "code": "adamscontractingky_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 45,
+      "max_env": "ADAMSCONTRACTINGKY_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "Adamscontractingky Careers - BambooHR /careers/list + /careers/{id}/detail; CC hit ~17."
+    },
+    {
+      "code": "anchorqea_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 45,
+      "max_env": "ANCHORQEA_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "Anchorqea Careers - BambooHR /careers/list + /careers/{id}/detail; CC hit ~17."
+    },
+    {
+      "code": "berkshiregrey_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 45,
+      "max_env": "BERKSHIREGREY_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "Berkshiregrey Careers - BambooHR /careers/list + /careers/{id}/detail; CC hit ~17."
+    },
+    {
+      "code": "bluecanyontech_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 45,
+      "max_env": "BLUECANYONTECH_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "Bluecanyontech Careers - BambooHR /careers/list + /careers/{id}/detail; CC hit ~17."
+    },
+    {
+      "code": "discoverykidzone_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 45,
+      "max_env": "DISCOVERYKIDZONE_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "Discoverykidzone Careers - BambooHR /careers/list + /careers/{id}/detail; CC hit ~17."
+    },
+    {
+      "code": "eco_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 45,
+      "max_env": "ECO_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "Eco Careers - BambooHR /careers/list + /careers/{id}/detail; CC hit ~17."
+    },
+    {
+      "code": "efmpc_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 45,
+      "max_env": "EFMPC_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "Efmpc Careers - BambooHR /careers/list + /careers/{id}/detail; CC hit ~17."
+    },
+    {
+      "code": "greentomatomedialimited_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 45,
+      "max_env": "GREENTOMATOMEDIALIMITED_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "Greentomatomedialimited Careers - BambooHR /careers/list + /careers/{id}/detail; CC hit ~17."
+    },
+    {
+      "code": "lba_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 45,
+      "max_env": "LBA_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "Lba Careers - BambooHR /careers/list + /careers/{id}/detail; CC hit ~17."
+    },
+    {
+      "code": "mcleanschool_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 45,
+      "max_env": "MCLEANSCHOOL_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "Mcleanschool Careers - BambooHR /careers/list + /careers/{id}/detail; CC hit ~17."
     }
   ]
 }
