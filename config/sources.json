@@ -14881,6 +14881,42 @@
       "max_env": "BULLPEN_TALENT_CAREERS_MAX_JOBS_PER_RUN",
       "enabled": true,
       "notes": "Bullpen Talent Careers - Ashby posting-api/job-board/bullpen-talent (detail_json_from_listing); CC hit ~10 postings. CI run 47455972103: 10 rows exported (HF 429 tolerated where shown). Enabled."
+    },
+    {
+      "code": "bowatt_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 30,
+      "max_env": "BOWATT_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "Bowatt Careers - Ashby posting-api/job-board/bowatt (detail_json_from_listing); CC hit ~10 postings."
+    },
+    {
+      "code": "bounce_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 30,
+      "max_env": "BOUNCE_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "Bounce Careers - Ashby posting-api/job-board/bounce (detail_json_from_listing); CC hit ~10 postings."
+    },
+    {
+      "code": "blissway_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 30,
+      "max_env": "BLISSWAY_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "Blissway Careers - Ashby posting-api/job-board/blissway (detail_json_from_listing); CC hit ~10 postings."
+    },
+    {
+      "code": "ankar_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 30,
+      "max_env": "ANKAR_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "Ankar Careers - Ashby posting-api/job-board/ankar (detail_json_from_listing); CC hit ~10 postings."
     }
   ]
 }
