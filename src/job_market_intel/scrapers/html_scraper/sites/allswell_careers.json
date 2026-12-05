@@ -1,0 +1,47 @@
+{
+  "source_code": "allswell_careers",
+  "source_name": "Allswell Careers (BambooHR)",
+  "country": "",
+  "base_url": "https://allswell.bamboohr.com",
+  "listing_path": "/",
+  "listing_json_url": "https://allswell.bamboohr.com/careers/list",
+  "listing_json_path": "result",
+  "listing_json_id_field": "id",
+  "listing_json_url_template": "/careers/{id}",
+  "detail_json_url": "https://allswell.bamboohr.com/careers/{id}/detail",
+  "detail_company_constant": "Allswell",
+  "detail_json_map": {
+    "title": "result.jobOpening.jobOpeningName",
+    "location": [
+      "result.jobOpening.location.city",
+      "result.jobOpening.location.addressCountry"
+    ],
+    "description": "result.jobOpening.description",
+    "employment_type": "result.jobOpening.employmentType"
+  },
+  "max_pages": 1,
+  "max_jobs_per_run": 60,
+  "min_expected_jobs": 1,
+  "title_priority": "h1,selector,og:title",
+  "detail_url_pattern": "/careers/[0-9]+",
+  "selectors": {
+    "job_card": "",
+    "job_link": "",
+    "job_title": "h1",
+    "company": "#company",
+    "location": "#location",
+    "description": "#description",
+    "posted_date": "#posted_date",
+    "salary": "#salary",
+    "employment_type": "#employment_type",
+    "skills": ""
+  },
+  "impersonate": "chrome",
+  "user_agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/124.0.0.0 Safari/537.36",
+  "request_timeout_seconds": 30,
+  "inter_request_delay_seconds": 0.5,
+  "currency_iso_code": "USD",
+  "pay_period": "yearly",
+  "country_fallback": "",
+  "min_description_chars": 80
+}
