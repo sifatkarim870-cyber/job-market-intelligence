@@ -23314,6 +23314,1239 @@
       "max_env": "HOFFNUNGSTRAEGER_STIFTUNG_CAREERS_MAX_JOBS_PER_RUN",
       "enabled": true,
       "notes": "Hoffnungstraeger Stiftung Careers - Personio XML feed (https://hoffnungstraeger-stiftung.jobs.personio.de/xml?language=de) parsed via listing_json_xml; CC hit ~14. CI run 47551510802: 14 rows exported (HF 429 tolerated where shown). Enabled."
+    },
+    {
+      "code": "mandarin_medien_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 45,
+      "max_env": "MANDARIN_MEDIEN_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "Mandarin Medien Careers - Personio XML feed (https://mandarin-medien.jobs.personio.de/xml?language=de) parsed via listing_json_xml; CC hit ~14."
+    },
+    {
+      "code": "roesberg_engineering_gmbh_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 45,
+      "max_env": "ROESBERG_ENGINEERING_GMBH_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "Roesberg Engineering Gmbh Careers - Personio XML feed (https://roesberg-engineering-gmbh.jobs.personio.de/xml?language=de) parsed via listing_json_xml; CC hit ~14."
+    },
+    {
+      "code": "scheerer_logistik_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 45,
+      "max_env": "SCHEERER_LOGISTIK_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "Scheerer Logistik Careers - Personio XML feed (https://scheerer-logistik.jobs.personio.de/xml?language=de) parsed via listing_json_xml; CC hit ~14."
+    },
+    {
+      "code": "audi_formula_racing_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 45,
+      "max_env": "AUDI_FORMULA_RACING_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "Audi Formula Racing Careers - Personio XML feed (https://audi-formula-racing.jobs.personio.de/xml?language=de) parsed via listing_json_xml; CC hit ~13."
+    },
+    {
+      "code": "deimel_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 45,
+      "max_env": "DEIMEL_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "Deimel Careers - Personio XML feed (https://deimel.jobs.personio.de/xml?language=de) parsed via listing_json_xml; CC hit ~13."
+    },
+    {
+      "code": "drk_kreisverband_staedteregion_aachen_ev_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 45,
+      "max_env": "DRK_KREISVERBAND_STAEDTEREGION_AACHEN_EV_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "Drk Kreisverband Staedteregion Aachen Ev Careers - Personio XML feed (https://drk-kreisverband-staedteregion-aachen-ev.jobs.personio.de/xml?language=de) parsed via listing_json_xml; CC hit ~13."
+    },
+    {
+      "code": "eucorail_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 45,
+      "max_env": "EUCORAIL_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "Eucorail Careers - Personio XML feed (https://eucorail.jobs.personio.de/xml?language=de) parsed via listing_json_xml; CC hit ~13."
+    },
+    {
+      "code": "herweckag_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 45,
+      "max_env": "HERWECKAG_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "Herweckag Careers - Personio XML feed (https://herweckag.jobs.personio.de/xml?language=de) parsed via listing_json_xml; CC hit ~13."
+    },
+    {
+      "code": "korn_recycling_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 45,
+      "max_env": "KORN_RECYCLING_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "Korn Recycling Careers - Personio XML feed (https://korn-recycling.jobs.personio.de/xml?language=de) parsed via listing_json_xml; CC hit ~13."
+    },
+    {
+      "code": "krick_com_gmbh_co_kg_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 45,
+      "max_env": "KRICK_COM_GMBH_CO_KG_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "Krick Com Gmbh Co Kg Careers - Personio XML feed (https://krick-com-gmbh-co-kg.jobs.personio.de/xml?language=de) parsed via listing_json_xml; CC hit ~13."
+    },
+    {
+      "code": "logsol_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 45,
+      "max_env": "LOGSOL_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "Logsol Careers - Personio XML feed (https://logsol.jobs.personio.de/xml?language=de) parsed via listing_json_xml; CC hit ~13."
+    },
+    {
+      "code": "meissner_gmbh_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 45,
+      "max_env": "MEISSNER_GMBH_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "Meissner Gmbh Careers - Personio XML feed (https://meissner-gmbh.jobs.personio.de/xml?language=de) parsed via listing_json_xml; CC hit ~13."
+    },
+    {
+      "code": "ritz_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 45,
+      "max_env": "RITZ_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "Ritz Careers - Personio XML feed (https://ritz.jobs.personio.de/xml?language=de) parsed via listing_json_xml; CC hit ~13."
+    },
+    {
+      "code": "skytanking_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 45,
+      "max_env": "SKYTANKING_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "Skytanking Careers - Personio XML feed (https://skytanking.jobs.personio.de/xml?language=de) parsed via listing_json_xml; CC hit ~13."
+    },
+    {
+      "code": "aviloo_gmbh_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 45,
+      "max_env": "AVILOO_GMBH_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "Aviloo Gmbh Careers - Personio XML feed (https://aviloo-gmbh.jobs.personio.de/xml?language=de) parsed via listing_json_xml; CC hit ~12."
+    },
+    {
+      "code": "capera_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 45,
+      "max_env": "CAPERA_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "Capera Careers - Personio XML feed (https://capera.jobs.personio.de/xml?language=de) parsed via listing_json_xml; CC hit ~12."
+    },
+    {
+      "code": "cycap_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 45,
+      "max_env": "CYCAP_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "Cycap Careers - Personio XML feed (https://cycap.jobs.personio.de/xml?language=de) parsed via listing_json_xml; CC hit ~12."
+    },
+    {
+      "code": "deepdrive_gmbh_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 45,
+      "max_env": "DEEPDRIVE_GMBH_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "Deepdrive Gmbh Careers - Personio XML feed (https://deepdrive-gmbh.jobs.personio.de/xml?language=de) parsed via listing_json_xml; CC hit ~12."
+    },
+    {
+      "code": "flossbach_von_storch_ag_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 45,
+      "max_env": "FLOSSBACH_VON_STORCH_AG_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "Flossbach Von Storch Ag Careers - Personio XML feed (https://flossbach-von-storch-ag.jobs.personio.de/xml?language=de) parsed via listing_json_xml; CC hit ~12."
+    },
+    {
+      "code": "flughafen_memmingen_gmbh_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 45,
+      "max_env": "FLUGHAFEN_MEMMINGEN_GMBH_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "Flughafen Memmingen Gmbh Careers - Personio XML feed (https://flughafen-memmingen-gmbh.jobs.personio.de/xml?language=de) parsed via listing_json_xml; CC hit ~12."
+    },
+    {
+      "code": "lavita_gmbh_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 45,
+      "max_env": "LAVITA_GMBH_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "Lavita Gmbh Careers - Personio XML feed (https://lavita-gmbh.jobs.personio.de/xml?language=de) parsed via listing_json_xml; CC hit ~12."
+    },
+    {
+      "code": "lemonaid_beverages_gmbh_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 45,
+      "max_env": "LEMONAID_BEVERAGES_GMBH_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "Lemonaid Beverages Gmbh Careers - Personio XML feed (https://lemonaid-beverages-gmbh.jobs.personio.de/xml?language=de) parsed via listing_json_xml; CC hit ~12."
+    },
+    {
+      "code": "memodo_gmbh_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 45,
+      "max_env": "MEMODO_GMBH_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "Memodo Gmbh Careers - Personio XML feed (https://memodo-gmbh.jobs.personio.de/xml?language=de) parsed via listing_json_xml; CC hit ~12."
+    },
+    {
+      "code": "spread_gmbh_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 45,
+      "max_env": "SPREAD_GMBH_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "Spread Gmbh Careers - Personio XML feed (https://spread-gmbh.jobs.personio.de/xml?language=de) parsed via listing_json_xml; CC hit ~12."
+    },
+    {
+      "code": "bikeleasing_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 45,
+      "max_env": "BIKELEASING_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "Bikeleasing Careers - Personio XML feed (https://bikeleasing.jobs.personio.de/xml?language=de) parsed via listing_json_xml; CC hit ~11."
+    },
+    {
+      "code": "exaktera_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 45,
+      "max_env": "EXAKTERA_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "Exaktera Careers - Personio XML feed (https://exaktera.jobs.personio.de/xml?language=de) parsed via listing_json_xml; CC hit ~11."
+    },
+    {
+      "code": "green_flexibility_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 45,
+      "max_env": "GREEN_FLEXIBILITY_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "Green Flexibility Careers - Personio XML feed (https://green-flexibility.jobs.personio.de/xml?language=de) parsed via listing_json_xml; CC hit ~11."
+    },
+    {
+      "code": "hanseatickids_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 45,
+      "max_env": "HANSEATICKIDS_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "Hanseatickids Careers - Personio XML feed (https://hanseatickids.jobs.personio.de/xml?language=de) parsed via listing_json_xml; CC hit ~11."
+    },
+    {
+      "code": "micronova_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 45,
+      "max_env": "MICRONOVA_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "Micronova Careers - Personio XML feed (https://micronova.jobs.personio.de/xml?language=de) parsed via listing_json_xml; CC hit ~11."
+    },
+    {
+      "code": "attocube_systems_ag_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 45,
+      "max_env": "ATTOCUBE_SYSTEMS_AG_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "Attocube Systems Ag Careers - Personio XML feed (https://attocube-systems-ag.jobs.personio.de/xml?language=de) parsed via listing_json_xml; CC hit ~10."
+    },
+    {
+      "code": "business_by_nature_gmbh_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 45,
+      "max_env": "BUSINESS_BY_NATURE_GMBH_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "Business By Nature Gmbh Careers - Personio XML feed (https://business-by-nature-gmbh.jobs.personio.de/xml?language=de) parsed via listing_json_xml; CC hit ~10."
+    },
+    {
+      "code": "cactus_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 45,
+      "max_env": "CACTUS_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "Cactus Careers - Personio XML feed (https://cactus.jobs.personio.de/xml?language=de) parsed via listing_json_xml; CC hit ~10."
+    },
+    {
+      "code": "duh_group_gmbh_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 45,
+      "max_env": "DUH_GROUP_GMBH_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "Duh Group Gmbh Careers - Personio XML feed (https://duh-group-gmbh.jobs.personio.de/xml?language=de) parsed via listing_json_xml; CC hit ~10."
+    },
+    {
+      "code": "holy_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 45,
+      "max_env": "HOLY_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "Holy Careers - Personio XML feed (https://holy.jobs.personio.de/xml?language=de) parsed via listing_json_xml; CC hit ~10."
+    },
+    {
+      "code": "leonine_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 45,
+      "max_env": "LEONINE_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "Leonine Careers - Personio XML feed (https://leonine.jobs.personio.de/xml?language=de) parsed via listing_json_xml; CC hit ~10."
+    },
+    {
+      "code": "marketconsultive_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 45,
+      "max_env": "MARKETCONSULTIVE_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "Marketconsultive Careers - Personio XML feed (https://marketconsultive.jobs.personio.de/xml?language=de) parsed via listing_json_xml; CC hit ~10."
+    },
+    {
+      "code": "ottonova_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 45,
+      "max_env": "OTTONOVA_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "Ottonova Careers - Personio XML feed (https://ottonova.jobs.personio.de/xml?language=de) parsed via listing_json_xml; CC hit ~10."
+    },
+    {
+      "code": "pcs_systemtechnik_gmbh_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 45,
+      "max_env": "PCS_SYSTEMTECHNIK_GMBH_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "Pcs Systemtechnik Gmbh Careers - Personio XML feed (https://pcs-systemtechnik-gmbh.jobs.personio.de/xml?language=de) parsed via listing_json_xml; CC hit ~10."
+    },
+    {
+      "code": "rrcpowersolutions_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 45,
+      "max_env": "RRCPOWERSOLUTIONS_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "Rrcpowersolutions Careers - Personio XML feed (https://rrcpowersolutions.jobs.personio.de/xml?language=de) parsed via listing_json_xml; CC hit ~10."
+    },
+    {
+      "code": "solar_materials_gmbh_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 45,
+      "max_env": "SOLAR_MATERIALS_GMBH_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "Solar Materials Gmbh Careers - Personio XML feed (https://solar-materials-gmbh.jobs.personio.de/xml?language=de) parsed via listing_json_xml; CC hit ~10."
+    },
+    {
+      "code": "silverein_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 45,
+      "max_env": "SILVEREIN_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "Silverein Careers - Recruitee /api/offers/ (base_url=silverein.recruitee.com); detail_json_from_listing. CC hit ~115."
+    },
+    {
+      "code": "werkenbijfivoor_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 45,
+      "max_env": "WERKENBIJFIVOOR_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "Fivoor Careers - Recruitee /api/offers/ (base_url=werkenbijfivoor.nl); detail_json_from_listing. CC hit ~100."
+    },
+    {
+      "code": "vebegofacilityservices3_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 45,
+      "max_env": "VEBEGOFACILITYSERVICES3_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "Vebego Facility Services Germany Careers - Recruitee /api/offers/ (base_url=vebegofacilityservices3.recruitee.com); detail_json_from_listing. CC hit ~89."
+    },
+    {
+      "code": "aikidosecurity_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 45,
+      "max_env": "AIKIDOSECURITY_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "Aikido Security Careers - Recruitee /api/offers/ (base_url=aikidosecurity.recruitee.com); detail_json_from_listing. CC hit ~73."
+    },
+    {
+      "code": "vencomaticgroup_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 45,
+      "max_env": "VENCOMATICGROUP_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "Vencomatic Group Careers - Recruitee /api/offers/ (base_url=vencomaticgroup.recruitee.com); detail_json_from_listing. CC hit ~60."
+    },
+    {
+      "code": "natuvion_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 45,
+      "max_env": "NATUVION_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "Natuvion GmbH Careers - Recruitee /api/offers/ (base_url=natuvion.recruitee.com); detail_json_from_listing. CC hit ~57."
+    },
+    {
+      "code": "movares_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 45,
+      "max_env": "MOVARES_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "Movares Careers - Recruitee /api/offers/ (base_url=werkenbij.movares.com); detail_json_from_listing. CC hit ~49."
+    },
+    {
+      "code": "alliade_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 45,
+      "max_env": "ALLIADE_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "Alliade Careers - Recruitee /api/offers/ (base_url=alliade.recruitee.com); detail_json_from_listing. CC hit ~44."
+    },
+    {
+      "code": "skkarriere_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 45,
+      "max_env": "SKKARRIERE_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "SÜDKURIER Medienhaus Careers - Recruitee /api/offers/ (base_url=skkarriere.recruitee.com); detail_json_from_listing. CC hit ~44."
+    },
+    {
+      "code": "fastned_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 45,
+      "max_env": "FASTNED_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "Fastned Careers - Recruitee /api/offers/ (base_url=fastned.recruitee.com); detail_json_from_listing. CC hit ~38."
+    },
+    {
+      "code": "imbgmbh_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 45,
+      "max_env": "IMBGMBH_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "IMB.Berlin GmbH Careers - Recruitee /api/offers/ (base_url=imbgmbh.recruitee.com); detail_json_from_listing. CC hit ~37."
+    },
+    {
+      "code": "iliabeauty_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 45,
+      "max_env": "ILIABEAUTY_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "ILIA, Inc. Careers - Recruitee /api/offers/ (base_url=iliabeauty.recruitee.com); detail_json_from_listing. CC hit ~35."
+    },
+    {
+      "code": "puregymswiss_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 45,
+      "max_env": "PUREGYMSWISS_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "PureGym AG Careers - Recruitee /api/offers/ (base_url=puregymswiss.recruitee.com); detail_json_from_listing. CC hit ~35."
+    },
+    {
+      "code": "chmedia_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 45,
+      "max_env": "CHMEDIA_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "CH Media Careers - Recruitee /api/offers/ (base_url=chmedia.recruitee.com); detail_json_from_listing. CC hit ~32."
+    },
+    {
+      "code": "stibbebv_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 45,
+      "max_env": "STIBBEBV_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "Stibbe Careers - Recruitee /api/offers/ (base_url=werkenbijstibbe.nl); detail_json_from_listing. CC hit ~31."
+    },
+    {
+      "code": "sovak3_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 45,
+      "max_env": "SOVAK3_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "SOVAK Careers - Recruitee /api/offers/ (base_url=sovak3.recruitee.com); detail_json_from_listing. CC hit ~30."
+    },
+    {
+      "code": "aidigital_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 45,
+      "max_env": "AIDIGITAL_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "AI Digital Careers - Recruitee /api/offers/ (base_url=aidigital.recruitee.com); detail_json_from_listing. CC hit ~28."
+    },
+    {
+      "code": "stvdbrink_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 45,
+      "max_env": "STVDBRINK_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "St vd Brink Careers - Recruitee /api/offers/ (base_url=stvdbrink.recruitee.com); detail_json_from_listing. CC hit ~26."
+    },
+    {
+      "code": "hyand_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 45,
+      "max_env": "HYAND_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "HyPlus Technology GmbH Careers - Recruitee /api/offers/ (base_url=careers.hyplus-group.com); detail_json_from_listing. CC hit ~23."
+    },
+    {
+      "code": "mosadex_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 45,
+      "max_env": "MOSADEX_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "Mosadex Careers - Recruitee /api/offers/ (base_url=mosadex.recruitee.com); detail_json_from_listing. CC hit ~22."
+    },
+    {
+      "code": "mondaymerch_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 45,
+      "max_env": "MONDAYMERCH_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "Monday Merch Careers - Recruitee /api/offers/ (base_url=mondaymerch.recruitee.com); detail_json_from_listing. CC hit ~19."
+    },
+    {
+      "code": "stayery_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 45,
+      "max_env": "STAYERY_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "STAYERY. Careers - Recruitee /api/offers/ (base_url=jobs.stayery.com); detail_json_from_listing. CC hit ~19."
+    },
+    {
+      "code": "hubvisory_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 45,
+      "max_env": "HUBVISORY_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "Hubvisory Careers - Recruitee /api/offers/ (base_url=hubvisory.recruitee.com); detail_json_from_listing. CC hit ~18."
+    },
+    {
+      "code": "momomedicalbv_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 45,
+      "max_env": "MOMOMEDICALBV_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "Momo Medical Careers - Recruitee /api/offers/ (base_url=momomedical.recruitee.com); detail_json_from_listing. CC hit ~18."
+    },
+    {
+      "code": "mrmarinegroup_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 45,
+      "max_env": "MRMARINEGROUP_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "Mr. Marine Careers - Recruitee /api/offers/ (base_url=mrmarinegroup.recruitee.com); detail_json_from_listing. CC hit ~18."
+    },
+    {
+      "code": "werkenbijadesso_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 45,
+      "max_env": "WERKENBIJADESSO_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "adesso Netherlands Careers - Recruitee /api/offers/ (base_url=werkenbijadesso.recruitee.com); detail_json_from_listing. CC hit ~18."
+    },
+    {
+      "code": "werkenbijhiltermann_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 45,
+      "max_env": "WERKENBIJHILTERMANN_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "Hiltermann Lease BV Careers - Recruitee /api/offers/ (base_url=werkenbijhiltermann.recruitee.com); detail_json_from_listing. CC hit ~17."
+    },
+    {
+      "code": "agencedeservicesetdepaiement_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 45,
+      "max_env": "AGENCEDESERVICESETDEPAIEMENT_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "Agence de services et de paiement Careers - Recruitee /api/offers/ (base_url=agencedeservicesetdepaiement.recruitee.com); detail_json_from_listing. CC hit ~15."
+    },
+    {
+      "code": "myflexbox_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 45,
+      "max_env": "MYFLEXBOX_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "MYFLEXBOX Austria GmbH Careers - Recruitee /api/offers/ (base_url=myflexbox.recruitee.com); detail_json_from_listing. CC hit ~15."
+    },
+    {
+      "code": "vicentra_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 45,
+      "max_env": "VICENTRA_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "ViCentra B.V. Careers - Recruitee /api/offers/ (base_url=vicentra.recruitee.com); detail_json_from_listing. CC hit ~15."
+    },
+    {
+      "code": "werkenbijnedcargo_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 45,
+      "max_env": "WERKENBIJNEDCARGO_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "Nedcargo Careers - Recruitee /api/offers/ (base_url=nedcargo.com); detail_json_from_listing. CC hit ~15."
+    },
+    {
+      "code": "allshoretalent_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 45,
+      "max_env": "ALLSHORETALENT_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "Allshore Talent Careers - Recruitee /api/offers/ (base_url=allshoretalent.recruitee.com); detail_json_from_listing. CC hit ~14."
+    },
+    {
+      "code": "huizingharvest_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 45,
+      "max_env": "HUIZINGHARVEST_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "HuizingHarvest B.V. Careers - Recruitee /api/offers/ (base_url=huizingharvest.recruitee.com); detail_json_from_listing. CC hit ~14."
+    },
+    {
+      "code": "smedleygroup_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 45,
+      "max_env": "SMEDLEYGROUP_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "Smedley Group Careers - Recruitee /api/offers/ (base_url=smedleygroup.recruitee.com); detail_json_from_listing. CC hit ~14."
+    },
+    {
+      "code": "sobinco_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 45,
+      "max_env": "SOBINCO_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "Sobinco Careers - Recruitee /api/offers/ (base_url=sobinco.recruitee.com); detail_json_from_listing. CC hit ~14."
+    },
+    {
+      "code": "stadtwerkeesslingen_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 45,
+      "max_env": "STADTWERKEESSLINGEN_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "Stadtwerke Esslingen am Neckar GmbH & Co. KG Careers - Recruitee /api/offers/ (base_url=stadtwerkeesslingen.recruitee.com); detail_json_from_listing. CC hit ~14."
+    },
+    {
+      "code": "werkenbijbrandnewday_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 45,
+      "max_env": "WERKENBIJBRANDNEWDAY_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "Brand New Day Careers - Recruitee /api/offers/ (base_url=werkenbij.brandnewday.nl); detail_json_from_listing. CC hit ~13."
+    },
+    {
+      "code": "bwgfoods_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 45,
+      "max_env": "BWGFOODS_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "BWG Foods Careers - Recruitee /api/offers/ (base_url=bwgfoods.recruitee.com); detail_json_from_listing. CC hit ~12."
+    },
+    {
+      "code": "hoteldewittebergen_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 45,
+      "max_env": "HOTELDEWITTEBERGEN_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "Hotel Hilversum - de Witte Bergen Careers - Recruitee /api/offers/ (base_url=vacatures.hoteldewittebergen.nl); detail_json_from_listing. CC hit ~12."
+    },
+    {
+      "code": "spectrumam_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 45,
+      "max_env": "SPECTRUMAM_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "SpectrumAM Careers - Recruitee /api/offers/ (base_url=spectrumam.recruitee.com); detail_json_from_listing. CC hit ~12."
+    },
+    {
+      "code": "spinninrecordsandwmgbenelux_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 45,
+      "max_env": "SPINNINRECORDSANDWMGBENELUX_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "Amsterdam Music Harbour Careers - Recruitee /api/offers/ (base_url=spinninrecordsandwmgbenelux.recruitee.com); detail_json_from_listing. CC hit ~12."
+    },
+    {
+      "code": "werkenbijtrip_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 45,
+      "max_env": "WERKENBIJTRIP_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "TRIP Advocaten Notarissen Careers - Recruitee /api/offers/ (base_url=werkenbijtrip.recruitee.com); detail_json_from_listing. CC hit ~12."
+    },
+    {
+      "code": "claus_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 45,
+      "max_env": "CLAUS_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "Claus Group Careers - Recruitee /api/offers/ (base_url=claus.recruitee.com); detail_json_from_listing. CC hit ~11."
+    },
+    {
+      "code": "myrunway_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 45,
+      "max_env": "MYRUNWAY_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "MyRunway Careers - Recruitee /api/offers/ (base_url=myrunway.recruitee.com); detail_json_from_listing. CC hit ~11."
+    },
+    {
+      "code": "veaxo_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 45,
+      "max_env": "VEAXO_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "VEAXO Unternehmensgruppe Careers - Recruitee /api/offers/ (base_url=veaxo.recruitee.com); detail_json_from_listing. CC hit ~11."
+    },
+    {
+      "code": "mstudio_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 45,
+      "max_env": "MSTUDIO_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "M-studio Careers - Recruitee /api/offers/ (base_url=mstudio.recruitee.com); detail_json_from_listing. CC hit ~10."
+    },
+    {
+      "code": "somniosoftware_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 45,
+      "max_env": "SOMNIOSOFTWARE_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "Somnio Software Careers - Recruitee /api/offers/ (base_url=somniosoftware.recruitee.com); detail_json_from_listing. CC hit ~10."
+    },
+    {
+      "code": "werkenbijdeafm_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 45,
+      "max_env": "WERKENBIJDEAFM_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "Autoriteit Financiele Markten Careers - Recruitee /api/offers/ (base_url=werkenbijdeafm.recruitee.com); detail_json_from_listing. CC hit ~10."
+    },
+    {
+      "code": "werkenbijdecantharel_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 45,
+      "max_env": "WERKENBIJDECANTHAREL_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "Van der Valk Hotel Apeldoorn - de Cantharel Careers - Recruitee /api/offers/ (base_url=vacatures.vandervalkapeldoorn.nl); detail_json_from_listing. CC hit ~10."
+    },
+    {
+      "code": "neurabilities_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 45,
+      "max_env": "NEURABILITIES_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "Neurabilities Careers - BambooHR /careers/list + /careers/{id}/detail; CC hit ~52."
+    },
+    {
+      "code": "avivahealth_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 45,
+      "max_env": "AVIVAHEALTH_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "Avivahealth Careers - BambooHR /careers/list + /careers/{id}/detail; CC hit ~44."
+    },
+    {
+      "code": "swlahealth_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 45,
+      "max_env": "SWLAHEALTH_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "Swlahealth Careers - BambooHR /careers/list + /careers/{id}/detail; CC hit ~40."
+    },
+    {
+      "code": "teamargenta_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 45,
+      "max_env": "TEAMARGENTA_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "Teamargenta Careers - BambooHR /careers/list + /careers/{id}/detail; CC hit ~39."
+    },
+    {
+      "code": "bldmpr_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 45,
+      "max_env": "BLDMPR_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "Bldmpr Careers - BambooHR /careers/list + /careers/{id}/detail; CC hit ~32."
+    },
+    {
+      "code": "newmedica_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 45,
+      "max_env": "NEWMEDICA_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "Newmedica Careers - BambooHR /careers/list + /careers/{id}/detail; CC hit ~27."
+    },
+    {
+      "code": "beqom_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 45,
+      "max_env": "BEQOM_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "Beqom Careers - BambooHR /careers/list + /careers/{id}/detail; CC hit ~26."
+    },
+    {
+      "code": "boundlesslife_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 45,
+      "max_env": "BOUNDLESSLIFE_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "Boundlesslife Careers - BambooHR /careers/list + /careers/{id}/detail; CC hit ~25."
+    },
+    {
+      "code": "calpionplutus_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 45,
+      "max_env": "CALPIONPLUTUS_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "Calpionplutus Careers - BambooHR /careers/list + /careers/{id}/detail; CC hit ~25."
+    },
+    {
+      "code": "bmrhc_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 45,
+      "max_env": "BMRHC_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "Bmrhc Careers - BambooHR /careers/list + /careers/{id}/detail; CC hit ~24."
+    },
+    {
+      "code": "bouchier_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 45,
+      "max_env": "BOUCHIER_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "Bouchier Careers - BambooHR /careers/list + /careers/{id}/detail; CC hit ~21."
+    },
+    {
+      "code": "nhainc_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 45,
+      "max_env": "NHAINC_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "Nhainc Careers - BambooHR /careers/list + /careers/{id}/detail; CC hit ~20."
+    },
+    {
+      "code": "bluprintx_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 45,
+      "max_env": "BLUPRINTX_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "Bluprintx Careers - BambooHR /careers/list + /careers/{id}/detail; CC hit ~19."
+    },
+    {
+      "code": "carepathinjury_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 45,
+      "max_env": "CAREPATHINJURY_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "Carepathinjury Careers - BambooHR /careers/list + /careers/{id}/detail; CC hit ~19."
+    },
+    {
+      "code": "nomadgcs_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 45,
+      "max_env": "NOMADGCS_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "Nomadgcs Careers - BambooHR /careers/list + /careers/{id}/detail; CC hit ~19."
+    },
+    {
+      "code": "asgi_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 45,
+      "max_env": "ASGI_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "Asgi Careers - BambooHR /careers/list + /careers/{id}/detail; CC hit ~18."
+    },
+    {
+      "code": "aspirets_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 45,
+      "max_env": "ASPIRETS_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "Aspirets Careers - BambooHR /careers/list + /careers/{id}/detail; CC hit ~18."
+    },
+    {
+      "code": "malonesolutions_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 45,
+      "max_env": "MALONESOLUTIONS_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "Malonesolutions Careers - BambooHR /careers/list + /careers/{id}/detail; CC hit ~18."
+    },
+    {
+      "code": "neximhealthcare_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 45,
+      "max_env": "NEXIMHEALTHCARE_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "Neximhealthcare Careers - BambooHR /careers/list + /careers/{id}/detail; CC hit ~18."
+    },
+    {
+      "code": "bowery_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 45,
+      "max_env": "BOWERY_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "Bowery Careers - BambooHR /careers/list + /careers/{id}/detail; CC hit ~17."
+    },
+    {
+      "code": "northwesthumanservices_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 45,
+      "max_env": "NORTHWESTHUMANSERVICES_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "Northwesthumanservices Careers - BambooHR /careers/list + /careers/{id}/detail; CC hit ~17."
+    },
+    {
+      "code": "avjet_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 45,
+      "max_env": "AVJET_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "Avjet Careers - BambooHR /careers/list + /careers/{id}/detail; CC hit ~16."
+    },
+    {
+      "code": "bonhams_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 45,
+      "max_env": "BONHAMS_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "Bonhams Careers - BambooHR /careers/list + /careers/{id}/detail; CC hit ~16."
+    },
+    {
+      "code": "capstonesolutions_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 45,
+      "max_env": "CAPSTONESOLUTIONS_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "Capstonesolutions Careers - BambooHR /careers/list + /careers/{id}/detail; CC hit ~16."
+    },
+    {
+      "code": "attivogroup_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 45,
+      "max_env": "ATTIVOGROUP_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "Attivogroup Careers - BambooHR /careers/list + /careers/{id}/detail; CC hit ~15."
+    },
+    {
+      "code": "baktertillysnt_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 45,
+      "max_env": "BAKTERTILLYSNT_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "Baktertillysnt Careers - BambooHR /careers/list + /careers/{id}/detail; CC hit ~15."
+    },
+    {
+      "code": "bastionhealth_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 45,
+      "max_env": "BASTIONHEALTH_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "Bastionhealth Careers - BambooHR /careers/list + /careers/{id}/detail; CC hit ~15."
+    },
+    {
+      "code": "noorahealth_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 45,
+      "max_env": "NOORAHEALTH_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "Noorahealth Careers - BambooHR /careers/list + /careers/{id}/detail; CC hit ~15."
+    },
+    {
+      "code": "ncdmm_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 45,
+      "max_env": "NCDMM_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "Ncdmm Careers - BambooHR /careers/list + /careers/{id}/detail; CC hit ~14."
+    },
+    {
+      "code": "ausland_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 45,
+      "max_env": "AUSLAND_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "Ausland Careers - BambooHR /careers/list + /careers/{id}/detail; CC hit ~13."
+    },
+    {
+      "code": "brigadebgc_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 45,
+      "max_env": "BRIGADEBGC_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "Brigadebgc Careers - BambooHR /careers/list + /careers/{id}/detail; CC hit ~13."
+    },
+    {
+      "code": "artmoehn_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 45,
+      "max_env": "ARTMOEHN_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "Artmoehn Careers - BambooHR /careers/list + /careers/{id}/detail; CC hit ~12."
+    },
+    {
+      "code": "mvmhr_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 45,
+      "max_env": "MVMHR_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "Mvmhr Careers - BambooHR /careers/list + /careers/{id}/detail; CC hit ~12."
+    },
+    {
+      "code": "svante_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 45,
+      "max_env": "SVANTE_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "Svante Careers - BambooHR /careers/list + /careers/{id}/detail; CC hit ~12."
+    },
+    {
+      "code": "bronteconstruction_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 45,
+      "max_env": "BRONTECONSTRUCTION_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "Bronteconstruction Careers - BambooHR /careers/list + /careers/{id}/detail; CC hit ~11."
+    },
+    {
+      "code": "bulletproof_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 45,
+      "max_env": "BULLETPROOF_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "Bulletproof Careers - BambooHR /careers/list + /careers/{id}/detail; CC hit ~11."
+    },
+    {
+      "code": "lossprevention_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 45,
+      "max_env": "LOSSPREVENTION_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "Lossprevention Careers - BambooHR /careers/list + /careers/{id}/detail; CC hit ~11."
+    },
+    {
+      "code": "mikisewgroup_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 45,
+      "max_env": "MIKISEWGROUP_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "Mikisewgroup Careers - BambooHR /careers/list + /careers/{id}/detail; CC hit ~11."
+    },
+    {
+      "code": "newbrunswickcounselingcenter_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 45,
+      "max_env": "NEWBRUNSWICKCOUNSELINGCENTER_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "Newbrunswickcounselingcenter Careers - BambooHR /careers/list + /careers/{id}/detail; CC hit ~11."
+    },
+    {
+      "code": "newspring_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 45,
+      "max_env": "NEWSPRING_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "Newspring Careers - BambooHR /careers/list + /careers/{id}/detail; CC hit ~11."
+    },
+    {
+      "code": "atlaselementary_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 45,
+      "max_env": "ATLASELEMENTARY_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "Atlaselementary Careers - BambooHR /careers/list + /careers/{id}/detail; CC hit ~10."
+    },
+    {
+      "code": "bearpark_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 45,
+      "max_env": "BEARPARK_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "Bearpark Careers - BambooHR /careers/list + /careers/{id}/detail; CC hit ~10."
+    },
+    {
+      "code": "burnsgroup_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 45,
+      "max_env": "BURNSGROUP_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "Burnsgroup Careers - BambooHR /careers/list + /careers/{id}/detail; CC hit ~10."
+    },
+    {
+      "code": "canyonhills_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 45,
+      "max_env": "CANYONHILLS_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "Canyonhills Careers - BambooHR /careers/list + /careers/{id}/detail; CC hit ~10."
+    },
+    {
+      "code": "nativeforward_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 45,
+      "max_env": "NATIVEFORWARD_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "Nativeforward Careers - BambooHR /careers/list + /careers/{id}/detail; CC hit ~10."
+    },
+    {
+      "code": "nordersupply_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 45,
+      "max_env": "NORDERSUPPLY_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "Nordersupply Careers - BambooHR /careers/list + /careers/{id}/detail; CC hit ~10."
+    },
+    {
+      "code": "tellurideacademy_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 45,
+      "max_env": "TELLURIDEACADEMY_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "Tellurideacademy Careers - BambooHR /careers/list + /careers/{id}/detail; CC hit ~10."
+    },
+    {
+      "code": "thecommunitychurch_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 45,
+      "max_env": "THECOMMUNITYCHURCH_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "Thecommunitychurch Careers - BambooHR /careers/list + /careers/{id}/detail; CC hit ~10."
     }
   ]
 }
