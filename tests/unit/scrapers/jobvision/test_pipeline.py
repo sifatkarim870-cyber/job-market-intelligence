@@ -77,9 +77,7 @@ def persisted(monkeypatch: pytest.MonkeyPatch) -> list[dict[str, Any]]:
     """
     calls: list[dict[str, Any]] = []
 
-    def fake_persist(
-        self: Any, session: Any, cleaned_jobs: list[Any], raw_count: int, result: Any
-    ) -> None:
+    def fake_persist(self: Any, session: Any, cleaned_jobs: list[Any], raw_count: int, result: Any) -> None:
         # Like the real one, it claims a session id for the run.
         result.session_id = 7
         calls.append({"cleaned_jobs": cleaned_jobs, "raw_count": raw_count, "result": result})
@@ -152,9 +150,7 @@ class TestSkipKnownWiring:
 
 
 class TestKnownIdsLoading:
-    def test_uses_override_session_without_opening_a_new_one(
-        self, monkeypatch: pytest.MonkeyPatch
-    ) -> None:
+    def test_uses_override_session_without_opening_a_new_one(self, monkeypatch: pytest.MonkeyPatch) -> None:
         pipeline = _pipeline(FakeClient(), FakeRepository(ids={KNOWN_ID}))
 
         def explode() -> Any:
@@ -171,9 +167,7 @@ class TestKnownIdsLoading:
 
 
 class TestBatchFlow:
-    def test_records_are_parsed_cleaned_and_persisted(
-        self, persisted: list[dict[str, Any]]
-    ) -> None:
+    def test_records_are_parsed_cleaned_and_persisted(self, persisted: list[dict[str, Any]]) -> None:
         record = {"url": URL, "payload": {"id": 42, "title": "کارمند آزمایشی"}}
         client = FakeClient(records=[record])
         pipeline = _pipeline(client, min_expected_jobs=1)

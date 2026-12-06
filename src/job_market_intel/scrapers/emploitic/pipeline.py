@@ -68,9 +68,7 @@ class EmploiticPipeline:
             repository = JobRepository()
         self.repository = repository
 
-    def run(
-        self, *, store_db: bool = True, session_override: Any | None = None
-    ) -> EmploiticPipelineRunResult:
+    def run(self, *, store_db: bool = True, session_override: Any | None = None) -> EmploiticPipelineRunResult:
         """Run the Emploitic pipeline end-to-end."""
         logger.info("Starting Emploitic automated pipeline run (store_db={}).", store_db)
 
@@ -111,9 +109,7 @@ class EmploiticPipeline:
         result: EmploiticPipelineRunResult,
     ) -> None:
         source_id = self.repository.get_source_id_by_code(session, "emploitic")
-        session_id = self.repository.create_scraping_session(
-            session, source_id=source_id, trigger_type="manual"
-        )
+        session_id = self.repository.create_scraping_session(session, source_id=source_id, trigger_type="manual")
         result.session_id = session_id
 
         counts = self.repository.save_cleaned_jobs(

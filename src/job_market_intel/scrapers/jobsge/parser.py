@@ -285,11 +285,7 @@ def parse_listing(html: str, page: int = 1) -> dict[str, dict]:
         # short non-date cell remains.
         dates = [t for t in texts if _DAY_FIRST_RE.match(t)]
         company = next(
-            (
-                t
-                for t in texts
-                if t and t != title and t not in dates and len(t) < 90 and "\n" not in t
-            ),
+            (t for t in texts if t and t != title and t not in dates and len(t) < 90 and "\n" not in t),
             None,
         )
         published = deadline = None
@@ -402,12 +398,8 @@ class JobsGeParser:
         today: date | None = None,
     ) -> RawJobsGeJob:
         if not html:
-            raise JobsGeParseError(
-                f"jobs.ge posting {job_id} has no rendered HTML; the detail page was not fetched."
-            )
-        return parse_detail(
-            job_id, html, url=url, listing_page=listing_page, hints=hints, today=today
-        )
+            raise JobsGeParseError(f"jobs.ge posting {job_id} has no rendered HTML; the detail page was not fetched.")
+        return parse_detail(job_id, html, url=url, listing_page=listing_page, hints=hints, today=today)
 
     def parse_many(self, records: list[dict]) -> tuple[list[RawJobsGeJob], list[str]]:
         parsed: list[RawJobsGeJob] = []

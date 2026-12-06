@@ -46,10 +46,7 @@ def main() -> int:
 
     print(f"Target database: {target}")
     print()
-    header = (
-        f"{'source_code':<20} {'jobs':>7} {'active':>7}  "
-        f"{'last run (UTC)':<22} {'status':<10} posting dates"
-    )
+    header = f"{'source_code':<20} {'jobs':>7} {'active':>7}  {'last run (UTC)':<22} {'status':<10} posting dates"
     print(header)
     print("-" * len(header))
     for r in rows:

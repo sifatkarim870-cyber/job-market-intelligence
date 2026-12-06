@@ -15,7 +15,7 @@ from .config import JobbkkSettings
 from .exceptions import JobbkkAPIError
 from .models import RawJobbkkJob
 
-_DETAIL_LINK_RE = re.compile(r'/jobs/(?:detail|detailurgent)/([0-9]+)/([0-9]+)')
+_DETAIL_LINK_RE = re.compile(r"/jobs/(?:detail|detailurgent)/([0-9]+)/([0-9]+)")
 _JSON_LD_RE = re.compile(r'<script type="application/ld\+json">(.*?)</script>', re.DOTALL)
 
 
@@ -101,7 +101,7 @@ class JobbkkClient:
             return None
 
         # Optional HTML title
-        title_match = re.search(r'<title>(.*?)</title>', html_doc)
+        title_match = re.search(r"<title>(.*?)</title>", html_doc)
         html_title = title_match.group(1).strip() if title_match else None
 
         return RawJobbkkJob(
@@ -112,9 +112,7 @@ class JobbkkClient:
             html_title=html_title,
         )
 
-    def fetch_all_details(
-        self, items: list[tuple[str, str, str]]
-    ) -> list[RawJobbkkJob]:
+    def fetch_all_details(self, items: list[tuple[str, str, str]]) -> list[RawJobbkkJob]:
         """Fetch full details for a batch of jobs with rate limiting."""
         raw_jobs: list[RawJobbkkJob] = []
         logger.info("Fetching details for {} JobBKK postings...", len(items))

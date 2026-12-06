@@ -182,18 +182,12 @@ class RawHRGeJob(BaseModel):
             requirements = {}
 
         customer_name = entry.get("customerName")
-        if (
-            not isinstance(customer_name, str)
-            or not customer_name.strip()
-            or entry.get("isAnonymous") is True
-        ):
+        if not isinstance(customer_name, str) or not customer_name.strip() or entry.get("isAnonymous") is True:
             customer_name = "Anonymous"
 
         addresses = entry.get("addresses") or entry.get("locations") or []
         if isinstance(addresses, list):
-            location = (
-                ", ".join(a.strip() for a in addresses if isinstance(a, str) and a.strip()) or None
-            )
+            location = ", ".join(a.strip() for a in addresses if isinstance(a, str) and a.strip()) or None
         elif isinstance(addresses, str) and addresses.strip():
             location = addresses.strip()
         else:
@@ -235,9 +229,7 @@ class RawHRGeJob(BaseModel):
                 else None
             ),
             work_schedule_raw=(
-                requirements.get("workScheduleName")
-                if isinstance(requirements.get("workScheduleName"), str)
-                else None
+                requirements.get("workScheduleName") if isinstance(requirements.get("workScheduleName"), str) else None
             ),
             work_form_raw=entry.get("employmentFormTypeName")
             if isinstance(entry.get("employmentFormTypeName"), str)

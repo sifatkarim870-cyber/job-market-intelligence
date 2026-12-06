@@ -6,10 +6,9 @@ import html as html_lib
 import logging
 import re
 from datetime import datetime
-from typing import Any
 
 from job_market_intel.cleaning.common import CleanedJob
-from .exceptions import VrabotuvanjeMkParseError
+
 from .models import RawVrabotuvanjeMkJob
 
 logger = logging.getLogger(__name__)
@@ -53,7 +52,7 @@ def _parse_iso_date(dt_str: str | None) -> datetime | None:
 class VrabotuvanjeMkParser:
     """Parses RawVrabotuvanjeMkJob models into CleanedJob records."""
 
-    def parse_job(self, job: RawVrabotuvanjeMkJob) -> CleanedJob | None:
+    def parse_job(self, job: RawVrabotuvanjeMkJob) -> CleanedJob | None:  # noqa: C901
         """Transform a single RawVrabotuvanjeMkJob into CleanedJob."""
         data = job.data
 
@@ -62,7 +61,7 @@ class VrabotuvanjeMkParser:
         if data and "title" in data:
             title = str(data["title"]).strip()
         if not title and job.raw_html:
-            h1_m = re.search(r'<h1[^>]*>(.*?)</h1>', job.raw_html, re.DOTALL)
+            h1_m = re.search(r"<h1[^>]*>(.*?)</h1>", job.raw_html, re.DOTALL)
             if h1_m:
                 title = _strip_html(h1_m.group(1))
 
@@ -88,7 +87,11 @@ class VrabotuvanjeMkParser:
                     location_cleaned = f"{summary.strip()}, North Macedonia"
 
         # Description
-        desc_parts: list[str] = [title, f"Работодавач: {company_name}", f"Локација: {location_cleaned}"]
+        desc_parts: list[str] = [
+            title,
+            f"Работодавач: {company_name}",
+            f"Локација: {location_cleaned}",
+        ]
         if data:
             desc_text = _strip_html(data.get("description"))
             req_text = _strip_html(data.get("requirements"))

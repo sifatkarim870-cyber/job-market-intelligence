@@ -66,9 +66,7 @@ class RawApnaJob(BaseModel):
     closing_date: date | None = Field(default=None)
 
     direct_apply: bool | None = Field(default=None)
-    applicant_country: str | None = Field(
-        default=None, description="applicantLocationRequirements."
-    )
+    applicant_country: str | None = Field(default=None, description="applicantLocationRequirements.")
 
     url: str | None = Field(default=None)
     listing_page: int | None = Field(default=None, description="Which listing page found it.")

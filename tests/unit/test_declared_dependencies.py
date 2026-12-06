@@ -62,6 +62,10 @@ ALIASES: dict[str, str] = {
     "bs4": "beautifulsoup4",
     "dotenv": "python-dotenv",
     "selenium": "seleniumbase",
+    # psycopg2 is distributed as psycopg2-binary; PyYAML's import name is yaml
+    # while its distribution name is pyyaml.
+    "psycopg2": "psycopg2-binary",
+    "yaml": "pyyaml",
     # sentence-transformers requires both; the translation kernel imports
     # them directly rather than through sentence_transformers.
     "torch": "sentence-transformers",
@@ -73,9 +77,7 @@ ALIASES: dict[str, str] = {
 #: Stored normalised, the same way imports are, so the comparison is not a
 #: test of underscore-vs-hyphen luck.
 FIRST_PARTY_SCRIPTS: frozenset[str] = frozenset(
-    p.stem.lower().replace("_", "-")
-    for p in (REPO / "scripts").glob("*.py")
-    if not p.stem.startswith("_")
+    p.stem.lower().replace("_", "-") for p in (REPO / "scripts").glob("*.py") if not p.stem.startswith("_")
 )
 
 

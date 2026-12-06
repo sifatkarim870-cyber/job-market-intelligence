@@ -71,10 +71,8 @@ def test_course_link_becomes_a_query_free_detail_url() -> None:
     courses = client._course_links(COMPANY_PAGE, "https://job.mynavi.jp/27")
 
     assert [course["url"] for course in courses] == [
-        "https://job.mynavi.jp/27/pc/search/corp211619/recruiting_course27037949/"
-        "recruiting_course.html",
-        "https://job.mynavi.jp/27/pc/search/corp211619/recruiting_course27058549/"
-        "recruiting_course.html",
+        "https://job.mynavi.jp/27/pc/search/corp211619/recruiting_course27037949/recruiting_course.html",
+        "https://job.mynavi.jp/27/pc/search/corp211619/recruiting_course27058549/recruiting_course.html",
     ]
 
 

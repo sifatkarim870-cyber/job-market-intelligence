@@ -38,7 +38,7 @@ class BurzaradaHrParser:
         except ValueError:
             return None
 
-    def parse_job(self, raw: RawBurzaradaHrJob) -> CleanedJob:
+    def parse_job(self, raw: RawBurzaradaHrJob) -> CleanedJob:  # noqa: C901
         """Parse raw Burza rada HZZ HTML into a CleanedJob instance."""
         soup = BeautifulSoup(raw.html_content, "html.parser")
         main = soup.find("main") or soup.find(id=re.compile(r"MainContent", re.I)) or soup.body or soup

@@ -94,9 +94,7 @@ def test_external_json_listing_uses_hydra_member() -> None:
         ),
     )
 
-    jobs = client._jobs_from_payload(
-        {"hydra:member": [{"id": 54482}, {"id": 54483}, {"no_id": True}]}
-    )
+    jobs = client._jobs_from_payload({"hydra:member": [{"id": 54482}, {"id": 54483}, {"no_id": True}]})
 
     assert [job["url"] for job in jobs] == [
         "https://example.invalid/jobs/54482",
@@ -136,9 +134,7 @@ def test_json_listing_template_can_name_nested_item_fields() -> None:
         }
     )
 
-    assert jobs[0]["url"] == (
-        "https://example.invalid/c/green-cross-inc/jobs/269315/human-resources-intern"
-    )
+    assert jobs[0]["url"] == ("https://example.invalid/c/green-cross-inc/jobs/269315/human-resources-intern")
 
 
 def test_json_detail_renders_mapped_fields_as_html() -> None:
@@ -213,9 +209,7 @@ def test_json_detail_template_joins_pay_parts_into_one_line() -> None:
             update={
                 "detail_json_map": {
                     "title": "results.vacancyDetails.vacancyTitle",
-                    "salary": (
-                        "{results.vacancyDetails.payType} {results.vacancyDetails.minimumPay}"
-                    ),
+                    "salary": ("{results.vacancyDetails.payType} {results.vacancyDetails.minimumPay}"),
                 }
             }
         ),
@@ -263,9 +257,7 @@ def test_an_unmapped_json_field_does_not_render_the_whole_payload() -> None:
     """
     client = HtmlScraperClient(
         "unit_test",
-        site_config=_site_config().model_copy(
-            update={"detail_json_map": {"title": "title", "company": ""}}
-        ),
+        site_config=_site_config().model_copy(update={"detail_json_map": {"title": "title", "company": ""}}),
     )
     payload = {"title": "Cleaner/Janitor", "results": {"vacancyDetails": {"pay": 29.68}}}
 
@@ -276,9 +268,7 @@ def test_an_unmapped_json_field_does_not_render_the_whole_payload() -> None:
 
 
 def _ld_html(*blocks: object) -> str:
-    scripts = "".join(
-        f"<script type='application/ld+json'>{json.dumps(block)}</script>" for block in blocks
-    )
+    scripts = "".join(f"<script type='application/ld+json'>{json.dumps(block)}</script>" for block in blocks)
     return f"<html><head>{scripts}</head><body><h1>Job</h1></body></html>"
 
 
@@ -353,9 +343,7 @@ def test_json_cursor_pagination_appends_the_remembered_token() -> None:
 
     client._remember_listing_cursor({"nextPageToken": "abc+/="})
 
-    assert client.listing_data_url(2) == (
-        "https://api.example.invalid/jobs?query=&pageToken=abc%2B%2F%3D"
-    )
+    assert client.listing_data_url(2) == ("https://api.example.invalid/jobs?query=&pageToken=abc%2B%2F%3D")
 
 
 def test_html_offset_pagination_uses_page_size() -> None:
@@ -389,9 +377,7 @@ def _post_client(**overrides) -> HtmlScraperClient:
         update={
             "listing_json_url": "https://api.example.invalid/v2/search/opportunities",
             "listing_json_method": "POST",
-            "listing_json_body": (
-                '{"limit":{limit},"offset":{offset},"sort_order":"newest","is_opportunity":true}'
-            ),
+            "listing_json_body": ('{"limit":{limit},"offset":{offset},"sort_order":"newest","is_opportunity":true}'),
             "listing_page_size": 20,
             "listing_json_path": "data.opportunities",
             **overrides,
@@ -529,9 +515,7 @@ def test_embedded_detail_json_can_be_the_text_of_a_script() -> None:
 def test_mapped_json_html_carries_the_employment_type() -> None:
     client = HtmlScraperClient(
         "unit_test",
-        site_config=_site_config().model_copy(
-            update={"detail_json_map": {"employment_type": "job_type"}}
-        ),
+        site_config=_site_config().model_copy(update={"detail_json_map": {"employment_type": "job_type"}}),
     )
 
     html = client._json_detail_as_html({"job_type": "Purna Waktu"}, "https://example.invalid/1")
@@ -622,9 +606,7 @@ def test_json_detail_can_publish_the_postings_canonical_url(monkeypatch) -> None
     records, failures = client.fetch_raw_jobs(max_jobs=1)
 
     assert failures == {}
-    assert records[0]["url"] == (
-        "https://example.invalid/empleos/cajero-repositor-s.a-2192601.html"
-    )
+    assert records[0]["url"] == ("https://example.invalid/empleos/cajero-repositor-s.a-2192601.html")
     assert records[0]["job_id"] == "2192601"
     assert "Cajero Repositor" in records[0]["html"]
 

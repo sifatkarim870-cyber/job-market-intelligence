@@ -51,9 +51,7 @@ class NetEmpregosPipelineRunResult(BaseModel):
     updated_count: int = Field(default=0, description="Existing jobs updated.")
     unchanged_count: int = Field(default=0, description="Skipped (identical content hash).")
     failed_count: int = Field(default=0, description="Records that failed persistence.")
-    fetch_failures: int = Field(
-        default=0, description="Postings or listings that failed during fetch."
-    )
+    fetch_failures: int = Field(default=0, description="Postings or listings that failed during fetch.")
     session_id: int | None = Field(default=None, description="ops.scraping_sessions id.")
     issues: list[str] = Field(default_factory=list)
 
@@ -145,9 +143,7 @@ class NetEmpregosPipeline:
                         result.unchanged_count += 1
                 except Exception as exc:  # noqa: BLE001 - one row must not stop the batch
                     result.failed_count += 1
-                    logger.warning(
-                        "failed to persist Net-Empregos job {}: {}", job.source_job_id, exc
-                    )
+                    logger.warning("failed to persist Net-Empregos job {}: {}", job.source_job_id, exc)
             session.commit()
 
         logger.info(

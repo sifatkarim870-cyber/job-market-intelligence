@@ -53,9 +53,7 @@ class MyJobPipeline:
         self.settings = settings or MyJobSettings()
         self.client = client or MyJobClient(settings=self.settings)
         self.parser = parser or MyJobParser()
-        self.validator = validator or MyJobBatchValidator(
-            settings=validation_settings or MyJobValidationSettings()
-        )
+        self.validator = validator or MyJobBatchValidator(settings=validation_settings or MyJobValidationSettings())
         if cleaner is None:
             from job_market_intel.cleaning.myjob_cleaner import MyJobCleaner
 
@@ -68,9 +66,7 @@ class MyJobPipeline:
             repository = JobRepository()
         self.repository = repository
 
-    def run(
-        self, *, store_db: bool = True, session_override: Any | None = None
-    ) -> MyJobPipelineRunResult:
+    def run(self, *, store_db: bool = True, session_override: Any | None = None) -> MyJobPipelineRunResult:
         """Run the MyJob.mu pipeline end-to-end."""
         logger.info("Starting MyJob.mu automated pipeline run (store_db={}).", store_db)
 
@@ -111,9 +107,7 @@ class MyJobPipeline:
         result: MyJobPipelineRunResult,
     ) -> None:
         source_id = self.repository.get_source_id_by_code(session, "myjob")
-        session_id = self.repository.create_scraping_session(
-            session, source_id=source_id, trigger_type="manual"
-        )
+        session_id = self.repository.create_scraping_session(session, source_id=source_id, trigger_type="manual")
         result.session_id = session_id
 
         counts = self.repository.save_cleaned_jobs(

@@ -147,8 +147,7 @@ class XpressJobsCleaner:
         # rather than drop -- the same rule every other cleaner applies.
         if salary_min is not None and salary_max is not None and salary_min > salary_max:
             logger.warning(
-                "XpressJobs job {}: reversed salary range (min={}, max={}); "
-                "swapping to satisfy ck_job_salaries_range.",
+                "XpressJobs job {}: reversed salary range (min={}, max={}); swapping to satisfy ck_job_salaries_range.",
                 raw_job.source_job_id,
                 salary_min,
                 salary_max,

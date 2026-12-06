@@ -415,9 +415,7 @@ def _base_salary(data: dict) -> tuple[int | None, int | None, str | None, str | 
     return low, high, currency, period
 
 
-def _resolve_salary(
-    data: dict, card: dict
-) -> tuple[int | None, int | None, str | None, str | None, bool]:
+def _resolve_salary(data: dict, card: dict) -> tuple[int | None, int | None, str | None, str | None, bool]:
     """The posting's pay, from the detail page, the card, or nowhere.
 
     ``(min, max, currency, pay_period, undisclosed)``.
@@ -518,9 +516,7 @@ def parse_detail(
     if employment_type:
         employment_code = EMPLOYMENT_TYPES.get(employment_type.upper())
         if employment_code is None and employment_type.upper() not in EMPLOYMENT_TYPES:
-            logger.warning(
-                "Unrecognized JobMail employmentType {!r} -- left None.", employment_type
-            )
+            logger.warning("Unrecognized JobMail employmentType {!r} -- left None.", employment_type)
 
     posted = _parse_iso(data.get("datePosted")) or parse_card_date(card.get("posted_text"))
     closing = _parse_iso(data.get("validThrough"))
@@ -569,9 +565,7 @@ class JobMailParser:
         card: dict | None = None,
     ) -> RawJobMailJob:
         if not html:
-            raise JobMailParseError(
-                f"jobmail posting {job_id} has no detail HTML; the detail page was not fetched."
-            )
+            raise JobMailParseError(f"jobmail posting {job_id} has no detail HTML; the detail page was not fetched.")
         return parse_detail(job_id, html, url=url, listing_page=listing_page, card=card)
 
     def parse_many(self, records: list[dict]) -> tuple[list[RawJobMailJob], list[str]]:

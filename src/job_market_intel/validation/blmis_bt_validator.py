@@ -21,9 +21,7 @@ _MISSING_FIELD_CHECKS = {
     "job_title": lambda job: not job.job_title.strip(),
     "company_name": lambda job: not job.company_name,
     "location_text": lambda job: not job.location_text,
-    "description": lambda job: (
-        not (job.description_raw or job.qualification_raw or job.remarks_raw)
-    ),
+    "description": lambda job: not (job.description_raw or job.qualification_raw or job.remarks_raw),
     "posting_date": lambda job: job.posting_date is None,
     "employment_type": lambda job: not job.employment_type_raw,
     "salary_disclosure": lambda job: job.salary_min_raw is None,

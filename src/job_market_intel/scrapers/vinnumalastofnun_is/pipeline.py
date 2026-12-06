@@ -59,9 +59,7 @@ class VinnumalastofnunIsPipeline:
             pages_scanned=pages_scanned,
         )
         if fetch_failures:
-            result.issues.append(
-                f"{len(fetch_failures)} ad page(s) failed to fetch; see the log for URLs"
-            )
+            result.issues.append(f"{len(fetch_failures)} ad page(s) failed to fetch; see the log for URLs")
         if not raw_jobs:
             logger.warning("No Vinnumalastofnun vacancies were fetched.")
             result.issues.append("Zero vacancies fetched from the island.is GraphQL API")

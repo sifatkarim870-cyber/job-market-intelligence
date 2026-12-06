@@ -146,8 +146,8 @@ _LITERAL_TEST_TITLE_RE = re.compile(r"^\s*test\s*\d*\s*$", re.IGNORECASE)
 # trailing location / work-mode suffixes, pipe-separated extras.
 _TITLE_NOISE_RE = re.compile(
     r"\s*(?:"
-    r"\([^)]*\)"                              # (anything)
-    r"|\[[^\]]*\]"                            # [anything]
+    r"\([^)]*\)"  # (anything)
+    r"|\[[^\]]*\]"  # [anything]
     r"|(?:\s*[-|–,]\s*)(?:remote|onsite|hybrid|full-?time|part-?time|urgent|immediate).*$"
     r")$",
     re.IGNORECASE,
@@ -285,10 +285,7 @@ def fetch_taxonomy(session: Session) -> list[TaxonomyEntry]:
     alongside its embeddings for the duration of the run.
     """
     rows = session.execute(
-        text(
-            "SELECT normalized_title_id, normalized_title, job_family "
-            "FROM ref.normalized_job_titles"
-        )
+        text("SELECT normalized_title_id, normalized_title, job_family FROM ref.normalized_job_titles")
     ).all()
     return [
         TaxonomyEntry(
@@ -391,9 +388,7 @@ def classify_job(
     and passed in; if None it is rebuilt on the fly (single-job callers).
     """
     if looks_like_non_job_content(job.job_title, job.description_clean):
-        return ClassificationResult(
-            status="excluded_non_job", normalized_title_id=None, confidence=None
-        )
+        return ClassificationResult(status="excluded_non_job", normalized_title_id=None, confidence=None)
 
     if taxonomy_lookup is None:
         taxonomy_lookup = _build_taxonomy_lookup(taxonomy)
@@ -431,9 +426,7 @@ def classify_job(
             confidence=round(best_score, 2),
         )
 
-    return ClassificationResult(
-        status="no_match", normalized_title_id=None, confidence=round(best_score, 2)
-    )
+    return ClassificationResult(status="no_match", normalized_title_id=None, confidence=round(best_score, 2))
 
 
 def classify_jobs_batch(
@@ -458,9 +451,7 @@ def classify_jobs_batch(
     for index, job in enumerate(jobs):
         # Stage 1
         if looks_like_non_job_content(job.job_title, job.description_clean):
-            results[index] = ClassificationResult(
-                status="excluded_non_job", normalized_title_id=None, confidence=None
-            )
+            results[index] = ClassificationResult(status="excluded_non_job", normalized_title_id=None, confidence=None)
             continue
 
         cleaned = clean_title(job.job_title)
@@ -505,9 +496,7 @@ def classify_jobs_batch(
     best_indices = similarities.argmax(axis=1)
     best_scores = similarities.max(axis=1)
 
-    for position, best_index, score in zip(
-        semantic_positions, best_indices, best_scores, strict=True
-    ):
+    for position, best_index, score in zip(semantic_positions, best_indices, best_scores, strict=True):
         score = float(score)
         if score >= MATCH_SIMILARITY_THRESHOLD:
             results[position] = ClassificationResult(
@@ -645,8 +634,7 @@ def run_title_classification_batch(
             counts["failed"] += 1
 
     logger.info(
-        "Title classification batch: {} jobs processed -- {} matched, {} no_match, "
-        "{} excluded_non_job, {} failed.",
+        "Title classification batch: {} jobs processed -- {} matched, {} no_match, {} excluded_non_job, {} failed.",
         len(jobs),
         counts["matched"],
         counts["no_match"],

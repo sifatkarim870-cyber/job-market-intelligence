@@ -105,10 +105,7 @@ WEB_SITEMAP = """<?xml version="1.0" encoding="UTF-8"?>
 
 def detail_html(posting: dict | None = None) -> str:
     body = POSTING if posting is None else posting
-    return (
-        f'<html><head><script type="application/ld+json">{json.dumps(body)}</script>'
-        "</head><body></body></html>"
-    )
+    return f'<html><head><script type="application/ld+json">{json.dumps(body)}</script></head><body></body></html>'
 
 
 # ==================================================================== sitemap
@@ -157,9 +154,7 @@ class TestSitemapDiscovery:
         """/starf?page=2 and /page/2 are 404; the sitemap is the only route."""
         client = self._client()
         client._fetch = lambda url: (_ for _ in ()).throw(  # type: ignore[method-assign]
-            __import__(
-                "job_market_intel.scrapers.alfred.exceptions", fromlist=["x"]
-            ).AlfredFetchError("boom")
+            __import__("job_market_intel.scrapers.alfred.exceptions", fromlist=["x"]).AlfredFetchError("boom")
         )
         with pytest.raises(AlfredResponseError, match="sitemap"):
             client.discover_detail_paths()
@@ -220,9 +215,7 @@ class TestSitemapParsing:
         from job_market_intel.scrapers.alfred import client as client_module
 
         code_lines = [
-            line
-            for line in inspect.getsource(client_module).splitlines()
-            if not line.lstrip().startswith("#")
+            line for line in inspect.getsource(client_module).splitlines() if not line.lstrip().startswith("#")
         ]
         assert not any("BeautifulSoup" in line for line in code_lines), (
             "the client must not reach for an XML tree builder; it needs lxml, "
@@ -262,9 +255,7 @@ class TestJsonLdExtraction:
 
 
 class TestDates:
-    @pytest.mark.parametrize(
-        "raw", ["2026-10-11", "2026-10-11T09:00:00Z", "2026-10-11T00:00:00.0000000Z"]
-    )
+    @pytest.mark.parametrize("raw", ["2026-10-11", "2026-10-11T09:00:00Z", "2026-10-11T00:00:00.0000000Z"])
     def test_common_shapes(self, raw: str) -> None:
         assert _parse_date(raw) == date(2026, 10, 11)
 

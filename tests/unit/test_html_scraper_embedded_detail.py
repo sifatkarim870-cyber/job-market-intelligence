@@ -29,9 +29,7 @@ LISTING_ITEM = {"slug": "KORH-180639-10-2026", "date_publication": "2026-10-23"}
 
 
 def _page(props: dict) -> str:
-    payload = json.dumps(
-        {"component": "OffreEmploiDetails", "props": props}, ensure_ascii=False
-    ).replace("'", "&#39;")
+    payload = json.dumps({"component": "OffreEmploiDetails", "props": props}, ensure_ascii=False).replace("'", "&#39;")
     return f"<html><body><div id='app' data-page='{payload}'></div></body></html>"
 
 
@@ -80,9 +78,7 @@ def test_embedded_detail_json_is_rendered_and_parsed() -> None:
     parser = HtmlScraperParser(config, "unit_test")
 
     payload = client._embedded_detail_json(_page({"offre": OFFRE}))
-    html = client._mapped_json_html(
-        payload, "https://example.invalid/offres-emploi/KORH-180639-10-2026", LISTING_ITEM
-    )
+    html = client._mapped_json_html(payload, "https://example.invalid/offres-emploi/KORH-180639-10-2026", LISTING_ITEM)
     job = parser.parse(
         "KORH-180639-10-2026",
         html,
@@ -102,9 +98,7 @@ def test_missing_detail_path_is_an_error_not_an_empty_record() -> None:
 
     from job_market_intel.scrapers.html_scraper.exceptions import HtmlScraperResponseError
 
-    client = HtmlScraperClient(
-        "unit_test", site_config=_site_config(detail_json_path="props.missing")
-    )
+    client = HtmlScraperClient("unit_test", site_config=_site_config(detail_json_path="props.missing"))
 
     with pytest.raises(HtmlScraperResponseError):
         client._embedded_detail_json(_page({"offre": OFFRE}))

@@ -323,9 +323,7 @@ class EmpleateEsParser:
 
         location, location_parts = build_location(document)
         remote_code, modality_label = map_remote(document.get("modality"))
-        employment_code = map_employment_type(
-            document.get("tipoContratoN"), document.get("jornada")
-        )
+        employment_code = map_employment_type(document.get("tipoContratoN"), document.get("jornada"))
         work_schedule = map_work_schedule(document.get("horario"))
         experience_raw = clean_text(document.get("experienciaF"))
         experience_code = _EXPERIENCE.get(experience_raw.upper())
@@ -352,10 +350,7 @@ class EmpleateEsParser:
             "url": raw.url,
             "search_page_start": raw.search_page_start,
             "description_source": description_source,
-            "salary_display": " - ".join(
-                clean_text(document.get(key)) for key in ("salarioMin", "salarioMax")
-            )
-            or None,
+            "salary_display": " - ".join(clean_text(document.get(key)) for key in ("salarioMin", "salarioMax")) or None,
             "salary_period_note": (
                 "Offer page renders 'Brutos/año' (gross per year); the SPA-generated "
                 "JSON-LD says unitText MONTH. Stored as yearly, following the visible "

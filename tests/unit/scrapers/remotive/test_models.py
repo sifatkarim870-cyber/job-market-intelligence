@@ -131,9 +131,7 @@ class TestSalaryRangeParsing:
             ("$40,000 - 50,000", 40000, 50000),  # second $ omitted
         ],
     )
-    def test_unambiguous_range_is_parsed(
-        self, raw_salary: str, expected_min: int, expected_max: int
-    ) -> None:
+    def test_unambiguous_range_is_parsed(self, raw_salary: str, expected_min: int, expected_max: int) -> None:
         assert _parse_salary_range(raw_salary) == (expected_min, expected_max)
 
     @pytest.mark.parametrize(

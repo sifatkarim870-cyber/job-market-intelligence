@@ -63,17 +63,13 @@ class MyJobClient:
             )
         except TransientHTTPError as exc:
             raise MyJobFetchError(
-                f"Could not reach MyJob.mu ({what}) after "
-                f"{self._settings.max_retry_attempts} attempts: {exc}"
+                f"Could not reach MyJob.mu ({what}) after {self._settings.max_retry_attempts} attempts: {exc}"
             ) from exc
         except PermanentHTTPError as exc:
             raise MyJobFetchError(f"MyJob.mu request failed permanently ({what}): {exc}") from exc
 
     def _fetch_list_page(self, page: int) -> list[dict]:
-        url = (
-            f"{self._settings.api_base_url}"
-            f"?limit={self._settings.page_size}&sort=latest&page={page}"
-        )
+        url = f"{self._settings.api_base_url}?limit={self._settings.page_size}&sort=latest&page={page}"
         payload = self._get_json(url, what=f"list page {page}")
         if not isinstance(payload, list):
             raise MyJobResponseError(

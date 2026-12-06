@@ -63,8 +63,7 @@ def _constraint(engine, table: str, name: str) -> str:
     with engine.connect() as conn:
         row = conn.execute(
             text(
-                "SELECT pg_get_constraintdef(oid) FROM pg_constraint "
-                "WHERE conrelid = to_regclass(:t) AND conname = :n"
+                "SELECT pg_get_constraintdef(oid) FROM pg_constraint WHERE conrelid = to_regclass(:t) AND conname = :n"
             ),
             {"t": table, "n": name},
         ).first()
@@ -128,9 +127,7 @@ def test_merge_key_constants_are_self_consistent(mod):
 def test_ledger_lives_in_public_because_app_user_cannot_create_in_ref(engine, mod):
     """Documents why LEDGER_TABLE is public: app_user holds no CREATE on ref."""
     with engine.connect() as conn:
-        ref_create = conn.execute(
-            text("SELECT has_schema_privilege('app_user', 'ref', 'CREATE')")
-        ).scalar_one()
+        ref_create = conn.execute(text("SELECT has_schema_privilege('app_user', 'ref', 'CREATE')")).scalar_one()
     if ref_create:
         pytest.skip("app_user can now CREATE in ref; the public choice is legacy")
     assert mod.LEDGER_TABLE == "public.ci_merged_shards"
@@ -221,9 +218,7 @@ class TestRepublishedPostingIsNotASecondRow:
     def _count(self, engine, source_id, slug) -> int:
         with engine.connect() as conn:
             return conn.execute(
-                text(
-                    "SELECT count(*) FROM core.jobs WHERE source_id = :s AND source_job_id = :slug"
-                ),
+                text("SELECT count(*) FROM core.jobs WHERE source_id = :s AND source_job_id = :slug"),
                 {"s": source_id, "slug": slug},
             ).scalar_one()
 
@@ -235,18 +230,27 @@ class TestRepublishedPostingIsNotASecondRow:
         slug = "republish-probe-slug-1"
         try:
             self._fold(
-                engine, mod, source_id, slug, "2026-10-15",
-                dt.datetime(2026, 10, 15, tzinfo=dt.UTC), "scrape_fallback",
+                engine,
+                mod,
+                source_id,
+                slug,
+                "2026-10-15",
+                dt.datetime(2026, 10, 15, tzinfo=dt.UTC),
+                "scrape_fallback",
             )
             assert self._count(engine, source_id, slug) == 1
 
             self._fold(
-                engine, mod, source_id, slug, "2026-10-18",
-                dt.datetime(2026, 10, 18, tzinfo=dt.UTC), "scrape_fallback",
+                engine,
+                mod,
+                source_id,
+                slug,
+                "2026-10-18",
+                dt.datetime(2026, 10, 18, tzinfo=dt.UTC),
+                "scrape_fallback",
             )
             assert self._count(engine, source_id, slug) == 1, (
-                "a fallback-dated re-scrape inserted a SECOND row; that is how "
-                "2,053 duplicates got into the corpus"
+                "a fallback-dated re-scrape inserted a SECOND row; that is how 2,053 duplicates got into the corpus"
             )
         finally:
             with engine.begin() as conn:
@@ -263,12 +267,22 @@ class TestRepublishedPostingIsNotASecondRow:
         slug = "republish-probe-slug-source"
         try:
             self._fold(
-                engine, mod, source_id, slug, "2026-10-15",
-                dt.datetime(2026, 10, 16, tzinfo=dt.UTC), "source",
+                engine,
+                mod,
+                source_id,
+                slug,
+                "2026-10-15",
+                dt.datetime(2026, 10, 16, tzinfo=dt.UTC),
+                "source",
             )
             self._fold(
-                engine, mod, source_id, slug, "2026-10-18",
-                dt.datetime(2026, 10, 19, tzinfo=dt.UTC), "source",
+                engine,
+                mod,
+                source_id,
+                slug,
+                "2026-10-18",
+                dt.datetime(2026, 10, 19, tzinfo=dt.UTC),
+                "source",
             )
             assert self._count(engine, source_id, slug) == 2
         finally:
@@ -292,16 +306,11 @@ class TestRepublishedPostingIsNotASecondRow:
         finally:
             with engine.begin() as conn:
                 conn.execute(
-                    text(
-                        "DELETE FROM core.jobs WHERE source_id = :s "
-                        "AND source_job_id LIKE 'republish-probe-%'"
-                    ),
+                    text("DELETE FROM core.jobs WHERE source_id = :s AND source_job_id LIKE 'republish-probe-%'"),
                     {"s": source_id},
                 )
 
-    def test_republishing_refreshes_last_scraped_at_rather_than_being_dropped_silently(
-        self, engine, mod
-    ):
+    def test_republishing_refreshes_last_scraped_at_rather_than_being_dropped_silently(self, engine, mod):
         """A known posting still counts as observed, so liveness is maintained."""
         import datetime as dt
 
@@ -309,27 +318,31 @@ class TestRepublishedPostingIsNotASecondRow:
         slug = "republish-probe-slug-2"
         try:
             self._fold(
-                engine, mod, source_id, slug, "2026-10-15",
-                dt.datetime(2026, 10, 15, tzinfo=dt.UTC), "scrape_fallback",
+                engine,
+                mod,
+                source_id,
+                slug,
+                "2026-10-15",
+                dt.datetime(2026, 10, 15, tzinfo=dt.UTC),
+                "scrape_fallback",
             )
             with engine.connect() as conn:
                 before = conn.execute(
-                    text(
-                        "SELECT last_scraped_at FROM core.jobs "
-                        "WHERE source_id = :s AND source_job_id = :slug"
-                    ),
+                    text("SELECT last_scraped_at FROM core.jobs WHERE source_id = :s AND source_job_id = :slug"),
                     {"s": source_id, "slug": slug},
                 ).scalar_one()
             self._fold(
-                engine, mod, source_id, slug, "2026-10-18",
-                dt.datetime(2026, 10, 18, tzinfo=dt.UTC), "scrape_fallback",
+                engine,
+                mod,
+                source_id,
+                slug,
+                "2026-10-18",
+                dt.datetime(2026, 10, 18, tzinfo=dt.UTC),
+                "scrape_fallback",
             )
             with engine.connect() as conn:
                 after = conn.execute(
-                    text(
-                        "SELECT last_scraped_at FROM core.jobs "
-                        "WHERE source_id = :s AND source_job_id = :slug"
-                    ),
+                    text("SELECT last_scraped_at FROM core.jobs WHERE source_id = :s AND source_job_id = :slug"),
                     {"s": source_id, "slug": slug},
                 ).scalar_one()
             assert after >= before
@@ -434,19 +447,14 @@ class TestShardGeographySurvivesTheMerge:
     def _cleanup(self, engine, source_id):
         with engine.begin() as conn:
             conn.execute(
-                text(
-                    "DELETE FROM core.jobs WHERE source_id = :s "
-                    "AND source_job_id LIKE 'geo-probe-%'"
-                ),
+                text("DELETE FROM core.jobs WHERE source_id = :s AND source_job_id LIKE 'geo-probe-%'"),
                 {"s": source_id},
             )
 
     def test_a_merged_row_keeps_its_location(self, engine, mod):
         source_id = self._source_id(engine, "geo_probe")
         try:
-            self._fold(
-                engine, mod, source_id, "geo_probe", "geo-probe-1", "Kuala Lumpur", "2026-10-15"
-            )
+            self._fold(engine, mod, source_id, "geo_probe", "geo-probe-1", "Kuala Lumpur", "2026-10-15")
             row = self._one(engine, source_id, "geo-probe-1")
             assert row is not None
             # ref.locations is deduped on (city_id, region_id, country_id,
@@ -456,8 +464,7 @@ class TestShardGeographySurvivesTheMerge:
             # that the row resolved to the right place.
             assert row["city_name"] == "Kuala Lumpur"
             assert row["iso_code_2"] == "MY", (
-                "the merged row has no country -- this is the bug that left "
-                "33,388 CI-merged rows with no geography"
+                "the merged row has no country -- this is the bug that left 33,388 CI-merged rows with no geography"
             )
         finally:
             self._cleanup(engine, source_id)
@@ -506,9 +513,7 @@ class TestShardPathResolution:
     def test_a_stale_ledger_path_falls_back_to_the_repo(self, mod):
         repo_files = {"shards/source=reed/dt=2026-10-19/part-0.parquet"}
         entry = {"last_path": "shards/source=reed/dt=2026-10-19/part-20261019T010203Z.parquet"}
-        assert mod.resolve_shard_paths("reed", entry, repo_files) == [
-            "shards/source=reed/dt=2026-10-19/part-0.parquet"
-        ]
+        assert mod.resolve_shard_paths("reed", entry, repo_files) == ["shards/source=reed/dt=2026-10-19/part-0.parquet"]
 
     def test_a_live_ledger_path_is_used_first(self, mod):
         live = "shards/source=reed/dt=2026-10-19/part-20261019T010203Z.parquet"
@@ -651,10 +656,7 @@ class TestShardSalarySurvivesTheMerge:
     def _cleanup(self, engine, source_id):
         with engine.begin() as conn:
             conn.execute(
-                text(
-                    "DELETE FROM core.jobs WHERE source_id = :s "
-                    "AND source_job_id LIKE 'salary-probe-%'"
-                ),
+                text("DELETE FROM core.jobs WHERE source_id = :s AND source_job_id LIKE 'salary-probe-%'"),
                 {"s": source_id},
             )
 

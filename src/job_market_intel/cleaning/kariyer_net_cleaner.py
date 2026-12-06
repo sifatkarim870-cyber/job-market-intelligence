@@ -172,9 +172,7 @@ def _clean_location(text: str | None) -> str | None:
 #: ``En az 3 yıl`` / ``3-5 yıl`` / ``5 yıl ve üzeri``.
 _YEARS_RANGE = re.compile(r"(\d{1,2})\s*[-–]\s*(\d{1,2})\s*yıl", re.IGNORECASE)
 _YEARS_MIN = re.compile(r"(?:en az\s*)?(\d{1,2})\s*\+?\s*yıl", re.IGNORECASE)
-_NO_EXPERIENCE = re.compile(
-    r"tecrübesiz|tecrubesiz|yeni mezun|deneyimsiz|no experience", re.IGNORECASE
-)
+_NO_EXPERIENCE = re.compile(r"tecrübesiz|tecrubesiz|yeni mezun|deneyimsiz|no experience", re.IGNORECASE)
 
 
 def _map_employment_type(raw: str | None, text: str | None) -> str | None:
@@ -226,9 +224,7 @@ def _map_position_level(
         for code, needles in _POSITION_LEVELS:
             if any(needle in level for needle in needles):
                 managerial = (
-                    True
-                    if code in _MANAGERIAL_ROLES
-                    else (False if code == "individual_contributor" else None)
+                    True if code in _MANAGERIAL_ROLES else (False if code == "individual_contributor" else None)
                 )
                 return code, managerial
     # Fall back to the shared title/text extractor.
@@ -287,9 +283,7 @@ class KariyerNetCleaner:
         seniority, is_managerial = _map_position_level(raw.position_level_text, title, body)
 
         exp_min, exp_max, level_basis = _parse_experience_years(raw.experience_text)
-        experience_code = (
-            map_experience_level(None, None, years=level_basis) if level_basis is not None else None
-        )
+        experience_code = map_experience_level(None, None, years=level_basis) if level_basis is not None else None
 
         skills_normalized = extract_normalized_skills(full_text)
         benefits_normalized = extract_normalized_benefits(full_text)
@@ -374,7 +368,6 @@ class KariyerNetCleaner:
             )
         if jobs and not cleaned:
             logger.error(
-                "every Kariyer.net posting failed cleaning -- the scraper would "
-                "report success while persisting nothing"
+                "every Kariyer.net posting failed cleaning -- the scraper would report success while persisting nothing"
             )
         return cleaned

@@ -83,11 +83,7 @@ def _extract_ad(state: dict[str, Any], job_id: str | None = None) -> dict[str, A
     first so that a page which also carried related/similar ads would still
     yield the requested one rather than whichever happened to sort first.
     """
-    ads = [
-        (key, value)
-        for key, value in state.items()
-        if key.startswith("AdType:") and isinstance(value, dict)
-    ]
+    ads = [(key, value) for key, value in state.items() if key.startswith("AdType:") and isinstance(value, dict)]
     if job_id is not None:
         for key, value in ads:
             if str(value.get("id")) == str(job_id) or key.split(":", 1)[1] == str(job_id):
@@ -163,9 +159,7 @@ def parse_detail(
     municipality = _name_of(state, ad.get("municipality"))
     subcategory = _resolve(state, ad.get("subcategory"))
     category = str(subcategory.get("title")) if subcategory and subcategory.get("title") else None
-    subcategory_slug = (
-        str(subcategory.get("slug")) if subcategory and subcategory.get("slug") else None
-    )
+    subcategory_slug = str(subcategory.get("slug")) if subcategory and subcategory.get("slug") else None
 
     if municipality and province:
         location = f"{municipality}, {province}"

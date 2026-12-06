@@ -55,9 +55,7 @@ STATE_PREFIX = "state/"
 
 
 def local_token() -> str:
-    p = pathlib.Path(
-        r"D:\Research_Project\JobMarketAnalysisPlatform\DataBase\Hugging_Face_token.txt"
-    )
+    p = pathlib.Path(r"D:\Research_Project\JobMarketAnalysisPlatform\DataBase\Hugging_Face_token.txt")
     return p.read_text(encoding="utf-8").strip()
 
 
@@ -129,9 +127,7 @@ def _import_subprocess():
 
 def _pg_dump_binary() -> pathlib.Path:
     program_files = os.environ.get("ProgramFiles", r"C:\Program Files")
-    candidates = sorted(
-        pathlib.Path(program_files, "PostgreSQL").glob("*/bin/pg_dump.exe"), reverse=True
-    )
+    candidates = sorted(pathlib.Path(program_files, "PostgreSQL").glob("*/bin/pg_dump.exe"), reverse=True)
     if not candidates:
         raise SystemExit("pg_dump.exe not found; install PostgreSQL client tools")
     return candidates[0]

@@ -8,8 +8,6 @@ from datetime import datetime
 from typing import Any
 
 from job_market_intel.cleaning.common import CleanedJob
-from .exceptions import AjiraTzParseError
-from .models import RawAjiraTzJob
 
 logger = logging.getLogger(__name__)
 

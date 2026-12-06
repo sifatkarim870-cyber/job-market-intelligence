@@ -50,8 +50,7 @@ def _map_employment_type(value: str | None) -> str | None:
             if key in normalized:
                 return code
         logger.warning(
-            "Unrecognized L'Express employment type {!r} -- left None; the real "
-            "value is preserved in raw_payload.",
+            "Unrecognized L'Express employment type {!r} -- left None; the real value is preserved in raw_payload.",
             value,
         )
         return None
@@ -149,7 +148,6 @@ class LexpressMuCleaner:
             )
         if raw_jobs and not cleaned:
             logger.error(
-                "every L'Express ad failed cleaning -- the scraper will report "
-                "success while persisting nothing"
+                "every L'Express ad failed cleaning -- the scraper will report success while persisting nothing"
             )
         return cleaned

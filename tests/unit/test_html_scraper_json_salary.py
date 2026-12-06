@@ -148,9 +148,7 @@ def test_a_board_without_the_salary_map_renders_text_only() -> None:
 
 
 def test_the_ads_own_rate_overrides_the_boards_default_period() -> None:
-    cleaned = HtmlScraperCleaner(currency_iso_code="EUR", pay_period="monthly").clean_job(
-        _parse(HOURLY)
-    )
+    cleaned = HtmlScraperCleaner(currency_iso_code="EUR", pay_period="monthly").clean_job(_parse(HOURLY))
 
     assert cleaned.salary_disclosed is True
     assert cleaned.salary_min == 15
@@ -161,9 +159,7 @@ def test_the_ads_own_rate_overrides_the_boards_default_period() -> None:
 
 def test_the_boards_default_holds_when_the_ad_states_no_rate() -> None:
     payload = {key: value for key, value in HOURLY.items() if key != "baseSalary"}
-    cleaned = HtmlScraperCleaner(currency_iso_code="EUR", pay_period="monthly").clean_job(
-        _parse(payload)
-    )
+    cleaned = HtmlScraperCleaner(currency_iso_code="EUR", pay_period="monthly").clean_job(_parse(payload))
 
     assert cleaned.salary_disclosed is False
     assert cleaned.pay_period == "monthly"

@@ -396,11 +396,7 @@ def detect_remote(json_ld: dict[str, Any]) -> tuple[str | None, str | None]:
     block does not say which region the job is open to.
     """
     raw = json_ld.get("jobLocationType")
-    text = (
-        clean_text(raw)
-        if not isinstance(raw, (list, tuple))
-        else " ".join(clean_text(item) for item in raw)
-    )
+    text = clean_text(raw) if not isinstance(raw, (list, tuple)) else " ".join(clean_text(item) for item in raw)
     if "TELECOMMUTE" in text.upper():
         return "remote_country", text or None
     if json_ld.get("applicantLocationRequirements"):
@@ -574,7 +570,5 @@ class MaukerjaMyParser:
             except MaukerjaMyParseError as exc:
                 logger.warning("Skipping MauKerja posting {}: {}", raw.job_id, exc)
             except Exception as exc:  # noqa: BLE001
-                logger.warning(
-                    "Unexpected parse error for MauKerja posting {}: {}", raw.job_id, exc
-                )
+                logger.warning("Unexpected parse error for MauKerja posting {}: {}", raw.job_id, exc)
         return cleaned

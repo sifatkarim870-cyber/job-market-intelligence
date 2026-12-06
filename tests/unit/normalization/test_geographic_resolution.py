@@ -240,9 +240,7 @@ class TestCommaFallback:
         assert resolved.match_method == "city_exact"
 
     def test_hybrid_prefix_and_comma_state_both_handled_together(self) -> None:
-        session = _precise_geo_session(
-            city_matches={"austin": [_CityRow(city_id=11, region_id=21, country_id=1)]}
-        )
+        session = _precise_geo_session(city_matches={"austin": [_CityRow(city_id=11, region_id=21, country_id=1)]})
         resolved = resolve_location_text(session, "Hybrid work in Austin, TX")
         assert resolved.city_id == 11
         assert resolved.match_method == "city_exact"
@@ -260,9 +258,7 @@ class TestCommaFallback:
         session = _precise_geo_session(
             city_matches={"san francisco": [_CityRow(city_id=10, region_id=20, country_id=1)]}
         )
-        resolved = resolve_location_text(
-            session, "San Francisco, CA 94105 ( Financial District/South Beach area )"
-        )
+        resolved = resolve_location_text(session, "San Francisco, CA 94105 ( Financial District/South Beach area )")
         assert resolved.city_id == 10
         assert resolved.match_method == "city_exact"
 
@@ -270,9 +266,7 @@ class TestCommaFallback:
         # City part ("faketown") isn't seeded, but the state abbreviation
         # ("TX" -> "Texas") should still resolve at region level rather
         # than giving up entirely.
-        session = _precise_geo_session(
-            region_matches={"texas": [_RegionRow(region_id=30, country_id=1)]}
-        )
+        session = _precise_geo_session(region_matches={"texas": [_RegionRow(region_id=30, country_id=1)]})
         resolved = resolve_location_text(session, "Faketown, TX")
         assert resolved.region_id == 30
         assert resolved.match_method == "region_exact"
@@ -400,9 +394,7 @@ class TestResolveAndCacheLocation:
         sqls = [" ".join(str(c.args[0]).split()) for c in session.execute.call_args_list]
         # source_home_country is consulted first (it decides whether the cached
         # answer is stale), then the cache lookup itself.
-        assert any(
-            s.startswith("SELECT a.location_id, l.country_id, l.is_global_remote") for s in sqls
-        )
+        assert any(s.startswith("SELECT a.location_id, l.country_id, l.is_global_remote") for s in sqls)
         # A cached answer with a real country is trusted: no resolution ran.
         assert not any("FROM ref.cities" in s for s in sqls)
 
@@ -526,9 +518,7 @@ class TestResolveAndCacheLocation:
                 params_seen.append(dict(params))
             if sql.startswith("SELECT a.location_id, l.country_id"):
                 # Cached answer: location 3, no country, global remote.
-                return _mapping_result(
-                    [{"location_id": 3, "country_id": None, "is_global_remote": True}]
-                )
+                return _mapping_result([{"location_id": 3, "country_id": None, "is_global_remote": True}])
             if "FROM ref.sources" in sql:
                 return _scalar_result("jobbank")
             if "FROM ref.cities" in sql:
@@ -546,9 +536,7 @@ class TestResolveAndCacheLocation:
             if sql.startswith("INSERT INTO ref.locations"):
                 return _scalar_result(880)
             if "core.location_aliases" in sql:
-                raise AssertionError(
-                    f"a stale alias must never be rewritten; unexpected SQL: {sql}"
-                )
+                raise AssertionError(f"a stale alias must never be rewritten; unexpected SQL: {sql}")
             raise AssertionError(f"unexpected SQL: {sql}")
 
         session.execute.side_effect = _execute
@@ -580,9 +568,7 @@ class TestResolveAndCacheLocation:
         def _execute(stmt, params=None):
             sql = " ".join(str(stmt).split())
             if sql.startswith("SELECT a.location_id, l.country_id"):
-                return _mapping_result(
-                    [{"location_id": 3, "country_id": None, "is_global_remote": True}]
-                )
+                return _mapping_result([{"location_id": 3, "country_id": None, "is_global_remote": True}])
             if "FROM ref.sources" in sql:
                 return _scalar_result("remoteok")
             raise AssertionError(f"unexpected SQL: {sql}")

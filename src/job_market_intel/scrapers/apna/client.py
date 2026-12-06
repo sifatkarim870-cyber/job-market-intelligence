@@ -65,9 +65,7 @@ class ApnaClient:
                 user_agent=self._settings.user_agent,
             )
         except TransientHTTPError as exc:
-            raise ApnaFetchError(
-                f"Apna unreachable after {self._settings.max_retry_attempts} attempts: {exc}"
-            ) from exc
+            raise ApnaFetchError(f"Apna unreachable after {self._settings.max_retry_attempts} attempts: {exc}") from exc
         except PermanentHTTPError as exc:
             raise ApnaFetchError(f"Apna refused {url}: {exc}") from exc
 

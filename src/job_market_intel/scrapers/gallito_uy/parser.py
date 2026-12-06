@@ -5,11 +5,11 @@ from __future__ import annotations
 import json
 import re
 from typing import Any
-from bs4 import BeautifulSoup
 
+from bs4 import BeautifulSoup
 from loguru import logger
+
 from job_market_intel.cleaning.common import CleanedJob
-from job_market_intel.scrapers.gallito_uy.exceptions import GallitoParseError
 from job_market_intel.scrapers.gallito_uy.models import RawGallitoJob
 
 
@@ -41,7 +41,7 @@ class GallitoParser:
                 continue
         return {}
 
-    def parse_job(self, raw: RawGallitoJob) -> CleanedJob:
+    def parse_job(self, raw: RawGallitoJob) -> CleanedJob:  # noqa: C901
         """Parse raw Gallito HTML into a CleanedJob instance."""
         soup = BeautifulSoup(raw.html_content, "html.parser")
         json_ld = self._extract_json_ld(soup)
@@ -188,7 +188,16 @@ class GallitoParser:
         # 8. Skills
         skills: list[str] = []
         for word in re.findall(r"[A-Za-z#+]{2,}", desc_text):
-            if word.lower() in ("python", "java", "sql", "excel", "sales", "react", "accounting", "ingles"):
+            if word.lower() in (
+                "python",
+                "java",
+                "sql",
+                "excel",
+                "sales",
+                "react",
+                "accounting",
+                "ingles",
+            ):
                 norm = word.capitalize()
                 if norm not in skills:
                     skills.append(norm)

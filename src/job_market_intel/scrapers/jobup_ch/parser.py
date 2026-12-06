@@ -546,11 +546,7 @@ def detect_remote(json_ld: dict[str, Any]) -> tuple[str | None, str | None]:
     so it never sets a remote type.
     """
     raw = json_ld.get("jobLocationType")
-    text = (
-        clean_text(raw)
-        if not isinstance(raw, (list, tuple))
-        else " ".join(clean_text(item) for item in raw)
-    )
+    text = clean_text(raw) if not isinstance(raw, (list, tuple)) else " ".join(clean_text(item) for item in raw)
     if "TELECOMMUTE" in text.upper():
         return "remote_country", text or None
     return None, (text or None)
@@ -721,7 +717,5 @@ class JobupChParser:
             except JobupChParseError as exc:
                 logger.warning("Skipping jobup.ch posting {}: {}", raw.job_id, exc)
             except Exception as exc:  # noqa: BLE001
-                logger.warning(
-                    "Unexpected parse error for jobup.ch posting {}: {}", raw.job_id, exc
-                )
+                logger.warning("Unexpected parse error for jobup.ch posting {}: {}", raw.job_id, exc)
         return cleaned

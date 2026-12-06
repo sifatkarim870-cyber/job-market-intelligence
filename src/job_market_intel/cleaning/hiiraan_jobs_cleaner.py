@@ -148,7 +148,6 @@ class HiiraanJobsCleaner:
             )
         if raw_jobs and not cleaned:
             logger.error(
-                "every Hiiraan posting failed cleaning -- the scraper will report "
-                "success while persisting nothing"
+                "every Hiiraan posting failed cleaning -- the scraper will report success while persisting nothing"
             )
         return cleaned

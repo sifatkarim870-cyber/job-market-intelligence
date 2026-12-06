@@ -142,7 +142,6 @@ class KariyerNetSettings(BaseSettings):
     impersonate: str = Field(
         default="chrome",
         description=(
-            "curl_cffi browser impersonation profile (e.g. ``chrome``, ``edge``, "
-            "``safari``). Empty string disables it."
+            "curl_cffi browser impersonation profile (e.g. ``chrome``, ``edge``, ``safari``). Empty string disables it."
         ),
     )

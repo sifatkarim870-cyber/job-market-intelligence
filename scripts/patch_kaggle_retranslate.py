@@ -230,27 +230,27 @@ WHERE_NEW = '''         WHERE NOT c.translated
            ){force_clause}
     """)'''
 
-MAIN_SELECT_OLD = '''    known = load_overlay_keys(con, token)
+MAIN_SELECT_OLD = """    known = load_overlay_keys(con, token)
     log(f"overlay already covers {known} keys")
     backlog = build_pending(con, shards)
-    log(f"pending backlog: {backlog} distinct untranslated keys")'''
-MAIN_SELECT_NEW = '''    known = load_overlay_keys(con, token)
+    log(f"pending backlog: {backlog} distinct untranslated keys")"""
+MAIN_SELECT_NEW = """    known = load_overlay_keys(con, token)
     log(f"overlay already covers {known} keys")
     requested = load_retranslate_keys(con, token)
     state["mode"] = "backfill" if requested else "backlog"
     log(f"re-translation requests: {requested} keys (mode: {state['mode']})")
     backlog = build_pending(con, shards, force=bool(requested))
-    log(f"pending backlog: {backlog} distinct untranslated keys")'''
+    log(f"pending backlog: {backlog} distinct untranslated keys")"""
 
-FINAL_UPLOAD_OLD = '''    try:
+FINAL_UPLOAD_OLD = """    try:
         n = upload_overlay(con, overlay)
         log(f"uploaded {n} overlay rows")
     except Exception as exc:
         state["errors"].append(f"final upload: {exc}")
         log(f"FINAL UPLOAD FAILED: {exc}")
         (WORK / "overlay.parquet").write_bytes(b"")   # leave a marker
-    report("done", {"overlay_rows": len(overlay), "offset": offset})'''
-FINAL_UPLOAD_NEW = '''    remaining = requested
+    report("done", {"overlay_rows": len(overlay), "offset": offset})"""
+FINAL_UPLOAD_NEW = """    remaining = requested
     uploaded = False
     try:
         n = upload_overlay(con, overlay)
@@ -273,7 +273,7 @@ FINAL_UPLOAD_NEW = '''    remaining = requested
             state["errors"].append(f"trim requests: {exc}")
             log(f"trim requests failed: {exc}")
     report("done", {"overlay_rows": len(overlay), "offset": offset,
-                    "mode": state["mode"], "requests_remaining": remaining})'''
+                    "mode": state["mode"], "requests_remaining": remaining})"""
 
 
 def _replace_once(src: str, old: str, new: str, label: str) -> str:

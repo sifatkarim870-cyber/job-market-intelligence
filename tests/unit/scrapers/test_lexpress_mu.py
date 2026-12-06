@@ -226,9 +226,7 @@ class TestFrenchDates:
 
 class TestSalary:
     def test_a_range_is_split_into_min_and_max(self):
-        text, low, high, period, assumed = _extract_salary(
-            "Salary Package: MUR 27,000 - MUR 35,000 per month."
-        )
+        text, low, high, period, assumed = _extract_salary("Salary Package: MUR 27,000 - MUR 35,000 per month.")
         assert (low, high) == (27000.0, 35000.0)
         assert period == "monthly"
         assert assumed is False
@@ -390,9 +388,7 @@ class TestCleaner:
 
     def test_quality_score_rewards_a_readable_ad(self):
         good = LexpressMuCleaner().clean_job(_raw())
-        thin = LexpressMuCleaner().clean_job(
-            _raw(description="x", salary_min=None, salary_max=None, location=None)
-        )
+        thin = LexpressMuCleaner().clean_job(_raw(description="x", salary_min=None, salary_max=None, location=None))
         assert good.data_quality_score > thin.data_quality_score
 
     @pytest.mark.parametrize(

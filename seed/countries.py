@@ -420,9 +420,7 @@ _COUNTRIES_RAW: list[tuple[str, str, str, str, str | None]] = [
 
 
 def seed_countries(conn: Connection) -> SeedResult:
-    currency_ids = get_id_map(
-        conn, schema="ref", table_name="currencies", key_col="iso_code", id_col="currency_id"
-    )
+    currency_ids = get_id_map(conn, schema="ref", table_name="currencies", key_col="iso_code", id_col="currency_id")
     rows = [
         {
             "iso_code_2": iso2,

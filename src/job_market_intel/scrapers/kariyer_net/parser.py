@@ -30,9 +30,7 @@ class KariyerNetParser:
                 logger.warning("Kariyer.net record {} has no jobId; skipping", index)
                 continue
             try:
-                parsed.append(
-                    RawKariyerNetJob.model_validate({**raw, "raw": raw.get("raw") or raw})
-                )
+                parsed.append(RawKariyerNetJob.model_validate({**raw, "raw": raw.get("raw") or raw}))
             except ValidationError as exc:
                 skipped += 1
                 logger.warning(

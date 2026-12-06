@@ -153,8 +153,7 @@ class IndeedCleaner:
         # page that produced the card. Not job-specific, but real and
         # traceable, which an empty string wouldn't be.
         original_url = raw_job.detail_url or (
-            "https://www.indeed.com/jobs"
-            f"?q={quote_plus(raw_job.query_text)}&l={quote_plus(raw_job.location_text)}"
+            f"https://www.indeed.com/jobs?q={quote_plus(raw_job.query_text)}&l={quote_plus(raw_job.location_text)}"
         )
 
         return CleanedJob(

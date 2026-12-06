@@ -70,9 +70,7 @@ class BrowserSiteConfig(SiteConfig):
     #: (Töötukassa's "Laadi veel"). When set, this selector is clicked
     #: :attr:`listing_more_clicks` times, waiting :attr:`listing_more_pause_seconds`
     #: after each click, before the page source is read.
-    listing_more_selector: str = Field(
-        default="", description="CSS selector for a 'load more' control on the listing"
-    )
+    listing_more_selector: str = Field(default="", description="CSS selector for a 'load more' control on the listing")
     listing_more_clicks: int = Field(default=0, ge=0, le=20)
     listing_more_pause_seconds: float = Field(default=3.0, ge=0.0, le=30.0)
     #: Undetected-Chrome mode (seleniumbase). On by default: a plainly
@@ -122,9 +120,7 @@ class BrowserScraperSettings(HtmlScraperSettings):
     def sites_dir(self) -> str:
         """Absolute path to the browser site config directory."""
         project_root = Path(__file__).resolve().parents[4]
-        return str(
-            project_root / "src" / "job_market_intel" / "scrapers" / "browser_scraper" / "sites"
-        )
+        return str(project_root / "src" / "job_market_intel" / "scrapers" / "browser_scraper" / "sites")
 
 
 def load_browser_site_config(source_code: str, sites_dir: str | None = None) -> BrowserSiteConfig:

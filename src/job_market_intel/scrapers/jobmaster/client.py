@@ -127,9 +127,7 @@ class JobmasterClient:
             if "account.jobmaster.co.il" in str(response.url):
                 # Anonymous pagination (currPage) redirects into the
                 # login wall; our discovery paths should never do that.
-                raise PermanentHTTPError(
-                    f"Redirected to the account login gate ({response.url[:160]}) for {what}."
-                )
+                raise PermanentHTTPError(f"Redirected to the account login gate ({response.url[:160]}) for {what}.")
             return response.text
 
         try:
@@ -142,28 +140,20 @@ class JobmasterClient:
             )
         except TransientHTTPError as exc:
             raise JobmasterFetchError(
-                f"Could not reach JobMaster ({what}) after "
-                f"{settings.max_retry_attempts} attempts: {exc}"
+                f"Could not reach JobMaster ({what}) after {settings.max_retry_attempts} attempts: {exc}"
             ) from exc
         except PermanentHTTPError as exc:
-            raise JobmasterFetchError(
-                f"JobMaster request failed permanently ({what}): {exc}"
-            ) from exc
+            raise JobmasterFetchError(f"JobMaster request failed permanently ({what}): {exc}") from exc
 
     # -- discovery ------------------------------------------------------
     def _facets(self) -> tuple[list[dict], list[dict]]:
         """Headcatnum/jobtype facet lists from the open groupBy API."""
-        url = (
-            f"{self._settings.api_base_url}/api/check/groupBy/list/"
-            f"?q={quote(self._settings.discovery_seed_query)}"
-        )
+        url = f"{self._settings.api_base_url}/api/check/groupBy/list/?q={quote(self._settings.discovery_seed_query)}"
         text = self._request_text(url, what="groupBy facets")
         try:
             body = json.loads(text)
         except ValueError as exc:
-            raise JobmasterResponseError(
-                f"groupBy facets answer was not JSON (len={len(text)})."
-            ) from exc
+            raise JobmasterResponseError(f"groupBy facets answer was not JSON (len={len(text)}).") from exc
         heads = body.get("headcatnumFilter")
         types = body.get("jobtypeFilter")
         if not isinstance(heads, list) or not isinstance(types, list) or not heads:
@@ -224,8 +214,7 @@ class JobmasterClient:
             )
 
         logger.info(
-            "JobMaster discovery: {} probes, {} unique candidate ids, "
-            "{} cells >10 (newest-10 only), {} probe errors.",
+            "JobMaster discovery: {} probes, {} unique candidate ids, {} cells >10 (newest-10 only), {} probe errors.",
             census.probes,
             len(census.candidates),
             census.overflow_cells,
@@ -273,7 +262,5 @@ class JobmasterClient:
                 time.sleep(self._settings.fetch_delay_seconds)
 
         if not jobs:
-            raise JobmasterResponseError(
-                "No detail pages could be fetched for the selected candidates."
-            )
+            raise JobmasterResponseError("No detail pages could be fetched for the selected candidates.")
         return jobs

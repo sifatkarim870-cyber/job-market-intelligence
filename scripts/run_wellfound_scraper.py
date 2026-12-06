@@ -65,7 +65,7 @@ def main() -> int:
         for issue in result.issues[:5]:
             print(f"  - {issue}")
     print("=" * 64)
-    return runner_exit_code(result, store_db=store_db)
+    return runner_exit_code(result, store_db=not args.no_db)
 
 
 if __name__ == "__main__":

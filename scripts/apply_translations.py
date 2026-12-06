@@ -118,9 +118,7 @@ def main(argv: list[str] | None = None) -> int:
         action="store_true",
         help="exit non-zero when rows fail to match (default: warn)",
     )
-    parser.add_argument(
-        "--dsn", default=LOCAL_DSN, help="target database (default: the local corpus)"
-    )
+    parser.add_argument("--dsn", default=LOCAL_DSN, help="target database (default: the local corpus)")
     args = parser.parse_args(argv)
 
     from sqlalchemy import create_engine

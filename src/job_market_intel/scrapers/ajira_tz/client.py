@@ -1,4 +1,5 @@
 """HTTP client for the Ajira Portal Tanzania GraphQL API."""
+
 from __future__ import annotations
 
 import json
@@ -68,13 +69,9 @@ class AjiraTzClient:
     def _post(self, payload: dict[str, Any]) -> dict[str, Any]:
         """Execute a single GraphQL POST request."""
         data = json.dumps(payload).encode()
-        req = urllib.request.Request(
-            self._s.graphql_url, data=data, headers=_HEADERS, method="POST"
-        )
+        req = urllib.request.Request(self._s.graphql_url, data=data, headers=_HEADERS, method="POST")
         try:
-            with urllib.request.urlopen(
-                req, context=self._ssl_ctx, timeout=self._s.request_timeout
-            ) as resp:
+            with urllib.request.urlopen(req, context=self._ssl_ctx, timeout=self._s.request_timeout) as resp:
                 body = resp.read()
         except Exception as exc:
             raise AjiraTzFetchError(f"Request to {self._s.graphql_url} failed: {exc}") from exc
@@ -103,14 +100,10 @@ class AjiraTzClient:
 
     def fetch_vacancy_detail(self, vacancy_id: int) -> dict[str, Any]:
         """Return full detail for a single vacancy."""
-        data = self._post(
-            {"query": _DETAIL_QUERY, "variables": {"vacancyId": vacancy_id}}
-        )
+        data = self._post({"query": _DETAIL_QUERY, "variables": {"vacancyId": vacancy_id}})
         return data.get("getVacancy") or {}
 
-    def fetch_all_details(
-        self, vacancy_ids: list[int]
-    ) -> dict[int, dict[str, Any]]:
+    def fetch_all_details(self, vacancy_ids: list[int]) -> dict[int, dict[str, Any]]:
         """Concurrently fetch details for multiple vacancies."""
         results: dict[int, dict[str, Any]] = {}
         logger.info(
@@ -119,10 +112,7 @@ class AjiraTzClient:
             self._s.detail_concurrency,
         )
         with ThreadPoolExecutor(max_workers=self._s.detail_concurrency) as pool:
-            future_map = {
-                pool.submit(self.fetch_vacancy_detail, vid): vid
-                for vid in vacancy_ids
-            }
+            future_map = {pool.submit(self.fetch_vacancy_detail, vid): vid for vid in vacancy_ids}
             for future in as_completed(future_map):
                 vid = future_map[future]
                 try:

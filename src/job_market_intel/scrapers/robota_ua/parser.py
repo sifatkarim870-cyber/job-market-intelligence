@@ -107,9 +107,7 @@ def map_employment_type(values: object) -> str | None:
     if not isinstance(values, list):
         return None
     mapped = {
-        _EMPLOYMENT_MAP[str(value).strip().upper()]
-        for value in values
-        if str(value).strip().upper() in _EMPLOYMENT_MAP
+        _EMPLOYMENT_MAP[str(value).strip().upper()] for value in values if str(value).strip().upper() in _EMPLOYMENT_MAP
     }
     if len(mapped) == 1:
         return mapped.pop()
@@ -175,9 +173,7 @@ def _salary(payload: dict[str, Any]) -> tuple[int | float | None, int | float | 
     return salary_min, salary_max, currency
 
 
-def _data_quality_score(
-    *, salary_disclosed: bool, location: str | None, skills: list[str], word_count: int
-) -> float:
+def _data_quality_score(*, salary_disclosed: bool, location: str | None, skills: list[str], word_count: int) -> float:
     """The same four-signal, equally-weighted formula every cleaner uses."""
     signals = [
         salary_disclosed,
@@ -203,9 +199,7 @@ class RobotaUaParser:
         company_name = _text(company_block.get("name")) or "Confidential Employer"
         logo_url = _text(company_block.get("logoUrl"))
 
-        description = clean_html_text(payload.get("fullDescription")) or clean_html_text(
-            payload.get("description")
-        )
+        description = clean_html_text(payload.get("fullDescription")) or clean_html_text(payload.get("description"))
         word_count = len(description.split()) if description else 0
 
         city_block = payload.get("city")
@@ -234,9 +228,7 @@ class RobotaUaParser:
             "work_types_raw": payload.get("workTypes"),
             "schedules_raw": payload.get("schedules"),
             "salary_raw": payload.get("salary"),
-            "is_net": (payload.get("salary") or {}).get("isNet")
-            if isinstance(payload.get("salary"), dict)
-            else None,
+            "is_net": (payload.get("salary") or {}).get("isNet") if isinstance(payload.get("salary"), dict) else None,
             "anonymous": payload.get("anonymous"),
             "is_agency": payload.get("isAgency"),
             "company_url": company_block.get("companyUrl"),
@@ -284,7 +276,5 @@ class RobotaUaParser:
             except RobotaUaParseError as exc:
                 logger.warning("Skipping Robota.ua posting {}: {}", raw.job_id, exc)
             except Exception as exc:  # noqa: BLE001
-                logger.warning(
-                    "Unexpected parse error for Robota.ua posting {}: {}", raw.job_id, exc
-                )
+                logger.warning("Unexpected parse error for Robota.ua posting {}: {}", raw.job_id, exc)
         return cleaned

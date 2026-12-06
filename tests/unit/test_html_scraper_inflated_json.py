@@ -99,9 +99,7 @@ def test_a_shared_page_keeps_every_posting(monkeypatch) -> None:
 
     _, jobs = client.fetch_listing_page(1)
 
-    assert {job["url"] for job in jobs} == {
-        "https://recruitment.example.invalid/applicant/advertisements"
-    }
+    assert {job["url"] for job in jobs} == {"https://recruitment.example.invalid/applicant/advertisements"}
     assert len(jobs) == 2
 
 

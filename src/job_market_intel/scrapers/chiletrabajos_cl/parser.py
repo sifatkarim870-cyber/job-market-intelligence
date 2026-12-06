@@ -408,11 +408,7 @@ def detect_remote(json_ld: dict[str, Any]) -> tuple[str | None, str | None]:
     block does not say which region the job is open to.
     """
     raw = json_ld.get("jobLocationType")
-    text = (
-        clean_text(raw)
-        if not isinstance(raw, (list, tuple))
-        else " ".join(clean_text(item) for item in raw)
-    )
+    text = clean_text(raw) if not isinstance(raw, (list, tuple)) else " ".join(clean_text(item) for item in raw)
     if "TELECOMMUTE" in text.upper():
         return "remote_country", text or None
     if json_ld.get("applicantLocationRequirements"):
@@ -472,9 +468,7 @@ class ChiletrabajosClParser:
     def parse_job(self, raw: RawChiletrabajosJob) -> CleanedJob:
         """Parse one ad page into a ``CleanedJob``."""
         if not raw.html_content:
-            raise ChiletrabajosClParseError(
-                f"no HTML for Chiletrabajos posting {raw.job_id} ({raw.url})"
-            )
+            raise ChiletrabajosClParseError(f"no HTML for Chiletrabajos posting {raw.job_id} ({raw.url})")
 
         soup = BeautifulSoup(raw.html_content, "html.parser")
         json_ld = extract_job_posting(soup)
@@ -486,9 +480,7 @@ class ChiletrabajosClParser:
         if not title and soup.title:
             title = clean_text((soup.title.string or "").split("|")[0])
         if not title:
-            raise ChiletrabajosClParseError(
-                f"no title in Chiletrabajos posting {raw.job_id} ({raw.url})"
-            )
+            raise ChiletrabajosClParseError(f"no title in Chiletrabajos posting {raw.job_id} ({raw.url})")
 
         company, logo_url = _company_fields(json_ld)
         address = _first_location(json_ld)

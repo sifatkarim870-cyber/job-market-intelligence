@@ -25,9 +25,7 @@ class AdemLuSettings(BaseSettings):
         default=True,
         description="Whether to fetch individual job descriptions from the offer endpoint.",
     )
-    detail_concurrency: int = Field(
-        default=5, ge=1, le=10, description="Parallel threads for fetching detail offers."
-    )
+    detail_concurrency: int = Field(default=5, ge=1, le=10, description="Parallel threads for fetching detail offers.")
     user_agent: str = Field(
         default=(
             "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 "

@@ -57,11 +57,7 @@ def _strip_boilerplate(body: str | None) -> str:
     """Drop repeated navigation lines, unescape entities, keep the posting."""
     if not body:
         return ""
-    kept = [
-        line.strip()
-        for line in body.split("\n")
-        if line.strip() and line.strip().lower() not in _BOILERPLATE
-    ]
+    kept = [line.strip() for line in body.split("\n") if line.strip() and line.strip().lower() not in _BOILERPLATE]
     return clean_html_text(html.unescape("\n".join(kept))) or ""
 
 
@@ -184,7 +180,6 @@ class BuiltInCleaner:
             )
         if raw_jobs and not cleaned:
             logger.error(
-                "every Built In posting failed cleaning -- the scraper will "
-                "report success while persisting nothing"
+                "every Built In posting failed cleaning -- the scraper will report success while persisting nothing"
             )
         return cleaned

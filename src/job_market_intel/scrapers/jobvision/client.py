@@ -115,13 +115,10 @@ class JobvisionClient:
             )
         except TransientHTTPError as exc:
             raise JobvisionFetchError(
-                f"Could not reach Jobvision ({what}) after "
-                f"{settings.max_retry_attempts} attempts: {exc}"
+                f"Could not reach Jobvision ({what}) after {settings.max_retry_attempts} attempts: {exc}"
             ) from exc
         except PermanentHTTPError as exc:
-            raise JobvisionFetchError(
-                f"Jobvision request failed permanently ({what}): {exc}"
-            ) from exc
+            raise JobvisionFetchError(f"Jobvision request failed permanently ({what}): {exc}") from exc
 
     def _request_text(self, url: str, *, what: str) -> str:
         """GET one URL as text (used for the XML sitemap)."""
@@ -177,8 +174,7 @@ class JobvisionClient:
                 break
 
         logger.info(
-            "Jobvision discovery selected {} unique jobs (window {} from "
-            "jobposts sitemap, {} known excluded).",
+            "Jobvision discovery selected {} unique jobs (window {} from jobposts sitemap, {} known excluded).",
             len(selected),
             limit,
             len(excluded),
@@ -203,8 +199,7 @@ class JobvisionClient:
         except JobvisionFetchError as exc:
             if isinstance(exc.__cause__, PermanentHTTPError):
                 logger.warning(
-                    "Skipping Jobvision job {}: {} (stale sitemap entry "
-                    "costs one page, not the run).",
+                    "Skipping Jobvision job {}: {} (stale sitemap entry costs one page, not the run).",
                     job_id,
                     exc,
                 )
@@ -221,8 +216,7 @@ class JobvisionClient:
         data = body.get("data")
         if not isinstance(data, dict) or not data.get("id"):
             logger.warning(
-                "Skipping Jobvision job {}: no usable detail payload "
-                "(removed job, or API shape change).",
+                "Skipping Jobvision job {}: no usable detail payload (removed job, or API shape change).",
                 job_id,
             )
             return None
@@ -254,8 +248,7 @@ class JobvisionClient:
                 # an unseen id: the corpus is fully covered. That is a
                 # successful no-op, not a discovery failure.
                 logger.info(
-                    "Jobvision discovery found no unseen jobs ({} known "
-                    "excluded); corpus fully covered this run.",
+                    "Jobvision discovery found no unseen jobs ({} known excluded); corpus fully covered this run.",
                     len(exclude_ids),
                 )
                 return []

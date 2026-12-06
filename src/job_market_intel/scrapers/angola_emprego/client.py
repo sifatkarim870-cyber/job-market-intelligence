@@ -80,8 +80,7 @@ class AngolaEmpregoClient:
             )
         except TransientHTTPError as exc:
             raise AngolaEmpregoFetchError(
-                f"Angola Emprego unreachable after "
-                f"{self._settings.max_retry_attempts} attempts: {exc}"
+                f"Angola Emprego unreachable after {self._settings.max_retry_attempts} attempts: {exc}"
             ) from exc
         except PermanentHTTPError as exc:
             raise AngolaEmpregoFetchError(f"Angola Emprego refused {url}: {exc}") from exc

@@ -105,10 +105,7 @@ POSTING = {
 
 def detail_html(posting: dict | list | None = None) -> str:
     body = POSTING if posting is None else posting
-    return (
-        f'<html><head><script type="application/ld+json">{json.dumps(body)}</script>'
-        "</head><body></body></html>"
-    )
+    return f'<html><head><script type="application/ld+json">{json.dumps(body)}</script></head><body></body></html>'
 
 
 # ====================================================================== links
@@ -122,10 +119,7 @@ class TestListingLinks:
         )
         found = {m.group(2): m.group(1) for m in _JOB_LINK.finditer(html)}
         assert found == {
-            "670861231": (
-                "/job/bengaluru-bangalore/urgent-hiring-for-fresher-"
-                "retail-staff-bangalore-670861231"
-            )
+            "670861231": ("/job/bengaluru-bangalore/urgent-hiring-for-fresher-retail-staff-bangalore-670861231")
         }
 
     def test_link_regex_handles_a_short_slug(self) -> None:
@@ -254,17 +248,12 @@ class TestSalaryShapes:
         ],
     )
     def test_every_unit_maps_into_the_schema_vocabulary(self, unit, expected) -> None:
-        _, _, period, _, _, _ = _extract_salary(
-            {"baseSalary": {"value": {"value": "100", "unitText": unit}}}
-        )
+        _, _, period, _, _, _ = _extract_salary({"baseSalary": {"value": {"value": "100", "unitText": unit}}})
         assert period == expected
         assert period in ALLOWED_PERIODS
 
     def test_an_unknown_unit_maps_to_none_not_to_itself(self) -> None:
-        assert (
-            _extract_salary({"baseSalary": {"value": {"value": "1", "unitText": "FORTNIGHT"}}})[2]
-            is None
-        )
+        assert _extract_salary({"baseSalary": {"value": {"value": "1", "unitText": "FORTNIGHT"}}})[2] is None
 
 
 # ==================================================================== location
@@ -272,9 +261,7 @@ class TestSalaryShapes:
 
 class TestLocation:
     def test_address_country_is_the_iso_code(self) -> None:
-        _, country, city, region, postal, street = _extract_location(
-            {"jobLocation": POSTING["jobLocation"]}
-        )
+        _, country, city, region, postal, street = _extract_location({"jobLocation": POSTING["jobLocation"]})
         assert country == "IN"
         assert (city, region, postal) == ("Bengaluru", "Karnataka", "560027")
         assert street is not None
@@ -304,9 +291,7 @@ class TestLocation:
         assert (city, region) == ("Karnataka", "Karnataka")
 
     def test_country_only_still_yields_a_label(self) -> None:
-        label, country, city, region, _, _ = _extract_location(
-            {"jobLocation": {"address": {"addressCountry": "IN"}}}
-        )
+        label, country, city, region, _, _ = _extract_location({"jobLocation": {"address": {"addressCountry": "IN"}}})
         assert label == "IN"
         assert (country, city, region) == ("IN", None, None)
 
@@ -332,9 +317,7 @@ class TestSkills:
         ]
 
     def test_a_bare_string_is_accepted(self) -> None:
-        assert ApnaParser().parse("1", detail_html({**POSTING, "skills": "Sales"})).skills == [
-            "Sales"
-        ]
+        assert ApnaParser().parse("1", detail_html({**POSTING, "skills": "Sales"})).skills == ["Sales"]
 
 
 # ====================================================================== parser

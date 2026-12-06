@@ -58,9 +58,7 @@ def _job(
 
 
 class TestDedupBatchAgainstLiveDB:
-    def test_cross_source_duplicate_is_flagged_with_canonical(
-        self, db_session, make_cleaned_job
-    ) -> None:
+    def test_cross_source_duplicate_is_flagged_with_canonical(self, db_session, make_cleaned_job) -> None:
         repo = JobRepository()
 
         remoteok_source_id = repo.get_source_id_by_code(db_session, "remoteok")
@@ -136,9 +134,7 @@ class TestDedupBatchAgainstLiveDB:
         assert result["matches_found"] == 0
         assert result["matches_applied"] == 0
 
-    def test_rerun_does_not_reprocess_already_flagged_jobs(
-        self, db_session, make_cleaned_job
-    ) -> None:
+    def test_rerun_does_not_reprocess_already_flagged_jobs(self, db_session, make_cleaned_job) -> None:
         repo = JobRepository()
         remoteok_source_id = repo.get_source_id_by_code(db_session, "remoteok")
         wwr_source_id = repo.get_source_id_by_code(db_session, "weworkremotely")

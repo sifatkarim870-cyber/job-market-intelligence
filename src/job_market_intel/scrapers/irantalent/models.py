@@ -264,16 +264,12 @@ class RawIrantalentJob(BaseModel):
         )
         company_logo_url = _text(brand.get("logo_url")) or _text(employer.get("logo_path"))
 
-        location_text = _text(payload.get("location_text_farsi")) or _text(
-            payload.get("location_text")
-        )
+        location_text = _text(payload.get("location_text_farsi")) or _text(payload.get("location_text"))
 
         # Industry title lives on the nullable brand/anonymous blocks
         # (employer level ships only industry_id); reuse the category
         # list-shape helper so a bare dict or a list both work.
-        industry_source = [
-            item for item in (brand.get("industry"), anonymous.get("industry")) if item is not None
-        ]
+        industry_source = [item for item in (brand.get("industry"), anonymous.get("industry")) if item is not None]
 
         return cls(
             source_job_id=str(payload.get("id") or ""),
@@ -287,9 +283,7 @@ class RawIrantalentJob(BaseModel):
             work_type_en=_text(employment.get("title")),
             salary_min_raw=_money(payload.get("salary_from")),
             salary_max_raw=_money(payload.get("salary_to")),
-            salary_show_flag=payload.get("is_show_salary")
-            if isinstance(payload.get("is_show_salary"), bool)
-            else None,
+            salary_show_flag=payload.get("is_show_salary") if isinstance(payload.get("is_show_salary"), bool) else None,
             location_text=location_text,
             category_raws=_localized_list(payload.get("job_category"), english_first=True),
             industry_raws=_localized_list(industry_source, english_first=True),

@@ -260,19 +260,16 @@ class RawBdjobsJob(BaseModel):
             skills_raw=_split_skills(detail_dict.get("SkillsRequired"))
             + _split_skills(detail_dict.get("SuggestedSkills")),
             location_text=_text(detail_dict.get("JobLocation")) or _text(listing.get("location")),
-            posting_date=_parse_date(listing.get("publishDate"))
-            or _parse_date(detail_dict.get("PostedOn")),
+            posting_date=_parse_date(listing.get("publishDate")) or _parse_date(detail_dict.get("PostedOn")),
             closing_date=_parse_date(listing.get("deadlineDB"))
             or _parse_date(detail_dict.get("DeadlineDB"))
             or _parse_date(detail_dict.get("Deadline")),
-            employment_type_raw=_text(detail_dict.get("JobNature"))
-            or _text(listing.get("JobType")),
+            employment_type_raw=_text(detail_dict.get("JobNature")) or _text(listing.get("JobType")),
             work_mode_raw=_text(detail_dict.get("JobWorkPlace")) or _text(listing.get("WorkPlace")),
             salary_min_raw=_int(detail_dict.get("JobSalaryMinSalary")),
             salary_max_raw=_int(detail_dict.get("JobSalaryMaxSalary")),
             salary_show_flag=_bool_flag(detail_dict.get("ShowSalary")),
-            salary_text_raw=_text(detail_dict.get("JobSalaryRange"))
-            or _text(detail_dict.get("JobSalaryRangeText")),
+            salary_text_raw=_text(detail_dict.get("JobSalaryRange")) or _text(detail_dict.get("JobSalaryRangeText")),
             experience_text_raw=_text(detail_dict.get("experience")),
             vacancies=_int(detail_dict.get("JobVacancies")),
             apply_url=apply_url,

@@ -225,8 +225,7 @@ def free_region(engine, remote_work_type_id):
         ).scalar_one()
         region_id = s.execute(
             text(
-                "INSERT INTO ref.regions (country_id, region_name) "
-                "VALUES (:c, 'Race Probe Region') RETURNING region_id"
+                "INSERT INTO ref.regions (country_id, region_name) VALUES (:c, 'Race Probe Region') RETURNING region_id"
             ),
             {"c": country_id},
         ).scalar_one()
@@ -284,14 +283,10 @@ class _RacingSession(Session):
 class TestExistingRowIsReused:
     def test_second_call_returns_the_first_id(self, engine, free_region):
         with Session(engine) as s:
-            first = get_or_create_location(
-                s, **free_region, raw_location_text=f"{MARK}-reuse", is_global_remote=False
-            )
+            first = get_or_create_location(s, **free_region, raw_location_text=f"{MARK}-reuse", is_global_remote=False)
             s.commit()
         with Session(engine) as s:
-            second = get_or_create_location(
-                s, **free_region, raw_location_text=f"{MARK}-reuse", is_global_remote=False
-            )
+            second = get_or_create_location(s, **free_region, raw_location_text=f"{MARK}-reuse", is_global_remote=False)
             s.commit()
         assert second == first
 
@@ -313,16 +308,12 @@ class TestInsertRace:
         loser = _RacingSession(engine, combo=free_region)
         try:
             loser.begin()
-            get_or_create_location(
-                loser, **free_region, raw_location_text=f"{MARK}-dup", is_global_remote=False
-            )
+            get_or_create_location(loser, **free_region, raw_location_text=f"{MARK}-dup", is_global_remote=False)
             loser.commit()
         finally:
             loser.close()
         with Session(engine) as s:
-            assert _count_combo(s, free_region) == 1, (
-                "the race must not leave a second copy of the same combo"
-            )
+            assert _count_combo(s, free_region) == 1, "the race must not leave a second copy of the same combo"
 
     def test_rollback_is_scoped_to_a_savepoint_not_the_whole_transaction(self, engine, free_region):
         """The caller's own work must survive the loser's failed INSERT.
@@ -336,9 +327,7 @@ class TestInsertRace:
         # get_or_create_location call -- the one inside transaction(loser),
         # which is the only place a rollback can be observed.
         loser = _RacingSession(engine, combo=free_region)
-        others = _other_remote_work_type_ids(
-            engine, exclude=free_region["remote_work_type_id"], n=2
-        )
+        others = _other_remote_work_type_ids(engine, exclude=free_region["remote_work_type_id"], n=2)
         try:
             loser.begin()
             marker = get_or_create_location(

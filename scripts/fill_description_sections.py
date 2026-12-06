@@ -91,9 +91,7 @@ UPDATE core.job_descriptions d
 
 def fetch_fill_rates(conn) -> dict[str, tuple[int, int]]:
     """Return {column: (filled, total)} for the five derived columns."""
-    parts = ", ".join(
-        f"count(*) FILTER (WHERE {c} IS NOT NULL AND btrim({c}) <> '') AS {c}" for c in COLUMNS
-    )
+    parts = ", ".join(f"count(*) FILTER (WHERE {c} IS NOT NULL AND btrim({c}) <> '') AS {c}" for c in COLUMNS)
     row = conn.execute(
         text(f"SELECT {parts}, count(*) FROM core.job_descriptions")  # noqa: S608
     ).one()
@@ -127,7 +125,7 @@ def fetch_batch(conn, *, overwrite: bool, limit: int) -> list[tuple]:
         )
     return conn.execute(
         text(
-            "SELECT d.job_id, COALESCE(d.description_en, d.description_clean) AS description_clean FROM core.job_descriptions d "
+            "SELECT d.job_id, COALESCE(d.description_en, d.description_clean) AS description_clean FROM core.job_descriptions d "  # noqa: E501
             f"{where} ORDER BY d.job_id LIMIT :limit"
         ),
         {"limit": limit},
@@ -201,11 +199,7 @@ def run_fill(
 
     # Restore mode always reads from description_clean so original-language
     # section headings (Persian, Chinese, etc.) are still matched.
-    desc_expr = (
-        "description_clean"
-        if restore
-        else "COALESCE(description_en, description_clean)"
-    )
+    desc_expr = "description_clean" if restore else "COALESCE(description_en, description_clean)"
 
     total_updated = 0
     for start in range(0, len(candidate_ids), batch_size):
@@ -267,15 +261,10 @@ def run_fill(
 
 
 def main() -> int:
-    parser = argparse.ArgumentParser(
-        description="Fill requirements/responsibilities/skills from description text"
-    )
+    parser = argparse.ArgumentParser(description="Fill requirements/responsibilities/skills from description text")
     parser.add_argument(
         "--dsn",
-        help=(
-            "Target database. Without this, DATABASE_URL from the environment "
-            "is used."
-        ),
+        help=("Target database. Without this, DATABASE_URL from the environment is used."),
     )
     parser.add_argument("--limit", type=int, help="Stop after N rows (testing).")
     parser.add_argument("--offset", type=int, default=0, help="Skip the first N selected rows (resume).")
@@ -324,11 +313,7 @@ def main() -> int:
                 ),
                 {"ids": ids},
             ).all()
-            hits = sum(
-                1
-                for (description,) in rows
-                if extract_description_sections(description or "").has_any
-            )
+            hits = sum(1 for (description,) in rows if extract_description_sections(description or "").has_any)
             print(f"\nDRY RUN over {len(rows):,} rows: {hits:,} would gain content.")
             print_rates("current state (unchanged)", fetch_fill_rates(session))
             return 0

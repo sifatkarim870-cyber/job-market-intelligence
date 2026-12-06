@@ -25,16 +25,12 @@ class TestDedupSettingsOverrides:
         settings = DedupSettings(posting_date_window_days=7)
         assert settings.posting_date_window_days == 7
 
-    def test_environment_variable_with_prefix_overrides_default(
-        self, monkeypatch: pytest.MonkeyPatch
-    ) -> None:
+    def test_environment_variable_with_prefix_overrides_default(self, monkeypatch: pytest.MonkeyPatch) -> None:
         monkeypatch.setenv("DEDUP_POSTING_DATE_WINDOW_DAYS", "10")
         settings = DedupSettings()
         assert settings.posting_date_window_days == 10
 
-    def test_unprefixed_environment_variable_is_ignored(
-        self, monkeypatch: pytest.MonkeyPatch
-    ) -> None:
+    def test_unprefixed_environment_variable_is_ignored(self, monkeypatch: pytest.MonkeyPatch) -> None:
         monkeypatch.setenv("POSTING_DATE_WINDOW_DAYS", "999")
         settings = DedupSettings()
         assert settings.posting_date_window_days == 3

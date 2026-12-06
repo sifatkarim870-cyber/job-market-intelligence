@@ -18,9 +18,7 @@ def test_merojob_parser_complete():
             "client_image": "/media/uploads/profile-pics/ad5a96d9.jpg",
         },
         "skills": ["Negotiation", "Presentation", "Technical Sales"],
-        "job_locations": [
-            {"address": "Tokha, Kathmandu"}
-        ],
+        "job_locations": [{"address": "Tokha, Kathmandu"}],
         "offered_salary": {
             "currency": "NRs",
             "minimum": 30000.0,

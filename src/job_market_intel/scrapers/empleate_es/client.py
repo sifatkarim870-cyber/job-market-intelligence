@@ -236,9 +236,7 @@ class EmpleateEsClient:
             page_docs, _ = self.search_page(next_start)
             pages_scraped += 1
             if not page_docs:
-                logger.warning(
-                    "Empléate returned no docs at start={}; ending fresh walk.", next_start
-                )
+                logger.warning("Empléate returned no docs at start={}; ending fresh walk.", next_start)
                 break
             self._collect(page_docs, next_start, collected, seen)
             next_start += self._settings.page_size
@@ -315,15 +313,12 @@ class EmpleateEsClient:
         budget = min(budget, total)
         fresh_n = min(self._settings.fresh_rows, budget)
         fresh_pages, next_start = self._walk_fresh(collected, seen, total, fresh_n)
-        archive_pages = self._walk_archive(
-            collected, seen, total, budget, tail_floor=min(next_start, total)
-        )
+        archive_pages = self._walk_archive(collected, seen, total, budget, tail_floor=min(next_start, total))
         pages_scraped += fresh_pages + archive_pages
 
         selected = collected[:budget]
         logger.info(
-            "Empléate: {} visible ad(s); selected {} across {} page request(s) "
-            "(fresh={}, budget={}).",
+            "Empléate: {} visible ad(s); selected {} across {} page request(s) (fresh={}, budget={}).",
             total,
             len(selected),
             pages_scraped,

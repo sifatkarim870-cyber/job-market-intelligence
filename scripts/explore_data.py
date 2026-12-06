@@ -63,9 +63,7 @@ def main() -> None:
         # 3. Salary Distribution Analysis
         salary_df = pd.read_sql(
             text(
-                "SELECT salary_min, salary_max, salary_disclosed "
-                "FROM salary.job_salaries "
-                "WHERE salary_disclosed = TRUE"
+                "SELECT salary_min, salary_max, salary_disclosed FROM salary.job_salaries WHERE salary_disclosed = TRUE"
             ),
             con=session.connection(),
         )
@@ -75,9 +73,7 @@ def main() -> None:
         total_jobs = table_counts["core.jobs"]
         disclosed_jobs = len(salary_df)
         disclosure_rate = (disclosed_jobs / total_jobs * 100) if total_jobs else 0.0
-        print(
-            f"  Salary Disclosure Rate: {disclosure_rate:.1f}% ({disclosed_jobs}/{total_jobs} jobs)"
-        )
+        print(f"  Salary Disclosure Rate: {disclosure_rate:.1f}% ({disclosed_jobs}/{total_jobs} jobs)")
 
         if not salary_df.empty:
             stats_min = salary_df["salary_min"].describe()

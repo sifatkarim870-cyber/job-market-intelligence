@@ -232,9 +232,7 @@ class TestParserSalary:
     def test_every_interval_code_is_covered(self, interval_code, expected):
         d = {
             **REAL_DESCRIPTOR,
-            "PositionRemuneration": [
-                {"MinimumRange": "10", "MaximumRange": "20", "RateIntervalCode": interval_code}
-            ],
+            "PositionRemuneration": [{"MinimumRange": "10", "MaximumRange": "20", "RateIntervalCode": interval_code}],
         }
         assert USAJobsParser().parse(d).salary_period == expected
 
@@ -287,9 +285,7 @@ class TestParserSalary:
     def test_swapped_bounds_are_corrected(self):
         d = {
             **REAL_DESCRIPTOR,
-            "PositionRemuneration": [
-                {"MinimumRange": "90000", "MaximumRange": "50000", "RateIntervalCode": "PA"}
-            ],
+            "PositionRemuneration": [{"MinimumRange": "90000", "MaximumRange": "50000", "RateIntervalCode": "PA"}],
         }
         cleaned = USAJobsCleaner().clean_job(USAJobsParser().parse(d))
         assert cleaned.salary_min == 50000
@@ -325,9 +321,7 @@ class TestParserDescription:
     def test_jsonld_teaser_is_used_when_the_page_has_no_sections(self):
         """A redesigned page loses the sections but keeps the JSON-LD; the
         record must degrade to the teaser rather than to nothing."""
-        head_only = (
-            REAL_PAGE_HTML.split("<body>")[0] + "<body><main><div>x</div></main></body></html>"
-        )
+        head_only = REAL_PAGE_HTML.split("<body>")[0] + "<body><main><div>x</div></main></body></html>"
         assert extract_page_sections(head_only) == ""
         job = USAJobsParser().parse(REAL_DESCRIPTOR, head_only)
         assert "About the Position" in job.description
@@ -345,9 +339,7 @@ class TestParserDescription:
 
     def test_duplicate_desktop_and_mobile_sections_appear_once(self):
         """Each section is rendered twice; a doubled body inflates word_count."""
-        doubled = REAL_PAGE_HTML.replace(
-            '<div class="page-section hidden md:block">', '<div class="page-section">'
-        )
+        doubled = REAL_PAGE_HTML.replace('<div class="page-section hidden md:block">', '<div class="page-section">')
         sections = extract_page_sections(doubled)
         assert sections.count("Accepting applications") == 1
 
@@ -509,9 +501,7 @@ class TestValidator:
         )
 
         validator = USAJobsBatchValidator(USAJobsValidationSettings(min_expected_jobs=1))
-        report = validator.validate(
-            [{"descriptor": {}}], [USAJobsParser().parse(REAL_DESCRIPTOR, REAL_PAGE_HTML)]
-        )
+        report = validator.validate([{"descriptor": {}}], [USAJobsParser().parse(REAL_DESCRIPTOR, REAL_PAGE_HTML)])
         assert report.passed is True
         assert not hasattr(report, "validation_passed")
 

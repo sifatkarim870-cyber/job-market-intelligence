@@ -32,15 +32,12 @@ SHORT_BLOCK = "A-Za-z0-9&\\-/"
 GENERAL_BLOCK = "A-Za-z0-9"
 
 
-def load_and_compile_vocab(conn: psycopg.Connection) -> tuple[
-    dict[str, int], dict[str, int], dict[int, str], re.Pattern[str] | None, re.Pattern[str] | None
-]:
+def load_and_compile_vocab(
+    conn: psycopg.Connection,
+) -> tuple[dict[str, int], dict[str, int], dict[int, str], re.Pattern[str] | None, re.Pattern[str] | None]:
     """Loads ref.skills and compiles boundary-safe regex patterns."""
     with conn.cursor(row_factory=dict_row) as cur:
-        cur.execute(
-            "SELECT skill_id, skill_name, normalized_skill_name, aliases "
-            "FROM ref.skills ORDER BY skill_id"
-        )
+        cur.execute("SELECT skill_id, skill_name, normalized_skill_name, aliases FROM ref.skills ORDER BY skill_id")
         vocab = cur.fetchall()
 
     short_terms: dict[str, int] = {}
@@ -70,9 +67,7 @@ def load_and_compile_vocab(conn: psycopg.Connection) -> tuple[
     if long_terms:
         ordered_long = sorted(long_terms.keys(), key=len, reverse=True)
         long_alt = "|".join(re.escape(k) for k in ordered_long)
-        long_pat = re.compile(
-            rf"(?<![{GENERAL_BLOCK}])(?:{long_alt})(?![{GENERAL_BLOCK}])", re.IGNORECASE
-        )
+        long_pat = re.compile(rf"(?<![{GENERAL_BLOCK}])(?:{long_alt})(?![{GENERAL_BLOCK}])", re.IGNORECASE)
 
     logger.info(
         "Loaded {} skills ({} short terms, {} long terms)",
@@ -160,7 +155,8 @@ def flush_batch(
         inserted = cur.rowcount or 0
 
     if jobs_updates:
-        cur.execute("""
+        cur.execute(
+            """
             UPDATE core.jobs j
             SET skills_normalized = u.skills_norm, updated_at = now()
             FROM (
@@ -169,11 +165,13 @@ def flush_batch(
                        unnest(%s::text[]) as skills_norm
             ) u
             WHERE j.job_id = u.jid AND j.posting_date = u.pdate
-        """, (
-            [x[0] for x in jobs_updates],
-            [x[1] for x in jobs_updates],
-            [x[2] for x in jobs_updates],
-        ))
+        """,
+            (
+                [x[0] for x in jobs_updates],
+                [x[1] for x in jobs_updates],
+                [x[2] for x in jobs_updates],
+            ),
+        )
         updated_jobs = cur.rowcount or 0
 
     return inserted, updated_jobs
@@ -240,9 +238,7 @@ def run_pipeline(
                 pdate = r["posting_date"]
                 desc = r["text"]
 
-                matched_ids = extract_skills_from_text(
-                    desc, short_terms, long_terms, short_pat, long_pat
-                )
+                matched_ids = extract_skills_from_text(desc, short_terms, long_terms, short_pat, long_pat)
 
                 if matched_ids:
                     total_jobs_with_skills += 1

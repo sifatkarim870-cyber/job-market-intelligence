@@ -155,8 +155,5 @@ class TestParseDetailPage:
         assert parse_detail_page("<html><body>nothing here</body></html>") is None
 
     def test_empty_description_container_returns_none(self) -> None:
-        html = (
-            '<html><body><div class="react-native-html-content '
-            'simple-job-description-html">   </div></body></html>'
-        )
+        html = '<html><body><div class="react-native-html-content simple-job-description-html">   </div></body></html>'
         assert parse_detail_page(html) is None

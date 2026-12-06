@@ -144,9 +144,7 @@ class TestSaveCleanedJobBranches:
         # just later changes -- see job_repository.py's insert-path comment.
         assert any(sql.startswith("INSERT INTO salary.salary_history") for sql in executed_sql)
 
-    def test_existing_record_with_matching_hash_is_unchanged(
-        self, monkeypatch, make_cleaned_job
-    ) -> None:
+    def test_existing_record_with_matching_hash_is_unchanged(self, monkeypatch, make_cleaned_job) -> None:
         repo = self._repo(monkeypatch)
         job = make_cleaned_job(
             source_job_id="1",
@@ -185,9 +183,7 @@ class TestSaveCleanedJobBranches:
         # Measured 2026-10-20: adding an EGP rate left every already-persisted
         # forasna row with NULL normalised columns, and the re-scrape that
         # should have filled them reported "unchanged" for all 20.
-        salary_updates = [
-            sql for sql in executed_sql if sql.startswith("UPDATE salary.job_salaries")
-        ]
+        salary_updates = [sql for sql in executed_sql if sql.startswith("UPDATE salary.job_salaries")]
         assert len(salary_updates) == 1, "the derived salary columns must be refreshed"
         assert "normalized_annual_min_usd" in salary_updates[0]
         assert "pay_period" in salary_updates[0]
@@ -195,9 +191,7 @@ class TestSaveCleanedJobBranches:
         # says they are the same.
         assert "salary_min =" not in salary_updates[0]
 
-    def test_existing_record_with_different_hash_is_updated_everywhere(
-        self, monkeypatch, make_cleaned_job
-    ) -> None:
+    def test_existing_record_with_different_hash_is_updated_everywhere(self, monkeypatch, make_cleaned_job) -> None:
         repo = self._repo(monkeypatch)
         job = make_cleaned_job(
             source_job_id="1",
@@ -286,9 +280,7 @@ class TestEnglishTitlePersistence:
         assert insert["job_title_en"] == "Trainee"
         assert insert["job_title"] == "ტრენერი", "job_title stays Georgian"
 
-    def test_insert_writes_null_when_there_is_no_english_title(
-        self, monkeypatch, make_cleaned_job
-    ) -> None:
+    def test_insert_writes_null_when_there_is_no_english_title(self, monkeypatch, make_cleaned_job) -> None:
         """The 44 single-language sources must be unaffected."""
         repo = self._repo(monkeypatch)
         job = make_cleaned_job(source_job_id="1")
@@ -296,14 +288,10 @@ class TestEnglishTitlePersistence:
 
         repo.save_cleaned_job(session, job, source_id=1, session_id=1)
 
-        insert = next(
-            p for sql, p in self._calls(session) if sql.startswith("INSERT INTO core.jobs")
-        )
+        insert = next(p for sql, p in self._calls(session) if sql.startswith("INSERT INTO core.jobs"))
         assert insert["job_title_en"] is None
 
-    def test_the_unchanged_path_still_refreshes_the_english_title(
-        self, monkeypatch, make_cleaned_job
-    ) -> None:
+    def test_the_unchanged_path_still_refreshes_the_english_title(self, monkeypatch, make_cleaned_job) -> None:
         """A title that first appears on a later scrape is not a content change.
 
         Same reasoning as closing_date, which this path already refreshes: the
@@ -334,9 +322,7 @@ class TestEnglishTitlePersistence:
         assert "job_title_en" in update[0]
         assert update[1]["job_title_en"] == "Engineer"
 
-    def test_a_null_english_title_never_blanks_an_existing_value(
-        self, monkeypatch, make_cleaned_job
-    ) -> None:
+    def test_a_null_english_title_never_blanks_an_existing_value(self, monkeypatch, make_cleaned_job) -> None:
         """COALESCE, not assignment -- translation.py owns this column too."""
         repo = self._repo(monkeypatch)
         job = make_cleaned_job(source_job_id="1", job_title="Engineer")
@@ -363,9 +349,7 @@ class TestEnglishTitlePersistence:
         repo = self._repo(monkeypatch)
         job = make_cleaned_job(source_job_id="1", job_title="Senior Engineer")
         job.job_title_en = "Senior Engineer"
-        session = _mock_session(
-            existing_row=(123, date(2026, 1, 1), "0" * 64), existing_salary=(None, None)
-        )
+        session = _mock_session(existing_row=(123, date(2026, 1, 1), "0" * 64), existing_salary=(None, None))
 
         status = repo.save_cleaned_job(session, job, source_id=1, session_id=1)
 
@@ -428,9 +412,7 @@ class TestSalaryStandardization:
         assert params["normalized_annual_min_usd"] == 100000.0
         assert params["normalized_annual_max_usd"] == 150000.0
 
-    def test_insert_with_no_salary_leaves_normalized_columns_none(
-        self, monkeypatch, make_cleaned_job
-    ) -> None:
+    def test_insert_with_no_salary_leaves_normalized_columns_none(self, monkeypatch, make_cleaned_job) -> None:
         repo = self._repo(monkeypatch)
         session = _mock_session(existing_row=None, new_job_id=999)
         job = make_cleaned_job(
@@ -447,9 +429,7 @@ class TestSalaryStandardization:
         assert params["normalized_annual_min_usd"] is None
         assert params["normalized_annual_max_usd"] is None
 
-    def test_update_with_substantive_salary_change_appends_history(
-        self, monkeypatch, make_cleaned_job
-    ) -> None:
+    def test_update_with_substantive_salary_change_appends_history(self, monkeypatch, make_cleaned_job) -> None:
         repo = self._repo(monkeypatch)
         job = make_cleaned_job(
             source_job_id="1",
@@ -475,9 +455,7 @@ class TestSalaryStandardization:
         assert salary_update_params["normalized_annual_min_usd"] == 120000.0
         assert salary_update_params["normalized_annual_max_usd"] == 160000.0
 
-    def test_update_with_identical_salary_does_not_append_history(
-        self, monkeypatch, make_cleaned_job
-    ) -> None:
+    def test_update_with_identical_salary_does_not_append_history(self, monkeypatch, make_cleaned_job) -> None:
         repo = self._repo(monkeypatch)
         job = make_cleaned_job(
             source_job_id="1",
@@ -498,9 +476,7 @@ class TestSalaryStandardization:
         executed_sql = self._all_sql(session)
         assert not any(sql.startswith("INSERT INTO salary.salary_history") for sql in executed_sql)
 
-    def test_update_where_salary_newly_disclosed_does_not_append_history(
-        self, monkeypatch, make_cleaned_job
-    ) -> None:
+    def test_update_where_salary_newly_disclosed_does_not_append_history(self, monkeypatch, make_cleaned_job) -> None:
         """A disclosure toggle (previously undisclosed -> now disclosed)
         is deliberately NOT treated as a substantive salary change -- see
         job_repository.py's update-path comment: both old and new values
@@ -526,9 +502,7 @@ class TestSalaryStandardization:
         executed_sql = self._all_sql(session)
         assert not any(sql.startswith("INSERT INTO salary.salary_history") for sql in executed_sql)
 
-    def test_update_where_salary_newly_undisclosed_does_not_append_history(
-        self, monkeypatch, make_cleaned_job
-    ) -> None:
+    def test_update_where_salary_newly_undisclosed_does_not_append_history(self, monkeypatch, make_cleaned_job) -> None:
         """The mirror case: previously disclosed -> now undisclosed."""
         repo = self._repo(monkeypatch)
         job = make_cleaned_job(
@@ -592,18 +566,14 @@ class TestGeographicResolution:
     def test_location_id_is_bound_on_insert(self, monkeypatch, make_cleaned_job) -> None:
         repo = self._repo(monkeypatch, location_id=55)
         session = _mock_session(existing_row=None, new_job_id=999)
-        job = make_cleaned_job(
-            source_job_id="1", job_title="Engineer", location_cleaned="Remote - US"
-        )
+        job = make_cleaned_job(source_job_id="1", job_title="Engineer", location_cleaned="Remote - US")
 
         repo.save_cleaned_job(session, job, source_id=1, session_id=1)
 
         params = self._params_for(session, "INSERT INTO core.jobs")
         assert params["location_id"] == 55
 
-    def test_none_location_id_is_bound_as_none_on_insert(
-        self, monkeypatch, make_cleaned_job
-    ) -> None:
+    def test_none_location_id_is_bound_as_none_on_insert(self, monkeypatch, make_cleaned_job) -> None:
         # resolve_and_cache_location itself returns None for a job with no
         # location text at all (see that function's own tests) -- this
         # confirms save_cleaned_job doesn't choke on or fabricate a value
@@ -617,9 +587,7 @@ class TestGeographicResolution:
         params = self._params_for(session, "INSERT INTO core.jobs")
         assert params["location_id"] is None
 
-    def test_posting_date_source_is_scrape_fallback_when_missing(
-        self, monkeypatch, make_cleaned_job
-    ) -> None:
+    def test_posting_date_source_is_scrape_fallback_when_missing(self, monkeypatch, make_cleaned_job) -> None:
         repo = self._repo(monkeypatch, location_id=None)
         session = _mock_session(existing_row=None, new_job_id=999)
         job = make_cleaned_job(source_job_id="1", posting_date=None)
@@ -629,23 +597,17 @@ class TestGeographicResolution:
         params = self._params_for(session, "INSERT INTO core.jobs")
         assert params["posting_date_source"] == "scrape_fallback"
 
-    def test_posting_date_source_is_source_when_published(
-        self, monkeypatch, make_cleaned_job
-    ) -> None:
+    def test_posting_date_source_is_source_when_published(self, monkeypatch, make_cleaned_job) -> None:
         repo = self._repo(monkeypatch, location_id=None)
         session = _mock_session(existing_row=None, new_job_id=999)
-        job = make_cleaned_job(
-            source_job_id="1", posting_date=datetime(2026, 10, 6, tzinfo=UTC)
-        )
+        job = make_cleaned_job(source_job_id="1", posting_date=datetime(2026, 10, 6, tzinfo=UTC))
 
         repo.save_cleaned_job(session, job, source_id=1, session_id=1)
 
         params = self._params_for(session, "INSERT INTO core.jobs")
         assert params["posting_date_source"] == "source"
 
-    def test_location_id_is_bound_on_content_changed_update(
-        self, monkeypatch, make_cleaned_job
-    ) -> None:
+    def test_location_id_is_bound_on_content_changed_update(self, monkeypatch, make_cleaned_job) -> None:
         repo = self._repo(monkeypatch, location_id=77)
         job = make_cleaned_job(
             source_job_id="1",
@@ -662,9 +624,7 @@ class TestGeographicResolution:
         params = self._params_for(session, "UPDATE core.jobs")
         assert params["location_id"] == 77
 
-    def test_unchanged_path_does_not_write_location_id_anywhere(
-        self, monkeypatch, make_cleaned_job
-    ) -> None:
+    def test_unchanged_path_does_not_write_location_id_anywhere(self, monkeypatch, make_cleaned_job) -> None:
         # The "still scraped, nothing changed" UPDATE core.jobs statement
         # never touched location_id before Step 28 and must not gain it
         # now -- location_cleaned is part of the content hash, so
@@ -715,9 +675,7 @@ class TestGetExistingSourceJobIds:
         repo = JobRepository()
         session = MagicMock()
         session.execute.return_value = [("123",), ("456",)]
-        result = repo.get_existing_source_job_ids(
-            session, source_id=7, candidate_source_job_ids=["123", "456", "789"]
-        )
+        result = repo.get_existing_source_job_ids(session, source_id=7, candidate_source_job_ids=["123", "456", "789"])
         assert result == {"123", "456"}
         params = session.execute.call_args.args[1]
         assert params == {"source_id": 7, "candidate_ids": ["123", "456", "789"]}
@@ -822,9 +780,7 @@ class TestEmploymentTypeThreading:
         repo = JobRepository()
         monkeypatch.setattr(repo, "get_or_create_company", lambda *a, **k: company_id)
         monkeypatch.setattr(repo, "get_currency_id_by_code", lambda *a, **k: currency_id)
-        monkeypatch.setattr(
-            repo, "get_employment_type_id_by_code", lambda *a, **k: employment_type_id
-        )
+        monkeypatch.setattr(repo, "get_employment_type_id_by_code", lambda *a, **k: employment_type_id)
         return repo
 
     @staticmethod
@@ -838,18 +794,14 @@ class TestEmploymentTypeThreading:
     def test_employment_type_id_is_bound_on_insert(self, monkeypatch, make_cleaned_job) -> None:
         repo = self._repo(monkeypatch, employment_type_id=3)
         session = _mock_session(existing_row=None, new_job_id=999)
-        job = make_cleaned_job(
-            source_job_id="1", job_title="Engineer", employment_type_code="contract"
-        )
+        job = make_cleaned_job(source_job_id="1", job_title="Engineer", employment_type_code="contract")
 
         repo.save_cleaned_job(session, job, source_id=1, session_id=1)
 
         params = self._params_for(session, "INSERT INTO core.jobs")
         assert params["employment_type_id"] == 3
 
-    def test_none_employment_type_id_is_bound_as_none_on_insert(
-        self, monkeypatch, make_cleaned_job
-    ) -> None:
+    def test_none_employment_type_id_is_bound_as_none_on_insert(self, monkeypatch, make_cleaned_job) -> None:
         # RemoteOK/Remotive/WWR's actual behavior today: no employment
         # type reported, so employment_type_code=None -> NULL, not a
         # fabricated default.
@@ -862,9 +814,7 @@ class TestEmploymentTypeThreading:
         params = self._params_for(session, "INSERT INTO core.jobs")
         assert params["employment_type_id"] is None
 
-    def test_employment_type_id_is_bound_on_content_changed_update(
-        self, monkeypatch, make_cleaned_job
-    ) -> None:
+    def test_employment_type_id_is_bound_on_content_changed_update(self, monkeypatch, make_cleaned_job) -> None:
         repo = self._repo(monkeypatch, employment_type_id=5)
         job = make_cleaned_job(
             source_job_id="1",
@@ -881,9 +831,7 @@ class TestEmploymentTypeThreading:
         params = self._params_for(session, "UPDATE core.jobs")
         assert params["employment_type_id"] == 5
 
-    def test_unchanged_path_does_not_write_employment_type_id_anywhere(
-        self, monkeypatch, make_cleaned_job
-    ) -> None:
+    def test_unchanged_path_does_not_write_employment_type_id_anywhere(self, monkeypatch, make_cleaned_job) -> None:
         repo = self._repo(monkeypatch, employment_type_id=3)
         job = make_cleaned_job(
             source_job_id="1",
@@ -918,9 +866,7 @@ class TestPerRecordCurrencyAndPayPeriod:
     pattern this whole change exists for. get_currency_id_by_code is
     monkeypatched to assert it's called with the record's own code."""
 
-    def test_currency_code_is_read_from_the_record_not_hardcoded(
-        self, monkeypatch, make_cleaned_job
-    ) -> None:
+    def test_currency_code_is_read_from_the_record_not_hardcoded(self, monkeypatch, make_cleaned_job) -> None:
         repo = JobRepository()
         monkeypatch.setattr(repo, "get_or_create_company", lambda *a, **k: 42)
         monkeypatch.setattr(repo, "get_employment_type_id_by_code", lambda *a, **k: None)
@@ -947,9 +893,7 @@ class TestPerRecordCurrencyAndPayPeriod:
         assert seen_codes == ["GBP"]
         params = session.execute.call_args_list
         salary_insert = next(
-            c.args[1]
-            for c in params
-            if " ".join(str(c.args[0]).split()).startswith("INSERT INTO salary.job_salaries")
+            c.args[1] for c in params if " ".join(str(c.args[0]).split()).startswith("INSERT INTO salary.job_salaries")
         )
         assert salary_insert["currency_id"] == 99
         assert salary_insert["pay_period"] == "daily"
@@ -982,9 +926,7 @@ class TestPerRecordCurrencyAndPayPeriod:
 
         params = session.execute.call_args_list
         salary_insert = next(
-            c.args[1]
-            for c in params
-            if " ".join(str(c.args[0]).split()).startswith("INSERT INTO salary.job_salaries")
+            c.args[1] for c in params if " ".join(str(c.args[0]).split()).startswith("INSERT INTO salary.job_salaries")
         )
         assert salary_insert["normalized_annual_min_usd"] is None
         assert salary_insert["normalized_annual_max_usd"] is None
@@ -995,9 +937,7 @@ class TestPerRecordCurrencyAndPayPeriod:
         assert salary_insert["salary_max"] == 600
         assert salary_insert["pay_period"] == "daily"
 
-    def test_rated_currency_normalizes_with_conversion_and_annualization(
-        self, monkeypatch, make_cleaned_job
-    ) -> None:
+    def test_rated_currency_normalizes_with_conversion_and_annualization(self, monkeypatch, make_cleaned_job) -> None:
         """The counterpart: a currency WITH a dated rate (GBP, added
         2026-10-05 alongside the first real GBP salaries) is converted
         and annualized -- daily GBP * 260 working days * rate_to_usd."""
@@ -1024,9 +964,7 @@ class TestPerRecordCurrencyAndPayPeriod:
 
         params = session.execute.call_args_list
         salary_insert = next(
-            c.args[1]
-            for c in params
-            if " ".join(str(c.args[0]).split()).startswith("INSERT INTO salary.job_salaries")
+            c.args[1] for c in params if " ".join(str(c.args[0]).split()).startswith("INSERT INTO salary.job_salaries")
         )
         expected_min = round(450 * 260 * _USD_CONVERSION_RATES["GBP"], 2)
         expected_max = round(600 * 260 * _USD_CONVERSION_RATES["GBP"], 2)
@@ -1073,9 +1011,7 @@ class TestClosingDateThreading:
         params = self._params_for(session, "INSERT INTO core.jobs")
         assert params["closing_date"] == closing_date.date()
 
-    def test_none_closing_date_is_bound_as_none_on_insert(
-        self, monkeypatch, make_cleaned_job
-    ) -> None:
+    def test_none_closing_date_is_bound_as_none_on_insert(self, monkeypatch, make_cleaned_job) -> None:
         repo = self._repo(monkeypatch)
         session = _mock_session(existing_row=None, new_job_id=999)
         job = make_cleaned_job(source_job_id="1", job_title="Engineer", closing_date=None)
@@ -1085,9 +1021,7 @@ class TestClosingDateThreading:
         params = self._params_for(session, "INSERT INTO core.jobs")
         assert params["closing_date"] is None
 
-    def test_closing_date_is_refreshed_even_when_content_unchanged(
-        self, monkeypatch, make_cleaned_job
-    ) -> None:
+    def test_closing_date_is_refreshed_even_when_content_unchanged(self, monkeypatch, make_cleaned_job) -> None:
         repo = self._repo(monkeypatch)
         closing_date = datetime(2026, 10, 1, tzinfo=UTC)
         job = make_cleaned_job(
@@ -1116,9 +1050,7 @@ class TestClosingDateThreading:
         params = self._params_for(session, "UPDATE core.jobs")
         assert params["closing_date"] == closing_date.date()
 
-    def test_closing_date_is_bound_on_content_changed_update(
-        self, monkeypatch, make_cleaned_job
-    ) -> None:
+    def test_closing_date_is_bound_on_content_changed_update(self, monkeypatch, make_cleaned_job) -> None:
         repo = self._repo(monkeypatch)
         closing_date = datetime(2026, 11, 15, tzinfo=UTC)
         job = make_cleaned_job(
@@ -1193,9 +1125,7 @@ class TestSaveCleanedJobsSavepointWiring:
         # one savepoint for the whole batch, and not zero.
         assert calls == [fake_session, fake_session, fake_session]
 
-    def test_one_job_raising_inside_its_savepoint_does_not_abort_the_loop(
-        self, monkeypatch
-    ) -> None:
+    def test_one_job_raising_inside_its_savepoint_does_not_abort_the_loop(self, monkeypatch) -> None:
         from job_market_intel.db import job_repository as job_repository_module
 
         class _FakeTransaction:

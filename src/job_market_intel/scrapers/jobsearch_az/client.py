@@ -70,9 +70,7 @@ els => els.map(card => {
 """
 
 #: Non-posting anchors that share the ``/vacancies/`` prefix.
-_NON_SLUGS = frozenset(
-    {"undefined", "null", "page", "search", "browse", "category", "categories", "index"}
-)
+_NON_SLUGS = frozenset({"undefined", "null", "page", "search", "browse", "category", "categories", "index"})
 
 
 def _slug_from_href(href: str | None) -> str | None:
@@ -238,15 +236,11 @@ class JobSearchAzClient:
             try:
                 cards = view.eval_on_selector_all("div.list__item", _CARD_JS)
             except Exception as exc:  # noqa: BLE001
-                raise JobSearchAzFetchError(
-                    f"could not read the rendered listing on jobsearch.az: {exc}"
-                ) from exc
+                raise JobSearchAzFetchError(f"could not read the rendered listing on jobsearch.az: {exc}") from exc
         except JobSearchAzFetchError:
             raise
         except Exception as exc:  # noqa: BLE001
-            raise JobSearchAzFetchError(
-                f"jobsearch.az listing page {page} failed to render: {exc}"
-            ) from exc
+            raise JobSearchAzFetchError(f"jobsearch.az listing page {page} failed to render: {exc}") from exc
         finally:
             browser.close()
             pw.stop()
@@ -335,9 +329,7 @@ class JobSearchAzClient:
                     "html": html,
                     "url": url,
                     "listing_page": meta.get("page"),
-                    "hints": {
-                        k: v for k, v in meta.items() if k in {"title", "company", "date_label"}
-                    },
+                    "hints": {k: v for k, v in meta.items() if k in {"title", "company", "date_label"}},
                 }
             )
 

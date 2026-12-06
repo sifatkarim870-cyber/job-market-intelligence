@@ -100,9 +100,7 @@ class TestFetchRawJobsSuccess:
         record = client.fetch_raw_jobs()[0]
         assert record["media_content_url"] == "https://example.com/logo.png"
 
-    def test_missing_media_content_element_yields_none(
-        self, monkeypatch: pytest.MonkeyPatch
-    ) -> None:
+    def test_missing_media_content_element_yields_none(self, monkeypatch: pytest.MonkeyPatch) -> None:
         monkeypatch.setattr(
             "job_market_intel.scrapers.weworkremotely.client.fetch_html",
             lambda *args, **kwargs: _rss(VALID_ITEM_2_NO_MEDIA),
@@ -111,9 +109,7 @@ class TestFetchRawJobsSuccess:
         record = client.fetch_raw_jobs()[0]
         assert record["media_content_url"] is None
 
-    def test_empty_element_normalizes_to_none_not_empty_string(
-        self, monkeypatch: pytest.MonkeyPatch
-    ) -> None:
+    def test_empty_element_normalizes_to_none_not_empty_string(self, monkeypatch: pytest.MonkeyPatch) -> None:
         # <country></country> in VALID_ITEM_1 is present but empty.
         monkeypatch.setattr(
             "job_market_intel.scrapers.weworkremotely.client.fetch_html",
@@ -123,9 +119,7 @@ class TestFetchRawJobsSuccess:
         record = client.fetch_raw_jobs()[0]
         assert record["country"] is None
 
-    def test_missing_element_entirely_also_yields_none(
-        self, monkeypatch: pytest.MonkeyPatch
-    ) -> None:
+    def test_missing_element_entirely_also_yields_none(self, monkeypatch: pytest.MonkeyPatch) -> None:
         # VALID_ITEM_2_NO_MEDIA has no <state> tag at all.
         monkeypatch.setattr(
             "job_market_intel.scrapers.weworkremotely.client.fetch_html",
@@ -144,9 +138,7 @@ class TestFetchRawJobsSuccess:
         record = client.fetch_raw_jobs()[0]
         assert record["description"] == "<p>Do engineering.</p>"
 
-    def test_default_settings_are_used_when_none_provided(
-        self, monkeypatch: pytest.MonkeyPatch
-    ) -> None:
+    def test_default_settings_are_used_when_none_provided(self, monkeypatch: pytest.MonkeyPatch) -> None:
         monkeypatch.setattr(
             "job_market_intel.scrapers.weworkremotely.client.fetch_html",
             lambda *args, **kwargs: _rss(VALID_ITEM_1),
@@ -157,9 +149,7 @@ class TestFetchRawJobsSuccess:
 
 
 class TestFetchRawJobsRetryBehavior:
-    def test_retries_on_transient_error_then_succeeds(
-        self, monkeypatch: pytest.MonkeyPatch
-    ) -> None:
+    def test_retries_on_transient_error_then_succeeds(self, monkeypatch: pytest.MonkeyPatch) -> None:
         call_count = {"n": 0}
 
         def flaky_fetch_html(*args: object, **kwargs: object) -> str:
@@ -168,27 +158,21 @@ class TestFetchRawJobsRetryBehavior:
                 raise TransientHTTPError("simulated temporary network failure")
             return _rss(VALID_ITEM_1)
 
-        monkeypatch.setattr(
-            "job_market_intel.scrapers.weworkremotely.client.fetch_html", flaky_fetch_html
-        )
+        monkeypatch.setattr("job_market_intel.scrapers.weworkremotely.client.fetch_html", flaky_fetch_html)
         client = WWRClient(settings=FAST_TEST_SETTINGS)
         result = client.fetch_raw_jobs()
 
         assert len(result) == 1
         assert call_count["n"] == 3, "Expected exactly 2 failures + 1 successful final attempt"
 
-    def test_raises_fetch_error_after_exhausting_all_retries(
-        self, monkeypatch: pytest.MonkeyPatch
-    ) -> None:
+    def test_raises_fetch_error_after_exhausting_all_retries(self, monkeypatch: pytest.MonkeyPatch) -> None:
         call_count = {"n": 0}
 
         def always_fails(*args: object, **kwargs: object) -> str:
             call_count["n"] += 1
             raise TransientHTTPError("simulated permanent-feeling network failure")
 
-        monkeypatch.setattr(
-            "job_market_intel.scrapers.weworkremotely.client.fetch_html", always_fails
-        )
+        monkeypatch.setattr("job_market_intel.scrapers.weworkremotely.client.fetch_html", always_fails)
         client = WWRClient(settings=FAST_TEST_SETTINGS)
 
         with pytest.raises(WWRFetchError):
@@ -205,9 +189,7 @@ class TestFetchRawJobsRetryBehavior:
             call_count["n"] += 1
             raise PermanentHTTPError("simulated 404")
 
-        monkeypatch.setattr(
-            "job_market_intel.scrapers.weworkremotely.client.fetch_html", permanent_failure
-        )
+        monkeypatch.setattr("job_market_intel.scrapers.weworkremotely.client.fetch_html", permanent_failure)
         client = WWRClient(settings=FAST_TEST_SETTINGS)
 
         with pytest.raises(WWRFetchError):
@@ -226,9 +208,7 @@ class TestFetchRawJobsResponseShapeValidation:
         with pytest.raises(WWRResponseError):
             client.fetch_raw_jobs()
 
-    def test_raises_response_error_when_zero_items_present(
-        self, monkeypatch: pytest.MonkeyPatch
-    ) -> None:
+    def test_raises_response_error_when_zero_items_present(self, monkeypatch: pytest.MonkeyPatch) -> None:
         monkeypatch.setattr(
             "job_market_intel.scrapers.weworkremotely.client.fetch_html",
             lambda *args, **kwargs: _rss(),  # valid RSS, but no <item> entries
@@ -237,9 +217,7 @@ class TestFetchRawJobsResponseShapeValidation:
         with pytest.raises(WWRResponseError):
             client.fetch_raw_jobs()
 
-    def test_raises_response_error_on_completely_non_xml_response(
-        self, monkeypatch: pytest.MonkeyPatch
-    ) -> None:
+    def test_raises_response_error_on_completely_non_xml_response(self, monkeypatch: pytest.MonkeyPatch) -> None:
         monkeypatch.setattr(
             "job_market_intel.scrapers.weworkremotely.client.fetch_html",
             lambda *args, **kwargs: "this is not xml at all, just plain text",

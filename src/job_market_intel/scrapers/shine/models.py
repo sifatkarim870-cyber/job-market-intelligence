@@ -58,15 +58,11 @@ class RawShineJob(BaseModel):
     company_name: str = Field(default="Unknown employer")
     description: str | None = Field(default=None)
 
-    location: str | None = Field(
-        default=None, description="addressLocality from JSON-LD (e.g. 'Chennai')."
-    )
+    location: str | None = Field(default=None, description="addressLocality from JSON-LD (e.g. 'Chennai').")
     country: str | None = Field(default="India")
 
     employment_type: str | None = Field(default=None)
-    experience_months: int | None = Field(
-        default=None, description="monthsOfExperience from JSON-LD."
-    )
+    experience_months: int | None = Field(default=None, description="monthsOfExperience from JSON-LD.")
     skills: list[str] = Field(default_factory=list, description="Skills from JSON-LD.")
 
     posted_date: date | None = Field(default=None)

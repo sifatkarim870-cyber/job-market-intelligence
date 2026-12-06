@@ -54,9 +54,7 @@ class AnpeBfPipeline:
         self.settings = settings or AnpeBfSettings()
         self.client = client or AnpeBfClient(settings=self.settings)
         self.parser = parser or AnpeBfParser()
-        self.validator = validator or AnpeBfBatchValidator(
-            settings=validation_settings or AnpeBfValidationSettings()
-        )
+        self.validator = validator or AnpeBfBatchValidator(settings=validation_settings or AnpeBfValidationSettings())
         if cleaner is None:
             from job_market_intel.cleaning.anpe_bf_cleaner import AnpeBfCleaner
 
@@ -69,9 +67,7 @@ class AnpeBfPipeline:
             repository = JobRepository()
         self.repository = repository
 
-    def run(
-        self, *, store_db: bool = True, session_override: Any | None = None
-    ) -> AnpeBfPipelineRunResult:
+    def run(self, *, store_db: bool = True, session_override: Any | None = None) -> AnpeBfPipelineRunResult:
         """Run the ANPE Burkina Faso pipeline end-to-end."""
         logger.info("Starting ANPE Burkina Faso automated pipeline run (store_db={}).", store_db)
 
@@ -123,9 +119,7 @@ class AnpeBfPipeline:
         result: AnpeBfPipelineRunResult,
     ) -> None:
         source_id = self.repository.get_source_id_by_code(session, "anpe_bf")
-        session_id = self.repository.create_scraping_session(
-            session, source_id=source_id, trigger_type="manual"
-        )
+        session_id = self.repository.create_scraping_session(session, source_id=source_id, trigger_type="manual")
         result.session_id = session_id
 
         counts = self.repository.save_cleaned_jobs(

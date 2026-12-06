@@ -70,9 +70,7 @@ class AnpeMaliPipeline:
             repository = JobRepository()
         self.repository = repository
 
-    def run(
-        self, *, store_db: bool = True, session_override: Any | None = None
-    ) -> AnpeMaliPipelineRunResult:
+    def run(self, *, store_db: bool = True, session_override: Any | None = None) -> AnpeMaliPipelineRunResult:
         """Run the ANPE Mali pipeline end-to-end."""
         logger.info("Starting ANPE Mali automated pipeline run (store_db={}).", store_db)
 
@@ -124,9 +122,7 @@ class AnpeMaliPipeline:
         result: AnpeMaliPipelineRunResult,
     ) -> None:
         source_id = self.repository.get_source_id_by_code(session, "anpe_mali")
-        session_id = self.repository.create_scraping_session(
-            session, source_id=source_id, trigger_type="manual"
-        )
+        session_id = self.repository.create_scraping_session(session, source_id=source_id, trigger_type="manual")
         result.session_id = session_id
 
         counts = self.repository.save_cleaned_jobs(

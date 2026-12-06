@@ -68,9 +68,7 @@ class TestAuthIsAlwaysSent:
 
 
 class TestFetchSearchPageUrlBuilding:
-    def test_includes_keywords_and_location_when_given(
-        self, monkeypatch: pytest.MonkeyPatch
-    ) -> None:
+    def test_includes_keywords_and_location_when_given(self, monkeypatch: pytest.MonkeyPatch) -> None:
         captured_urls: list[str] = []
 
         def fake_fetch_json(url: str, **kwargs: object) -> dict:
@@ -90,9 +88,7 @@ class TestFetchSearchPageUrlBuilding:
         assert "resultsToTake=2" in url
         assert "resultsToSkip=0" in url
 
-    def test_omits_keywords_and_location_when_not_given(
-        self, monkeypatch: pytest.MonkeyPatch
-    ) -> None:
+    def test_omits_keywords_and_location_when_not_given(self, monkeypatch: pytest.MonkeyPatch) -> None:
         captured_urls: list[str] = []
 
         def fake_fetch_json(url: str, **kwargs: object) -> dict:
@@ -119,16 +115,12 @@ class TestFetchSearchPageResponseValidation:
         assert total == 2
 
     def test_non_dict_response_raises_response_error(self, monkeypatch: pytest.MonkeyPatch) -> None:
-        monkeypatch.setattr(
-            "job_market_intel.scrapers.reed.client.fetch_json", lambda *a, **k: [1, 2, 3]
-        )
+        monkeypatch.setattr("job_market_intel.scrapers.reed.client.fetch_json", lambda *a, **k: [1, 2, 3])
         client = ReedClient(settings=FAST_SETTINGS)
         with pytest.raises(ReedResponseError):
             client.fetch_search_page(ReedSearchQuery())
 
-    def test_missing_results_key_raises_response_error(
-        self, monkeypatch: pytest.MonkeyPatch
-    ) -> None:
+    def test_missing_results_key_raises_response_error(self, monkeypatch: pytest.MonkeyPatch) -> None:
         monkeypatch.setattr(
             "job_market_intel.scrapers.reed.client.fetch_json",
             lambda *a, **k: {"totalResults": 0},
@@ -137,9 +129,7 @@ class TestFetchSearchPageResponseValidation:
         with pytest.raises(ReedResponseError):
             client.fetch_search_page(ReedSearchQuery())
 
-    def test_missing_total_results_raises_response_error(
-        self, monkeypatch: pytest.MonkeyPatch
-    ) -> None:
+    def test_missing_total_results_raises_response_error(self, monkeypatch: pytest.MonkeyPatch) -> None:
         monkeypatch.setattr(
             "job_market_intel.scrapers.reed.client.fetch_json",
             lambda *a, **k: {"results": []},
@@ -166,9 +156,7 @@ class TestFetchSearchResultsPagination:
         assert len(results) == 3
         assert pages == []  # both pages were consumed, no more, no fewer
 
-    def test_stops_on_empty_page_even_if_total_not_reached(
-        self, monkeypatch: pytest.MonkeyPatch
-    ) -> None:
+    def test_stops_on_empty_page_even_if_total_not_reached(self, monkeypatch: pytest.MonkeyPatch) -> None:
         pages = [{"results": [JOB_A], "totalResults": 100}, {"results": [], "totalResults": 100}]
 
         def fake_fetch_json(url: str, **kwargs: object) -> dict:
@@ -206,21 +194,15 @@ class TestFetchJobDetails:
 
         assert captured_urls[0] == "https://www.reed.co.uk/api/1.0/jobs/42"
 
-    def test_missing_job_id_in_response_raises_response_error(
-        self, monkeypatch: pytest.MonkeyPatch
-    ) -> None:
-        monkeypatch.setattr(
-            "job_market_intel.scrapers.reed.client.fetch_json", lambda *a, **k: {"foo": "bar"}
-        )
+    def test_missing_job_id_in_response_raises_response_error(self, monkeypatch: pytest.MonkeyPatch) -> None:
+        monkeypatch.setattr("job_market_intel.scrapers.reed.client.fetch_json", lambda *a, **k: {"foo": "bar"})
         client = ReedClient(settings=FAST_SETTINGS)
         with pytest.raises(ReedResponseError):
             client.fetch_job_details("42")
 
 
 class TestErrorClassification:
-    def test_401_is_classified_as_authentication_error(
-        self, monkeypatch: pytest.MonkeyPatch
-    ) -> None:
+    def test_401_is_classified_as_authentication_error(self, monkeypatch: pytest.MonkeyPatch) -> None:
         def raise_401(*a: object, **k: object) -> None:
             raise PermanentHTTPError("returned client error status 401: 'Unauthorized'")
 
@@ -229,9 +211,7 @@ class TestErrorClassification:
         with pytest.raises(ReedAuthenticationError):
             client.fetch_job_details("1")
 
-    def test_403_is_classified_as_authentication_error(
-        self, monkeypatch: pytest.MonkeyPatch
-    ) -> None:
+    def test_403_is_classified_as_authentication_error(self, monkeypatch: pytest.MonkeyPatch) -> None:
         def raise_403(*a: object, **k: object) -> None:
             raise PermanentHTTPError("returned client error status 403: 'Forbidden'")
 
@@ -240,9 +220,7 @@ class TestErrorClassification:
         with pytest.raises(ReedAuthenticationError):
             client.fetch_job_details("1")
 
-    def test_other_permanent_error_is_classified_as_fetch_error(
-        self, monkeypatch: pytest.MonkeyPatch
-    ) -> None:
+    def test_other_permanent_error_is_classified_as_fetch_error(self, monkeypatch: pytest.MonkeyPatch) -> None:
         def raise_404(*a: object, **k: object) -> None:
             raise PermanentHTTPError("returned client error status 404: 'Not Found'")
 

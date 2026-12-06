@@ -79,9 +79,7 @@ def local_token() -> str:
         val = os.environ.get(var)
         if val and val.strip():
             return val.strip()
-    p = pathlib.Path(
-        r"D:\Research_Project\JobMarketAnalysisPlatform\DataBase\Hugging_Face_token.txt"
-    )
+    p = pathlib.Path(r"D:\Research_Project\JobMarketAnalysisPlatform\DataBase\Hugging_Face_token.txt")
     return p.read_text(encoding="utf-8").strip()
 
 
@@ -134,14 +132,12 @@ def check_against_database(rows: int, engine) -> None:
         logger.info("snapshot row count matches the database exactly")
     elif rows < db_rows:
         logger.warning(
-            "snapshot is {} rows behind the database, which grew while the export "
-            "ran; those rows ship on the next run",
+            "snapshot is {} rows behind the database, which grew while the export ran; those rows ship on the next run",
             f"{db_rows - rows:,}",
         )
     else:
         logger.warning(
-            "snapshot has {} MORE rows than the database; check for an orphaned "
-            "description or salary join",
+            "snapshot has {} MORE rows than the database; check for an orphaned description or salary join",
             f"{rows - db_rows:,}",
         )
 
@@ -253,18 +249,14 @@ def main(argv: list[str] | None = None) -> int:
             logger.info("--dry-run: nothing uploaded or deleted")
             return 0
 
-        from huggingface_hub import HfApi, CommitOperationDelete
+        from huggingface_hub import CommitOperationDelete, HfApi
 
         api = HfApi(token=local_token())
         existing = list(api.list_repo_files(REPO, repo_type="dataset"))
-        stale = [
-            f for f in existing if f.endswith(".parquet") and f.split("/", 1)[0] in SHARD_TREES
-        ]
+        stale = [f for f in existing if f.endswith(".parquet") and f.split("/", 1)[0] in SHARD_TREES]
 
         # Determine which old shards will become superseded once we upload.
-        uploaded = {
-            f"shards/source={code}/dt={dt_partition}/part-0.parquet" for code in sources_written
-        }
+        uploaded = {f"shards/source={code}/dt={dt_partition}/part-0.parquet" for code in sources_written}
         delete = deletable_shards(
             stale,
             sources_written,

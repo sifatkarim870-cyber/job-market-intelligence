@@ -16,9 +16,7 @@ from pydantic import ValidationError
 
 from job_market_intel.scrapers.glints.models import RawGlintsJob
 
-_CANONICAL_URL = (
-    "https://glints.com/id/opportunities/jobs/penjaga-rumah/94d7e90f-f53b-4718-8601-ff4e7d623725"
-)
+_CANONICAL_URL = "https://glints.com/id/opportunities/jobs/penjaga-rumah/94d7e90f-f53b-4718-8601-ff4e7d623725"
 
 
 def _full_record(**overrides) -> dict:
@@ -85,9 +83,7 @@ class TestFullRecordShape:
         assert job.location_raw == "Penjaringan, Jakarta Utara, DKI Jakarta, Indonesia"
 
     def test_missing_location_is_none_not_empty(self) -> None:
-        job = RawGlintsJob.from_page_payload(
-            _full_record(location=None), original_url=_CANONICAL_URL
-        )
+        job = RawGlintsJob.from_page_payload(_full_record(location=None), original_url=_CANONICAL_URL)
         assert job.location_raw is None
 
     def test_salary_list_shape(self) -> None:
@@ -103,9 +99,7 @@ class TestFullRecordShape:
         assert job.tags == ["Customer Service", "Retail", "Store Crew", "Accounting"]
 
     def test_job_skills_null_falls_back_to_category_and_industry(self) -> None:
-        job = RawGlintsJob.from_page_payload(
-            _full_record(JobSkills=None), original_url=_CANONICAL_URL
-        )
+        job = RawGlintsJob.from_page_payload(_full_record(JobSkills=None), original_url=_CANONICAL_URL)
         assert job.tags == ["Store Crew", "Accounting"]
 
     def test_dates_parse_including_date_only_expiry(self) -> None:
@@ -140,8 +134,7 @@ class TestSourcedFallbackShape:
         }
         job = RawGlintsJob.from_page_payload(
             record,
-            original_url="https://glints.com/id/opportunities/s/senior-hr-and-ga/"
-            "03d2a8e4-c473-4a24-88ed-3e3980aadc0f",
+            original_url="https://glints.com/id/opportunities/s/senior-hr-and-ga/03d2a8e4-c473-4a24-88ed-3e3980aadc0f",
         )
         assert job.salary_from_raw == 8000000
         assert job.salary_to_raw == 12000000
@@ -152,9 +145,7 @@ class TestSourcedFallbackShape:
 
     def test_company_name_falls_back_to_name_key(self) -> None:
         record = {"id": "x", "title": "T", "company": {"name": "Plain Name"}}
-        job = RawGlintsJob.from_page_payload(
-            record, original_url="https://glints.com/id/opportunities/s/t/x"
-        )
+        job = RawGlintsJob.from_page_payload(record, original_url="https://glints.com/id/opportunities/s/t/x")
         assert job.company_name == "Plain Name"
 
     def test_missing_company_becomes_anonymous(self) -> None:

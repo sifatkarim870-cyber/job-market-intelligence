@@ -124,10 +124,7 @@ def main() -> int:
                 ).rowcount
                 print(f"{redundant}: deleted {deleted} duplicate row(s)")
                 session.execute(
-                    text(
-                        "UPDATE ref.sources SET is_active = false, updated_at = now() "
-                        "WHERE source_code = :code"
-                    ),
+                    text("UPDATE ref.sources SET is_active = false, updated_at = now() WHERE source_code = :code"),
                     {"code": redundant},
                 )
 

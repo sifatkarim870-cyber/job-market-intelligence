@@ -338,9 +338,7 @@ _DEFAULT_LOCATIONS = [
 # crawling a real market's local results.
 _ALL_COUNTRIES_BARE = list(_COUNTRIES)
 _DEFAULT_LOCATIONS = [
-    loc
-    for loc in (_DEFAULT_LOCATIONS + _ALL_COUNTRIES_BARE)
-    if base_url_for_location(loc) is not None
+    loc for loc in (_DEFAULT_LOCATIONS + _ALL_COUNTRIES_BARE) if base_url_for_location(loc) is not None
 ]
 
 
@@ -363,10 +361,7 @@ def _list_queue(repo: ScrapeQueueRepository) -> None:
     print(f"{'query_id':<10}{'status':<14}{'last_page':<11}query / location")
     print("-" * 70)
     for row in rows:
-        print(
-            f"{row['query_id']:<10}{row['status']:<14}"
-            f"{'':<11}{row['query_text']!r} @ {row['location_text']!r}"
-        )
+        print(f"{row['query_id']:<10}{row['status']:<14}{'':<11}{row['query_text']!r} @ {row['location_text']!r}")
 
 
 def main() -> int:

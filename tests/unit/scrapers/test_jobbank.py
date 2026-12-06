@@ -123,11 +123,7 @@ class TestParserSalary:
         assert period == expected_period
 
     def test_no_salary_yields_none_rather_than_guessing(self):
-        html = (
-            "<html><body><h1>Title</h1><div class='job-posting-details'>"
-            + "y" * 400
-            + "</div></body></html>"
-        )
+        html = "<html><body><h1>Title</h1><div class='job-posting-details'>" + "y" * 400 + "</div></body></html>"
         job = JobBankParser().parse("1", html)
         assert job.salary_min is None
 

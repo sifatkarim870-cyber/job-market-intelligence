@@ -44,8 +44,7 @@ _BENEFITS = [
 
 def seed_benefits(conn: Connection) -> SeedResult:
     rows = [
-        {"benefit_name": name, "benefit_category": category, "description": desc}
-        for name, category, desc in _BENEFITS
+        {"benefit_name": name, "benefit_category": category, "description": desc} for name, category, desc in _BENEFITS
     ]
     return upsert_many(
         conn,

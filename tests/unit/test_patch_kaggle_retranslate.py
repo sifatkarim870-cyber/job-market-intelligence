@@ -95,10 +95,7 @@ def notebook(cells: list[str], tmp_path: Path) -> Path:
     path.write_text(
         json.dumps(
             {
-                "cells": [
-                    {"cell_type": "code", "source": [c], "metadata": {}, "outputs": []}
-                    for c in cells
-                ],
+                "cells": [{"cell_type": "code", "source": [c], "metadata": {}, "outputs": []} for c in cells],
                 "metadata": {},
                 "nbformat": 4,
                 "nbformat_minor": 5,
@@ -110,14 +107,12 @@ def notebook(cells: list[str], tmp_path: Path) -> Path:
 
 
 def code_of(path: Path) -> str:
-    return "\n".join(
-        "".join(c["source"]) for c in json.loads(path.read_text(encoding="utf-8"))["cells"]
-    )
+    return "\n".join("".join(c["source"]) for c in json.loads(path.read_text(encoding="utf-8"))["cells"])
 
 
 def test_patch_inserts_loader_trimmer_and_force_flag(patcher) -> None:
     new = patcher.patch_host(CELL)
-    assert "RETRANSLATE_FILE = \"requests/retranslate.parquet\"" in new
+    assert 'RETRANSLATE_FILE = "requests/retranslate.parquet"' in new
     assert "def load_retranslate_keys(con, token):" in new
     assert "def trim_retranslate_requests(con, token, attempted_keys):" in new
     assert "def build_pending(con, shards, force=False):" in new
@@ -127,7 +122,7 @@ def test_patch_inserts_loader_trimmer_and_force_flag(patcher) -> None:
 def test_normal_path_is_unchanged(patcher) -> None:
     """force=False must leave the original predicate and add no OR clause."""
     new = patcher.patch_host(CELL)
-    assert "force_clause = \"\"" in new
+    assert 'force_clause = ""' in new
     # The un-forced SQL text is byte-identical to the original WHERE tail.
     assert "           ){force_clause}" in new
     # The forced OR branch is only emitted inside the `if force:` block.
@@ -174,8 +169,13 @@ def test_drift_is_refused(patcher) -> None:
 
 def test_top_level_functions_survive(patcher) -> None:
     new = patcher.patch_host(CELL)
-    for name in ("build_pending", "load_retranslate_keys", "trim_retranslate_requests",
-                 "translate_shard", "main"):
+    for name in (
+        "build_pending",
+        "load_retranslate_keys",
+        "trim_retranslate_requests",
+        "translate_shard",
+        "main",
+    ):
         assert f"def {name}(" in new
 
 

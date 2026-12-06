@@ -187,8 +187,6 @@ class RawReedJob(BaseModel):
             part_time=details.get("partTime"),
             contract_type_raw=details.get("contractType"),
             posting_date=_parse_reed_date(details.get("datePosted") or search.get("date")),
-            closing_date=_parse_reed_date(
-                details.get("expirationDate") or search.get("expirationDate")
-            ),
+            closing_date=_parse_reed_date(details.get("expirationDate") or search.get("expirationDate")),
             raw_payload={"search": search, "details": details or None},
         )

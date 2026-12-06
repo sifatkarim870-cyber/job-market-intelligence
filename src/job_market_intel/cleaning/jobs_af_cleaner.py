@@ -81,8 +81,7 @@ def _map_employment_type(value: str | list[str] | None) -> str | None:
             if mapped is not None:
                 return mapped
     logger.warning(
-        "Unrecognized Jobs.af employmentType {!r} -- left None; the real value is "
-        "preserved in raw_payload.",
+        "Unrecognized Jobs.af employmentType {!r} -- left None; the real value is preserved in raw_payload.",
         value,
     )
     return None
@@ -185,7 +184,6 @@ class JobsAfCleaner:
             )
         if raw_jobs and not cleaned:
             logger.error(
-                "every Jobs.af posting failed cleaning -- the scraper will report "
-                "success while persisting nothing"
+                "every Jobs.af posting failed cleaning -- the scraper will report success while persisting nothing"
             )
         return cleaned

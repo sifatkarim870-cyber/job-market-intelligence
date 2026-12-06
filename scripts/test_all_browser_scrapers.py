@@ -123,9 +123,7 @@ def last_error_line(output: str) -> str:
             return marker
     lines = [line.strip() for line in output.splitlines() if line.strip()]
     for line in reversed(lines):
-        if line.startswith(
-            ("BrowserChallengeError", "BrowserFetchError", "FileNotFoundError", "RuntimeError")
-        ):
+        if line.startswith(("BrowserChallengeError", "BrowserFetchError", "FileNotFoundError", "RuntimeError")):
             return line[:200]
     for line in reversed(lines):
         if "Error" in line or "Exception" in line:
@@ -208,9 +206,7 @@ def write_report(results: list[dict], json_path: Path, md_path: Path) -> None:
             lines.append("| Source | Fetched | Parsed | Seconds |")
             lines.append("| --- | --- | --- | --- |")
             for row in sorted(rows, key=lambda x: (-x["parsed"], x["code"])):
-                lines.append(
-                    f"| {row['code']} | {row['fetched']} | {row['parsed']} | {row['seconds']} |"
-                )
+                lines.append(f"| {row['code']} | {row['fetched']} | {row['parsed']} | {row['seconds']} |")
         else:
             lines.append("| Source | Seconds | Reason |")
             lines.append("| --- | --- | --- |")
@@ -239,10 +235,7 @@ def main() -> int:
 
     results: list[dict] = []
     with ThreadPoolExecutor(max_workers=max(1, args.workers)) as pool:
-        futures = {
-            pool.submit(run_one, code, args.max_jobs, args.max_pages, args.timeout): code
-            for code in sites
-        }
+        futures = {pool.submit(run_one, code, args.max_jobs, args.max_pages, args.timeout): code for code in sites}
         for index, future in enumerate(futures, start=1):
             row = future.result()
             results.append(row)

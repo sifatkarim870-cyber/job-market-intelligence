@@ -131,7 +131,6 @@ def test_persistent_failure_raises_rather_than_reporting_zero(monkeypatch, mod):
 
 def test_attempts_are_bounded(monkeypatch, mod):
     assert mod._COUNT_ATTEMPTS >= 2, (
-        "one retry was enough for both observed failures; zero would leave the "
-        "sync no more robust than before"
+        "one retry was enough for both observed failures; zero would leave the sync no more robust than before"
     )
     assert mod._COUNT_ATTEMPTS <= 5, "a long retry ladder delays the real work"

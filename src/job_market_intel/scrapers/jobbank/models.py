@@ -29,17 +29,11 @@ class RawJobBankJob(BaseModel):
     title: str = Field(..., description="Job title.")
     employer: str | None = Field(default=None, description="Employer name.")
     location: str | None = Field(default=None, description="City / province / territory text.")
-    description: str | None = Field(
-        default=None, description="Full description text from the detail page."
-    )
-    salary_text: str | None = Field(
-        default=None, description="Salary as printed, e.g. '50.26 $/hour'."
-    )
+    description: str | None = Field(default=None, description="Full description text from the detail page.")
+    salary_text: str | None = Field(default=None, description="Salary as printed, e.g. '50.26 $/hour'.")
     salary_min: float | None = Field(default=None)
     salary_max: float | None = Field(default=None)
-    pay_period: str | None = Field(
-        default=None, description="hourly / daily / weekly / monthly / annually."
-    )
+    pay_period: str | None = Field(default=None, description="hourly / daily / weekly / monthly / annually.")
     posted_date: date | None = Field(default=None, description="Date the posting was published.")
     deadline_date: date | None = Field(default=None, description="Application deadline, if any.")
     #: Which occupational term surfaced this posting. Kept for provenance: it

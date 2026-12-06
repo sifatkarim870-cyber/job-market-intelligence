@@ -217,8 +217,7 @@ class JobinjaCleaner:
             currency = _COUNTRY_CURRENCY_MAP[country]
         else:
             logger.warning(
-                "Jobinja job {}: no salary currency and country {!r} has no "
-                "default; falling back to USD.",
+                "Jobinja job {}: no salary currency and country {!r} has no default; falling back to USD.",
                 raw_job.source_job_id,
                 raw_job.country_code,
             )

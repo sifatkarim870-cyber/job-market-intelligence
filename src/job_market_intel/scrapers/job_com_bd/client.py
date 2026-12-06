@@ -84,7 +84,12 @@ class JobComBdClient:
                         discovered[job_id] = full_url
                         found_this_page += 1
 
-            logger.info("Found {} new job URLs on page {} (total unique: {})", found_this_page, page, len(discovered))
+            logger.info(
+                "Found {} new job URLs on page {} (total unique: {})",
+                found_this_page,
+                page,
+                len(discovered),
+            )
             if found_this_page == 0:
                 logger.info("No further job URLs discovered on page {}. Stopping pagination.", page)
                 break
@@ -107,9 +112,7 @@ class JobComBdClient:
             logger.warning("Failed to fetch Job.com.bd detail page {}: {}", url, exc)
             return None
 
-    def fetch_all_details(
-        self, items: list[tuple[str, str]]
-    ) -> list[RawJobComBdJob]:
+    def fetch_all_details(self, items: list[tuple[str, str]]) -> list[RawJobComBdJob]:
         """Fetch detail pages for a batch of jobs with rate limiting."""
         raw_jobs: list[RawJobComBdJob] = []
         logger.info("Fetching details for {} Job.com.bd postings...", len(items))

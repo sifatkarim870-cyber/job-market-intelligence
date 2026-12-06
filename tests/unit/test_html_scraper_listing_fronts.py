@@ -30,9 +30,7 @@ def _site_config(**overrides) -> SiteConfig:
 
 
 def test_seeds_are_primary_then_extras_deduplicated() -> None:
-    client = HtmlScraperClient(
-        "unit_test", site_config=_site_config(listing_paths=["/b", "/a", "/c"])
-    )
+    client = HtmlScraperClient("unit_test", site_config=_site_config(listing_paths=["/b", "/a", "/c"]))
 
     assert client._listing_seeds() == ["/a", "/b", "/c"]
 

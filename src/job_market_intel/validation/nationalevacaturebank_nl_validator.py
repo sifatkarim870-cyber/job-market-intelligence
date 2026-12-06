@@ -26,9 +26,7 @@ _MISSING_FIELD_CHECKS: dict[str, Any] = {
 
 
 class NationaleVacaturebankNlValidationSettings(BaseSettings):
-    model_config = SettingsConfigDict(
-        env_prefix="NATIONALE_VACATUREBANK_NL_VALIDATION_", extra="ignore"
-    )
+    model_config = SettingsConfigDict(env_prefix="NATIONALE_VACATUREBANK_NL_VALIDATION_", extra="ignore")
 
     #: A run fetches up to 60 ads; anything below 10 means a category window
     #: returned almost nothing, which is a markup/throttle signal rather than a

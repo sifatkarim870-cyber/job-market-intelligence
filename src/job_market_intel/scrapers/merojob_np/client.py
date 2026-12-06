@@ -61,9 +61,7 @@ class MerojobClient:
             logger.warning("Failed to fetch detail for job {}: {}", job_id, exc)
             return None
 
-    def fetch_all_details(
-        self, job_ids: list[int]
-    ) -> dict[int, dict[str, Any]]:
+    def fetch_all_details(self, job_ids: list[int]) -> dict[int, dict[str, Any]]:
         """Fetch details for a list of job ids with rate limiting."""
         details: dict[int, dict[str, Any]] = {}
         logger.info("Fetching details for {} Merojob vacancies...", len(job_ids))

@@ -52,9 +52,7 @@ def _remotive_style_job(
         "salary_min": 130000,
         "salary_max": 170000,
         "salary_disclosed": True,
-        "description_clean": (
-            "We are looking for a Lead Backend Engineer to build our core platform."
-        ),
+        "description_clean": ("We are looking for a Lead Backend Engineer to build our core platform."),
         "word_count": 12,
         "apply_url": f"https://remotive.com/remote-jobs/{source_job_id}",
         "original_url": f"https://remotive.com/remote-jobs/{source_job_id}",
@@ -78,10 +76,7 @@ class TestJobRepositoryIntegrationRemotive:
         assert status == "inserted"
 
         job_row = db_session.execute(
-            text(
-                "SELECT job_id, job_title, content_hash FROM core.jobs "
-                "WHERE source_job_id = '770001'"
-            )
+            text("SELECT job_id, job_title, content_hash FROM core.jobs WHERE source_job_id = '770001'")
         ).first()
         assert job_row is not None
         assert job_row.job_title == "Lead Backend Engineer"
@@ -107,14 +102,10 @@ class TestJobRepositoryIntegrationRemotive:
         session_id = repo.create_scraping_session(db_session, source_id)
 
         job = _remotive_style_job(make_cleaned_job, source_job_id="770002")
-        status_1 = repo.save_cleaned_job(
-            db_session, job, source_id=source_id, session_id=session_id
-        )
+        status_1 = repo.save_cleaned_job(db_session, job, source_id=source_id, session_id=session_id)
         assert status_1 == "inserted"
 
-        status_2 = repo.save_cleaned_job(
-            db_session, job, source_id=source_id, session_id=session_id
-        )
+        status_2 = repo.save_cleaned_job(db_session, job, source_id=source_id, session_id=session_id)
         assert status_2 == "unchanged"
 
 
@@ -123,9 +114,7 @@ class TestRemotivePipelineIntegration:
 
         from job_market_intel.validation import RemotiveValidationSettings
 
-        pipeline = RemotivePipeline(
-            validation_settings=RemotiveValidationSettings(min_expected_jobs=1)
-        )
+        pipeline = RemotivePipeline(validation_settings=RemotiveValidationSettings(min_expected_jobs=1))
         mock_raw_response = {
             "job-count": 1,
             "jobs": [
@@ -169,9 +158,7 @@ class TestRemotivePipelineIntegration:
         assert session_row.jobs_new == 1
 
         # Confirm the parsed salary range actually made it to the database.
-        job_row = db_session.execute(
-            text("SELECT job_id FROM core.jobs WHERE source_job_id = '660001'")
-        ).first()
+        job_row = db_session.execute(text("SELECT job_id FROM core.jobs WHERE source_job_id = '660001'")).first()
         assert job_row is not None
         salary_row = db_session.execute(
             text("SELECT salary_min, salary_max FROM salary.job_salaries WHERE job_id = :job_id"),

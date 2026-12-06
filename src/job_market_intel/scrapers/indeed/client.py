@@ -253,9 +253,7 @@ class IndeedClient:
                     options.add_extension(auth_extension)
             # A factory, not a Service: each retry attempt needs its own, and
             # a Service cannot be restarted once used. See _start_plain_chrome.
-            self._driver = self._start_plain_chrome(
-                options, lambda: Service(log_output=_CHROMEDRIVER_LOG_PATH)
-            )
+            self._driver = self._start_plain_chrome(options, lambda: Service(log_output=_CHROMEDRIVER_LOG_PATH))
         self._driver.set_page_load_timeout(self._settings.page_load_timeout_seconds)
         self._search_pages_visited = 0
         self._detail_pages_visited = 0
@@ -431,8 +429,7 @@ class IndeedClient:
                     elapsed = time.monotonic() - started
                     if attempt == attempts:
                         raise IndeedFetchError(
-                            f"chrome session failed to start after {elapsed:.0f}s "
-                            f"({attempts} attempts): {exc}"
+                            f"chrome session failed to start after {elapsed:.0f}s ({attempts} attempts): {exc}"
                         ) from exc
                     # Worth retrying: on a memory-constrained machine a launch
                     # can fail purely because something else was resident at
@@ -502,10 +499,7 @@ class IndeedClient:
         time.sleep(delay)
 
     def _maybe_long_pause(self) -> None:
-        if (
-            self._search_pages_visited > 0
-            and self._search_pages_visited % self._settings.long_pause_every_n_pages == 0
-        ):
+        if self._search_pages_visited > 0 and self._search_pages_visited % self._settings.long_pause_every_n_pages == 0:
             pause = random.uniform(
                 self._settings.long_pause_min_seconds,
                 self._settings.long_pause_max_seconds,

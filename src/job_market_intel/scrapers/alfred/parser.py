@@ -227,13 +227,9 @@ class AlfredParser:
         issues: list[str] = []
         for rec in records:
             try:
-                parsed.append(
-                    self.parse(str(rec.get("slug") or ""), rec.get("html"), url=rec.get("url"))
-                )
+                parsed.append(self.parse(str(rec.get("slug") or ""), rec.get("html"), url=rec.get("url")))
             except AlfredParseError as exc:
                 issues.append(str(exc))
         if issues:
-            logger.warning(
-                "dropped {} of {} Alfred records that failed to parse", len(issues), len(records)
-            )
+            logger.warning("dropped {} of {} Alfred records that failed to parse", len(issues), len(records))
         return parsed, issues

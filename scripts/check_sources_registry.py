@@ -50,13 +50,9 @@ def main() -> int:
     try:
         from sqlalchemy import create_engine, text
 
-        engine = create_engine(
-            "postgresql+psycopg://app_user:changeme@localhost:5432/job_market_intelligence"
-        )
+        engine = create_engine("postgresql+psycopg://app_user:changeme@localhost:5432/job_market_intelligence")
         with engine.connect() as conn:
-            seeded = {
-                row[0] for row in conn.execute(text("SELECT source_code FROM ref.sources")).all()
-            }
+            seeded = {row[0] for row in conn.execute(text("SELECT source_code FROM ref.sources")).all()}
         for code in codes:
             if code not in seeded:
                 problems.append(

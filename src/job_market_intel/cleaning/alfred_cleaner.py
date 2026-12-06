@@ -198,7 +198,6 @@ class AlfredCleaner:
             )
         if raw_jobs and not cleaned:
             logger.error(
-                "every Alfred posting failed cleaning -- the scraper will report "
-                "success while persisting nothing"
+                "every Alfred posting failed cleaning -- the scraper will report success while persisting nothing"
             )
         return cleaned

@@ -64,8 +64,7 @@ def configure_logging(
     for level_name, level_value in (("console_level", console_level), ("file_level", file_level)):
         if level_value.upper() not in VALID_LOG_LEVELS:
             raise ValueError(
-                f"{level_name}={level_value!r} is not a valid log level. "
-                f"Choose one of: {sorted(VALID_LOG_LEVELS)}."
+                f"{level_name}={level_value!r} is not a valid log level. Choose one of: {sorted(VALID_LOG_LEVELS)}."
             )
 
     log_directory = Path(log_dir)
@@ -84,9 +83,7 @@ def configure_logging(
     )
     logger.add(sys.stderr, level=console_level.upper(), format=console_format, colorize=True)
 
-    file_format = (
-        "{time:YYYY-MM-DD HH:mm:ss.SSS} | {level: <8} | {name}:{function}:{line} - {message}"
-    )
+    file_format = "{time:YYYY-MM-DD HH:mm:ss.SSS} | {level: <8} | {name}:{function}:{line} - {message}"
     logger.add(
         str(log_file_path),
         level=file_level.upper(),

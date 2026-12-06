@@ -7,7 +7,6 @@ from typing import Any
 from loguru import logger
 
 from job_market_intel.cleaning.common import CleanedJob
-from .models import RawAdemLuJob
 
 
 class AdemLuParser:

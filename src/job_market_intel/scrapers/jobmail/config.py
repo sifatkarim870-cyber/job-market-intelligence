@@ -67,13 +67,9 @@ class JobMailSettings(BaseSettings):
             "its own, so this default IS the cap a CI run gets."
         ),
     )
-    max_details_per_run: int = Field(
-        default=0, ge=0, description="Cap on detail requests; 0 means max_jobs_per_run."
-    )
+    max_details_per_run: int = Field(default=0, ge=0, description="Cap on detail requests; 0 means max_jobs_per_run.")
 
-    user_agent: str = Field(
-        default="job-market-intel-research (research@example.org)", description="Identifying UA."
-    )
+    user_agent: str = Field(default="job-market-intel-research (research@example.org)", description="Identifying UA.")
     timeout_seconds: int = Field(default=60, ge=1)
     inter_request_delay_seconds: float = Field(
         default=2.0,

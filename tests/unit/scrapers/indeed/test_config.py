@@ -50,16 +50,12 @@ class TestIndeedSettingsOverrides:
         assert settings.max_search_pages_per_session == 2
         assert settings.headless is True
 
-    def test_environment_variable_with_prefix_overrides_default(
-        self, monkeypatch: pytest.MonkeyPatch
-    ) -> None:
+    def test_environment_variable_with_prefix_overrides_default(self, monkeypatch: pytest.MonkeyPatch) -> None:
         monkeypatch.setenv("INDEED_MAX_SEARCH_PAGES_PER_SESSION", "9")
         settings = IndeedSettings()
         assert settings.max_search_pages_per_session == 9
 
-    def test_unprefixed_environment_variable_is_ignored(
-        self, monkeypatch: pytest.MonkeyPatch
-    ) -> None:
+    def test_unprefixed_environment_variable_is_ignored(self, monkeypatch: pytest.MonkeyPatch) -> None:
         monkeypatch.setenv("MAX_SEARCH_PAGES_PER_SESSION", "999")
         settings = IndeedSettings()
         assert settings.max_search_pages_per_session == 5

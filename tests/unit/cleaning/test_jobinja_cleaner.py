@@ -60,17 +60,13 @@ class TestSalaryDisclosure:
     def test_negotiate_withholds_despite_json_ld_value(self) -> None:
         # The live-observed trap: structured data says 5,000,000 while
         # the poster wrote توافقی (negotiable) — the visible text wins.
-        cleaned = JobinjaCleaner().clean_job(
-            _raw(salary_text_spans=["توافقی"], base_salary_value=5000000)
-        )
+        cleaned = JobinjaCleaner().clean_job(_raw(salary_text_spans=["توافقی"], base_salary_value=5000000))
         assert cleaned.salary_min is None
         assert cleaned.salary_max is None
         assert cleaned.salary_disclosed is False
 
     def test_negotiate_wins_over_zero_and_absent_value_too(self) -> None:
-        cleaned = JobinjaCleaner().clean_job(
-            _raw(salary_text_spans=["توافقی"], base_salary_value=0)
-        )
+        cleaned = JobinjaCleaner().clean_job(_raw(salary_text_spans=["توافقی"], base_salary_value=0))
         assert cleaned.salary_disclosed is False
 
     def test_range_text_sets_both_bounds(self) -> None:
@@ -85,9 +81,7 @@ class TestSalaryDisclosure:
 
     def test_persian_magnitude_word_scales(self) -> None:
         # "از ۴۵ میلیون تومان" = from 45,000,000 toman.
-        cleaned = JobinjaCleaner().clean_job(
-            _raw(salary_text_spans=["از ۴۵ میلیون تومان"], base_salary_value=None)
-        )
+        cleaned = JobinjaCleaner().clean_job(_raw(salary_text_spans=["از ۴۵ میلیون تومان"], base_salary_value=None))
         assert cleaned.salary_min == 45_000_000
         assert cleaned.salary_max is None
 
@@ -118,9 +112,7 @@ class TestSalaryDisclosure:
 
     def test_irregular_digits_and_separators_normalize(self) -> None:
         # Arabic-Indic digits (٠-٩) and stray spacing must still parse.
-        cleaned = JobinjaCleaner().clean_job(
-            _raw(salary_text_spans=["از ٤٥,٠٠٠,٠٠٠ تومان"], base_salary_value=None)
-        )
+        cleaned = JobinjaCleaner().clean_job(_raw(salary_text_spans=["از ٤٥,٠٠٠,٠٠٠ تومان"], base_salary_value=None))
         assert cleaned.salary_min == 45_000_000
 
 
@@ -218,9 +210,7 @@ class TestTextFields:
 
 class TestQualityScore:
     def test_every_signal_present_scores_one(self) -> None:
-        cleaned = JobinjaCleaner().clean_job(
-            _raw(description_html="<div>" + " ".join(["word"] * 30) + "</div>")
-        )
+        cleaned = JobinjaCleaner().clean_job(_raw(description_html="<div>" + " ".join(["word"] * 30) + "</div>"))
         assert cleaned.data_quality_score == 1.0
 
     def test_no_salary_no_location_short_description_scores_low(self) -> None:

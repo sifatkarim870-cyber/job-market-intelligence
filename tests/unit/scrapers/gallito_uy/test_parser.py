@@ -56,7 +56,7 @@ def test_gallito_parser_with_salary() -> None:
         </div>
       </body>
     </html>
-    """
+    """  # noqa: E501
     raw = RawGallitoJob(
         url="https://trabajo.gallito.com.uy/anuncio/agente-inmobiliario-remax-nhbrh",
         job_id="nhbrh",
@@ -100,7 +100,7 @@ def test_gallito_parser_fallback_html() -> None:
         </div>
       </body>
     </html>
-    """
+    """  # noqa: E501
     raw = RawGallitoJob(
         url="https://trabajo.gallito.com.uy/anuncio/desarrollador-python-backend-py99x",
         job_id="py99x",

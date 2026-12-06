@@ -117,9 +117,7 @@ def _payload(
         "profiel": {
             "dienstregeling": {"arbeidsDuur": {"code": duur, "label": "Voltijds"}},
             "tewerkstellingsLocatie": {"regioOfAdres": "OUDENAARDE"},
-            "voorgesteldeArbeidsovereenkomst": {
-                "arbeidscontract": {"code": "ONBEPAALD", "label": "onbepaalde duur"}
-            },
+            "voorgesteldeArbeidsovereenkomst": {"arbeidscontract": {"code": "ONBEPAALD", "label": "onbepaalde duur"}},
             "sollicitatieInfo": {"logischeLocatie": {"webadres": "https://apply.example.test/x"}},
             "studies": [{"code": "BACH"}],
             "jobdomeinen": [{"code": "PRODUCTIE"}],
@@ -220,9 +218,7 @@ class TestDiscovery:
     def test_a_page_with_no_new_rows_stops_the_walk(self):
         client = VdabClient(VdabSettings(rate_limit_delay=0, max_pages=5))
         client.search_page = lambda page: (
-            self._rows([(1, "2026-11-20T10:00:00Z")])
-            if page == 0
-            else self._rows([(1, "2026-11-20T10:00:00Z")])
+            self._rows([(1, "2026-11-20T10:00:00Z")]) if page == 0 else self._rows([(1, "2026-11-20T10:00:00Z")])
         )
         rows, pages_scraped = client.discover()
         assert len(rows) == 1
@@ -237,10 +233,7 @@ class TestDiscovery:
 
 class TestWindow:
     def _rows(self, n: int) -> list[dict]:
-        return [
-            {"job_id": str(i), "published": f"2026-11-20T{i:02d}:00:00Z", "listing": {}}
-            for i in range(n)
-        ]
+        return [{"job_id": str(i), "published": f"2026-11-20T{i:02d}:00:00Z", "listing": {}} for i in range(n)]
 
     def test_a_budget_above_the_board_takes_everything(self):
         client = VdabClient(VdabSettings(rate_limit_delay=0))
@@ -329,9 +322,7 @@ class TestRemote:
 
 class TestLocation:
     def test_a_locality_is_title_cased_and_country_appended(self):
-        assert build_location(_payload(), json.loads(_payload()["jobPosting"])) == (
-            "Oudenaarde, Belgium"
-        )
+        assert build_location(_payload(), json.loads(_payload()["jobPosting"])) == ("Oudenaarde, Belgium")
 
     def test_a_compound_place_keeps_its_hyphen(self):
         payload = _payload()
@@ -397,9 +388,7 @@ class TestDescription:
         assert text.startswith("Kwaliteitsverantwoordelijke")
 
     def test_html_is_the_last_resort(self):
-        text, source = extract_description(
-            {"description": ""}, {"omschrijving": {"html": "<p>Alleen HTML.</p>"}}
-        )
+        text, source = extract_description({"description": ""}, {"omschrijving": {"html": "<p>Alleen HTML.</p>"}})
         assert text == "Alleen HTML."
         assert source == "functie_html"
 
@@ -549,9 +538,9 @@ class TestPipelineDryRun:
             return self.raws, [], self.pages, self.discovered
 
     def test_a_dry_run_parses_without_persisting(self):
-        result = VdabPipeline(
-            settings=VdabSettings(rate_limit_delay=0), client=self._Client([_raw()])
-        ).run(store_db=False)
+        result = VdabPipeline(settings=VdabSettings(rate_limit_delay=0), client=self._Client([_raw()])).run(
+            store_db=False
+        )
         assert result.pages_scraped == 2
         assert result.discovered_count == 1
         assert result.raw_count == 1
@@ -561,17 +550,15 @@ class TestPipelineDryRun:
         assert result.failed_count == 0
 
     def test_zero_fetched_details_is_reported(self):
-        result = VdabPipeline(
-            settings=VdabSettings(rate_limit_delay=0), client=self._Client([], pages=1)
-        ).run(store_db=False)
+        result = VdabPipeline(settings=VdabSettings(rate_limit_delay=0), client=self._Client([], pages=1)).run(
+            store_db=False
+        )
         assert result.validation_passed is False
         assert result.parsed_count == 0
         assert any("Zero vacancy details" in issue for issue in result.issues)
 
     def test_zero_parsed_details_fails_validation(self):
         bad = _raw(_payload(job_posting="{not json"), job_id="bad")
-        result = VdabPipeline(
-            settings=VdabSettings(rate_limit_delay=0), client=self._Client([bad])
-        ).run(store_db=False)
+        result = VdabPipeline(settings=VdabSettings(rate_limit_delay=0), client=self._Client([bad])).run(store_db=False)
         assert result.validation_passed is False
         assert any("Zero jobs successfully parsed" in issue for issue in result.issues)

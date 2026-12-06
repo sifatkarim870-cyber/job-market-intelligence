@@ -29,8 +29,7 @@ class ArbeitnowParser:
             return RawArbeitnowJob.model_validate(record)
         except Exception as exc:  # noqa: BLE001 - pydantic raises several types
             raise ArbeitnowParseError(
-                f"Could not parse Arbeitnow posting "
-                f"(slug={record.get('slug')!r}, title={record.get('title')!r}): {exc}"
+                f"Could not parse Arbeitnow posting (slug={record.get('slug')!r}, title={record.get('title')!r}): {exc}"
             ) from exc
 
     def parse_jobs(self, records: list[dict]) -> tuple[list[RawArbeitnowJob], list[str]]:

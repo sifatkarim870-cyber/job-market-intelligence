@@ -250,10 +250,7 @@ def _raw(detail: object = _UNSET, **overrides: object) -> RawVinnumalastofnunIsJ
     payload: dict = {
         "job_id": "37AfGWDNqeeFH60F5Pfanh",
         "slug": "kokkur-chef-dh-veitingar-ehf-31-12-2026",
-        "url": (
-            "https://island.is/s/vinnumalastofnun/laus-storf/"
-            "kokkur-chef-dh-veitingar-ehf-31-12-2026"
-        ),
+        "url": ("https://island.is/s/vinnumalastofnun/laus-storf/kokkur-chef-dh-veitingar-ehf-31-12-2026"),
         "list_position": 0,
         "list_total": 26,
         "list_item": _list_item(),
@@ -369,9 +366,7 @@ def test_parse_jobs_skips_bad_vacancies_and_keeps_good_ones() -> None:
 
 
 def _client(**settings: object) -> VinnumalastofnunIsClient:
-    return VinnumalastofnunIsClient(
-        VinnumalastofnunIsSettings(inter_request_delay_seconds=0, **settings)
-    )
+    return VinnumalastofnunIsClient(VinnumalastofnunIsSettings(inter_request_delay_seconds=0, **settings))
 
 
 def test_build_list_url_carries_the_persisted_query() -> None:
@@ -391,9 +386,7 @@ def test_apollo_state_reads_the_direct_shape() -> None:
 
 
 def test_apollo_state_reads_the_nested_shape() -> None:
-    payload = (
-        '{"props":{"pageProps":{"pageProps":{},"apolloState":{"GenericListItem:x":{"id":"x"}}}}}'
-    )
+    payload = '{"props":{"pageProps":{"pageProps":{},"apolloState":{"GenericListItem:x":{"id":"x"}}}}}'
     page = f'<html><script id="__NEXT_DATA__" type="application/json">{payload}</script></html>'
     apollo = VinnumalastofnunIsClient._apollo_state(page)
     assert apollo is not None

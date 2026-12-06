@@ -61,9 +61,7 @@ class GreenhousePipelineRunResult(BaseModel):
     session_id: int | None = Field(None, description="ops.scraping_sessions id.")
     boards_attempted: int = Field(0, description="Company boards requested.")
     boards_failed: int = Field(0, description="Boards that could not be read.")
-    board_failures: dict[str, str] = Field(
-        default_factory=dict, description="slug -> failure reason."
-    )
+    board_failures: dict[str, str] = Field(default_factory=dict, description="slug -> failure reason.")
     issues: list[str] = Field(default_factory=list)
 
 
@@ -161,9 +159,7 @@ class GreenhousePipeline:
             # bounds the transaction, which is what was actually killing it.
             for index, job in enumerate(cleaned, start=1):
                 try:
-                    outcome = repo.save_cleaned_job(
-                        session, job, source_id=int(source_id), session_id=session_id
-                    )
+                    outcome = repo.save_cleaned_job(session, job, source_id=int(source_id), session_id=session_id)
                     if outcome == "inserted":
                         result.inserted_count += 1
                     elif outcome == "updated":
@@ -172,9 +168,7 @@ class GreenhousePipeline:
                         result.unchanged_count += 1
                 except Exception as exc:  # noqa: BLE001 - one row must not stop the batch
                     result.failed_count += 1
-                    logger.warning(
-                        "failed to persist Greenhouse job {}: {}", job.source_job_id, exc
-                    )
+                    logger.warning("failed to persist Greenhouse job {}: {}", job.source_job_id, exc)
                 if index % PERSIST_BATCH_SIZE == 0:
                     session.commit()
                     logger.info(

@@ -43,9 +43,7 @@ class VagasComBrSettings(BaseSettings):
     model_config = SettingsConfigDict(env_prefix="VAGAS_COM_BR_", extra="ignore")
 
     base_url: str = Field(default="https://www.vagas.com.br", description="Site root.")
-    listing_path: str = Field(
-        default="/vagas-de-emprego/", description="Server-rendered listing page."
-    )
+    listing_path: str = Field(default="/vagas-de-emprego/", description="Server-rendered listing page.")
 
     max_pages: int = Field(
         default=6,

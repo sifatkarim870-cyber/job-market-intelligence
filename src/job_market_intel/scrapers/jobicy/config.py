@@ -71,14 +71,10 @@ class JobicySettings(BaseSettings):
             "requests return the same unfiltered page."
         ),
     )
-    max_jobs_per_run: int = Field(
-        default=200, ge=1, description="Hard ceiling on postings persisted."
-    )
+    max_jobs_per_run: int = Field(default=200, ge=1, description="Hard ceiling on postings persisted.")
     request_timeout_seconds: float = Field(default=25.0, gt=0, description="Per-request timeout.")
     max_retries: int = Field(default=3, ge=0, description="Attempts per request.")
-    retry_backoff_seconds: float = Field(
-        default=1.5, gt=0, description="Base delay for exponential backoff."
-    )
+    retry_backoff_seconds: float = Field(default=1.5, gt=0, description="Base delay for exponential backoff.")
     #: Industries kept by default. The feed is mixed; this keeps the corpus on
     #: the technical roles it analyses. Empty disables the filter.
     focus_industries: list[str] = Field(

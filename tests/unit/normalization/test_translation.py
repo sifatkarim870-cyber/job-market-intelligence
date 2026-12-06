@@ -370,9 +370,7 @@ def test_blank_lines_are_piece_boundaries_packed_into_chunks() -> None:
 
 def test_token_chunks_stay_within_the_token_budget() -> None:
     text = "word " * 300  # 1500 chars, no sentence punctuation
-    chunks = translation.split_into_token_chunks(
-        text.strip(), lambda s: len(s), 100, max_chars_per_piece=1000
-    )
+    chunks = translation.split_into_token_chunks(text.strip(), lambda s: len(s), 100, max_chars_per_piece=1000)
     assert chunks
     assert all(len(c) <= 100 for c in chunks)
     # Every original character survives, in order (spaces re-join the way
@@ -385,9 +383,7 @@ def test_token_chunks_split_cjk_that_char_chunking_would_truncate() -> None:
     512-token window, so a char-bounded chunk hit ``truncation=True`` and
     lost its tail. Token chunking sizes by the tokenizer's own count."""
     text = "我们招聘软件工程师负责后端开发与系统维护工作" * 40  # 800 CJK chars
-    chunks = translation.split_into_token_chunks(
-        text, lambda s: len(s), 100, max_chars_per_piece=800
-    )
+    chunks = translation.split_into_token_chunks(text, lambda s: len(s), 100, max_chars_per_piece=800)
     assert len(chunks) > 1
     assert all(len(c) <= 100 for c in chunks)
     assert "".join(chunks) == text  # not one character dropped
@@ -395,9 +391,7 @@ def test_token_chunks_split_cjk_that_char_chunking_would_truncate() -> None:
 
 def test_token_chunks_prefer_sentence_boundaries_before_hard_splitting() -> None:
     text = "First sentence here. Second sentence follows."
-    chunks = translation.split_into_token_chunks(
-        text, lambda s: len(s), 25, max_chars_per_piece=500
-    )
+    chunks = translation.split_into_token_chunks(text, lambda s: len(s), 25, max_chars_per_piece=500)
     assert chunks == ["First sentence here.", "Second sentence follows."]
 
 

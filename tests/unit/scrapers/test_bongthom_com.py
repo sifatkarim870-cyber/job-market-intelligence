@@ -420,6 +420,4 @@ class TestSettings:
         assert settings.max_jobs_per_run == 300
         assert settings.user_agent.startswith("Mozilla/5.0")
         assert settings.detail_url("42") == ("https://bongthom.com/job_detail/view_detail_42.html")
-        assert settings.embed_detail_url("42") == (
-            "https://bongthom.com/Job_Controller/get_embed/42"
-        )
+        assert settings.embed_detail_url("42") == ("https://bongthom.com/Job_Controller/get_embed/42")

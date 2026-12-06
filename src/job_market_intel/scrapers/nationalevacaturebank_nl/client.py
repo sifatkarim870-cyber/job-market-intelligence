@@ -83,8 +83,7 @@ class NationaleVacaturebankNlClient:
             raise TransientHTTPError(f"{url} returned 429 (rate limited)")
         if response.status_code >= 400 and response.status_code not in (403, 404, 410):
             raise PermanentHTTPError(
-                f"{url} returned client error status {response.status_code}: "
-                f"{response.text[:200]!r}"
+                f"{url} returned client error status {response.status_code}: {response.text[:200]!r}"
             )
         return response.status_code, response.text
 
@@ -99,13 +98,10 @@ class NationaleVacaturebankNlClient:
             )
         except TransientHTTPError as exc:
             raise NationaleVacaturebankNlFetchError(
-                f"Nationale Vacaturebank unreachable after "
-                f"{self._settings.max_retry_attempts} attempts: {exc}"
+                f"Nationale Vacaturebank unreachable after {self._settings.max_retry_attempts} attempts: {exc}"
             ) from exc
         except PermanentHTTPError as exc:
-            raise NationaleVacaturebankNlFetchError(
-                f"Nationale Vacaturebank refused {url}: {exc}"
-            ) from exc
+            raise NationaleVacaturebankNlFetchError(f"Nationale Vacaturebank refused {url}: {exc}") from exc
 
     def _seed_consent(self) -> None:
         """Set the session's consent cookies by requesting the jobs home once.
@@ -145,9 +141,7 @@ class NationaleVacaturebankNlClient:
                 self._seed_consent()
                 continue
             return status, text
-        raise NationaleVacaturebankNlFetchError(
-            f"{url} kept returning the consent gate after re-seeding"
-        )
+        raise NationaleVacaturebankNlFetchError(f"{url} kept returning the consent gate after re-seeding")
 
     # -- discovery -------------------------------------------------------
 
@@ -156,9 +150,7 @@ class NationaleVacaturebankNlClient:
         url = f"{self._settings.base_url}{self._settings.category_sitemap_path}"
         status, text = self._fetch_html(url)
         if status != 200:
-            raise NationaleVacaturebankNlResponseError(
-                f"category sitemap {url} returned HTTP {status}"
-            )
+            raise NationaleVacaturebankNlResponseError(f"category sitemap {url} returned HTTP {status}")
 
         prefixes = tuple(p.rstrip("/") for p in self._settings.category_path_prefixes)
         paths: list[str] = []
@@ -195,14 +187,10 @@ class NationaleVacaturebankNlClient:
         url = f"{self._settings.base_url}{category}"
         status, text = self._fetch_html(url)
         if status != 200:
-            raise NationaleVacaturebankNlResponseError(
-                f"category page {url} returned HTTP {status}"
-            )
+            raise NationaleVacaturebankNlResponseError(f"category page {url} returned HTTP {status}")
         return list(dict.fromkeys(_AD_LINK.findall(text)))
 
-    def discover_detail_paths(
-        self, categories: list[str]
-    ) -> tuple[dict[str, dict], dict[str, str]]:
+    def discover_detail_paths(self, categories: list[str]) -> tuple[dict[str, dict], dict[str, str]]:
         """Walk the selected categories and merge their ad links round-robin.
 
         Round-robin rather than category-after-category so a request budget

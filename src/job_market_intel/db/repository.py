@@ -72,8 +72,7 @@ class AbstractRepository(ABC, Generic[T]):
     def __init__(self) -> None:
         if not hasattr(self, "model") or self.model is None:
             raise RepositoryError(
-                f"{type(self).__name__} must set a `model` class attribute "
-                "pointing at the ORM model it manages."
+                f"{type(self).__name__} must set a `model` class attribute pointing at the ORM model it manages."
             )
 
     @abstractmethod

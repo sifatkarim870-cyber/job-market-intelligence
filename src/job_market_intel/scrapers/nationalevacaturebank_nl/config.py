@@ -140,8 +140,7 @@ class NationaleVacaturebankNlSettings(BaseSettings):
         default=12,
         ge=1,
         description=(
-            "Category-window rotation period. The HTML group runs every 12 "
-            "hours, so a new window is selected each run."
+            "Category-window rotation period. The HTML group runs every 12 hours, so a new window is selected each run."
         ),
     )
 

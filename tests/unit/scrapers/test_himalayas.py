@@ -120,9 +120,7 @@ class TestFocusFilter:
 
     def test_substring_match_catches_compound_categories(self):
         """'Engineering and Data Science' must match 'Engineering'."""
-        jobs = HimalayasParser().parse_jobs(
-            [_api_record(parentCategories=["Engineering and Data Science"])]
-        )
+        jobs = HimalayasParser().parse_jobs([_api_record(parentCategories=["Engineering and Data Science"])])
         assert len(HimalayasParser.filter_focus(jobs, ["Engineering"])) == 1
 
 
@@ -148,9 +146,7 @@ class TestPayPeriod:
         assert _normalize_pay_period("fortnightly") is None
 
     def test_cleaned_job_carries_a_schema_valid_period(self):
-        cleaned = HimalayasCleaner().clean_jobs(
-            HimalayasParser().parse_jobs([_api_record(salaryPeriod="annual")])
-        )[0]
+        cleaned = HimalayasCleaner().clean_jobs(HimalayasParser().parse_jobs([_api_record(salaryPeriod="annual")]))[0]
         assert cleaned.pay_period in {"hourly", "daily", "weekly", "monthly", "yearly"}
 
 
@@ -164,9 +160,7 @@ class TestCleaner:
 
     def test_empty_location_becomes_worldwide_not_null(self):
         """Empty means open to any country -- a fact, not missing data."""
-        cleaned = HimalayasCleaner().clean_jobs(
-            HimalayasParser().parse_jobs([_api_record(locationRestrictions=[])])
-        )[0]
+        cleaned = HimalayasCleaner().clean_jobs(HimalayasParser().parse_jobs([_api_record(locationRestrictions=[])]))[0]
         assert cleaned.location_cleaned == WORLDWIDE_LOCATION
 
     def test_timestamps_decode_from_unix_seconds(self):

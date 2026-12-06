@@ -70,6 +70,15 @@ dependencies = [
     # huggingface-hub note above for why this is a core dependency.
     "pyarrow>=15.0",
     "psycopg[binary]>=3.1,<4.0",
+    # Two corpus-management scripts predate the psycopg v3 migration and still
+    # import psycopg2 (scripts/export_consolidated_parquet.py and
+    # scripts/audit_hf_columns.py); declared so a plain `uv sync` keeps them
+    # runnable instead of failing at run time. tests/unit/
+    # test_declared_dependencies.py proves this stays honest.
+    "psycopg2-binary>=2.9",
+    # scripts/export_consolidated_parquet.py reads and writes the Hugging Face
+    # dataset-card YAML frontmatter with PyYAML.
+    "pyyaml>=6.0",
     # PDF text extraction for boards that publish postings as PDFs rather than
     # HTML (hiiraan.com, Somalia). Declared here rather than ad-hoc installed,
     # per the lxml lesson: an ad-hoc install is not a dependency.
@@ -156,7 +165,7 @@ packages = ["src/job_market_intel"]
 # ============================================================================
 
 [tool.ruff]
-line-length = 100
+line-length = 120
 target-version = "py311"
 src = ["src", "tests"]
 # analysis/ holds the EDA notebooks and the Streamlit dashboard -- exploratory
@@ -165,7 +174,19 @@ src = ["src", "tests"]
 # there blocks unrelated work; and ruff 0.x panics in its own diff renderer on
 # the .ipynb cells (crates/ruff_annotate_snippets source_map.rs), which makes
 # `ruff format --check .` exit non-zero on a crash rather than on a finding.
-extend-exclude = ["analysis"]
+#
+# logs/, notebooks/ and kaggle_translation_logs/ hold run artifacts and the
+# Kaggle kernel notebook snapshots -- also .ipynb-bearing and not part of the
+# shipped package, so they carry the same panic risk and are excluded for the
+# same reason.
+extend-exclude = [
+    "analysis",
+    "logs",
+    "notebooks",
+    "kaggle_translation_logs",
+    "corpus_export_tmp",
+    "corpus_backup",
+]
 
 [tool.ruff.lint]
 select = [
@@ -176,6 +197,13 @@ select = [
     "C90",           # mccabe complexity
 ]
 ignore = []
+
+[tool.ruff.lint.mccabe]
+# The CMS/portal parser and pipeline functions are a long sequence of
+# board-specific field extractions; splitting them into helpers purely to get
+# under 10 would scatter one page's structure across several functions. 15 is
+# the ceiling that still catches genuinely unwieldy functions.
+max-complexity = 15
 
 [tool.ruff.lint.per-file-ignores]
   # F811: a pytest fixture is imported once at module level and then referenced

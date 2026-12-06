@@ -110,13 +110,9 @@ def main(argv: list[str] | None = None) -> int:
             sid, lid = int(t["source_id"]), int(t["location_id"])
             home = SOURCE_HOME_COUNTRY[t["source_code"]]
             raws = [
-                r["raw_location_text"]
-                for r in session.execute(_ALIASES_FOR, {"sid": sid, "lid": lid}).mappings().all()
+                r["raw_location_text"] for r in session.execute(_ALIASES_FOR, {"sid": sid, "lid": lid}).mappings().all()
             ]
-            jobs = [
-                r["job_id"]
-                for r in session.execute(_JOBS_AT, {"sid": sid, "lid": lid}).mappings().all()
-            ]
+            jobs = [r["job_id"] for r in session.execute(_JOBS_AT, {"sid": sid, "lid": lid}).mappings().all()]
 
             countries: dict[str, list[str]] = collections.defaultdict(list)
             for raw in raws:

@@ -93,9 +93,7 @@ class TestArbeitnowCleaner:
     def test_remote_flag_fills_a_missing_location(self):
         """'Berlin, Germany' contains no 'remote', so this is what keeps the
         location honest when the board says only that a job is remote."""
-        cleaned = ArbeitnowCleaner().clean_job(
-            RawArbeitnowJob.model_validate(_payload(location=None, remote=True))
-        )
+        cleaned = ArbeitnowCleaner().clean_job(RawArbeitnowJob.model_validate(_payload(location=None, remote=True)))
         assert cleaned.location_cleaned == "Remote"
 
     def test_no_salary_is_claimed(self):

@@ -66,9 +66,7 @@ def persisted(monkeypatch: pytest.MonkeyPatch) -> list[dict[str, Any]]:
     """
     calls: list[dict[str, Any]] = []
 
-    def fake_persist(
-        self: Any, session: Any, cleaned_jobs: list[Any], raw_count: int, result: Any
-    ) -> None:
+    def fake_persist(self: Any, session: Any, cleaned_jobs: list[Any], raw_count: int, result: Any) -> None:
         # Like the real one, it claims a session id for the run.
         result.session_id = 7
         calls.append({"cleaned_jobs": cleaned_jobs, "raw_count": raw_count, "result": result})
@@ -102,9 +100,7 @@ class TestStoreDbFlag:
         assert result.session_id is None
         assert persisted == []  # ...but nothing is persisted
 
-    def test_db_run_records_a_session_even_for_an_empty_batch(
-        self, persisted: list[dict[str, Any]]
-    ) -> None:
+    def test_db_run_records_a_session_even_for_an_empty_batch(self, persisted: list[dict[str, Any]]) -> None:
         # The client raises on an empty cursor by contract; an empty
         # batch reaching persistence (stubbed client) still logs an
         # honest zero-jobs session rather than vanishing.
@@ -117,9 +113,7 @@ class TestStoreDbFlag:
 
 
 class TestBatchFlow:
-    def test_records_are_parsed_cleaned_and_persisted(
-        self, persisted: list[dict[str, Any]]
-    ) -> None:
+    def test_records_are_parsed_cleaned_and_persisted(self, persisted: list[dict[str, Any]]) -> None:
         record = {"url": URL, "payload": {"id": 42, "title": "کارمند"}}
         pipeline = _pipeline(FakeClient(records=[record]), min_expected_jobs=1)
 

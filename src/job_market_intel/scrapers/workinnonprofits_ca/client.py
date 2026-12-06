@@ -122,9 +122,7 @@ class WorkInNonProfitsClient:
             logger.warning("Failed to fetch detail for job {}: {}", item.job_id, exc)
             return None
 
-    def fetch_all_details(
-        self, items: list[DiscoveredJobItem]
-    ) -> list[RawWorkInNonProfitsJob]:
+    def fetch_all_details(self, items: list[DiscoveredJobItem]) -> list[RawWorkInNonProfitsJob]:
         """Fetch detail pages for a batch of jobs with rate limiting."""
         raw_jobs: list[RawWorkInNonProfitsJob] = []
         logger.info("Fetching details for {} WorkInNonProfits postings...", len(items))

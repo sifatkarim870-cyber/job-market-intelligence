@@ -215,7 +215,6 @@ class MustakbilCleaner:
             )
         if raw_jobs and not cleaned:
             logger.error(
-                "every Mustakbil posting failed cleaning -- the scraper will "
-                "report success while persisting nothing"
+                "every Mustakbil posting failed cleaning -- the scraper will report success while persisting nothing"
             )
         return cleaned

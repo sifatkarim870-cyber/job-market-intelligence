@@ -231,9 +231,7 @@ def _response_text(resp: requests.Response) -> str:
     return resp.text
 
 
-def mapped_json_html(
-    site_config: SiteConfig, payload: Any, url: str, listing: dict | None = None
-) -> str:
+def mapped_json_html(site_config: SiteConfig, payload: Any, url: str, listing: dict | None = None) -> str:
     """Render mapped JSON fields into the minimal HTML the parser expects.
 
     Two frameworks reach this point: the HTTP client when a board's data lives
@@ -300,9 +298,7 @@ def mapped_json_html(
     )
 
 
-def _structured_salary_html(
-    site_config: SiteConfig, payload: Any, listing: dict | None
-) -> tuple[str, str]:
+def _structured_salary_html(site_config: SiteConfig, payload: Any, listing: dict | None) -> tuple[str, str]:
     """Render a mapped ``baseSalary`` as node attributes plus readable text.
 
     The framework hands the parser text, so a numeric salary would otherwise
@@ -336,9 +332,7 @@ def _structured_salary_html(
     return rendered, escape(text)
 
 
-def _salary_band(
-    mapping: dict[str, str], payload: Any, listing: dict | None
-) -> tuple[str, str, float, float] | None:
+def _salary_band(mapping: dict[str, str], payload: Any, listing: dict | None) -> tuple[str, str, float, float] | None:
     """Resolve a mapped salary to ``(currency, unit, min, max)``.
 
     ``baseSalary`` carries a min/max pair on most ads and a single ``value`` on
@@ -828,9 +822,7 @@ class HtmlScraperClient:
             jobs.append(job)
         return jobs
 
-    def _detail_url_from_item(
-        self, item: dict, job_id: Any, template: str, url_field: str
-    ) -> str | None:
+    def _detail_url_from_item(self, item: dict, job_id: Any, template: str, url_field: str) -> str | None:
         """Build one posting's detail URL from its listing record."""
         if url_field:
             detail = self._dotted(item, url_field)
@@ -889,9 +881,7 @@ class HtmlScraperClient:
         soup = BeautifulSoup(html, "html.parser")
         element = self._select_one(soup, selector)
         if element is None:
-            raise HtmlScraperResponseError(
-                f"embedded {label} element {selector} is missing from the page"
-            )
+            raise HtmlScraperResponseError(f"embedded {label} element {selector} is missing from the page")
         raw = element.get(attr)
         if isinstance(raw, list):
             raw = next((value for value in raw if value), None)
@@ -900,18 +890,14 @@ class HtmlScraperClient:
         if not raw and attr.strip().lower() in {"text", "string"}:
             raw = element.string or element.get_text()
         if not raw:
-            raise HtmlScraperResponseError(
-                f"embedded {label} attribute {attr} is empty on {selector}"
-            )
+            raise HtmlScraperResponseError(f"embedded {label} attribute {attr} is empty on {selector}")
         try:
             return json.loads(raw)
         except json.JSONDecodeError:
             try:
                 return json.loads(raw, strict=False)
             except json.JSONDecodeError as exc:
-                raise HtmlScraperResponseError(
-                    f"embedded {label} JSON on {selector} is invalid: {exc}"
-                ) from exc
+                raise HtmlScraperResponseError(f"embedded {label} JSON on {selector} is invalid: {exc}") from exc
 
     def _embedded_json_jobs(self, html: str) -> list[dict]:
         """Read listing records from a JSON attribute on a custom element.
@@ -948,9 +934,7 @@ class HtmlScraperClient:
             return payload
         found = self._dotted(payload, path)
         if found in (None, ""):
-            raise HtmlScraperResponseError(
-                f"embedded detail JSON path {path} is missing from the page"
-            )
+            raise HtmlScraperResponseError(f"embedded detail JSON path {path} is missing from the page")
         return found
 
     def _next_data_detail_json(self, html: str) -> Any:
@@ -964,9 +948,7 @@ class HtmlScraperClient:
         soup = BeautifulSoup(html or "", "html.parser")
         script = soup.find("script", id="__NEXT_DATA__")
         if script is None or not script.string:
-            raise HtmlScraperResponseError(
-                f"{self._site_config.source_code} detail page has no __NEXT_DATA__"
-            )
+            raise HtmlScraperResponseError(f"{self._site_config.source_code} detail page has no __NEXT_DATA__")
         try:
             payload = json.loads(script.string)
         except json.JSONDecodeError as exc:
@@ -978,9 +960,7 @@ class HtmlScraperClient:
             return payload
         found = self._dotted(payload, path)
         if found in (None, ""):
-            raise HtmlScraperResponseError(
-                f"__NEXT_DATA__ path {path} is missing from the detail page"
-            )
+            raise HtmlScraperResponseError(f"__NEXT_DATA__ path {path} is missing from the detail page")
         return found
 
     def listing_data_url(self, page: int = 1) -> str:
@@ -1004,9 +984,7 @@ class HtmlScraperClient:
             # carried (Workable's ``nextPageToken``) instead of a number.
             if not self._listing_cursor:
                 return base
-            return base + pagination.replace(
-                "{cursor}", quote(self._listing_cursor, safe="")
-            )
+            return base + pagination.replace("{cursor}", quote(self._listing_cursor, safe=""))
         if "{offset}" in pagination:
             offset = (page - 1) * self._site_config.listing_page_size
             return base + pagination.format(offset=offset)
@@ -1143,9 +1121,7 @@ class HtmlScraperClient:
         soup = BeautifulSoup(html, "html.parser")
         return html, self._html_listing_jobs(html, soup)
 
-    def fetch_listing_page(
-        self, page: int = 1, listing_path: str | None = None
-    ) -> tuple[str, list[dict]]:
+    def fetch_listing_page(self, page: int = 1, listing_path: str | None = None) -> tuple[str, list[dict]]:
         """Fetch one listing page. Returns (html, [job_links_with_titles]).
 
         ``listing_path`` selects which front to read when a site walks several
@@ -1176,10 +1152,7 @@ class HtmlScraperClient:
         elif self._site_config.listing_sitemap_url.strip():
             jobs = self._sitemap_jobs(page)
             html = ""
-        elif (
-            self._site_config.listing_json_selector.strip()
-            and self._site_config.listing_json_attr.strip()
-        ):
+        elif self._site_config.listing_json_selector.strip() and self._site_config.listing_json_attr.strip():
             html = self._get(self.listing_url(page, listing_path))
             jobs = self._embedded_json_jobs(html)
         elif self._site_config.listing_form_pagination:
@@ -1237,9 +1210,7 @@ class HtmlScraperClient:
                 seeds.append(extra)
         return seeds
 
-    def discover_detail_paths(
-        self, max_jobs: int | None = None
-    ) -> tuple[list[dict], dict[str, str]]:
+    def discover_detail_paths(self, max_jobs: int | None = None) -> tuple[list[dict], dict[str, str]]:
         """Walk listing pages, collecting detail URLs.
 
         Every front in :meth:`_listing_seeds` is walked in turn, so a board
@@ -1261,9 +1232,7 @@ class HtmlScraperClient:
                 break
 
         if not found and not failures:
-            raise HtmlScraperResponseError(
-                "no postings found. The listing markup may have changed."
-            )
+            raise HtmlScraperResponseError("no postings found. The listing markup may have changed.")
         return found, failures
 
     def _discover_from_seed(
@@ -1292,9 +1261,7 @@ class HtmlScraperClient:
                     seen_keys.add(key)
                     found.append(job)
                     new += 1
-            logger.info(
-                "html_scraper {} page {}: {} new ({} total)", seed, page, new, len(found)
-            )
+            logger.info("html_scraper {} page {}: {} new ({} total)", seed, page, new, len(found))
             if len(found) >= budget:
                 break
             if new == 0:
@@ -1312,9 +1279,7 @@ class HtmlScraperClient:
         """Render a mapped JSON payload, refusing an empty field map."""
         html = self._json_detail_as_html(payload, url, listing)
         if not html:
-            raise HtmlScraperFetchError(
-                f"detail_json_map is empty for {self._site_config.source_code}"
-            )
+            raise HtmlScraperFetchError(f"detail_json_map is empty for {self._site_config.source_code}")
         return html
 
     def _maybe_inflate(self, payload: Any) -> Any:
@@ -1328,9 +1293,7 @@ class HtmlScraperClient:
         try:
             return self._maybe_inflate(json.loads(self._get(url)))
         except json.JSONDecodeError as exc:
-            raise HtmlScraperFetchError(
-                f"detail JSON endpoint returned non-JSON for {url}: {exc}"
-            ) from exc
+            raise HtmlScraperFetchError(f"detail JSON endpoint returned non-JSON for {url}: {exc}") from exc
 
     def _detail_json_payload(self, job_id: Any) -> Any:
         """Fetch a posting's JSON, trying each configured language."""
@@ -1371,10 +1334,7 @@ class HtmlScraperClient:
             job_id = job.get("id") or self._job_id_from_url(job["url"])
             payload = self._detail_json_payload(job_id)
             return finish(self._mapped_json_html(payload, job["url"], job.get("listing")), payload)
-        if (
-            self._site_config.detail_json_selector.strip()
-            and self._site_config.detail_json_attr.strip()
-        ):
+        if self._site_config.detail_json_selector.strip() and self._site_config.detail_json_attr.strip():
             page = self.fetch_detail(job["url"])
             payload = self._embedded_detail_json(page)
             return finish(self._mapped_json_html(payload, job["url"], job.get("listing")), payload)
@@ -1422,8 +1382,6 @@ class HtmlScraperClient:
             time.sleep(self._site_config.inter_request_delay_seconds)
 
         if not records and not failures:
-            raise HtmlScraperResponseError(
-                "discovery succeeded but every posting was dropped before fetching."
-            )
+            raise HtmlScraperResponseError("discovery succeeded but every posting was dropped before fetching.")
         logger.info("html_scraper: {} record(s), {} failure(s)", len(records), len(failures))
         return records, failures

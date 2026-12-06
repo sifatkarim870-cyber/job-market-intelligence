@@ -54,9 +54,7 @@ class BdjobsPipeline:
         self.settings = settings or BdjobsSettings()
         self.client = client or BdjobsClient(settings=self.settings)
         self.parser = parser or BdjobsParser()
-        self.validator = validator or BdjobsBatchValidator(
-            settings=validation_settings or BdjobsValidationSettings()
-        )
+        self.validator = validator or BdjobsBatchValidator(settings=validation_settings or BdjobsValidationSettings())
         if cleaner is None:
             from job_market_intel.cleaning.bdjobs_com_cleaner import BdjobsCleaner
 
@@ -69,9 +67,7 @@ class BdjobsPipeline:
             repository = JobRepository()
         self.repository = repository
 
-    def run(
-        self, *, store_db: bool = True, session_override: Any | None = None
-    ) -> BdjobsPipelineRunResult:
+    def run(self, *, store_db: bool = True, session_override: Any | None = None) -> BdjobsPipelineRunResult:
         """Run the Bdjobs pipeline end-to-end.
 
         Fetching walks the open search cursor (no exclusion -- the client
@@ -128,9 +124,7 @@ class BdjobsPipeline:
         result: BdjobsPipelineRunResult,
     ) -> None:
         source_id = self.repository.get_source_id_by_code(session, "bdjobs_com")
-        session_id = self.repository.create_scraping_session(
-            session, source_id=source_id, trigger_type="manual"
-        )
+        session_id = self.repository.create_scraping_session(session, source_id=source_id, trigger_type="manual")
         result.session_id = session_id
 
         counts = self.repository.save_cleaned_jobs(

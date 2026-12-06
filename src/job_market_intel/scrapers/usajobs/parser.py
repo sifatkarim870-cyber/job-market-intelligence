@@ -220,9 +220,7 @@ class USAJobsParser:
             salary_period=salary_period,
             currency_iso_code="USD",
             posted_date=_parse_ts(descriptor.get("PublicationStartDate") or ld.get("datePosted")),
-            closing_date=_parse_ts(
-                descriptor.get("ApplicationCloseDate") or ld.get("validThrough")
-            ),
+            closing_date=_parse_ts(descriptor.get("ApplicationCloseDate") or ld.get("validThrough")),
             url=url or (descriptor.get("PositionURI") or "").replace(":443", "") or None,
             apply_url=apply_uri,
             search_keyword=search_keyword,

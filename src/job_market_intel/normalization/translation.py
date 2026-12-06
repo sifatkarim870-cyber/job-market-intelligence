@@ -430,9 +430,7 @@ def split_into_chunks(text_to_split: str, max_chars: int) -> list[str]:
     # blank lines; single newlines stay inside a piece to keep lists
     # from shattering into one-token chunks.
     pieces = [
-        piece.strip()
-        for piece in re.split(r"(?<=[。！？.!?；;])\s+|\n{2,}", text_to_split)
-        if piece and piece.strip()
+        piece.strip() for piece in re.split(r"(?<=[。！？.!?；;])\s+|\n{2,}", text_to_split) if piece and piece.strip()
     ]
     chunks: list[str] = []
     current = ""
@@ -616,9 +614,7 @@ class NllbTranslator:
             # (~10GB) -- enough to OOM a 7GB CI runner. Converting in place
             # keeps the peak at the fp32 model (~5GB) while producing the same
             # int8 layers.
-            model = torch.ao.quantization.quantize_dynamic(
-                model, {torch.nn.Linear}, dtype=torch.qint8, inplace=True
-            )
+            model = torch.ao.quantization.quantize_dynamic(model, {torch.nn.Linear}, dtype=torch.qint8, inplace=True)
         model.eval()
         self._tokenizer = tokenizer
         self._model = model
@@ -754,9 +750,7 @@ class NllbTranslator:
             )
             with torch.no_grad():
                 generated = self._model.generate(**encoded, **self._generation_kwargs())
-            decoded_chunks.extend(
-                d.strip() for d in tokenizer.batch_decode(generated, skip_special_tokens=True)
-            )
+            decoded_chunks.extend(d.strip() for d in tokenizer.batch_decode(generated, skip_special_tokens=True))
 
         out: list[str] = []
         cursor = 0
@@ -899,8 +893,7 @@ def process_detection_row(
         # run (cheaper than a second in-run attempt, and a later run may
         # succeed if settings change).
         logger.warning(
-            "job {}: translation output for {!r} is not English ({!r}) -- "
-            "recording detection only.",
+            "job {}: translation output for {!r} is not English ({!r}) -- recording detection only.",
             job.job_id,
             job.job_title,
             translated_title[:60],
@@ -965,9 +958,6 @@ def process_description_row(
 def apply_description_translation(session: Session, job_id: int, description_en: str) -> None:
     """Writes one translated description."""
     session.execute(
-        text(
-            "UPDATE core.job_descriptions SET description_en = :description_en "
-            "WHERE job_id = :job_id"
-        ),
+        text("UPDATE core.job_descriptions SET description_en = :description_en WHERE job_id = :job_id"),
         {"description_en": description_en, "job_id": job_id},
     )

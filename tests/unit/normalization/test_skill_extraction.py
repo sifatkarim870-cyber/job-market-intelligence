@@ -24,9 +24,7 @@ from job_market_intel.normalization.skill_extraction import (
 )
 
 
-def _entry(
-    skill_id: int, skill_name: str, aliases: list[str] | None = None
-) -> SkillVocabularyEntry:
+def _entry(skill_id: int, skill_name: str, aliases: list[str] | None = None) -> SkillVocabularyEntry:
     return SkillVocabularyEntry(
         skill_id=skill_id,
         skill_name=skill_name,
@@ -95,9 +93,7 @@ class TestExtractSkillIds:
         short_terms = {"R": 1}
         long_terms: dict[str, int] = {}
 
-        matched = extract_skill_ids(
-            "Our R&D team is expanding rapidly this year.", short_terms, long_terms
-        )
+        matched = extract_skill_ids("Our R&D team is expanding rapidly this year.", short_terms, long_terms)
 
         assert matched == set()
 
@@ -117,9 +113,7 @@ class TestExtractSkillIds:
         short_terms = {"Go": 1}
         long_terms: dict[str, int] = {}
 
-        matched = extract_skill_ids(
-            "We want someone willing to go the extra mile.", short_terms, long_terms
-        )
+        matched = extract_skill_ids("We want someone willing to go the extra mile.", short_terms, long_terms)
 
         assert matched == set()
 
@@ -200,9 +194,7 @@ def _mock_session_for_fetch_vocab(rows: list[MagicMock]) -> MagicMock:
 
 class TestFetchSkillVocabulary:
     def test_maps_rows_including_none_aliases_to_empty_list(self) -> None:
-        row = MagicMock(
-            skill_id=1, skill_name="Python", normalized_skill_name="python", aliases=None
-        )
+        row = MagicMock(skill_id=1, skill_name="Python", normalized_skill_name="python", aliases=None)
         session = _mock_session_for_fetch_vocab([row])
 
         vocab = fetch_skill_vocabulary(session)
@@ -251,9 +243,7 @@ class TestApplySkillExtractions:
     def test_inserts_one_row_per_skill(self) -> None:
         session = _mock_session_for_apply(rowcount=1)
 
-        inserted = apply_skill_extractions(
-            session, job_id=1, posting_date="2026-01-01", skill_ids={10, 20}
-        )
+        inserted = apply_skill_extractions(session, job_id=1, posting_date="2026-01-01", skill_ids={10, 20})
 
         assert inserted == 2
         assert session.execute.call_count == 2
@@ -280,18 +270,14 @@ class TestApplySkillExtractions:
     def test_conflicting_row_not_counted_as_inserted(self) -> None:
         session = _mock_session_for_apply(rowcount=0)  # simulates a conflict
 
-        inserted = apply_skill_extractions(
-            session, job_id=1, posting_date="2026-01-01", skill_ids={10}
-        )
+        inserted = apply_skill_extractions(session, job_id=1, posting_date="2026-01-01", skill_ids={10})
 
         assert inserted == 0
 
     def test_empty_skill_ids_is_a_noop(self) -> None:
         session = _mock_session_for_apply()
 
-        inserted = apply_skill_extractions(
-            session, job_id=1, posting_date="2026-01-01", skill_ids=set()
-        )
+        inserted = apply_skill_extractions(session, job_id=1, posting_date="2026-01-01", skill_ids=set())
 
         assert inserted == 0
         session.execute.assert_not_called()

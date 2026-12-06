@@ -60,11 +60,7 @@ class MynaviClient(HtmlScraperClient):
         except HtmlScraperFetchError as exc:
             logger.warning("mynavi sitemap {} failed: {}", url, exc)
             return []
-        companies = [
-            loc.strip()
-            for loc in re.findall(r"<loc>([^<]+)</loc>", body)
-            if _COMPANY_RE.search(loc.strip())
-        ]
+        companies = [loc.strip() for loc in re.findall(r"<loc>([^<]+)</loc>", body) if _COMPANY_RE.search(loc.strip())]
         if not companies:
             logger.warning("mynavi sitemap {} has no company URLs", url)
         return companies
@@ -120,15 +116,12 @@ class MynaviClient(HtmlScraperClient):
             courses.append({"url": url, "title": ""})
         return courses
 
-    def discover_detail_paths(
-        self, max_jobs: int | None = None
-    ) -> tuple[list[dict], dict[str, str]]:
+    def discover_detail_paths(self, max_jobs: int | None = None) -> tuple[list[dict], dict[str, str]]:
         budget = max_jobs or self._site_config.max_jobs_per_run
         cycle = self._company_pages()
         if cycle is None:
             raise HtmlScraperResponseError(
-                "mynavi sitemaps yielded no live company pages; "
-                "the sitemap format may have changed."
+                "mynavi sitemaps yielded no live company pages; the sitemap format may have changed."
             )
         prefix, companies = cycle
 

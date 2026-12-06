@@ -110,10 +110,7 @@ POSTING = {
 
 def detail_html(posting: dict | None = None) -> str:
     body = POSTING if posting is None else posting
-    return (
-        f'<html><head><script type="application/ld+json">{json.dumps(body)}</script>'
-        "</head><body></body></html>"
-    )
+    return f'<html><head><script type="application/ld+json">{json.dumps(body)}</script></head><body></body></html>'
 
 
 # ====================================================================== links
@@ -121,10 +118,7 @@ def detail_html(posting: dict | None = None) -> str:
 
 class TestListingLinks:
     def test_link_regex_takes_the_numeric_id(self) -> None:
-        found = {
-            m.group(2): m.group(1)
-            for m in _JOB_LINK.finditer('<a href="/jobs/job/1436508">Instructor</a>')
-        }
+        found = {m.group(2): m.group(1) for m in _JOB_LINK.finditer('<a href="/jobs/job/1436508">Instructor</a>')}
         assert found == {"1436508": "/jobs/job/1436508"}
 
     def test_link_regex_ignores_category_and_nav_links(self) -> None:
@@ -301,23 +295,16 @@ class TestSalaryShapes:
         ],
     )
     def test_every_unit_maps_into_the_schema_vocabulary(self, unit, expected) -> None:
-        _, _, period, _, _, _ = _extract_salary(
-            {"baseSalary": {"value": {"value": "100", "unitText": unit}}}
-        )
+        _, _, period, _, _, _ = _extract_salary({"baseSalary": {"value": {"value": "100", "unitText": unit}}})
         assert period == expected
         assert period in ALLOWED_PERIODS
 
     def test_an_unknown_unit_maps_to_none_not_to_itself(self) -> None:
-        assert (
-            _extract_salary({"baseSalary": {"value": {"value": "1", "unitText": "FORTNIGHT"}}})[2]
-            is None
-        )
+        assert _extract_salary({"baseSalary": {"value": {"value": "1", "unitText": "FORTNIGHT"}}})[2] is None
 
     def test_empty_unittext_is_not_treated_as_known(self) -> None:
         """Present but blank, which uppercasing would turn into a truthy-looking ''."""
-        _, _, period, _, unit, _ = _extract_salary(
-            {"baseSalary": {"value": {"value": "80", "unitText": ""}}}
-        )
+        _, _, period, _, unit, _ = _extract_salary({"baseSalary": {"value": {"value": "80", "unitText": ""}}})
         assert unit is None
         assert period is None
 
@@ -332,9 +319,7 @@ class TestLocation:
         assert label == "Rawalpindi"
 
     def test_country_only_still_yields_a_label(self) -> None:
-        label, country, city = _extract_location(
-            {"jobLocation": {"address": {"addressCountry": "PK"}}}
-        )
+        label, country, city = _extract_location({"jobLocation": {"address": {"addressCountry": "PK"}}})
         assert label == "PK"
         assert (country, city) == ("PK", None)
 
@@ -345,9 +330,7 @@ class TestLocation:
 class TestExperience:
     def test_nested_occupational_requirements(self) -> None:
         """The measured shape. A string-typed field would read nothing here."""
-        months, raw = _extract_experience(
-            {"experienceRequirements": POSTING["experienceRequirements"]}
-        )
+        months, raw = _extract_experience({"experienceRequirements": POSTING["experienceRequirements"]})
         assert months == 12
         assert raw is None  # nothing left after dropping @type and the figure
 

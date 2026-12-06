@@ -42,12 +42,9 @@ class TestDefaults:
         HRGE_MAX_PAGES_PER_RUN=40.
         """
         rows = HRGeSettings().max_pages_per_run * HRGeSettings().page_size
-        budget_seconds = (
-            HRGeSettings().detail_budget_seconds + rows * SECONDS_PER_PERSISTED_ROW + SETUP_SECONDS
-        )
+        budget_seconds = HRGeSettings().detail_budget_seconds + rows * SECONDS_PER_PERSISTED_ROW + SETUP_SECONDS
         assert budget_seconds < CI_STEP_SECONDS, (
-            f"{rows} rows projects to {budget_seconds / 60:.0f} min, "
-            f"over the {CI_STEP_SECONDS / 60:.0f}-min CI step"
+            f"{rows} rows projects to {budget_seconds / 60:.0f} min, over the {CI_STEP_SECONDS / 60:.0f}-min CI step"
         )
 
     def test_pages_are_walked_newest_first(self) -> None:

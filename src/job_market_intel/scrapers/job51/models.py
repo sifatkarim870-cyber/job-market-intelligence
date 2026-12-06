@@ -160,9 +160,7 @@ class RawJob51Job(BaseModel):
         date (same gate Job.am applies to dead detail pages)."""
         parsed = _parse_posted_at(value)
         if parsed is None:
-            raise ValueError(
-                f"issueDateString missing or unparseable ({value!r}) — no verifiable posting date"
-            )
+            raise ValueError(f"issueDateString missing or unparseable ({value!r}) — no verifiable posting date")
         return parsed
 
     @field_validator("original_url", mode="before")

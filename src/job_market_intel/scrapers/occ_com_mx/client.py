@@ -165,9 +165,7 @@ class OccComMxClient(BrowserScraperClient):
         profile = self._site_config.impersonate or "chrome"
         return curl_requests.Session(impersonate=profile)
 
-    def _fetch_detail_payload(
-        self, session: Any, job_id: str, fallback_url: str
-    ) -> tuple[dict[str, Any], str]:
+    def _fetch_detail_payload(self, session: Any, job_id: str, fallback_url: str) -> tuple[dict[str, Any], str]:
         """Fetch one ad's JSON and return it with the ad's canonical page URL."""
         template = self._site_config.detail_json_url.strip()
         if not template:
@@ -180,19 +178,13 @@ class OccComMxClient(BrowserScraperClient):
                 headers={"Accept": "application/json"},
             )
         except Exception as exc:  # noqa: BLE001 - any transport error is a fetch failure
-            raise OccComMxFetchError(
-                f"detail request failed for offer {job_id}: {exc}"
-            ) from exc
+            raise OccComMxFetchError(f"detail request failed for offer {job_id}: {exc}") from exc
         if response.status_code != 200:
-            raise OccComMxFetchError(
-                f"detail endpoint returned HTTP {response.status_code} for offer {job_id}"
-            )
+            raise OccComMxFetchError(f"detail endpoint returned HTTP {response.status_code} for offer {job_id}")
         try:
             payload = response.json()
         except Exception as exc:  # noqa: BLE001 - a non-JSON body is a fetch failure
-            raise OccComMxFetchError(
-                f"detail endpoint returned non-JSON for offer {job_id}: {exc}"
-            ) from exc
+            raise OccComMxFetchError(f"detail endpoint returned non-JSON for offer {job_id}: {exc}") from exc
         offer = payload.get("o") if isinstance(payload, dict) else None
         if not isinstance(offer, dict):
             raise OccComMxFetchError(f"detail payload for offer {job_id} has no 'o' object")
@@ -205,11 +197,7 @@ class OccComMxClient(BrowserScraperClient):
             offer["smax"] = None
 
         canonical = str(offer.get("ur") or "").strip()
-        page_url = (
-            _normalized_url(canonical, self._site_config.base_url)
-            if canonical
-            else fallback_url
-        )
+        page_url = _normalized_url(canonical, self._site_config.base_url) if canonical else fallback_url
         return payload, page_url
 
     def _collect(self, budget: int) -> tuple[list[dict], dict[str, str]]:
@@ -228,9 +216,7 @@ class OccComMxClient(BrowserScraperClient):
                     continue
                 job_id = match.group(1)
                 try:
-                    payload, page_url = self._fetch_detail_payload(
-                        session, job_id, job["url"]
-                    )
+                    payload, page_url = self._fetch_detail_payload(session, job_id, job["url"])
                 except OccComMxFetchError as exc:
                     failures[job["url"]] = str(exc)
                     logger.warning("occ_com_mx detail fetch failed for {}: {}", job["url"], exc)

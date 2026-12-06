@@ -212,7 +212,6 @@ class Careers24Cleaner:
             )
         if raw_jobs and not cleaned:
             logger.error(
-                "every Careers24 posting failed cleaning -- the scraper will "
-                "report success while persisting nothing"
+                "every Careers24 posting failed cleaning -- the scraper will report success while persisting nothing"
             )
         return cleaned

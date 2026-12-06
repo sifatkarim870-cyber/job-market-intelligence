@@ -139,9 +139,7 @@ class ShineCleaner:
             apply_url=raw_job.url,
             original_url=raw_job.url or "",
             posting_date=_to_datetime(raw_job.posted_date),
-            closing_date=_to_datetime(
-                storable_closing_date(raw_job.posted_date, raw_job.closing_date)
-            ),
+            closing_date=_to_datetime(storable_closing_date(raw_job.posted_date, raw_job.closing_date)),
             data_quality_score=_quality_score(raw_job, body, skills),
             raw_payload=payload,
             currency_iso_code="INR",
@@ -166,7 +164,6 @@ class ShineCleaner:
             )
         if raw_jobs and not cleaned:
             logger.error(
-                "every shine posting failed cleaning -- the scraper will report "
-                "success while persisting nothing"
+                "every shine posting failed cleaning -- the scraper will report success while persisting nothing"
             )
         return cleaned

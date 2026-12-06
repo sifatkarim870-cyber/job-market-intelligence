@@ -1032,8 +1032,7 @@ def find_headings(text: str) -> list[Heading]:
     found.extend((heading.start, heading.end, heading.kind) for heading in _extra_headings(text))
 
     return [
-        Heading(kind=kind, start=start, end=end, text=text[start:end])
-        for start, end, kind in _resolve_overlaps(found)
+        Heading(kind=kind, start=start, end=end, text=text[start:end]) for start, end, kind in _resolve_overlaps(found)
     ]
 
 
@@ -1385,9 +1384,7 @@ def extract_description_sections(
     # Deduplicate while preserving order, after the fallback has been merged in.
     for column, items in buckets.items():
         seen: set[str] = set()
-        buckets[column] = [
-            item for item in items if not (item.lower() in seen or seen.add(item.lower()))
-        ]
+        buckets[column] = [item for item in items if not (item.lower() in seen or seen.add(item.lower()))]
 
     return ExtractionResult(
         requirements=_render(buckets["requirements"]),

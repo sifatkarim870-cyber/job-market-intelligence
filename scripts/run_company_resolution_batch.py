@@ -40,19 +40,13 @@ def main() -> int:
     parser.add_argument(
         "--dry-run",
         action="store_true",
-        help=(
-            "Find and report alias candidates without writing any "
-            "core.company_aliases or audit.change_log rows."
-        ),
+        help=("Find and report alias candidates without writing any core.company_aliases or audit.change_log rows."),
     )
     parser.add_argument(
         "--threshold",
         type=float,
         default=None,
-        help=(
-            "Override the configured similarity_threshold (0-1) for this "
-            "run only, without changing .env."
-        ),
+        help=("Override the configured similarity_threshold (0-1) for this run only, without changing .env."),
     )
     args = parser.parse_args()
 
@@ -61,9 +55,7 @@ def main() -> int:
 
     resolution_settings = get_company_resolution_settings()
     if args.threshold is not None:
-        resolution_settings = resolution_settings.model_copy(
-            update={"similarity_threshold": args.threshold}
-        )
+        resolution_settings = resolution_settings.model_copy(update={"similarity_threshold": args.threshold})
 
     logger.info(
         "Starting company resolution batch (similarity_threshold={}, dry_run={}).",

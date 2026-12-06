@@ -154,9 +154,7 @@ def build_location(address: dict[str, Any], remote_code: str) -> str:
     region = clean_text(address.get("addressRegion"))
     country = normalize_country(address.get("addressCountry")) or HOME_COUNTRY
 
-    if remote_code.startswith("remote") and (
-        not locality or "remote" in locality.lower() or locality.startswith("/")
-    ):
+    if remote_code.startswith("remote") and (not locality or "remote" in locality.lower() or locality.startswith("/")):
         locality = "Remote"
 
     # Some remote ads put every Congolese city into addressRegion
@@ -258,10 +256,7 @@ def extract_json_ld(soup: BeautifulSoup) -> dict[str, Any]:  # noqa: C901 - one 
 
             if isinstance(data, list):
                 for item in data:
-                    if (
-                        isinstance(item, dict)
-                        and str(item.get("@type", "")).lower() == "jobposting"
-                    ):
+                    if isinstance(item, dict) and str(item.get("@type", "")).lower() == "jobposting":
                         return item
             if isinstance(data, dict):
                 if str(data.get("@type", "")).lower() == "jobposting":
@@ -269,10 +264,7 @@ def extract_json_ld(soup: BeautifulSoup) -> dict[str, Any]:  # noqa: C901 - one 
                 graph = data.get("@graph")
                 if isinstance(graph, list):
                     for item in graph:
-                        if (
-                            isinstance(item, dict)
-                            and str(item.get("@type", "")).lower() == "jobposting"
-                        ):
+                        if isinstance(item, dict) and str(item.get("@type", "")).lower() == "jobposting":
                             return item
     return {}
 
@@ -324,9 +316,9 @@ class EmploiCdParser:
         if not company:
             company_elem = soup.find(class_=re.compile(r"company-name|card-block-company", re.I))
             if company_elem:
-                company = re.split(
-                    r"\bSecteur\b", clean_text(company_elem.get_text(" ", strip=True)), maxsplit=1
-                )[0].strip()
+                company = re.split(r"\bSecteur\b", clean_text(company_elem.get_text(" ", strip=True)), maxsplit=1)[
+                    0
+                ].strip()
         if not company or company.lower() in {"confidentiel", "confidential", "anonyme"}:
             company = "Confidential Employer"
 
@@ -444,7 +436,5 @@ class EmploiCdParser:
             except EmploiCdParseError as exc:
                 logger.warning("Skipping Emploi.cd posting {}: {}", raw.job_id, exc)
             except Exception as exc:  # noqa: BLE001
-                logger.warning(
-                    "Unexpected parse error for Emploi.cd posting {}: {}", raw.job_id, exc
-                )
+                logger.warning("Unexpected parse error for Emploi.cd posting {}: {}", raw.job_id, exc)
         return cleaned

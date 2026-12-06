@@ -90,9 +90,7 @@ class IndeedPipeline:
     ) -> None:
         self.settings = settings or IndeedSettings()
         self.client = client or IndeedClient(settings=self.settings)
-        self.validator = validator or IndeedBatchValidator(
-            settings=validation_settings or IndeedValidationSettings()
-        )
+        self.validator = validator or IndeedBatchValidator(settings=validation_settings or IndeedValidationSettings())
         if cleaner is None:
             from job_market_intel.cleaning.indeed_cleaner import IndeedCleaner
 
@@ -146,9 +144,7 @@ class IndeedPipeline:
         """
         with get_session() as session:
             source_id = self.repository.get_source_id_by_code(session, "indeed")
-            claimed_list = self.queue_repository.claim_next_queries(
-                session, source_id, self.settings.items_per_run
-            )
+            claimed_list = self.queue_repository.claim_next_queries(session, source_id, self.settings.items_per_run)
 
         if not claimed_list:
             logger.warning(
@@ -171,14 +167,11 @@ class IndeedPipeline:
                 remaining = claimed_list[index + 1 :]
                 if remaining:
                     logger.warning(
-                        "indeed.pipeline.blocked_stop: releasing {} untaken queue row(s) "
-                        "back to pending",
+                        "indeed.pipeline.blocked_stop: releasing {} untaken queue row(s) back to pending",
                         len(remaining),
                     )
                     with get_session() as session:
-                        self.queue_repository.release_claimed_queries(
-                            session, [c.query_id for c in remaining]
-                        )
+                        self.queue_repository.release_claimed_queries(session, [c.query_id for c in remaining])
                 break
 
         return results
@@ -368,9 +361,7 @@ class IndeedPipeline:
                     break
 
                 page_number += 1
-                page_source, consecutive_failures = self._fetch_next_page_with_retries(
-                    consecutive_failures
-                )
+                page_source, consecutive_failures = self._fetch_next_page_with_retries(consecutive_failures)
 
             queue_status = "done" if page_source is None else "pending"
         except IndeedBlockedError as exc:
@@ -403,17 +394,11 @@ class IndeedPipeline:
                 return page_source, 0
             except IndeedFetchError:
                 consecutive_failures += 1
-                logger.warning(
-                    "indeed.pipeline.page_fetch_failed consecutive={}", consecutive_failures
-                )
+                logger.warning("indeed.pipeline.page_fetch_failed consecutive={}", consecutive_failures)
                 if consecutive_failures >= self.settings.max_consecutive_failures:
-                    raise IndeedBlockedError(
-                        f"{consecutive_failures} consecutive fetch failures"
-                    ) from None
+                    raise IndeedBlockedError(f"{consecutive_failures} consecutive fetch failures") from None
 
-    def _first_page_or_none(
-        self, query_text: str, location_text: str, resume_from_page: int
-    ) -> str | None:
+    def _first_page_or_none(self, query_text: str, location_text: str, resume_from_page: int) -> str | None:
         """Loads page 1 always (there's no ?start=N URL to resume directly
         onto — see client.py's module docstring on why pagination is
         click-driven, not URL-driven), then clicks forward to
@@ -430,9 +415,7 @@ class IndeedPipeline:
             page_source = self.client.go_to_next_search_page()
         return page_source
 
-    def _fill_in_descriptions(
-        self, raw_jobs: list[RawIndeedJob], attempted_detail_ids: set[str]
-    ) -> None:
+    def _fill_in_descriptions(self, raw_jobs: list[RawIndeedJob], attempted_detail_ids: set[str]) -> None:
         """Visits detail pages for organic (non-sponsored) records that
         haven't been attempted yet this session, up to
         max_detail_pages_per_session. Mutates raw_jobs in place (Pydantic

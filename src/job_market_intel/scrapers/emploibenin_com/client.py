@@ -144,9 +144,7 @@ class EmploiBeninClient:
                 discovery_id = job_id_from_href(href)
                 if discovery_id is None or discovery_id in found:
                     continue
-                detail_url = (
-                    href if href.startswith("http") else urljoin(self._settings.base_url, href)
-                )
+                detail_url = href if href.startswith("http") else urljoin(self._settings.base_url, href)
                 found[discovery_id] = (detail_url, discovery_id)
                 new += 1
 

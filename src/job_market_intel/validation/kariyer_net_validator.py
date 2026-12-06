@@ -21,9 +21,7 @@ _MISSING_FIELD_CHECKS: dict[str, Any] = {
     "source_job_id": lambda job: not job.source_job_id or not job.source_job_id.strip(),
     "title": lambda job: not job.title or not job.title.strip(),
     "description": lambda job: not job.description_html and not job.description_text,
-    "company_name": lambda job: (
-        not job.company_name or job.company_name.strip().lower() in {"", "unknown employer"}
-    ),
+    "company_name": lambda job: not job.company_name or job.company_name.strip().lower() in {"", "unknown employer"},
     "location": lambda job: not job.location_text or not job.location_text.strip(),
     "posting_date": lambda job: job.posting_date is None,
     "url": lambda job: not job.job_url or not job.job_url.strip(),

@@ -60,9 +60,10 @@ SELECT d.job_id     AS dup_id,
 
 
 def _counts(conn) -> dict[str, int]:
-    row = conn.execute(
-        text(
-            """
+    row = (
+        conn.execute(
+            text(
+                """
             SELECT (SELECT count(*) FROM dup_map) AS dup_rows,
                    (SELECT count(DISTINCT (source_id, source_job_id)) FROM dup_map) AS groups,
                    (SELECT count(*) FROM dup_map m
@@ -79,8 +80,11 @@ def _counts(conn) -> dict[str, int]:
                       JOIN bridge.job_skills s
                         ON s.job_id = m.dup_id AND s.posting_date = m.dup_date) AS skill_links
             """
+            )
         )
-    ).mappings().one()
+        .mappings()
+        .one()
+    )
     return {k: int(v) for k, v in row.items()}
 
 

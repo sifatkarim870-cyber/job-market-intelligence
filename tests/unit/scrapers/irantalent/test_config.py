@@ -19,9 +19,7 @@ class TestDefaults:
         settings = IrantalentSettings()
         # Discovery AND data: the open search endpoint (bare UA +
         # JSON content-type passed r7's header-independence probe).
-        assert settings.api_search_url == (
-            "https://api.irantalent.com/api/v1/employer/position/search"
-        )
+        assert settings.api_search_url == ("https://api.irantalent.com/api/v1/employer/position/search")
         assert settings.web_base_url == "https://www.irantalent.com"
 
     def test_window_and_pacing(self) -> None:

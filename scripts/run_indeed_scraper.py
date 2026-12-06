@@ -185,7 +185,7 @@ def main() -> int:
     if any_blocked:
         logger.warning("Indeed run stopped early on a controlled block — see summary above.")
     logger.info("Indeed pipeline run finished.")
-    return runner_exit_code(run_results, store_db=store_db)
+    return runner_exit_code(run_results, store_db=not args.no_db)
 
 
 if __name__ == "__main__":

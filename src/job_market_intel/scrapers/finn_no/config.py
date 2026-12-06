@@ -1,4 +1,5 @@
 """Configuration for the FINN.no (Norway) scraper."""
+
 from pydantic_settings import BaseSettings
 
 

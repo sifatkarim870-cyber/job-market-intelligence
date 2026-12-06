@@ -89,11 +89,7 @@ def test_every_runner_uses_the_shared_contract(rel: pathlib.Path) -> None:
     assert "runner_exit_code" in src, f"{rel.name} has no shared exit contract"
 
     tree = ast.parse(src)
-    main = next(
-        node
-        for node in ast.walk(tree)
-        if isinstance(node, ast.FunctionDef) and node.name == "main"
-    )
+    main = next(node for node in ast.walk(tree) if isinstance(node, ast.FunctionDef) and node.name == "main")
     assert "runner_exit_code" in ast.dump(main), f"{rel.name}: contract not reached from main()"
 
 

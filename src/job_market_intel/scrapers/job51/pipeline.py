@@ -53,9 +53,7 @@ class Job51Pipeline:
         self.settings = settings or Job51Settings()
         self.client = client or Job51Client(settings=self.settings)
         self.parser = parser or Job51Parser()
-        self.validator = validator or Job51BatchValidator(
-            settings=validation_settings or Job51ValidationSettings()
-        )
+        self.validator = validator or Job51BatchValidator(settings=validation_settings or Job51ValidationSettings())
         if cleaner is None:
             from job_market_intel.cleaning.job51_cleaner import Job51Cleaner
 
@@ -68,9 +66,7 @@ class Job51Pipeline:
             repository = JobRepository()
         self.repository = repository
 
-    def run(
-        self, *, store_db: bool = True, session_override: Any | None = None
-    ) -> Job51PipelineRunResult:
+    def run(self, *, store_db: bool = True, session_override: Any | None = None) -> Job51PipelineRunResult:
         """Run the 51job pipeline end-to-end."""
         logger.info("Starting 51job automated pipeline run (store_db={}).", store_db)
 
@@ -111,9 +107,7 @@ class Job51Pipeline:
         result: Job51PipelineRunResult,
     ) -> None:
         source_id = self.repository.get_source_id_by_code(session, "51job")
-        session_id = self.repository.create_scraping_session(
-            session, source_id=source_id, trigger_type="manual"
-        )
+        session_id = self.repository.create_scraping_session(session, source_id=source_id, trigger_type="manual")
         result.session_id = session_id
 
         counts = self.repository.save_cleaned_jobs(

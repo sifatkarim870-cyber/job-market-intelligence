@@ -77,10 +77,7 @@ def main() -> int:
         print(f"aliases checked : {len(rows):,}")
         print(f"stale (country changed): {len(stale)}")
         for source_id, raw, _old, was, now, res in stale[:20]:
-            print(
-                f"  src={source_id:<4} {raw[:50]:<52} {str(was):<5} -> {str(now):<5} "
-                f"via {res.match_method}"
-            )
+            print(f"  src={source_id:<4} {raw[:50]:<52} {str(was):<5} -> {str(now):<5} via {res.match_method}")
 
         if not stale:
             return 0
@@ -118,10 +115,7 @@ def main() -> int:
                 continue
 
             moved = s.execute(
-                text(
-                    "UPDATE core.jobs SET location_id = :new "
-                    "WHERE source_id = :sid AND location_id = :old"
-                ),
+                text("UPDATE core.jobs SET location_id = :new WHERE source_id = :sid AND location_id = :old"),
                 {"new": new_loc, "sid": source_id, "old": old_loc},
             ).rowcount
             # The alias row is deliberately NOT updated. The runtime role holds
@@ -137,10 +131,7 @@ def main() -> int:
 
         s.commit()
         print(f"\n--apply: repointed {total_jobs} job(s) across {len(stale)} alias(es)")
-        print(
-            "The stale alias rows remain in core.location_aliases by design -- "
-            "they are bypassed, not trusted."
-        )
+        print("The stale alias rows remain in core.location_aliases by design -- they are bypassed, not trusted.")
     return 0
 
 

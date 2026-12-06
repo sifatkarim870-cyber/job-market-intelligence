@@ -78,8 +78,7 @@ class JobMailClient:
             if attempt < self._settings.retry_attempts:
                 time.sleep(self._settings.retry_backoff_seconds)
         raise JobMailFetchError(
-            f"jobmail request failed after {self._settings.retry_attempts} attempts: "
-            f"{url[:110]} -- {last}"
+            f"jobmail request failed after {self._settings.retry_attempts} attempts: {url[:110]} -- {last}"
         )
 
     def fetch_listing_page(self, page: int = 1) -> list[dict]:

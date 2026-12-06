@@ -87,9 +87,7 @@ class ScrapeQueueRepository(AbstractRepository[Any]):
 
     # --- Queue-specific operations ---------------------------------------
 
-    def seed_query(
-        self, session: Session, source_id: int, query_text_: str, location_text: str
-    ) -> None:
+    def seed_query(self, session: Session, source_id: int, query_text_: str, location_text: str) -> None:
         """Insert a (query, location) combination if it isn't already
         queued for this source. Safe to call repeatedly with the same
         combination — the unique constraint makes this idempotent, unlike
@@ -104,9 +102,7 @@ class ScrapeQueueRepository(AbstractRepository[Any]):
             {"source_id": source_id, "query_text": query_text_, "location_text": location_text},
         )
 
-    def claim_next_queries(
-        self, session: Session, source_id: int, limit: int
-    ) -> list[ClaimedQuery]:
+    def claim_next_queries(self, session: Session, source_id: int, limit: int) -> list[ClaimedQuery]:
         """Same eligibility and locking semantics as claim_next_query above
         (pending/done only, FOR UPDATE SKIP LOCKED, oldest-due first) but
         claims up to `limit` rows in one atomic round trip instead of one
@@ -214,8 +210,7 @@ class ScrapeQueueRepository(AbstractRepository[Any]):
         """
         if status not in ("pending", "done", "failed"):
             raise RepositoryError(
-                f"mark_query_result got status={status!r}; must be one of "
-                "'pending', 'done', 'failed'."
+                f"mark_query_result got status={status!r}; must be one of 'pending', 'done', 'failed'."
             )
         session.execute(
             text(

@@ -17,6 +17,7 @@ Usage:
   uv run python scripts/backfill_feature_extractors.py --limit 500   # test sample
   uv run python scripts/backfill_feature_extractors.py --also-english # re-run on EN rows too
 """
+
 import argparse
 import sys
 import time
@@ -142,10 +143,7 @@ def _get_filter_clause(also_english: bool, step3_only: bool) -> str:
     if step3_only:
         return "j.updated_at > now() - interval '4 hours'"
     if also_english:
-        return (
-            "j.language_code IS NOT NULL AND "
-            "(d.description_en IS NOT NULL OR j.job_title_en IS NOT NULL)"
-        )
+        return "j.language_code IS NOT NULL AND (d.description_en IS NOT NULL OR j.job_title_en IS NOT NULL)"
     return (
         "j.language_code IS NOT NULL AND j.language_code != 'en' AND "
         "(d.description_en IS NOT NULL OR j.job_title_en IS NOT NULL)"
@@ -181,10 +179,7 @@ def run_backfill(
 
     with psycopg.connect(DB_URL) as read_conn, psycopg.connect(DB_URL) as write_conn:
         edu_map, exp_map = load_ref_maps(read_conn)
-        print(
-            f"  Loaded ref maps: {len(edu_map)} education levels, "
-            f"{len(exp_map)} experience levels"
-        )
+        print(f"  Loaded ref maps: {len(edu_map)} education levels, {len(exp_map)} experience levels")
 
         batch_rows: list[dict] = []
 
@@ -196,21 +191,23 @@ def run_backfill(
                 upd_cur.execute(STAGE_DDL)
                 with upd_cur.copy(COPY_SQL) as copy:
                     for r in batch_rows:
-                        copy.write_row((
-                            r["job_id"],
-                            r["posting_date"],
-                            r["experience_years_min"],
-                            r["experience_years_max"],
-                            r["seniority_role_type"],
-                            r["is_managerial"],
-                            r["work_schedule"],
-                            r["skills_normalized"],
-                            r["benefits_normalized"],
-                            r["education_field_raw"],
-                            r["education_field_normalized"],
-                            r["education_level_id"],
-                            r["experience_level_id"],
-                        ))
+                        copy.write_row(
+                            (
+                                r["job_id"],
+                                r["posting_date"],
+                                r["experience_years_min"],
+                                r["experience_years_max"],
+                                r["seniority_role_type"],
+                                r["is_managerial"],
+                                r["work_schedule"],
+                                r["skills_normalized"],
+                                r["benefits_normalized"],
+                                r["education_field_raw"],
+                                r["education_field_normalized"],
+                                r["education_level_id"],
+                                r["experience_level_id"],
+                            )
+                        )
                 upd_cur.execute(UPDATE_FROM_STAGE_SQL)
                 total_updated += upd_cur.rowcount
             write_conn.commit()
@@ -240,20 +237,20 @@ def run_backfill(
                     if extracted.get(col) is not None:
                         col_changed[col] += 1
 
-                batch_rows.append({
-                    "job_id": row["job_id"],
-                    "posting_date": row["posting_date"],
-                    **extracted,
-                })
+                batch_rows.append(
+                    {
+                        "job_id": row["job_id"],
+                        "posting_date": row["posting_date"],
+                        **extracted,
+                    }
+                )
 
                 if len(batch_rows) >= BATCH_SIZE:
                     flush_batch()
                     elapsed = time.time() - t0
                     rate = total_fetched / elapsed
                     print(
-                        f"  [{total_fetched:>7,}] rows processed | "
-                        f"{rate:.0f} rows/s | "
-                        f"updated={total_updated:,}",
+                        f"  [{total_fetched:>7,}] rows processed | {rate:.0f} rows/s | updated={total_updated:,}",
                         flush=True,
                     )
 
@@ -273,12 +270,8 @@ def run_backfill(
 
 def main():
     parser = argparse.ArgumentParser(description="Backfill feature extractors for non-EN rows")
-    parser.add_argument(
-        "--limit", type=int, default=None, help="Max rows to process (for testing)"
-    )
-    parser.add_argument(
-        "--also-english", action="store_true", help="Also re-run on English rows"
-    )
+    parser.add_argument("--limit", type=int, default=None, help="Max rows to process (for testing)")
+    parser.add_argument("--also-english", action="store_true", help="Also re-run on English rows")
     parser.add_argument(
         "--step3-only",
         action="store_true",

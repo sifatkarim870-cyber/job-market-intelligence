@@ -46,9 +46,7 @@ from datetime import UTC, datetime
 from pathlib import Path
 
 DEFAULT_REPO = "Shifat2110724169/job-market-intel-corpus"
-DEFAULT_TOKEN_FILE = Path(
-    r"D:\Research_Project\JobMarketAnalysisPlatform\DataBase\Hugging_Face_token.txt"
-)
+DEFAULT_TOKEN_FILE = Path(r"D:\Research_Project\JobMarketAnalysisPlatform\DataBase\Hugging_Face_token.txt")
 DEFAULT_DEST = Path(r"D:\Research_Project\JobMarketAnalysisPlatform\DataBase\corpus_backup")
 MANIFEST_NAME = "manifest.json"
 
@@ -82,14 +80,10 @@ def remote_files(repo_id: str, token: str | None) -> list[dict]:
     from huggingface_hub import HfApi
 
     info = HfApi(token=token).dataset_info(repo_id, files_metadata=True)
-    return [
-        {"path": s.rfilename, "bytes": int(getattr(s, "size", None) or 0)} for s in info.siblings
-    ]
+    return [{"path": s.rfilename, "bytes": int(getattr(s, "size", None) or 0)} for s in info.siblings]
 
 
-def download_dumps(
-    files: list[dict], dest: Path, repo_id: str, token: str | None, force: bool
-) -> list[dict]:
+def download_dumps(files: list[dict], dest: Path, repo_id: str, token: str | None, force: bool) -> list[dict]:
     """Fetch the pg_dump archives; skip any whose local size already matches."""
     from huggingface_hub import hf_hub_download
 
@@ -159,16 +153,11 @@ def count_remote_rows(files: list[dict], repo_id: str, memory_limit: str) -> dic
             con.execute(f"SET memory_limit='{memory_limit}'")
             con.execute("SET temp_directory='D:/duckdb_tmp'")
             con.execute("INSTALL httpfs; LOAD httpfs")
-            rows = con.execute(
-                f"SELECT count(*) FROM read_parquet({urls!r}, hive_partitioning=true)"
-            ).fetchone()[0]
+            rows = con.execute(f"SELECT count(*) FROM read_parquet({urls!r}, hive_partitioning=true)").fetchone()[0]
             break
         except Exception as exc:  # noqa: BLE001
             last_error = exc
-            _log(
-                f"remote row count attempt {attempt}/{_COUNT_ATTEMPTS} failed: "
-                f"{type(exc).__name__}: {str(exc)[:120]}"
-            )
+            _log(f"remote row count attempt {attempt}/{_COUNT_ATTEMPTS} failed: {type(exc).__name__}: {str(exc)[:120]}")
             time.sleep(3 * attempt)
         finally:
             con.close()
@@ -193,9 +182,7 @@ def main(argv: list[str] | None = None) -> int:
     parser.add_argument("--token", default=None)
     parser.add_argument("--token-file", type=Path, default=None)
     parser.add_argument("--dest", type=Path, default=DEFAULT_DEST)
-    parser.add_argument(
-        "--memory-limit", default="1GB", help="DuckDB memory cap; 1GB keeps a 20 GB laptop cool"
-    )
+    parser.add_argument("--memory-limit", default="1GB", help="DuckDB memory cap; 1GB keeps a 20 GB laptop cool")
     parser.add_argument("--skip-dumps", action="store_true")
     parser.add_argument("--force", action="store_true", help="re-download despite matching sizes")
     parser.add_argument("--full-verify", action="store_true", help="sha256 the downloads")
@@ -212,9 +199,7 @@ def main(argv: list[str] | None = None) -> int:
 
     if args.max_age_hours > 0 and manifest_path.exists():
         try:
-            last = datetime.fromisoformat(
-                json.loads(manifest_path.read_text(encoding="utf-8"))["synced_at"]
-            )
+            last = datetime.fromisoformat(json.loads(manifest_path.read_text(encoding="utf-8"))["synced_at"])
             age = (datetime.now(UTC) - last).total_seconds() / 3600
             if age < args.max_age_hours:
                 _log(f"last sync {age:.1f}h ago; nothing to do")
@@ -250,10 +235,7 @@ def main(argv: list[str] | None = None) -> int:
     report["elapsed_s"] = round(time.time() - started, 1)
     dest.mkdir(parents=True, exist_ok=True)
     manifest_path.write_text(json.dumps(report, indent=2), encoding="utf-8")
-    _log(
-        f"done in {report['elapsed_s']}s: dumps={len(report['dumps'])} "
-        f"rows={report['shards'].get('rows')}"
-    )
+    _log(f"done in {report['elapsed_s']}s: dumps={len(report['dumps'])} rows={report['shards'].get('rows')}")
     return 0
 
 

@@ -63,9 +63,7 @@ def client(monkeypatch: pytest.MonkeyPatch) -> GlintsClient:
 
 
 class TestSelectJobUrls:
-    def test_without_exclusion_selects_everything_preferring_local_locale(
-        self, client: GlintsClient
-    ) -> None:
+    def test_without_exclusion_selects_everything_preferring_local_locale(self, client: GlintsClient) -> None:
         selected = dict(client._select_job_urls())
 
         assert set(selected) == {UUID_A, UUID_B, UUID_C}
@@ -310,9 +308,7 @@ class TestFirewallCoolDown:
     def test_cool_down_falls_back_to_the_configured_default(self) -> None:
         client = GlintsClient(settings=GlintsSettings(firewall_cool_down_seconds=90.0))
 
-        assert (
-            client._firewall_cool_down(_response(403, "<title>Glints - Firewall</title>")) == 90.0
-        )
+        assert client._firewall_cool_down(_response(403, "<title>Glints - Firewall</title>")) == 90.0
 
     def test_non_firewall_response_has_no_cool_down(self) -> None:
         client = self._client()

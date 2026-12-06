@@ -144,9 +144,7 @@ class RobotaUaClient:
             if response.status_code >= 500 or response.status_code == 429:
                 raise TransientHTTPError(f"Robota.ua returned HTTP {response.status_code}")
             if response.status_code not in (200, 400):
-                raise PermanentHTTPError(
-                    f"Robota.ua returned HTTP {response.status_code}: {response.text[:300]!r}"
-                )
+                raise PermanentHTTPError(f"Robota.ua returned HTTP {response.status_code}: {response.text[:300]!r}")
             return response
 
         return call_with_retry(
@@ -158,9 +156,7 @@ class RobotaUaClient:
         )
 
     def _build_query(self, page: int, count: int) -> str:
-        return _QUERY_TEMPLATE.format(
-            filter=_FILTER, page=page, count=count, fields=_VACANCY_FIELDS
-        )
+        return _QUERY_TEMPLATE.format(filter=_FILTER, page=page, count=count, fields=_VACANCY_FIELDS)
 
     def _query_page(self, page: int, count: int) -> dict[str, Any]:
         """Fetch and validate one page envelope; return ``publishedVacancies``."""
@@ -169,8 +165,7 @@ class RobotaUaClient:
             body = response.json()
         except ValueError as exc:
             raise RobotaUaFetchError(
-                f"Robota.ua returned a non-JSON body for page {page} "
-                f"(payload shape change or block?): {exc}"
+                f"Robota.ua returned a non-JSON body for page {page} (payload shape change or block?): {exc}"
             ) from exc
         if not isinstance(body, dict):
             raise RobotaUaFetchError("Robota.ua returned a non-object JSON payload.")
@@ -187,8 +182,7 @@ class RobotaUaClient:
         published = data.get("publishedVacancies")
         if not isinstance(published, dict):
             raise RobotaUaResponseError(
-                "Robota.ua GraphQL response has no 'publishedVacancies' object; "
-                "the query shape may have changed."
+                "Robota.ua GraphQL response has no 'publishedVacancies' object; the query shape may have changed."
             )
         return published
 

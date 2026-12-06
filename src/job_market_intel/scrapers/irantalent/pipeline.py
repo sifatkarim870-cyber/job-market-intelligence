@@ -70,9 +70,7 @@ class IrantalentPipeline:
             repository = JobRepository()
         self.repository = repository
 
-    def run(
-        self, *, store_db: bool = True, session_override: Any | None = None
-    ) -> IrantalentPipelineRunResult:
+    def run(self, *, store_db: bool = True, session_override: Any | None = None) -> IrantalentPipelineRunResult:
         """Run the Irantalent pipeline end-to-end.
 
         Fetching walks the open search cursor (no exclusion — the
@@ -131,9 +129,7 @@ class IrantalentPipeline:
         result: IrantalentPipelineRunResult,
     ) -> None:
         source_id = self.repository.get_source_id_by_code(session, "irantalent")
-        session_id = self.repository.create_scraping_session(
-            session, source_id=source_id, trigger_type="manual"
-        )
+        session_id = self.repository.create_scraping_session(session, source_id=source_id, trigger_type="manual")
         result.session_id = session_id
 
         counts = self.repository.save_cleaned_jobs(

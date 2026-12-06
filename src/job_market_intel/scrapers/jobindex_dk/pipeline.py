@@ -55,9 +55,7 @@ class JobIndexPipeline:
             fetch_failures=len(fetch_failures),
         )
         if fetch_failures:
-            result.issues.append(
-                f"{len(fetch_failures)} ad page(s) failed to fetch; see the log for ids"
-            )
+            result.issues.append(f"{len(fetch_failures)} ad page(s) failed to fetch; see the log for ids")
         if not raw_jobs:
             logger.warning("No Jobindex ad pages were fetched.")
             result.issues.append("Zero ad pages fetched from jobindex.dk")

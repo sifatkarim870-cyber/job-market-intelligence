@@ -135,9 +135,7 @@ class AnpeMaliClient:
                 max_wait_seconds=self._settings.retry_max_wait_seconds,
             )
         except PermanentHTTPError as exc:
-            raise AnpeMaliFetchError(
-                f"ANPE Mali job-listings endpoint rejected page {page}: {exc}"
-            ) from exc
+            raise AnpeMaliFetchError(f"ANPE Mali job-listings endpoint rejected page {page}: {exc}") from exc
         except TransientHTTPError as exc:
             raise AnpeMaliFetchError(
                 f"ANPE Mali job-listings endpoint failed page {page} after retries: {exc}"
@@ -146,14 +144,10 @@ class AnpeMaliClient:
         try:
             payload = response.json()
         except ValueError as exc:
-            raise AnpeMaliResponseError(
-                f"ANPE Mali page {page} was not JSON ({len(response.content)} bytes)"
-            ) from exc
+            raise AnpeMaliResponseError(f"ANPE Mali page {page} was not JSON ({len(response.content)} bytes)") from exc
 
         if not isinstance(payload, list):
-            raise AnpeMaliResponseError(
-                f"ANPE Mali page {page} was {type(payload).__name__}, expected a listing array"
-            )
+            raise AnpeMaliResponseError(f"ANPE Mali page {page} was {type(payload).__name__}, expected a listing array")
 
         reported = response.headers.get("X-WP-TotalPages") or "1"
         try:

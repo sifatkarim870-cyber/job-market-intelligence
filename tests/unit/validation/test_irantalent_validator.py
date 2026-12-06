@@ -19,26 +19,20 @@ from job_market_intel.validation.irantalent_validator import (
 )
 
 
-def _batch(
-    n: int, make_raw_irantalent_job: Callable[..., RawIrantalentJob]
-) -> list[RawIrantalentJob]:
+def _batch(n: int, make_raw_irantalent_job: Callable[..., RawIrantalentJob]) -> list[RawIrantalentJob]:
     """N parsed jobs with distinct ids (duplicates would be their own issue)."""
     return [make_raw_irantalent_job(source_job_id=str(1000 + i)) for i in range(n)]
 
 
 class TestThresholds:
-    def test_healthy_batch_passes(
-        self, make_raw_irantalent_job: Callable[..., RawIrantalentJob]
-    ) -> None:
+    def test_healthy_batch_passes(self, make_raw_irantalent_job: Callable[..., RawIrantalentJob]) -> None:
         jobs = _batch(100, make_raw_irantalent_job)
         report = IrantalentBatchValidator().validate([{}] * 100, jobs)
         assert report.passed is True
         assert report.issues == []
         assert report.total_parsed == 100
 
-    def test_below_minimum_fails(
-        self, make_raw_irantalent_job: Callable[..., RawIrantalentJob]
-    ) -> None:
+    def test_below_minimum_fails(self, make_raw_irantalent_job: Callable[..., RawIrantalentJob]) -> None:
         jobs = _batch(99, make_raw_irantalent_job)
         report = IrantalentBatchValidator().validate([{}] * 99, jobs)
         assert report.passed is False
@@ -49,9 +43,7 @@ class TestThresholds:
         assert report.passed is False
         assert any("Zero raw records" in issue for issue in report.issues)
 
-    def test_skip_rate_ceiling(
-        self, make_raw_irantalent_job: Callable[..., RawIrantalentJob]
-    ) -> None:
+    def test_skip_rate_ceiling(self, make_raw_irantalent_job: Callable[..., RawIrantalentJob]) -> None:
         # 100 raw, 89 parsed = 11% skip > the 10% ceiling (parsed can
         # never exceed raw, so the batch is modeled the real way).
         jobs = _batch(100, make_raw_irantalent_job)
@@ -82,9 +74,7 @@ class TestMissingFieldChecks:
         assert report.missing_field_rates["skills_tags"] == pytest.approx(1.0)
         assert report.missing_field_rates["salary_disclosure"] == pytest.approx(1.0)
 
-    def test_healthy_job_has_zero_missing_rates(
-        self, make_raw_irantalent_job: Callable[..., RawIrantalentJob]
-    ) -> None:
+    def test_healthy_job_has_zero_missing_rates(self, make_raw_irantalent_job: Callable[..., RawIrantalentJob]) -> None:
         jobs = [
             make_raw_irantalent_job(),
             make_raw_irantalent_job(source_job_id="2001"),

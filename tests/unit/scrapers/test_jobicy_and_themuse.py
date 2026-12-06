@@ -60,7 +60,7 @@ def _themuse_record(**overrides) -> dict:
         "name": "Registered Nurse Med/Surg Telemetry",
         "company": {"id": 15000905, "short_name": "example", "name": "Example Health"},
         "contents": "<p><b>Up to $25,000 sign on bonus.</b></p>",
-        "publication_date": "2026-10-03T09:59:33Z",
+        "publication_date": dt.datetime.now(dt.UTC).strftime("%Y-%m-%dT%H:%M:%SZ"),
         "categories": [{"name": "Healthcare"}],
         "levels": [{"name": "Mid Level", "short_name": "mid"}],
         "locations": [{"name": "Dearborn, MI"}],
@@ -84,9 +84,7 @@ class TestJobicyModels:
         assert isinstance(cleaned.pay_period, str) and cleaned.pay_period
 
     def test_missing_optional_lists_are_tolerated(self):
-        job = JobicyParser().parse_jobs(
-            [_jobicy_record(jobIndustry=[], jobType=[], jobGeo=None, jobLevel=None)]
-        )[0]
+        job = JobicyParser().parse_jobs([_jobicy_record(jobIndustry=[], jobType=[], jobGeo=None, jobLevel=None)])[0]
         assert job.jobIndustry == []
         cleaned = JobicyCleaner().clean_job(job)
         assert cleaned.location_cleaned  # falls back to the remote placeholder
@@ -144,9 +142,7 @@ class TestThemuseModels:
 
     def test_freshness_cutoff_is_honoured_at_the_boundary(self):
         exactly_at = dt.datetime.now(dt.UTC) - dt.timedelta(days=45)
-        job = ThemuseParser().parse_jobs(
-            [_themuse_record(publication_date=exactly_at.isoformat())]
-        )[0]
+        job = ThemuseParser().parse_jobs([_themuse_record(publication_date=exactly_at.isoformat())])[0]
         kept = ThemuseParser.drop_stale([job], max_age_days=44)
         assert kept == []
 

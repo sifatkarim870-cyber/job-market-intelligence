@@ -81,11 +81,7 @@ def _open_session_options(
 
 def _chrome_argv(options: MagicMock) -> list[str]:
     """Every --flag that was added to these options, as plain strings."""
-    return [
-        call.args[0]
-        for call in options.add_argument.call_args_list
-        if call.args and isinstance(call.args[0], str)
-    ]
+    return [call.args[0] for call in options.add_argument.call_args_list if call.args and isinstance(call.args[0], str)]
 
 
 class TestProxyConfiguration:
@@ -105,15 +101,11 @@ class TestProxyConfiguration:
     def test_proxy_server_becomes_a_chrome_flag(self, monkeypatch: pytest.MonkeyPatch) -> None:
         options = _open_session_options(monkeypatch, proxy_server="http://proxy.example:8080")
         IndeedClient(
-            settings=IndeedSettings(
-                headless=True, uc_enabled=False, proxy_server="http://proxy.example:8080"
-            )
+            settings=IndeedSettings(headless=True, uc_enabled=False, proxy_server="http://proxy.example:8080")
         ).open_session()
         assert "--proxy-server=http://proxy.example:8080" in _chrome_argv(options)
 
-    def test_credentials_become_an_extension_not_a_flag(
-        self, monkeypatch: pytest.MonkeyPatch
-    ) -> None:
+    def test_credentials_become_an_extension_not_a_flag(self, monkeypatch: pytest.MonkeyPatch) -> None:
         """Chrome ignores credentials in --proxy-server, so they must not be
         put there: that would silently produce a 407.
         """
@@ -164,9 +156,7 @@ class TestProxyConfiguration:
         ).open_session()
         assert added_extensions == []
 
-    def test_password_containing_a_colon_survives_intact(
-        self, monkeypatch: pytest.MonkeyPatch
-    ) -> None:
+    def test_password_containing_a_colon_survives_intact(self, monkeypatch: pytest.MonkeyPatch) -> None:
         """Guards a real regression risk: joining credentials into "user:pass"
         and re-splitting on ":" mangles any password containing a colon, which
         would turn into an opaque 407 at the proxy rather than a wrong-but-
@@ -194,9 +184,7 @@ class TestProxyConfiguration:
         # Serialized as JSON, so the whole password is one intact string.
         assert '"password": "pa:ss:word"' in background
 
-    def test_extension_contents_answer_auth_challenges(
-        self, monkeypatch: pytest.MonkeyPatch
-    ) -> None:
+    def test_extension_contents_answer_auth_challenges(self, monkeypatch: pytest.MonkeyPatch) -> None:
         added_extensions: list[str] = []
         _open_session_options(
             monkeypatch,
@@ -279,24 +267,18 @@ class TestSessionGuardRails:
 
 
 class TestPageCounters:
-    def test_open_search_increments_search_pages_visited(
-        self, client_with_mock_driver: IndeedClient
-    ) -> None:
+    def test_open_search_increments_search_pages_visited(self, client_with_mock_driver: IndeedClient) -> None:
         assert client_with_mock_driver.search_pages_visited == 0
         client_with_mock_driver.open_search("engineer", "Remote")
         assert client_with_mock_driver.search_pages_visited == 1
 
-    def test_go_to_next_search_page_returns_none_when_no_next_link(
-        self, client_with_mock_driver: IndeedClient
-    ) -> None:
+    def test_go_to_next_search_page_returns_none_when_no_next_link(self, client_with_mock_driver: IndeedClient) -> None:
         client_with_mock_driver._driver.find_elements.return_value = []  # noqa: SLF001
         result = client_with_mock_driver.go_to_next_search_page()
         assert result is None
         assert client_with_mock_driver.search_pages_visited == 0
 
-    def test_go_to_next_search_page_clicks_and_increments(
-        self, client_with_mock_driver: IndeedClient
-    ) -> None:
+    def test_go_to_next_search_page_clicks_and_increments(self, client_with_mock_driver: IndeedClient) -> None:
         next_link = MagicMock()
         client_with_mock_driver._driver.find_elements.return_value = [next_link]  # noqa: SLF001
         result = client_with_mock_driver.go_to_next_search_page()
@@ -304,9 +286,7 @@ class TestPageCounters:
         assert result == "<html>ok</html>"
         assert client_with_mock_driver.search_pages_visited == 1
 
-    def test_driver_error_on_open_search_raises_fetch_error(
-        self, client_with_mock_driver: IndeedClient
-    ) -> None:
+    def test_driver_error_on_open_search_raises_fetch_error(self, client_with_mock_driver: IndeedClient) -> None:
         client_with_mock_driver._driver.get.side_effect = RuntimeError("boom")  # noqa: SLF001
         with pytest.raises(IndeedFetchError):
             client_with_mock_driver.open_search("engineer", "Remote")
@@ -317,9 +297,7 @@ class TestCloseSession:
         client = IndeedClient(settings=IndeedSettings())
         client.close_session()  # must not raise
 
-    def test_close_session_swallows_quit_errors(
-        self, client_with_mock_driver: IndeedClient
-    ) -> None:
+    def test_close_session_swallows_quit_errors(self, client_with_mock_driver: IndeedClient) -> None:
         client_with_mock_driver._driver.quit.side_effect = RuntimeError("already dead")  # noqa: SLF001
         client_with_mock_driver.close_session()  # must not raise
 
@@ -341,9 +319,7 @@ class TestOpenSession:
             client._settings.page_load_timeout_seconds  # noqa: SLF001 - deliberate assertion on config wiring
         )
 
-    def test_open_session_plain_driver_when_uc_disabled(
-        self, monkeypatch: pytest.MonkeyPatch
-    ) -> None:
+    def test_open_session_plain_driver_when_uc_disabled(self, monkeypatch: pytest.MonkeyPatch) -> None:
         mock_driver_instance = MagicMock()
         mock_driver_ctor = MagicMock(return_value=mock_driver_instance)
         fake_seleniumbase = types.SimpleNamespace(Driver=mock_driver_ctor)
@@ -381,9 +357,7 @@ class TestOpenSession:
             client._settings.page_load_timeout_seconds  # noqa: SLF001
         )
 
-    def test_open_session_plain_driver_gets_a_generous_handshake_timeout(
-        self, monkeypatch: pytest.MonkeyPatch
-    ) -> None:
+    def test_open_session_plain_driver_gets_a_generous_handshake_timeout(self, monkeypatch: pytest.MonkeyPatch) -> None:
         """A slow machine's session start must not die on selenium's own 120s
         driver read timeout.
 
@@ -405,9 +379,7 @@ class TestOpenSession:
         from selenium.webdriver.chromium import webdriver as chromium_webdriver
 
         class FakeConnection:
-            def __init__(
-                self, *args: object, client_config: object = None, **kwargs: object
-            ) -> None:
+            def __init__(self, *args: object, client_config: object = None, **kwargs: object) -> None:
                 observed_timeouts.append(getattr(client_config, "timeout", None))
 
         original_connection = chromium_webdriver.ChromiumRemoteConnection
@@ -440,9 +412,7 @@ class TestOpenSession:
             types.SimpleNamespace(Service=MagicMock(return_value=MagicMock())),
         )
 
-        settings = IndeedSettings(
-            headless=True, uc_enabled=False, session_start_timeout_seconds=777.0
-        )
+        settings = IndeedSettings(headless=True, uc_enabled=False, session_start_timeout_seconds=777.0)
         IndeedClient(settings=settings).open_session()
 
         # The whole point: the handshake ran under 777s, not selenium's 120s.
@@ -517,9 +487,7 @@ class TestOpenSession:
         assert built[1].stop.called
         assert not built[2].stop.called
 
-    def test_plain_driver_timeout_override_survives_a_failed_start(
-        self, monkeypatch: pytest.MonkeyPatch
-    ) -> None:
+    def test_plain_driver_timeout_override_survives_a_failed_start(self, monkeypatch: pytest.MonkeyPatch) -> None:
         """The restore is in a finally: a failed handshake must not leave the
         process-wide swap in place for the next attempt.
         """
@@ -552,9 +520,7 @@ class TestOpenSession:
 
         assert chromium_webdriver.ChromiumRemoteConnection is FakeConnection
 
-    def test_plain_driver_timeout_override_is_not_left_behind(
-        self, monkeypatch: pytest.MonkeyPatch
-    ) -> None:
+    def test_plain_driver_timeout_override_is_not_left_behind(self, monkeypatch: pytest.MonkeyPatch) -> None:
         """The swap only lasts for the handshake — a process-wide patch left in
         place would silently give every later driver call a 5-minute deadline.
         """

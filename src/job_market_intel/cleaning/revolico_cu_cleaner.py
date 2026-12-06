@@ -127,7 +127,6 @@ class RevolicoCuCleaner:
             )
         if raw_jobs and not cleaned:
             logger.error(
-                "every Revolico ad failed cleaning -- the scraper will report "
-                "success while persisting nothing"
+                "every Revolico ad failed cleaning -- the scraper will report success while persisting nothing"
             )
         return cleaned

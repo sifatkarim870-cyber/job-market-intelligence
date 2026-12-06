@@ -46,9 +46,7 @@ class TestRealWorldRegressions:
         cleaned = RemoteOKCleaner().clean_job(raw)
         assert cleaned.location_cleaned == "Mangalagiri"
 
-    def test_normal_location_without_trailing_comma_is_unaffected(
-        self, make_raw_remoteok_job
-    ) -> None:
+    def test_normal_location_without_trailing_comma_is_unaffected(self, make_raw_remoteok_job) -> None:
         raw = make_raw_remoteok_job(location="Worldwide")
         cleaned = RemoteOKCleaner().clean_job(raw)
         assert cleaned.location_cleaned == "Worldwide"
@@ -216,9 +214,7 @@ class TestDataQualityScore:
         cleaned = RemoteOKCleaner().clean_job(raw)
         assert cleaned.data_quality_score == 0.5
 
-    def test_score_is_a_completeness_measure_not_a_title_judgment(
-        self, make_raw_remoteok_job
-    ) -> None:
+    def test_score_is_a_completeness_measure_not_a_title_judgment(self, make_raw_remoteok_job) -> None:
         # A title that reads like junk ("Menu") but happens to be fully
         # complete on every other field should still score 1.0 — this
         # score is not, and must not become, a disguised spam classifier.

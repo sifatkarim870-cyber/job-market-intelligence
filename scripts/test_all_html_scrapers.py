@@ -229,10 +229,7 @@ def main() -> int:
 
     results: list[dict] = [previous[s] for s in sites if s in previous]
     with ThreadPoolExecutor(max_workers=args.workers) as pool:
-        futures = {
-            pool.submit(run_one, code, args.max_jobs, args.max_pages, args.timeout): code
-            for code in pending
-        }
+        futures = {pool.submit(run_one, code, args.max_jobs, args.max_pages, args.timeout): code for code in pending}
         for i, fut in enumerate(futures, start=1):
             row = fut.result()
             futures[fut]

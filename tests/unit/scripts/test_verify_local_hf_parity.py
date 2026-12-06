@@ -61,8 +61,8 @@ class TestNoHardcodedPaths:
     def test_source_has_no_bare_default_dsn_assignment(self):
         """LOCAL_DSN must be env-first, not a constant with an env fallback."""
         text = SCRIPT.read_text(encoding="utf-8")
-        assert "os.environ.get(\"LOCAL_DATABASE_URL\")" in text
-        assert "os.environ.get(\"DATABASE_URL\")" in text
+        assert 'os.environ.get("LOCAL_DATABASE_URL")' in text
+        assert 'os.environ.get("DATABASE_URL")' in text
 
     def test_import_never_raises_over_a_missing_token(self, monkeypatch):
         """The regression this file exists for.

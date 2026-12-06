@@ -127,9 +127,7 @@ class RawEmploiticJob(BaseModel):
             profession = profession.get("label")
         alias = entry.get("alias")
         original_url = (
-            f"https://emploitic.com/offres-d-emploi/{alias}"
-            if isinstance(alias, str) and alias.strip()
-            else ""
+            f"https://emploitic.com/offres-d-emploi/{alias}" if isinstance(alias, str) and alias.strip() else ""
         )
         return cls(
             id=entry.get("id", ""),

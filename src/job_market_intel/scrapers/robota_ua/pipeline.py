@@ -48,9 +48,7 @@ class RobotaUaPipeline:
         self.parser = parser or RobotaUaParser()
         self.repository = repository or JobRepository()
 
-    def run(
-        self, *, store_db: bool = True, session_override: Any | None = None
-    ) -> RobotaUaPipelineRunResult:
+    def run(self, *, store_db: bool = True, session_override: Any | None = None) -> RobotaUaPipelineRunResult:
         """Run the Robota.ua pipeline end-to-end."""
         logger.info("Starting Robota.ua (Ukraine) scraper pipeline (store_db={}).", store_db)
 
@@ -64,8 +62,7 @@ class RobotaUaPipeline:
 
         if not raw_jobs:
             logger.info(
-                "No unseen Robota.ua postings this run ({} known excluded); "
-                "corpus covered, nothing to persist.",
+                "No unseen Robota.ua postings this run ({} known excluded); corpus covered, nothing to persist.",
                 len(exclude_ids or ()),
             )
             result.validation_passed = True
@@ -114,8 +111,7 @@ class RobotaUaPipeline:
                 return self._known_ids_in(session)
         except Exception as exc:  # noqa: BLE001 - degradation, not silence
             logger.warning(
-                "Could not load known Robota.ua source_job_ids; proceeding "
-                "without skip-known exclusion: {}",
+                "Could not load known Robota.ua source_job_ids; proceeding without skip-known exclusion: {}",
                 exc,
             )
             return None

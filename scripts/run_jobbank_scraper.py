@@ -24,9 +24,7 @@ def main() -> int:
         default=None,
         help="Cap postings fetched this run (default: JOBBANK_MAX_JOBS_PER_RUN).",
     )
-    ap.add_argument(
-        "--pages-per-term", type=int, default=None, help="Pages to walk per occupational term."
-    )
+    ap.add_argument("--pages-per-term", type=int, default=None, help="Pages to walk per occupational term.")
     args = ap.parse_args()
 
     overrides: dict = {}
@@ -58,7 +56,7 @@ def main() -> int:
         for issue in result.issues[:5]:
             print(f"  - {issue}")
     print("=" * 64)
-    return runner_exit_code(result, store_db=store_db)
+    return runner_exit_code(result, store_db=not args.no_db)
 
 
 if __name__ == "__main__":

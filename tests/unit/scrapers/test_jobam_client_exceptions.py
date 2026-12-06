@@ -38,9 +38,7 @@ def test_the_exceptions_the_client_catches_exist():
     assert hasattr(curl_exceptions, "RequestException"), (
         "curl_cffi no longer exports RequestException; the client needs updating"
     )
-    assert hasattr(curl_exceptions, "CurlError"), (
-        "curl_cffi no longer exports CurlError; the client needs updating"
-    )
+    assert hasattr(curl_exceptions, "CurlError"), "curl_cffi no longer exports CurlError; the client needs updating"
     assert not hasattr(curl_exceptions, "RequestsError"), (
         "RequestsError now exists -- if this is a rename in curl_cffi, the "
         "client and this test should both move to it deliberately"

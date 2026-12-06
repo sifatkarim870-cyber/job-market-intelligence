@@ -170,9 +170,7 @@ def map_employment_type(text: str) -> str | None:
     return None
 
 
-def _load_reference_maps() -> tuple[
-    dict[str, int], dict[str, int], dict[str, int], dict[str, int], dict[str, int]
-]:
+def _load_reference_maps() -> tuple[dict[str, int], dict[str, int], dict[str, int], dict[str, int], dict[str, int]]:
     with psycopg.connect(DATABASE_URL) as conn:
         with conn.cursor() as cur:
             cur.execute("SELECT code, employment_type_id FROM ref.employment_types")
@@ -189,9 +187,15 @@ def _load_reference_maps() -> tuple[
 
 
 def _map_quals(  # noqa: C901
-    t: str, t_en: str, loc: str, d: str, d_en: str,
-    cur_vals: tuple[Any, ...], lookups: tuple[dict[str, int], ...],
-    stats: dict[str, int], out: dict[str, Any],
+    t: str,
+    t_en: str,
+    loc: str,
+    d: str,
+    d_en: str,
+    cur_vals: tuple[Any, ...],
+    lookups: tuple[dict[str, int], ...],
+    stats: dict[str, int],
+    out: dict[str, Any],
 ) -> bool:
     emp_map, remote_map, exp_map, edu_map, cat_map = lookups
     cur_emp, cur_rem, cur_exp, cur_edu, cur_cat = cur_vals
@@ -238,8 +242,13 @@ def _map_quals(  # noqa: C901
 
 
 def _map_meta(
-    t: str, t_en: str, d: str, d_en: str,
-    cur_vals: tuple[Any, ...], stats: dict[str, int], out: dict[str, Any],
+    t: str,
+    t_en: str,
+    d: str,
+    d_en: str,
+    cur_vals: tuple[Any, ...],
+    stats: dict[str, int],
+    out: dict[str, Any],
 ) -> bool:
     cur_visa, cur_reloc, cur_sen, cur_mgr = cur_vals
     updated = False
@@ -278,9 +287,22 @@ def _extract_job_updates(
     stats: dict[str, int],
 ) -> tuple[bool, dict[str, Any]]:
     (
-        jid, pdate, title, title_en, loc, desc, desc_en,
-        cur_emp, cur_rem, cur_exp, cur_edu, cur_cat, cur_visa, cur_reloc,
-        cur_sen, cur_mgr,
+        jid,
+        pdate,
+        title,
+        title_en,
+        loc,
+        desc,
+        desc_en,
+        cur_emp,
+        cur_rem,
+        cur_exp,
+        cur_edu,
+        cur_cat,
+        cur_visa,
+        cur_reloc,
+        cur_sen,
+        cur_mgr,
     ) = row
 
     t = title or ""
@@ -290,20 +312,38 @@ def _extract_job_updates(
     raw_loc = loc or ""
 
     out: dict[str, Any] = {
-        "jid": jid, "pdate": pdate,
-        "emp": None, "rem": None, "exp": None, "edu": None,
-        "cat": None, "visa": None, "reloc": None, "sen": None, "mgr": None,
+        "jid": jid,
+        "pdate": pdate,
+        "emp": None,
+        "rem": None,
+        "exp": None,
+        "edu": None,
+        "cat": None,
+        "visa": None,
+        "reloc": None,
+        "sen": None,
+        "mgr": None,
     }
 
     up_q = _map_quals(
-        t, t_en, raw_loc, d, d_en,
+        t,
+        t_en,
+        raw_loc,
+        d,
+        d_en,
         (cur_emp, cur_rem, cur_exp, cur_edu, cur_cat),
-        lookups, stats, out,
+        lookups,
+        stats,
+        out,
     )
     up_m = _map_meta(
-        t, t_en, d, d_en,
+        t,
+        t_en,
+        d,
+        d_en,
         (cur_visa, cur_reloc, cur_sen, cur_mgr),
-        stats, out,
+        stats,
+        out,
     )
 
     return (up_q or up_m), out
@@ -330,9 +370,17 @@ def _flush_buffers(write_cur: psycopg.Cursor, buffers: dict[str, list[Any]]) -> 
     write_cur.execute(
         UPDATE_SQL,
         (
-            buffers["jid"], buffers["pdate"], buffers["emp"], buffers["rem"],
-            buffers["exp"], buffers["edu"], buffers["cat"], buffers["visa"],
-            buffers["reloc"], buffers["sen"], buffers["mgr"],
+            buffers["jid"],
+            buffers["pdate"],
+            buffers["emp"],
+            buffers["rem"],
+            buffers["exp"],
+            buffers["edu"],
+            buffers["cat"],
+            buffers["visa"],
+            buffers["reloc"],
+            buffers["sen"],
+            buffers["mgr"],
         ),
     )
     for buf in buffers.values():
@@ -360,18 +408,31 @@ def run_retroactive_backfill() -> None:
     read_conn = psycopg.connect(DATABASE_URL)
 
     stats = {
-        "employment_type_id": 0, "remote_work_type_id": 0,
-        "experience_level_id": 0, "education_level_id": 0,
-        "job_category_id": 0, "visa_sponsorship": 0,
-        "relocation_support": 0, "seniority_role_type": 0,
+        "employment_type_id": 0,
+        "remote_work_type_id": 0,
+        "experience_level_id": 0,
+        "education_level_id": 0,
+        "job_category_id": 0,
+        "visa_sponsorship": 0,
+        "relocation_support": 0,
+        "seniority_role_type": 0,
         "is_managerial": 0,
     }
     total_inspected = 0
     total_updated = 0
 
     buffers: dict[str, list[Any]] = {
-        "jid": [], "pdate": [], "emp": [], "rem": [], "exp": [],
-        "edu": [], "cat": [], "visa": [], "reloc": [], "sen": [], "mgr": [],
+        "jid": [],
+        "pdate": [],
+        "emp": [],
+        "rem": [],
+        "exp": [],
+        "edu": [],
+        "cat": [],
+        "visa": [],
+        "reloc": [],
+        "sen": [],
+        "mgr": [],
     }
 
     with read_conn.transaction():

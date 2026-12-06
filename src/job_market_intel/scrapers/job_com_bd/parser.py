@@ -3,13 +3,13 @@
 from __future__ import annotations
 
 import re
-from datetime import datetime, timedelta, timezone
-from typing import Any
+from datetime import UTC, datetime, timedelta
 
 from bs4 import BeautifulSoup
 from loguru import logger
 
 from job_market_intel.cleaning.common import CleanedJob
+
 from .models import RawJobComBdJob
 
 
@@ -30,7 +30,7 @@ def _parse_relative_posted(posted_str: str | None) -> datetime | None:
     """Parse strings like 'Posted 1 day ago', 'Posted 2 hours ago'."""
     if not posted_str:
         return None
-    now = datetime.now(timezone.utc).replace(tzinfo=None)
+    now = datetime.now(UTC).replace(tzinfo=None)
     m_day = re.search(r"([0-9]+)\s+day", posted_str)
     if m_day:
         return now - timedelta(days=int(m_day.group(1)))
@@ -46,7 +46,7 @@ def _parse_relative_posted(posted_str: str | None) -> datetime | None:
 class JobComBdParser:
     """Transforms RawJobComBdJob instances into CleanedJob records."""
 
-    def parse_job(self, raw: RawJobComBdJob) -> CleanedJob | None:
+    def parse_job(self, raw: RawJobComBdJob) -> CleanedJob | None:  # noqa: C901
         """Parse a single RawJobComBdJob into a validated CleanedJob."""
         soup = BeautifulSoup(raw.html_content, "html.parser")
 

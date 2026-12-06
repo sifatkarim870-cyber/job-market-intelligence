@@ -83,10 +83,7 @@ def _inspect_shape() -> int:
     print()
 
     tags_present_count = sum(1 for job in raw_jobs if job.get("tags"))
-    print(
-        f"Records with a non-empty 'tags' value across this whole response: "
-        f"{tags_present_count}/{len(raw_jobs)}"
-    )
+    print(f"Records with a non-empty 'tags' value across this whole response: {tags_present_count}/{len(raw_jobs)}")
     print()
     print("Full first record (pretty-printed):")
     print(json.dumps(sample, indent=2, default=str))
@@ -159,7 +156,7 @@ def main() -> int:
     print("=" * 70)
 
     logger.info("Remotive pipeline run finished successfully.")
-    return runner_exit_code(run_result, store_db=store_db)
+    return runner_exit_code(run_result, store_db=not args.no_db)
 
 
 if __name__ == "__main__":

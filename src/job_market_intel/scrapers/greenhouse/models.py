@@ -36,12 +36,8 @@ class RawGreenhouseJob(BaseModel):
         "posting, and the natural key that makes re-runs idempotent.",
     )
     title: str = Field(..., min_length=1, description="Posting title as the employer wrote it.")
-    updated_at: datetime | None = Field(
-        default=None, description="When the employer last edited this posting."
-    )
-    first_published: datetime | None = Field(
-        default=None, description="When the posting first went live."
-    )
+    updated_at: datetime | None = Field(default=None, description="When the employer last edited this posting.")
+    first_published: datetime | None = Field(default=None, description="When the posting first went live.")
     absolute_url: str = Field(default="", description="Public apply URL for this posting.")
     location: dict = Field(
         default_factory=dict,

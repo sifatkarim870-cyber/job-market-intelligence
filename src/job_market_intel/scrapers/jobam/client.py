@@ -128,13 +128,10 @@ class JobAmClient:
                 # RequestException.
                 raise TransientHTTPError(f"transport failure talking to {url}: {exc}") from exc
             if response.status_code >= 500:
-                raise TransientHTTPError(
-                    f"{url} returned server error status {response.status_code}"
-                )
+                raise TransientHTTPError(f"{url} returned server error status {response.status_code}")
             if response.status_code != 200:
                 raise PermanentHTTPError(
-                    f"{url} returned client error status {response.status_code}: "
-                    f"{response.text[:300]!r}"
+                    f"{url} returned client error status {response.status_code}: {response.text[:300]!r}"
                 )
             return response
 
@@ -152,8 +149,7 @@ class JobAmClient:
             return self._request(url)
         except TransientHTTPError as exc:
             raise JobAmFetchError(
-                f"Could not reach Job.am ({what}) after "
-                f"{self._settings.max_retry_attempts} attempts: {exc}"
+                f"Could not reach Job.am ({what}) after {self._settings.max_retry_attempts} attempts: {exc}"
             ) from exc
         except PermanentHTTPError as exc:
             raise JobAmFetchError(f"Job.am request failed permanently ({what}): {exc}") from exc
@@ -173,8 +169,7 @@ class JobAmClient:
             return self._request(url).text  # type: ignore[union-attr]
         except PermanentHTTPError as exc:
             logger.debug(
-                "Job.am job {} detail page permanently unavailable ({}); "
-                "treating as a dead listing.",
+                "Job.am job {} detail page permanently unavailable ({}); treating as a dead listing.",
                 job_id,
                 exc,
             )
@@ -200,8 +195,7 @@ class JobAmClient:
             if isinstance(payload, dict) and payload.get("@type") == "JobPosting":
                 return payload
         logger.warning(
-            "Job.am job {} page carried no JobPosting JSON-LD; the job will "
-            "be skipped at parse time.",
+            "Job.am job {} page carried no JobPosting JSON-LD; the job will be skipped at parse time.",
             job_id,
         )
         return None
@@ -225,8 +219,7 @@ class JobAmClient:
             payload = response.json()  # type: ignore[union-attr]
         except ValueError as exc:
             raise JobAmResponseError(
-                f"Job.am job list returned non-JSON body ({exc}). The API's "
-                "response shape may have changed."
+                f"Job.am job list returned non-JSON body ({exc}). The API's response shape may have changed."
             ) from exc
         if not isinstance(payload, list):
             raise JobAmResponseError(

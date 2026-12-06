@@ -208,15 +208,12 @@ class RawZangiaJob(BaseModel):
         return cls(
             source_job_id=str(listing.get("code") or detail_dict.get("code") or ""),
             job_title=_text(detail_dict.get("title")) or _text(listing.get("title")) or "",
-            company_name=_text(detail_company.get("name"))
-            or _text(listing_company.get("name"))
-            or "",
+            company_name=_text(detail_company.get("name")) or _text(listing_company.get("name")) or "",
             company_logo_url=None,
             description_html=_text(detail_dict.get("description")),
             requirements_html=_text(detail_dict.get("requirements")),
             additional_html=_text(detail_dict.get("additional")),
-            skills_raw=_skill_names(detail_dict.get("skills"))
-            or _skill_names(listing.get("skills")),
+            skills_raw=_skill_names(detail_dict.get("skills")) or _skill_names(listing.get("skills")),
             location_text=_text(detail_dict.get("location")) or _text(listing.get("location")),
             posting_date=_epoch(detail_dict.get("time")) or _epoch(listing.get("sortTime")),
             closing_date=None,

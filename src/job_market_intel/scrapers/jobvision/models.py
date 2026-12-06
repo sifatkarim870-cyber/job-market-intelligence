@@ -220,10 +220,7 @@ class RawJobvisionJob(BaseModel):
         name = company.get("name")
         name = name if isinstance(name, dict) else {}
         company_name = (
-            _text(name.get("titleFa"))
-            or _text(name.get("titleEn"))
-            or _text(name.get("title"))
-            or "Anonymous"
+            _text(name.get("titleFa")) or _text(name.get("titleEn")) or _text(name.get("title")) or "Anonymous"
         )
 
         salary = payload.get("salary")
@@ -237,16 +234,8 @@ class RawJobvisionJob(BaseModel):
         expire = expire if isinstance(expire, dict) else {}
 
         city = _localized(location.get("city")) if isinstance(location.get("city"), dict) else None
-        province = (
-            _localized(location.get("province"))
-            if isinstance(location.get("province"), dict)
-            else None
-        )
-        country = (
-            _localized(location.get("country"))
-            if isinstance(location.get("country"), dict)
-            else None
-        )
+        province = _localized(location.get("province")) if isinstance(location.get("province"), dict) else None
+        country = _localized(location.get("country")) if isinstance(location.get("country"), dict) else None
 
         work_type = payload.get("workType")
         work_type = work_type if isinstance(work_type, dict) else {}
@@ -278,8 +267,7 @@ class RawJobvisionJob(BaseModel):
             company_name=company_name,
             company_logo_url=_text(company.get("logoUrl")),
             description_html=_text(payload.get("description")),
-            posting_date=_iso_date(activation.get("date"))
-            or _iso_date(first_activation.get("date")),
+            posting_date=_iso_date(activation.get("date")) or _iso_date(first_activation.get("date")),
             closing_date=_iso_date(expire.get("date")),
             work_type_en=_text(work_type.get("titleEn")),
             is_internship=bool(payload.get("isInternship")),

@@ -51,7 +51,7 @@ def main() -> int:
     if not args.no_db and not result.validation_passed and persisted == 0:
         print("\nERROR: the run persisted 0 rows and batch validation FAILED.")
         return 1
-    return runner_exit_code(result, store_db=store_db)
+    return runner_exit_code(result, store_db=not args.no_db)
 
 
 if __name__ == "__main__":

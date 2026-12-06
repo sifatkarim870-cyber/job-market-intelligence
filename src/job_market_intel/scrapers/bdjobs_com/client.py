@@ -124,8 +124,7 @@ class BdjobsClient:
             )
         except TransientHTTPError as exc:
             raise BdjobsFetchError(
-                f"Could not reach Bdjobs ({what}) after "
-                f"{self._settings.max_retry_attempts} attempts: {exc}"
+                f"Could not reach Bdjobs ({what}) after {self._settings.max_retry_attempts} attempts: {exc}"
             ) from exc
         except PermanentHTTPError as exc:
             raise BdjobsFetchError(f"Bdjobs request failed permanently ({what}): {exc}") from exc
@@ -145,13 +144,10 @@ class BdjobsClient:
             payload = response.json()
         except ValueError as exc:
             raise BdjobsResponseError(
-                f"Bdjobs search page {page} returned non-JSON (payload shape change "
-                f"or block?): {exc}"
+                f"Bdjobs search page {page} returned non-JSON (payload shape change or block?): {exc}"
             ) from exc
         if not isinstance(payload, dict):
-            raise BdjobsResponseError(
-                f"Bdjobs search page {page} returned a non-object JSON payload."
-            )
+            raise BdjobsResponseError(f"Bdjobs search page {page} returned a non-object JSON payload.")
 
         data = payload.get("data")
         if not isinstance(data, list):

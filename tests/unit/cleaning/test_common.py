@@ -127,9 +127,7 @@ class TestCleanedJobIsSourceAgnostic:
         model with a new name."""
         import sys
 
-        scraper_modules_before = {
-            name for name in sys.modules if name.startswith("job_market_intel.scrapers")
-        }
+        scraper_modules_before = {name for name in sys.modules if name.startswith("job_market_intel.scrapers")}
         job = CleanedJob(
             source_job_id="future-source-1",
             job_title="Some Job",
@@ -153,7 +151,5 @@ class TestCleanedJobIsSourceAgnostic:
         assert job.company_name == "Some Co"
         # Constructing a CleanedJob must not, as a side effect, have caused
         # any scraper package to be imported for the first time.
-        scraper_modules_after = {
-            name for name in sys.modules if name.startswith("job_market_intel.scrapers")
-        }
+        scraper_modules_after = {name for name in sys.modules if name.startswith("job_market_intel.scrapers")}
         assert scraper_modules_after == scraper_modules_before

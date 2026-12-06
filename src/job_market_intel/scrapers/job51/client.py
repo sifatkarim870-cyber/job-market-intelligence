@@ -146,8 +146,7 @@ class Job51Client:
                 # treat it as transient and let the shared retry/backoff
                 # own the recovery instead of failing the whole run.
                 raise TransientHTTPError(
-                    "51job page 1 returned status=1 with zero items "
-                    "(likely transient soft-throttling)"
+                    "51job page 1 returned status=1 with zero items (likely transient soft-throttling)"
                 )
             return items
 
@@ -161,8 +160,7 @@ class Job51Client:
             )
         except TransientHTTPError as exc:
             raise Job51FetchError(
-                f"Could not reach 51job (page {page}) after "
-                f"{self._settings.max_retry_attempts} attempts: {exc}"
+                f"Could not reach 51job (page {page}) after {self._settings.max_retry_attempts} attempts: {exc}"
             ) from exc
         except PermanentHTTPError as exc:
             raise Job51FetchError(f"51job request failed permanently (page {page}): {exc}") from exc
@@ -204,11 +202,7 @@ class Job51Client:
                 # exhausted with identical repeats) — stop instead of
                 # re-fetching the same items forever.
                 break
-            if (
-                self._settings.page_fetch_delay_seconds
-                and len(unique) < max_jobs
-                and page < max_pages
-            ):
+            if self._settings.page_fetch_delay_seconds and len(unique) < max_jobs and page < max_pages:
                 time.sleep(self._settings.page_fetch_delay_seconds)
             page += 1
 

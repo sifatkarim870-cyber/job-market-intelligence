@@ -68,9 +68,15 @@ class JobsplusMtParser:
             return None, None, False, "EUR", pay_period
         if len(parsed_nums) == 1:
             return parsed_nums[0], parsed_nums[0], True, "EUR", pay_period
-        return min(parsed_nums[0], parsed_nums[1]), max(parsed_nums[0], parsed_nums[1]), True, "EUR", pay_period
+        return (
+            min(parsed_nums[0], parsed_nums[1]),
+            max(parsed_nums[0], parsed_nums[1]),
+            True,
+            "EUR",
+            pay_period,
+        )
 
-    def parse_job(self, raw: RawJobsplusMtJob) -> CleanedJob:
+    def parse_job(self, raw: RawJobsplusMtJob) -> CleanedJob:  # noqa: C901
         """Parse raw Jobsplus Malta HTML fragment into a CleanedJob instance."""
         soup = BeautifulSoup(raw.html_content, "html.parser")
 
@@ -86,9 +92,7 @@ class JobsplusMtParser:
         if not title:
             title = f"Jobsplus Vacancy {raw.job_id}"
 
-        salary_min, salary_max, salary_disclosed, currency_iso_code, pay_period = self._parse_salary(
-            salary_raw
-        )
+        salary_min, salary_max, salary_disclosed, currency_iso_code, pay_period = self._parse_salary(salary_raw)
 
         # 2. Tag list (employment type, location, closing date)
         emp_type_raw = ""

@@ -53,9 +53,7 @@ _LONG_DATE = (
 #: "closing date" and "closes on" are accepted alongside "deadline" because they
 #: name the same thing, and a board that used them would otherwise lose every
 #: date it publishes.
-_DEADLINE_DATE = re.compile(
-    r"(?:deadline|closing\s+date|closes?\s+on)[^.]{0,120}?" + _LONG_DATE, re.I | re.S
-)
+_DEADLINE_DATE = re.compile(r"(?:deadline|closing\s+date|closes?\s+on)[^.]{0,120}?" + _LONG_DATE, re.I | re.S)
 
 _MONTHS = {
     "january": 1,
@@ -73,9 +71,7 @@ _MONTHS = {
 }
 
 #: Site boilerplate that is not part of the posting. Measured verbatim.
-_BOILERPLATE = re.compile(
-    r"Click on the APPLY button to send your application documents:.*", re.I | re.S
-)
+_BOILERPLATE = re.compile(r"Click on the APPLY button to send your application documents:.*", re.I | re.S)
 
 #: Body container. Measured across three pages; ``.node__content`` is stable and
 #: is a descendant of ``.node--type-job``.
@@ -130,9 +126,7 @@ def _extract_deadline(text: str) -> tuple[date | None, str | None]:
         return None, None
 
 
-def parse_detail(
-    slug: str, html: str, url: str | None = None, listing_page: int | None = None
-) -> RawJobInRwandaJob:
+def parse_detail(slug: str, html: str, url: str | None = None, listing_page: int | None = None) -> RawJobInRwandaJob:
     """Parse one posting page.
 
     Raises:

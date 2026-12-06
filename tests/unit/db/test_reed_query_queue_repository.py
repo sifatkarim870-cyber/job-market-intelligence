@@ -31,9 +31,7 @@ class TestSeedQuery:
 
     def test_uses_on_conflict_do_nothing(self) -> None:
         session = MagicMock()
-        ReedQueryQueueRepository().seed_query(
-            session, ReedSearchQuery(keywords="x", location_name="London")
-        )
+        ReedQueryQueueRepository().seed_query(session, ReedSearchQuery(keywords="x", location_name="London"))
         sql = str(session.execute.call_args.args[0])
         assert "ON CONFLICT (keywords, location_name) DO NOTHING" in sql
 
@@ -42,9 +40,7 @@ class TestClaimNextQueries:
     def test_empty_strings_become_none_on_the_returned_query(self) -> None:
         session = MagicMock()
         session.execute.return_value.all.return_value = [
-            SimpleNamespace(
-                query_id=1, keywords="", location_name="Leeds", distance_from_location=5
-            )
+            SimpleNamespace(query_id=1, keywords="", location_name="Leeds", distance_from_location=5)
         ]
         claimed = ReedQueryQueueRepository().claim_next_queries(session, 3)
         assert len(claimed) == 1

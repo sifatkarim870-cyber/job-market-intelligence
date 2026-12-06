@@ -2,15 +2,18 @@
 
 import sys
 import time
+
 from sqlalchemy import create_engine, text
+
 from job_market_intel.cleaning.qualification_mappers import (
     map_education_level,
     map_experience_level,
-    map_remote_work_type,
     map_job_category,
+    map_remote_work_type,
 )
 
 DATABASE_URL = "postgresql+psycopg://app_user:changeme@localhost:5432/job_market_intelligence"
+
 
 def run_backfill(total_limit: int = 10000, batch_size: int = 2000):
     engine = create_engine(DATABASE_URL)
@@ -61,29 +64,35 @@ def run_backfill(total_limit: int = 10000, batch_size: int = 2000):
                 cat_id = cat_map.get(cat_code) if cat_code else None
 
                 if edu_id or exp_id or remote_id or cat_id:
-                    updates.append({
-                        "edu_id": edu_id,
-                        "exp_id": exp_id,
-                        "remote_id": remote_id,
-                        "cat_id": cat_id,
-                        "job_id": job_id,
-                        "posting_date": p_date,
-                    })
+                    updates.append(
+                        {
+                            "edu_id": edu_id,
+                            "exp_id": exp_id,
+                            "remote_id": remote_id,
+                            "cat_id": cat_id,
+                            "job_id": job_id,
+                            "posting_date": p_date,
+                        }
+                    )
 
             if updates:
-                conn.execute(text("""
+                conn.execute(
+                    text("""
                     UPDATE core.jobs
                     SET education_level_id = COALESCE(:edu_id, education_level_id),
                         experience_level_id = COALESCE(:exp_id, experience_level_id),
                         remote_work_type_id = COALESCE(:remote_id, remote_work_type_id),
                         job_category_id = COALESCE(:cat_id, job_category_id)
                     WHERE job_id = :job_id AND posting_date = :posting_date
-                """), updates)
+                """),
+                    updates,
+                )
 
             total_updated += len(updates)
             processed += len(rows)
             elapsed = time.time() - t0
             print(f"Processed {processed}/{total_limit} rows: updated {total_updated} ({elapsed:.1f}s)")
+
 
 if __name__ == "__main__":
     lim = int(sys.argv[1]) if len(sys.argv) > 1 else 10000

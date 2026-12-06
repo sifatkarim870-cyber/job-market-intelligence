@@ -139,9 +139,7 @@ def clean_text(value: Any) -> str:
 
 def _titlecase_place(value: str) -> str:
     """Title-case an ALL-CAPS Belgian place name, keeping hyphens intact."""
-    return " ".join(
-        "-".join(part.capitalize() for part in token.split("-")) for token in value.split()
-    )
+    return " ".join("-".join(part.capitalize() for part in token.split("-")) for token in value.split())
 
 
 def _map_schema_employment(raw_types: Any) -> str | None:
@@ -364,9 +362,7 @@ class VdabParser:
 
         remote_code = detect_remote(title, description)
 
-        posting_date = parse_date(job_posting.get("datePosted")) or parse_date(
-            payload.get("eerstePublicatieDatum")
-        )
+        posting_date = parse_date(job_posting.get("datePosted")) or parse_date(payload.get("eerstePublicatieDatum"))
         closing_date = parse_date(job_posting.get("validThrough"))
         if posting_date and closing_date and closing_date < posting_date:
             closing_date = None

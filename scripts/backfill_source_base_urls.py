@@ -18,14 +18,7 @@ from sqlalchemy import text
 from job_market_intel.db.session import get_session
 from job_market_intel.db.transaction import transaction
 
-SITES = (
-    Path(__file__).resolve().parents[1]
-    / "src"
-    / "job_market_intel"
-    / "scrapers"
-    / "html_scraper"
-    / "sites"
-)
+SITES = Path(__file__).resolve().parents[1] / "src" / "job_market_intel" / "scrapers" / "html_scraper" / "sites"
 
 
 def main() -> int:
@@ -40,14 +33,8 @@ def main() -> int:
             updates.append((path.stem, cfg["base_url"].rstrip("/")))
 
     with get_session() as session:
-        existing = dict(
-            session.execute(text("SELECT source_code, base_url FROM ref.sources")).all()
-        )
-        todo = [
-            (code, url)
-            for code, url in updates
-            if code in existing and not (existing.get(code) or "").strip()
-        ]
+        existing = dict(session.execute(text("SELECT source_code, base_url FROM ref.sources")).all())
+        todo = [(code, url) for code, url in updates if code in existing and not (existing.get(code) or "").strip()]
         print(f"{len(updates)} configs, {len(todo)} registry rows need a base_url")
         for code, url in todo:
             print(f"  {code} -> {url}")
@@ -56,10 +43,7 @@ def main() -> int:
         with transaction(session):
             for code, url in todo:
                 session.execute(
-                    text(
-                        "UPDATE ref.sources SET base_url = :url, updated_at = now() "
-                        "WHERE source_code = :code"
-                    ),
+                    text("UPDATE ref.sources SET base_url = :url, updated_at = now() WHERE source_code = :code"),
                     {"url": url, "code": code},
                 )
         print(f"updated {len(todo)} rows")

@@ -76,9 +76,7 @@ class TestBuildScheduler:
         # Changing RemoteOK's interval must never affect Indeed's, or
         # vice versa - they're separate settings fields for exactly this
         # reason.
-        scheduler = build_scheduler(
-            SchedulerSettings(scrape_interval_hours=6, indeed_scrape_interval_hours=24)
-        )
+        scheduler = build_scheduler(SchedulerSettings(scrape_interval_hours=6, indeed_scrape_interval_hours=24))
         assert _job_by_id(scheduler, REMOTEOK_JOB_ID).trigger.interval == timedelta(hours=6)
         assert _job_by_id(scheduler, INDEED_JOB_ID).trigger.interval == timedelta(hours=24)
 

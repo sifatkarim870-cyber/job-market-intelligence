@@ -1,4 +1,5 @@
 """Configuration for the Vrabotuvanje (North Macedonia) scraper."""
+
 from pydantic_settings import BaseSettings
 
 

@@ -119,10 +119,7 @@ LISTING_BLOCK = {
 
 def detail_html(posting: dict | None = None) -> str:
     body = POSTING if posting is None else posting
-    return (
-        f'<html><head><script type="application/ld+json">{json.dumps(body)}</script>'
-        "</head><body></body></html>"
-    )
+    return f'<html><head><script type="application/ld+json">{json.dumps(body)}</script></head><body></body></html>'
 
 
 # ====================================================================== links
@@ -180,9 +177,7 @@ class TestStructuredDataIsOnTheDetailPageOnly:
     """The trap that made an early triage call this board unstructured."""
 
     def test_the_listing_block_yields_nothing(self) -> None:
-        html = (
-            f'<html><script type="application/ld+json">{json.dumps(LISTING_BLOCK)}</script></html>'
-        )
+        html = f'<html><script type="application/ld+json">{json.dumps(LISTING_BLOCK)}</script></html>'
         assert extract_jsonld(html) == {}
 
     def test_the_detail_block_yields_the_posting(self) -> None:
@@ -193,9 +188,7 @@ class TestStructuredDataIsOnTheDetailPageOnly:
 
 
 class TestDates:
-    @pytest.mark.parametrize(
-        "raw", ["2026-10-16T12:56:18", "2026-10-16", "2026-10-16T12:56:18+00:00"]
-    )
+    @pytest.mark.parametrize("raw", ["2026-10-16T12:56:18", "2026-10-16", "2026-10-16T12:56:18+00:00"])
     def test_shapes_including_the_board_s_tz_less_form(self, raw: str) -> None:
         """This board sends NO timezone on datePosted."""
         assert _parse_date(raw) == date(2026, 10, 16)

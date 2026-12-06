@@ -38,12 +38,8 @@ class RawUSAJobsJob(BaseModel):
     latitude: float | None = Field(default=None)
     longitude: float | None = Field(default=None)
 
-    description: str | None = Field(
-        default=None, description="Job description HTML from the page's JSON-LD."
-    )
-    qualification_summary: str | None = Field(
-        default=None, description="Qualification summary text from the API."
-    )
+    description: str | None = Field(default=None, description="Job description HTML from the page's JSON-LD.")
+    qualification_summary: str | None = Field(default=None, description="Qualification summary text from the API.")
     education_requirements: str | None = Field(default=None)
     job_category: str | None = Field(default=None, description="e.g. 'General Engineering'.")
     job_grade: str | None = Field(default=None, description="Pay grade, e.g. 'GS'.")
@@ -60,9 +56,7 @@ class RawUSAJobsJob(BaseModel):
 
     url: str | None = Field(default=None, description="PositionURI.")
     apply_url: str | None = Field(default=None)
-    search_keyword: str | None = Field(
-        default=None, description="Keyword that surfaced this posting; provenance only."
-    )
+    search_keyword: str | None = Field(default=None, description="Keyword that surfaced this posting; provenance only.")
     raw: dict[str, Any] = Field(default_factory=dict, description="Unmodified payload.")
 
     def posted_datetime(self) -> datetime | None:

@@ -63,8 +63,7 @@ class VagasComBrClient:
             )
         except TransientHTTPError as exc:
             raise VagasComBrFetchError(
-                f"Vagas.com.br unreachable after "
-                f"{self._settings.max_retry_attempts} attempts: {exc}"
+                f"Vagas.com.br unreachable after {self._settings.max_retry_attempts} attempts: {exc}"
             ) from exc
         except PermanentHTTPError as exc:
             raise VagasComBrFetchError(f"Vagas.com.br refused {url}: {exc}") from exc

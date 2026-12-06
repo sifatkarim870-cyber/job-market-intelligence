@@ -15,9 +15,7 @@ class RawJobicyJob(BaseModel):
     jobTitle: str = Field(..., description="Job title.")
     companyName: str | None = Field(default=None, description="Employer name.")
     companyLogo: str | None = Field(default=None, description="Employer logo URL.")
-    jobGeo: str | None = Field(
-        default=None, description="Normalised region, e.g. 'USA' or 'Europe'."
-    )
+    jobGeo: str | None = Field(default=None, description="Normalised region, e.g. 'USA' or 'Europe'.")
     jobIndustry: list[str] = Field(default_factory=list, description="Industry tags.")
     jobType: list[str] = Field(default_factory=list, description="e.g. ['Full-Time'].")
     jobLevel: str | None = Field(default=None, description="Seniority label.")
@@ -26,9 +24,7 @@ class RawJobicyJob(BaseModel):
     pubDate: str | None = Field(default=None, description="ISO-8601 publication time.")
     url: str | None = Field(default=None, description="Apply URL.")
 
-    raw_payload: dict[str, Any] = Field(
-        default_factory=dict, description="Verbatim original record, for audit."
-    )
+    raw_payload: dict[str, Any] = Field(default_factory=dict, description="Verbatim original record, for audit.")
 
     @field_validator("id", mode="before")
     @classmethod

@@ -35,8 +35,7 @@ from pydantic_settings import BaseSettings, SettingsConfigDict
 #: ``requests`` call, so unlike Job.am's curl_cffi case there is no
 #: TLS-fingerprint contract to keep in sync with a header override.
 _DEFAULT_USER_AGENT = (
-    "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 "
-    "(KHTML, like Gecko) Chrome/124.0.0.0 Safari/537.36"
+    "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/124.0.0.0 Safari/537.36"
 )
 
 

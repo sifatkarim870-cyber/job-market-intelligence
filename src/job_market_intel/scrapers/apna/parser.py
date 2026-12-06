@@ -104,9 +104,7 @@ def _money(value: Any) -> float | None:
     # heuristic: a lone comma with no dot and a non-3-digit tail is a decimal
     # point. Repeated dots can only be thousands separators.
     if "," in text:
-        lone_comma_decimal = (
-            "." not in text and text.count(",") == 1 and len(text.rsplit(",", 1)[1]) != 3
-        )
+        lone_comma_decimal = "." not in text and text.count(",") == 1 and len(text.rsplit(",", 1)[1]) != 3
         text = text.replace(",", "." if lone_comma_decimal else "")
     elif text.count(".") > 1:
         text = text.replace(".", "")
@@ -287,9 +285,7 @@ class ApnaParser:
 
         declared = identifier.get("value")
         if declared is not None and str(declared) != str(job_id):
-            logger.warning(
-                "apna id mismatch: URL says {} but JSON-LD identifier says {}", job_id, declared
-            )
+            logger.warning("apna id mismatch: URL says {} but JSON-LD identifier says {}", job_id, declared)
 
         logo = org.get("logo")
         if isinstance(logo, dict):
@@ -362,7 +358,5 @@ class ApnaParser:
             except ApnaParseError as exc:
                 issues.append(str(exc))
         if issues:
-            logger.warning(
-                "dropped {} of {} Apna records that failed to parse", len(issues), len(records)
-            )
+            logger.warning("dropped {} of {} Apna records that failed to parse", len(issues), len(records))
         return parsed, issues

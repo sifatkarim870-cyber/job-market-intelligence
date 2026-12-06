@@ -153,13 +153,10 @@ class TimesjobsClient:
             )
         except TransientHTTPError as exc:
             raise TimesjobsFetchError(
-                f"Could not reach TimesJobs ({what}) after "
-                f"{settings.max_retry_attempts} attempts: {exc}"
+                f"Could not reach TimesJobs ({what}) after {settings.max_retry_attempts} attempts: {exc}"
             ) from exc
         except PermanentHTTPError as exc:
-            raise TimesjobsFetchError(
-                f"TimesJobs request failed permanently ({what}): {exc}"
-            ) from exc
+            raise TimesjobsFetchError(f"TimesJobs request failed permanently ({what}): {exc}") from exc
 
     # -- discovery -------------------------------------------------------
     def _post_listing_page(self, page: int) -> dict:
@@ -176,20 +173,15 @@ class TimesjobsClient:
             "functionAreaId": "",
             "jobFunction": "",
         }
-        response = self._request(
-            "POST", self._settings.list_url, body=body, what=f"listing page {page}"
-        )
+        response = self._request("POST", self._settings.list_url, body=body, what=f"listing page {page}")
         try:
             payload = response.json()
         except ValueError as exc:
             raise TimesjobsFetchError(
-                f"TimesJobs listing page {page} returned non-JSON (payload "
-                f"shape change or block?): {exc}"
+                f"TimesJobs listing page {page} returned non-JSON (payload shape change or block?): {exc}"
             ) from exc
         if not isinstance(payload, dict):
-            raise TimesjobsFetchError(
-                f"TimesJobs listing page {page} returned a non-object JSON payload."
-            )
+            raise TimesjobsFetchError(f"TimesJobs listing page {page} returned a non-object JSON payload.")
         return payload
 
     def _select_rows(self) -> list[dict]:
@@ -225,8 +217,7 @@ class TimesjobsClient:
 
         selected = selected[:limit]
         logger.info(
-            "TimesJobs discovery selected {} unique listing rows (window {}, "
-            "listing pages {}-{} read).",
+            "TimesJobs discovery selected {} unique listing rows (window {}, listing pages {}-{} read).",
             len(selected),
             limit,
             first_page,

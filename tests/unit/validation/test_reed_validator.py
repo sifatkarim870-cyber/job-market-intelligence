@@ -36,9 +36,7 @@ class TestHealthyBatch:
         raw_jobs = [{"search": _search(i), "details": None} for i in range(25)]
         parsed_jobs = [_parsed(i) for i in range(25)]
 
-        report = ReedBatchValidator(settings=ReedValidationSettings()).validate(
-            raw_jobs, parsed_jobs
-        )
+        report = ReedBatchValidator(settings=ReedValidationSettings()).validate(raw_jobs, parsed_jobs)
 
         assert report.passed is True
         assert report.issues == []
@@ -58,9 +56,7 @@ class TestVolumeSanity:
 
 class TestMissingFieldChecks:
     def test_missing_employment_type_fields_are_reported(self) -> None:
-        parsed_jobs = [
-            _parsed(i, fullTime=None, partTime=None, contractType=None) for i in range(10)
-        ]
+        parsed_jobs = [_parsed(i, fullTime=None, partTime=None, contractType=None) for i in range(10)]
         raw_jobs = [{"search": _search(i), "details": None} for i in range(10)]
 
         report = ReedBatchValidator(settings=_LENIENT_SETTINGS).validate(raw_jobs, parsed_jobs)

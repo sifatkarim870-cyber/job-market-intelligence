@@ -30,8 +30,7 @@ class GreenhouseParser:
             return RawGreenhouseJob.model_validate(record)
         except Exception as exc:  # noqa: BLE001 - pydantic raises several types
             raise GreenhouseParseError(
-                f"Could not parse Greenhouse posting "
-                f"(id={record.get('id')!r}, title={record.get('title')!r}): {exc}"
+                f"Could not parse Greenhouse posting (id={record.get('id')!r}, title={record.get('title')!r}): {exc}"
             ) from exc
 
     def parse_jobs(self, records: list[dict]) -> tuple[list[RawGreenhouseJob], list[str]]:

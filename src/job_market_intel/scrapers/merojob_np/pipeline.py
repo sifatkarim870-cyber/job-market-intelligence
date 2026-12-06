@@ -2,15 +2,13 @@
 
 from __future__ import annotations
 
-from typing import Any
-
 from loguru import logger
 from pydantic import BaseModel, Field
 from sqlalchemy import text
 
-from job_market_intel.cleaning.common import CleanedJob
 from job_market_intel.db.job_repository import JobRepository
 from job_market_intel.db.session import get_session
+
 from .client import MerojobClient
 from .config import MerojobSettings
 from .parser import MerojobParser
@@ -116,9 +114,7 @@ class MerojobPipeline:
 
             session.commit()
 
-            session_id = self.repository.create_scraping_session(
-                session, source_id=source_id, trigger_type="scheduled"
-            )
+            session_id = self.repository.create_scraping_session(session, source_id=source_id, trigger_type="scheduled")
             result.session_id = session_id
 
             counts = self.repository.save_cleaned_jobs(

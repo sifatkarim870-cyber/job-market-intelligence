@@ -39,8 +39,7 @@ def main() -> int:
         "--dry-run",
         action="store_true",
         help=(
-            "Find and report duplicate matches without writing any "
-            "is_duplicate_of updates or audit.change_log rows."
+            "Find and report duplicate matches without writing any is_duplicate_of updates or audit.change_log rows."
         ),
     )
     args = parser.parse_args()

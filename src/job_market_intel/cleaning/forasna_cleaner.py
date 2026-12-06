@@ -137,7 +137,6 @@ class ForasnaCleaner:
             )
         if raw_jobs and not cleaned:
             logger.error(
-                "every forasna posting failed cleaning -- the scraper will report "
-                "success while persisting nothing"
+                "every forasna posting failed cleaning -- the scraper will report success while persisting nothing"
             )
         return cleaned

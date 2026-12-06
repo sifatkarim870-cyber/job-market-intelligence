@@ -113,9 +113,7 @@ def _raw(listing: dict | None = None, detail: dict | None = DETAIL) -> dict:
 
 class TestModels:
     def test_from_payload_merges_listing_and_detail(self) -> None:
-        job = RawZangiaJob.from_payload(
-            LISTING, DETAIL, original_url="https://zangia.mn/job/4yr4tnp5cm"
-        )
+        job = RawZangiaJob.from_payload(LISTING, DETAIL, original_url="https://zangia.mn/job/4yr4tnp5cm")
         assert job.source_job_id == "4yr4tnp5cm"
         assert job.job_title == "Нярав"
         assert job.company_name == "Ариранг Фүүдс ХХК"
@@ -137,9 +135,7 @@ class TestModels:
         assert job.original_url == "https://zangia.mn/job/4yr4tnp5cm"
 
     def test_from_payload_listing_only_falls_back(self) -> None:
-        job = RawZangiaJob.from_payload(
-            LISTING, None, original_url="https://zangia.mn/job/4yr4tnp5cm"
-        )
+        job = RawZangiaJob.from_payload(LISTING, None, original_url="https://zangia.mn/job/4yr4tnp5cm")
         assert job.source_job_id == "4yr4tnp5cm"
         assert job.job_title == LISTING["title"]
         assert job.company_name == LISTING["company"]["name"]

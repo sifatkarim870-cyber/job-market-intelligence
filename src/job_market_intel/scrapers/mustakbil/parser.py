@@ -203,11 +203,7 @@ def _extract_experience(ld: dict) -> tuple[int | None, str | None]:
             months = int(months) if months is not None else None
         except (TypeError, ValueError):
             months = None
-        text = ", ".join(
-            f"{k}: {v}"
-            for k, v in node.items()
-            if not k.startswith("@") and k != "monthsOfExperience"
-        )
+        text = ", ".join(f"{k}: {v}" for k, v in node.items() if not k.startswith("@") and k != "monthsOfExperience")
         return months, (text or None)
     if isinstance(node, list):
         return None, json.dumps(node, ensure_ascii=False)

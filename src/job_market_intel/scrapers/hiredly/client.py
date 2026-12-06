@@ -220,8 +220,7 @@ class HiredlyClient:
                         )
                         if attempt < self._settings.detail_render_attempts:
                             time.sleep(
-                                self._settings.retry_backoff_seconds
-                                + self._settings.inter_request_delay_seconds
+                                self._settings.retry_backoff_seconds + self._settings.inter_request_delay_seconds
                             )
                             continue
                 if last is not None:

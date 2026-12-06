@@ -71,8 +71,7 @@ def _latest_records() -> pathlib.Path:
     )
     if not candidates:
         raise SystemExit(
-            f"no records.csv under {EVAL_ROOT}; run scripts/eval_translation.py "
-            "or pass --records / --all-translated"
+            f"no records.csv under {EVAL_ROOT}; run scripts/eval_translation.py or pass --records / --all-translated"
         )
     return candidates[0]
 
@@ -109,10 +108,7 @@ def _map_ids_to_keys(session, job_ids: list[int]) -> list[tuple[str, str]]:
         "   AND j.source_job_id IS NOT NULL"
     ).bindparams(bindparam("ids", expanding=True))
     return list(
-        dict.fromkeys(
-            (row.source_code, row.source_job_id)
-            for row in session.execute(statement, {"ids": job_ids})
-        )
+        dict.fromkeys((row.source_code, row.source_job_id) for row in session.execute(statement, {"ids": job_ids}))
     )
 
 
@@ -177,33 +173,31 @@ def _summarize(keys: list[tuple[str, str]], source: str) -> None:
 def main(argv: list[str] | None = None) -> int:
     configure_logging()
     ap = argparse.ArgumentParser(description=__doc__)
-    ap.add_argument("--records", type=pathlib.Path, default=None,
-                    help="records.csv from eval_translation.py (default: latest run)")
-    ap.add_argument("--all-translated", action="store_true",
-                    help="select every key that already has an English description")
-    ap.add_argument("--languages", default=None,
-                    help="comma-separated language filter (e.g. fa,zh)")
-    ap.add_argument("--exclude-languages", default=None,
-                    help="comma-separated languages to omit (e.g. en)")
+    ap.add_argument(
+        "--records",
+        type=pathlib.Path,
+        default=None,
+        help="records.csv from eval_translation.py (default: latest run)",
+    )
+    ap.add_argument(
+        "--all-translated",
+        action="store_true",
+        help="select every key that already has an English description",
+    )
+    ap.add_argument("--languages", default=None, help="comma-separated language filter (e.g. fa,zh)")
+    ap.add_argument("--exclude-languages", default=None, help="comma-separated languages to omit (e.g. en)")
     ap.add_argument("--out", type=pathlib.Path, default=DEFAULT_OUT)
-    ap.add_argument("--repo", default=OVERLAY_REPO_ID,
-                    help=f"overlay dataset repo (default: {OVERLAY_REPO_ID})")
-    ap.add_argument("--upload", action="store_true",
-                    help="upload to <repo>/" + RETRANSLATE_FILE + " (default: dry run)")
-    ap.add_argument("--limit", type=int, default=0,
-                    help="cap the number of keys written (0 = no cap)")
+    ap.add_argument("--repo", default=OVERLAY_REPO_ID, help=f"overlay dataset repo (default: {OVERLAY_REPO_ID})")
+    ap.add_argument(
+        "--upload",
+        action="store_true",
+        help="upload to <repo>/" + RETRANSLATE_FILE + " (default: dry run)",
+    )
+    ap.add_argument("--limit", type=int, default=0, help="cap the number of keys written (0 = no cap)")
     args = ap.parse_args(argv)
 
-    languages = (
-        {c.strip() for c in args.languages.split(",") if c.strip()}
-        if args.languages
-        else None
-    )
-    excluded = (
-        {c.strip() for c in args.exclude_languages.split(",") if c.strip()}
-        if args.exclude_languages
-        else set()
-    )
+    languages = {c.strip() for c in args.languages.split(",") if c.strip()} if args.languages else None
+    excluded = {c.strip() for c in args.exclude_languages.split(",") if c.strip()} if args.exclude_languages else set()
 
     if args.all_translated:
         source = "all translated keys (full backfill)"
@@ -230,8 +224,7 @@ def main(argv: list[str] | None = None) -> int:
     _write_parquet(args.out, keys)
 
     if not args.upload:
-        print(f"\n--dry run (default): not uploaded. Re-run with --upload to publish to "
-              f"{args.repo}/{RETRANSLATE_FILE}")
+        print(f"\n--dry run (default): not uploaded. Re-run with --upload to publish to {args.repo}/{RETRANSLATE_FILE}")
         return 0
 
     token = resolve_token(CorpusSettings())

@@ -46,9 +46,7 @@ def _remoteok_style_job(
         "salary_min": 140000,
         "salary_max": 180000,
         "salary_disclosed": True,
-        "description_clean": (
-            "We are looking for a Lead Python Engineer to build scalable data pipelines."
-        ),
+        "description_clean": ("We are looking for a Lead Python Engineer to build scalable data pipelines."),
         "word_count": 13,
         "apply_url": "https://acme.test/apply",
         "original_url": f"https://remoteok.com/remote-jobs/{source_job_id}",
@@ -74,10 +72,7 @@ class TestJobRepositoryIntegration:
         # Verify insertion across core.jobs, core.companies, core.job_descriptions,
         # salary.job_salaries
         job_row = db_session.execute(
-            text(
-                "SELECT job_id, job_title, content_hash FROM core.jobs "
-                "WHERE source_job_id = '990001'"
-            )
+            text("SELECT job_id, job_title, content_hash FROM core.jobs WHERE source_job_id = '990001'")
         ).first()
         assert job_row is not None
         assert job_row.job_title == "Lead Python Engineer"
@@ -112,8 +107,7 @@ class TestJobRepositoryIntegration:
         # salary.salary_history at all.
         history_rows = db_session.execute(
             text(
-                "SELECT salary_min, salary_max FROM salary.salary_history "
-                "WHERE job_id = :job_id ORDER BY observed_at"
+                "SELECT salary_min, salary_max FROM salary.salary_history WHERE job_id = :job_id ORDER BY observed_at"
             ),
             {"job_id": job_row.job_id},
         ).all()
@@ -125,15 +119,11 @@ class TestJobRepositoryIntegration:
         session_id = repo.create_scraping_session(db_session, source_id)
 
         job = _remoteok_style_job(make_cleaned_job, source_job_id="990002")
-        status_1 = repo.save_cleaned_job(
-            db_session, job, source_id=source_id, session_id=session_id
-        )
+        status_1 = repo.save_cleaned_job(db_session, job, source_id=source_id, session_id=session_id)
         assert status_1 == "inserted"
 
         # Save identical job again
-        status_2 = repo.save_cleaned_job(
-            db_session, job, source_id=source_id, session_id=session_id
-        )
+        status_2 = repo.save_cleaned_job(db_session, job, source_id=source_id, session_id=session_id)
         assert status_2 == "unchanged"
 
     def test_save_cleaned_job_detects_updated_record(self, db_session, make_cleaned_job):
@@ -141,22 +131,14 @@ class TestJobRepositoryIntegration:
         source_id = repo.get_source_id_by_code(db_session, "remoteok")
         session_id = repo.create_scraping_session(db_session, source_id)
 
-        job_initial = _remoteok_style_job(
-            make_cleaned_job, source_job_id="990003", title="Python Engineer"
-        )
-        status_1 = repo.save_cleaned_job(
-            db_session, job_initial, source_id=source_id, session_id=session_id
-        )
+        job_initial = _remoteok_style_job(make_cleaned_job, source_job_id="990003", title="Python Engineer")
+        status_1 = repo.save_cleaned_job(db_session, job_initial, source_id=source_id, session_id=session_id)
         assert status_1 == "inserted"
 
         # Update job with new title & salary
-        job_updated = _remoteok_style_job(
-            make_cleaned_job, source_job_id="990003", title="Senior Python Engineer"
-        )
+        job_updated = _remoteok_style_job(make_cleaned_job, source_job_id="990003", title="Senior Python Engineer")
         job_updated.salary_min = 160000
-        status_2 = repo.save_cleaned_job(
-            db_session, job_updated, source_id=source_id, session_id=session_id
-        )
+        status_2 = repo.save_cleaned_job(db_session, job_updated, source_id=source_id, session_id=session_id)
         assert status_2 == "updated"
 
         # Verify updated values in core.jobs & salary.job_salaries
@@ -176,8 +158,7 @@ class TestJobRepositoryIntegration:
         # salary.salary_history rather than only overwriting job_salaries.
         history_rows = db_session.execute(
             text(
-                "SELECT salary_min, salary_max FROM salary.salary_history "
-                "WHERE job_id = :job_id ORDER BY observed_at"
+                "SELECT salary_min, salary_max FROM salary.salary_history WHERE job_id = :job_id ORDER BY observed_at"
             ),
             {"job_id": job_row.job_id},
         ).all()
@@ -185,9 +166,7 @@ class TestJobRepositoryIntegration:
         assert int(history_rows[0].salary_min) == 140000  # Day 1 row, from insert
         assert int(history_rows[1].salary_min) == 160000  # appended on this update
 
-    def test_save_cleaned_job_disclosure_toggle_does_not_append_history(
-        self, db_session, make_cleaned_job
-    ) -> None:
+    def test_save_cleaned_job_disclosure_toggle_does_not_append_history(self, db_session, make_cleaned_job) -> None:
         """A re-scrape where salary flips from disclosed -> undisclosed (or
         vice versa) is not a "the salary changed" event in the sense
         salary.salary_history exists to capture -- confirmed against the
@@ -198,12 +177,8 @@ class TestJobRepositoryIntegration:
         source_id = repo.get_source_id_by_code(db_session, "remoteok")
         session_id = repo.create_scraping_session(db_session, source_id)
 
-        job_initial = _remoteok_style_job(
-            make_cleaned_job, source_job_id="990004", title="Data Analyst"
-        )
-        status_1 = repo.save_cleaned_job(
-            db_session, job_initial, source_id=source_id, session_id=session_id
-        )
+        job_initial = _remoteok_style_job(make_cleaned_job, source_job_id="990004", title="Data Analyst")
+        status_1 = repo.save_cleaned_job(db_session, job_initial, source_id=source_id, session_id=session_id)
         assert status_1 == "inserted"
 
         job_updated = _remoteok_style_job(
@@ -214,19 +189,12 @@ class TestJobRepositoryIntegration:
             salary_max=None,
             salary_disclosed=False,
         )
-        status_2 = repo.save_cleaned_job(
-            db_session, job_updated, source_id=source_id, session_id=session_id
-        )
+        status_2 = repo.save_cleaned_job(db_session, job_updated, source_id=source_id, session_id=session_id)
         assert status_2 == "updated"
 
-        job_row = db_session.execute(
-            text("SELECT job_id FROM core.jobs WHERE source_job_id = '990004'")
-        ).first()
+        job_row = db_session.execute(text("SELECT job_id FROM core.jobs WHERE source_job_id = '990004'")).first()
         salary_row = db_session.execute(
-            text(
-                "SELECT salary_min, salary_max, salary_disclosed "
-                "FROM salary.job_salaries WHERE job_id = :job_id"
-            ),
+            text("SELECT salary_min, salary_max, salary_disclosed FROM salary.job_salaries WHERE job_id = :job_id"),
             {"job_id": job_row.job_id},
         ).first()
         assert salary_row.salary_min is None
@@ -295,9 +263,7 @@ class TestGeographicResolutionIntegration:
         source_id = repo.get_source_id_by_code(db_session, "remoteok")
         session_id = repo.create_scraping_session(db_session, source_id)
 
-        job = _remoteok_style_job(
-            make_cleaned_job, source_job_id="990102", location_cleaned="Remote - Austin"
-        )
+        job = _remoteok_style_job(make_cleaned_job, source_job_id="990102", location_cleaned="Remote - Austin")
         repo.save_cleaned_job(db_session, job, source_id=source_id, session_id=session_id)
 
         row = db_session.execute(
@@ -319,9 +285,7 @@ class TestGeographicResolutionIntegration:
         source_id = repo.get_source_id_by_code(db_session, "remoteok")
         session_id = repo.create_scraping_session(db_session, source_id)
 
-        job = _remoteok_style_job(
-            make_cleaned_job, source_job_id="990103", location_cleaned="Worldwide"
-        )
+        job = _remoteok_style_job(make_cleaned_job, source_job_id="990103", location_cleaned="Worldwide")
         repo.save_cleaned_job(db_session, job, source_id=source_id, session_id=session_id)
 
         row = db_session.execute(
@@ -339,16 +303,12 @@ class TestGeographicResolutionIntegration:
         assert row.is_global_remote is True
         assert row.city_id is None and row.region_id is None and row.country_id is None
 
-    def test_unmatched_text_falls_back_to_global_but_stays_distinguishable(
-        self, db_session, make_cleaned_job
-    ) -> None:
+    def test_unmatched_text_falls_back_to_global_but_stays_distinguishable(self, db_session, make_cleaned_job) -> None:
         repo = JobRepository()
         source_id = repo.get_source_id_by_code(db_session, "remoteok")
         session_id = repo.create_scraping_session(db_session, source_id)
 
-        job = _remoteok_style_job(
-            make_cleaned_job, source_job_id="990104", location_cleaned="Narnia"
-        )
+        job = _remoteok_style_job(make_cleaned_job, source_job_id="990104", location_cleaned="Narnia")
         repo.save_cleaned_job(db_session, job, source_id=source_id, session_id=session_id)
 
         row = db_session.execute(
@@ -400,19 +360,13 @@ class TestGeographicResolutionIntegration:
         assert row is not None
         assert row.city_name == "Berlin"
 
-    def test_repeated_raw_string_reuses_cached_alias_and_location(
-        self, db_session, make_cleaned_job
-    ) -> None:
+    def test_repeated_raw_string_reuses_cached_alias_and_location(self, db_session, make_cleaned_job) -> None:
         repo = JobRepository()
         source_id = repo.get_source_id_by_code(db_session, "remoteok")
         session_id = repo.create_scraping_session(db_session, source_id)
 
-        job_a = _remoteok_style_job(
-            make_cleaned_job, source_job_id="990106", location_cleaned="Remote - Seattle"
-        )
-        job_b = _remoteok_style_job(
-            make_cleaned_job, source_job_id="990107", location_cleaned="Remote - Seattle"
-        )
+        job_a = _remoteok_style_job(make_cleaned_job, source_job_id="990106", location_cleaned="Remote - Seattle")
+        job_b = _remoteok_style_job(make_cleaned_job, source_job_id="990107", location_cleaned="Remote - Seattle")
         repo.save_cleaned_job(db_session, job_a, source_id=source_id, session_id=session_id)
         repo.save_cleaned_job(db_session, job_b, source_id=source_id, session_id=session_id)
 
@@ -429,17 +383,12 @@ class TestGeographicResolutionIntegration:
         assert len(alias_rows) == 1
 
         location_ids = db_session.execute(
-            text(
-                "SELECT DISTINCT location_id FROM core.jobs "
-                "WHERE source_job_id IN ('990106', '990107')"
-            )
+            text("SELECT DISTINCT location_id FROM core.jobs WHERE source_job_id IN ('990106', '990107')")
         ).all()
         # Both jobs point at the SAME ref.locations row.
         assert len(location_ids) == 1
 
-    def test_unmatched_locations_collapse_onto_one_reusable_row(
-        self, db_session, make_cleaned_job
-    ) -> None:
+    def test_unmatched_locations_collapse_onto_one_reusable_row(self, db_session, make_cleaned_job) -> None:
         """Regression guard for the NULL-vs-NULL dedup fix in
         get_or_create_location (IS NOT DISTINCT FROM, not "="): two
         DIFFERENT raw strings that both fall back to unmatched-global
@@ -451,20 +400,13 @@ class TestGeographicResolutionIntegration:
         source_id = repo.get_source_id_by_code(db_session, "remoteok")
         session_id = repo.create_scraping_session(db_session, source_id)
 
-        job_a = _remoteok_style_job(
-            make_cleaned_job, source_job_id="990108", location_cleaned="Narnia"
-        )
-        job_b = _remoteok_style_job(
-            make_cleaned_job, source_job_id="990109", location_cleaned="Atlantis"
-        )
+        job_a = _remoteok_style_job(make_cleaned_job, source_job_id="990108", location_cleaned="Narnia")
+        job_b = _remoteok_style_job(make_cleaned_job, source_job_id="990109", location_cleaned="Atlantis")
         repo.save_cleaned_job(db_session, job_a, source_id=source_id, session_id=session_id)
         repo.save_cleaned_job(db_session, job_b, source_id=source_id, session_id=session_id)
 
         location_ids = db_session.execute(
-            text(
-                "SELECT DISTINCT location_id FROM core.jobs "
-                "WHERE source_job_id IN ('990108', '990109')"
-            )
+            text("SELECT DISTINCT location_id FROM core.jobs WHERE source_job_id IN ('990108', '990109')")
         ).all()
         assert len(location_ids) == 1
 
@@ -487,9 +429,7 @@ class TestRemoteOKPipelineIntegration:
 
         from job_market_intel.validation import RemoteOKValidationSettings
 
-        pipeline = RemoteOKPipeline(
-            validation_settings=RemoteOKValidationSettings(min_expected_jobs=1)
-        )
+        pipeline = RemoteOKPipeline(validation_settings=RemoteOKValidationSettings(min_expected_jobs=1))
         mock_raw_data = [
             {
                 "id": "880001",
@@ -505,9 +445,7 @@ class TestRemoteOKPipelineIntegration:
             }
         ]
 
-        monkeypatch.setattr(
-            pipeline.client, "fetch_raw_jobs", MagicMock(return_value=mock_raw_data)
-        )
+        monkeypatch.setattr(pipeline.client, "fetch_raw_jobs", MagicMock(return_value=mock_raw_data))
 
         result = pipeline.run(store_db=True, session_override=db_session)
 
@@ -548,9 +486,7 @@ class TestSaveCleanedJobsBatchIsolation:
     existing test.
     """
 
-    def test_one_bad_job_does_not_roll_back_the_rest_of_the_batch(
-        self, db_session, make_cleaned_job
-    ):
+    def test_one_bad_job_does_not_roll_back_the_rest_of_the_batch(self, db_session, make_cleaned_job):
         repo = JobRepository()
         source_id = repo.get_source_id_by_code(db_session, "remoteok")
         session_id = repo.create_scraping_session(db_session, source_id)
@@ -596,10 +532,7 @@ class TestSaveCleanedJobsBatchIsolation:
         # The batch-level bookkeeping (the row this exact incident wiped
         # out entirely) must also survive the one bad job.
         session_row = db_session.execute(
-            text(
-                "SELECT status, jobs_new, jobs_failed FROM ops.scraping_sessions "
-                "WHERE session_id = :sid"
-            ),
+            text("SELECT status, jobs_new, jobs_failed FROM ops.scraping_sessions WHERE session_id = :sid"),
             {"sid": session_id},
         ).first()
         assert session_row is not None
@@ -624,8 +557,7 @@ class TestSaveCleanedJobsBatchIsolation:
         )
         finished_row = db_session.execute(
             text(
-                "SELECT status, jobs_new, jobs_failed, finished_at FROM ops.scraping_sessions "
-                "WHERE session_id = :sid"
+                "SELECT status, jobs_new, jobs_failed, finished_at FROM ops.scraping_sessions WHERE session_id = :sid"
             ),
             {"sid": session_id},
         ).first()

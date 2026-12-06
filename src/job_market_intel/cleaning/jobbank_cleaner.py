@@ -60,11 +60,7 @@ def _strip_boilerplate(body: str | None) -> str:
     """Drop the repeated navigation-ish lines, keep the posting."""
     if not body:
         return ""
-    kept = [
-        line.strip()
-        for line in body.split("\n")
-        if line.strip() and line.strip().lower() not in _BOILERPLATE
-    ]
+    kept = [line.strip() for line in body.split("\n") if line.strip() and line.strip().lower() not in _BOILERPLATE]
     return clean_html_text(html.unescape("\n".join(kept))) or ""
 
 

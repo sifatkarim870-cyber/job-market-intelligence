@@ -129,9 +129,7 @@ class TestRunWiring:
         assert result.parsed_count == 1
         assert result.cleaned_count == 1
 
-    def test_validation_failure_is_reported_not_raised(
-        self, persisted: list[dict[str, Any]]
-    ) -> None:
+    def test_validation_failure_is_reported_not_raised(self, persisted: list[dict[str, Any]]) -> None:
         # Zero records → below min_expected (100) → validation FAILED —
         # but the run still completes and persists (the shared stance).
         pipeline = _pipeline(FakeClient())

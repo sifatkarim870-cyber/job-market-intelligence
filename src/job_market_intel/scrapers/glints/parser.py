@@ -29,9 +29,7 @@ class GlintsParser:
 
         for index, raw_job in enumerate(raw_jobs):
             try:
-                validated_job = RawGlintsJob.from_page_payload(
-                    raw_job, original_url=raw_job.get("original_url", "")
-                )
+                validated_job = RawGlintsJob.from_page_payload(raw_job, original_url=raw_job.get("original_url", ""))
             except ValidationError as exc:
                 skipped_count += 1
                 job_identifier = raw_job.get("id", f"<no id, index {index}>")

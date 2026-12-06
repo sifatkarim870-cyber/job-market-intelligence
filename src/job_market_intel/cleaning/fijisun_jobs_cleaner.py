@@ -65,8 +65,7 @@ def _map_employment_type(value: str | None) -> str | None:
     if key in _EMPLOYMENT_MAP:
         return _EMPLOYMENT_MAP[key]
     logger.warning(
-        "Unrecognized Fiji Sun employment type {!r} -- left None; the real value is "
-        "preserved in raw_payload.",
+        "Unrecognized Fiji Sun employment type {!r} -- left None; the real value is preserved in raw_payload.",
         value,
     )
     return None
@@ -160,7 +159,6 @@ class FijiSunJobsCleaner:
             )
         if raw_jobs and not cleaned:
             logger.error(
-                "every Fiji Sun posting failed cleaning -- the scraper will report "
-                "success while persisting nothing"
+                "every Fiji Sun posting failed cleaning -- the scraper will report success while persisting nothing"
             )
         return cleaned

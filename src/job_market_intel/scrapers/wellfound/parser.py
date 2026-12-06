@@ -224,9 +224,7 @@ class WellfoundParser:
             industry=ld.get("industry") or None,
             locations=locations,
             location_countries=countries,
-            organization_locations=(
-                org.get("location") if isinstance(org.get("location"), list) else []
-            ),
+            organization_locations=(org.get("location") if isinstance(org.get("location"), list) else []),
             description=ld.get("description") or None,
             benefits=ld.get("jobBenefits") or None,
             direct_apply=ld.get("directApply"),

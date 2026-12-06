@@ -416,9 +416,7 @@ class TestParserSalary:
         assert (lo, hi, period) == (None, None, None)
 
     def test_an_unknown_unit_yields_none_not_a_guess(self):
-        _, _, period, _, unit = _extract_salary(
-            {"baseSalary": {"value": {"unitText": "FORTNIGHT", "minValue": 1}}}
-        )
+        _, _, period, _, unit = _extract_salary({"baseSalary": {"value": {"unitText": "FORTNIGHT", "minValue": 1}}})
         assert period is None
         assert unit == "FORTNIGHT"
 

@@ -19,9 +19,7 @@ from pathlib import Path
 from job_market_intel.scrapers.remoteok.models import RawRemoteOKJob
 from job_market_intel.scrapers.remoteok.parser import RemoteOKParser
 
-FIXTURE_PATH = (
-    Path(__file__).resolve().parents[3] / "fixtures" / "remoteok" / "sample_response.json"
-)
+FIXTURE_PATH = Path(__file__).resolve().parents[3] / "fixtures" / "remoteok" / "sample_response.json"
 
 
 class TestParseJobsBasics:
@@ -91,9 +89,7 @@ class TestParseJobsAgainstFixture:
 
     def test_fixture_produces_expected_valid_and_skipped_counts(self) -> None:
         job_records = self._load_fixture_job_records()
-        assert len(job_records) == 5, (
-            "Fixture should contain 5 job-shaped entries (after metadata removed)"
-        )
+        assert len(job_records) == 5, "Fixture should contain 5 job-shaped entries (after metadata removed)"
 
         result = RemoteOKParser().parse_jobs(job_records)
 

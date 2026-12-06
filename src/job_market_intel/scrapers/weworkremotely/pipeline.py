@@ -58,9 +58,7 @@ class WWRPipeline:
         self.settings = settings or WWRSettings()
         self.client = client or WWRClient(settings=self.settings)
         self.parser = parser or WWRParser()
-        self.validator = validator or WWRBatchValidator(
-            settings=validation_settings or WWRValidationSettings()
-        )
+        self.validator = validator or WWRBatchValidator(settings=validation_settings or WWRValidationSettings())
         if cleaner is None:
             from job_market_intel.cleaning.weworkremotely_cleaner import WWRCleaner
 
@@ -73,9 +71,7 @@ class WWRPipeline:
             repository = JobRepository()
         self.repository = repository
 
-    def run(
-        self, *, store_db: bool = True, session_override: Any | None = None
-    ) -> WWRPipelineRunResult:
+    def run(self, *, store_db: bool = True, session_override: Any | None = None) -> WWRPipelineRunResult:
         """Run the We Work Remotely pipeline end-to-end.
 
         Args:
@@ -130,9 +126,7 @@ class WWRPipeline:
         result: WWRPipelineRunResult,
     ) -> None:
         source_id = self.repository.get_source_id_by_code(session, "weworkremotely")
-        session_id = self.repository.create_scraping_session(
-            session, source_id=source_id, trigger_type="manual"
-        )
+        session_id = self.repository.create_scraping_session(session, source_id=source_id, trigger_type="manual")
         result.session_id = session_id
 
         counts = self.repository.save_cleaned_jobs(

@@ -36,9 +36,7 @@ def _page(*rows: dict) -> dict:
 @pytest.fixture
 def client(monkeypatch: pytest.MonkeyPatch) -> IrantalentClient:
     """A client whose page POSTs are stubbed (window 10, no pacing)."""
-    client = IrantalentClient(
-        settings=IrantalentSettings(max_jobs_per_run=10, fetch_delay_seconds=0)
-    )
+    client = IrantalentClient(settings=IrantalentSettings(max_jobs_per_run=10, fetch_delay_seconds=0))
     pages = {
         1: _page(*[_row(i) for i in range(1, 4)]),  # 3 rows
         2: _page(*[_row(i) for i in range(3, 6)]),  # 6 unique after dedup (3 repeats)
@@ -58,9 +56,7 @@ class TestSelectRows:
         assert len({row["id"] for row in rows}) == len(rows)
 
     def test_window_cap_stops_the_walk(self, monkeypatch: pytest.MonkeyPatch) -> None:
-        capped = IrantalentClient(
-            settings=IrantalentSettings(max_jobs_per_run=2, fetch_delay_seconds=0)
-        )
+        capped = IrantalentClient(settings=IrantalentSettings(max_jobs_per_run=2, fetch_delay_seconds=0))
         pages = {1: _page(*[_row(i) for i in range(1, 5)])}
         monkeypatch.setattr(capped, "_post_page", lambda page: pages[page])
 
@@ -70,9 +66,7 @@ class TestSelectRows:
         # Whole-cursor read: pages 1-2 have rows, page 3 is the
         # verified HTTP-200 ``data: []`` tail — a successful end, not
         # an error, as long as something was selected.
-        partial = IrantalentClient(
-            settings=IrantalentSettings(max_jobs_per_run=10, fetch_delay_seconds=0)
-        )
+        partial = IrantalentClient(settings=IrantalentSettings(max_jobs_per_run=10, fetch_delay_seconds=0))
         pages = {1: _page(_row(1)), 2: _page(), 3: _page(_row(999))}
         monkeypatch.setattr(partial, "_post_page", lambda page: pages[page])
 
@@ -85,17 +79,13 @@ class TestSelectRows:
             seen.append(page)
             return _page(_row(page)) if page < 3 else _page()
 
-        deep = IrantalentClient(
-            settings=IrantalentSettings(start_page=2, max_jobs_per_run=10, fetch_delay_seconds=0)
-        )
+        deep = IrantalentClient(settings=IrantalentSettings(start_page=2, max_jobs_per_run=10, fetch_delay_seconds=0))
         monkeypatch.setattr(deep, "_post_page", fake_post)
         deep._select_rows()
         assert seen == [2, 3]  # backfill chunk starts where configured
 
     def test_non_dict_rows_are_ignored(self, monkeypatch: pytest.MonkeyPatch) -> None:
-        messy = IrantalentClient(
-            settings=IrantalentSettings(max_jobs_per_run=10, fetch_delay_seconds=0)
-        )
+        messy = IrantalentClient(settings=IrantalentSettings(max_jobs_per_run=10, fetch_delay_seconds=0))
         monkeypatch.setattr(
             messy,
             "_post_page",
@@ -123,12 +113,8 @@ class TestJobUrl:
         assert url == "https://www.irantalent.com/en/job/customer-success/9"
 
     def test_fa_and_multi_get_the_fa_locale(self) -> None:
-        assert _dry_client()._job_url(_row(9, language="fa")) == (
-            "https://www.irantalent.com/fa/job/some-job/9"
-        )
-        assert _dry_client()._job_url(_row(9, language="multi")) == (
-            "https://www.irantalent.com/fa/job/some-job/9"
-        )
+        assert _dry_client()._job_url(_row(9, language="fa")) == ("https://www.irantalent.com/fa/job/some-job/9")
+        assert _dry_client()._job_url(_row(9, language="multi")) == ("https://www.irantalent.com/fa/job/some-job/9")
 
     def test_missing_id_or_slug_is_unusable(self) -> None:
         assert _dry_client()._job_url({"slug": "x", "language": "en"}) is None
@@ -139,9 +125,7 @@ class TestJobUrl:
 class TestFetchRawJobsContract:
     def test_happy_path_builds_records(self, monkeypatch: pytest.MonkeyPatch) -> None:
         dry = _dry_client()
-        monkeypatch.setattr(
-            dry, "_select_rows", lambda: [_row(1, slug="first"), _row(2, slug="second")]
-        )
+        monkeypatch.setattr(dry, "_select_rows", lambda: [_row(1, slug="first"), _row(2, slug="second")])
         jobs = dry.fetch_raw_jobs()
         assert jobs == [
             {"url": "https://www.irantalent.com/fa/job/first/1", "payload": _row(1, slug="first")},

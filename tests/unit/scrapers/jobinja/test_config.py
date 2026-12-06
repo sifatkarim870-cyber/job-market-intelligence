@@ -29,9 +29,7 @@ class TestDefaults:
     def test_start_page_is_the_newest_window(self) -> None:
         settings = JobinjaSettings()
         assert settings.start_page == 1
-        assert settings.listing_url_template.format(page=settings.start_page) == (
-            "https://jobinja.ir/jobs?page=1"
-        )
+        assert settings.listing_url_template.format(page=settings.start_page) == ("https://jobinja.ir/jobs?page=1")
 
     def test_start_page_must_be_positive(self) -> None:
         with pytest.raises(ValidationError):

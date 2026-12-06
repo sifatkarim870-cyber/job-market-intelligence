@@ -89,39 +89,24 @@ class TestEmploymentTypePrecedence:
     accepted gap (Fahim's own call)."""
 
     def test_contract_wins_over_full_time(self) -> None:
-        assert (
-            _map_employment_type(full_time=True, part_time=False, contract_type_raw="Contract")
-            == "contract"
-        )
+        assert _map_employment_type(full_time=True, part_time=False, contract_type_raw="Contract") == "contract"
 
     def test_temporary_wins_over_part_time(self) -> None:
-        assert (
-            _map_employment_type(full_time=False, part_time=True, contract_type_raw="Temporary")
-            == "temporary"
-        )
+        assert _map_employment_type(full_time=False, part_time=True, contract_type_raw="Temporary") == "temporary"
 
     def test_permanent_falls_back_to_full_time(self) -> None:
-        assert (
-            _map_employment_type(full_time=True, part_time=False, contract_type_raw="Permanent")
-            == "full_time"
-        )
+        assert _map_employment_type(full_time=True, part_time=False, contract_type_raw="Permanent") == "full_time"
 
     def test_permanent_falls_back_to_part_time(self) -> None:
         # The documented, accepted gap: this is really "permanent AND
         # part-time" but only "part_time" survives -- by design, not a bug.
-        assert (
-            _map_employment_type(full_time=False, part_time=True, contract_type_raw="Permanent")
-            == "part_time"
-        )
+        assert _map_employment_type(full_time=False, part_time=True, contract_type_raw="Permanent") == "part_time"
 
     def test_nothing_reported_returns_none(self) -> None:
         assert _map_employment_type(full_time=None, part_time=None, contract_type_raw=None) is None
 
     def test_unrecognized_contract_type_falls_back_to_hours(self) -> None:
-        assert (
-            _map_employment_type(full_time=True, part_time=False, contract_type_raw="Zero Hours")
-            == "full_time"
-        )
+        assert _map_employment_type(full_time=True, part_time=False, contract_type_raw="Zero Hours") == "full_time"
 
     def test_via_clean_job_end_to_end(self) -> None:
         job = _raw_job(full_time=True, part_time=False, contract_type_raw="Contract")

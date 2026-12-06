@@ -93,10 +93,7 @@ POSTING = {
 
 def detail_html(posting: dict | None = None) -> str:
     body = POSTING if posting is None else posting
-    return (
-        f'<html><head><script type="application/ld+json">{json.dumps(body)}</script>'
-        "</head><body></body></html>"
-    )
+    return f'<html><head><script type="application/ld+json">{json.dumps(body)}</script></head><body></body></html>'
 
 
 # ====================================================================== links
@@ -182,9 +179,7 @@ class TestMalformedJsonLd:
 
 
 class TestDates:
-    @pytest.mark.parametrize(
-        "raw", ["2026/10/16 10:33:33 AM", "2026/10/16", "2026/10/16T10:33:33Z"]
-    )
+    @pytest.mark.parametrize("raw", ["2026/10/16 10:33:33 AM", "2026/10/16", "2026/10/16T10:33:33Z"])
     def test_careerjunction_format(self, raw: str) -> None:
         assert _parse_date(raw) == date(2026, 10, 16)
 

@@ -263,9 +263,7 @@ class TestCleaner:
         assert cleaned.salary_min == 1785.0
 
     def test_zero_salary_is_undisclosed(self) -> None:
-        job = RawBlmisJob.from_payload(
-            {**DOMESTIC, "starting_salary": "0"}, original_url=DETAIL_URL
-        )
+        job = RawBlmisJob.from_payload({**DOMESTIC, "starting_salary": "0"}, original_url=DETAIL_URL)
         cleaned = BlmisCleaner().clean_job(job)
         assert cleaned.salary_min is None
         assert cleaned.salary_max is None
@@ -274,17 +272,13 @@ class TestCleaner:
     def test_one_ngultrum_placeholder_is_undisclosed(self) -> None:
         # Measured live: a "sales manager" post carries starting_salary
         # "1.00", the board's "not stated" placeholder.
-        job = RawBlmisJob.from_payload(
-            {**DOMESTIC, "starting_salary": "1.00"}, original_url=DETAIL_URL
-        )
+        job = RawBlmisJob.from_payload({**DOMESTIC, "starting_salary": "1.00"}, original_url=DETAIL_URL)
         cleaned = BlmisCleaner().clean_job(job)
         assert cleaned.salary_min is None
         assert cleaned.salary_disclosed is False
 
     def test_smallest_real_salary_is_kept(self) -> None:
-        job = RawBlmisJob.from_payload(
-            {**DOMESTIC, "starting_salary": "2.00"}, original_url=DETAIL_URL
-        )
+        job = RawBlmisJob.from_payload({**DOMESTIC, "starting_salary": "2.00"}, original_url=DETAIL_URL)
         cleaned = BlmisCleaner().clean_job(job)
         assert cleaned.salary_min == 2.0
         assert cleaned.salary_disclosed is True
@@ -292,17 +286,13 @@ class TestCleaner:
     def test_casual_freelance_is_left_unmapped(self) -> None:
         # A combined label names two engagement types at once, so no single
         # ref code is right; the raw value survives in raw_payload.
-        job = RawBlmisJob.from_payload(
-            {**DOMESTIC, "employment_type": "Casual/Freelance"}, original_url=DETAIL_URL
-        )
+        job = RawBlmisJob.from_payload({**DOMESTIC, "employment_type": "Casual/Freelance"}, original_url=DETAIL_URL)
         cleaned = BlmisCleaner().clean_job(job)
         assert cleaned.employment_type_code is None
         assert cleaned.raw_payload["employment_type"] == "Casual/Freelance"
 
     def test_unknown_employment_type_leaves_none(self) -> None:
-        job = RawBlmisJob.from_payload(
-            {**DOMESTIC, "employment_type": "Volunteer-ish"}, original_url=DETAIL_URL
-        )
+        job = RawBlmisJob.from_payload({**DOMESTIC, "employment_type": "Volunteer-ish"}, original_url=DETAIL_URL)
         cleaned = BlmisCleaner().clean_job(job)
         assert cleaned.employment_type_code is None
 

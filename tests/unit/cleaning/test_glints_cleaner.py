@@ -30,9 +30,7 @@ class TestDescriptionCleaning:
             "entityMap": {},
         }
         cleaned = _clean(make_raw_glints_job(description_raw=json.dumps(payload)))
-        assert cleaned.description_clean == (
-            "We are hiring a mechanic. Immediate start, Jakarta location."
-        )
+        assert cleaned.description_clean == ("We are hiring a mechanic. Immediate start, Jakarta location.")
         assert cleaned.word_count == 9
 
     def test_empty_document_is_none_not_empty_string(self, make_raw_glints_job) -> None:
@@ -122,22 +120,13 @@ class TestSalaryHandling:
 
 class TestEmploymentMapping:
     def test_full_time_maps(self, make_raw_glints_job) -> None:
-        assert (
-            _clean(make_raw_glints_job(contract_type_raw="FULL_TIME")).employment_type_code
-            == "full_time"
-        )
+        assert _clean(make_raw_glints_job(contract_type_raw="FULL_TIME")).employment_type_code == "full_time"
 
     def test_part_time_maps(self, make_raw_glints_job) -> None:
-        assert (
-            _clean(make_raw_glints_job(contract_type_raw="PART_TIME")).employment_type_code
-            == "part_time"
-        )
+        assert _clean(make_raw_glints_job(contract_type_raw="PART_TIME")).employment_type_code == "part_time"
 
     def test_internship_maps(self, make_raw_glints_job) -> None:
-        assert (
-            _clean(make_raw_glints_job(contract_type_raw="INTERNSHIP")).employment_type_code
-            == "internship"
-        )
+        assert _clean(make_raw_glints_job(contract_type_raw="INTERNSHIP")).employment_type_code == "internship"
 
     def test_unknown_type_is_none_not_a_guess(self, make_raw_glints_job) -> None:
         assert _clean(make_raw_glints_job(contract_type_raw="MYSTERY")).employment_type_code is None

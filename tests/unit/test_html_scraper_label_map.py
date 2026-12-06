@@ -127,9 +127,7 @@ def test_definition_list_shape_is_read_too() -> None:
         posted_date_regex="",
     )
 
-    job = HtmlScraperParser(config, "unit_test").parse(
-        "1", DEFINITION_HTML, url="https://example.invalid/jobs/1"
-    )
+    job = HtmlScraperParser(config, "unit_test").parse("1", DEFINITION_HTML, url="https://example.invalid/jobs/1")
 
     assert job.location == "Tartu"
     assert job.employment_type == "Full-time"
@@ -199,9 +197,7 @@ def test_a_description_label_beats_the_generic_fallback() -> None:
         posted_date_regex="",
     )
 
-    job = HtmlScraperParser(config, "unit_test").parse(
-        "1", DESCRIPTION_ROW_HTML, url="https://example.invalid/jobs/1"
-    )
+    job = HtmlScraperParser(config, "unit_test").parse("1", DESCRIPTION_ROW_HTML, url="https://example.invalid/jobs/1")
 
     assert job.description == "Príprava a pečenie pizze v peci na drevo."
     assert job.company_name == "SEPANTA, s. r. o."

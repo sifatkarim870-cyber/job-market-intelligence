@@ -131,16 +131,12 @@ def split_headcount(title: str) -> tuple[str, int | None]:
 def detail_url(base_url: str, rid: str, ac: str, jc: str, ec: str) -> str:
     """Build the ad URL from the four codes in the row's ``createAlert`` call."""
     path = (
-        "/employer/JobAdvertismentServlet"
-        f"?rid={rid}&ac={ac}&jc={jc}&ec={ec}"
-        "&pg=applicant/vacancybyfunctionalarea.jsp"
+        f"/employer/JobAdvertismentServlet?rid={rid}&ac={ac}&jc={jc}&ec={ec}&pg=applicant/vacancybyfunctionalarea.jsp"
     )
     return urljoin(base_url.rstrip("/") + "/", path.lstrip("/"))
 
 
-def parse_listing(
-    html: str, page: int = 1, base_url: str = "https://topjobs.lk"
-) -> dict[str, dict]:
+def parse_listing(html: str, page: int = 1, base_url: str = "https://topjobs.lk") -> dict[str, dict]:
     """Every posting on one listing page, keyed by job code and in page order.
 
     A row is a posting only if it carries ``createAlert(...)`` *and* a title.
@@ -224,9 +220,7 @@ def parse_detail(
     if not title:
         title, _ = split_headcount(meta.get("title") or "")
     if not title:
-        raise TopJobsLkParseError(
-            f"TopJobs job {meta.get('jc')} has no title on either the row or the ad page."
-        )
+        raise TopJobsLkParseError(f"TopJobs job {meta.get('jc')} has no title on either the row or the ad page.")
 
     company_el = soup.select_one("#employer")
     company = _text(company_el.get_text(" ", strip=True)) if company_el else ""
@@ -283,9 +277,7 @@ def parse_detail(
 class TopJobsLkParser:
     """Turns one listing row plus one ad page into a model."""
 
-    def parse_listing(
-        self, html: str, page: int = 1, base_url: str = "https://topjobs.lk"
-    ) -> dict[str, dict]:
+    def parse_listing(self, html: str, page: int = 1, base_url: str = "https://topjobs.lk") -> dict[str, dict]:
         return parse_listing(html, page=page, base_url=base_url)
 
     def parse(

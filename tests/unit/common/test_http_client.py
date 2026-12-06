@@ -85,9 +85,7 @@ class TestFetchJsonSuccess:
 
         headers = captured_kwargs.get("headers", {})
         assert headers.get("X-Custom") == "value"
-        assert headers.get("Accept") == "application/json", (
-            "Default headers must survive merging extras in"
-        )
+        assert headers.get("Accept") == "application/json", "Default headers must survive merging extras in"
 
     def test_timeout_seconds_is_passed_through(self, monkeypatch) -> None:
         captured_kwargs = {}
@@ -106,9 +104,7 @@ class TestFetchJsonTransientFailures:
         def raise_connection_error(*args: object, **kwargs: object) -> None:
             raise requests.ConnectionError("simulated connection refused")
 
-        monkeypatch.setattr(
-            "job_market_intel.common.http_client.requests.get", raise_connection_error
-        )
+        monkeypatch.setattr("job_market_intel.common.http_client.requests.get", raise_connection_error)
         try:
             fetch_json("https://example.test/api")
             pytest.fail("Expected TransientHTTPError to be raised")
@@ -175,9 +171,7 @@ class TestFetchJsonPermanentFailures:
     def test_invalid_json_on_200_raises_permanent(self, monkeypatch) -> None:
         monkeypatch.setattr(
             "job_market_intel.common.http_client.requests.get",
-            lambda *args, **kwargs: _FakeResponse(
-                200, raise_on_json=True, text="<html>not json</html>"
-            ),
+            lambda *args, **kwargs: _FakeResponse(200, raise_on_json=True, text="<html>not json</html>"),
         )
         try:
             fetch_json("https://example.test/api")
@@ -238,9 +232,7 @@ class TestFetchHtmlTransientFailures:
         def raise_connection_error(*args: object, **kwargs: object) -> None:
             raise requests.ConnectionError("simulated connection refused")
 
-        monkeypatch.setattr(
-            "job_market_intel.common.http_client.requests.get", raise_connection_error
-        )
+        monkeypatch.setattr("job_market_intel.common.http_client.requests.get", raise_connection_error)
         try:
             fetch_html("https://example.test/listing")
             pytest.fail("Expected TransientHTTPError to be raised")

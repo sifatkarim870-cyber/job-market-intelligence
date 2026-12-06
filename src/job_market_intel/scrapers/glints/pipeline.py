@@ -53,9 +53,7 @@ class GlintsPipeline:
         self.settings = settings or GlintsSettings()
         self.client = client or GlintsClient(settings=self.settings)
         self.parser = parser or GlintsParser()
-        self.validator = validator or GlintsBatchValidator(
-            settings=validation_settings or GlintsValidationSettings()
-        )
+        self.validator = validator or GlintsBatchValidator(settings=validation_settings or GlintsValidationSettings())
         if cleaner is None:
             from job_market_intel.cleaning.glints_cleaner import GlintsCleaner
 
@@ -68,9 +66,7 @@ class GlintsPipeline:
             repository = JobRepository()
         self.repository = repository
 
-    def run(
-        self, *, store_db: bool = True, session_override: Any | None = None
-    ) -> GlintsPipelineRunResult:
+    def run(self, *, store_db: bool = True, session_override: Any | None = None) -> GlintsPipelineRunResult:
         """Run the Glints pipeline end-to-end.
 
         When storing, the run first loads the source's already-stored
@@ -150,8 +146,7 @@ class GlintsPipeline:
                 return self._known_ids_in(session)
         except Exception as exc:  # noqa: BLE001 — degradation, not silence
             logger.warning(
-                "Could not load known Glints source_job_ids; proceeding "
-                "without skip-known exclusion: {}",
+                "Could not load known Glints source_job_ids; proceeding without skip-known exclusion: {}",
                 exc,
             )
             return None
@@ -168,9 +163,7 @@ class GlintsPipeline:
         result: GlintsPipelineRunResult,
     ) -> None:
         source_id = self.repository.get_source_id_by_code(session, "glints")
-        session_id = self.repository.create_scraping_session(
-            session, source_id=source_id, trigger_type="manual"
-        )
+        session_id = self.repository.create_scraping_session(session, source_id=source_id, trigger_type="manual")
         result.session_id = session_id
 
         counts = self.repository.save_cleaned_jobs(

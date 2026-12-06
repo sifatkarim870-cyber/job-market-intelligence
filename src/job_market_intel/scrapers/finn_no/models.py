@@ -1,8 +1,9 @@
 """Raw data models for FINN.no."""
+
 from __future__ import annotations
 
 from dataclasses import dataclass, field
-from typing import Any, Optional
+from typing import Any
 
 
 @dataclass
@@ -12,4 +13,4 @@ class RawFinnNoJob:
     job_id: str
     url: str
     json_ld: dict[str, Any] = field(default_factory=dict)
-    raw_html: Optional[str] = field(default=None, repr=False)
+    raw_html: str | None = field(default=None, repr=False)

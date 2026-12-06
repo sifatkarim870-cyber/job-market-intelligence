@@ -176,12 +176,8 @@ class TestListing:
 
     def test_pagination_uses_page_no_and_page_one_does_not(self):
         client = TopJobsLkClient(TopJobsLkSettings())
-        assert client.listing_url(1) == (
-            "https://topjobs.lk/applicant/vacancybyfunctionalarea.jsp?jst=OPEN"
-        )
-        assert client.listing_url(2) == (
-            "https://topjobs.lk/applicant/vacancybyfunctionalarea.jsp?jst=OPEN&pageNo=2"
-        )
+        assert client.listing_url(1) == ("https://topjobs.lk/applicant/vacancybyfunctionalarea.jsp?jst=OPEN")
+        assert client.listing_url(2) == ("https://topjobs.lk/applicant/vacancybyfunctionalarea.jsp?jst=OPEN&pageNo=2")
 
     def test_the_same_code_on_two_pages_is_one_posting(self):
         """Consecutive live pages overlap by exactly one row."""
@@ -244,9 +240,7 @@ class TestDetailMerge:
         assert job.raw["description_has_image"] is True
 
     def test_no_body_and_no_image_is_not_called_image_only(self):
-        no_image = DETAIL_IMAGE.replace(
-            '<img src="../images/ads/1573439.jpg" alt="advertisement"/>', ""
-        )
+        no_image = DETAIL_IMAGE.replace('<img src="../images/ads/1573439.jpg" alt="advertisement"/>', "")
         job = parse_detail(META, no_image)
         assert job.description is None
         assert job.description_is_image is False
@@ -404,9 +398,7 @@ class TestCleaner:
 
 class TestClosingDateGuard:
     def test_a_deadline_after_the_posting_is_kept(self):
-        assert storable_closing_date(date(2026, 11, 20), date(2026, 11, 27)) == datetime(
-            2026, 11, 27
-        )
+        assert storable_closing_date(date(2026, 11, 20), date(2026, 11, 27)) == datetime(2026, 11, 27)
 
     def test_a_deadline_before_the_posting_is_dropped(self):
         assert storable_closing_date(date(2026, 11, 20), date(2026, 11, 1)) is None
@@ -415,9 +407,7 @@ class TestClosingDateGuard:
         assert storable_closing_date(date(2026, 11, 20), None) is None
 
     def test_the_cleaner_applies_the_guard(self):
-        cleaned = TopJobsLkCleaner().clean_job(
-            _raw(posted_date=date(2026, 11, 20), closing_date=date(2026, 11, 1))
-        )
+        cleaned = TopJobsLkCleaner().clean_job(_raw(posted_date=date(2026, 11, 20), closing_date=date(2026, 11, 1)))
         assert cleaned.posting_date == datetime(2026, 11, 20)
         assert cleaned.closing_date is None
 
@@ -444,10 +434,7 @@ class TestValidator:
         assert report.duplicate_source_job_ids
 
     def test_image_only_ads_do_not_fail_the_batch(self):
-        jobs = [
-            _raw(source_job_id=f"{i:010d}", description=None, description_is_image=True)
-            for i in range(60)
-        ]
+        jobs = [_raw(source_job_id=f"{i:010d}", description=None, description_is_image=True) for i in range(60)]
         report = TopJobsLkBatchValidator().validate(jobs, jobs)
         assert report.passed, "a board of image-only ads is a property of the board"
         assert report.missing_field_rates["description"] == 1.0

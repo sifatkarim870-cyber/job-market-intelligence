@@ -65,10 +65,7 @@ POOL_LOCATION = "Graiguecullen Swiming Pool, Chaff St, Graiguecul, Carlow, Co. C
 LOGO = "https://jobseeker.jobsireland.ie/Branding/dsp/Avatar.png"
 #: The employer pasted their whole listing title into the ad title, so the
 #: detail <h3> legitimately repeats the company. Preserved rather than "fixed".
-LONG_TITLE = (
-    "Environmental Worker - Stradbally Tidy Towns - Ce Scheme - Tay Valley CLG "
-    "- CE Scheme - Tay Valley CLG "
-)
+LONG_TITLE = "Environmental Worker - Stradbally Tidy Towns - Ce Scheme - Tay Valley CLG - CE Scheme - Tay Valley CLG "
 LONG_LOCATION = "Stradbally Village , Stradbally, Waterford, X42 DT89"
 
 #: The listing fragment's shape: hidden inputs, flat, one set per card, with a
@@ -214,18 +211,13 @@ class TestListingCards:
         assert parse_listing("<div>nothing here</div>", 1) == {}
 
     def test_a_trailing_card_without_a_closing_div_is_still_captured(self):
-        html = (
-            '<input type="hidden" id="JobId" value="9" />'
-            '<input type="hidden" id="JobTitle" value="X" />'
-        )
+        html = '<input type="hidden" id="JobId" value="9" /><input type="hidden" id="JobTitle" value="X" />'
         assert "9" in parse_listing(html, 1)
 
 
 class TestListingTitleSplitting:
     def test_the_employer_comes_out_and_the_scheme_goes(self):
-        title, company = split_listing_title(
-            "Pool Attendant  - CE Scheme - Graiguecullen / Killeshin Parish Co. Ltd"
-        )
+        title, company = split_listing_title("Pool Attendant  - CE Scheme - Graiguecullen / Killeshin Parish Co. Ltd")
         assert title == "Pool Attendant"
         assert company == "Graiguecullen / Killeshin Parish Co. Ltd"
 
@@ -284,9 +276,7 @@ class TestReduceLocation:
 
     def test_the_town_is_not_the_county_when_there_is_no_co_prefix(self):
         """The bug this shape caused: the last part IS the county."""
-        assert (
-            reduce_location("Stradbally Village , Stradbally, Waterford, X42 DT89") != "Waterford"
-        )
+        assert reduce_location("Stradbally Village , Stradbally, Waterford, X42 DT89") != "Waterford"
 
     def test_a_bare_premises_name_is_not_a_location(self):
         assert reduce_location("COOLE HALL") is None
@@ -299,9 +289,7 @@ class TestReduceLocation:
         assert reduce_location(blank) is None
 
     def test_the_eircode_is_never_kept_as_a_place(self):
-        out = reduce_location(
-            "Graiguecullen Swiming Pool, Chaff St, Graiguecul, Carlow, Co. Carlow, R93 N5Y0"
-        )
+        out = reduce_location("Graiguecullen Swiming Pool, Chaff St, Graiguecul, Carlow, Co. Carlow, R93 N5Y0")
         assert "R93" not in out and "N5Y0" not in out
 
 
@@ -490,9 +478,7 @@ class TestCleaner:
         assert vacancy_employment_type(vacancy_id) == expected
 
     def test_artifact_stripping_keeps_the_prose(self):
-        assert "pool lifeguard" in strip_artifact_lines(
-            "pool lifeguard\nImage for Employer\nRef: #CES-1\ncover"
-        )
+        assert "pool lifeguard" in strip_artifact_lines("pool lifeguard\nImage for Employer\nRef: #CES-1\ncover")
         assert "Image for" not in strip_artifact_lines("a\nImage for Employer\nb")
 
 
@@ -530,9 +516,7 @@ class TestClientContract:
     def test_the_list_url_sends_no_filters(self):
         """ContractTypeId=-1 alone empties the listing; the URL must stay bare."""
         url = JobsIrelandClient(JobsIrelandSettings()).list_url(2)
-        assert url == (
-            "https://jobsireland.ie/Jobsireland.API/JobsIreland/BrowseJobs?page=2&pageSize=50"
-        )
+        assert url == ("https://jobsireland.ie/Jobsireland.API/JobsIreland/BrowseJobs?page=2&pageSize=50")
         for banned in (
             "ContractTypeId",
             "VacancyTypeId",
@@ -561,9 +545,7 @@ class TestClientContract:
         only that a raise happens left those two paths indistinguishable --
         both raise, so the mutation passed.
         """
-        client = JobsIrelandClient(
-            JobsIrelandSettings(empty_listing_retries=2, empty_listing_backoff_seconds=0)
-        )
+        client = JobsIrelandClient(JobsIrelandSettings(empty_listing_retries=2, empty_listing_backoff_seconds=0))
         client._listing_is_genuinely_empty = lambda: False
         calls = []
 
@@ -575,8 +557,7 @@ class TestClientContract:
         with pytest.raises(JobsIrelandResponseError):
             client.discover()
         assert len(calls) > 1, (
-            f"the empty listing was believed immediately after {len(calls)} "
-            "request(s); it must be retried first"
+            f"the empty listing was believed immediately after {len(calls)} request(s); it must be retried first"
         )
         client.close()
 

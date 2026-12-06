@@ -76,14 +76,11 @@ class GreenhouseClient:
             raise GreenhouseFetchError(f"Greenhouse board {slug!r} failed: {exc}") from exc
         except TransientHTTPError as exc:
             raise GreenhouseFetchError(
-                f"Greenhouse board {slug!r} unreachable after "
-                f"{self._settings.max_retry_attempts} attempts: {exc}"
+                f"Greenhouse board {slug!r} unreachable after {self._settings.max_retry_attempts} attempts: {exc}"
             ) from exc
 
         if not isinstance(payload, dict):
-            raise GreenhouseResponseError(
-                f"Board {slug!r} returned {type(payload).__name__}, expected a JSON object."
-            )
+            raise GreenhouseResponseError(f"Board {slug!r} returned {type(payload).__name__}, expected a JSON object.")
         jobs = payload.get("jobs")
         if not isinstance(jobs, list):
             raise GreenhouseResponseError(
@@ -182,8 +179,6 @@ class GreenhouseClient:
                 time.sleep(self._settings.inter_board_delay_seconds)
 
         if len(records) > budget:
-            logger.warning(
-                "fetched {} records, trimming to the {}-row budget", len(records), budget
-            )
+            logger.warning("fetched {} records, trimming to the {}-row budget", len(records), budget)
             records = records[:budget]
         return records, failures

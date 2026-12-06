@@ -68,9 +68,7 @@ class GoodworkClient:
             logger.warning("Failed to fetch GoodWork detail page {}: {}", url, exc)
             return None
 
-    def fetch_all_details(
-        self, items: list[tuple[str, str]]
-    ) -> list[RawGoodworkJob]:
+    def fetch_all_details(self, items: list[tuple[str, str]]) -> list[RawGoodworkJob]:
         """Fetch detail pages for a batch of jobs with rate limiting."""
         raw_jobs: list[RawGoodworkJob] = []
         logger.info("Fetching details for {} GoodWork postings...", len(items))

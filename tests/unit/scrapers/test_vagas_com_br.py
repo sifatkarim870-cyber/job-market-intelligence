@@ -116,10 +116,7 @@ POSTING_NO_SALARY = {
 
 def detail_html(posting: dict | None = None) -> str:
     body = POSTING_WITH_SALARY if posting is None else posting
-    return (
-        f'<html><head><script type="application/ld+json">{json.dumps(body)}</script>'
-        "</head><body></body></html>"
-    )
+    return f'<html><head><script type="application/ld+json">{json.dumps(body)}</script></head><body></body></html>'
 
 
 # ====================================================================== links
@@ -260,9 +257,7 @@ class TestSalaryLayout:
 
     def test_an_empty_unit_text_is_dropped_rather_than_guessed(self) -> None:
         """Alfred's precedent: an empty unitText was dropped, not called yearly."""
-        _, _, _, unit = _extract_salary(
-            {"baseSalary": {"currency": "ZAR", "value": {"unitText": "", "minValue": 100}}}
-        )
+        _, _, _, unit = _extract_salary({"baseSalary": {"currency": "ZAR", "value": {"unitText": "", "minValue": 100}}})
         assert unit is None
 
     def test_non_numeric_bounds_are_none_not_an_exception(self) -> None:
@@ -346,9 +341,7 @@ class TestPayPeriod:
 
 class TestParser:
     def test_a_full_posting_is_parsed(self) -> None:
-        job = VagasComBrParser().parse(
-            "2833634", detail_html(), url="https://www.vagas.com.br/vagas/v2833634/x"
-        )
+        job = VagasComBrParser().parse("2833634", detail_html(), url="https://www.vagas.com.br/vagas/v2833634/x")
         assert job.source_job_id == "2833634"
         assert job.title.startswith("Tecnico")
         assert job.company_name == "VEKTO ENGENHARIA"

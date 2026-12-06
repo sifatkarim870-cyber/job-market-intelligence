@@ -173,7 +173,5 @@ class GreenhouseCleaner:
                 skipped += 1
                 logger.warning("skipping Greenhouse posting id={}: {}", raw_job.source_job_id, exc)
         if skipped:
-            logger.warning(
-                "skipped {} of {} Greenhouse records while cleaning", skipped, len(raw_jobs)
-            )
+            logger.warning("skipped {} of {} Greenhouse records while cleaning", skipped, len(raw_jobs))
         return cleaned

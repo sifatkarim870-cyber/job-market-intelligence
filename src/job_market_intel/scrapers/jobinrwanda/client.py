@@ -61,8 +61,7 @@ class JobInRwandaClient:
             )
         except TransientHTTPError as exc:
             raise JobInRwandaFetchError(
-                f"Job in Rwanda unreachable after "
-                f"{self._settings.max_retry_attempts} attempts: {exc}"
+                f"Job in Rwanda unreachable after {self._settings.max_retry_attempts} attempts: {exc}"
             ) from exc
         except PermanentHTTPError as exc:
             raise JobInRwandaFetchError(f"Job in Rwanda refused {url}: {exc}") from exc

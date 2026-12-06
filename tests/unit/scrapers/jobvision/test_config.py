@@ -20,9 +20,7 @@ class TestDefaults:
         # Discovery: the open sitemap (robots.txt-permitted).
         assert settings.sitemap_url == "https://jobvision.ir/sitemap/jobposts.xml"
         # Detail: the unauthenticated JSON API the SSR page embeds.
-        assert settings.detail_api_url == (
-            "https://candidateapi.jobvision.ir/api/v1/JobPost/Detail"
-        )
+        assert settings.detail_api_url == ("https://candidateapi.jobvision.ir/api/v1/JobPost/Detail")
         assert settings.web_base_url == "https://jobvision.ir"
 
     def test_window_and_pacing(self) -> None:

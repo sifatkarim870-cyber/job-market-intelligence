@@ -56,16 +56,14 @@ class ArbeitnowClient:
             )
         except TransientHTTPError as exc:
             raise ArbeitnowFetchError(
-                f"Could not reach Arbeitnow after "
-                f"{self._settings.max_retry_attempts} attempts: {exc}"
+                f"Could not reach Arbeitnow after {self._settings.max_retry_attempts} attempts: {exc}"
             ) from exc
         except PermanentHTTPError as exc:
             raise ArbeitnowFetchError(f"Arbeitnow request failed permanently: {exc}") from exc
 
         if not isinstance(payload, dict):
             raise ArbeitnowResponseError(
-                f"Expected a JSON object, got {type(payload).__name__}. "
-                "The API's shape may have changed."
+                f"Expected a JSON object, got {type(payload).__name__}. The API's shape may have changed."
             )
         jobs = payload.get("data")
         if not isinstance(jobs, list):

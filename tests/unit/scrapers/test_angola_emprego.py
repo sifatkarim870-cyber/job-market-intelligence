@@ -84,10 +84,7 @@ POSTING = {
 
 def detail_html(posting: dict | None = None) -> str:
     body = POSTING if posting is None else posting
-    return (
-        f'<html><head><script type="application/ld+json">{json.dumps(body)}</script>'
-        "</head><body></body></html>"
-    )
+    return f'<html><head><script type="application/ld+json">{json.dumps(body)}</script></head><body></body></html>'
 
 
 # ====================================================================== links
@@ -111,10 +108,7 @@ class TestListingLinks:
         which normalizes both forms, so the probe and the implementation
         disagreed about what the site emits. This test pins the raw form.
         """
-        html = (
-            '<a href="https://angolaemprego.com/vagas/'
-            'grande-oportunidade-para-coordenador-industrial-4818">x</a>'
-        )
+        html = '<a href="https://angolaemprego.com/vagas/grande-oportunidade-para-coordenador-industrial-4818">x</a>'
         found = [m.group(1) for m in _JOB_LINK.finditer(html)]
         assert found == ["/vagas/grande-oportunidade-para-coordenador-industrial-4818"]
 
@@ -140,9 +134,7 @@ class TestListingLinks:
     def test_a_slug_without_a_numeric_suffix_still_matches(self) -> None:
         """Measured: some slugs end -4818 and others do not."""
         html = '<a href="/vagas/grande-oportunidade-para-head-of-geology">x</a>'
-        assert [m.group(1) for m in _JOB_LINK.finditer(html)] == [
-            "/vagas/grande-oportunidade-para-head-of-geology"
-        ]
+        assert [m.group(1) for m in _JOB_LINK.finditer(html)] == ["/vagas/grande-oportunidade-para-head-of-geology"]
 
     def test_the_bare_listing_path_is_not_a_posting(self) -> None:
         assert list(_JOB_LINK.finditer('<a href="/vagas/">Todas</a>')) == []
@@ -170,9 +162,7 @@ class TestListingLinks:
             '<a href="/vagas/grande-oportunidade-para-coordenador-industrial-4818">a</a>'
             '<a href="/vagas/grande-oportunidade-para-head-of-geology">b</a>'
         )
-        client = AngolaEmpregoClient(
-            AngolaEmpregoSettings(max_pages=2, inter_request_delay_seconds=0.0)
-        )
+        client = AngolaEmpregoClient(AngolaEmpregoSettings(max_pages=2, inter_request_delay_seconds=0.0))
         client._fetch = lambda url: body  # type: ignore[method-assign]
         found, failures = client.discover_detail_paths()
         assert failures == {}
@@ -183,9 +173,7 @@ class TestListingLinks:
 
 
 class TestDates:
-    @pytest.mark.parametrize(
-        "raw", ["2026-10-17T08:30:47+00:00", "2026-10-17T08:30:47Z", "2026-10-17"]
-    )
+    @pytest.mark.parametrize("raw", ["2026-10-17T08:30:47+00:00", "2026-10-17T08:30:47Z", "2026-10-17"])
     def test_iso_with_a_timezone_offset(self, raw: str) -> None:
         assert _parse_date(raw) == date(2026, 10, 17)
 
@@ -247,9 +235,7 @@ class TestEmploymentTypeMapping:
 
 class TestIdentifier:
     def test_the_slug_string_is_read(self) -> None:
-        assert (
-            _extract_identifier(POSTING) == "grande-oportunidade-para-coordenador-industrial-4818"
-        )
+        assert _extract_identifier(POSTING) == "grande-oportunidade-para-coordenador-industrial-4818"
 
     def test_an_int_value_would_also_be_stringified(self) -> None:
         assert _extract_identifier({"identifier": {"value": 4818}}) == "4818"

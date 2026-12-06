@@ -148,16 +148,13 @@ def main() -> int:
     from concurrent.futures import ThreadPoolExecutor
 
     with ThreadPoolExecutor(max_workers=max(1, args.workers)) as pool:
-        futures = {
-            pool.submit(persist, code, args.max_jobs, args.timeout): code for code in pending
-        }
+        futures = {pool.submit(persist, code, args.max_jobs, args.timeout): code for code in pending}
         for i, fut in enumerate(futures, start=1):
             res = fut.result()
             out_rows.append(res)
             print(
                 f"[{i}/{len(pending)}] {res['code']}: inserted={res['inserted']} "
-                f"parsed={res['parsed']} ({res['seconds']}s)"
-                + (f" ERROR {res['detail']}" if res["detail"] else ""),
+                f"parsed={res['parsed']} ({res['seconds']}s)" + (f" ERROR {res['detail']}" if res["detail"] else ""),
                 flush=True,
             )
             OUT.parent.mkdir(parents=True, exist_ok=True)

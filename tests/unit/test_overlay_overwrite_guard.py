@@ -93,11 +93,7 @@ def test_prior_is_downloaded_outside_any_bare_except() -> None:
     Regression shape: ``try: download ... except: prior_rows = 0`` turns any
     download problem into a silent overwrite. The download is expected to raise.
     """
-    fn = next(
-        node
-        for node in ast.parse(upload_overlay_source()).body
-        if isinstance(node, ast.FunctionDef)
-    )
+    fn = next(node for node in ast.parse(upload_overlay_source()).body if isinstance(node, ast.FunctionDef))
     for node in ast.walk(fn):
         if isinstance(node, ast.Try):
             body = ast.unparse(node.body)

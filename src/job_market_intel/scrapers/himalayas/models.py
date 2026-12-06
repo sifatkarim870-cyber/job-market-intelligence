@@ -24,9 +24,7 @@ class RawHimalayasJob(BaseModel):
     companySlug: str | None = Field(default=None, description="Employer slug.")
     description: str | None = Field(default=None, description="HTML description.")
     excerpt: str | None = Field(default=None, description="Plain-text summary.")
-    locationRestrictions: list[str] = Field(
-        default_factory=list, description="Allowed countries/regions."
-    )
+    locationRestrictions: list[str] = Field(default_factory=list, description="Allowed countries/regions.")
     employmentType: str | None = Field(default=None, description="e.g. 'Full-Time'.")
     seniority: list[str] = Field(default_factory=list, description="Seniority levels.")
     categories: list[str] = Field(default_factory=list, description="Job categories.")
@@ -39,9 +37,7 @@ class RawHimalayasJob(BaseModel):
     expiryDate: int | None = Field(default=None, description="Unix seconds of expiry.")
     applicationLink: str | None = Field(default=None, description="Apply URL.")
 
-    raw_payload: dict[str, Any] = Field(
-        default_factory=dict, description="Verbatim original record, for audit."
-    )
+    raw_payload: dict[str, Any] = Field(default_factory=dict, description="Verbatim original record, for audit.")
 
     @field_validator("guid", "title", mode="before")
     @classmethod

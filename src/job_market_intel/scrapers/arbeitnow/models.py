@@ -29,8 +29,7 @@ class RawArbeitnowJob(BaseModel):
         ...,
         alias="slug",
         min_length=1,
-        description="Arbeitnow's per-job slug. The only stable identifier this "
-        "API provides, so it is the natural key.",
+        description="Arbeitnow's per-job slug. The only stable identifier this API provides, so it is the natural key.",
     )
     title: str = Field(..., min_length=1)
     company_name: str = Field(default="")

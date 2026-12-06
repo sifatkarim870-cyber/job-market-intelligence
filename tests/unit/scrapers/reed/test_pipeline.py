@@ -71,9 +71,7 @@ def _build_pipeline(
         }
 
     pipeline = ReedPipeline(
-        settings=ReedSettings(
-            api_key="test-key", max_jobs_processed_per_run=max_jobs_processed_per_run
-        ),
+        settings=ReedSettings(api_key="test-key", max_jobs_processed_per_run=max_jobs_processed_per_run),
         client=mock_client,
         repository=mock_repo,
         search_queries=[ReedSearchQuery(keywords="data scientist")],
@@ -271,9 +269,7 @@ class TestPersistence:
 
 
 class TestPlaceholderQueryWarning:
-    def test_warns_when_no_search_queries_explicitly_given(
-        self, caplog: pytest.LogCaptureFixture
-    ) -> None:
+    def test_warns_when_no_search_queries_explicitly_given(self, caplog: pytest.LogCaptureFixture) -> None:
         # Using loguru means caplog won't capture it directly, so this
         # just confirms construction succeeds without error either way --
         # the real behavior (the warning) is visually confirmed via

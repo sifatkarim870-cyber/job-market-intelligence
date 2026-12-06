@@ -1,4 +1,5 @@
 """Configuration for the MojPosao (Croatia) scraper."""
+
 from pydantic_settings import BaseSettings
 
 

@@ -125,9 +125,7 @@ def main(argv: list[str] | None = None) -> int:
         help="never prune rows scraped within this many days (default 7)",
     )
     ap.add_argument("--batch-size", type=int, default=1000)
-    ap.add_argument(
-        "--limit", type=int, help="cap the number of jobs pruned this run (for testing)"
-    )
+    ap.add_argument("--limit", type=int, help="cap the number of jobs pruned this run (for testing)")
     args = ap.parse_args(argv)
 
     engine = _engine(args.dsn)
@@ -163,9 +161,7 @@ def main(argv: list[str] | None = None) -> int:
             for table in BULK_TABLES:
                 # core.job_descriptions is partitioned by hash; the DELETE
                 # cascades to the partitions automatically.
-                res = conn.execute(
-                    text(f"DELETE FROM {table} WHERE job_id = ANY(:ids)"), {"ids": batch}
-                )
+                res = conn.execute(text(f"DELETE FROM {table} WHERE job_id = ANY(:ids)"), {"ids": batch})
                 deleted += res.rowcount or 0
         logger.info(
             "pruned {}/{} jobs ({} rows so far)",

@@ -260,10 +260,7 @@ class TestSkillQuality:
         """Iranian boards file 'آشنایی با MVC' under the DUTIES heading. One real
         jobvision posting put all eleven of its skill requirements there and
         left required_skills NULL."""
-        text = (
-            "شرح وظایف: • آشنایی با معماری‌های MVC و React • تسلط به Bootstrap "
-            "شرایط احراز: • حداقل ۳ سال سابقه"
-        )
+        text = "شرح وظایف: • آشنایی با معماری‌های MVC و React • تسلط به Bootstrap شرایط احراز: • حداقل ۳ سال سابقه"
         result = extract_description_sections(text)
         assert result.required_skills_text is not None
         assert "Bootstrap" in result.required_skills_text

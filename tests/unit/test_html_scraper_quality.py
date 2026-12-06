@@ -153,8 +153,7 @@ def test_long_title_ending_in_jobs_is_kept() -> None:
     assert (
         reject_reason(
             "https://skill.jobs/jobs/tele-sales-intern-female-lxhBGqsY",
-            "Tele Sales Intern at Skill Jobs | 104, Shukrabad, Dhanmondi, "
-            "Mirpur Road, Dhaka-1207 | Skill Jobs",
+            "Tele Sales Intern at Skill Jobs | 104, Shukrabad, Dhanmondi, Mirpur Road, Dhaka-1207 | Skill Jobs",
             DESCRIPTION,
         )
         is None

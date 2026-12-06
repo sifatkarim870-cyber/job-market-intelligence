@@ -25,10 +25,7 @@ ROOT = Path(__file__).resolve().parents[1]
 SITES = ROOT / "src" / "job_market_intel" / "scrapers" / "html_scraper" / "sites"
 RESULTS = ROOT / "reports" / "html_scraper_test_results.json"
 
-UA = (
-    "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 "
-    "(KHTML, like Gecko) Chrome/124 Safari/537.36"
-)
+UA = "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/124 Safari/537.36"
 
 CANDIDATE_PATHS = [
     "/jobs",

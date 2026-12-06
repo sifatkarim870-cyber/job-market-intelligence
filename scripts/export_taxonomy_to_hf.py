@@ -5,6 +5,7 @@ as ref/normalized_job_titles.parquet
 Run from repo root:
     uv run python scripts/export_taxonomy_to_hf.py
 """
+
 import os
 import pathlib
 import tempfile
@@ -46,8 +47,8 @@ def main() -> None:
     tbl = pa.table(
         {
             "normalized_title_id": pa.array(data["normalized_title_id"], type=pa.int64()),
-            "normalized_title":    pa.array(data["normalized_title"],    type=pa.string()),
-            "job_family":          pa.array(data["job_family"],          type=pa.string()),
+            "normalized_title": pa.array(data["normalized_title"], type=pa.string()),
+            "job_family": pa.array(data["job_family"], type=pa.string()),
         }
     )
 
@@ -65,9 +66,7 @@ def main() -> None:
             token = val.strip()
             break
     if not token:
-        token_file = pathlib.Path(
-            r"D:\Research_Project\JobMarketAnalysisPlatform\DataBase\Hugging_Face_token.txt"
-        )
+        token_file = pathlib.Path(r"D:\Research_Project\JobMarketAnalysisPlatform\DataBase\Hugging_Face_token.txt")
         token = token_file.read_text(encoding="utf-8").strip()
 
     api = HfApi(token=token)

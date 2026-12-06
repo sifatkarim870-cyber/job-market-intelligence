@@ -68,13 +68,9 @@ class JobsGeSettings(BaseSettings):
     detail_lang: str = Field(default="ge", description="Georgian: the only full text.")
 
     max_pages: int = Field(default=2, ge=1, le=100, description="Listing pages to walk.")
-    max_jobs_per_run: int = Field(
-        default=60, ge=1, description="Cap on postings persisted in one run."
-    )
+    max_jobs_per_run: int = Field(default=60, ge=1, description="Cap on postings persisted in one run.")
 
-    user_agent: str = Field(
-        default="job-market-intel-research (research@example.org)", description="Identifying UA."
-    )
+    user_agent: str = Field(default="job-market-intel-research (research@example.org)", description="Identifying UA.")
 
     headless: bool = Field(default=True, description="Run the browser headless.")
     page_load_timeout_seconds: int = Field(default=60, ge=1)

@@ -5,11 +5,11 @@ from __future__ import annotations
 import html
 import re
 from datetime import datetime
-from typing import Any
 
 from loguru import logger
 
 from job_market_intel.cleaning.common import CleanedJob
+
 from .models import RawGoodworkJob
 
 _TAG_RE = re.compile(r"<[^>]+>")
@@ -42,23 +42,27 @@ def _parse_goodwork_date(date_str: str | None) -> datetime | None:
 class GoodworkParser:
     """Transforms RawGoodworkJob instances into CleanedJob records."""
 
-    def parse_job(self, raw: RawGoodworkJob) -> CleanedJob | None:
+    def parse_job(self, raw: RawGoodworkJob) -> CleanedJob | None:  # noqa: C901
         """Parse a single RawGoodworkJob into a validated CleanedJob."""
         doc = raw.html_content
         sec_m = re.search(r'<section id="page"[^>]*>(.*?)</section>', doc, re.DOTALL)
         content = sec_m.group(1) if sec_m else doc
 
         # Title
-        pos_m = re.search(r'(?:Position|Role):\s*(?:</strong>)?\s*(.*?)(?:<br\s*/?>|</p>|\r?\n)', content, re.IGNORECASE)
+        pos_m = re.search(
+            r"(?:Position|Role):\s*(?:</strong>)?\s*(.*?)(?:<br\s*/?>|</p>|\r?\n)",
+            content,
+            re.IGNORECASE,
+        )
         title = None
         if pos_m:
             title = _strip_html(pos_m.group(1))
         if not title:
-            h_m = re.search(r'<h[12][^>]*>(.*?)</h[12]>', content, re.DOTALL)
+            h_m = re.search(r"<h[12][^>]*>(.*?)</h[12]>", content, re.DOTALL)
             if h_m:
                 title = _strip_html(h_m.group(1))
         if not title:
-            title_tag = re.search(r'<title>(.*?)</title>', doc)
+            title_tag = re.search(r"<title>(.*?)</title>", doc)
             if title_tag:
                 title = _strip_html(title_tag.group(1).split("|")[0].replace("jobs", "").strip())
         if not title:
@@ -66,12 +70,16 @@ class GoodworkParser:
             return None
 
         # Company / Organization
-        comp_m = re.search(r'(?:Company|Organization):\s*(?:</strong>)?\s*(.*?)(?:<br\s*/?>|</p>|\r?\n)', content, re.IGNORECASE)
+        comp_m = re.search(
+            r"(?:Company|Organization):\s*(?:</strong>)?\s*(.*?)(?:<br\s*/?>|</p>|\r?\n)",
+            content,
+            re.IGNORECASE,
+        )
         company = _strip_html(comp_m.group(1)) if comp_m else None
         company = company or "Undisclosed Organization"
 
         # Location
-        loc_m = re.search(r'Location:\s*(?:</strong>)?\s*(.*?)(?:<br\s*/?>|</p>|\r?\n)', content, re.IGNORECASE)
+        loc_m = re.search(r"Location:\s*(?:</strong>)?\s*(.*?)(?:<br\s*/?>|</p>|\r?\n)", content, re.IGNORECASE)
         location = _strip_html(loc_m.group(1)) if loc_m else None
         if location:
             if "canada" not in location.lower():
@@ -80,7 +88,7 @@ class GoodworkParser:
             location = "Canada"
 
         # Date posted
-        dp_m = re.search(r'Date posted:\s*([A-Za-z]{3}\s+[0-9]{1,2}\s+[0-9]{4})', content)
+        dp_m = re.search(r"Date posted:\s*([A-Za-z]{3}\s+[0-9]{1,2}\s+[0-9]{4})", content)
         date_str = dp_m.group(1) if dp_m else None
         posted_at = _parse_goodwork_date(date_str)
 
@@ -106,7 +114,10 @@ class GoodworkParser:
         sal_disclosed = False
         pay_period = "yearly"
 
-        sal_m = re.search(r'\$([0-9]{2,3}(?:,[0-9]{3})*(?:\.[0-9]{2})?)\s*(?:-|to)\s*\$?([0-9]{2,3}(?:,[0-9]{3})*(?:\.[0-9]{2})?)', content)
+        sal_m = re.search(
+            r"\$([0-9]{2,3}(?:,[0-9]{3})*(?:\.[0-9]{2})?)\s*(?:-|to)\s*\$?([0-9]{2,3}(?:,[0-9]{3})*(?:\.[0-9]{2})?)",
+            content,
+        )
         if sal_m:
             try:
                 min_f = float(sal_m.group(1).replace(",", ""))

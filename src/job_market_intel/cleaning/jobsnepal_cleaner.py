@@ -128,7 +128,6 @@ class JobsNepalCleaner:
             )
         if raw_jobs and not cleaned:
             logger.error(
-                "every JobsNepal posting failed cleaning -- the scraper will report "
-                "success while persisting nothing"
+                "every JobsNepal posting failed cleaning -- the scraper will report success while persisting nothing"
             )
         return cleaned

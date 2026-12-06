@@ -91,7 +91,12 @@ class BurzaradaHrClient:
         for idx, term in enumerate(terms_to_query):
             encoded_term = urllib.parse.quote(term)
             search_url = f"{self.settings.search_url}?trazi=1&pojam={encoded_term}&top=1"
-            logger.info("Fetching Burza rada HZZ listings for term '{}' ({}/{})", term, idx + 1, len(terms_to_query))
+            logger.info(
+                "Fetching Burza rada HZZ listings for term '{}' ({}/{})",
+                term,
+                idx + 1,
+                len(terms_to_query),
+            )
             try:
                 html = self._fetch_html(search_url)
             except BurzaradaHrFetchError as exc:

@@ -250,9 +250,7 @@ def parse_detail(
 
     title = _clean_text(data.get("title"))
     if not title:
-        raise ForasnaParseError(
-            f"forasna posting {slug[:40]} has a JobPosting block with no title."
-        )
+        raise ForasnaParseError(f"forasna posting {slug[:40]} has a JobPosting block with no title.")
 
     identifier = data.get("identifier")
     if isinstance(identifier, dict):
@@ -277,9 +275,7 @@ def parse_detail(
     if employment_type:
         employment_code = EMPLOYMENT_TYPES.get(employment_type.upper())
         if employment_code is None and employment_type.upper() not in EMPLOYMENT_TYPES:
-            logger.warning(
-                "Unrecognized Forasna employmentType {!r} -- left None.", employment_type
-            )
+            logger.warning("Unrecognized Forasna employmentType {!r} -- left None.", employment_type)
 
     description = _clean_text(data.get("description")) or _page_description(soup)
 
@@ -343,9 +339,7 @@ class ForasnaParser:
         job_id: str | None = None,
     ) -> RawForasnaJob:
         if not html:
-            raise ForasnaParseError(
-                f"forasna posting {slug[:40]} has no detail HTML; the detail page was not fetched."
-            )
+            raise ForasnaParseError(f"forasna posting {slug[:40]} has no detail HTML; the detail page was not fetched.")
         return parse_detail(slug, html, url=url, listing_page=listing_page, job_id=job_id)
 
     def parse_many(self, records: list[dict]) -> tuple[list[RawForasnaJob], list[str]]:

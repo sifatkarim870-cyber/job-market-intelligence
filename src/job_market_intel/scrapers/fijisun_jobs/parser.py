@@ -144,9 +144,7 @@ def _extract_body(soup: BeautifulSoup) -> str:
     return ""
 
 
-def parse_detail(
-    slug: str, html: str, url: str | None = None, listing_page: int | None = None
-) -> RawFijiSunJobsJob:
+def parse_detail(slug: str, html: str, url: str | None = None, listing_page: int | None = None) -> RawFijiSunJobsJob:
     """Parse one posting page."""
     soup = BeautifulSoup(html or "", "html.parser")
     title, company = _extract_title_and_company(soup)

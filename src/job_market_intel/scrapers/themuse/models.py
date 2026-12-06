@@ -21,18 +21,14 @@ class RawThemuseJob(BaseModel):
     name: str = Field(..., description="Job title.")
     company: dict[str, Any] | None = Field(default=None, description="{id, name, short_name}.")
     contents: str | None = Field(default=None, description="HTML description.")
-    publication_date: str | None = Field(
-        default=None, description="ISO-8601 publication timestamp."
-    )
+    publication_date: str | None = Field(default=None, description="ISO-8601 publication timestamp.")
     categories: list[dict[str, Any]] = Field(default_factory=list)
     levels: list[dict[str, Any]] = Field(default_factory=list)
     locations: list[dict[str, Any]] = Field(default_factory=list)
     tags: list[dict[str, Any]] = Field(default_factory=list)
     refs: dict[str, Any] = Field(default_factory=dict)
 
-    raw_payload: dict[str, Any] = Field(
-        default_factory=dict, description="Verbatim original record, for audit."
-    )
+    raw_payload: dict[str, Any] = Field(default_factory=dict, description="Verbatim original record, for audit.")
 
     @field_validator("id", mode="before")
     @classmethod
@@ -60,29 +56,17 @@ class RawThemuseJob(BaseModel):
     @property
     def location_text(self) -> str | None:
         """Comma-join the ``name`` of each location object."""
-        names = [
-            str(loc["name"]).strip()
-            for loc in self.locations
-            if isinstance(loc, dict) and loc.get("name")
-        ]
+        names = [str(loc["name"]).strip() for loc in self.locations if isinstance(loc, dict) and loc.get("name")]
         return ", ".join(names) or None
 
     @property
     def level_text(self) -> str | None:
-        names = [
-            str(lvl["name"]).strip()
-            for lvl in self.levels
-            if isinstance(lvl, dict) and lvl.get("name")
-        ]
+        names = [str(lvl["name"]).strip() for lvl in self.levels if isinstance(lvl, dict) and lvl.get("name")]
         return ", ".join(names) or None
 
     @property
     def category_text(self) -> str | None:
-        names = [
-            str(cat["name"]).strip()
-            for cat in self.categories
-            if isinstance(cat, dict) and cat.get("name")
-        ]
+        names = [str(cat["name"]).strip() for cat in self.categories if isinstance(cat, dict) and cat.get("name")]
         return ", ".join(names) or None
 
     @property

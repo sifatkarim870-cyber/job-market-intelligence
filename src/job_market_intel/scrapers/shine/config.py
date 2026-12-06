@@ -44,9 +44,7 @@ class ShineSettings(BaseSettings):
     )
 
     max_pages: int = Field(default=3, ge=1, le=100, description="Listing pages to walk.")
-    max_jobs_per_run: int = Field(
-        default=60, ge=1, description="Cap on postings persisted in one run."
-    )
+    max_jobs_per_run: int = Field(default=60, ge=1, description="Cap on postings persisted in one run.")
 
     user_agent: str = Field(
         default="job-market-intel-research (research@example.org)",

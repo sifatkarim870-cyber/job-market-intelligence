@@ -72,9 +72,7 @@ _LOCATION_PATTERNS = (
     re.compile(rf"\b[Cc]ommune\s+d[eu]\s+({_PLACE_WORD}(?:\s+{_PLACE_WORD}){{0,1}})"),
     re.compile(rf"\b[Mm]airie\s+(?:de\s+|d[eu]\s+)?({_PLACE_WORD}(?:\s+{_PLACE_WORD}){{0,1}})"),
     re.compile(rf"\b[Pp]rovince\s+d[eu]\s+({_PLACE_WORD}(?:\s+{_PLACE_WORD}){{0,1}})"),
-    re.compile(
-        rf"\b[Rr][ée]gion\s+(?:de\s+|du\s+|des\s+)?({_PLACE_WORD}(?:\s+{_PLACE_WORD}){{0,1}})"
-    ),
+    re.compile(rf"\b[Rr][ée]gion\s+(?:de\s+|du\s+|des\s+)?({_PLACE_WORD}(?:\s+{_PLACE_WORD}){{0,1}})"),
 )
 
 _CDI = re.compile(r"\bcdi\b|dur[ée]e\s+ind[ée]termin[ée]e", re.IGNORECASE)
@@ -139,9 +137,7 @@ class AnpeBfCleaner:
 
     def clean_job(self, raw_job: RawAnpeBfJob) -> CleanedJob:
         """Clean a single validated ANPE Burkina Faso record."""
-        description_clean = clean_html_text(raw_job.description_html) or clean_html_text(
-            raw_job.excerpt_html
-        )
+        description_clean = clean_html_text(raw_job.description_html) or clean_html_text(raw_job.excerpt_html)
         description_clean = description_clean or ""
         title = clean_plain_text(raw_job.job_title) or raw_job.job_title
         location_cleaned = extract_location(description_clean or title)

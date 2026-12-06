@@ -142,9 +142,7 @@ class TestRelativeParser:
     def test_days_weeks_months(self):
         assert _parse_relative_posted("Posted 3 days ago", date(2026, 10, 17)) == date(2026, 10, 14)
         assert _parse_relative_posted("Posted 1 week ago", date(2026, 10, 17)) == date(2026, 10, 10)
-        assert _parse_relative_posted("Posted 2 months ago", date(2026, 10, 17)) == date(
-            2026, 8, 18
-        )
+        assert _parse_relative_posted("Posted 2 months ago", date(2026, 10, 17)) == date(2026, 8, 18)
         assert _parse_relative_posted("no relative phrase here", date(2026, 10, 17)) is None
 
 

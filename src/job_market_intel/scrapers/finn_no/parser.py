@@ -5,10 +5,9 @@ from __future__ import annotations
 import logging
 import re
 from datetime import datetime
-from typing import Any
 
 from job_market_intel.cleaning.common import CleanedJob
-from .exceptions import FinnNoParseError
+
 from .models import RawFinnNoJob
 
 logger = logging.getLogger(__name__)
@@ -45,7 +44,7 @@ def _parse_date(dt_str: str | None) -> datetime | None:
 class FinnNoParser:
     """Parses RawFinnNoJob models into CleanedJob records."""
 
-    def parse_job(self, job: RawFinnNoJob) -> CleanedJob | None:
+    def parse_job(self, job: RawFinnNoJob) -> CleanedJob | None:  # noqa: C901
         """Transform a single RawFinnNoJob into CleanedJob."""
         data = job.json_ld
         if not data:

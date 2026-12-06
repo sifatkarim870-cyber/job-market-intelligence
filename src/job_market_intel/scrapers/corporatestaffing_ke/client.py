@@ -55,8 +55,7 @@ class CorporateStaffingClient:
             )
         except TransientHTTPError as exc:
             raise CorporateStaffingFetchError(  # noqa: UP032
-                f"Corporate Staffing unreachable after "
-                f"{self._settings.max_retry_attempts} attempts: {exc}"
+                f"Corporate Staffing unreachable after {self._settings.max_retry_attempts} attempts: {exc}"
             ) from exc
         except PermanentHTTPError as exc:
             raise CorporateStaffingFetchError(f"Corporate Staffing refused {url}: {exc}") from exc

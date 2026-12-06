@@ -34,9 +34,7 @@ class JobmasterParser:
         for index, raw_job in enumerate(raw_jobs):
             url = raw_job.get("url", "")
             try:
-                validated_job = RawJobmasterJob.from_page_html(
-                    raw_job.get("html", ""), original_url=url
-                )
+                validated_job = RawJobmasterJob.from_page_html(raw_job.get("html", ""), original_url=url)
             except (ValidationError, ValueError) as exc:
                 skipped_count += 1
                 logger.warning(

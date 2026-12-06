@@ -76,10 +76,7 @@ POSTING = {
 
 def detail_html(posting: dict | None = None) -> str:
     body = POSTING if posting is None else posting
-    return (
-        f'<html><head><script type="application/ld+json">{json.dumps(body)}</script>'
-        "</head><body></body></html>"
-    )
+    return f'<html><head><script type="application/ld+json">{json.dumps(body)}</script></head><body></body></html>'
 
 
 # ====================================================================== links
@@ -91,9 +88,7 @@ class TestListingLinks:
         from job_market_intel.scrapers.jobs_af.client import _JOB_LINK
 
         html = '<a href="/public/job/assistant-branch-manager-31">x</a>'
-        assert [m.group(1) for m in _JOB_LINK.finditer(html)] == [
-            "/public/job/assistant-branch-manager-31"
-        ]
+        assert [m.group(1) for m in _JOB_LINK.finditer(html)] == ["/public/job/assistant-branch-manager-31"]
 
     def test_absolute_form_is_accepted_too(self) -> None:
         from job_market_intel.scrapers.jobs_af.client import _JOB_LINK

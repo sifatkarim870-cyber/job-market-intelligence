@@ -58,10 +58,7 @@ class NetEmpregosSettings(BaseSettings):
         default=8,
         ge=1,
         le=200,
-        description=(
-            "Listing pages to walk. 18 postings per page, so 8 pages is ~144. "
-            "Measured to paginate cleanly."
-        ),
+        description=("Listing pages to walk. 18 postings per page, so 8 pages is ~144. Measured to paginate cleanly."),
     )
 
     max_jobs_per_run: int = Field(

@@ -283,9 +283,7 @@ def to_arrow(rows: list[tuple], origin: str | Sequence[str]) -> pa.Table:
 WATERMARK_EXPR = "COALESCE(j.updated_at, j.created_at)"
 
 
-def fetch_rows(
-    engine: Engine, source_code: str, since: str | None, limit: int
-) -> tuple[list[tuple], datetime | None]:
+def fetch_rows(engine: Engine, source_code: str, since: str | None, limit: int) -> tuple[list[tuple], datetime | None]:
     """Rows for one source, newest-updated first, plus their newest timestamp.
 
     ``since`` is an ISO timestamp watermark: only rows changed after it are

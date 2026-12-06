@@ -177,9 +177,7 @@ def _raw(**overrides) -> RawRevolicoCuJob:
         "remote_phrase": None,
         "url": "https://www.revolico.com/item/se-busca-custodio-de-la-finca-55794055",
         "listing_page": 1,
-        "raw": {
-            "date_source": "updatedOnByUser (last bump; the board has no original posting date)"
-        },
+        "raw": {"date_source": "updatedOnByUser (last bump; the board has no original posting date)"},
     }
     base.update(overrides)
     return RawRevolicoCuJob(**base)
@@ -189,12 +187,10 @@ class TestListingDiscovery:
     def test_pagination_uses_page_and_page_one_is_bare(self):
         client = RevolicoCuClient(RevolicoCuSettings())
         assert client.listing_url(1) == (
-            "https://www.revolico.com/search"
-            "?category=empleos_&subcategory=empleos-ofertas-de-empleo"
+            "https://www.revolico.com/search?category=empleos_&subcategory=empleos-ofertas-de-empleo"
         )
         assert client.listing_url(2) == (
-            "https://www.revolico.com/search"
-            "?category=empleos_&subcategory=empleos-ofertas-de-empleo&page=2"
+            "https://www.revolico.com/search?category=empleos_&subcategory=empleos-ofertas-de-empleo&page=2"
         )
 
     def test_only_adtype_entries_become_ads(self):
@@ -229,9 +225,7 @@ class TestNextDataHelpers:
     def test_apollo_state_is_returned(self):
         assert "AdType:55794055" in apollo_state(DETAIL)
 
-    @pytest.mark.parametrize(
-        "bad", ["", "<html></html>", "<script id='__NEXT_DATA__'>{oops</script>"]
-    )
+    @pytest.mark.parametrize("bad", ["", "<html></html>", "<script id='__NEXT_DATA__'>{oops</script>"])
     def test_missing_or_invalid_next_data_is_none_never_a_crash(self, bad):
         assert extract_next_data(bad) is None
         assert apollo_state(bad) == {}
@@ -397,9 +391,7 @@ class TestCleaner:
         assert RevolicoCuCleaner().clean_job(_raw(location=None)).location_cleaned == "Cuba"
 
     def test_an_unknown_employer_is_not_an_empty_string(self):
-        assert RevolicoCuCleaner().clean_job(_raw(company_name="")).company_name == (
-            "Unknown employer"
-        )
+        assert RevolicoCuCleaner().clean_job(_raw(company_name="")).company_name == ("Unknown employer")
 
     def test_no_employment_type_is_guessed(self):
         assert RevolicoCuCleaner().clean_job(_raw()).employment_type_code is None

@@ -143,11 +143,7 @@ def parse_salary(job: dict[str, Any]) -> tuple[int | None, int | None, str | Non
 
 def _join_location(job: dict[str, Any]) -> str | None:
     """``location`` + ``stateRegion``. Both are published; neither is invented."""
-    parts = [
-        str(job.get(k)).strip()
-        for k in ("location", "stateRegion")
-        if job.get(k) and str(job.get(k)).strip()
-    ]
+    parts = [str(job.get(k)).strip() for k in ("location", "stateRegion") if job.get(k) and str(job.get(k)).strip()]
     return ", ".join(parts) if parts else None
 
 
@@ -216,8 +212,7 @@ def parse_detail(
         salary_min=low,
         salary_max=high,
         salary_currency=str(currency) if currency else "MYR",
-        salary_unit_text=str((structured.get("baseSalary") or {}).get("value", {}).get("unitText"))
-        or None,
+        salary_unit_text=str((structured.get("baseSalary") or {}).get("value", {}).get("unitText")) or None,
         posted_date=_as_date(structured.get("datePosted")),
         closing_date=_as_date(structured.get("validThrough")),
         url=url,

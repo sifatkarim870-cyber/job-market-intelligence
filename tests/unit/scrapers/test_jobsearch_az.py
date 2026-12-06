@@ -341,10 +341,7 @@ class TestClientContract:
         assert JobSearchAzSettings().base_url == "https://jobsearch.az"
         from job_market_intel.scrapers.jobsearch_az.client import JobSearchAzClient
 
-        assert (
-            JobSearchAzClient(JobSearchAzSettings()).listing_url()
-            == "https://jobsearch.az/vacancies"
-        )
+        assert JobSearchAzClient(JobSearchAzSettings()).listing_url() == "https://jobsearch.az/vacancies"
 
     def test_empty_discovery_raises_rather_than_returning_nothing(self):
         """A silently empty result is the failure mode this project keeps hitting."""

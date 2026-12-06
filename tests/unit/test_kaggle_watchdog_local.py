@@ -93,9 +93,7 @@ class TestDecide:
         # session and burn quota for work already happening.
         assert decide(False, status) == "noop"
 
-    @pytest.mark.parametrize(
-        "status", ["COMPLETE", "ERROR", "CANCELED", "UNKNOWN"]
-    )
+    @pytest.mark.parametrize("status", ["COMPLETE", "ERROR", "CANCELED", "UNKNOWN"])
     def test_a_dead_run_still_uses_overlay_freshness(self, status: str) -> None:
         assert decide(False, status) == "repush"
         assert decide(True, status) == "noop"
@@ -146,14 +144,8 @@ class TestOverlayAgeDays:
         assert overlay_age_days(lm) == 1
 
 
-BYOD_IMAGE = (
-    "gcr.io/kaggle-private-byod/python@sha256:"
-    "2757e0c7d1e0a9cb43da657b97e223c321a98f5014bdf64f44f2f6b083ad2b2f"
-)
-CPU_IMAGE = (
-    "gcr.io/kaggle-images/python@sha256:"
-    "81b1e7c4b4f0f2a7e0a33943c95754b1b7af6b30d65221633a284b6b601cd84a"
-)
+BYOD_IMAGE = "gcr.io/kaggle-private-byod/python@sha256:2757e0c7d1e0a9cb43da657b97e223c321a98f5014bdf64f44f2f6b083ad2b2f"
+CPU_IMAGE = "gcr.io/kaggle-images/python@sha256:81b1e7c4b4f0f2a7e0a33943c95754b1b7af6b30d65221633a284b6b601cd84a"
 
 
 def _meta(**overrides: object) -> dict:
@@ -180,8 +172,7 @@ def _source(extra: str = "") -> str:
         "def load_overlay_keys(con, token):\n    ...\n"
         "def build_pending(con, shards):\n    ...\n"
         "batch = fetch_pending_retry(con, offset)\n"
-        "log('no new rows; leaving the published overlay untouched')\n"
-        + extra
+        "log('no new rows; leaving the published overlay untouched')\n" + extra
     )
 
 
@@ -316,9 +307,7 @@ class TestFixAndVerifyPulled:
             ),
         ],
     )
-    def test_degraded_notebook_source_is_refused(
-        self, bad_source: str, fragment: str
-    ) -> None:
+    def test_degraded_notebook_source_is_refused(self, bad_source: str, fragment: str) -> None:
         with pytest.raises(SystemExit) as excinfo:
             fix_and_verify_pulled(_meta(), bad_source)
         assert fragment in str(excinfo.value)
@@ -335,43 +324,56 @@ class TestDecideDrain:
 
     @pytest.mark.parametrize("status", ["QUEUED", "RUNNING"])
     def test_an_in_flight_run_wins_over_everything(self, status: str) -> None:
-        assert decide_drain(
-            status, True, 1024, minutes_since_last_push=None, pushes_done=0
-        ) == "noop_in_flight"
+        assert decide_drain(status, True, 1024, minutes_since_last_push=None, pushes_done=0) == "noop_in_flight"
 
     def test_a_queued_request_with_no_run_re_pushes(self) -> None:
-        assert decide_drain(
-            "COMPLETE", True, 1024, minutes_since_last_push=None, pushes_done=0
-        ) == "repush"
+        assert decide_drain("COMPLETE", True, 1024, minutes_since_last_push=None, pushes_done=0) == "repush"
 
     def test_no_request_file_is_done(self) -> None:
         # The kernel deleted it after draining the queue.
-        assert decide_drain(
-            "COMPLETE", False, 0, minutes_since_last_push=None, pushes_done=1
-        ) == "noop_done"
+        assert decide_drain("COMPLETE", False, 0, minutes_since_last_push=None, pushes_done=1) == "noop_done"
 
     def test_an_empty_request_file_is_done(self) -> None:
-        assert decide_drain(
-            "COMPLETE", True, 0, minutes_since_last_push=None, pushes_done=1
-        ) == "noop_done"
+        assert decide_drain("COMPLETE", True, 0, minutes_since_last_push=None, pushes_done=1) == "noop_done"
 
     def test_the_push_cap_bounds_gpu_spend(self) -> None:
-        assert decide_drain(
-            "COMPLETE", True, 1024,
-            minutes_since_last_push=999.0, pushes_done=3, max_pushes=3,
-        ) == "stop_max"
+        assert (
+            decide_drain(
+                "COMPLETE",
+                True,
+                1024,
+                minutes_since_last_push=999.0,
+                pushes_done=3,
+                max_pushes=3,
+            )
+            == "stop_max"
+        )
 
     def test_a_recent_push_is_not_duplicated(self) -> None:
-        assert decide_drain(
-            "UNKNOWN", True, 1024,
-            minutes_since_last_push=5.0, pushes_done=1, min_gap_minutes=25.0,
-        ) == "noop_gap"
+        assert (
+            decide_drain(
+                "UNKNOWN",
+                True,
+                1024,
+                minutes_since_last_push=5.0,
+                pushes_done=1,
+                min_gap_minutes=25.0,
+            )
+            == "noop_gap"
+        )
 
     def test_the_gap_has_elapsed(self) -> None:
-        assert decide_drain(
-            "COMPLETE", True, 1024,
-            minutes_since_last_push=30.0, pushes_done=1, min_gap_minutes=25.0,
-        ) == "repush"
+        assert (
+            decide_drain(
+                "COMPLETE",
+                True,
+                1024,
+                minutes_since_last_push=30.0,
+                pushes_done=1,
+                min_gap_minutes=25.0,
+            )
+            == "repush"
+        )
 
 
 class TestMinutesSinceLastPush:
@@ -385,8 +387,7 @@ class TestMinutesSinceLastPush:
 
     def test_naive_timestamp_is_treated_as_utc(self) -> None:
         now = _dt.datetime(2026, 11, 9, 12, 0, tzinfo=_dt.UTC)
-        assert minutes_since_last_push({"last_push": "2026-11-09T11:00:00"}, now) \
-            == pytest.approx(60.0)
+        assert minutes_since_last_push({"last_push": "2026-11-09T11:00:00"}, now) == pytest.approx(60.0)
 
     def test_garbage_timestamp_is_none(self) -> None:
         assert minutes_since_last_push({"last_push": "not-a-date"}, None) is None

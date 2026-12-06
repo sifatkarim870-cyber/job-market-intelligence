@@ -47,16 +47,12 @@ _COMPANY_IMG_RE = re.compile(r'<div class="jobHead__text__img">.*?<img alt="([^"
 _POSTED_RE = re.compile(r'jobHead__text__addedBefore">\s*פורסם לפני\s*([^<]+)<')
 _JOBTYPE_RE = re.compile(r'class="jobType"[^>]*>(.*?)<', re.S)
 _JOBTYPE_ANCHOR_RE = re.compile(r'class="jobType"[^>]*>\s*<a[^>]*>(.*?)</a>', re.S)
-_LOCATION_RE = re.compile(
-    r'class="jobLocation"\s*id="jobLocationData"[^>]*>\s*<span>(.*?)</span>', re.S
-)
+_LOCATION_RE = re.compile(r'class="jobLocation"\s*id="jobLocationData"[^>]*>\s*<span>(.*?)</span>', re.S)
 _LOCATION_FALLBACK_RE = re.compile(r'class="jobLocation"[^>]*>\s*<a[^>]*>(.*?)</a>', re.S)
 _SALARY_RE = re.compile(r'class="jobSalary"[^>]*>(.*?)</li>', re.S)
 _DESC_RE = re.compile(r'<div id="jobDescriptionContent"[^>]*>(.*?)</div>', re.S)
 _REQS_RE = re.compile(r'<div id="jobRequirementsContent"[^>]*>(.*?)</div>', re.S)
-_BRANDCRUMB_RE = re.compile(
-    r'href="(/jobs/q-[^"]+)"[^>]*>\s*<span itemprop="name">([^<]+)</span>', re.S
-)
+_BRANDCRUMB_RE = re.compile(r'href="(/jobs/q-[^"]+)"[^>]*>\s*<span itemprop="name">([^<]+)</span>', re.S)
 
 
 def _text(value: object) -> str | None:

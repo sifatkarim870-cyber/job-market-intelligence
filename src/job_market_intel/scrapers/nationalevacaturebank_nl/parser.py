@@ -341,9 +341,7 @@ class NationaleVacaturebankNlParser:
     ) -> RawNationaleVacaturebankNlJob:
         return parse_detail(job_id, html or "", url=url, listing_category=listing_category)
 
-    def parse_many(
-        self, records: list[dict]
-    ) -> tuple[list[RawNationaleVacaturebankNlJob], list[str]]:
+    def parse_many(self, records: list[dict]) -> tuple[list[RawNationaleVacaturebankNlJob], list[str]]:
         parsed: list[RawNationaleVacaturebankNlJob] = []
         issues: list[str] = []
         for rec in records:

@@ -76,8 +76,7 @@ def _map_employment_type(value: str | None) -> str | None:
     if key in _EMPLOYMENT_MAP:
         return _EMPLOYMENT_MAP[key]
     logger.warning(
-        "Unrecognized ACBAR employment type {!r} -- left None; the real value is "
-        "preserved in raw_payload.",
+        "Unrecognized ACBAR employment type {!r} -- left None; the real value is preserved in raw_payload.",
         value,
     )
     return None
@@ -185,7 +184,6 @@ class AcbarJobsCleaner:
             )
         if raw_jobs and not cleaned:
             logger.error(
-                "every ACBAR posting failed cleaning -- the scraper will report "
-                "success while persisting nothing"
+                "every ACBAR posting failed cleaning -- the scraper will report success while persisting nothing"
             )
         return cleaned

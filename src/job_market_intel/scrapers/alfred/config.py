@@ -86,8 +86,7 @@ class AlfredSettings(BaseSettings):
         default=150,
         ge=1,
         description=(
-            "Cap on postings persisted in one run (ALFRED_MAX_JOBS_PER_RUN). "
-            "The jobs sitemap holds 624 URLs."
+            "Cap on postings persisted in one run (ALFRED_MAX_JOBS_PER_RUN). The jobs sitemap holds 624 URLs."
         ),
     )
 

@@ -4,7 +4,7 @@ from __future__ import annotations
 
 import json
 import re
-from datetime import datetime, timezone
+from datetime import datetime
 from typing import Any
 
 from bs4 import BeautifulSoup
@@ -26,7 +26,7 @@ class JobkoreaParser:
             return ""
         return _CLEAN_WS_RE.sub(" ", val).strip()
 
-    def parse_job(self, raw: RawJobkoreaJob) -> CleanedJob | None:
+    def parse_job(self, raw: RawJobkoreaJob) -> CleanedJob | None:  # noqa: C901
         """Parse a RawJobkoreaJob into CleanedJob, extracting JSON-LD and HTML text."""
         soup = BeautifulSoup(raw.html_content, "html.parser")
 

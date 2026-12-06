@@ -84,10 +84,7 @@ def main(argv: list[str] | None = None) -> int:
             return 0
 
         for row in rows:
-            print(
-                f"  {row['source_job_id']:<10} {row['job_title'][:44]!r} "
-                f"@ {row['company_name'][:36]!r}"
-            )
+            print(f"  {row['source_job_id']:<10} {row['job_title'][:44]!r} @ {row['company_name'][:36]!r}")
 
         if not args.apply:
             print("\n--dry-run: nothing written.")
@@ -100,9 +97,7 @@ def main(argv: list[str] | None = None) -> int:
         cleaner = JobMailCleaner()
 
         repo = JobRepository()
-        source_id = db.execute(
-            text("SELECT source_id FROM ref.sources WHERE source_code = 'jobmail'")
-        ).scalar()
+        source_id = db.execute(text("SELECT source_id FROM ref.sources WHERE source_code = 'jobmail'")).scalar()
         fixed = 0
         for row in rows:
             url = row["original_url"]

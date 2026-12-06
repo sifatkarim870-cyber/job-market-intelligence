@@ -16,8 +16,6 @@ from __future__ import annotations
 import importlib.util
 from pathlib import Path
 
-import pytest
-
 ROOT = Path(__file__).resolve().parents[3]
 
 
@@ -54,40 +52,30 @@ class TestDeletableShards:
     OLD_REED = "shards/source=reed/dt=2026-11-07/part-0.parquet"
 
     def test_empty_snapshot_never_deletes(self):
-        assert (
-            exporter.deletable_shards(
-                [self.OLD_GLINTS], ["glints"], set(), rows=0
-            )
-            == []
-        )
+        assert exporter.deletable_shards([self.OLD_GLINTS], ["glints"], set(), rows=0) == []
 
     def test_only_written_sources_are_pruned(self):
         existing = [self.OLD_GLINTS, self.OLD_REED, self.OLD_GLINTS_LOCAL, "dumps/full.dump"]
-        assert exporter.deletable_shards(
-            existing, ["glints"], set(), rows=100
-        ) == [self.OLD_GLINTS, self.OLD_GLINTS_LOCAL]
+        assert exporter.deletable_shards(existing, ["glints"], set(), rows=100) == [
+            self.OLD_GLINTS,
+            self.OLD_GLINTS_LOCAL,
+        ]
 
     def test_the_path_just_uploaded_is_never_deleted(self):
         uploaded = {"shards/source=glints/dt=2026-11-08/part-0.parquet"}
         existing = [*uploaded, self.OLD_GLINTS]
-        assert exporter.deletable_shards(
-            existing, ["glints"], uploaded, rows=100
-        ) == [self.OLD_GLINTS]
+        assert exporter.deletable_shards(existing, ["glints"], uploaded, rows=100) == [self.OLD_GLINTS]
 
     def test_unknown_tree_is_ignored(self):
         existing = ["dumps/full.dump", "shards/source=glints/dt=2026-11-07/part-0.parquet"]
-        assert exporter.deletable_shards(
-            existing, ["glints"], set(), rows=100
-        ) == [self.OLD_GLINTS]
+        assert exporter.deletable_shards(existing, ["glints"], set(), rows=100) == [self.OLD_GLINTS]
 
     def test_all_shards_for_a_written_source_are_candidates(self):
         existing = [
             "shards/source=glints/dt=2026-11-06/part-0.parquet",
             "shards/source=glints/dt=2026-11-07/part-0.parquet",
         ]
-        assert exporter.deletable_shards(
-            existing, ["glints"], set(), rows=10
-        ) == existing
+        assert exporter.deletable_shards(existing, ["glints"], set(), rows=10) == existing
 
 
 def test_export_source_defaults_to_ci_provenance():

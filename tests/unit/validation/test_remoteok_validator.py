@@ -37,9 +37,7 @@ class TestHealthyBatch:
         raw_jobs = [{"id": str(i)} for i in range(25)]
         parsed_jobs = [make_raw_remoteok_job(id=str(i)) for i in range(25)]
 
-        report = RemoteOKBatchValidator(settings=RemoteOKValidationSettings()).validate(
-            raw_jobs, parsed_jobs
-        )
+        report = RemoteOKBatchValidator(settings=RemoteOKValidationSettings()).validate(raw_jobs, parsed_jobs)
 
         assert report.passed is True
         assert report.issues == []
@@ -148,8 +146,6 @@ class TestMissingFieldRates:
 
     def test_empty_tags_list_counts_as_missing(self, make_raw_remoteok_job) -> None:
         parsed_jobs = [make_raw_remoteok_job(id="1", tags=[])]
-        report = RemoteOKBatchValidator(settings=_LENIENT_SETTINGS).validate(
-            [{"id": "1"}], parsed_jobs
-        )
+        report = RemoteOKBatchValidator(settings=_LENIENT_SETTINGS).validate([{"id": "1"}], parsed_jobs)
 
         assert report.missing_field_rates["tags"] == 1.0

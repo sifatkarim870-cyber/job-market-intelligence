@@ -87,9 +87,7 @@ class VdabClient:
         for attempt in range(1, self._settings.max_retry_attempts + 1):
             self._throttle()
             try:
-                response = self._session.request(
-                    method, url, timeout=self._settings.request_timeout, **kwargs
-                )
+                response = self._session.request(method, url, timeout=self._settings.request_timeout, **kwargs)
                 if response.status_code in (404, 410):
                     raise VdabFetchError(f"HTTP {response.status_code} fetching {url}")
                 response.raise_for_status()
@@ -126,9 +124,7 @@ class VdabClient:
         try:
             payload = response.json()
         except ValueError as exc:
-            raise VdabResponseError(
-                f"vdab.be search returned non-JSON for page {page}: {exc}"
-            ) from exc
+            raise VdabResponseError(f"vdab.be search returned non-JSON for page {page}: {exc}") from exc
         if not isinstance(payload, dict):
             raise VdabResponseError(f"vdab.be search returned {type(payload).__name__}")
         return payload
@@ -240,9 +236,7 @@ class VdabClient:
             payload=payload,
         )
 
-    def fetch_raw_jobs(
-        self, max_jobs: int | None = None
-    ) -> tuple[list[RawVdabJob], list[str], int, int]:
+    def fetch_raw_jobs(self, max_jobs: int | None = None) -> tuple[list[RawVdabJob], list[str], int, int]:
         """Discover the board and fetch the window this run should persist.
 
         Returns ``(raw_jobs, failed_ids, pages_scraped, discovered_count)``.

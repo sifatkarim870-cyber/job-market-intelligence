@@ -137,8 +137,7 @@ class MaukerjaMySettings(BaseSettings):
             "AppleWebKit/537.36 (KHTML, like Gecko) "
             "Chrome/125.0.0.0 Safari/537.36"
         ),
-        description="Ordinary desktop Chrome UA; the board's robots.txt bans AI "
-        "crawler tokens, and none is sent.",
+        description="Ordinary desktop Chrome UA; the board's robots.txt bans AI crawler tokens, and none is sent.",
     )
     request_timeout_seconds: float = Field(default=45.0, gt=0)
     sitemap_timeout_seconds: float = Field(

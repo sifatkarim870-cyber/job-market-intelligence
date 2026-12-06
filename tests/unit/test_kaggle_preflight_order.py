@@ -115,10 +115,7 @@ def notebook(cells: list[str], tmp_path: Path) -> Path:
     path.write_text(
         json.dumps(
             {
-                "cells": [
-                    {"cell_type": "code", "source": [c], "metadata": {}, "outputs": []}
-                    for c in cells
-                ],
+                "cells": [{"cell_type": "code", "source": [c], "metadata": {}, "outputs": []} for c in cells],
                 "metadata": {},
                 "nbformat": 4,
                 "nbformat_minor": 5,
@@ -130,9 +127,7 @@ def notebook(cells: list[str], tmp_path: Path) -> Path:
 
 
 def code_of(path: Path) -> str:
-    return "\n".join(
-        "".join(c["source"]) for c in json.loads(path.read_text(encoding="utf-8"))["cells"]
-    )
+    return "\n".join("".join(c["source"]) for c in json.loads(path.read_text(encoding="utf-8"))["cells"])
 
 
 def test_unpatched_kernel_resolves_the_token_too_late() -> None:
@@ -157,14 +152,8 @@ def test_preflight_runs_before_the_model_is_loaded(patcher, tmp_path: Path) -> N
     patcher.patch(path)
     src = code_of(path)
 
-    main = next(
-        n for n in ast.parse(src).body if isinstance(n, ast.FunctionDef) and n.name == "main"
-    )
-    calls = [
-        c.func.id
-        for c in ast.walk(main)
-        if isinstance(c, ast.Call) and isinstance(c.func, ast.Name)
-    ]
+    main = next(n for n in ast.parse(src).body if isinstance(n, ast.FunctionDef) and n.name == "main")
+    calls = [c.func.id for c in ast.walk(main) if isinstance(c, ast.Call) and isinstance(c.func, ast.Name)]
     assert calls[0] == "find_token", f"first call in main() was {calls[0]!r}, not find_token"
 
 
@@ -194,9 +183,7 @@ def test_verify_rejects_a_reverted_preflight(patcher, tmp_path: Path) -> None:
     good = code_of(path)
 
     reordered = good.replace("    find_token()\n", "", 1)
-    reordered = reordered.replace(
-        "    con = open_corpus()\n", "    con = open_corpus()\n    find_token()\n", 1
-    )
+    reordered = reordered.replace("    con = open_corpus()\n", "    con = open_corpus()\n    find_token()\n", 1)
     with pytest.raises(SystemExit, match="preflight still runs after"):
         patcher.verify(reordered)
 

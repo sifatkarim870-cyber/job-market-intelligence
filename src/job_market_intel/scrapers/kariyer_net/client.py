@@ -87,24 +87,17 @@ class KariyerNetClient:
                 raise TransientHTTPError(f"transport failure talking to {url}: {exc}") from exc
 
             if response.status_code >= 500:
-                raise TransientHTTPError(
-                    f"{url} returned server error status {response.status_code}"
-                )
+                raise TransientHTTPError(f"{url} returned server error status {response.status_code}")
             if response.status_code == 429:
-                raise TransientHTTPError(
-                    f"{url} returned 429 (rate limited): {response.text[:200]!r}"
-                )
+                raise TransientHTTPError(f"{url} returned 429 (rate limited): {response.text[:200]!r}")
             if response.status_code != 200:
                 raise PermanentHTTPError(
-                    f"{url} returned client error status {response.status_code}: "
-                    f"{response.text[:200]!r}"
+                    f"{url} returned client error status {response.status_code}: {response.text[:200]!r}"
                 )
             try:
                 return response.json()
             except ValueError as exc:
-                raise PermanentHTTPError(
-                    f"{url} returned a 200 that was not valid JSON: {exc}"
-                ) from exc
+                raise PermanentHTTPError(f"{url} returned a 200 that was not valid JSON: {exc}") from exc
 
         try:
             return call_with_retry(
@@ -185,9 +178,7 @@ class KariyerNetClient:
 
         if last_error is not None:
             raise last_error
-        raise KariyerNetResponseError(
-            f"Kariyer.net has no detail host configured for jobId={job_id}"
-        )
+        raise KariyerNetResponseError(f"Kariyer.net has no detail host configured for jobId={job_id}")
 
     # -- mapping ---------------------------------------------------------
 
@@ -210,9 +201,7 @@ class KariyerNetClient:
         closing = general.get("closingDateNumeric") or general.get("closingDate")
         posting = general.get("postingDate") or listing_item.get("postingDate")
 
-        company_name = (
-            company.get("companyName") or listing_item.get("companyName") or "Unknown employer"
-        )
+        company_name = company.get("companyName") or listing_item.get("companyName") or "Unknown employer"
         logo = (
             general.get("logoUrlFullPath")
             or general.get("squareLogoUrl")
@@ -223,9 +212,7 @@ class KariyerNetClient:
         )
 
         sectors = position.get("sectors") or []
-        sector_names = [
-            str(item.get("name")) for item in sectors if isinstance(item, dict) and item.get("name")
-        ]
+        sector_names = [str(item.get("name")) for item in sectors if isinstance(item, dict) and item.get("name")]
         company_sector = company.get("companySector")
         if isinstance(company_sector, list):
             company_sector = ", ".join(str(s) for s in company_sector if s)
@@ -237,9 +224,7 @@ class KariyerNetClient:
             position.get("positionName"),
             *sector_names,
         ]
-        job_category_raw = " ".join(str(p) for p in category_parts if p) or listing_item.get(
-            "title"
-        )
+        job_category_raw = " ".join(str(p) for p in category_parts if p) or listing_item.get("title")
         if company_sector:
             job_category_raw = f"{job_category_raw} {company_sector}".strip()
 
@@ -255,9 +240,7 @@ class KariyerNetClient:
             "closing_date": closing,
             "job_url": job_url,
             "employment_type_raw": position.get("workType"),
-            "employment_type_text": (
-                position.get("workTypeText") or listing_item.get("positionTypeText")
-            ),
+            "employment_type_text": (position.get("workTypeText") or listing_item.get("positionTypeText")),
             "work_model_raw": position.get("workModel"),
             "is_remote_work": position.get("isRemoteWork"),
             "position_level_text": position.get("positionLevelText"),
@@ -372,8 +355,7 @@ class KariyerNetClient:
 
         if not records and not failures:
             raise KariyerNetResponseError(
-                "Kariyer.net discovery succeeded but no ad could be assembled -- "
-                "raised rather than returned empty."
+                "Kariyer.net discovery succeeded but no ad could be assembled -- raised rather than returned empty."
             )
         logger.info(
             "Kariyer.net: {} unique id(s) discovered, {} record(s) fetched, {} failure(s)",

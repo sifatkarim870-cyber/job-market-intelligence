@@ -22,9 +22,7 @@ import requests
 #: sites reject requests with no User-Agent at all, so sending *something*
 #: identifiable is both more transparent and more reliable than sending
 #: nothing.
-DEFAULT_USER_AGENT = (
-    "JobMarketIntelligencePlatform-Research/1.0 (+https://example-research-project.local)"
-)
+DEFAULT_USER_AGENT = "JobMarketIntelligencePlatform-Research/1.0 (+https://example-research-project.local)"
 
 
 class HTTPClientError(Exception):
@@ -104,9 +102,7 @@ def fetch_json(
         raise PermanentHTTPError(f"Unexpected request failure for {url}: {exc}") from exc
 
     if response.status_code >= 500:
-        raise TransientHTTPError(
-            f"{url} returned server error status {response.status_code}: {response.text[:500]!r}"
-        )
+        raise TransientHTTPError(f"{url} returned server error status {response.status_code}: {response.text[:500]!r}")
     # 429 (Too Many Requests) is a 4xx status but, unlike the others, IS
     # worth retrying after a cooldown -- added for Reed, whose API can be
     # rate limited with no documented ceiling to plan around in advance
@@ -115,16 +111,12 @@ def fetch_json(
     if response.status_code == 429:
         raise TransientHTTPError(f"{url} returned 429 (rate limited): {response.text[:500]!r}")
     if response.status_code >= 400:
-        raise PermanentHTTPError(
-            f"{url} returned client error status {response.status_code}: {response.text[:500]!r}"
-        )
+        raise PermanentHTTPError(f"{url} returned client error status {response.status_code}: {response.text[:500]!r}")
 
     try:
         return response.json()
     except ValueError as exc:
-        raise PermanentHTTPError(
-            f"{url} returned a 2xx response that was not valid JSON: {exc}"
-        ) from exc
+        raise PermanentHTTPError(f"{url} returned a 2xx response that was not valid JSON: {exc}") from exc
 
 
 def fetch_html(
@@ -178,9 +170,7 @@ def fetch_html(
         raise PermanentHTTPError(f"Unexpected request failure for {url}: {exc}") from exc
 
     if response.status_code >= 500:
-        raise TransientHTTPError(
-            f"{url} returned server error status {response.status_code}: {response.text[:500]!r}"
-        )
+        raise TransientHTTPError(f"{url} returned server error status {response.status_code}: {response.text[:500]!r}")
     # 429 (Too Many Requests) is a 4xx status but, unlike the others, IS
     # worth retrying after a cooldown. ``fetch_json`` has had this branch since
     # it was added for Reed; ``fetch_html`` did not, which meant every
@@ -195,8 +185,6 @@ def fetch_html(
     if response.status_code == 429:
         raise TransientHTTPError(f"{url} returned 429 (rate limited): {response.text[:500]!r}")
     if response.status_code >= 400:
-        raise PermanentHTTPError(
-            f"{url} returned client error status {response.status_code}: {response.text[:500]!r}"
-        )
+        raise PermanentHTTPError(f"{url} returned client error status {response.status_code}: {response.text[:500]!r}")
 
     return response.text

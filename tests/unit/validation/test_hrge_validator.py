@@ -41,9 +41,7 @@ class TestValidate:
         assert any("minimum" in issue for issue in report.issues)
 
     def test_excessive_skip_rate_fails(self, make_raw_hrge_job) -> None:
-        validator = HRGeBatchValidator(
-            settings=HRGeValidationSettings(min_expected_jobs=1, max_skip_rate=0.10)
-        )
+        validator = HRGeBatchValidator(settings=HRGeValidationSettings(min_expected_jobs=1, max_skip_rate=0.10))
         parsed = [make_raw_hrge_job()]
         report = validator.validate([{}, {}, {}, {}], parsed)  # 75% skipped
         assert report.passed is False

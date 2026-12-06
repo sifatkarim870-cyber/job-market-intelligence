@@ -78,8 +78,7 @@ def test_workflow_does_not_use_a_hosted_database_secret(path: pathlib.Path):
     active = [
         line
         for line in text.splitlines()
-        if any(secret in line for secret in DEAD_SECRETS)
-        and not line.lstrip().startswith("#")
+        if any(secret in line for secret in DEAD_SECRETS) and not line.lstrip().startswith("#")
     ]
     assert not active, f"{path.name} still uses a hosted database secret: {active}"
 
@@ -106,9 +105,7 @@ def test_steps_that_dump_a_database_name_one(path: pathlib.Path):
             if '"$PG_BIN/pg_dump" -h' not in run:
                 continue
             env = step.get("env") or {}
-            assert "DATABASE_URL" in env, (
-                f"{path.name}::{job_name}::{name} dumps without naming a DSN"
-            )
+            assert "DATABASE_URL" in env, f"{path.name}::{job_name}::{name} dumps without naming a DSN"
 
 
 @pytest.mark.parametrize("path", workflow_files(), ids=lambda p: p.name)
@@ -125,6 +122,5 @@ def test_seed_steps_name_a_dsn(path: pathlib.Path):
                 "so it defaults to the laptop's DSN and fails on every runner"
             )
             assert "postgres:postgres@localhost:5432/jmi_ci" in run, (
-                f"{path.name}::{job_name}::{step.get('name')} restores without "
-                "pointing at the CI container DSN"
+                f"{path.name}::{job_name}::{step.get('name')} restores without pointing at the CI container DSN"
             )

@@ -479,8 +479,7 @@ class JobsIrelandParser:
     ) -> RawJobsIrelandJob:
         if not html:
             raise JobsIrelandParseError(
-                f"jobsireland.ie posting {job_id} has no detail HTML; the detail "
-                "page was not fetched."
+                f"jobsireland.ie posting {job_id} has no detail HTML; the detail page was not fetched."
             )
         return parse_detail(job_id, html, url=url, listing_page=listing_page, hint=hint)
 

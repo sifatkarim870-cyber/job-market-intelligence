@@ -110,9 +110,7 @@ class KarriereAtPipeline:
                         result.unchanged_count += 1
                 except Exception as exc:  # noqa: BLE001
                     result.failed_count += 1
-                    logger.warning(
-                        "failed to persist Karriere.at job {}: {}", job.source_job_id, exc
-                    )
+                    logger.warning("failed to persist Karriere.at job {}: {}", job.source_job_id, exc)
             session.commit()
         logger.info(
             "Karriere.at run complete: {} inserted, {} updated, {} unchanged, {} failed",

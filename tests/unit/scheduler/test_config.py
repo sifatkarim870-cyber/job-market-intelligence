@@ -52,23 +52,17 @@ class TestSchedulerSettingsOverrides:
         assert settings.scrape_interval_hours == 6
         assert settings.run_immediately_on_start is False
 
-    def test_environment_variable_with_prefix_overrides_default(
-        self, monkeypatch: pytest.MonkeyPatch
-    ) -> None:
+    def test_environment_variable_with_prefix_overrides_default(self, monkeypatch: pytest.MonkeyPatch) -> None:
         monkeypatch.setenv("SCHEDULER_SCRAPE_INTERVAL_HOURS", "6")
         settings = SchedulerSettings()
         assert settings.scrape_interval_hours == 6.0
 
-    def test_indeed_environment_variable_with_prefix_overrides_default(
-        self, monkeypatch: pytest.MonkeyPatch
-    ) -> None:
+    def test_indeed_environment_variable_with_prefix_overrides_default(self, monkeypatch: pytest.MonkeyPatch) -> None:
         monkeypatch.setenv("SCHEDULER_INDEED_SCRAPE_INTERVAL_HOURS", "8")
         settings = SchedulerSettings()
         assert settings.indeed_scrape_interval_hours == 8.0
 
-    def test_unprefixed_environment_variable_is_ignored(
-        self, monkeypatch: pytest.MonkeyPatch
-    ) -> None:
+    def test_unprefixed_environment_variable_is_ignored(self, monkeypatch: pytest.MonkeyPatch) -> None:
         monkeypatch.setenv("SCRAPE_INTERVAL_HOURS", "999")
         settings = SchedulerSettings()
         assert settings.scrape_interval_hours == 12.0

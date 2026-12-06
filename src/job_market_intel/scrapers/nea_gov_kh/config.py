@@ -132,8 +132,5 @@ class NeaGovKhSettings(BaseSettings):
 
     fetch_details: bool = Field(
         default=True,
-        description=(
-            "Fetch each detail page. A run is useless without it; the switch "
-            "keeps offline tests honest."
-        ),
+        description=("Fetch each detail page. A run is useless without it; the switch keeps offline tests honest."),
     )

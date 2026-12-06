@@ -25,10 +25,10 @@ from collections import Counter
 
 sys.stdout.reconfigure(encoding="utf-8", errors="replace")
 
-import psycopg
-from psycopg.rows import dict_row
+import psycopg  # noqa: E402
+from psycopg.rows import dict_row  # noqa: E402
 
-from job_market_intel.normalization.translation import (
+from job_market_intel.normalization.translation import (  # noqa: E402
     NllbTranslator,
     TranslationSettings,
     detect_language,
@@ -56,8 +56,10 @@ def load_translation_cache(conn) -> dict[tuple[str, str], tuple[str, str]]:
     return cache
 
 
-def main() -> int:
-    ap = argparse.ArgumentParser(description="Backfill language detection + title translation for NULL language_code rows")
+def main() -> int:  # noqa: C901
+    ap = argparse.ArgumentParser(
+        description="Backfill language detection + title translation for NULL language_code rows"
+    )
     ap.add_argument("--limit", type=int, default=None, help="Max rows to process")
     ap.add_argument("--batch-size", type=int, default=32, help="NLLB inference batch size")
     args = ap.parse_args()
@@ -105,12 +107,14 @@ def main() -> int:
         probe = desc[:1000] if desc and len(desc) >= 60 else title
         detected = detect_language(probe) or "unknown"
         lang_counter[detected] += 1
-        detected_list.append({
-            "job_id": r["job_id"],
-            "posting_date": r["posting_date"],
-            "job_title": title,
-            "detected_lang": detected,
-        })
+        detected_list.append(
+            {
+                "job_id": r["job_id"],
+                "posting_date": r["posting_date"],
+                "job_title": title,
+                "detected_lang": detected,
+            }
+        )
         if idx % 2500 == 0 or idx == total_rows:
             rate = idx / (time.time() - t_detect)
             print(f"  [{idx:>6,}/{total_rows:,}] detected ({rate:.0f} rows/s)")
@@ -166,7 +170,7 @@ def main() -> int:
         with conn.cursor() as cur:
             if english_rows:
                 cur.executemany(
-                    "UPDATE core.jobs SET language_code = 'en', updated_at = now() WHERE job_id = %s AND posting_date = %s",
+                    "UPDATE core.jobs SET language_code = 'en', updated_at = now() WHERE job_id = %s AND posting_date = %s",  # noqa: E501
                     english_rows,
                 )
             if cached_trans_rows:
@@ -183,7 +187,7 @@ def main() -> int:
                 )
             if unresolved_rows:
                 cur.executemany(
-                    "UPDATE core.jobs SET language_code = %s, updated_at = now() WHERE job_id = %s AND posting_date = %s",
+                    "UPDATE core.jobs SET language_code = %s, updated_at = now() WHERE job_id = %s AND posting_date = %s",  # noqa: E501
                     unresolved_rows,
                 )
             conn.commit()
@@ -207,18 +211,24 @@ def main() -> int:
 
             # Deduplicate unique titles for this language
             unique_titles = list(dict.fromkeys(item["job_title"] for item in job_items))
-            print(f"  Unique titles to translate: {len(unique_titles):,} (saving {len(job_items) - len(unique_titles):,} redundant translations)")
+            print(
+                f"  Unique titles to translate: {len(unique_titles):,} (saving {len(job_items) - len(unique_titles):,} redundant translations)"  # noqa: E501
+            )
 
             # Batch translate unique titles
             title_translations: dict[str, str] = {}
             for start in range(0, len(unique_titles), args.batch_size):
                 slab = unique_titles[start : start + args.batch_size]
                 outputs = translator.translate_batch(slab, flores, batch_size=args.batch_size)
-                for raw_title, en_trans in zip(slab, outputs):
+                for raw_title, en_trans in zip(slab, outputs, strict=False):
                     title_translations[raw_title] = en_trans
 
                 done_unique = min(start + args.batch_size, len(unique_titles))
-                print(f"    Translated {done_unique:>5,}/{len(unique_titles):,} unique titles...", end="\r", flush=True)
+                print(
+                    f"    Translated {done_unique:>5,}/{len(unique_titles):,} unique titles...",
+                    end="\r",
+                    flush=True,
+                )
             print()
 
             # Prepare DB updates for this language
@@ -257,14 +267,16 @@ def main() -> int:
                         )
                     if db_updates_fallback:
                         cur.executemany(
-                            "UPDATE core.jobs SET language_code = %s, updated_at = now() WHERE job_id = %s AND posting_date = %s",
+                            "UPDATE core.jobs SET language_code = %s, updated_at = now() WHERE job_id = %s AND posting_date = %s",  # noqa: E501
                             db_updates_fallback,
                         )
                     conn.commit()
 
             translated_count += len(job_items)
             rate = translated_count / (time.time() - t_trans)
-            print(f"  Committed {len(job_items):,} rows ({translated_count:,}/{pending_count:,} total done at {rate:.1f} rows/s)")
+            print(
+                f"  Committed {len(job_items):,} rows ({translated_count:,}/{pending_count:,} total done at {rate:.1f} rows/s)"  # noqa: E501
+            )
 
     print("\n" + "=" * 70)
     print(f"TRANSLATION BACKFILL COMPLETE in {time.time() - t0:.1f}s")

@@ -29,18 +29,14 @@ class TestTitleSplitting:
         assert job.company_name == "Customer.io"
         assert job.job_title == "Mid-Market Account Executive, Americas"
 
-    def test_splits_on_first_separator_only_when_multiple_colons_present(
-        self, make_raw_wwr_job
-    ) -> None:
+    def test_splits_on_first_separator_only_when_multiple_colons_present(self, make_raw_wwr_job) -> None:
         # A colon inside the job title itself (after the first "Company: ")
         # must not cause a second, wrong split.
         job = make_raw_wwr_job(title="GitLab: Associate Solutions Architect: EMEA")
         assert job.company_name == "GitLab"
         assert job.job_title == "Associate Solutions Architect: EMEA"
 
-    def test_direct_job_title_and_company_name_bypass_title_splitting(
-        self, make_raw_wwr_job
-    ) -> None:
+    def test_direct_job_title_and_company_name_bypass_title_splitting(self, make_raw_wwr_job) -> None:
         # Test-ergonomics escape hatch: constructing directly with
         # job_title=/company_name= should not require also composing a
         # matching "title" string.
@@ -64,9 +60,7 @@ class TestTitleSplitting:
 
 class TestSourceJobIdExtraction:
     def test_extracts_trailing_slug_from_guid_url(self, make_raw_wwr_job) -> None:
-        job = make_raw_wwr_job(
-            guid="https://weworkremotely.com/remote-jobs/acme-corp-backend-engineer"
-        )
+        job = make_raw_wwr_job(guid="https://weworkremotely.com/remote-jobs/acme-corp-backend-engineer")
         assert job.source_job_id == "acme-corp-backend-engineer"
 
     def test_strips_trailing_slash_before_extracting_slug(self, make_raw_wwr_job) -> None:
@@ -135,9 +129,7 @@ class TestRFC822DateParsing:
         assert job.posting_date is None
         assert job.closing_date is None
 
-    def test_unparseable_date_string_yields_none_rather_than_raising(
-        self, make_raw_wwr_job
-    ) -> None:
+    def test_unparseable_date_string_yields_none_rather_than_raising(self, make_raw_wwr_job) -> None:
         # Matches RemoteOK's skip-don't-crash philosophy for dates: a
         # missing date is recoverable, unlike a missing title or URL.
         job = make_raw_wwr_job(pubdate="not a date at all")

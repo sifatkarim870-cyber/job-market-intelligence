@@ -175,9 +175,7 @@ def test_build_location_normalises_wp_region_and_dedupes() -> None:
 
 
 def test_build_location_handles_singapore_and_missing_parts() -> None:
-    assert build_location({"addressRegion": "Singapore", "addressCountry": "SG"})[0] == (
-        "Singapore; SG"
-    )
+    assert build_location({"addressRegion": "Singapore", "addressCountry": "SG"})[0] == ("Singapore; SG")
     assert build_location({"addressCountry": "Malaysia"})[0] == "MY"
     assert build_location({})[0] == "MY"
 
@@ -215,10 +213,7 @@ def test_parse_date(raw: object, expected: datetime | None) -> None:
 
 
 def test_normalize_description_decodes_entities_and_html() -> None:
-    raw = (
-        "Kelayakan &quot;Minimum 1 tahun&quot;.\n\n"
-        "<ul><li>Mahir Mandarin</li><li>Boleh bekerja syif</li></ul>"
-    )
+    raw = "Kelayakan &quot;Minimum 1 tahun&quot;.\n\n<ul><li>Mahir Mandarin</li><li>Boleh bekerja syif</li></ul>"
     text = normalize_description(raw)
     assert '"Minimum 1 tahun"' in text
     assert "Mahir Mandarin" in text
@@ -304,8 +299,7 @@ def _page(job_posting: dict | None = None, *, breadcrumb_first: bool = True) -> 
     }
     order = ("breadcrumb", "job") if breadcrumb_first else ("job", "breadcrumb")
     scripts = "".join(
-        f'<script type="application/ld+json">{json.dumps(blocks[key], ensure_ascii=False)}</script>'
-        for key in order
+        f'<script type="application/ld+json">{json.dumps(blocks[key], ensure_ascii=False)}</script>' for key in order
     )
     return f"<html><head>{scripts}</head><body><h1>Ad</h1></body></html>"
 
@@ -326,9 +320,7 @@ def test_extract_job_posting_finds_a_graph_member() -> None:
             _job_posting(title="Graph job"),
         ],
     }
-    html = (
-        f'<html><head><script type="application/ld+json">{json.dumps(graph)}</script></head></html>'
-    )
+    html = f'<html><head><script type="application/ld+json">{json.dumps(graph)}</script></head></html>'
     from bs4 import BeautifulSoup
 
     assert extract_job_posting(BeautifulSoup(html, "html.parser"))["title"] == "Graph job"
@@ -488,8 +480,7 @@ def test_parse_jobs_skips_bad_pages_and_keeps_good_ones() -> None:
 
 def _urlset(*pairs: tuple[str, str]) -> str:
     urls = "".join(
-        f"<url><loc>https://www.maukerja.my/job/{job_id}-{slug}</loc>"
-        f"<lastmod>2026-11-20</lastmod></url>"
+        f"<url><loc>https://www.maukerja.my/job/{job_id}-{slug}</loc><lastmod>2026-11-20</lastmod></url>"
         for job_id, slug in pairs
     )
     return (
@@ -572,9 +563,7 @@ def _entries(n: int) -> list[SitemapEntry]:
 
 
 def test_select_window_takes_fresh_rows_then_the_pinned_tail() -> None:
-    client = MaukerjaMyClient(
-        MaukerjaMySettings(fresh_rows=2, start_offset=5, inter_request_delay_seconds=0)
-    )
+    client = MaukerjaMyClient(MaukerjaMySettings(fresh_rows=2, start_offset=5, inter_request_delay_seconds=0))
     # fresh_rows=2 -> positions 0,1; the tail starts at position 2, so a
     # pinned start_offset of 5 is tail index 5 = position 7.
     selected = client.select_window(_entries(10), budget=4)
@@ -654,14 +643,10 @@ def test_fetch_raw_jobs_selects_and_fetches_pages() -> None:
     documents = {
         "https://www.maukerja.my/sitemap.xml": _index("https://www.maukerja.my/mk_job.xml"),
         "https://www.maukerja.my/mk_job.xml": _index("https://www.maukerja.my/mk_job1.xml"),
-        "https://www.maukerja.my/mk_job1.xml": _urlset(
-            *[(f"id{i:08d}", f"job-{i}") for i in range(5)]
-        ),
+        "https://www.maukerja.my/mk_job1.xml": _urlset(*[(f"id{i:08d}", f"job-{i}") for i in range(5)]),
     }
     pages = {f"https://www.maukerja.my/job/id{i:08d}-job-{i}": _page() for i in range(5)}
-    client = _FakeClient(
-        documents, pages, fresh_rows=2, start_offset=0, inter_request_delay_seconds=0
-    )
+    client = _FakeClient(documents, pages, fresh_rows=2, start_offset=0, inter_request_delay_seconds=0)
 
     records, failures, total = client.fetch_raw_jobs(max_jobs=3)
 
@@ -675,9 +660,7 @@ def test_fetch_raw_jobs_records_a_failed_page_and_skips_it() -> None:
     documents = {
         "https://www.maukerja.my/sitemap.xml": _index("https://www.maukerja.my/mk_job.xml"),
         "https://www.maukerja.my/mk_job.xml": _index("https://www.maukerja.my/mk_job1.xml"),
-        "https://www.maukerja.my/mk_job1.xml": _urlset(
-            ("aaa0000001", "a"), ("bbb0000002", "b"), ("ccc0000003", "c")
-        ),
+        "https://www.maukerja.my/mk_job1.xml": _urlset(("aaa0000001", "a"), ("bbb0000002", "b"), ("ccc0000003", "c")),
     }
     pages = {
         "https://www.maukerja.my/job/aaa0000001-a": _page(),

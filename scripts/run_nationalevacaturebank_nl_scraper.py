@@ -52,9 +52,7 @@ def main() -> int:
         overrides["max_jobs_per_run"] = args.max_jobs
     if args.pages:
         overrides["pages_per_run"] = args.pages
-    pipeline = NationaleVacaturebankNlPipeline(
-        settings=NationaleVacaturebankNlSettings(**overrides)
-    )
+    pipeline = NationaleVacaturebankNlPipeline(settings=NationaleVacaturebankNlSettings(**overrides))
     store_db = not args.no_db
 
     logger.info("Starting Nationale Vacaturebank pipeline (store_db={}).", store_db)
@@ -91,7 +89,7 @@ def main() -> int:
     print("=" * 72)
 
     logger.info("Nationale Vacaturebank pipeline run finished.")
-    return runner_exit_code(run_result, store_db=store_db)
+    return runner_exit_code(run_result, store_db=not args.no_db)
 
 
 if __name__ == "__main__":

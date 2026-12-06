@@ -37,11 +37,7 @@ def _repair_unescaped_description(content: str) -> str | None:
         return None
     raw = match.group(2)
     escaped = (
-        raw.replace("\\", "\\\\")
-        .replace('"', '\\"')
-        .replace("\r", "\\r")
-        .replace("\n", "\\n")
-        .replace("\t", "\\t")
+        raw.replace("\\", "\\\\").replace('"', '\\"').replace("\r", "\\r").replace("\n", "\\n").replace("\t", "\\t")
     )
     return content[: match.start(2)] + escaped + content[match.end(2) :]
 

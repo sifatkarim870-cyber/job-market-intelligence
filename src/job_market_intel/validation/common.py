@@ -150,16 +150,10 @@ def validate_batch(
     skip_rate = (total_skipped / total_raw_records) if total_raw_records else 0.0
 
     id_counts = Counter(record.source_job_id for record in parsed_records)
-    duplicate_source_job_ids = sorted(
-        [source_job_id for source_job_id, count in id_counts.items() if count > 1]
-    )
+    duplicate_source_job_ids = sorted([source_job_id for source_job_id, count in id_counts.items() if count > 1])
 
     missing_field_rates = {
-        field_name: (
-            sum(1 for record in parsed_records if check(record)) / total_parsed
-            if total_parsed
-            else 0.0
-        )
+        field_name: (sum(1 for record in parsed_records if check(record)) / total_parsed if total_parsed else 0.0)
         for field_name, check in missing_field_checks.items()
     }
 

@@ -63,9 +63,7 @@ class ShineClient:
     def _get(self, url: str) -> str:
         req = urllib.request.Request(url, headers={"User-Agent": self._settings.user_agent})
         try:
-            with urllib.request.urlopen(
-                req, timeout=self._settings.request_timeout_seconds
-            ) as resp:
+            with urllib.request.urlopen(req, timeout=self._settings.request_timeout_seconds) as resp:
                 return resp.read().decode("utf-8", errors="replace")
         except urllib.error.URLError as exc:
             raise ShineFetchError(f"HTTP request failed for {url}: {exc}") from exc
@@ -73,10 +71,7 @@ class ShineClient:
     def listing_url(self, page: int = 1) -> str:
         if page <= 1:
             return f"{self._settings.base_url}{self._settings.listing_path}"
-        return (
-            f"{self._settings.base_url}{self._settings.listing_path}"
-            f"-{self._settings.listing_next_suffix + page - 2}"
-        )
+        return f"{self._settings.base_url}{self._settings.listing_path}-{self._settings.listing_next_suffix + page - 2}"
 
     def detail_url(self, job_id: str) -> str:
         return f"{self._settings.base_url}/jobs/x/x/{job_id}"

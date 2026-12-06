@@ -53,9 +53,7 @@ class JobAmPipeline:
         self.settings = settings or JobAmSettings()
         self.client = client or JobAmClient(settings=self.settings)
         self.parser = parser or JobAmParser()
-        self.validator = validator or JobAmBatchValidator(
-            settings=validation_settings or JobAmValidationSettings()
-        )
+        self.validator = validator or JobAmBatchValidator(settings=validation_settings or JobAmValidationSettings())
         if cleaner is None:
             from job_market_intel.cleaning.jobam_cleaner import JobAmCleaner
 
@@ -68,9 +66,7 @@ class JobAmPipeline:
             repository = JobRepository()
         self.repository = repository
 
-    def run(
-        self, *, store_db: bool = True, session_override: Any | None = None
-    ) -> JobAmPipelineRunResult:
+    def run(self, *, store_db: bool = True, session_override: Any | None = None) -> JobAmPipelineRunResult:
         """Run the Job.am pipeline end-to-end."""
         logger.info("Starting Job.am automated pipeline run (store_db={}).", store_db)
 
@@ -111,9 +107,7 @@ class JobAmPipeline:
         result: JobAmPipelineRunResult,
     ) -> None:
         source_id = self.repository.get_source_id_by_code(session, "jobam")
-        session_id = self.repository.create_scraping_session(
-            session, source_id=source_id, trigger_type="manual"
-        )
+        session_id = self.repository.create_scraping_session(session, source_id=source_id, trigger_type="manual")
         result.session_id = session_id
 
         counts = self.repository.save_cleaned_jobs(

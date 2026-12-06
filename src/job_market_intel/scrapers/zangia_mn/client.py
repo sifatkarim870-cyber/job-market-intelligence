@@ -128,8 +128,7 @@ class ZangiaClient:
             )
         except TransientHTTPError as exc:
             raise ZangiaFetchError(
-                f"Could not reach Zangia ({what}) after "
-                f"{settings.max_retry_attempts} attempts: {exc}"
+                f"Could not reach Zangia ({what}) after {settings.max_retry_attempts} attempts: {exc}"
             ) from exc
         except PermanentHTTPError as exc:
             raise ZangiaFetchError(f"Zangia request failed permanently ({what}): {exc}") from exc
@@ -138,20 +137,15 @@ class ZangiaClient:
     def _get_listing_page(self, page: int) -> dict:
         """GET one listing page and return the paginator envelope."""
         params = {"page": page, "limit": self._settings.page_size}
-        response = self._request(
-            self._settings.list_url, params=params, what=f"listing page {page}"
-        )
+        response = self._request(self._settings.list_url, params=params, what=f"listing page {page}")
         try:
             payload = response.json()
         except ValueError as exc:
             raise ZangiaFetchError(
-                f"Zangia listing page {page} returned non-JSON (payload "
-                f"shape change or block?): {exc}"
+                f"Zangia listing page {page} returned non-JSON (payload shape change or block?): {exc}"
             ) from exc
         if not isinstance(payload, dict):
-            raise ZangiaFetchError(
-                f"Zangia listing page {page} returned a non-object JSON payload."
-            )
+            raise ZangiaFetchError(f"Zangia listing page {page} returned a non-object JSON payload.")
         return payload
 
     @staticmethod
@@ -214,8 +208,7 @@ class ZangiaClient:
 
         selected = selected[:limit]
         logger.info(
-            "Zangia discovery selected {} unique listing rows (window {}, "
-            "listing pages {}-{} read).",
+            "Zangia discovery selected {} unique listing rows (window {}, listing pages {}-{} read).",
             len(selected),
             limit,
             first_page,

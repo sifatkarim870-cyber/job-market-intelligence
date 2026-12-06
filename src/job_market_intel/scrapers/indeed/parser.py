@@ -77,9 +77,7 @@ def _card_benefits(card: Tag) -> list[str]:
     container = _find_by_testid(card, "benefits-test")
     if container is None:
         return []
-    return [
-        li.get_text(" ", strip=True) for li in container.find_all("li") if li.get_text(strip=True)
-    ]
+    return [li.get_text(" ", strip=True) for li in container.find_all("li") if li.get_text(strip=True)]
 
 
 def _card_metadata_items(card: Tag) -> list[str]:
@@ -95,9 +93,7 @@ def _card_metadata_items(card: Tag) -> list[str]:
     container = card.find("ul", class_=re.compile(r"\bmetadataContainer\b"))
     if container is None:
         return []
-    return [
-        li.get_text(" ", strip=True) for li in container.find_all("li") if li.get_text(strip=True)
-    ]
+    return [li.get_text(" ", strip=True) for li in container.find_all("li") if li.get_text(strip=True)]
 
 
 def parse_search_page(

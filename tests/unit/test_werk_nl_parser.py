@@ -58,9 +58,7 @@ def test_parse_amount(raw: str, expected: float | None) -> None:
         ("€ 45.000 per jaar", (45000.0, None, "yearly", True)),
     ],
 )
-def test_parse_salary_indication(
-    raw: object, expected: tuple[float | None, float | None, str, bool]
-) -> None:
+def test_parse_salary_indication(raw: object, expected: tuple[float | None, float | None, str, bool]) -> None:
     assert parse_salary_indication(raw) == expected
 
 

@@ -58,9 +58,7 @@ class HRGePipeline:
         self.settings = settings or HRGeSettings()
         self.client = client or HRGeClient(settings=self.settings)
         self.parser = parser or HRGeParser()
-        self.validator = validator or HRGeBatchValidator(
-            settings=validation_settings or HRGeValidationSettings()
-        )
+        self.validator = validator or HRGeBatchValidator(settings=validation_settings or HRGeValidationSettings())
         if cleaner is None:
             from job_market_intel.cleaning.hrge_cleaner import HRGeCleaner
 
@@ -73,9 +71,7 @@ class HRGePipeline:
             repository = JobRepository()
         self.repository = repository
 
-    def run(
-        self, *, store_db: bool = True, session_override: Any | None = None
-    ) -> HRGePipelineRunResult:
+    def run(self, *, store_db: bool = True, session_override: Any | None = None) -> HRGePipelineRunResult:
         """Run the HR.ge pipeline end-to-end."""
         logger.info("Starting HR.ge automated pipeline run (store_db={}).", store_db)
 
@@ -116,9 +112,7 @@ class HRGePipeline:
         result: HRGePipelineRunResult,
     ) -> None:
         source_id = self.repository.get_source_id_by_code(session, "hrge")
-        session_id = self.repository.create_scraping_session(
-            session, source_id=source_id, trigger_type="manual"
-        )
+        session_id = self.repository.create_scraping_session(session, source_id=source_id, trigger_type="manual")
         result.session_id = session_id
 
         # commit_every bounds what a mid-batch timeout costs. A savepoint (see

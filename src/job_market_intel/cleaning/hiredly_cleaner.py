@@ -80,8 +80,7 @@ def map_pay_period(unit_text: str | None) -> str | None:
     mapped = _PAY_PERIOD_BY_UNIT.get(unit_text.strip().upper())
     if mapped is None:
         logger.warning(
-            "Unrecognized Hiredly salary unitText {!r} -- pay_period left None "
-            "rather than guessed.",
+            "Unrecognized Hiredly salary unitText {!r} -- pay_period left None rather than guessed.",
             unit_text,
         )
     return mapped
@@ -169,9 +168,7 @@ class HiredlyCleaner:
             apply_url=raw_job.url,
             original_url=raw_job.url or "",
             posting_date=_to_datetime(raw_job.posted_date),
-            closing_date=_to_datetime(
-                storable_closing_date(raw_job.posted_date, raw_job.closing_date)
-            ),
+            closing_date=_to_datetime(storable_closing_date(raw_job.posted_date, raw_job.closing_date)),
             data_quality_score=_quality_score(raw_job, body),
             raw_payload=payload,
             currency_iso_code=raw_job.salary_currency or "MYR",
@@ -199,7 +196,6 @@ class HiredlyCleaner:
             )
         if raw_jobs and not cleaned:
             logger.error(
-                "every Hiredly posting failed cleaning -- the scraper will report "
-                "success while persisting nothing"
+                "every Hiredly posting failed cleaning -- the scraper will report success while persisting nothing"
             )
         return cleaned

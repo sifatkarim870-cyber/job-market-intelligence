@@ -198,9 +198,7 @@ def _token() -> str:
     # which is what CI provides. On the laptop the token lives in a file that
     # nothing points at by default, so fall back to it before giving up -- the
     # same order restore_state_snapshot.py uses.
-    default_file = pathlib.Path(
-        r"D:\Research_Project\JobMarketAnalysisPlatform\DataBase\Hugging_Face_token.txt"
-    )
+    default_file = pathlib.Path(r"D:\Research_Project\JobMarketAnalysisPlatform\DataBase\Hugging_Face_token.txt")
     if default_file.exists():
         return default_file.read_text(encoding="utf-8").strip()
     raise SystemExit("no HF token: set HF_TOKEN, or CORPUS_HF_TOKEN, or CORPUS_HF_TOKEN_FILE")
@@ -227,9 +225,7 @@ def read_ledger(api, repo_id: str) -> dict:
 def merged_paths(engine) -> set[str]:
     """Shard paths already folded into local."""
     with engine.connect() as conn:
-        exists = conn.execute(
-            text("SELECT to_regclass(:t) IS NOT NULL"), {"t": LEDGER_TABLE}
-        ).scalar_one()
+        exists = conn.execute(text("SELECT to_regclass(:t) IS NOT NULL"), {"t": LEDGER_TABLE}).scalar_one()
         if not exists:
             return set()
         rows = conn.execute(text(f"SELECT shard_path FROM {LEDGER_TABLE}")).all()
@@ -245,24 +241,19 @@ def label_maps(engine) -> dict[str, dict[str, int]]:
                 text(f"SELECT {val_col}::text, {id_col} FROM {table} WHERE {val_col} IS NOT NULL")
             ).all()
             maps[column] = {r[0]: r[1] for r in rows}
-        maps["source_code"] = dict(
-            conn.execute(text("SELECT source_code, source_id FROM ref.sources")).all()
-        )
+        maps["source_code"] = dict(conn.execute(text("SELECT source_code, source_id FROM ref.sources")).all())
         # The shard already stores normalized_title_id as the id (SHARD_SELECT
         # casts it to ::text), so it is validated against the table rather than
         # translated through it -- but only ids that actually exist are kept, so
         # a stale shard cannot write a dangling foreign key.
         known_titles = {
             r[0]
-            for r in conn.execute(
-                text("SELECT normalized_title_id FROM ref.normalized_job_titles")
-            ).all()
+            for r in conn.execute(text("SELECT normalized_title_id FROM ref.normalized_job_titles")).all()
             if r[0] is not None
         }
         maps["normalized_title_id"] = {str(t): t for t in known_titles}
         maps["salary_currency"] = {
-            str(r[0]): r[1]
-            for r in conn.execute(text("SELECT iso_code, currency_id FROM ref.currencies")).all()
+            str(r[0]): r[1] for r in conn.execute(text("SELECT iso_code, currency_id FROM ref.currencies")).all()
         }
     return maps
 
@@ -292,9 +283,7 @@ def unknown_company_id(engine) -> int:
     return company_id
 
 
-def resolve_shard_companies(
-    engine, rows: list[dict], cache: dict[str, int] | None = None
-) -> dict[str, int]:
+def resolve_shard_companies(engine, rows: list[dict], cache: dict[str, int] | None = None) -> dict[str, int]:
     """``company_name`` -> ``company_id`` for one shard, creating missing rows.
 
     ``core.companies`` has no unique constraint on ``normalized_name``, so this
@@ -320,8 +309,7 @@ def resolve_shard_companies(
             if company_id is None:
                 row = conn.execute(
                     text(
-                        "SELECT company_id FROM core.companies "
-                        "WHERE normalized_name = :n ORDER BY company_id LIMIT 1"
+                        "SELECT company_id FROM core.companies WHERE normalized_name = :n ORDER BY company_id LIMIT 1"
                     ),
                     {"n": normalized},
                 ).first()
@@ -741,9 +729,7 @@ def main(argv: list[str] | None = None) -> int:
     ap.add_argument(
         "--remerge",
         action="store_true",
-        help=(
-            "re-fold shards already recorded in public.ci_merged_shards (ON CONFLICT keeps it safe)"
-        ),
+        help=("re-fold shards already recorded in public.ci_merged_shards (ON CONFLICT keeps it safe)"),
     )
     ap.add_argument("--source", help="merge one source_code only")
     args = ap.parse_args(argv)
@@ -788,9 +774,7 @@ def main(argv: list[str] | None = None) -> int:
     total_in = total_new = total_conflict = 0
     for code, path, expected_rows in candidates:
         try:
-            local = hf_hub_download(
-                repo_id=args.repo, filename=path, repo_type="dataset", token=api.token
-            )
+            local = hf_hub_download(repo_id=args.repo, filename=path, repo_type="dataset", token=api.token)
         except Exception as exc:  # noqa: BLE001
             # A ledger path that is not in the repo means a snapshot export
             # already replaced that shard. Report it; do not fail the merge.
@@ -822,9 +806,7 @@ def main(argv: list[str] | None = None) -> int:
             continue
 
         company_by_name = resolve_shard_companies(engine, rows, company_cache)
-        inserted, conflicted = insert_shard(
-            engine, rows, code, maps, company_by_name, fallback_company_id, path
-        )
+        inserted, conflicted = insert_shard(engine, rows, code, maps, company_by_name, fallback_company_id, path)
         with engine.begin() as conn:
             conn.execute(
                 text(

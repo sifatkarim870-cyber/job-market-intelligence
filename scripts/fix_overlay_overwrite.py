@@ -233,9 +233,7 @@ def kaggle(*args: str) -> subprocess.CompletedProcess:
 
 
 def code_of(nb: dict) -> str:
-    return "\n".join(
-        "".join(c["source"]) for c in nb.get("cells", []) if c.get("cell_type") == "code"
-    )
+    return "\n".join("".join(c["source"]) for c in nb.get("cells", []) if c.get("cell_type") == "code")
 
 
 def top_level_names(source: str) -> set[str]:
@@ -286,9 +284,7 @@ def patch(nb_path: pathlib.Path) -> bool:
         # "publish this run's rows only" fallback) must be re-patched, because
         # that version destroys the overlay exactly as the original did.
         broken_markers = ("download_repo_file", "publishing this run's rows only")
-        already_merged = "refusing to publish" in source and not any(
-            m in source for m in broken_markers
-        )
+        already_merged = "refusing to publish" in source and not any(m in source for m in broken_markers)
         if already_merged and "CANDIDATE_LABELS" not in source:
             # Already merged, but the constant a previous bad patch deleted has
             # to come back, or find_token raises NameError.
@@ -308,9 +304,7 @@ def patch(nb_path: pathlib.Path) -> bool:
 
         lines = source.splitlines(keepends=True)
         tree = ast.parse(source)
-        target = next(
-            n for n in tree.body if isinstance(n, ast.FunctionDef) and n.name == "upload_overlay"
-        )
+        target = next(n for n in tree.body if isinstance(n, ast.FunctionDef) and n.name == "upload_overlay")
         # end_lineno is 1-based and inclusive; convert to a 0-based slice.
         head = "".join(lines[: target.lineno - 1])
         tail = "".join(lines[target.end_lineno :])

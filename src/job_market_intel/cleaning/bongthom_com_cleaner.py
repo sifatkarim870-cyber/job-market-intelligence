@@ -189,8 +189,7 @@ class BongthomCleaner:
         salary_min, salary_max = parse_salary(raw_job.salary_text_raw)
         if salary_min is not None and salary_max is not None and salary_min > salary_max:
             logger.warning(
-                "BongThom job {}: reversed salary range (min={}, max={}); "
-                "swapping to satisfy ck_job_salaries_range.",
+                "BongThom job {}: reversed salary range (min={}, max={}); swapping to satisfy ck_job_salaries_range.",
                 raw_job.source_job_id,
                 salary_min,
                 salary_max,

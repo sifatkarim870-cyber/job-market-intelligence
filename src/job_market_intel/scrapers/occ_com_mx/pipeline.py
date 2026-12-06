@@ -40,22 +40,17 @@ class OccComMxPipeline(HtmlScraperPipeline):
         site_config: BrowserSiteConfig | None = None,
     ) -> None:
         browser_settings = settings or BrowserScraperSettings()
-        browser_site_config = site_config or load_browser_site_config(
-            source_code, browser_settings.sites_dir
-        )
+        browser_site_config = site_config or load_browser_site_config(source_code, browser_settings.sites_dir)
         super().__init__(
             source_code=source_code,
             settings=browser_settings,  # type: ignore[arg-type]
             validation_settings=validation_settings,
-            client=client
-            or OccComMxClient(source_code, browser_settings, browser_site_config),
+            client=client or OccComMxClient(source_code, browser_settings, browser_site_config),
             parser=parser,
             validator=validator,
             cleaner=cleaner,
             site_config=browser_site_config,
         )
 
-    def run(
-        self, *, store_db: bool = True, max_jobs: int | None = None
-    ) -> HtmlScraperPipelineRunResult:
+    def run(self, *, store_db: bool = True, max_jobs: int | None = None) -> HtmlScraperPipelineRunResult:
         return super().run(store_db=store_db, max_jobs=max_jobs)

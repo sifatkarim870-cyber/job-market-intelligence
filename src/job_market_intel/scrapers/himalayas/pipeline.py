@@ -34,9 +34,7 @@ class HimalayasPipelineRunResult(BaseModel):
 
     raw_count: int = Field(..., description="Total raw records fetched.")
     parsed_count: int = Field(..., description="Records that passed validation.")
-    filtered_count: int = Field(
-        default=0, description="Records dropped by the category focus filter."
-    )
+    filtered_count: int = Field(default=0, description="Records dropped by the category focus filter.")
     validation_passed: bool = Field(..., description="Whether batch validation passed.")
     cleaned_count: int = Field(..., description="Jobs cleaned and normalized.")
     inserted_count: int = Field(0, description="New jobs inserted.")
@@ -78,9 +76,7 @@ class HimalayasPipeline:
             repository = JobRepository()
         self.repository = repository
 
-    def run(
-        self, *, store_db: bool = True, session_override: Any | None = None
-    ) -> HimalayasPipelineRunResult:
+    def run(self, *, store_db: bool = True, session_override: Any | None = None) -> HimalayasPipelineRunResult:
         logger.info("Starting Himalayas pipeline run (store_db={}).", store_db)
 
         raw_jobs = self.client.fetch_raw_jobs()
@@ -145,9 +141,7 @@ class HimalayasPipeline:
         result: HimalayasPipelineRunResult,
     ) -> None:
         source_id = self.repository.get_source_id_by_code(session, "himalayas")
-        session_id = self.repository.create_scraping_session(
-            session, source_id=source_id, trigger_type="scheduled"
-        )
+        session_id = self.repository.create_scraping_session(session, source_id=source_id, trigger_type="scheduled")
         result.session_id = session_id
 
         counts = self.repository.save_cleaned_jobs(

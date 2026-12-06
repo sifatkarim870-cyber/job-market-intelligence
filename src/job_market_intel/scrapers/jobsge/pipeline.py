@@ -25,9 +25,7 @@ class JobsGePipelineRunResult(BaseModel):
     parsed_count: int = Field(..., description="Records parsed into typed models.")
     validation_passed: bool = Field(..., description="Whether batch validation passed.")
     cleaned_count: int = Field(..., description="Records cleaned and normalized.")
-    with_english_title: int = Field(
-        default=0, description="Postings where the listing supplied an English title."
-    )
+    with_english_title: int = Field(default=0, description="Postings where the listing supplied an English title.")
     inserted_count: int = Field(default=0, description="New jobs inserted.")
     updated_count: int = Field(default=0, description="Existing jobs updated.")
     unchanged_count: int = Field(default=0, description="Skipped (identical content hash).")

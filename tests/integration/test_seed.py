@@ -209,10 +209,7 @@ class TestDuplicatePrevention:
     def test_no_duplicate_currency_codes(self, conn):
         seed_currencies(conn)
         dupes = conn.execute(
-            text(
-                "SELECT iso_code, count(*) FROM ref.currencies "
-                "GROUP BY iso_code HAVING count(*) > 1"
-            )
+            text("SELECT iso_code, count(*) FROM ref.currencies GROUP BY iso_code HAVING count(*) > 1")
         ).all()
         assert dupes == []
 
@@ -293,7 +290,5 @@ class TestAdminBootstrap:
         seed_roles(conn)
         result = seed_admin_user(conn)
         assert result.inserted == 1
-        row = conn.execute(
-            text("SELECT role_id FROM auth.users WHERE email = 'test-admin@example.com'")
-        ).first()
+        row = conn.execute(text("SELECT role_id FROM auth.users WHERE email = 'test-admin@example.com'")).first()
         assert row is not None

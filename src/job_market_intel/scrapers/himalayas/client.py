@@ -130,9 +130,7 @@ class HimalayasClient:
                         attempts,
                     )
                 else:
-                    raise HimalayasPermanentError(
-                        f"Himalayas returned HTTP {response.status_code} for {url}"
-                    )
+                    raise HimalayasPermanentError(f"Himalayas returned HTTP {response.status_code} for {url}")
 
             if attempt < attempts:
                 time.sleep(self.settings.retry_backoff_seconds * (2 ** (attempt - 1)))

@@ -142,17 +142,13 @@ def test_map_region_code(raw: object, expected: str | None) -> None:
 
 
 def test_build_location_composes_city_region_and_country() -> None:
-    location, parts = build_location(
-        {"addressLocality": "Copiapó", "addressRegion": "AT", "addressCountry": "CL"}
-    )
+    location, parts = build_location({"addressLocality": "Copiapó", "addressRegion": "AT", "addressCountry": "CL"})
     assert location == "Copiapó; Atacama; CL"
     assert parts["country_iso2"] == "CL"
 
 
 def test_build_location_handles_country_name_and_missing_city() -> None:
-    assert build_location({"addressRegion": "RM", "addressCountry": "Chile"})[0] == (
-        "Metropolitana de Santiago; CL"
-    )
+    assert build_location({"addressRegion": "RM", "addressCountry": "Chile"})[0] == ("Metropolitana de Santiago; CL")
     assert build_location({"addressCountry": "Chile"})[0] == "CL"
     assert build_location({})[0] == "CL"
 
@@ -249,12 +245,9 @@ def _page(job_posting: dict | None = None, *, breadcrumb_first: bool = True) -> 
         "job": job_posting if job_posting is not None else _job_posting(),
         "related": {"@context": "http://schema.org", "@type": "ItemList", "itemListElement": []},
     }
-    order = (
-        ("breadcrumb", "job", "related") if breadcrumb_first else ("related", "job", "breadcrumb")
-    )
+    order = ("breadcrumb", "job", "related") if breadcrumb_first else ("related", "job", "breadcrumb")
     scripts = "".join(
-        f'<script type="application/ld+json">{json.dumps(blocks[key], ensure_ascii=False)}</script>'
-        for key in order
+        f'<script type="application/ld+json">{json.dumps(blocks[key], ensure_ascii=False)}</script>' for key in order
     )
     return f"<html><head>{scripts}</head><body><h1>Ad</h1></body></html>"
 
@@ -276,9 +269,7 @@ def test_extract_job_posting_finds_a_graph_member() -> None:
             _job_posting(title="Graph job"),
         ],
     }
-    html = (
-        f'<html><head><script type="application/ld+json">{json.dumps(graph)}</script></head></html>'
-    )
+    html = f'<html><head><script type="application/ld+json">{json.dumps(graph)}</script></head></html>'
     from bs4 import BeautifulSoup
 
     assert extract_job_posting(BeautifulSoup(html, "html.parser"))["title"] == "Graph job"
@@ -463,9 +454,7 @@ def _entries(n: int) -> list[SitemapEntry]:
 
 
 def test_select_window_takes_fresh_rows_then_the_pinned_tail() -> None:
-    client = ChiletrabajosClClient(
-        ChiletrabajosClSettings(fresh_rows=2, start_offset=5, inter_request_delay_seconds=0)
-    )
+    client = ChiletrabajosClClient(ChiletrabajosClSettings(fresh_rows=2, start_offset=5, inter_request_delay_seconds=0))
     # fresh_rows=2 -> positions 0,1; the tail starts at position 2, so a
     # pinned start_offset of 5 is tail index 5 = position 7.
     selected = client.select_window(_entries(10), budget=4)
@@ -473,9 +462,7 @@ def test_select_window_takes_fresh_rows_then_the_pinned_tail() -> None:
 
 
 def test_select_window_returns_everything_when_the_budget_covers_it() -> None:
-    client = ChiletrabajosClClient(
-        ChiletrabajosClSettings(fresh_rows=2, inter_request_delay_seconds=0)
-    )
+    client = ChiletrabajosClClient(ChiletrabajosClSettings(fresh_rows=2, inter_request_delay_seconds=0))
     selected = client.select_window(_entries(3), budget=10)
     assert [entry.position for entry in selected] == [0, 1, 2]
 
@@ -514,9 +501,7 @@ class _FakeClient(ChiletrabajosClClient):
 def test_fetch_raw_jobs_selects_and_fetches_pages() -> None:
     entries = _entries(5)
     pages = {entry.url: _page() for entry in entries}
-    client = _FakeClient(
-        entries, pages, fresh_rows=2, start_offset=0, inter_request_delay_seconds=0
-    )
+    client = _FakeClient(entries, pages, fresh_rows=2, start_offset=0, inter_request_delay_seconds=0)
 
     records, failures, total = client.fetch_raw_jobs(max_jobs=3)
 

@@ -170,9 +170,7 @@ def _collect_sections(soup: BeautifulSoup) -> tuple[dict[str, str], list[str]]:
             strong = view_form.find("strong", class_="title")
             if strong is None:
                 continue
-            node = view_form.find("p", class_="cont_box") or view_form.find(
-                "div", class_="cont_box"
-            )
+            node = view_form.find("p", class_="cont_box") or view_form.find("div", class_="cont_box")
             label = _norm_label(strong.get_text(" ", strip=True))
             value = _clean_value(node.get_text(" ", strip=True) if node else None)
             if label and value:

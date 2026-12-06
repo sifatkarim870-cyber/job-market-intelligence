@@ -92,24 +92,14 @@ class TestBrowserFlag:
         return any("playwright" in p.read_text(encoding="utf-8") for p in pkg.rglob("*.py"))
 
     def test_playwright_sources_are_flagged_browser(self, sources: list[dict]) -> None:
-        unflagged = sorted(
-            s["code"]
-            for s in sources
-            if self._imports_playwright(s["code"]) and not s.get("browser")
-        )
+        unflagged = sorted(s["code"] for s in sources if self._imports_playwright(s["code"]) and not s.get("browser"))
         assert not unflagged, (
             f"these sources import playwright but are not flagged browser: true, "
             f"so CI never installs Chromium and the run fails: {unflagged}"
         )
 
-    def test_the_browser_flag_is_not_carried_by_a_source_that_does_not_use_it(
-        self, sources: list[dict]
-    ) -> None:
-        stale = sorted(
-            s["code"]
-            for s in sources
-            if s.get("browser") and not self._imports_playwright(s["code"])
-        )
+    def test_the_browser_flag_is_not_carried_by_a_source_that_does_not_use_it(self, sources: list[dict]) -> None:
+        stale = sorted(s["code"] for s in sources if s.get("browser") and not self._imports_playwright(s["code"]))
         assert not stale, (
             f"these are flagged browser: true but nothing in their package imports "
             f"playwright, so CI downloads Chromium for nothing: {stale}"
@@ -141,8 +131,7 @@ class TestNothingShipsUnscheduled:
         registered = {s["script"] for s in sources}
         runners = {f"scripts/{p.name}" for p in SCRIPTS_DIR.glob("run_*_scraper.py")}
         assert registered == runners, (
-            f"only in sources.json: {sorted(registered - runners)}; "
-            f"only on disk: {sorted(runners - registered)}"
+            f"only in sources.json: {sorted(registered - runners)}; only on disk: {sorted(runners - registered)}"
         )
 
     def test_a_disabled_source_records_why(self, sources: list[dict]) -> None:
@@ -155,9 +144,7 @@ class TestNothingShipsUnscheduled:
                 continue
             assert (REPO / s["script"]).is_file(), s["code"]
             notes = s.get("notes", "")
-            assert len(notes) > 40, (
-                f"{s['code']} is disabled but its notes do not explain why: {notes!r}"
-            )
+            assert len(notes) > 40, f"{s['code']} is disabled but its notes do not explain why: {notes!r}"
 
 
 class TestGeographicFallback:
@@ -187,8 +174,7 @@ class TestGeographicFallback:
         codes = {s["code"] for s in sources}
         stale = sorted(set(self._home_countries()) - codes)
         assert not stale, (
-            f"SOURCE_HOME_COUNTRY maps sources that are not registered, so the "
-            f"mapping can never be reached: {stale}"
+            f"SOURCE_HOME_COUNTRY maps sources that are not registered, so the mapping can never be reached: {stale}"
         )
 
     def test_home_country_is_an_iso2_code(self) -> None:

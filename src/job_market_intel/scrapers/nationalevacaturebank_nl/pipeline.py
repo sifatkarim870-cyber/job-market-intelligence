@@ -123,9 +123,7 @@ class NationaleVacaturebankNlPipeline:
             issues=list(parse_issues) + list(getattr(validation_report, "issues", []) or []),
         )
         if fetch_failures:
-            result.issues.append(
-                f"{len(fetch_failures)} category/ad fetch(es) failed; see the log for ids"
-            )
+            result.issues.append(f"{len(fetch_failures)} category/ad fetch(es) failed; see the log for ids")
 
         if not store_db:
             logger.info("Nationale Vacaturebank pipeline dry-run complete (store_db=False).")
@@ -138,9 +136,7 @@ class NationaleVacaturebankNlPipeline:
         self._persist(cleaned_jobs, result)
         return result
 
-    def _persist(
-        self, cleaned_jobs: list[Any], result: NationaleVacaturebankNlPipelineRunResult
-    ) -> None:
+    def _persist(self, cleaned_jobs: list[Any], result: NationaleVacaturebankNlPipelineRunResult) -> None:
         with get_session() as session:
             source_id = session.execute(
                 text("SELECT source_id FROM ref.sources WHERE source_code = :code"),
@@ -191,8 +187,7 @@ class NationaleVacaturebankNlPipeline:
             )
 
         logger.info(
-            "Nationale Vacaturebank pipeline complete: inserted={}, updated={}, "
-            "unchanged={}, failed={}",
+            "Nationale Vacaturebank pipeline complete: inserted={}, updated={}, unchanged={}, failed={}",
             result.inserted_count,
             result.updated_count,
             result.unchanged_count,

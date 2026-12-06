@@ -114,9 +114,7 @@ def _extract_rows(soup: BeautifulSoup) -> dict[str, str]:
     return out
 
 
-def parse_detail(
-    slug: str, html: str, url: str | None = None, listing_page: int | None = None
-) -> RawJobsNepalJob:
+def parse_detail(slug: str, html: str, url: str | None = None, listing_page: int | None = None) -> RawJobsNepalJob:
     soup = BeautifulSoup(html or "", "html.parser")
     title = _extract_title(soup)
     if not title:

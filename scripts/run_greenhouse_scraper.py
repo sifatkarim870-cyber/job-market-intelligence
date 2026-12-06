@@ -114,7 +114,7 @@ def main() -> int:  # noqa: C901 - a flat CLI surface
         print("DRY-RUN MODE (--no-db active): Database storage skipped.")
     print("=" * 70)
 
-    return runner_exit_code(result, store_db=store_db)
+    return runner_exit_code(result, store_db=not args.no_db)
 
 
 if __name__ == "__main__":

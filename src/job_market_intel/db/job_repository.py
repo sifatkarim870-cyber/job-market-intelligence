@@ -226,9 +226,7 @@ class JobRepository(AbstractRepository[Any]):
             {"source_code": source_code},
         ).scalar()
         if result is None:
-            raise RepositoryError(
-                f"Source code '{source_code}' not found in ref.sources. Ensure database is seeded."
-            )
+            raise RepositoryError(f"Source code '{source_code}' not found in ref.sources. Ensure database is seeded.")
         return int(result)
 
     def get_existing_source_job_ids(
@@ -310,9 +308,7 @@ class JobRepository(AbstractRepository[Any]):
             {"iso_code": iso_code},
         ).scalar()
         if result is None:
-            logger.warning(
-                "No ref.currencies row for iso_code={!r}; currency_id will be NULL.", iso_code
-            )
+            logger.warning("No ref.currencies row for iso_code={!r}; currency_id will be NULL.", iso_code)
             return None
         return int(result)
 
@@ -405,9 +401,7 @@ class JobRepository(AbstractRepository[Any]):
             return None
         return int(result)
 
-    def get_or_create_company(
-        self, session: Session, company_name: str, logo_url: str | None = None
-    ) -> int:
+    def get_or_create_company(self, session: Session, company_name: str, logo_url: str | None = None) -> int:
         """Resolve company_name to core.companies, creating a record if missing."""
         clean_name = company_name.strip()
         norm_name = clean_name.lower()
@@ -465,9 +459,7 @@ class JobRepository(AbstractRepository[Any]):
         )
 
         p_date: date = (
-            job.posting_date.date()
-            if isinstance(job.posting_date, datetime)
-            else (job.posting_date or date.today())
+            job.posting_date.date() if isinstance(job.posting_date, datetime) else (job.posting_date or date.today())
         )
         # The publisher's date and the scrape-date substitute are different
         # facts. Record which one this is at insert; never rewrite it later.
@@ -481,9 +473,7 @@ class JobRepository(AbstractRepository[Any]):
         # on every re-scrape unconditionally below, the same way
         # last_scraped_at always refreshes regardless of whether the hash
         # matched.
-        c_date: date | None = (
-            job.closing_date.date() if isinstance(job.closing_date, datetime) else job.closing_date
-        )
+        c_date: date | None = job.closing_date.date() if isinstance(job.closing_date, datetime) else job.closing_date
 
         # Identity: a publisher-supplied posting_date is part of the key, so a
         # genuine re-listing on a new date is a new row. A fallback date is not
@@ -555,7 +545,7 @@ class JobRepository(AbstractRepository[Any]):
                         "visa_sponsorship = COALESCE(:visa_sponsorship, visa_sponsorship), "
                         "relocation_support = COALESCE(:relocation_support, relocation_support), "
                         "education_field_raw = COALESCE(:education_field_raw, education_field_raw), "
-                        "education_field_normalized = COALESCE(:education_field_normalized, education_field_normalized), "
+                        "education_field_normalized = COALESCE(:education_field_normalized, education_field_normalized), "  # noqa: E501
                         "experience_years_min = COALESCE(:experience_years_min, experience_years_min), "
                         "experience_years_max = COALESCE(:experience_years_max, experience_years_max), "
                         "seniority_role_type = COALESCE(:seniority_role_type, seniority_role_type), "
@@ -576,7 +566,11 @@ class JobRepository(AbstractRepository[Any]):
                         "remote_work_type_id": remote_work_type_id,
                         "job_category_id": job_category_id,
                         "application_url": job.apply_url or job.original_url,
-                        "application_method": ("email" if str(job.apply_url or job.original_url).startswith("mailto:") else "external_url") if (job.apply_url or job.original_url) else None,
+                        "application_method": (
+                            "email" if str(job.apply_url or job.original_url).startswith("mailto:") else "external_url"
+                        )
+                        if (job.apply_url or job.original_url)
+                        else None,
                         "visa_sponsorship": job.visa_sponsorship,
                         "relocation_support": job.relocation_support,
                         "education_field_raw": job.education_field_raw,
@@ -620,9 +614,7 @@ class JobRepository(AbstractRepository[Any]):
                         "posting_date": existing_posting_date,
                         "currency_id": currency_id,
                         "pay_period": job.pay_period,
-                        "salary_disclosed": bool(
-                            job.salary_min is not None or job.salary_max is not None
-                        ),
+                        "salary_disclosed": bool(job.salary_min is not None or job.salary_max is not None),
                         "is_negotiable": None,
                         "normalized_annual_min_usd": normalized_annual_min_usd,
                         "normalized_annual_max_usd": normalized_annual_max_usd,
@@ -651,7 +643,7 @@ class JobRepository(AbstractRepository[Any]):
                         "visa_sponsorship = COALESCE(:visa_sponsorship, visa_sponsorship), "
                         "relocation_support = COALESCE(:relocation_support, relocation_support), "
                         "education_field_raw = COALESCE(:education_field_raw, education_field_raw), "
-                        "education_field_normalized = COALESCE(:education_field_normalized, education_field_normalized), "
+                        "education_field_normalized = COALESCE(:education_field_normalized, education_field_normalized), "  # noqa: E501
                         "experience_years_min = COALESCE(:experience_years_min, experience_years_min), "
                         "experience_years_max = COALESCE(:experience_years_max, experience_years_max), "
                         "seniority_role_type = COALESCE(:seniority_role_type, seniority_role_type), "
@@ -680,7 +672,11 @@ class JobRepository(AbstractRepository[Any]):
                         "remote_work_type_id": remote_work_type_id,
                         "job_category_id": job_category_id,
                         "application_url": job.apply_url or job.original_url,
-                        "application_method": ("email" if str(job.apply_url or job.original_url).startswith("mailto:") else "external_url") if (job.apply_url or job.original_url) else None,
+                        "application_method": (
+                            "email" if str(job.apply_url or job.original_url).startswith("mailto:") else "external_url"
+                        )
+                        if (job.apply_url or job.original_url)
+                        else None,
                         "visa_sponsorship": job.visa_sponsorship,
                         "relocation_support": job.relocation_support,
                         "education_field_raw": job.education_field_raw,
@@ -742,8 +738,7 @@ class JobRepository(AbstractRepository[Any]):
                     and existing_salary_max is not None
                     and job.salary_min is not None
                     and job.salary_max is not None
-                    and (existing_salary_min, existing_salary_max)
-                    != (job.salary_min, job.salary_max)
+                    and (existing_salary_min, existing_salary_max) != (job.salary_min, job.salary_max)
                 )
                 if salary_changed:
                     session.execute(
@@ -793,7 +788,7 @@ class JobRepository(AbstractRepository[Any]):
                     "INSERT INTO core.jobs "
                     "(source_id, source_job_id, original_url, company_id, job_title, "
                     "location_id, employment_type_id, education_level_id, experience_level_id, "
-                    "remote_work_type_id, job_category_id, application_url, application_method, visa_sponsorship, relocation_support, education_field_raw, education_field_normalized, experience_years_min, experience_years_max, seniority_role_type, is_managerial, work_schedule, skills_normalized, benefits_normalized, posting_date, posting_date_source, closing_date, "
+                    "remote_work_type_id, job_category_id, application_url, application_method, visa_sponsorship, relocation_support, education_field_raw, education_field_normalized, experience_years_min, experience_years_max, seniority_role_type, is_managerial, work_schedule, skills_normalized, benefits_normalized, posting_date, posting_date_source, closing_date, "  # noqa: E501
                     "first_scraped_at, last_scraped_at, "
                     "last_scraping_session_id, "
                     "job_status, content_hash, data_quality_score, job_title_en) "
@@ -801,7 +796,7 @@ class JobRepository(AbstractRepository[Any]):
                     "(:source_id, :source_job_id, :original_url, :company_id, :job_title, "
                     ":location_id, :employment_type_id, :education_level_id, :experience_level_id, "
                     ":remote_work_type_id, :job_category_id, :application_url, :application_method, "
-                    ":visa_sponsorship, :relocation_support, :education_field_raw, :education_field_normalized, :experience_years_min, :experience_years_max, :seniority_role_type, :is_managerial, :work_schedule, :skills_normalized, :benefits_normalized, :posting_date, :posting_date_source, :closing_date, "
+                    ":visa_sponsorship, :relocation_support, :education_field_raw, :education_field_normalized, :experience_years_min, :experience_years_max, :seniority_role_type, :is_managerial, :work_schedule, :skills_normalized, :benefits_normalized, :posting_date, :posting_date_source, :closing_date, "  # noqa: E501
                     "now(), now(), :session_id, "
                     "'active', :content_hash, :data_quality_score, :job_title_en) "
                     "RETURNING job_id"
@@ -826,7 +821,11 @@ class JobRepository(AbstractRepository[Any]):
                     "remote_work_type_id": remote_work_type_id,
                     "job_category_id": job_category_id,
                     "application_url": job.apply_url or job.original_url,
-                    "application_method": ("email" if str(job.apply_url or job.original_url).startswith("mailto:") else "external_url") if (job.apply_url or job.original_url) else None,
+                    "application_method": (
+                        "email" if str(job.apply_url or job.original_url).startswith("mailto:") else "external_url"
+                    )
+                    if (job.apply_url or job.original_url)
+                    else None,
                     "visa_sponsorship": job.visa_sponsorship,
                     "relocation_support": job.relocation_support,
                     "education_field_raw": job.education_field_raw,
@@ -958,14 +957,10 @@ class JobRepository(AbstractRepository[Any]):
         for index, job in enumerate(jobs, start=1):
             try:
                 with transaction(session):
-                    status = self.save_cleaned_job(
-                        session=session, job=job, source_id=source_id, session_id=session_id
-                    )
+                    status = self.save_cleaned_job(session=session, job=job, source_id=source_id, session_id=session_id)
                 counts[status] += 1
             except Exception as exc:  # noqa: BLE001
-                logger.error(
-                    "Failed to persist job {} (source_id={}): {}", job.source_job_id, source_id, exc
-                )
+                logger.error("Failed to persist job {} (source_id={}): {}", job.source_job_id, source_id, exc)
                 counts["failed"] += 1
 
             if commit_every and index % commit_every == 0 and index < len(jobs):

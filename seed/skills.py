@@ -472,9 +472,7 @@ _SKILLS: list[tuple[str, str, list[str], bool]] = [
 def seed_skills(conn: Connection) -> SeedResult:
     category_ids = {
         r.category_name: r.skill_category_id
-        for r in conn.execute(
-            text("SELECT category_name, skill_category_id FROM ref.skill_categories")
-        )
+        for r in conn.execute(text("SELECT category_name, skill_category_id FROM ref.skill_categories"))
     }
     rows = []
     for name, category, aliases, is_tech in _SKILLS:

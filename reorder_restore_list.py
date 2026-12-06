@@ -73,11 +73,7 @@ DEFAULT_PRIORITY = 100
 # so both the quoted and unquoted forms are matched here.
 _IDENT = r'(?:"[^"]+"|\S+)'
 TABLE_DATA_RE = re.compile(
-    r"^(?P<id>\d+);\s+\d+\s+\d+\s+TABLE DATA\s+"
-    + _IDENT
-    + r"\s+(?P<table_raw>"
-    + _IDENT
-    + r")\s+\S+\s*$"
+    r"^(?P<id>\d+);\s+\d+\s+\d+\s+TABLE DATA\s+" + _IDENT + r"\s+(?P<table_raw>" + _IDENT + r")\s+\S+\s*$"
 )
 
 
@@ -170,10 +166,7 @@ def main() -> int:
         f.write("\n".join(reordered) + "\n")
 
     table_data_count = sum(1 for line in lines if TABLE_DATA_RE.match(line))
-    print(
-        f"Read {len(lines)} lines as {encoding} "
-        f"({table_data_count} TABLE DATA entries). Wrote {output_path}."
-    )
+    print(f"Read {len(lines)} lines as {encoding} ({table_data_count} TABLE DATA entries). Wrote {output_path}.")
     return 0
 
 

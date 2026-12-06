@@ -60,12 +60,8 @@ class TestListingPacing:
     """
 
     @staticmethod
-    def _paced_client(
-        monkeypatch: pytest.MonkeyPatch, *, delay: float, window: int
-    ) -> JobinjaClient:
-        client = JobinjaClient(
-            settings=JobinjaSettings(max_jobs_per_run=window, fetch_delay_seconds=delay)
-        )
+    def _paced_client(monkeypatch: pytest.MonkeyPatch, *, delay: float, window: int) -> JobinjaClient:
+        client = JobinjaClient(settings=JobinjaSettings(max_jobs_per_run=window, fetch_delay_seconds=delay))
         pages = {1: _listing(_URL_A, _URL_B), 2: _listing(_URL_C)}
 
         def fake_request(url: str, *, what: str) -> str:
@@ -132,9 +128,7 @@ class TestSelectJobUrls:
         assert client._select_job_urls() == [_URL_A]
 
     def test_start_page_offsets_the_walk(self, monkeypatch: pytest.MonkeyPatch) -> None:
-        client = JobinjaClient(
-            settings=JobinjaSettings(max_jobs_per_run=10, start_page=900, fetch_delay_seconds=0)
-        )
+        client = JobinjaClient(settings=JobinjaSettings(max_jobs_per_run=10, start_page=900, fetch_delay_seconds=0))
         monkeypatch.setattr(
             client,
             "_request_text",

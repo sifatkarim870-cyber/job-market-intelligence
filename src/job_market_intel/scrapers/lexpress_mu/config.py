@@ -42,9 +42,7 @@ class LexpressMuSettings(BaseSettings):
 
     model_config = SettingsConfigDict(env_prefix="LEXPRESS_MU_", extra="ignore")
 
-    base_url: str = Field(
-        default="https://lexpress-petites-annonces.mu", description="Classifieds host root."
-    )
+    base_url: str = Field(default="https://lexpress-petites-annonces.mu", description="Classifieds host root.")
     listing_path: str = Field(default="/c/emplois", description="Server-rendered jobs category.")
 
     max_pages: int = Field(
@@ -53,13 +51,9 @@ class LexpressMuSettings(BaseSettings):
         le=200,
         description="Listing pages to walk. The category held 11+ live pages.",
     )
-    max_jobs_per_run: int = Field(
-        default=120, ge=1, description="Cap on postings persisted in one run."
-    )
+    max_jobs_per_run: int = Field(default=120, ge=1, description="Cap on postings persisted in one run.")
 
-    user_agent: str = Field(
-        default="job-market-intel-research (research@example.org)", description="Identifying UA."
-    )
+    user_agent: str = Field(default="job-market-intel-research (research@example.org)", description="Identifying UA.")
     request_timeout_seconds: int = Field(default=60, ge=1)
     max_retry_attempts: int = Field(default=3, ge=1)
     retry_initial_wait_seconds: float = Field(default=2.0, ge=0.0)
@@ -69,10 +63,6 @@ class LexpressMuSettings(BaseSettings):
     #: 120-ad run under a couple of minutes while staying polite.
     inter_request_delay_seconds: float = Field(default=0.5, ge=0.0)
 
-    fetch_description: bool = Field(
-        default=True, description="Fetch each detail page for the body and metadata."
-    )
+    fetch_description: bool = Field(default=True, description="Fetch each detail page for the body and metadata.")
     stop_after_repeated_empty_pages: int = Field(default=2, ge=1)
-    min_links_per_page: int = Field(
-        default=6, ge=1, description="Tail threshold. Pages carry ~12 ads."
-    )
+    min_links_per_page: int = Field(default=6, ge=1, description="Tail threshold. Pages carry ~12 ads.")

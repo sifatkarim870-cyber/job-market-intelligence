@@ -109,18 +109,10 @@ class ReedPipelineRunResult(BaseModel):
     many made it all the way through.
     """
 
-    queries_searched: int = Field(
-        0, description="Search queries run this run (claimed from the queue, or static)."
-    )
-    raw_count: int = Field(
-        ..., description="Unique jobs found across every search query this run (deduplicated)."
-    )
-    processed_count: int = Field(
-        ..., description="Jobs selected for a Details call within this run's per-run cap."
-    )
-    deferred_count: int = Field(
-        0, description="Jobs found but not selected this run (cap reached); retried next run."
-    )
+    queries_searched: int = Field(0, description="Search queries run this run (claimed from the queue, or static).")
+    raw_count: int = Field(..., description="Unique jobs found across every search query this run (deduplicated).")
+    processed_count: int = Field(..., description="Jobs selected for a Details call within this run's per-run cap.")
+    deferred_count: int = Field(0, description="Jobs found but not selected this run (cap reached); retried next run.")
     details_fetch_failed_count: int = Field(
         0, description="Jobs selected for processing whose Details call failed this run."
     )
@@ -153,9 +145,7 @@ class ReedPipeline:
         self.settings = settings or ReedSettings()
         self.client = client or ReedClient(settings=self.settings)
         self.parser = parser or ReedParser()
-        self.validator = validator or ReedBatchValidator(
-            settings=validation_settings or ReedValidationSettings()
-        )
+        self.validator = validator or ReedBatchValidator(settings=validation_settings or ReedValidationSettings())
         if cleaner is None:
             from job_market_intel.cleaning.reed_cleaner import ReedCleaner
 
@@ -179,13 +169,9 @@ class ReedPipeline:
         # given, dry runs fall back to the placeholder DEFAULT list and
         # real runs (store_db=True) claim from ops.reed_search_queue.
         self._explicit_search_queries = search_queries is not None
-        self.search_queries = (
-            search_queries if search_queries is not None else DEFAULT_SEARCH_QUERIES
-        )
+        self.search_queries = search_queries if search_queries is not None else DEFAULT_SEARCH_QUERIES
 
-    def run(
-        self, *, store_db: bool = True, session_override: Any | None = None
-    ) -> ReedPipelineRunResult:
+    def run(self, *, store_db: bool = True, session_override: Any | None = None) -> ReedPipelineRunResult:
         """Run the Reed pipeline end-to-end.
 
         Args:
@@ -364,9 +350,7 @@ class ReedPipeline:
         )
         return deduplicated, outcomes
 
-    def _prioritize_search_results(
-        self, search_results: list[dict], session_override: Any | None
-    ) -> list[dict]:
+    def _prioritize_search_results(self, search_results: list[dict], session_override: Any | None) -> list[dict]:
         """Reorder search results so genuinely new jobs are processed first.
 
         Best-effort: any failure to reach the database here is logged and
@@ -389,9 +373,7 @@ class ReedPipeline:
     def _compute_priority_order(self, session: Any, search_results: list[dict]) -> list[dict]:
         source_id = self.repository.get_source_id_by_code(session, "reed")
         candidate_ids = [str(job["jobId"]) for job in search_results]
-        existing_ids = self.repository.get_existing_source_job_ids(
-            session, source_id, candidate_ids
-        )
+        existing_ids = self.repository.get_existing_source_job_ids(session, source_id, candidate_ids)
         new_jobs = [job for job in search_results if str(job["jobId"]) not in existing_ids]
         known_jobs = [job for job in search_results if str(job["jobId"]) in existing_ids]
         return new_jobs + known_jobs
@@ -429,9 +411,7 @@ class ReedPipeline:
                 details = self.client.fetch_job_details(job_id)
             except ReedError as exc:
                 failed_count += 1
-                logger.warning(
-                    "Skipping Reed job {} this run -- Details fetch failed: {}", job_id, exc
-                )
+                logger.warning("Skipping Reed job {} this run -- Details fetch failed: {}", job_id, exc)
                 continue
             combined.append({"search": job, "details": details})
         return combined, failed_count
@@ -443,9 +423,7 @@ class ReedPipeline:
         result: ReedPipelineRunResult,
     ) -> None:
         source_id = self.repository.get_source_id_by_code(session, "reed")
-        session_id = self.repository.create_scraping_session(
-            session, source_id=source_id, trigger_type="manual"
-        )
+        session_id = self.repository.create_scraping_session(session, source_id=source_id, trigger_type="manual")
         result.session_id = session_id
 
         counts = self.repository.save_cleaned_jobs(

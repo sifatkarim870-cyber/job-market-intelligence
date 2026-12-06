@@ -295,8 +295,7 @@ def _url_reason(url: str, site_host: str, detail_pattern: str = "") -> str | Non
     # and dubizzle.com files ads under "/jobs/<category>/<year>/<month>/<day>/<slug>---<uuid>/",
     # which the dated-article rule would otherwise reject as a news story.
     if detail_pattern and (
-        re.search(detail_pattern, path, re.IGNORECASE)
-        or re.search(detail_pattern, url, re.IGNORECASE)
+        re.search(detail_pattern, path, re.IGNORECASE) or re.search(detail_pattern, url, re.IGNORECASE)
     ):
         return None
 
@@ -331,9 +330,7 @@ def _is_listing_segment(last: str, segments: list[str]) -> bool:
     return any(seg in SECTION_SEGMENTS for seg in segments[:-1]) and stem in SECTION_SEGMENTS
 
 
-def _text_reason(
-    title: str | None, description: str | None, min_description_chars: int
-) -> str | None:
+def _text_reason(title: str | None, description: str | None, min_description_chars: int) -> str | None:
     """Reject when the page text is furniture or carries no room for a body."""
     clean_title = (title or "").strip()
     if not clean_title:
@@ -368,9 +365,7 @@ def reject_reason(
     """Return why this record is not a posting, or ``None`` when it looks like one."""
     if not url:
         return "no url"
-    return _url_reason(url, site_host, detail_pattern) or _text_reason(
-        title, description, min_description_chars
-    )
+    return _url_reason(url, site_host, detail_pattern) or _text_reason(title, description, min_description_chars)
 
 
 def filter_postings(

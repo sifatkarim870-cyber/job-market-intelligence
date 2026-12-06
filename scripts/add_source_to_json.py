@@ -1,7 +1,7 @@
 import json
 
 path = "config/sources.json"
-with open(path, "r", encoding="utf-8") as f:
+with open(path, encoding="utf-8") as f:
     data = json.load(f)
 
 sources = data.get("sources", [])
@@ -17,7 +17,7 @@ else:
         "timeout": 30,
         "max_env": "AKHTABOOT_COM_MAX_JOBS_PER_RUN",
         "enabled": True,
-        "notes": "Akhtaboot (akhtaboot.com) - Jordan/Middle East; Public REST API. listing_json_url=https://www.akhtaboot.com/api/v1/jobs, detail_json_url=https://www.akhtaboot.com/api/v1/jobs/{id}, detail_json_map keys nested under 'job.*'. Registered 2026-11-03. Verified 2026-11-03: 10/10 fetched, 10 parsed, 10 inserted, batch validation PASSED."
+        "notes": "Akhtaboot (akhtaboot.com) - Jordan/Middle East; Public REST API. listing_json_url=https://www.akhtaboot.com/api/v1/jobs, detail_json_url=https://www.akhtaboot.com/api/v1/jobs/{id}, detail_json_map keys nested under 'job.*'. Registered 2026-11-03. Verified 2026-11-03: 10/10 fetched, 10 parsed, 10 inserted, batch validation PASSED.",  # noqa: E501
     }
     sources.append(new_entry)
     data["sources"] = sources

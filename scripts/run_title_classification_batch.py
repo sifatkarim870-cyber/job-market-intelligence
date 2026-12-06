@@ -32,10 +32,10 @@ from loguru import logger
 
 sys.stdout.reconfigure(encoding="utf-8", errors="replace")  # Windows cp1252 fix
 
-from job_market_intel.common.config import get_settings
-from job_market_intel.common.logger import configure_logging
-from job_market_intel.db.session import get_session
-from job_market_intel.normalization import (
+from job_market_intel.common.config import get_settings  # noqa: E402
+from job_market_intel.common.logger import configure_logging  # noqa: E402
+from job_market_intel.db.session import get_session  # noqa: E402
+from job_market_intel.normalization import (  # noqa: E402
     DEFAULT_CLASSIFIED_BY,
     apply_classifications_bulk,
     classify_jobs_batch,
@@ -58,10 +58,7 @@ def main() -> int:
     parser.add_argument(
         "--dry-run",
         action="store_true",
-        help=(
-            "Classify and report results, including the similarity-score "
-            "distribution, without writing anything."
-        ),
+        help=("Classify and report results, including the similarity-score distribution, without writing anything."),
     )
     parser.add_argument(
         "--limit",
@@ -82,12 +79,18 @@ def main() -> int:
 
     # Bound PyTorch & BLAS CPU usage so the laptop remains responsive
     import os
+
     import torch
+
     max_threads = max(1, args.threads)
     torch.set_num_threads(max_threads)
     os.environ["OMP_NUM_THREADS"] = str(max_threads)
     os.environ["MKL_NUM_THREADS"] = str(max_threads)
-    logger.info("Starting title classification batch (dry_run={}, max_threads={}/25% CPU).", args.dry_run, max_threads)
+    logger.info(
+        "Starting title classification batch (dry_run={}, max_threads={}/25% CPU).",
+        args.dry_run,
+        max_threads,
+    )
 
     # Imported here, matching normalization.title_classification's own
     # deferred import -- keeps this script's --help usable even in an
@@ -101,9 +104,7 @@ def main() -> int:
     with get_session() as session:
         taxonomy = fetch_taxonomy(session)
         if not taxonomy:
-            logger.error(
-                "ref.normalized_job_titles is empty -- run `python -m seed.run_all` first."
-            )
+            logger.error("ref.normalized_job_titles is empty -- run `python -m seed.run_all` first.")
             return 1
 
         taxonomy_texts = [entry.normalized_title for entry in taxonomy]
@@ -117,9 +118,7 @@ def main() -> int:
         results: list[tuple] = []
         for job_start in range(0, len(jobs), _CHUNK):
             job_chunk = jobs[job_start : job_start + _CHUNK]
-            chunk_results = classify_jobs_batch(
-                job_chunk, taxonomy, taxonomy_embeddings, model
-            )
+            chunk_results = classify_jobs_batch(job_chunk, taxonomy, taxonomy_embeddings, model)
             results.extend(zip(job_chunk, chunk_results, strict=True))
 
             if not args.dry_run:
@@ -131,9 +130,7 @@ def main() -> int:
                             strict=True,
                         )
                     )
-                    apply_classifications_bulk(
-                        session, part, classified_by_label=DEFAULT_CLASSIFIED_BY
-                    )
+                    apply_classifications_bulk(session, part, classified_by_label=DEFAULT_CLASSIFIED_BY)
                     session.commit()
             logger.info(
                 "Title classification: {:,}/{:,} jobs processed.",
@@ -159,9 +156,7 @@ def main() -> int:
     if scored:
         print()
         print(f"Similarity score distribution (of {len(scored)} scored jobs):")
-        print(
-            f"  min={min(scored):.2f}  max={max(scored):.2f}  avg={sum(scored) / len(scored):.2f}"
-        )
+        print(f"  min={min(scored):.2f}  max={max(scored):.2f}  avg={sum(scored) / len(scored):.2f}")
 
     if matched:
         print()

@@ -136,7 +136,5 @@ class ArbeitnowCleaner:
                 skipped += 1
                 logger.warning("skipping Arbeitnow posting slug={}: {}", raw_job.source_job_id, exc)
         if skipped:
-            logger.warning(
-                "skipped {} of {} Arbeitnow records while cleaning", skipped, len(raw_jobs)
-            )
+            logger.warning("skipped {} of {} Arbeitnow records while cleaning", skipped, len(raw_jobs))
         return cleaned

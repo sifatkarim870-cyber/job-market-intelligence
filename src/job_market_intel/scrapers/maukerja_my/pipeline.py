@@ -45,9 +45,7 @@ class MaukerjaMyPipeline:
         """Run the MauKerja pipeline end-to-end."""
         logger.info("Starting MauKerja (Malaysia) scraper pipeline (store_db={}).", store_db)
 
-        raw_jobs, fetch_failures, sitemap_entries = self.client.fetch_raw_jobs(
-            max_jobs=self.settings.max_jobs_per_run
-        )
+        raw_jobs, fetch_failures, sitemap_entries = self.client.fetch_raw_jobs(max_jobs=self.settings.max_jobs_per_run)
         result = MaukerjaMyPipelineRunResult(
             raw_count=len(raw_jobs),
             pages_fetched=len(raw_jobs),
@@ -55,9 +53,7 @@ class MaukerjaMyPipeline:
             sitemap_entries=sitemap_entries,
         )
         if fetch_failures:
-            result.issues.append(
-                f"{len(fetch_failures)} ad page(s) failed to fetch; see the log for URLs"
-            )
+            result.issues.append(f"{len(fetch_failures)} ad page(s) failed to fetch; see the log for URLs")
         if not raw_jobs:
             logger.warning("No MauKerja ad pages were fetched.")
             result.issues.append("Zero ad pages fetched from the MauKerja sitemap")

@@ -72,9 +72,7 @@ class NeaGovKhPipeline:
                 NeaGovKhValidationSettings,
             )
 
-            validator = NeaGovKhBatchValidator(
-                settings=validation_settings or NeaGovKhValidationSettings()
-            )
+            validator = NeaGovKhBatchValidator(settings=validation_settings or NeaGovKhValidationSettings())
         self.validator = validator
 
         if cleaner is None:
@@ -101,8 +99,7 @@ class NeaGovKhPipeline:
         cap = self.settings.max_jobs_per_run
         if len(cleaned_jobs) > cap:
             logger.info(
-                "NEA Cambodia run cap: keeping {} of {} cleaned jobs "
-                "(NEA_GOV_KH_MAX_JOBS_PER_RUN={})",
+                "NEA Cambodia run cap: keeping {} of {} cleaned jobs (NEA_GOV_KH_MAX_JOBS_PER_RUN={})",
                 cap,
                 len(cleaned_jobs),
                 cap,
@@ -118,9 +115,7 @@ class NeaGovKhPipeline:
             issues=list(parse_issues) + list(getattr(validation_report, "issues", []) or []),
         )
         if fetch_failures:
-            result.issues.append(
-                f"{len(fetch_failures)} search/detail fetch(es) failed; see the log for ids"
-            )
+            result.issues.append(f"{len(fetch_failures)} search/detail fetch(es) failed; see the log for ids")
 
         if not store_db:
             logger.info("NEA Cambodia pipeline dry-run complete (store_db=False).")

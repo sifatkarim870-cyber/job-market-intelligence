@@ -98,9 +98,7 @@ def _clean_skills(raw_skills: list[str]) -> list[str]:
     return cleaned
 
 
-def _clean_location(
-    region_raw: str | None, country_raw: str | None, state_raw: str | None
-) -> str | None:
+def _clean_location(region_raw: str | None, country_raw: str | None, state_raw: str | None) -> str | None:
     """Join We Work Remotely's three raw location signals into one cleaned string.
 
     Naive concatenation of whichever of ``region_raw``/``country_raw``/
@@ -173,9 +171,7 @@ class WWRCleaner:
         """
         description_clean = clean_html_text(raw_job.description_raw)
         description_clean = _strip_apply_trailer(description_clean)
-        location_cleaned = _clean_location(
-            raw_job.region_raw, raw_job.country_raw, raw_job.state_raw
-        )
+        location_cleaned = _clean_location(raw_job.region_raw, raw_job.country_raw, raw_job.state_raw)
         skills = _clean_skills(raw_job.skills)
         word_count = len(description_clean.split()) if description_clean else 0
 

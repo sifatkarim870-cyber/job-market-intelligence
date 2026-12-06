@@ -19,7 +19,7 @@ def test_scrape_workflows_export_after_failure() -> None:
     for name in ("scrape_api.yml", "scrape_html.yml", "scrape_browser.yml"):
         text = (WORKFLOWS / name).read_text(encoding="utf-8")
         assert "id: persisted" in text, name
-        assert 'if: always() && steps.persisted.outputs.has_rows == \'true\'' in text, name
+        assert "if: always() && steps.persisted.outputs.has_rows == 'true'" in text, name
         assert "count_source_rows.py" in text, name
 
 

@@ -229,9 +229,7 @@ _GLOBAL_ASSERTION_PHRASES: frozenset[str] = frozenset(
 #: original regex (matching only RemoteOK/Remotive/WWR fixtures) didn't
 #: anticipate. Not exhaustive of every possible phrasing a future source
 #: might use.
-_REMOTE_PREFIX_RE = re.compile(
-    r"^(?:remote|hybrid|on[\s-]?site)\b(?:\s+work)?(?:\s+in)?[\s\-,:]*", re.IGNORECASE
-)
+_REMOTE_PREFIX_RE = re.compile(r"^(?:remote|hybrid|on[\s-]?site)\b(?:\s+work)?(?:\s+in)?[\s\-,:]*", re.IGNORECASE)
 
 #: Strips a parenthetical neighborhood/area detail, e.g. "San Francisco,
 #: CA ( Financial District/South Beach area )" -> "San Francisco, CA ".
@@ -415,9 +413,7 @@ def split_location_segments(raw_text: str) -> list[str]:
     return [seg.strip() for seg in raw_text.split(";") if seg.strip()]
 
 
-def _match_city(
-    session: Session, normalized_segment: str
-) -> tuple[int, int | None, int | None] | None:
+def _match_city(session: Session, normalized_segment: str) -> tuple[int, int | None, int | None] | None:
     """Exact, case-insensitive match against ``ref.cities.city_name``.
 
     Returns ``(city_id, region_id, country_id)`` for a single unambiguous
@@ -427,9 +423,7 @@ def _match_city(
     matching on the same segment).
     """
     rows = session.execute(
-        text(
-            "SELECT city_id, region_id, country_id FROM ref.cities WHERE lower(city_name) = :name"
-        ),
+        text("SELECT city_id, region_id, country_id FROM ref.cities WHERE lower(city_name) = :name"),
         {"name": normalized_segment},
     ).all()
     if len(rows) == 1:
@@ -519,9 +513,7 @@ def _match_comma_fallback(
         region_match = _match_region(session, state_name.lower())
         if region_match is not None:
             region_id, country_id = region_match
-            return _SegmentMatch(
-                level=_MatchLevel.REGION, region_id=region_id, country_id=country_id
-            )
+            return _SegmentMatch(level=_MatchLevel.REGION, region_id=region_id, country_id=country_id)
 
         country_id = _match_country(session, rest_part)
         if country_id is not None:
@@ -588,9 +580,7 @@ def _match_segment(
             break
     if city_match is not None:
         city_id, region_id, country_id = city_match
-        return _SegmentMatch(
-            level=_MatchLevel.CITY, city_id=city_id, region_id=region_id, country_id=country_id
-        )
+        return _SegmentMatch(level=_MatchLevel.CITY, city_id=city_id, region_id=region_id, country_id=country_id)
 
     country_first = _country_outranks_region(session, normalized, default_country_iso2)
     if country_first is not None:
@@ -1701,10 +1691,7 @@ def resolve_and_cache_location(
     # cached row cannot be deleted (the runtime role has INSERT but no DELETE
     # on core.location_aliases) and would be re-applied on every run anyway.
     stale_cached = bool(
-        cached is not None
-        and home_country is not None
-        and cached["country_id"] is None
-        and cached["is_global_remote"]
+        cached is not None and home_country is not None and cached["country_id"] is None and cached["is_global_remote"]
     )
 
     # Second kind of stale alias: the cache holds a *real, named* country that
@@ -1786,8 +1773,7 @@ def resolve_and_cache_location(
         # the alias rows are dead entries awaiting a privileged cleanup. This
         # script is what surfaces them: scripts/reresolve_stale_country.py.
         logger.info(
-            "alias for {!r} (source_id={}) stays stale in core.location_aliases; "
-            "bypassing it and resolving fresh",
+            "alias for {!r} (source_id={}) stays stale in core.location_aliases; bypassing it and resolving fresh",
             cleaned,
             source_id,
         )

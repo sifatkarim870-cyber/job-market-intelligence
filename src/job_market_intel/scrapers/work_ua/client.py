@@ -112,9 +112,7 @@ class WorkUaClient:
                     wait = min(wait * 2, self._settings.retry_max_wait_seconds)
                 continue
 
-            if response.status_code in _RETRYABLE_STATUS and (
-                attempt < self._settings.max_retry_attempts
-            ):
+            if response.status_code in _RETRYABLE_STATUS and (attempt < self._settings.max_retry_attempts):
                 last_error = WorkUaFetchError(f"HTTP {response.status_code} for {url}")
                 logger.warning(
                     "work.ua answered HTTP {} for {} (attempt {}/{})",
@@ -146,9 +144,7 @@ class WorkUaClient:
         if response.status_code == 404:
             raise WorkUaFetchError(f"work.ua listing page {page} answered HTTP 404")
         if response.status_code != 200:
-            raise WorkUaResponseError(
-                f"work.ua listing page {page} answered HTTP {response.status_code}"
-            )
+            raise WorkUaResponseError(f"work.ua listing page {page} answered HTTP {response.status_code}")
         return response.text
 
     def _extract_listing(self, html: str) -> tuple[list[tuple[str, str]], int | None]:
@@ -194,9 +190,7 @@ class WorkUaClient:
     # -- detail ------------------------------------------------------------
 
     def detail_url(self, job_id: str) -> str:
-        return self._settings.detail_url_template.format(
-            base_url=self._settings.base_url, job_id=job_id
-        )
+        return self._settings.detail_url_template.format(base_url=self._settings.base_url, job_id=job_id)
 
     def fetch_detail(self, job_id: str) -> str:
         """Fetch one ad page's HTML."""
@@ -209,8 +203,7 @@ class WorkUaClient:
         html = response.text
         if 'id="h1-name"' not in html and "data-company-name" not in html:
             raise WorkUaResponseError(
-                f"work.ua ad {job_id} returned HTTP 200 but no ad markup; "
-                "the page is probably an interstitial."
+                f"work.ua ad {job_id} returned HTTP 200 but no ad markup; the page is probably an interstitial."
             )
         return html
 
@@ -268,9 +261,7 @@ class WorkUaClient:
 
         return records, pages_fetched, total_reported
 
-    def fetch_raw_jobs(
-        self, max_jobs: int | None = None
-    ) -> tuple[list[RawWorkUaJob], dict[str, str], int, int]:
+    def fetch_raw_jobs(self, max_jobs: int | None = None) -> tuple[list[RawWorkUaJob], dict[str, str], int, int]:
         """Read the listing and fetch each ad's detail page.
 
         Returns ``(raw_jobs, failures, total_reported, pages_fetched)``.

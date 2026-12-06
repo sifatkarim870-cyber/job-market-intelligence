@@ -60,8 +60,7 @@ class CareerJunctionClient:
             )
         except TransientHTTPError as exc:
             raise CareerJunctionFetchError(
-                f"CareerJunction unreachable after "
-                f"{self._settings.max_retry_attempts} attempts: {exc}"
+                f"CareerJunction unreachable after {self._settings.max_retry_attempts} attempts: {exc}"
             ) from exc
         except PermanentHTTPError as exc:
             raise CareerJunctionFetchError(f"CareerJunction refused {url}: {exc}") from exc

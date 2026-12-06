@@ -164,9 +164,7 @@ class TimesjobsCleaner:
                 raw_job.perks_raw,
             )
         ]
-        description_clean = clean_plain_text(
-            "\n\n".join(part for part in description_parts if part)
-        )
+        description_clean = clean_plain_text("\n\n".join(part for part in description_parts if part))
         location_cleaned = clean_plain_text(raw_job.location_text) or None
         skills = _clean_tags(list(raw_job.skills_raw) + list(raw_job.function_raws))
         word_count = len(description_clean.split()) if description_clean else 0
@@ -181,8 +179,7 @@ class TimesjobsCleaner:
         # rather than drop -- the same rule Glints' cleaner applies.
         if salary_min is not None and salary_max is not None and salary_min > salary_max:
             logger.warning(
-                "TimesJobs job {}: reversed salary range (min={}, max={}); "
-                "swapping to satisfy ck_job_salaries_range.",
+                "TimesJobs job {}: reversed salary range (min={}, max={}); swapping to satisfy ck_job_salaries_range.",
                 raw_job.source_job_id,
                 salary_min,
                 salary_max,

@@ -54,9 +54,7 @@ def _wwr_style_job(
         "salary_min": None,
         "salary_max": None,
         "salary_disclosed": False,
-        "description_clean": (
-            "We are looking for a Lead Backend Engineer to build scalable services."
-        ),
+        "description_clean": ("We are looking for a Lead Backend Engineer to build scalable services."),
         "word_count": 11,
         "apply_url": f"https://weworkremotely.com/remote-jobs/{source_job_id}",
         "original_url": f"https://weworkremotely.com/remote-jobs/{source_job_id}",
@@ -81,10 +79,7 @@ class TestJobRepositoryIntegrationWWR:
         assert status == "inserted"
 
         job_row = db_session.execute(
-            text(
-                "SELECT job_id, job_title, content_hash FROM core.jobs "
-                "WHERE source_job_id = 'acme-corp-990001'"
-            )
+            text("SELECT job_id, job_title, content_hash FROM core.jobs WHERE source_job_id = 'acme-corp-990001'")
         ).first()
         assert job_row is not None
         assert job_row.job_title == "Lead Backend Engineer"
@@ -100,10 +95,7 @@ class TestJobRepositoryIntegrationWWR:
         # the row exists (every job gets a salary.job_salaries row, per
         # the schema) but with everything null/false.
         salary_row = db_session.execute(
-            text(
-                "SELECT salary_min, salary_max, salary_disclosed "
-                "FROM salary.job_salaries WHERE job_id = :job_id"
-            ),
+            text("SELECT salary_min, salary_max, salary_disclosed FROM salary.job_salaries WHERE job_id = :job_id"),
             {"job_id": job_row.job_id},
         ).first()
         assert salary_row is not None
@@ -117,14 +109,10 @@ class TestJobRepositoryIntegrationWWR:
         session_id = repo.create_scraping_session(db_session, source_id)
 
         job = _wwr_style_job(make_cleaned_job, source_job_id="acme-corp-990002")
-        status_1 = repo.save_cleaned_job(
-            db_session, job, source_id=source_id, session_id=session_id
-        )
+        status_1 = repo.save_cleaned_job(db_session, job, source_id=source_id, session_id=session_id)
         assert status_1 == "inserted"
 
-        status_2 = repo.save_cleaned_job(
-            db_session, job, source_id=source_id, session_id=session_id
-        )
+        status_2 = repo.save_cleaned_job(db_session, job, source_id=source_id, session_id=session_id)
         assert status_2 == "unchanged"
 
     def test_save_cleaned_job_detects_updated_record(self, db_session, make_cleaned_job):
@@ -132,20 +120,14 @@ class TestJobRepositoryIntegrationWWR:
         source_id = repo.get_source_id_by_code(db_session, "weworkremotely")
         session_id = repo.create_scraping_session(db_session, source_id)
 
-        job_initial = _wwr_style_job(
-            make_cleaned_job, source_job_id="acme-corp-990003", title="Backend Engineer"
-        )
-        status_1 = repo.save_cleaned_job(
-            db_session, job_initial, source_id=source_id, session_id=session_id
-        )
+        job_initial = _wwr_style_job(make_cleaned_job, source_job_id="acme-corp-990003", title="Backend Engineer")
+        status_1 = repo.save_cleaned_job(db_session, job_initial, source_id=source_id, session_id=session_id)
         assert status_1 == "inserted"
 
         job_updated = _wwr_style_job(
             make_cleaned_job, source_job_id="acme-corp-990003", title="Senior Backend Engineer"
         )
-        status_2 = repo.save_cleaned_job(
-            db_session, job_updated, source_id=source_id, session_id=session_id
-        )
+        status_2 = repo.save_cleaned_job(db_session, job_updated, source_id=source_id, session_id=session_id)
         assert status_2 == "updated"
 
         job_row = db_session.execute(
@@ -168,9 +150,7 @@ class TestClosingDateRoundTrip:
         session_id = repo.create_scraping_session(db_session, source_id)
 
         closing_date = datetime(2026, 12, 31, tzinfo=UTC)
-        job = _wwr_style_job(
-            make_cleaned_job, source_job_id="acme-corp-990004", closing_date=closing_date
-        )
+        job = _wwr_style_job(make_cleaned_job, source_job_id="acme-corp-990004", closing_date=closing_date)
         repo.save_cleaned_job(db_session, job, source_id=source_id, session_id=session_id)
 
         row = db_session.execute(
@@ -191,9 +171,7 @@ class TestClosingDateRoundTrip:
         ).first()
         assert row.closing_date is None
 
-    def test_closing_date_updates_even_when_other_content_unchanged(
-        self, db_session, make_cleaned_job
-    ):
+    def test_closing_date_updates_even_when_other_content_unchanged(self, db_session, make_cleaned_job):
         repo = JobRepository()
         source_id = repo.get_source_id_by_code(db_session, "weworkremotely")
         session_id = repo.create_scraping_session(db_session, source_id)
@@ -210,18 +188,14 @@ class TestClosingDateRoundTrip:
             source_job_id="acme-corp-990006",
             closing_date=initial_closing,
         )
-        status_1 = repo.save_cleaned_job(
-            db_session, job, source_id=source_id, session_id=session_id
-        )
+        status_1 = repo.save_cleaned_job(db_session, job, source_id=source_id, session_id=session_id)
         assert status_1 == "inserted"
 
         # Same job, only closing_date extended -- everything hashed stays
         # identical, so this must land on the "unchanged" branch, but
         # closing_date must still be refreshed in the database.
         job.closing_date = extended_closing
-        status_2 = repo.save_cleaned_job(
-            db_session, job, source_id=source_id, session_id=session_id
-        )
+        status_2 = repo.save_cleaned_job(db_session, job, source_id=source_id, session_id=session_id)
         assert status_2 == "unchanged"
 
         row = db_session.execute(
@@ -255,9 +229,7 @@ class TestWWRPipelineIntegration:
             }
         ]
 
-        monkeypatch.setattr(
-            pipeline.client, "fetch_raw_jobs", MagicMock(return_value=mock_raw_data)
-        )
+        monkeypatch.setattr(pipeline.client, "fetch_raw_jobs", MagicMock(return_value=mock_raw_data))
 
         result = pipeline.run(store_db=True, session_override=db_session)
 

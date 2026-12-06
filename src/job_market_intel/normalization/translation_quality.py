@@ -114,9 +114,7 @@ _TOKEN_RE = re.compile(r"[^\W_]+", re.UNICODE)
 #: two can never drift. ``subn`` replaces each CJK character with a space and
 #: returns the replacement count in one C-level pass; the previous per-character
 #: Python loop was the dominant cost when scoring the whole corpus.
-_CJK_RE = re.compile(
-    "[" + "".join(f"\\U{low:08x}-\\U{high:08x}" for low, high in _CJK_RANGES) + "]"
-)
+_CJK_RE = re.compile("[" + "".join(f"\\U{low:08x}-\\U{high:08x}" for low, high in _CJK_RANGES) + "]")
 
 
 def content_unit_count(text: str | None) -> int:
@@ -162,9 +160,7 @@ def non_latin_letter_ratio(text: str | None) -> float:
     letters = [character for character in (text or "") if character.isalpha()]
     if not letters:
         return 0.0
-    non_latin = sum(
-        1 for character in letters if not _unicode_name(character).startswith("LATIN")
-    )
+    non_latin = sum(1 for character in letters if not _unicode_name(character).startswith("LATIN"))
     return non_latin / len(letters)
 
 
@@ -419,9 +415,7 @@ def summarize_by_language(
     groups: dict[str, list[PairDiagnostics]] = {}
     for record in records:
         groups.setdefault(record.language or "unknown", []).append(record)
-    summaries = {
-        language: summarize(group, language=language) for language, group in groups.items()
-    }
+    summaries = {language: summarize(group, language=language) for language, group in groups.items()}
     return dict(sorted(summaries.items(), key=lambda item: item[1].rows, reverse=True))
 
 

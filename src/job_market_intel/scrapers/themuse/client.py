@@ -61,16 +61,12 @@ class ThemuseClient:
         try:
             payload = response.json()
         except ValueError as exc:
-            raise ThemusePermanentError(
-                f"The Muse returned non-JSON at page {page}: {response.text[:120]!r}"
-            ) from exc
+            raise ThemusePermanentError(f"The Muse returned non-JSON at page {page}: {response.text[:120]!r}") from exc
 
         results = payload.get("results") if isinstance(payload, dict) else None
         if results is None:
             keys = list(payload)[:8] if isinstance(payload, dict) else type(payload)
-            raise ThemusePermanentError(
-                f"no 'results' key in The Muse response at page {page}; keys were {keys}"
-            )
+            raise ThemusePermanentError(f"no 'results' key in The Muse response at page {page}; keys were {keys}")
         return list(results)
 
     def _request(self, url: str, params: dict) -> requests.Response | None:
@@ -111,9 +107,7 @@ class ThemuseClient:
                         attempts,
                     )
                 else:
-                    raise ThemusePermanentError(
-                        f"The Muse returned HTTP {response.status_code} for {params}"
-                    )
+                    raise ThemusePermanentError(f"The Muse returned HTTP {response.status_code} for {params}")
 
             if attempt < attempts:
                 time.sleep(self.settings.retry_backoff_seconds * (2 ** (attempt - 1)))

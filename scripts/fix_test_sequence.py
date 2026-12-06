@@ -39,9 +39,7 @@ def main() -> int:
     from job_market_intel.db.session import get_session
 
     with get_session() as session:
-        before = session.execute(
-            text("SELECT last_value FROM ref.countries_country_id_seq")
-        ).scalar_one()
+        before = session.execute(text("SELECT last_value FROM ref.countries_country_id_seq")).scalar_one()
         print(f"Sequence value before reset: {before}")
 
         new_value = session.execute(

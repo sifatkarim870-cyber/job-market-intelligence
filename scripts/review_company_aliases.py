@@ -119,10 +119,7 @@ def main() -> int:
                     alias_raw_names=group["raw_names"],
                 )
                 rejected += 1
-                print(
-                    f"Rejected: {count} candidate alias row(s) deleted "
-                    "(logged, won't be re-proposed).\n"
-                )
+                print(f"Rejected: {count} candidate alias row(s) deleted (logged, won't be re-proposed).\n")
             elif choice == "q":
                 print("Quitting review session.\n")
                 break

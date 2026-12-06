@@ -37,9 +37,7 @@ STATE_PREFIX = "state/"
 #: Where the write token is read from when the environment does not supply one.
 #: A hardcoded Windows path here once made every CI job fail on a machine that
 #: has no such path -- see _resolve_token().
-TOKEN_FILE = pathlib.Path(
-    r"D:\Research_Project\JobMarketAnalysisPlatform\DataBase\Hugging_Face_token.txt"
-)
+TOKEN_FILE = pathlib.Path(r"D:\Research_Project\JobMarketAnalysisPlatform\DataBase\Hugging_Face_token.txt")
 
 
 def _resolve_token() -> str:
@@ -57,8 +55,7 @@ def _resolve_token() -> str:
     if TOKEN_FILE.exists():
         return TOKEN_FILE.read_text(encoding="utf-8").strip()
     raise SystemExit(
-        "HF_TOKEN is not set and the token file is missing. "
-        "Set HF_TOKEN, or place one at " + str(TOKEN_FILE)
+        "HF_TOKEN is not set and the token file is missing. Set HF_TOKEN, or place one at " + str(TOKEN_FILE)
     )
 
 
@@ -128,9 +125,7 @@ def download_state(work: pathlib.Path) -> pathlib.Path:
     dest.mkdir(parents=True, exist_ok=True)
     for name in names:
         local = _with_hf_retry(
-            lambda name=name: api.hf_hub_download(
-                repo_id=REPO, repo_type="dataset", filename=name, token=token
-            ),
+            lambda name=name: api.hf_hub_download(repo_id=REPO, repo_type="dataset", filename=name, token=token),
             f"hf_hub_download {name}",
         )
         shutil.copy(local, dest / name[len(STATE_PREFIX) :])
@@ -150,9 +145,7 @@ def _psql_binary() -> pathlib.Path:
         return pathlib.Path(env_override)
     if sys.platform == "win32":
         program_files = os.environ.get("ProgramFiles", r"C:\Program Files")
-        candidates = sorted(
-            pathlib.Path(program_files, "PostgreSQL").glob("*/bin/psql.exe"), reverse=True
-        )
+        candidates = sorted(pathlib.Path(program_files, "PostgreSQL").glob("*/bin/psql.exe"), reverse=True)
         return candidates[0] if candidates else pathlib.Path("psql")
     return pathlib.Path("psql")
 
@@ -262,9 +255,7 @@ def _load_table(conn, schema: str, table: str, table_obj) -> None:
             conn.execute(statement, [dict(zip(columns, r, strict=True)) for r in chunk])
     finally:
         if self_referencing:
-            conn.execute(
-                text(f"ALTER TABLE {schema}.{_quote_identifier(table)} ENABLE TRIGGER ALL")
-            )
+            conn.execute(text(f"ALTER TABLE {schema}.{_quote_identifier(table)} ENABLE TRIGGER ALL"))
 
 
 def restore_reference(engine, state_dir: pathlib.Path) -> int:
@@ -369,11 +360,7 @@ def _resync_identity_sequences(conn, tables: list[tuple[str, str]]) -> list[str]
         for (column,) in columns:
             ident = _quote_identifier(column)
             qualified = f"{schema}.{_quote_identifier(table)}"
-            max_id = int(
-                conn.execute(
-                    text(f"SELECT COALESCE(MAX({ident}), 0) FROM {qualified}")
-                ).scalar_one()
-            )
+            max_id = int(conn.execute(text(f"SELECT COALESCE(MAX({ident}), 0) FROM {qualified}")).scalar_one())
             if max_id <= 0:
                 continue
             # pg_sequence_last_value returns NULL for a sequence that has never

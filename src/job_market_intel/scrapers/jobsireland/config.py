@@ -91,18 +91,12 @@ class JobsIrelandSettings(BaseSettings):
     listing_page_path: str = Field(default="/en-US/browse-jobs")
     detail_path: str = Field(default="/en-US/job-Details")
 
-    page_size: int = Field(
-        default=50, ge=1, le=200, description="Cards per listing request. Honoured exactly."
-    )
+    page_size: int = Field(default=50, ge=1, le=200, description="Cards per listing request. Honoured exactly.")
     max_list_pages: int = Field(default=20, ge=1, le=400, description="Listing pages to walk.")
     max_jobs_per_run: int = Field(default=60, ge=1, description="Cap on postings this run.")
-    max_details_per_run: int = Field(
-        default=0, ge=0, description="Cap on detail requests; 0 means max_jobs_per_run."
-    )
+    max_details_per_run: int = Field(default=0, ge=0, description="Cap on detail requests; 0 means max_jobs_per_run.")
 
-    user_agent: str = Field(
-        default="job-market-intel-research (research@example.org)", description="Identifying UA."
-    )
+    user_agent: str = Field(default="job-market-intel-research (research@example.org)", description="Identifying UA.")
     timeout_seconds: int = Field(default=60, ge=1)
     inter_request_delay_seconds: float = Field(default=1.5, ge=0.0)
     #: An empty listing is usually transient -- the board genuinely served

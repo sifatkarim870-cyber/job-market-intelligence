@@ -80,9 +80,7 @@ _JOB_UUID_RE = re.compile(r"/([0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0
 
 #: ``<script id="__NEXT_DATA__" …>{…}</script>`` — Next.js pages router
 #: embeds the SSR payload here.
-_NEXT_DATA_RE = re.compile(
-    r'<script id="__NEXT_DATA__" type="application/json">(.*?)</script>', re.S
-)
+_NEXT_DATA_RE = re.compile(r'<script id="__NEXT_DATA__" type="application/json">(.*?)</script>', re.S)
 
 
 class GlintsClient:
@@ -118,13 +116,11 @@ class GlintsClient:
             except GlintsFirewallError as exc:
                 if self._firewall_wait_used:
                     raise GlintsFetchError(
-                        f"Glints firewall still blocking ({what}) after the "
-                        f"{exc.cool_down_seconds:.0f}s cool-down"
+                        f"Glints firewall still blocking ({what}) after the {exc.cool_down_seconds:.0f}s cool-down"
                     ) from exc
                 self._firewall_wait_used = True
                 logger.warning(
-                    "Glints firewall blocked {}; waiting {:.0f}s for the cool-down "
-                    "it advertises, then retrying.",
+                    "Glints firewall blocked {}; waiting {:.0f}s for the cool-down it advertises, then retrying.",
                     what,
                     exc.cool_down_seconds,
                 )
@@ -149,9 +145,7 @@ class GlintsClient:
 
             cool_down = self._firewall_cool_down(response)
             if cool_down is not None:
-                raise GlintsFirewallError(
-                    f"HTTP {response.status_code} temporary firewall", cool_down
-                )
+                raise GlintsFirewallError(f"HTTP {response.status_code} temporary firewall", cool_down)
             if response.status_code in _RETRYABLE_STATUS:
                 raise TransientHTTPError(f"HTTP {response.status_code}")
             if response.status_code >= 400:
@@ -168,8 +162,7 @@ class GlintsClient:
             )
         except TransientHTTPError as exc:
             raise GlintsFetchError(
-                f"Could not reach Glints ({what}) after "
-                f"{settings.max_retry_attempts} attempts: {exc}"
+                f"Could not reach Glints ({what}) after {settings.max_retry_attempts} attempts: {exc}"
             ) from exc
         except PermanentHTTPError as exc:
             raise GlintsFetchError(f"Glints request failed permanently ({what}): {exc}") from exc
@@ -293,8 +286,7 @@ class GlintsClient:
                 break
 
         logger.info(
-            "Glints discovery selected {} unique jobs (window {} from {} "
-            "families, {} known excluded).",
+            "Glints discovery selected {} unique jobs (window {} from {} families, {} known excluded).",
             len(selected),
             limit,
             len(families),
@@ -401,8 +393,7 @@ class GlintsClient:
                 # unseen uuid: the corpus is fully covered. That is a
                 # successful no-op, not a discovery failure.
                 logger.info(
-                    "Glints discovery found no unseen jobs ({} known excluded); "
-                    "corpus fully covered this run.",
+                    "Glints discovery found no unseen jobs ({} known excluded); corpus fully covered this run.",
                     len(exclude_ids),
                 )
                 return []

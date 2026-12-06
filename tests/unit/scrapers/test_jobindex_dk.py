@@ -255,9 +255,7 @@ class _Resp:
         self.status_code = 200
 
 
-def _raw(
-    listing: dict, html: str = FULL_BODY_HTML, page_kind: str = "jobannonce"
-) -> RawJobIndexJob:
+def _raw(listing: dict, html: str = FULL_BODY_HTML, page_kind: str = "jobannonce") -> RawJobIndexJob:
     return RawJobIndexJob(
         job_id=str(listing["tid"]),
         listing=listing,
@@ -275,9 +273,7 @@ def _raw(
 class TestJobannoncePath:
     def test_a_matching_escaped_link_is_returned_unescaped(self):
         row = _row("h1716213", link_slug="deltidsjob-i-koebenhavn")
-        assert jobannonce_path(row["html"], "h1716213") == (
-            "/jobannonce/h1716213/deltidsjob-i-koebenhavn"
-        )
+        assert jobannonce_path(row["html"], "h1716213") == ("/jobannonce/h1716213/deltidsjob-i-koebenhavn")
 
     def test_a_robot_feed_id_is_accepted(self):
         row = _row("r14107185", link_slug="lagerarbejde")
@@ -657,9 +653,7 @@ class TestParserFullBody:
 
     def test_no_description_is_none_not_the_title(self):
         html = FULL_BODY_HTML.replace(
-            FULL_BODY_HTML[
-                FULL_BODY_HTML.index("<section") : FULL_BODY_HTML.index("</section>") + 10
-            ],
+            FULL_BODY_HTML[FULL_BODY_HTML.index("<section") : FULL_BODY_HTML.index("</section>") + 10],
             "",
         )
         job = self._job(html)
@@ -736,9 +730,7 @@ class TestParserEmployerLayout:
         assert job.raw_payload["offers"]["ansættelsestype"] == "Student job"
 
     def test_the_jobtext_container_is_also_read(self):
-        listing = _row(
-            "h1718289", headline="AP Pension søger pensionsrådgiver", company="AP Pension"
-        )
+        listing = _row("h1718289", headline="AP Pension søger pensionsrådgiver", company="AP Pension")
         job = JobIndexParser().parse_job(_raw(listing, JOBTEXT_LAYOUT_HTML))
         assert job.raw_payload["description_source"] == "jobcontent"
         assert job.description_clean and "pensionsrådgiver" in job.description_clean
@@ -788,9 +780,7 @@ class TestPipelineDryRun:
     def test_a_dry_run_parses_without_persisting(self):
         listing = _row("h1716213", headline="Uddannet jordemoder")
         client = self._Client([_raw(listing)], discovered=25, pages=3)
-        result = JobIndexPipeline(settings=JobIndexSettings(rate_limit_delay=0), client=client).run(
-            store_db=False
-        )
+        result = JobIndexPipeline(settings=JobIndexSettings(rate_limit_delay=0), client=client).run(store_db=False)
         assert result.raw_count == 1
         assert result.parsed_count == 1
         assert result.cleaned_count == 1
@@ -801,9 +791,7 @@ class TestPipelineDryRun:
 
     def test_no_rows_fetched_is_reported_not_a_silent_success(self):
         client = self._Client([], discovered=0, pages=1)
-        result = JobIndexPipeline(settings=JobIndexSettings(rate_limit_delay=0), client=client).run(
-            store_db=False
-        )
+        result = JobIndexPipeline(settings=JobIndexSettings(rate_limit_delay=0), client=client).run(store_db=False)
         assert result.validation_passed is False
         assert result.parsed_count == 0
         assert result.issues

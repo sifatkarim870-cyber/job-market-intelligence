@@ -110,8 +110,7 @@ class JobinjaClient:
             )
         except TransientHTTPError as exc:
             raise JobinjaFetchError(
-                f"Could not reach Jobinja ({what}) after "
-                f"{settings.max_retry_attempts} attempts: {exc}"
+                f"Could not reach Jobinja ({what}) after {settings.max_retry_attempts} attempts: {exc}"
             ) from exc
         except PermanentHTTPError as exc:
             raise JobinjaFetchError(f"Jobinja request failed permanently ({what}): {exc}") from exc

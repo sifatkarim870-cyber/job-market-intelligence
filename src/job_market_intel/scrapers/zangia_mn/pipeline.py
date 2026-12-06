@@ -55,9 +55,7 @@ class ZangiaPipeline:
         self.settings = settings or ZangiaSettings()
         self.client = client or ZangiaClient(settings=self.settings)
         self.parser = parser or ZangiaParser()
-        self.validator = validator or ZangiaBatchValidator(
-            settings=validation_settings or ZangiaValidationSettings()
-        )
+        self.validator = validator or ZangiaBatchValidator(settings=validation_settings or ZangiaValidationSettings())
         if cleaner is None:
             from job_market_intel.cleaning.zangia_mn_cleaner import ZangiaCleaner
 
@@ -70,9 +68,7 @@ class ZangiaPipeline:
             repository = JobRepository()
         self.repository = repository
 
-    def run(
-        self, *, store_db: bool = True, session_override: Any | None = None
-    ) -> ZangiaPipelineRunResult:
+    def run(self, *, store_db: bool = True, session_override: Any | None = None) -> ZangiaPipelineRunResult:
         """Run the Zangia pipeline end-to-end.
 
         Fetching walks the open listing cursor (no exclusion -- the client
@@ -129,9 +125,7 @@ class ZangiaPipeline:
         result: ZangiaPipelineRunResult,
     ) -> None:
         source_id = self.repository.get_source_id_by_code(session, "zangia_mn")
-        session_id = self.repository.create_scraping_session(
-            session, source_id=source_id, trigger_type="manual"
-        )
+        session_id = self.repository.create_scraping_session(session, source_id=source_id, trigger_type="manual")
         result.session_id = session_id
 
         counts = self.repository.save_cleaned_jobs(

@@ -1,4 +1,5 @@
 """Configuration for the Ajira Tanzania scraper."""
+
 from pydantic_settings import BaseSettings
 
 

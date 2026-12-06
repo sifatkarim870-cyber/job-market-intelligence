@@ -112,9 +112,7 @@ class CorporateStaffingPipeline:
                         result.unchanged_count += 1
                 except Exception as exc:  # noqa: BLE001
                     result.failed_count += 1
-                    logger.warning(
-                        "failed to persist Corporate Staffing job {}: {}", job.source_job_id, exc
-                    )
+                    logger.warning("failed to persist Corporate Staffing job {}: {}", job.source_job_id, exc)
             session.commit()
         logger.info(
             "Corporate Staffing run complete: {} inserted, {} updated, {} unchanged, {} failed",

@@ -102,8 +102,7 @@ def _map_employment_type(value: str | list[str] | None) -> str | None:
             if mapped is not None:
                 return mapped
     logger.warning(
-        "Unrecognized Jobweb Ghana employmentType {!r} -- left None; the real "
-        "value is preserved in raw_payload.",
+        "Unrecognized Jobweb Ghana employmentType {!r} -- left None; the real value is preserved in raw_payload.",
         value,
     )
     return None
@@ -232,7 +231,6 @@ class JobwebGhanaCleaner:
             )
         if raw_jobs and not cleaned:
             logger.error(
-                "every Jobweb Ghana posting failed cleaning -- the scraper will "
-                "report success while persisting nothing"
+                "every Jobweb Ghana posting failed cleaning -- the scraper will report success while persisting nothing"
             )
         return cleaned

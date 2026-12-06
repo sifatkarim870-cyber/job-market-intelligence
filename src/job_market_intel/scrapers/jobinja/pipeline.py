@@ -60,9 +60,7 @@ class JobinjaPipeline:
         self.settings = settings or JobinjaSettings()
         self.client = client or JobinjaClient(settings=self.settings)
         self.parser = parser or JobinjaParser()
-        self.validator = validator or JobinjaBatchValidator(
-            settings=validation_settings or JobinjaValidationSettings()
-        )
+        self.validator = validator or JobinjaBatchValidator(settings=validation_settings or JobinjaValidationSettings())
         if cleaner is None:
             from job_market_intel.cleaning.jobinja_cleaner import JobinjaCleaner
 
@@ -75,9 +73,7 @@ class JobinjaPipeline:
             repository = JobRepository()
         self.repository = repository
 
-    def run(
-        self, *, store_db: bool = True, session_override: Any | None = None
-    ) -> JobinjaPipelineRunResult:
+    def run(self, *, store_db: bool = True, session_override: Any | None = None) -> JobinjaPipelineRunResult:
         """Run the Jobinja pipeline end-to-end.
 
         The client raises (``JobinjaError`` family) when discovery or
@@ -124,9 +120,7 @@ class JobinjaPipeline:
         result: JobinjaPipelineRunResult,
     ) -> None:
         source_id = self.repository.get_source_id_by_code(session, "jobinja")
-        session_id = self.repository.create_scraping_session(
-            session, source_id=source_id, trigger_type="manual"
-        )
+        session_id = self.repository.create_scraping_session(session, source_id=source_id, trigger_type="manual")
         result.session_id = session_id
 
         counts = self.repository.save_cleaned_jobs(

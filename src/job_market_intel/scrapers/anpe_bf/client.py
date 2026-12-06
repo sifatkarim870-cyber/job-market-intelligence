@@ -140,13 +140,9 @@ class AnpeBfClient:
                 max_wait_seconds=self._settings.retry_max_wait_seconds,
             )
         except PermanentHTTPError as exc:
-            raise AnpeBfFetchError(
-                f"ANPE Burkina Faso posts endpoint rejected page {page}: {exc}"
-            ) from exc
+            raise AnpeBfFetchError(f"ANPE Burkina Faso posts endpoint rejected page {page}: {exc}") from exc
         except TransientHTTPError as exc:
-            raise AnpeBfFetchError(
-                f"ANPE Burkina Faso posts endpoint failed page {page} after retries: {exc}"
-            ) from exc
+            raise AnpeBfFetchError(f"ANPE Burkina Faso posts endpoint failed page {page} after retries: {exc}") from exc
 
         try:
             payload = response.json()

@@ -197,9 +197,7 @@ class TestListing:
         )
         postings = parse_listing(broken)
         for slug, _job_id in postings:
-            assert "<" not in slug and ">" not in slug, (
-                f"the slug spans into the markup after it: {slug!r}"
-            )
+            assert "<" not in slug and ">" not in slug, f"the slug spans into the markup after it: {slug!r}"
             assert "href" not in slug
         # The malformed anchor's posting is still RECOVERED. BeautifulSoup
         # merges it with the next one, giving the href
@@ -495,9 +493,7 @@ class TestTheValidator:
             job.salary_max = None
         report = ForasnaBatchValidator().validate([{}] * len(jobs), jobs)
         assert report.passed, getattr(report, "issues", None)
-        assert "salary" not in report.missing_field_rates, (
-            "a salary check would fail two thirds of the board"
-        )
+        assert "salary" not in report.missing_field_rates, "a salary check would fail two thirds of the board"
 
     def test_a_missing_description_is_reported(self):
         from job_market_intel.validation.forasna_validator import ForasnaBatchValidator

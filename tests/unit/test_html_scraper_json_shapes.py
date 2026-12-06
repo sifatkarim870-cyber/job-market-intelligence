@@ -52,9 +52,7 @@ def test_bare_json_array_is_the_job_list() -> None:
 def test_zero_page_pagination_starts_at_zero() -> None:
     client = HtmlScraperClient(
         "unit_test",
-        site_config=_site_config(
-            listing_json_url="https://api.example.invalid/jobs?page={zero_page}&results=50"
-        ),
+        site_config=_site_config(listing_json_url="https://api.example.invalid/jobs?page={zero_page}&results=50"),
     )
 
     assert client.listing_data_url(1).endswith("page=0&results=50")

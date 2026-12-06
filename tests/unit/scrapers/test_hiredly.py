@@ -152,9 +152,7 @@ def _page(job: dict, similar: list[dict] | None = None, ld_json: dict | None = N
     return (
         "<!DOCTYPE html><html><head><title>Job | Hiredly</title>" + ld + "</head><body>"
         "<h1>Hiredly</h1>"
-        '<script id="__NEXT_DATA__" type="application/json">'
-        + json.dumps(payload)
-        + "</script></body></html>"
+        '<script id="__NEXT_DATA__" type="application/json">' + json.dumps(payload) + "</script></body></html>"
     )
 
 
@@ -463,10 +461,7 @@ class TestClientContract:
 
         client = HiredlyClient(HiredlySettings(max_jobs_per_run=3))
         client.discover_detail_paths = lambda: (
-            {
-                f"jobs-malaysia-probe-{i}": {"path": f"/jobs/jobs-malaysia-probe-{i}", "page": 1}
-                for i in range(1, 4)
-            },
+            {f"jobs-malaysia-probe-{i}": {"path": f"/jobs/jobs-malaysia-probe-{i}", "page": 1} for i in range(1, 4)},
             {},
         )
         # A render that yields HTML with no JSON blob: what rate-limiting gives.
@@ -486,10 +481,7 @@ class TestClientContract:
 
         client = HiredlyClient(HiredlySettings(max_jobs_per_run=4))
         client.discover_detail_paths = lambda: (
-            {
-                f"jobs-malaysia-probe-{i}": {"path": f"/jobs/jobs-malaysia-probe-{i}", "page": 1}
-                for i in range(1, 5)
-            },
+            {f"jobs-malaysia-probe-{i}": {"path": f"/jobs/jobs-malaysia-probe-{i}", "page": 1} for i in range(1, 5)},
             {},
         )
         calls: list[list[str]] = []

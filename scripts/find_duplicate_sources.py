@@ -13,14 +13,7 @@ from sqlalchemy import text
 
 from job_market_intel.db.session import get_session
 
-SITES = (
-    Path(__file__).resolve().parents[1]
-    / "src"
-    / "job_market_intel"
-    / "scrapers"
-    / "html_scraper"
-    / "sites"
-)
+SITES = Path(__file__).resolve().parents[1] / "src" / "job_market_intel" / "scrapers" / "html_scraper" / "sites"
 
 
 def host(url: str) -> str:

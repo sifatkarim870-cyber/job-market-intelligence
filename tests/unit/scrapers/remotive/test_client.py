@@ -40,9 +40,7 @@ class TestFetchRawJobsSuccess:
         result = client.fetch_raw_jobs()
         assert result == [VALID_JOB_1, VALID_JOB_2]
 
-    def test_default_settings_are_used_when_none_provided(
-        self, monkeypatch: pytest.MonkeyPatch
-    ) -> None:
+    def test_default_settings_are_used_when_none_provided(self, monkeypatch: pytest.MonkeyPatch) -> None:
         monkeypatch.setattr(
             "job_market_intel.scrapers.remotive.client.fetch_json",
             lambda *args, **kwargs: {"job-count": 1, "jobs": [VALID_JOB_1]},
@@ -53,9 +51,7 @@ class TestFetchRawJobsSuccess:
 
 
 class TestFetchRawJobsRetryBehavior:
-    def test_retries_on_transient_error_then_succeeds(
-        self, monkeypatch: pytest.MonkeyPatch
-    ) -> None:
+    def test_retries_on_transient_error_then_succeeds(self, monkeypatch: pytest.MonkeyPatch) -> None:
         call_count = {"n": 0}
 
         def flaky_fetch_json(*args: object, **kwargs: object) -> dict:
@@ -64,18 +60,14 @@ class TestFetchRawJobsRetryBehavior:
                 raise TransientHTTPError("simulated temporary network failure")
             return {"job-count": 1, "jobs": [VALID_JOB_1]}
 
-        monkeypatch.setattr(
-            "job_market_intel.scrapers.remotive.client.fetch_json", flaky_fetch_json
-        )
+        monkeypatch.setattr("job_market_intel.scrapers.remotive.client.fetch_json", flaky_fetch_json)
         client = RemotiveClient(settings=FAST_TEST_SETTINGS)
         result = client.fetch_raw_jobs()
 
         assert result == [VALID_JOB_1]
         assert call_count["n"] == 3, "Expected exactly 2 failures + 1 successful final attempt"
 
-    def test_raises_fetch_error_after_exhausting_all_retries(
-        self, monkeypatch: pytest.MonkeyPatch
-    ) -> None:
+    def test_raises_fetch_error_after_exhausting_all_retries(self, monkeypatch: pytest.MonkeyPatch) -> None:
         call_count = {"n": 0}
 
         def always_fails(*args: object, **kwargs: object) -> dict:
@@ -99,9 +91,7 @@ class TestFetchRawJobsRetryBehavior:
             call_count["n"] += 1
             raise PermanentHTTPError("simulated 404")
 
-        monkeypatch.setattr(
-            "job_market_intel.scrapers.remotive.client.fetch_json", permanent_failure
-        )
+        monkeypatch.setattr("job_market_intel.scrapers.remotive.client.fetch_json", permanent_failure)
         client = RemotiveClient(settings=FAST_TEST_SETTINGS)
 
         with pytest.raises(RemotiveFetchError):
@@ -111,9 +101,7 @@ class TestFetchRawJobsRetryBehavior:
 
 
 class TestFetchRawJobsResponseShapeValidation:
-    def test_raises_response_error_when_response_is_not_a_dict(
-        self, monkeypatch: pytest.MonkeyPatch
-    ) -> None:
+    def test_raises_response_error_when_response_is_not_a_dict(self, monkeypatch: pytest.MonkeyPatch) -> None:
         monkeypatch.setattr(
             "job_market_intel.scrapers.remotive.client.fetch_json",
             lambda *args, **kwargs: [VALID_JOB_1, VALID_JOB_2],  # a bare list, not a dict
@@ -122,9 +110,7 @@ class TestFetchRawJobsResponseShapeValidation:
         with pytest.raises(RemotiveResponseError):
             client.fetch_raw_jobs()
 
-    def test_raises_response_error_when_jobs_key_is_missing(
-        self, monkeypatch: pytest.MonkeyPatch
-    ) -> None:
+    def test_raises_response_error_when_jobs_key_is_missing(self, monkeypatch: pytest.MonkeyPatch) -> None:
         monkeypatch.setattr(
             "job_market_intel.scrapers.remotive.client.fetch_json",
             lambda *args, **kwargs: {"job-count": 0},  # no "jobs" key at all
@@ -133,9 +119,7 @@ class TestFetchRawJobsResponseShapeValidation:
         with pytest.raises(RemotiveResponseError):
             client.fetch_raw_jobs()
 
-    def test_raises_response_error_when_jobs_is_not_a_list(
-        self, monkeypatch: pytest.MonkeyPatch
-    ) -> None:
+    def test_raises_response_error_when_jobs_is_not_a_list(self, monkeypatch: pytest.MonkeyPatch) -> None:
         monkeypatch.setattr(
             "job_market_intel.scrapers.remotive.client.fetch_json",
             lambda *args, **kwargs: {"jobs": "not-a-list"},
@@ -144,9 +128,7 @@ class TestFetchRawJobsResponseShapeValidation:
         with pytest.raises(RemotiveResponseError):
             client.fetch_raw_jobs()
 
-    def test_raises_response_error_on_completely_empty_jobs_list(
-        self, monkeypatch: pytest.MonkeyPatch
-    ) -> None:
+    def test_raises_response_error_on_completely_empty_jobs_list(self, monkeypatch: pytest.MonkeyPatch) -> None:
         monkeypatch.setattr(
             "job_market_intel.scrapers.remotive.client.fetch_json",
             lambda *args, **kwargs: {"job-count": 0, "jobs": []},

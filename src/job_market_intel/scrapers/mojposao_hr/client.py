@@ -1,4 +1,5 @@
 """HTTP client for MojPosao (Croatia)."""
+
 from __future__ import annotations
 
 import json
@@ -61,7 +62,11 @@ def _deserialize_nuxt_data(raw_data: list[Any]) -> dict[str, Any]:
 
     # Look for a dict in raw_data that has key 'id' and 'title' and 'description'
     for item in raw_data:
-        if isinstance(item, dict) and "title" in item and ("description" in item or "requirements" in item or "slug" in item):
+        if (
+            isinstance(item, dict)
+            and "title" in item
+            and ("description" in item or "requirements" in item or "slug" in item)
+        ):
             resolved = {k: resolve(v) for k, v in item.items()}
             return resolved
 
@@ -79,9 +84,7 @@ class MojPosaoHrClient:
         """Fetch raw HTML string from a URL."""
         req = urllib.request.Request(url, headers=_DEFAULT_HEADERS)
         try:
-            with urllib.request.urlopen(
-                req, context=self._ssl_ctx, timeout=self._s.request_timeout
-            ) as resp:
+            with urllib.request.urlopen(req, context=self._ssl_ctx, timeout=self._s.request_timeout) as resp:
                 return resp.read().decode("utf-8", errors="replace")
         except Exception as exc:
             raise MojPosaoHrFetchError(f"GET {url} failed: {exc}") from exc
@@ -158,10 +161,7 @@ class MojPosaoHrClient:
             self._s.detail_concurrency,
         )
         with ThreadPoolExecutor(max_workers=self._s.detail_concurrency) as pool:
-            future_to_job = {
-                pool.submit(self.fetch_job_detail, url, uuid, slug): uuid
-                for url, uuid, slug in links
-            }
+            future_to_job = {pool.submit(self.fetch_job_detail, url, uuid, slug): uuid for url, uuid, slug in links}
             for future in as_completed(future_to_job):
                 job = future.result()
                 if job and (job.data or job.raw_html):

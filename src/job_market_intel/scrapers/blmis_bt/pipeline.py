@@ -54,9 +54,7 @@ class BlmisPipeline:
         self.settings = settings or BlmisSettings()
         self.client = client or BlmisClient(settings=self.settings)
         self.parser = parser or BlmisParser()
-        self.validator = validator or BlmisBatchValidator(
-            settings=validation_settings or BlmisValidationSettings()
-        )
+        self.validator = validator or BlmisBatchValidator(settings=validation_settings or BlmisValidationSettings())
         if cleaner is None:
             from job_market_intel.cleaning.blmis_bt_cleaner import BlmisCleaner
 
@@ -69,9 +67,7 @@ class BlmisPipeline:
             repository = JobRepository()
         self.repository = repository
 
-    def run(
-        self, *, store_db: bool = True, session_override: Any | None = None
-    ) -> BlmisPipelineRunResult:
+    def run(self, *, store_db: bool = True, session_override: Any | None = None) -> BlmisPipelineRunResult:
         """Run the BLMIS pipeline end-to-end.
 
         The client raises loudly if the page yields zero vacancies, so a
@@ -127,9 +123,7 @@ class BlmisPipeline:
         result: BlmisPipelineRunResult,
     ) -> None:
         source_id = self.repository.get_source_id_by_code(session, "blmis_bt")
-        session_id = self.repository.create_scraping_session(
-            session, source_id=source_id, trigger_type="manual"
-        )
+        session_id = self.repository.create_scraping_session(session, source_id=source_id, trigger_type="manual")
         result.session_id = session_id
 
         counts = self.repository.save_cleaned_jobs(

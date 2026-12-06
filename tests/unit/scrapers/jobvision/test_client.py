@@ -70,9 +70,7 @@ class TestSelectJobs:
         assert client._select_jobs(exclude_ids={"73596", "127203", "216383"}) == []
 
     def test_window_caps_unique_unseen_ids(self, monkeypatch: pytest.MonkeyPatch) -> None:
-        capped = JobvisionClient(
-            settings=JobvisionSettings(max_jobs_per_run=2, fetch_delay_seconds=0)
-        )
+        capped = JobvisionClient(settings=JobvisionSettings(max_jobs_per_run=2, fetch_delay_seconds=0))
         monkeypatch.setattr(capped, "_request_text", lambda url, what: SITEMAP)
 
         selected = dict(capped._select_jobs())
@@ -82,9 +80,7 @@ class TestSelectJobs:
 class TestFetchRawJobsContract:
     @pytest.fixture
     def dry_client(self) -> JobvisionClient:
-        return JobvisionClient(
-            settings=JobvisionSettings(max_jobs_per_run=10, fetch_delay_seconds=0)
-        )
+        return JobvisionClient(settings=JobvisionSettings(max_jobs_per_run=10, fetch_delay_seconds=0))
 
     def test_exclusion_is_passed_to_selection(
         self,
@@ -167,9 +163,7 @@ class TestFetchJobFailureTaxonomy:
 
     @pytest.fixture
     def client(self) -> JobvisionClient:
-        return JobvisionClient(
-            settings=JobvisionSettings(max_jobs_per_run=10, fetch_delay_seconds=0)
-        )
+        return JobvisionClient(settings=JobvisionSettings(max_jobs_per_run=10, fetch_delay_seconds=0))
 
     def test_permanent_http_error_skips_the_job(
         self,
@@ -207,9 +201,7 @@ class TestFetchJobFailureTaxonomy:
         client: JobvisionClient,
         monkeypatch: pytest.MonkeyPatch,
     ) -> None:
-        monkeypatch.setattr(
-            client, "_request_json", lambda url, what: {"isSuccess": True, "data": None}
-        )
+        monkeypatch.setattr(client, "_request_json", lambda url, what: {"isSuccess": True, "data": None})
         assert client._fetch_job("73596") is None
 
         monkeypatch.setattr(

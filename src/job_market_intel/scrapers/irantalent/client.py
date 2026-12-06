@@ -116,13 +116,10 @@ class IrantalentClient:
             )
         except TransientHTTPError as exc:
             raise IrantalentFetchError(
-                f"Could not reach IranTalent ({what}) after "
-                f"{settings.max_retry_attempts} attempts: {exc}"
+                f"Could not reach IranTalent ({what}) after {settings.max_retry_attempts} attempts: {exc}"
             ) from exc
         except PermanentHTTPError as exc:
-            raise IrantalentFetchError(
-                f"IranTalent request failed permanently ({what}): {exc}"
-            ) from exc
+            raise IrantalentFetchError(f"IranTalent request failed permanently ({what}): {exc}") from exc
 
     def _post_page(self, page: int) -> dict:
         """POST one search page and return the paginator envelope.
@@ -136,13 +133,10 @@ class IrantalentClient:
             body = response.json()
         except ValueError as exc:
             raise IrantalentFetchError(
-                f"IranTalent search page {page} returned non-JSON (payload "
-                f"shape change or block?): {exc}"
+                f"IranTalent search page {page} returned non-JSON (payload shape change or block?): {exc}"
             ) from exc
         if not isinstance(body, dict):
-            raise IrantalentFetchError(
-                f"IranTalent search page {page} returned a non-object JSON payload."
-            )
+            raise IrantalentFetchError(f"IranTalent search page {page} returned a non-object JSON payload.")
         return body
 
     # -- discovery -------------------------------------------------------
@@ -187,8 +181,7 @@ class IrantalentClient:
 
         selected = selected[:limit]
         logger.info(
-            "Irantalent discovery selected {} unique job rows (window {}, "
-            "search pages {}-{} read).",
+            "Irantalent discovery selected {} unique job rows (window {}, search pages {}-{} read).",
             len(selected),
             limit,
             first_page,

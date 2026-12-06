@@ -71,9 +71,7 @@ class JobmasterPipeline:
             repository = JobRepository()
         self.repository = repository
 
-    def run(
-        self, *, store_db: bool = True, session_override: Any | None = None
-    ) -> JobmasterPipelineRunResult:
+    def run(self, *, store_db: bool = True, session_override: Any | None = None) -> JobmasterPipelineRunResult:
         """Run the pipeline end-to-end.
 
         Skip-known exclusion loads stored source_job_ids and passes them
@@ -145,8 +143,7 @@ class JobmasterPipeline:
                 return self._known_ids_in(session)
         except Exception as exc:  # noqa: BLE001 — degradation, not silence
             logger.warning(
-                "Could not load known JobMaster source_job_ids; proceeding "
-                "without skip-known exclusion: {}",
+                "Could not load known JobMaster source_job_ids; proceeding without skip-known exclusion: {}",
                 exc,
             )
             return None
@@ -163,9 +160,7 @@ class JobmasterPipeline:
         result: JobmasterPipelineRunResult,
     ) -> None:
         source_id = self.repository.get_source_id_by_code(session, "jobmaster")
-        session_id = self.repository.create_scraping_session(
-            session, source_id=source_id, trigger_type="manual"
-        )
+        session_id = self.repository.create_scraping_session(session, source_id=source_id, trigger_type="manual")
         result.session_id = session_id
 
         counts = self.repository.save_cleaned_jobs(

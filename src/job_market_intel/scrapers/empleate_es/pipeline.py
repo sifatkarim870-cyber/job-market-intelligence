@@ -45,9 +45,7 @@ class EmpleateEsPipeline:
         """Run the Empléate pipeline end-to-end."""
         logger.info("Starting Empléate (Spain) scraper pipeline (store_db={}).", store_db)
 
-        raw_jobs, pages_scraped, total_available = self.client.fetch_jobs(
-            max_jobs=self.settings.max_jobs_per_run
-        )
+        raw_jobs, pages_scraped, total_available = self.client.fetch_jobs(max_jobs=self.settings.max_jobs_per_run)
         result = EmpleateEsPipelineRunResult(
             raw_count=len(raw_jobs),
             pages_scraped=pages_scraped,

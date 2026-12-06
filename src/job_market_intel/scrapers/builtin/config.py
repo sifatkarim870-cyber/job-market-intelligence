@@ -71,9 +71,7 @@ class BuiltInSettings(BaseSettings):
             "/jobs/sales",
             "/jobs/project-management",
         ],
-        description=(
-            "Server-rendered listing pages. Never add a ?search= path: robots.txt disallows it."
-        ),
+        description=("Server-rendered listing pages. Never add a ?search= path: robots.txt disallows it."),
     )
 
     max_pages_per_listing: int = Field(

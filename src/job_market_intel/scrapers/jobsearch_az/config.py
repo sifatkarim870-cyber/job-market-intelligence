@@ -41,13 +41,9 @@ class JobSearchAzSettings(BaseSettings):
         description="Listing passes. The board paginates by 'Load more', not by URL, "
         "so more than one pass only re-reads the same list.",
     )
-    max_jobs_per_run: int = Field(
-        default=60, ge=1, description="Cap on postings persisted in one run."
-    )
+    max_jobs_per_run: int = Field(default=60, ge=1, description="Cap on postings persisted in one run.")
 
-    user_agent: str = Field(
-        default="job-market-intel-research (research@example.org)", description="Identifying UA."
-    )
+    user_agent: str = Field(default="job-market-intel-research (research@example.org)", description="Identifying UA.")
 
     headless: bool = Field(default=True, description="Run the browser headless.")
     page_load_timeout_seconds: int = Field(default=60, ge=1)
@@ -70,6 +66,4 @@ class JobSearchAzSettings(BaseSettings):
     #: A rendered detail page is ~700 KB. 2s between fetches keeps this polite.
     inter_request_delay_seconds: float = Field(default=2.0, ge=0.0)
 
-    fetch_description: bool = Field(
-        default=True, description="Render each detail page for its description."
-    )
+    fetch_description: bool = Field(default=True, description="Render each detail page for its description.")

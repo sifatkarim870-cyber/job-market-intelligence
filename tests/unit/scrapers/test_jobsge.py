@@ -178,9 +178,7 @@ class TestListingTable:
     def test_the_header_row_is_not_read_as_a_posting(self):
         """It is all <th>, and carries no ?id= anchor."""
         cards = parse_listing(LISTING, 1)
-        assert all(
-            not c["title_en"] or "Advertisements" not in c["title_en"] for c in cards.values()
-        )
+        assert all(not c["title_en"] or "Advertisements" not in c["title_en"] for c in cards.values())
 
 
 class TestTwoLanguages:
@@ -269,9 +267,7 @@ class TestListingDecoys:
 
 class TestDates:
     def test_published_and_deadline_split_apart(self):
-        published, deadline = split_published_deadline(
-            "გამოქვეყნდა: 16 ოქტომბერი / ბოლო ვადა: 16 ნოემბერი"
-        )
+        published, deadline = split_published_deadline("გამოქვეყნდა: 16 ოქტომბერი / ბოლო ვადა: 16 ნოემბერი")
         assert published == "16 ოქტომბერი"
         assert deadline == "16 ნოემბერი"
 
@@ -305,23 +301,17 @@ class TestDeadlineIsAnchoredOnThePostingDateNotToday:
 
     def test_a_future_deadline_is_not_rolled_back(self):
         posted = date(2026, 10, 16)
-        assert parse_georgian_date("16 ნოემბერი", date(2026, 10, 19), reference=posted) == date(
-            2026, 11, 16
-        )
+        assert parse_georgian_date("16 ნოემბერი", date(2026, 10, 19), reference=posted) == date(2026, 11, 16)
 
     def test_the_same_ad_read_in_december_still_resolves(self):
         """Ads linger after they expire; the answer must not move with the clock."""
         posted = date(2026, 10, 16)
-        assert parse_georgian_date("16 ნოემბერი", date(2026, 12, 5), reference=posted) == date(
-            2026, 11, 16
-        )
+        assert parse_georgian_date("16 ნოემბერი", date(2026, 12, 5), reference=posted) == date(2026, 11, 16)
 
     def test_a_deadline_before_the_posting_date_rolls_forward_a_year(self):
         """Posted 16 January, deadline reads '16 December' -> that December."""
         posted = date(2026, 1, 16)
-        assert parse_georgian_date("16 დეკემბერი", date(2026, 1, 20), reference=posted) == date(
-            2026, 12, 16
-        )
+        assert parse_georgian_date("16 დეკემბერი", date(2026, 1, 20), reference=posted) == date(2026, 12, 16)
 
     def test_the_roll_forward_reaches_the_next_calendar_year(self):
         """Posted 20 December, deadline reads '16 January' -> NEXT January.
@@ -331,18 +321,12 @@ class TestDeadlineIsAnchoredOnThePostingDateNotToday:
         year out. Trying only ``reference.year`` here returns nothing.
         """
         posted = date(2026, 12, 20)
-        assert parse_georgian_date("16 იანვარი", date(2026, 12, 21), reference=posted) == date(
-            2027, 1, 16
-        )
-        assert parse_english_date("16 January", date(2026, 12, 21), reference=posted) == date(
-            2027, 1, 16
-        )
+        assert parse_georgian_date("16 იანვარი", date(2026, 12, 21), reference=posted) == date(2027, 1, 16)
+        assert parse_english_date("16 January", date(2026, 12, 21), reference=posted) == date(2027, 1, 16)
 
     def test_the_english_fallback_behaves_the_same(self):
         posted = date(2026, 10, 16)
-        assert parse_english_date("16 November", date(2026, 10, 19), reference=posted) == date(
-            2026, 11, 16
-        )
+        assert parse_english_date("16 November", date(2026, 10, 19), reference=posted) == date(2026, 11, 16)
 
     def test_the_parsed_model_keeps_the_deadline(self):
         job = _detail()
@@ -391,9 +375,7 @@ class TestWhatIsNotScraped:
 
 class TestCleaner:
     def test_editor_artifacts_are_stripped(self):
-        assert clean_editor_text("** სამუშაო ადგილას მისვლა; ** დაყოფნა;") == (
-            "სამუშაო ადგილას მისვლა; დაყოფნა;"
-        )
+        assert clean_editor_text("** სამუშაო ადგილას მისვლა; ** დაყოფნა;") == ("სამუშაო ადგილას მისვლა; დაყოფნა;")
 
     def test_description_keeps_the_georgian_body(self):
         cleaned = JobsGeCleaner().clean_job(_detail())
@@ -466,9 +448,7 @@ class TestClientContract:
     def test_listing_and_detail_use_different_languages(self):
         s = JobsGeSettings()
         assert s.listing_path == "/en/jobs"
-        assert s.detail_lang == "ge", (
-            "the English detail page is a 548-character stub with no description"
-        )
+        assert s.detail_lang == "ge", "the English detail page is a 548-character stub with no description"
         assert s.listing_lang == "en"
 
     def test_page_one_carries_no_page_param(self):
@@ -533,8 +513,6 @@ class TestClientContract:
         )
         client._render_many = lambda ids: ({i: DETAIL_GE for i in ids}, {})
         records, _ = client.fetch_raw_jobs()
-        job = PARSE.parse(
-            records[0]["job_id"], records[0]["html"], hints=records[0]["hints"], today=TODAY
-        )
+        job = PARSE.parse(records[0]["job_id"], records[0]["html"], hints=records[0]["hints"], today=TODAY)
         assert job.title_en == "Chef"
         assert job.company_name == "Geosoft Cloud", "the detail page wins over the hint"

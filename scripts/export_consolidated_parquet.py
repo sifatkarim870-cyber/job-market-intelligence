@@ -34,7 +34,6 @@ ROOT = pathlib.Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "src"))
 
 from job_market_intel.corpus.shard_export import (  # noqa: E402
-    SHARD_COLUMNS,
     SHARD_SELECT,
     to_arrow,
 )
@@ -57,9 +56,7 @@ def local_token() -> str:
         val = os.environ.get(var)
         if val and val.strip():
             return val.strip()
-    p = pathlib.Path(
-        r"D:\Research_Project\JobMarketAnalysisPlatform\DataBase\Hugging_Face_token.txt"
-    )
+    p = pathlib.Path(r"D:\Research_Project\JobMarketAnalysisPlatform\DataBase\Hugging_Face_token.txt")
     return p.read_text(encoding="utf-8").strip()
 
 
@@ -111,9 +108,7 @@ def main() -> None:
     stat_cur.execute("SELECT count(DISTINCT source_id), max(posting_date) FROM core.jobs")
     boards_with_data, max_posting_date = stat_cur.fetchone()
     stat_cur.close()
-    registry = json.loads(
-        (ROOT / "config" / "sources.json").read_text(encoding="utf-8")
-    )["sources"]
+    registry = json.loads((ROOT / "config" / "sources.json").read_text(encoding="utf-8"))["sources"]
     registry_total = len(registry)
     registry_enabled = sum(1 for s in registry if s.get("enabled"))
 
@@ -163,13 +158,15 @@ def main() -> None:
         total_bytes += sz
         total_exported += len(shard_rows)
         generated_files.append((out_path, filename, len(shard_rows), sz))
-        print(f"    Written {filename}: {len(shard_rows):,} rows ({sz / (1024*1024):.1f} MB)")
+        print(f"    Written {filename}: {len(shard_rows):,} rows ({sz / (1024 * 1024):.1f} MB)")
         shard_idx += 1
 
     cur.close()
     conn.close()
 
-    print(f"\n    Finished writing {len(generated_files)} files: {total_exported:,} rows, {total_bytes / (1024*1024):.1f} MB in {time.time() - t0:.1f}s")
+    print(
+        f"\n    Finished writing {len(generated_files)} files: {total_exported:,} rows, {total_bytes / (1024 * 1024):.1f} MB in {time.time() - t0:.1f}s"  # noqa: E501
+    )
 
     # 3. Build features YAML
     print("\n[3] Building dataset_info YAML metadata...")
@@ -230,6 +227,7 @@ def main() -> None:
     # Fetch current README.md from HF
     readme_url = f"https://huggingface.co/datasets/{REPO}/raw/main/README.md"
     import requests
+
     r = requests.get(readme_url, headers={"Authorization": f"Bearer {token}"})
     readme_text = r.text
 
@@ -290,8 +288,8 @@ def main() -> None:
             path_or_fileobj=io.BytesIO(new_readme.encode("utf-8")),
         )
     )
-    for out_path, filename, nrows, sz in generated_files:
-        print(f"    queued data/{filename} ({sz / (1024*1024):.1f} MB)")
+    for _out_path, filename, _nrows, sz in generated_files:
+        print(f"    queued data/{filename} ({sz / (1024 * 1024):.1f} MB)")
     print("    queued README.md")
     api.create_commit(
         repo_id=REPO,

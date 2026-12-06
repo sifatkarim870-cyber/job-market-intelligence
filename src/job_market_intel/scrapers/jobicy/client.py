@@ -84,23 +84,17 @@ class JobicyClient:
                 # The base class, so ConnectionError/Timeout are covered here
                 # rather than each needing its own clause.
                 last = exc
-                logger.warning(
-                    "Jobicy transport error (attempt {}/{}): {}", attempt, attempts, str(exc)[:110]
-                )
+                logger.warning("Jobicy transport error (attempt {}/{}): {}", attempt, attempts, str(exc)[:110])
             else:
                 if response.status_code == 200:
                     try:
                         payload = response.json()
                     except ValueError as exc:
-                        raise JobicyPermanentError(
-                            f"Jobicy returned non-JSON: {response.text[:120]!r}"
-                        ) from exc
+                        raise JobicyPermanentError(f"Jobicy returned non-JSON: {response.text[:120]!r}") from exc
                     jobs = payload.get("jobs") if isinstance(payload, dict) else None
                     if jobs is None:
                         keys = list(payload)[:8] if isinstance(payload, dict) else type(payload)
-                        raise JobicyPermanentError(
-                            f"no 'jobs' key in Jobicy response for {params}; keys were {keys}"
-                        )
+                        raise JobicyPermanentError(f"no 'jobs' key in Jobicy response for {params}; keys were {keys}")
                     return list(jobs)
 
                 if response.status_code == 429 or response.status_code >= 500:
@@ -116,8 +110,7 @@ class JobicyClient:
                     # with 400 rather than ignoring it, which is how `page`
                     # turned out to be unsupported.
                     raise JobicyPermanentError(
-                        f"Jobicy returned HTTP {response.status_code} for {params}: "
-                        f"{response.text[:140]!r}"
+                        f"Jobicy returned HTTP {response.status_code} for {params}: {response.text[:140]!r}"
                     )
 
             if attempt < attempts:

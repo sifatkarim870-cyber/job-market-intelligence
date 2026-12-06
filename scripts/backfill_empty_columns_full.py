@@ -4,19 +4,21 @@
 - visa_sponsorship, relocation_support
 """
 
-import sys
 import time
+
 import psycopg
+
 from job_market_intel.cleaning.qualification_mappers import (
     map_education_level,
     map_experience_level,
-    map_remote_work_type,
     map_job_category,
-    map_visa_sponsorship,
     map_relocation_support,
+    map_remote_work_type,
+    map_visa_sponsorship,
 )
 
 DATABASE_URL = "postgresql://app_user:changeme@localhost:5432/job_market_intelligence"
+
 
 def run_full_backfill():
     write_conn = psycopg.connect(DATABASE_URL)
@@ -43,9 +45,9 @@ def run_full_backfill():
 
     # Step 3: Stream and batch update qualification columns
     print("\n--- Step 3: Streaming jobs and descriptions for qualification extraction ---")
-    
+
     write_cur.execute("""
-        SELECT count(*) 
+        SELECT count(*)
         FROM core.jobs j
         WHERE (j.education_level_id IS NULL
            OR j.experience_level_id IS NULL
@@ -88,7 +90,19 @@ def run_full_backfill():
                 break
 
             for r in rows:
-                (jid, pdate, title, loc, desc, cur_edu, cur_exp, cur_rem, cur_cat, cur_visa, cur_reloc) = r
+                (
+                    jid,
+                    pdate,
+                    title,
+                    loc,
+                    desc,
+                    cur_edu,
+                    cur_exp,
+                    cur_rem,
+                    cur_cat,
+                    cur_visa,
+                    cur_reloc,
+                ) = r
                 desc = desc or ""
                 title = title or ""
 
@@ -100,17 +114,22 @@ def run_full_backfill():
                 new_reloc = cur_reloc if cur_reloc is not None else map_relocation_support(desc)
 
                 # Check if any new value was found
-                if (new_edu != cur_edu or new_exp != cur_exp or new_rem != cur_rem or 
-                    new_cat != cur_cat or new_visa != cur_visa or new_reloc != cur_reloc):
-                    batch_updates.append((
-                        new_edu, new_exp, new_rem, new_cat, new_visa, new_reloc, jid, pdate
-                    ))
+                if (
+                    new_edu != cur_edu
+                    or new_exp != cur_exp
+                    or new_rem != cur_rem
+                    or new_cat != cur_cat
+                    or new_visa != cur_visa
+                    or new_reloc != cur_reloc
+                ):
+                    batch_updates.append((new_edu, new_exp, new_rem, new_cat, new_visa, new_reloc, jid, pdate))
 
             processed += len(rows)
 
             # Flush batch via write_conn
             if batch_updates:
-                write_cur.executemany("""
+                write_cur.executemany(
+                    """
                     UPDATE core.jobs SET
                         education_level_id = %s,
                         experience_level_id = %s,
@@ -119,18 +138,27 @@ def run_full_backfill():
                         visa_sponsorship = %s,
                         relocation_support = %s
                     WHERE job_id = %s AND posting_date = %s
-                """, batch_updates)
+                """,
+                    batch_updates,
+                )
                 updated_count += len(batch_updates)
                 batch_updates.clear()
 
             elapsed = time.time() - t_start
             rate = processed / elapsed if elapsed > 0 else 0
-            print(f"Processed: {processed:,} / {target_count:,} ({processed/target_count*100:.1f}%) | "
-                  f"Updated: {updated_count:,} | Rate: {rate:,.0f} rows/s", flush=True)
+            print(
+                f"Processed: {processed:,} / {target_count:,} ({processed / target_count * 100:.1f}%) | "
+                f"Updated: {updated_count:,} | Rate: {rate:,.0f} rows/s",
+                flush=True,
+            )
 
     read_conn.close()
     write_conn.close()
-    print(f"\nBackfill finished! Total processed: {processed:,}, Total updated: {updated_count:,} in {time.time() - t_start:.2f}s", flush=True)
+    print(
+        f"\nBackfill finished! Total processed: {processed:,}, Total updated: {updated_count:,} in {time.time() - t_start:.2f}s",  # noqa: E501
+        flush=True,
+    )
+
 
 if __name__ == "__main__":
     run_full_backfill()

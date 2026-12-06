@@ -223,9 +223,7 @@ def extract_description(soup: BeautifulSoup) -> str:
     # Start each block on its own line; reading with an empty separator keeps
     # inline text exactly as written, so a <b> inside a sentence does not split
     # that sentence into two lines.
-    for tag in node.find_all(
-        ["p", "li", "ul", "ol", "h1", "h2", "h3", "h4", "h5", "h6", "div", "tr"]
-    ):
+    for tag in node.find_all(["p", "li", "ul", "ol", "h1", "h2", "h3", "h4", "h5", "h6", "div", "tr"]):
         tag.insert_before("\n")
     text = html.unescape(node.get_text(""))
     text = text.replace("\xa0", " ").replace("\u202f", " ").replace("\u2009", " ")

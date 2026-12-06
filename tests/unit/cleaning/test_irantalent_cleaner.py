@@ -30,9 +30,7 @@ class TestPassthroughs:
         cleaned = _clean(make_raw_irantalent_job())
         assert cleaned.source_job_id == "184579"
         assert cleaned.job_title == "Customer Success Specialist"
-        assert cleaned.original_url == (
-            "https://www.irantalent.com/en/job/customer-success-specialist/184579"
-        )
+        assert cleaned.original_url == ("https://www.irantalent.com/en/job/customer-success-specialist/184579")
         # No linkOut/apply field exists on this source — same fallback
         # Jobvision's cleaner uses.
         assert cleaned.apply_url == cleaned.original_url
@@ -40,9 +38,7 @@ class TestPassthroughs:
         assert cleaned.closing_date is None  # expired_at null while live
         assert cleaned.company_name == "ایویز"  # display name, Persian-first
 
-    def test_missing_closing_date_is_none(
-        self, make_raw_irantalent_job: Callable[..., RawIrantalentJob]
-    ) -> None:
+    def test_missing_closing_date_is_none(self, make_raw_irantalent_job: Callable[..., RawIrantalentJob]) -> None:
         assert _clean(make_raw_irantalent_job(closing_date=None)).closing_date is None
 
 
@@ -57,14 +53,8 @@ class TestSalary:
         assert cleaned.salary_max == 450_000_000
         assert cleaned.salary_disclosed is True
 
-    def test_null_bounds_are_undisclosed(
-        self, make_raw_irantalent_job: Callable[..., RawIrantalentJob]
-    ) -> None:
-        cleaned = _clean(
-            make_raw_irantalent_job(
-                salary_min_raw=None, salary_max_raw=None, salary_show_flag=False
-            )
-        )
+    def test_null_bounds_are_undisclosed(self, make_raw_irantalent_job: Callable[..., RawIrantalentJob]) -> None:
+        cleaned = _clean(make_raw_irantalent_job(salary_min_raw=None, salary_max_raw=None, salary_show_flag=False))
         assert cleaned.salary_min is None
         assert cleaned.salary_max is None
         assert cleaned.salary_disclosed is False
@@ -79,26 +69,18 @@ class TestSalary:
         assert cleaned.salary_max is None
         assert cleaned.salary_disclosed is False
 
-    def test_zero_bound_means_unstated(
-        self, make_raw_irantalent_job: Callable[..., RawIrantalentJob]
-    ) -> None:
+    def test_zero_bound_means_unstated(self, make_raw_irantalent_job: Callable[..., RawIrantalentJob]) -> None:
         cleaned = _clean(make_raw_irantalent_job(salary_min_raw=0, salary_max_raw=0))
         assert cleaned.salary_min is None
         assert cleaned.salary_max is None
         assert cleaned.salary_disclosed is False
 
-    def test_reversed_bounds_are_swapped(
-        self, make_raw_irantalent_job: Callable[..., RawIrantalentJob]
-    ) -> None:
-        cleaned = _clean(
-            make_raw_irantalent_job(salary_min_raw=450_000_000, salary_max_raw=350_000_000)
-        )
+    def test_reversed_bounds_are_swapped(self, make_raw_irantalent_job: Callable[..., RawIrantalentJob]) -> None:
+        cleaned = _clean(make_raw_irantalent_job(salary_min_raw=450_000_000, salary_max_raw=350_000_000))
         assert cleaned.salary_min == 350_000_000
         assert cleaned.salary_max == 450_000_000
 
-    def test_single_bound_still_discloses(
-        self, make_raw_irantalent_job: Callable[..., RawIrantalentJob]
-    ) -> None:
+    def test_single_bound_still_discloses(self, make_raw_irantalent_job: Callable[..., RawIrantalentJob]) -> None:
         cleaned = _clean(make_raw_irantalent_job(salary_max_raw=None))
         assert cleaned.salary_min == 350_000_000
         assert cleaned.salary_max is None
@@ -115,44 +97,24 @@ class TestSalary:
 
 
 class TestEmploymentMapping:
-    def test_observed_titles_map(
-        self, make_raw_irantalent_job: Callable[..., RawIrantalentJob]
-    ) -> None:
+    def test_observed_titles_map(self, make_raw_irantalent_job: Callable[..., RawIrantalentJob]) -> None:
         assert _clean(make_raw_irantalent_job()).employment_type_code == "full_time"
-        assert (
-            _clean(make_raw_irantalent_job(work_type_en="Part Time")).employment_type_code
-            == "part_time"
-        )
-        assert (
-            _clean(make_raw_irantalent_job(work_type_en="Freelance")).employment_type_code
-            == "freelance"
-        )
+        assert _clean(make_raw_irantalent_job(work_type_en="Part Time")).employment_type_code == "part_time"
+        assert _clean(make_raw_irantalent_job(work_type_en="Freelance")).employment_type_code == "freelance"
 
     def test_unrecognized_title_falls_through_to_none(
         self, make_raw_irantalent_job: Callable[..., RawIrantalentJob]
     ) -> None:
         # No guessing — the raw value stays in raw_payload.
-        assert (
-            _clean(
-                make_raw_irantalent_job(work_type_en="Full Time Or Part Time")
-            ).employment_type_code
-            is None
-        )
+        assert _clean(make_raw_irantalent_job(work_type_en="Full Time Or Part Time")).employment_type_code is None
 
-    def test_missing_title_is_none(
-        self, make_raw_irantalent_job: Callable[..., RawIrantalentJob]
-    ) -> None:
+    def test_missing_title_is_none(self, make_raw_irantalent_job: Callable[..., RawIrantalentJob]) -> None:
         assert _clean(make_raw_irantalent_job(work_type_en=None)).employment_type_code is None
 
-    def test_internship_would_map_via_the_table(
-        self, make_raw_irantalent_job: Callable[..., RawIrantalentJob]
-    ) -> None:
+    def test_internship_would_map_via_the_table(self, make_raw_irantalent_job: Callable[..., RawIrantalentJob]) -> None:
         # No internship flag exists on this source (none in a 180-row
         # sample), but "Internship" maps via the table if it appears.
-        assert (
-            _clean(make_raw_irantalent_job(work_type_en="Internship")).employment_type_code
-            == "internship"
-        )
+        assert _clean(make_raw_irantalent_job(work_type_en="Internship")).employment_type_code == "internship"
 
 
 class TestTagsAndText:
@@ -165,12 +127,8 @@ class TestTagsAndText:
             "it, software and internet services",
         ]
 
-    def test_duplicate_labels_collapse(
-        self, make_raw_irantalent_job: Callable[..., RawIrantalentJob]
-    ) -> None:
-        cleaned = _clean(
-            make_raw_irantalent_job(category_raws=["Accounting"], industry_raws=["accounting"])
-        )
+    def test_duplicate_labels_collapse(self, make_raw_irantalent_job: Callable[..., RawIrantalentJob]) -> None:
+        cleaned = _clean(make_raw_irantalent_job(category_raws=["Accounting"], industry_raws=["accounting"]))
         assert cleaned.skills == ["accounting"]
 
     def test_empty_tag_sources_yield_empty_skills(
@@ -194,14 +152,10 @@ class TestTagsAndText:
         assert cleaned.description_clean is None
         assert cleaned.word_count == 0
 
-    def test_location_is_persian_cleaned(
-        self, make_raw_irantalent_job: Callable[..., RawIrantalentJob]
-    ) -> None:
+    def test_location_is_persian_cleaned(self, make_raw_irantalent_job: Callable[..., RawIrantalentJob]) -> None:
         assert _clean(make_raw_irantalent_job()).location_cleaned == "تهران"
 
-    def test_missing_location_is_none(
-        self, make_raw_irantalent_job: Callable[..., RawIrantalentJob]
-    ) -> None:
+    def test_missing_location_is_none(self, make_raw_irantalent_job: Callable[..., RawIrantalentJob]) -> None:
         assert _clean(make_raw_irantalent_job(location_text=None)).location_cleaned is None
 
 

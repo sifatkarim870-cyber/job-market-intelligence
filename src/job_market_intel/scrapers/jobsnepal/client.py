@@ -77,13 +77,10 @@ class JobsNepalClient:
             except (curl_exceptions.RequestException, curl_exceptions.CurlError) as exc:
                 raise TransientHTTPError(f"transport failure talking to {url}: {exc}") from exc
             if response.status_code >= 500:
-                raise TransientHTTPError(
-                    f"{url} returned server error status {response.status_code}"
-                )
+                raise TransientHTTPError(f"{url} returned server error status {response.status_code}")
             if response.status_code != 200:
                 raise PermanentHTTPError(
-                    f"{url} returned client error status {response.status_code}: "
-                    f"{response.text[:300]!r}"
+                    f"{url} returned client error status {response.status_code}: {response.text[:300]!r}"
                 )
             return response.text
 
@@ -123,8 +120,7 @@ class JobsNepalClient:
             soup = BeautifulSoup(html or "", "html.parser")
             title = soup.title.get_text(" ", strip=True) if soup.title else ""
             logger.warning(
-                "jobsnepal listing page {}: 0 postings in a {} char page "
-                "({} anchor(s), title {!r})",
+                "jobsnepal listing page {}: 0 postings in a {} char page ({} anchor(s), title {!r})",
                 page,
                 len(html or ""),
                 len(soup.find_all("a", href=True)),

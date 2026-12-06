@@ -110,8 +110,7 @@ class WWRClient:
             )
         except TransientHTTPError as exc:
             raise WWRFetchError(
-                f"Could not reach We Work Remotely after "
-                f"{self._settings.max_retry_attempts} attempts: {exc}"
+                f"Could not reach We Work Remotely after {self._settings.max_retry_attempts} attempts: {exc}"
             ) from exc
         except PermanentHTTPError as exc:
             raise WWRFetchError(f"We Work Remotely request failed permanently: {exc}") from exc
@@ -120,8 +119,7 @@ class WWRClient:
             root = ET.fromstring(raw_xml)
         except ET.ParseError as exc:
             raise WWRResponseError(
-                f"We Work Remotely's response was not valid XML: {exc}. "
-                "The feed's shape may have changed."
+                f"We Work Remotely's response was not valid XML: {exc}. The feed's shape may have changed."
             ) from exc
 
         items = root.findall(".//item")

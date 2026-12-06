@@ -125,10 +125,7 @@ def main(argv: list[str] | None = None) -> int:
     with engine.connect() as conn:
         for slug in slugs:
             row = conn.execute(
-                text(
-                    "SELECT company_id FROM core.companies "
-                    "WHERE normalized_name = :n ORDER BY company_id LIMIT 1"
-                ),
+                text("SELECT company_id FROM core.companies WHERE normalized_name = :n ORDER BY company_id LIMIT 1"),
                 {"n": slug},
             ).first()
             if row:

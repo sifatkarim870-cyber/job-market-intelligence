@@ -127,9 +127,7 @@ def parse_salary_indication(
             pay_period = period
             break
 
-    amounts = [
-        amount for token in _NUMBER.findall(raw) if (amount := parse_amount(token)) is not None
-    ]
+    amounts = [amount for token in _NUMBER.findall(raw) if (amount := parse_amount(token)) is not None]
     if not amounts:
         return None, None, pay_period, False
 
@@ -283,9 +281,7 @@ class WerkNlParser:
             description_source = "structured_summary"
 
         salary = proposition.get("salary") or {}
-        salary_min, salary_max, pay_period, salary_disclosed = parse_salary_indication(
-            salary.get("amountIndication")
-        )
+        salary_min, salary_max, pay_period, salary_disclosed = parse_salary_indication(salary.get("amountIndication"))
 
         posting_date = parse_date(detail.get("createdDate")) or parse_date(item.get("modified"))
         closing_date = parse_date(detail.get("expirationDate"))

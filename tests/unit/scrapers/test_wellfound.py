@@ -191,9 +191,7 @@ class TestDiscovery:
 
     def test_a_repeatedly_empty_listing_stops_instead_of_looping(self):
         """The failure mode of bug 1, guarded against for future listings."""
-        client = WellfoundClient(
-            WellfoundSettings(listing_paths=["/location/united-states"], max_pages_per_listing=10)
-        )
+        client = WellfoundClient(WellfoundSettings(listing_paths=["/location/united-states"], max_pages_per_listing=10))
         calls: list[int] = []
 
         def _fake(path, page=1):
@@ -208,9 +206,7 @@ class TestDiscovery:
         assert len(calls) <= 3
 
     def test_a_short_page_is_treated_as_the_tail(self):
-        client = WellfoundClient(
-            WellfoundSettings(listing_paths=["/location/united-states"], max_pages_per_listing=10)
-        )
+        client = WellfoundClient(WellfoundSettings(listing_paths=["/location/united-states"], max_pages_per_listing=10))
         pages: list[int] = []
 
         def _fake(path, page=1):
@@ -322,9 +318,7 @@ class TestParserSalary:
         assert (lo, hi, cur) == (1.0, 2.0, "GBP")
 
     def test_unknown_unit_yields_none_not_a_guess(self):
-        _, _, period, _, unit = _extract_salary(
-            {"baseSalary": {"value": {"unitText": "FORTNIGHT", "minValue": 1}}}
-        )
+        _, _, period, _, unit = _extract_salary({"baseSalary": {"value": {"unitText": "FORTNIGHT", "minValue": 1}}})
         assert period is None
         assert unit == "FORTNIGHT"
 
@@ -386,12 +380,7 @@ class TestParserLocations:
         assert countries == ["Ireland"]
 
     def test_a_remote_everywhere_posting_still_reports_its_countries(self):
-        ld = {
-            "jobLocation": [
-                {"address": {"addressCountry": c}}
-                for c in ("United States", "United Kingdom", "India")
-            ]
-        }
+        ld = {"jobLocation": [{"address": {"addressCountry": c}} for c in ("United States", "United Kingdom", "India")]}
         labels, countries = _extract_locations(ld)
         assert countries == ["United States", "United Kingdom", "India"]
 
@@ -425,9 +414,7 @@ class TestJsonLdExtraction:
         assert extract_jsonld('<script type="application/ld+json">{oops}</script>') == {}
 
     def test_skips_non_jobposting_blocks(self):
-        html = (
-            '<script type="application/ld+json">{"@type":"Organization","name":"Checkr"}</script>'
-        )
+        html = '<script type="application/ld+json">{"@type":"Organization","name":"Checkr"}</script>'
         assert extract_jsonld(html) == {}
 
 
@@ -462,9 +449,7 @@ class TestCleaner:
             },
         }
         cleaned = WellfoundCleaner().clean_job(
-            WellfoundParser().parse(
-                "1", f'<script type="application/ld+json">{json.dumps(ld)}</script>'
-            )
+            WellfoundParser().parse("1", f'<script type="application/ld+json">{json.dumps(ld)}</script>')
         )
         assert cleaned.currency_iso_code == "GBP"
 
@@ -474,9 +459,7 @@ class TestCleaner:
             "baseSalary": {"currency": "USD", "value": {"unitText": "FORTNIGHT", "minValue": 1000}},
         }
         cleaned = WellfoundCleaner().clean_job(
-            WellfoundParser().parse(
-                "1", f'<script type="application/ld+json">{json.dumps(ld)}</script>'
-            )
+            WellfoundParser().parse("1", f'<script type="application/ld+json">{json.dumps(ld)}</script>')
         )
         assert cleaned.pay_period in ALLOWED_PERIODS
         assert cleaned.pay_period == "yearly"
@@ -490,18 +473,14 @@ class TestCleaner:
             },
         }
         cleaned = WellfoundCleaner().clean_job(
-            WellfoundParser().parse(
-                "1", f'<script type="application/ld+json">{json.dumps(ld)}</script>'
-            )
+            WellfoundParser().parse("1", f'<script type="application/ld+json">{json.dumps(ld)}</script>')
         )
         assert cleaned.salary_min == 185000
         assert cleaned.salary_max == 218000
 
     def test_title_is_left_alone(self):
         """Wellfound titles are already normalised; no shouting to fix."""
-        assert WellfoundCleaner().clean_job(self._job()).job_title == (
-            "Senior Software Engineer (Ruby/Rails), MVR"
-        )
+        assert WellfoundCleaner().clean_job(self._job()).job_title == ("Senior Software Engineer (Ruby/Rails), MVR")
 
     def test_benefits_are_appended_under_a_heading_not_merged(self):
         cleaned = WellfoundCleaner().clean_job(self._job())
@@ -517,9 +496,7 @@ class TestCleaner:
             ],
         }
         cleaned = WellfoundCleaner().clean_job(
-            WellfoundParser().parse(
-                "1", f'<script type="application/ld+json">{json.dumps(ld)}</script>'
-            )
+            WellfoundParser().parse("1", f'<script type="application/ld+json">{json.dumps(ld)}</script>')
         )
         assert "Denver" in cleaned.location_cleaned
         assert "San Francisco" in cleaned.location_cleaned
@@ -527,9 +504,7 @@ class TestCleaner:
     def test_a_country_only_posting_still_gets_a_location(self):
         ld = {**JSONLD, "jobLocation": [{"address": {"addressCountry": "Ireland"}}]}
         cleaned = WellfoundCleaner().clean_job(
-            WellfoundParser().parse(
-                "1", f'<script type="application/ld+json">{json.dumps(ld)}</script>'
-            )
+            WellfoundParser().parse("1", f'<script type="application/ld+json">{json.dumps(ld)}</script>')
         )
         assert cleaned.location_cleaned == "Ireland"
 

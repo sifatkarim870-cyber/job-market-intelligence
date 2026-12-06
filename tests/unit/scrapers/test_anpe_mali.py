@@ -45,10 +45,7 @@ RECORD = {
     "slug": "imas-conseils-bamako-charge-de-projet-en-genie-civil-hydraulique",
     "status": "publish",
     "type": "job_listing",
-    "link": (
-        "https://anpe-mali.org/poste/imas-conseils-bamako-charge-de-projet-en-"
-        "genie-civil-hydraulique/"
-    ),
+    "link": ("https://anpe-mali.org/poste/imas-conseils-bamako-charge-de-projet-en-genie-civil-hydraulique/"),
     "title": {"rendered": "CHARG&Eacute;(E) DE PROJET EN G&Eacute;NIE CIVIL / HYDRAULIQUE"},
     "content": {
         "rendered": (
@@ -166,23 +163,17 @@ class TestCleaner:
         assert cleaned.data_quality_score == 0.5
 
     def test_on_site_location_becomes_remote(self) -> None:
-        cleaned = AnpeMaliCleaner().clean_job(
-            RawAnpeMaliJob.from_payload(_record(meta={"_job_location": "Sur site"}))
-        )
+        cleaned = AnpeMaliCleaner().clean_job(RawAnpeMaliJob.from_payload(_record(meta={"_job_location": "Sur site"})))
         assert cleaned.location_cleaned is None
         assert cleaned.remote_work_type_code == "on_site"
 
     def test_empty_location_is_none(self) -> None:
-        cleaned = AnpeMaliCleaner().clean_job(
-            RawAnpeMaliJob.from_payload(_record(meta={"_job_location": ""}))
-        )
+        cleaned = AnpeMaliCleaner().clean_job(RawAnpeMaliJob.from_payload(_record(meta={"_job_location": ""})))
         assert cleaned.location_cleaned is None
         assert cleaned.remote_work_type_code is None
 
     def test_country_only_location_is_kept(self) -> None:
-        cleaned = AnpeMaliCleaner().clean_job(
-            RawAnpeMaliJob.from_payload(_record(meta={"_job_location": "Mali"}))
-        )
+        cleaned = AnpeMaliCleaner().clean_job(RawAnpeMaliJob.from_payload(_record(meta={"_job_location": "Mali"})))
         assert cleaned.location_cleaned == "Mali"
 
     def test_cdi_maps_to_full_time(self) -> None:
@@ -198,9 +189,7 @@ class TestCleaner:
         assert map_employment_type(["stage"], []) == "internship"
 
     def test_id_fallback_when_no_class_list(self) -> None:
-        cleaned = AnpeMaliCleaner().clean_job(
-            RawAnpeMaliJob.from_payload(_record(**{"class_list": []}))
-        )
+        cleaned = AnpeMaliCleaner().clean_job(RawAnpeMaliJob.from_payload(_record(**{"class_list": []})))
         assert cleaned.employment_type_code == "contract"
 
     def test_multi_type_is_unset(self) -> None:
@@ -244,9 +233,7 @@ class TestLocationExtraction:
 class TestValidator:
     def _jobs(self, n: int) -> list[RawAnpeMaliJob]:
         return [
-            RawAnpeMaliJob.from_payload(
-                _record(id=91000 + i, link=f"https://anpe-mali.org/poste/notice-{i}/")
-            )
+            RawAnpeMaliJob.from_payload(_record(id=91000 + i, link=f"https://anpe-mali.org/poste/notice-{i}/"))
             for i in range(n)
         ]
 

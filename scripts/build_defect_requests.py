@@ -120,9 +120,7 @@ _SELECT = text(
 )
 
 
-def _language_filters(
-    languages: set[str] | None, excluded: set[str]
-) -> tuple[set[str] | None, set[str]]:
+def _language_filters(languages: set[str] | None, excluded: set[str]) -> tuple[set[str] | None, set[str]]:
     excluded = set(excluded)
     excluded.add("en")  # English rows are already correct; never redo them.
     return languages, excluded
@@ -184,7 +182,9 @@ def scan_to_staging(
                 elapsed = time.time() - started
                 logger.info(
                     "scanned {:,} rows in {:.0f}s ({:.0f} rows/s)",
-                    scanned, elapsed, scanned / elapsed if elapsed else 0,
+                    scanned,
+                    elapsed,
+                    scanned / elapsed if elapsed else 0,
                 )
 
     staging_path.parent.mkdir(parents=True, exist_ok=True)
@@ -195,18 +195,20 @@ def scan_to_staging(
             "language": pa.array(columns["language"], type=pa.string()),
             **{
                 field: pa.array(columns[field], type=pa.bool_())
-                for field in ("blank", "not_english", "echoed", "truncated",
-                              "script_leak", "repetition_loop")
+                for field in (
+                    "blank",
+                    "not_english",
+                    "echoed",
+                    "truncated",
+                    "script_leak",
+                    "repetition_loop",
+                )
             },
             **{
                 field: pa.array(columns[field], type=pa.float64())
-                for field in ("length_ratio", "repetition_ratio", "non_latin_ratio",
-                              "echo_ratio")
+                for field in ("length_ratio", "repetition_ratio", "non_latin_ratio", "echo_ratio")
             },
-            **{
-                field: pa.array(columns[field], type=pa.int64())
-                for field in ("source_chars", "hypothesis_chars")
-            },
+            **{field: pa.array(columns[field], type=pa.int64()) for field in ("source_chars", "hypothesis_chars")},
         }
     )
     pq.write_table(table, staging_path, compression="zstd")
@@ -230,9 +232,7 @@ def _language_medians(rows: dict[str, list]) -> dict[str, float]:
     """
     completed: dict[str, list[float]] = {}
     everything: dict[str, list[float]] = {}
-    for language, truncated, ratio in zip(
-        rows["language"], rows["truncated"], rows["length_ratio"], strict=True
-    ):
+    for language, truncated, ratio in zip(rows["language"], rows["truncated"], rows["length_ratio"], strict=True):
         everything.setdefault(language, []).append(ratio)
         if not truncated:
             completed.setdefault(language, []).append(ratio)
@@ -288,16 +288,9 @@ def select(
             continue
         scanned_by_language[language] += 1
 
-        labels = [
-            name
-            for name in HARD_DEFECTS
-            if rows[name][index]
-        ]
+        labels = [name for name in HARD_DEFECTS if rows[name][index]]
         baseline = medians.get(language) or 1.0
-        if (
-            rows["truncated"][index]
-            and rows["length_ratio"][index] < truncation_factor * baseline
-        ):
+        if rows["truncated"][index] and rows["length_ratio"][index] < truncation_factor * baseline:
             labels.append("truncated")
         if not labels:
             continue
@@ -374,37 +367,60 @@ def _summarize(
 def main(argv: list[str] | None = None) -> int:
     configure_logging()
     ap = argparse.ArgumentParser(description=__doc__)
-    ap.add_argument("--truncation-factor", type=float, default=DEFAULT_TRUNCATION_FACTOR,
-                    help="Trust 'truncated' only below this fraction of the language's "
-                         f"median length ratio (default: {DEFAULT_TRUNCATION_FACTOR})")
-    ap.add_argument("--languages", default=None,
-                    help="comma-separated language allow-list (e.g. fa,zh)")
-    ap.add_argument("--exclude-languages", default=None,
-                    help="comma-separated language deny-list (default: none; en always excluded)")
-    ap.add_argument("--min-source-chars", type=int, default=0,
-                    help="skip rows whose source is shorter than this (default: 0)")
-    ap.add_argument("--batch", type=int, default=2000,
-                    help="streaming fetch batch size (default: 2000)")
-    ap.add_argument("--limit", type=int, default=0,
-                    help="cap the number of keys written, worst-first (0 = no cap)")
-    ap.add_argument("--staging", type=pathlib.Path, default=DEFAULT_STAGING,
-                    help=f"per-row diagnostics parquet (default: {DEFAULT_STAGING})")
-    ap.add_argument("--reuse-staging", action="store_true",
-                    help="skip the scan and reselect from an existing --staging file")
+    ap.add_argument(
+        "--truncation-factor",
+        type=float,
+        default=DEFAULT_TRUNCATION_FACTOR,
+        help="Trust 'truncated' only below this fraction of the language's "
+        f"median length ratio (default: {DEFAULT_TRUNCATION_FACTOR})",
+    )
+    ap.add_argument("--languages", default=None, help="comma-separated language allow-list (e.g. fa,zh)")
+    ap.add_argument(
+        "--exclude-languages",
+        default=None,
+        help="comma-separated language deny-list (default: none; en always excluded)",
+    )
+    ap.add_argument(
+        "--min-source-chars",
+        type=int,
+        default=0,
+        help="skip rows whose source is shorter than this (default: 0)",
+    )
+    ap.add_argument("--batch", type=int, default=2000, help="streaming fetch batch size (default: 2000)")
+    ap.add_argument(
+        "--limit",
+        type=int,
+        default=0,
+        help="cap the number of keys written, worst-first (0 = no cap)",
+    )
+    ap.add_argument(
+        "--staging",
+        type=pathlib.Path,
+        default=DEFAULT_STAGING,
+        help=f"per-row diagnostics parquet (default: {DEFAULT_STAGING})",
+    )
+    ap.add_argument(
+        "--reuse-staging",
+        action="store_true",
+        help="skip the scan and reselect from an existing --staging file",
+    )
     ap.add_argument("--out", type=pathlib.Path, default=DEFAULT_OUT)
     ap.add_argument("--repo", default=OVERLAY_REPO_ID)
-    ap.add_argument("--gpu-s-per-key", type=float, default=5.7,
-                    help="estimate only: seconds of GPU per key (default: 5.7)")
-    ap.add_argument("--upload", action="store_true",
-                    help="upload to <repo>/" + RETRANSLATE_FILE + " (default: dry run)")
+    ap.add_argument(
+        "--gpu-s-per-key",
+        type=float,
+        default=5.7,
+        help="estimate only: seconds of GPU per key (default: 5.7)",
+    )
+    ap.add_argument(
+        "--upload",
+        action="store_true",
+        help="upload to <repo>/" + RETRANSLATE_FILE + " (default: dry run)",
+    )
     args = ap.parse_args(argv)
 
-    languages = (
-        {c.strip() for c in args.languages.split(",") if c.strip()}
-        if args.languages else None
-    )
-    excluded = {c.strip() for c in args.exclude_languages.split(",") if c.strip()} \
-        if args.exclude_languages else set()
+    languages = {c.strip() for c in args.languages.split(",") if c.strip()} if args.languages else None
+    excluded = {c.strip() for c in args.exclude_languages.split(",") if c.strip()} if args.exclude_languages else set()
     languages, excluded = _language_filters(languages, excluded)
 
     if args.reuse_staging:
@@ -433,7 +449,11 @@ def main(argv: list[str] | None = None) -> int:
         keys = keys[: args.limit]
 
     _summarize(
-        keys, defect_counts, rows_by_language, medians, scanned_by_language,
+        keys,
+        defect_counts,
+        rows_by_language,
+        medians,
+        scanned_by_language,
         truncation_factor=args.truncation_factor,
         gpu_s_per_key=args.gpu_s_per_key,
     )
@@ -445,8 +465,7 @@ def main(argv: list[str] | None = None) -> int:
     _write_parquet(args.out, keys)
 
     if not args.upload:
-        print(f"\n--dry run (default): not uploaded. Re-run with --upload to publish to "
-              f"{args.repo}/{RETRANSLATE_FILE}")
+        print(f"\n--dry run (default): not uploaded. Re-run with --upload to publish to {args.repo}/{RETRANSLATE_FILE}")
         return 0
 
     token = resolve_token(CorpusSettings())

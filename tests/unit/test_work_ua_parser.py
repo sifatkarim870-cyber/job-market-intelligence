@@ -132,9 +132,7 @@ def test_map_employment_type_prefers_part_time_over_the_contained_full_phrase() 
         ("Київ", "Менеджер", "Не віддалена робота", "on_site"),
     ],
 )
-def test_detect_remote(
-    address: str | None, title: str | None, description: str | None, expected: str | None
-) -> None:
+def test_detect_remote(address: str | None, title: str | None, description: str | None, expected: str | None) -> None:
     assert detect_remote(address, title, description) == expected
 
 
@@ -160,8 +158,7 @@ def _detail_html(
     ),
     schedule: str = "Повна зайнятість · Стандартний графік: 5/2",
     description: str = (
-        "<p><b>Привіт!</b> Це опис вакансії для тесту.</p>"
-        "<ul><li>Обов'язок один</li><li>Обов'язок два</li></ul>"
+        "<p><b>Привіт!</b> Це опис вакансії для тесту.</p><ul><li>Обов'язок один</li><li>Обов'язок два</li></ul>"
     ),
     og_description: str = "Робота у Києві, зарплата 35 000 грн, повна зайнятість.",
 ) -> str:
@@ -270,8 +267,7 @@ def test_parse_job_raises_without_a_title() -> None:
 
 def _listing_html(ids: list[str], total: str = "86 500 вакансій в Україні") -> str:
     cards = "".join(
-        f'<div class="card job-link"><h2><a href="/jobs/{jid}/">Вакансія {jid}</a></h2></div>'
-        for jid in ids
+        f'<div class="card job-link"><h2><a href="/jobs/{jid}/">Вакансія {jid}</a></h2></div>' for jid in ids
     )
     return f"<html><head><title>{total}</title></head><body>{cards}</body></html>"
 

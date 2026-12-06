@@ -39,20 +39,12 @@ class CorporateStaffingSettings(BaseSettings):
 
     base_url: str = Field(default="https://www.corporatestaffing.co.ke", description="Site root.")
     listing_path: str = Field(default="/jobs/", description="Server-rendered listing page.")
-    page_path_template: str = Field(
-        default="/jobs/page/{page}/", description="Path-based pagination."
-    )
+    page_path_template: str = Field(default="/jobs/page/{page}/", description="Path-based pagination.")
 
-    max_pages: int = Field(
-        default=6, ge=1, le=200, description="Listing pages to walk. ~40 postings per page."
-    )
-    max_jobs_per_run: int = Field(
-        default=120, ge=1, description="Cap on postings persisted in one run."
-    )
+    max_pages: int = Field(default=6, ge=1, le=200, description="Listing pages to walk. ~40 postings per page.")
+    max_jobs_per_run: int = Field(default=120, ge=1, description="Cap on postings persisted in one run.")
 
-    user_agent: str = Field(
-        default="job-market-intel-research (research@example.org)", description="Identifying UA."
-    )
+    user_agent: str = Field(default="job-market-intel-research (research@example.org)", description="Identifying UA.")
     request_timeout_seconds: int = Field(default=60, ge=1)
     max_retry_attempts: int = Field(default=3, ge=1)
     retry_initial_wait_seconds: float = Field(default=2.0, ge=0.0)
@@ -62,10 +54,6 @@ class CorporateStaffingSettings(BaseSettings):
     #: comfortably inside what the site tolerates; no throttle was observed.
     inter_request_delay_seconds: float = Field(default=1.5, ge=0.0)
 
-    fetch_description: bool = Field(
-        default=True, description="Fetch each detail page for the body and metadata."
-    )
+    fetch_description: bool = Field(default=True, description="Fetch each detail page for the body and metadata.")
     stop_after_repeated_empty_pages: int = Field(default=2, ge=1)
-    min_links_per_page: int = Field(
-        default=5, ge=1, description="Tail threshold. Pages carry ~40 postings."
-    )
+    min_links_per_page: int = Field(default=5, ge=1, description="Tail threshold. Pages carry ~40 postings.")

@@ -97,7 +97,10 @@ def test_truncation_is_relative_to_language_median(builder) -> None:
         ]
     )
     keys, counts, _, _, _ = builder.select(
-        rows, truncation_factor=0.55, languages=None, excluded={"en"},
+        rows,
+        truncation_factor=0.55,
+        languages=None,
+        excluded={"en"},
         min_source_chars=0,
     )
     selected = {source_job_id for _, source_job_id in keys}
@@ -117,7 +120,10 @@ def test_hard_defects_are_always_selected(builder) -> None:
         ]
     )
     keys, counts, _, _, _ = builder.select(
-        rows, truncation_factor=0.55, languages=None, excluded={"en"},
+        rows,
+        truncation_factor=0.55,
+        languages=None,
+        excluded={"en"},
         min_source_chars=0,
     )
     selected = {source_job_id for _, source_job_id in keys}
@@ -135,7 +141,10 @@ def test_hard_defects_rank_before_truncation(builder) -> None:
         ]
     )
     keys, _, _, _, _ = builder.select(
-        rows, truncation_factor=0.55, languages=None, excluded={"en"},
+        rows,
+        truncation_factor=0.55,
+        languages=None,
+        excluded={"en"},
         min_source_chars=0,
     )
     # The loop is a hard defect; the truncation is only corroborated.
@@ -150,7 +159,10 @@ def test_english_is_never_selected(builder) -> None:
         ]
     )
     keys, _, _, _, _ = builder.select(
-        rows, truncation_factor=0.55, languages=None, excluded={"en"},
+        rows,
+        truncation_factor=0.55,
+        languages=None,
+        excluded={"en"},
         min_source_chars=0,
     )
     assert {source_job_id for _, source_job_id in keys} == {"fa-blank"}
@@ -164,7 +176,10 @@ def test_min_source_chars_is_respected(builder) -> None:
         ]
     )
     keys, _, _, _, _ = builder.select(
-        rows, truncation_factor=0.55, languages=None, excluded={"en"},
+        rows,
+        truncation_factor=0.55,
+        languages=None,
+        excluded={"en"},
         min_source_chars=100,
     )
     assert {source_job_id for _, source_job_id in keys} == {"long"}

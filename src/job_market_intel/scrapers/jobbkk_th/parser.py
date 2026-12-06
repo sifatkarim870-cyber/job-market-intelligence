@@ -5,11 +5,11 @@ from __future__ import annotations
 import html
 import re
 from datetime import datetime
-from typing import Any
 
 from loguru import logger
 
 from job_market_intel.cleaning.common import CleanedJob
+
 from .models import RawJobbkkJob
 
 _TAG_RE = re.compile(r"<[^>]+>")
@@ -50,7 +50,7 @@ def _parse_iso_date(dt_str: str | None) -> datetime | None:
 class JobbkkParser:
     """Transforms RawJobbkkJob instances into CleanedJob records."""
 
-    def parse_job(self, raw: RawJobbkkJob) -> CleanedJob | None:
+    def parse_job(self, raw: RawJobbkkJob) -> CleanedJob | None:  # noqa: C901
         """Parse a single RawJobbkkJob into a validated CleanedJob."""
         ld = raw.json_ld
         if not ld:

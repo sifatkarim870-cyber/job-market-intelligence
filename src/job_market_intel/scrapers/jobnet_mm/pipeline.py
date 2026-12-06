@@ -2,9 +2,9 @@
 
 from __future__ import annotations
 
+from loguru import logger
 from sqlalchemy import text
 
-from loguru import logger
 from job_market_intel.db.job_repository import JobRepository
 from job_market_intel.db.session import get_session
 from job_market_intel.scrapers.jobnet_mm.client import JobnetClient
@@ -100,9 +100,7 @@ class JobnetPipeline:
 
             session.commit()
 
-            session_id = self.repository.create_scraping_session(
-                session, source_id=source_id, trigger_type="scheduled"
-            )
+            session_id = self.repository.create_scraping_session(session, source_id=source_id, trigger_type="scheduled")
             result.session_id = session_id
 
             counts = self.repository.save_cleaned_jobs(

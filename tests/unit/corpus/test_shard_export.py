@@ -203,9 +203,7 @@ def test_export_source_no_rows_is_a_noop(monkeypatch, tmp_path) -> None:
 
     monkeypatch.setattr(se, "fetch_rows", lambda *a, **k: ([], None))
     monkeypatch.setattr(se, "read_state", lambda *a, **k: {"glints": {"watermark": "old"}})
-    monkeypatch.setattr(
-        se, "write_state", lambda api, repo, state, tmp: state_writes.append(state)
-    )
+    monkeypatch.setattr(se, "write_state", lambda api, repo, state, tmp: state_writes.append(state))
     monkeypatch.setattr(se, "HfApi", lambda token: _Api())
 
     summary = export_source(

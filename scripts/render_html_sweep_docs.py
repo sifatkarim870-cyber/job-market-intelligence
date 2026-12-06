@@ -163,10 +163,7 @@ def render_browser(results: list[dict]) -> str:
         lines.append("| --- | --- | --- | --- |")
         for row in sorted(rows, key=lambda r: r["code"]):
             reason = (row.get("detail") or "").replace("|", "/")[:120]
-            lines.append(
-                f"| `{row['code']}` | {row['fetched']} | {row['parsed']} | "
-                f"{row['seconds']} {reason} |"
-            )
+            lines.append(f"| `{row['code']}` | {row['fetched']} | {row['parsed']} | {row['seconds']} {reason} |")
         lines.append("")
 
     lines.append(BROWSER_END)

@@ -41,7 +41,7 @@ def clean_description_clean(text: str | None) -> tuple[str | None, bool]:
     if "volver al listado" in text.lower():
         m = RE_VOLVER.search(text)
         if m:
-            text = text[m.end():].strip()
+            text = text[m.end() :].strip()
             changed = True
 
     # 2. Template tags
@@ -54,7 +54,7 @@ def clean_description_clean(text: str | None) -> tuple[str | None, bool]:
     # 3. Cookie banner
     m_cookie = RE_COOKIE_BANNER.search(text)
     if m_cookie:
-        text = text[m_cookie.end():].strip()
+        text = text[m_cookie.end() :].strip()
         changed = True
 
     return text, changed
@@ -74,7 +74,7 @@ def clean_description_en(text: str | None) -> tuple[str | None, bool]:
     if "return to listing" in text.lower() or "volver al listado" in text.lower():
         m = RE_VOLVER_EN.search(text)
         if m:
-            text = text[m.end():].strip()
+            text = text[m.end() :].strip()
             changed = True
 
     # 3. Template tags in EN
@@ -129,21 +129,21 @@ def run_cleanup() -> None:
                     updates.append((c_clean, c_en, word_cnt, job_id, p_date))
 
             if updates:
-                write_cur.executemany("""
+                write_cur.executemany(
+                    """
                     UPDATE core.job_descriptions
                     SET description_clean = %s,
                         description_en    = %s,
                         word_count        = %s,
                         updated_at        = now()
                     WHERE job_id = %s AND posting_date = %s
-                """, updates)
+                """,
+                    updates,
+                )
                 total_cleaned += len(updates)
                 updates.clear()
                 elapsed = time.time() - t0
-                print(
-                    f"Cleaned {total_cleaned:,} rows "
-                    f"(inspected {total_inspected:,}) in {elapsed:.1f}s..."
-                )
+                print(f"Cleaned {total_cleaned:,} rows (inspected {total_inspected:,}) in {elapsed:.1f}s...")
 
     read_conn.close()
     write_conn.close()

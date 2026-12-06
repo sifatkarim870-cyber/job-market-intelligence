@@ -47,13 +47,9 @@ class RevolicoCuSettings(BaseSettings):
         le=200,
         description="Listing pages to walk. Each page carries ~100 ads.",
     )
-    max_jobs_per_run: int = Field(
-        default=200, ge=1, description="Cap on postings persisted in one run."
-    )
+    max_jobs_per_run: int = Field(default=200, ge=1, description="Cap on postings persisted in one run.")
 
-    user_agent: str = Field(
-        default="job-market-intel-research (research@example.org)", description="Identifying UA."
-    )
+    user_agent: str = Field(default="job-market-intel-research (research@example.org)", description="Identifying UA.")
     request_timeout_seconds: int = Field(default=60, ge=1)
     max_retry_attempts: int = Field(default=3, ge=1)
     retry_initial_wait_seconds: float = Field(default=2.0, ge=0.0)
@@ -63,10 +59,6 @@ class RevolicoCuSettings(BaseSettings):
     #: 200-ad run a few minutes while staying polite.
     inter_request_delay_seconds: float = Field(default=0.5, ge=0.0)
 
-    fetch_detail: bool = Field(
-        default=True, description="Fetch each item page for the body and metadata."
-    )
+    fetch_detail: bool = Field(default=True, description="Fetch each item page for the body and metadata.")
     stop_after_repeated_empty_pages: int = Field(default=2, ge=1)
-    min_ads_per_page: int = Field(
-        default=20, ge=1, description="Tail threshold. Pages carry ~100 ads."
-    )
+    min_ads_per_page: int = Field(default=20, ge=1, description="Tail threshold. Pages carry ~100 ads.")

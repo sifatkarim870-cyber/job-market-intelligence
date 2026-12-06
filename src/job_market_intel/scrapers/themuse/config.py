@@ -60,14 +60,8 @@ class ThemuseSettings(BaseSettings):
     #: filter, and sampling showed publication dates spanning 2025-01 to
     #: 2026-10 on the FIRST THREE PAGES, so without this the scraper imports
     #: long-expired vacancies.
-    max_age_days: int = Field(
-        default=45, ge=1, description="Drop postings published longer ago than this."
-    )
-    max_jobs_per_run: int = Field(
-        default=150, ge=1, description="Hard ceiling on postings persisted."
-    )
+    max_age_days: int = Field(default=45, ge=1, description="Drop postings published longer ago than this.")
+    max_jobs_per_run: int = Field(default=150, ge=1, description="Hard ceiling on postings persisted.")
     request_timeout_seconds: float = Field(default=25.0, gt=0, description="Per-request timeout.")
     max_retries: int = Field(default=3, ge=0, description="Attempts per request.")
-    retry_backoff_seconds: float = Field(
-        default=1.5, gt=0, description="Base delay for exponential backoff."
-    )
+    retry_backoff_seconds: float = Field(default=1.5, gt=0, description="Base delay for exponential backoff.")

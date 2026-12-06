@@ -103,9 +103,7 @@ class JobMailCleaner:
             apply_url=raw_job.url,
             original_url=raw_job.url or "",
             posting_date=_to_datetime(raw_job.posted_date),
-            closing_date=_to_datetime(
-                storable_closing_date(raw_job.posted_date, raw_job.closing_date)
-            ),
+            closing_date=_to_datetime(storable_closing_date(raw_job.posted_date, raw_job.closing_date)),
             data_quality_score=_quality_score(raw_job, body),
             raw_payload=payload,
             currency_iso_code=raw_job.salary_currency or "ZAR",
@@ -130,7 +128,6 @@ class JobMailCleaner:
             )
         if raw_jobs and not cleaned:
             logger.error(
-                "every jobmail posting failed cleaning -- the scraper will report "
-                "success while persisting nothing"
+                "every jobmail posting failed cleaning -- the scraper will report success while persisting nothing"
             )
         return cleaned

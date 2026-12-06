@@ -29,9 +29,7 @@ from pydantic import BaseModel, ConfigDict, Field
 class RawJobsNepalJob(BaseModel):
     model_config = ConfigDict(extra="allow", populate_by_name=True)
 
-    source_job_id: str = Field(
-        ..., description="JobsNepal posting id (numeric suffix of the slug)."
-    )
+    source_job_id: str = Field(..., description="JobsNepal posting id (numeric suffix of the slug).")
 
     title: str = Field(..., description="Job title, from <h1>.")
     company_name: str = Field(default="Unknown employer")

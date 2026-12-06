@@ -93,9 +93,7 @@ def probe(url: str, wait_seconds: int, driver, scrolls: int = 0) -> dict:
         "challenge": challenge,
         "bytes": len(html),
         "prefixes": prefixes.most_common(8),
-        "samples": [
-            (urljoin(url, a["href"]), a.get_text(" ", strip=True)[:60]) for a in anchors[:12]
-        ],
+        "samples": [(urljoin(url, a["href"]), a.get_text(" ", strip=True)[:60]) for a in anchors[:12]],
         "postings": [
             (urljoin(url, a["href"]), a.get_text(" ", strip=True)[:70])
             for a in anchors
@@ -152,11 +150,7 @@ def main() -> int:
         for href, text in result["samples"]:
             print(f"     {text!r} -> {href[:110]}")
         print(f"  posting-shaped links: {len(result['postings'])}")
-        deep = [
-            entry
-            for entry in result["postings"]
-            if len(urlparse(entry[0]).path.strip("/").split("/")) >= 3
-        ]
+        deep = [entry for entry in result["postings"] if len(urlparse(entry[0]).path.strip("/").split("/")) >= 3]
         print(f"  deep links (3+ path segments): {len(deep)}")
         for href, text in (deep or result["postings"])[:20]:
             print(f"     {text!r} -> {href[:110]}")

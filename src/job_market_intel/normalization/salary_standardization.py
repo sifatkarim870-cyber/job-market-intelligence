@@ -182,8 +182,7 @@ def normalize_annual_salary(
     multiplier = _ANNUALIZATION_MULTIPLIERS.get(pay_period)
     if multiplier is None:
         logger.error(
-            "normalize_annual_salary: unrecognized pay_period {!r}; "
-            "expected one of {}. Returning (None, None).",
+            "normalize_annual_salary: unrecognized pay_period {!r}; expected one of {}. Returning (None, None).",
             pay_period,
             sorted(_ANNUALIZATION_MULTIPLIERS),
         )

@@ -71,7 +71,7 @@ def main() -> int:
         source_code=SOURCE_CODE,
         settings=browser_settings,
         site_config=site_config,
-    ).run(store_db=store_db, max_jobs=max_jobs)
+    ).run(store_db=not args.no_db, max_jobs=max_jobs)
 
     print()
     print("=" * 72)
@@ -97,7 +97,7 @@ def main() -> int:
         print("DRY-RUN MODE (--no-db active): Database storage skipped.")
     print("=" * 72)
 
-    return runner_exit_code(result, store_db=store_db)
+    return runner_exit_code(result, store_db=not args.no_db)
 
 
 if __name__ == "__main__":

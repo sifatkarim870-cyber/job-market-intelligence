@@ -181,17 +181,13 @@ class WerkNlClient:
             try:
                 document = response.json()
             except ValueError as exc:
-                raise WerkNlResponseError(
-                    f"Werk.nl search page {page} was not JSON: {exc}"
-                ) from exc
+                raise WerkNlResponseError(f"Werk.nl search page {page} was not JSON: {exc}") from exc
             if not isinstance(document, dict) or "items" not in document:
                 raise WerkNlResponseError(
                     f"Werk.nl search page {page} carried no 'items' array; the API shape changed."
                 )
             return document
-        raise WerkNlResponseError(
-            f"Werk.nl search page {page} kept answering HTTP 400 after a CSRF refresh."
-        )
+        raise WerkNlResponseError(f"Werk.nl search page {page} kept answering HTTP 400 after a CSRF refresh.")
 
     # -- detail ------------------------------------------------------------
 
@@ -290,9 +286,7 @@ class WerkNlClient:
                     return records, pages_fetched
         return records, pages_fetched
 
-    def _attach_details(
-        self, records: list[RawWerkNlJob]
-    ) -> tuple[list[RawWerkNlJob], dict[str, str]]:
+    def _attach_details(self, records: list[RawWerkNlJob]) -> tuple[list[RawWerkNlJob], dict[str, str]]:
         """Fetch each record's detail; keep the list row when one fails."""
         failures: dict[str, str] = {}
         with_detail: list[RawWerkNlJob] = []
@@ -307,9 +301,7 @@ class WerkNlClient:
             with_detail.append(record.model_copy(update={"detail": detail}))
         return with_detail, failures
 
-    def fetch_raw_jobs(
-        self, max_jobs: int | None = None
-    ) -> tuple[list[RawWerkNlJob], dict[str, str], int, int]:
+    def fetch_raw_jobs(self, max_jobs: int | None = None) -> tuple[list[RawWerkNlJob], dict[str, str], int, int]:
         """Read the selected search pages and fetch their detail documents.
 
         Returns ``(raw_jobs, failures, total_results, pages_scanned)``.
@@ -333,8 +325,7 @@ class WerkNlClient:
         records, pages_fetched = self._collect_list_records(first, total_results, budget)
         if not records:
             raise WerkNlResponseError(
-                "Werk.nl discovery succeeded but no vacancy was collected -- "
-                "raised rather than returned empty."
+                "Werk.nl discovery succeeded but no vacancy was collected -- raised rather than returned empty."
             )
 
         if not self._settings.fetch_details:

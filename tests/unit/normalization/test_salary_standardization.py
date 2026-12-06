@@ -13,9 +13,7 @@ from job_market_intel.normalization.salary_standardization import normalize_annu
 
 class TestPayPeriodAnnualization:
     def test_yearly_is_unchanged(self) -> None:
-        lo, hi = normalize_annual_salary(
-            100000, 150000, currency_iso_code="USD", pay_period="yearly"
-        )
+        lo, hi = normalize_annual_salary(100000, 150000, currency_iso_code="USD", pay_period="yearly")
         assert lo == 100000.0
         assert hi == 150000.0
 
@@ -40,25 +38,19 @@ class TestPayPeriodAnnualization:
         assert hi == 156000.0
 
     def test_unrecognized_pay_period_returns_none_none(self) -> None:
-        lo, hi = normalize_annual_salary(
-            100000, 150000, currency_iso_code="USD", pay_period="fortnightly"
-        )
+        lo, hi = normalize_annual_salary(100000, 150000, currency_iso_code="USD", pay_period="fortnightly")
         assert lo is None
         assert hi is None
 
 
 class TestCurrencyConversion:
     def test_usd_passes_through(self) -> None:
-        lo, hi = normalize_annual_salary(
-            100000, 150000, currency_iso_code="USD", pay_period="yearly"
-        )
+        lo, hi = normalize_annual_salary(100000, 150000, currency_iso_code="USD", pay_period="yearly")
         assert lo == 100000.0
         assert hi == 150000.0
 
     def test_usd_is_case_insensitive(self) -> None:
-        lo, hi = normalize_annual_salary(
-            100000, 150000, currency_iso_code="usd", pay_period="yearly"
-        )
+        lo, hi = normalize_annual_salary(100000, 150000, currency_iso_code="usd", pay_period="yearly")
         assert lo == 100000.0
         assert hi == 150000.0
 
@@ -66,9 +58,7 @@ class TestCurrencyConversion:
         # No entry in salary.currency_exchange_rates for EUR today -- see
         # module docstring for why this deliberately returns (None, None)
         # rather than assuming a rate.
-        lo, hi = normalize_annual_salary(
-            100000, 150000, currency_iso_code="EUR", pay_period="yearly"
-        )
+        lo, hi = normalize_annual_salary(100000, 150000, currency_iso_code="EUR", pay_period="yearly")
         assert lo is None
         assert hi is None
 

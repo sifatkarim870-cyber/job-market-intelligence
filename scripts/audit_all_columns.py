@@ -10,8 +10,8 @@ print(f"Total jobs in core.jobs: {total_jobs}")
 
 # Get all columns in core.jobs
 cur.execute("""
-    SELECT column_name, data_type 
-    FROM information_schema.columns 
+    SELECT column_name, data_type
+    FROM information_schema.columns
     WHERE table_schema = 'core' AND table_name = 'jobs'
     ORDER BY ordinal_position
 """)

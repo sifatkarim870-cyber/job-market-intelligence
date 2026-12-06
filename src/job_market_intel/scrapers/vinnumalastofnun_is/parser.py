@@ -245,9 +245,7 @@ class VinnumalastofnunIsParser:
 
         full_title = clean_text(item.get("title"))
         if not full_title:
-            raise VinnumalastofnunIsParseError(
-                f"no title in Vinnumalastofnun vacancy {raw.job_id} ({raw.url})"
-            )
+            raise VinnumalastofnunIsParseError(f"no title in Vinnumalastofnun vacancy {raw.job_id} ({raw.url})")
 
         slugs = tag_slugs(item)
         role, company = split_title_company(full_title, abroad=_ABROAD_SLUG in slugs)

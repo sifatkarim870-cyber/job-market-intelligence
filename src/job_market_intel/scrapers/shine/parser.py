@@ -218,14 +218,10 @@ class ShineParser:
         today: date | None = None,
     ) -> RawShineJob:
         if not html:
-            raise ShineParseError(
-                f"shine posting {job_id} has no rendered HTML; the detail page was not fetched."
-            )
+            raise ShineParseError(f"shine posting {job_id} has no rendered HTML; the detail page was not fetched.")
         return parse_detail(job_id, html, url=url, listing_page=listing_page, today=today)
 
-    def parse_many(
-        self, records: list[dict], today: date | None = None
-    ) -> tuple[list[RawShineJob], list[str]]:
+    def parse_many(self, records: list[dict], today: date | None = None) -> tuple[list[RawShineJob], list[str]]:
         parsed: list[RawShineJob] = []
         issues: list[str] = []
         for record in records:

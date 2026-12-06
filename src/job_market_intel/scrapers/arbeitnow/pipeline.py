@@ -124,9 +124,7 @@ class ArbeitnowPipeline:
             session_id: int | None = None
             for job in cleaned:
                 try:
-                    outcome = repo.save_cleaned_job(
-                        session, job, source_id=int(source_id), session_id=session_id
-                    )
+                    outcome = repo.save_cleaned_job(session, job, source_id=int(source_id), session_id=session_id)
                     if outcome == "inserted":
                         result.inserted_count += 1
                     elif outcome == "updated":

@@ -46,10 +46,7 @@ class JobBankClient:
 
     def search_url(self, term: str, page: int = 1) -> str:
         """URL for one page of results for one occupational term."""
-        return (
-            f"{self._settings.base_url}{self._settings.search_path}"
-            f"?term={term.replace(' ', '+')}&page={page}&sort=M"
-        )
+        return f"{self._settings.base_url}{self._settings.search_path}?term={term.replace(' ', '+')}&page={page}&sort=M"
 
     def posting_url(self, job_id: str) -> str:
         """URL for one posting's detail page."""
@@ -91,11 +88,7 @@ class JobBankClient:
             url = self.search_url(term, page)
             html = self._get(url)
             soup = BeautifulSoup(html, "html.parser")
-            ids = [
-                m.group(1)
-                for m in (_POSTING_ID_RE.search(a.get("href", "")) for a in soup.select("a[href]"))
-                if m
-            ]
+            ids = [m.group(1) for m in (_POSTING_ID_RE.search(a.get("href", "")) for a in soup.select("a[href]")) if m]
             if not ids:
                 break  # walked past the last page
             new = [i for i in ids if i not in seen]

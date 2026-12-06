@@ -65,10 +65,7 @@ from job_market_intel.db import engine as engine_module
 
 TEST_DATABASE_URL = os.getenv("TEST_DATABASE_URL")
 
-_SKIP_REASON = (
-    "TEST_DATABASE_URL not set; skipping tests that need a live, "
-    "schema-applied PostgreSQL instance."
-)
+_SKIP_REASON = "TEST_DATABASE_URL not set; skipping tests that need a live, schema-applied PostgreSQL instance."
 
 
 def pytest_collection_modifyitems(items: list[pytest.Item]) -> None:

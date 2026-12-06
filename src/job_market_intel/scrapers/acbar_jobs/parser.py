@@ -136,9 +136,7 @@ def extract_deadline(soup: BeautifulSoup) -> date | None:
     return None
 
 
-def parse_detail(
-    job_id: str, html: str, url: str | None = None, listing_page: int | None = None
-) -> RawAcbarJobsJob:
+def parse_detail(job_id: str, html: str, url: str | None = None, listing_page: int | None = None) -> RawAcbarJobsJob:
     """Parse one posting page.
 
     Raises:

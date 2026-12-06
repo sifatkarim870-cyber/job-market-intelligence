@@ -151,9 +151,7 @@ class TestMissingFieldRates:
 
     def test_empty_skills_list_counts_as_missing(self, make_raw_wwr_job) -> None:
         parsed_jobs = [make_raw_wwr_job(guid=_guid(1), link=_guid(1), skills="")]
-        report = WWRBatchValidator(settings=_LENIENT_SETTINGS).validate(
-            [{"guid": _guid(1)}], parsed_jobs
-        )
+        report = WWRBatchValidator(settings=_LENIENT_SETTINGS).validate([{"guid": _guid(1)}], parsed_jobs)
 
         assert report.missing_field_rates["skills"] == 1.0
 

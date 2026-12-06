@@ -61,9 +61,7 @@ _MEDIAN_WAGE_RE = re.compile(r"median wage", re.I)
 _MEDIAN_WAGE_NEAR = re.compile(r"median wage", re.I)
 #: "Title posted on Talent.com -\nSr Software Developer (Lead) - EN 178"
 _TITLE_RE = re.compile(r"Title posted on [^\n]*?-\s*\n\s*(.+)", re.I)
-_DEADLINE_RE = re.compile(
-    r"application deadline:\s*([A-Z][a-z]{2}\s+\d{1,2}\s+\d{1,2}:\d{2}\s*[AP]M)", re.I
-)
+_DEADLINE_RE = re.compile(r"application deadline:\s*([A-Z][a-z]{2}\s+\d{1,2}\s+\d{1,2}:\d{2}\s*[AP]M)", re.I)
 _POSTED_RE = re.compile(r"posted on\s+\n?\s*([A-Z][a-z]+\s+\d{1,2},\s+\d{4})", re.I)
 _DATE_RE = re.compile(r"\b(\d{4}-\d{2}-\d{2})\b")
 
@@ -92,9 +90,7 @@ def _parse_money(text: str) -> tuple[float | None, float | None, str | None]:
 class JobBankParser:
     """Turns a Job Bank posting detail page into a ``RawJobBankJob``."""
 
-    def parse(
-        self, job_id: str, html: str, search_term: str | None = None, url: str | None = None
-    ) -> RawJobBankJob:
+    def parse(self, job_id: str, html: str, search_term: str | None = None, url: str | None = None) -> RawJobBankJob:
         """Parse one posting's detail page.
 
         Raises:
@@ -129,9 +125,7 @@ class JobBankParser:
             h1 = soup.find("h1")
             title = h1.get_text(" ", strip=True) if h1 else ""
         if not title:
-            raise JobBankParseError(
-                f"Job Bank posting {job_id} has no title; the page shape probably changed"
-            )
+            raise JobBankParseError(f"Job Bank posting {job_id} has no title; the page shape probably changed")
 
         # --- salary. The dd/dt pair on this page is the OCCUPATION's median
         # wage, not this job's pay, so it is deliberately not used. The real

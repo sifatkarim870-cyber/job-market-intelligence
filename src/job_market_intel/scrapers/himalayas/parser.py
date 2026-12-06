@@ -43,9 +43,7 @@ class HimalayasParser:
         return parsed
 
     @staticmethod
-    def filter_focus(
-        jobs: list[RawHimalayasJob], focus_categories: list[str]
-    ) -> list[RawHimalayasJob]:
+    def filter_focus(jobs: list[RawHimalayasJob], focus_categories: list[str]) -> list[RawHimalayasJob]:
         """Keep only postings in one of ``focus_categories``.
 
         Matching is case-insensitive and substring-based on purpose: the feed

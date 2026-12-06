@@ -50,16 +50,10 @@ class HiredlySettings(BaseSettings):
     base_url: str = Field(default="https://my.hiredly.com", description="Site root.")
     listing_path: str = Field(default="/jobs", description="JS-rendered listing.")
 
-    max_pages: int = Field(
-        default=3, ge=1, le=100, description="Listing pages to walk, 30 postings each."
-    )
-    max_jobs_per_run: int = Field(
-        default=60, ge=1, description="Cap on postings persisted in one run."
-    )
+    max_pages: int = Field(default=3, ge=1, le=100, description="Listing pages to walk, 30 postings each.")
+    max_jobs_per_run: int = Field(default=60, ge=1, description="Cap on postings persisted in one run.")
 
-    user_agent: str = Field(
-        default="job-market-intel-research (research@example.org)", description="Identifying UA."
-    )
+    user_agent: str = Field(default="job-market-intel-research (research@example.org)", description="Identifying UA.")
 
     headless: bool = Field(default=True, description="Run the browser headless.")
     page_load_timeout_seconds: int = Field(default=60, ge=1)

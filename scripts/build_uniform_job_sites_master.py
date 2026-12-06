@@ -4,16 +4,15 @@ GitHub scraper registry status, and local database counts.
 
 import csv
 import json
-import os
 import pathlib
 import re
 import xml.etree.ElementTree as ET
 import zipfile
 
 import openpyxl
+import psycopg
 from openpyxl.styles import Alignment, Border, Font, PatternFill, Side
 from openpyxl.utils import get_column_letter
-import psycopg
 
 # Paths
 ROOT_DIR = pathlib.Path(__file__).resolve().parents[3]
@@ -30,9 +29,9 @@ try:
     conn = psycopg.connect("postgresql://app_user:changeme@localhost:5432/job_market_intelligence")
     cur = conn.cursor()
     cur.execute("""
-        SELECT s.source_code, s.source_name, count(j.job_id) 
-        FROM ref.sources s 
-        LEFT JOIN core.jobs j ON s.source_id = j.source_id 
+        SELECT s.source_code, s.source_name, count(j.job_id)
+        FROM ref.sources s
+        LEFT JOIN core.jobs j ON s.source_id = j.source_id
         GROUP BY s.source_code, s.source_name;
     """)
     for row in cur.fetchall():
@@ -43,7 +42,7 @@ except Exception as e:
     print(f"Warning: could not connect to local DB: {e}")
 
 # 2. Fetch GitHub Sources Registry
-with open(JMI_DIR / "config" / "sources.json", "r", encoding="utf-8") as f:
+with open(JMI_DIR / "config" / "sources.json", encoding="utf-8") as f:
     sources_data = json.load(f)
 
 registry_sources = {}
@@ -57,7 +56,7 @@ print(f"Loaded {len(registry_sources)} sources from config/sources.json")
 probes = {}
 probe_csv_path = ROOT_DIR / "job_sites_probe_summary.csv"
 if probe_csv_path.exists():
-    with open(probe_csv_path, "r", encoding="utf-8", errors="replace") as f:
+    with open(probe_csv_path, encoding="utf-8", errors="replace") as f:
         reader = csv.DictReader(f)
         for row in reader:
             d = row.get("domain", "").strip().lower()
@@ -99,13 +98,16 @@ if docx_path.exists():
                 cells = row.findall(".//w:tc", ns)
                 c_text = ["".join(c.itertext()).strip() for c in cells]
                 if c_text and c_text[0] != "#":
-                    docx_categories.append({
-                        "category": current_cat,
-                        "num": c_text[0] if len(c_text) > 0 else "",
-                        "name": c_text[1] if len(c_text) > 1 else "",
-                        "focus": c_text[2] if len(c_text) > 2 else ""
-                    })
+                    docx_categories.append(
+                        {
+                            "category": current_cat,
+                            "num": c_text[0] if len(c_text) > 0 else "",
+                            "name": c_text[1] if len(c_text) > 1 else "",
+                            "focus": c_text[2] if len(c_text) > 2 else "",
+                        }
+                    )
     print(f"Loaded {len(docx_categories)} categorized sites from WebsiteToScrape.docx.")
+
 
 def extract_domain(text: str) -> str:
     if not text:
@@ -118,11 +120,13 @@ def extract_domain(text: str) -> str:
         return m2.group(1).lower()
     return ""
 
+
 def clean_site_name(text: str) -> str:
     if not text:
         return ""
     text = re.sub(r"\s*\(.*?\)", "", text).strip()
     return text
+
 
 domain_to_code = {
     "remoteok.com": "remoteok",
@@ -293,6 +297,7 @@ if analysis_md_path.exists():
 
 all_master_entries = {}
 
+
 def get_or_create_master_entry(domain, fallback_name="", region="", country="", category=""):
     key = domain.lower() if domain else fallback_name.lower()
     if not key:
@@ -327,6 +332,7 @@ def get_or_create_master_entry(domain, fallback_name="", region="", country="", 
         entry["category"] = category
     return entry
 
+
 # A) Ingest Country list
 for r in country_rows:
     reg = r[1]
@@ -337,7 +343,9 @@ for r in country_rows:
             continue
         domain = extract_domain(site_raw)
         name = clean_site_name(site_raw)
-        entry = get_or_create_master_entry(domain, fallback_name=name, region=reg, country=cntry, category="Country Portal")
+        entry = get_or_create_master_entry(
+            domain, fallback_name=name, region=reg, country=cntry, category="Country Portal"
+        )
         scr_idx = 7 + idx
         if scr_idx < len(r) and r[scr_idx]:
             scr_val = str(r[scr_idx])
@@ -370,7 +378,7 @@ for s in docx_categories:
         reg = "Middle East / Africa"
     elif "Asia-Pacific" in cat:
         reg = "Asia-Pacific"
-    
+
     get_or_create_master_entry(domain, fallback_name=clean_n, region=reg, country=cntry, category=cat)
 
 # C) Ingest Probes
@@ -383,13 +391,15 @@ for d, p in probes.items():
         entry["probe_detail"] = p.get("detail", "")
 
 # D) Cross-reference GitHub sources.json & DB
-for key, entry in all_master_entries.items():
+for _key, entry in all_master_entries.items():
     d = entry["domain"]
     code = domain_to_code.get(d)
-    
+
     if not code:
-        for c, s in registry_sources.items():
-            if c.lower() == entry["name"].lower() or c.lower().replace("_", "") == entry["name"].lower().replace(" ", ""):
+        for c, _s in registry_sources.items():
+            if c.lower() == entry["name"].lower() or c.lower().replace("_", "") == entry["name"].lower().replace(
+                " ", ""
+            ):
                 code = c
                 break
 
@@ -398,10 +408,10 @@ for key, entry in all_master_entries.items():
         entry["github_code"] = code
         entry["github_group"] = s_info.get("group", "")
         is_enabled = s_info.get("enabled", False)
-        
+
         db_stat = db_counts.get(code, {"rows": 0})
         entry["db_rows"] = db_stat["rows"]
-        
+
         if is_enabled:
             entry["github_status"] = "DONE (Active in CI)"
         else:
@@ -412,8 +422,10 @@ for key, entry in all_master_entries.items():
             else:
                 cat_reason = disabled_reasons.get(code, "")
                 notes = s_info.get("notes", "")
-                entry["blocker_reason"] = cat_reason if cat_reason else (notes[:120] if notes else "Disabled in registry")
-                
+                entry["blocker_reason"] = (
+                    cat_reason if cat_reason else (notes[:120] if notes else "Disabled in registry")
+                )
+
                 if "CSS" in cat_reason or "0 Postings" in cat_reason:
                     entry["action_plan"] = "Update CSS selectors in HTML site config and test with --no-db"
                 elif "Client-Rendered" in cat_reason:
@@ -442,7 +454,7 @@ for key, entry in all_master_entries.items():
 # Also ensure all 154 sources from sources.json are represented
 for code, s_info in registry_sources.items():
     already_in = False
-    for k, e in all_master_entries.items():
+    for _k, e in all_master_entries.items():
         if e.get("github_code") == code:
             already_in = True
             break
@@ -488,7 +500,7 @@ thin_border = Border(
     left=Side(style="thin", color="D9D9D9"),
     right=Side(style="thin", color="D9D9D9"),
     top=Side(style="thin", color="D9D9D9"),
-    bottom=Side(style="thin", color="D9D9D9")
+    bottom=Side(style="thin", color="D9D9D9"),
 )
 
 # Sheet 1: Master Directory
@@ -496,12 +508,27 @@ ws1 = wb.create_sheet(title="Master Directory")
 ws1.views.sheetView[0].showGridLines = True
 
 ws1.cell(row=1, column=1, value="Job Market Intelligence Platform — Unified Scraper Master Directory").font = font_title
-ws1.cell(row=2, column=1, value="Comprehensive registry of all global, remote, tech, and country-level job boards with GitHub scraper & database status").font = font_subtitle
+ws1.cell(
+    row=2,
+    column=1,
+    value="Comprehensive registry of all global, remote, tech, and country-level job boards with GitHub scraper & database status",  # noqa: E501
+).font = font_subtitle
 
 headers_ws1 = [
-    "ID", "Site / Portal Name", "Domain", "Primary Region", "Country / Scope",
-    "Segment / Category", "GitHub Status", "GitHub Code", "Workflow Group",
-    "DB Rows Collected", "Scrape Method", "HTTP Probe", "Blocker / Reason (If Disabled)", "Action Plan / Fix Strategy"
+    "ID",
+    "Site / Portal Name",
+    "Domain",
+    "Primary Region",
+    "Country / Scope",
+    "Segment / Category",
+    "GitHub Status",
+    "GitHub Code",
+    "Workflow Group",
+    "DB Rows Collected",
+    "Scrape Method",
+    "HTTP Probe",
+    "Blocker / Reason (If Disabled)",
+    "Action Plan / Fix Strategy",
 ]
 
 row_idx = 4
@@ -520,20 +547,20 @@ status_order = {
 
 sorted_entries = sorted(
     all_master_entries.values(),
-    key=lambda x: (status_order.get(x["github_status"], 5), -x["db_rows"], str(x["name"]).lower())
+    key=lambda x: (status_order.get(x["github_status"], 5), -x["db_rows"], str(x["name"]).lower()),
 )
 
 for entry_idx, e in enumerate(sorted_entries, 1):
     row_idx += 1
     st = e["github_status"]
-    
+
     ws1.cell(row=row_idx, column=1, value=entry_idx).alignment = Alignment(horizontal="center")
     ws1.cell(row=row_idx, column=2, value=e["name"])
     ws1.cell(row=row_idx, column=3, value=e["domain"])
     ws1.cell(row=row_idx, column=4, value=e["region"])
     ws1.cell(row=row_idx, column=5, value=e["country"])
     ws1.cell(row=row_idx, column=6, value=e["category"])
-    
+
     st_cell = ws1.cell(row=row_idx, column=7, value=st)
     if "Active" in st:
         st_cell.fill = fill_active
@@ -548,17 +575,17 @@ for entry_idx, e in enumerate(sorted_entries, 1):
 
     ws1.cell(row=row_idx, column=8, value=e["github_code"]).alignment = Alignment(horizontal="center")
     ws1.cell(row=row_idx, column=9, value=e["github_group"]).alignment = Alignment(horizontal="center")
-    
+
     db_cell = ws1.cell(row=row_idx, column=10, value=e["db_rows"])
     db_cell.number_format = "#,##0"
     db_cell.alignment = Alignment(horizontal="right")
-    
+
     ws1.cell(row=row_idx, column=11, value=e["scrape_method"])
     ws1.cell(row=row_idx, column=12, value=e["http_status"]).alignment = Alignment(horizontal="center")
     ws1.cell(row=row_idx, column=13, value=e["blocker_reason"])
     ws1.cell(row=row_idx, column=14, value=e["action_plan"])
 
-    is_even = (entry_idx % 2 == 0)
+    is_even = entry_idx % 2 == 0
     for c in range(1, len(headers_ws1) + 1):
         c_node = ws1.cell(row=row_idx, column=c)
         c_node.border = thin_border
@@ -577,13 +604,27 @@ ws2 = wb.create_sheet(title="Country Coverage (197)")
 ws2.views.sheetView[0].showGridLines = True
 
 ws2.cell(row=1, column=1, value="Global Coverage: 197 Countries × 3 Local Portals").font = font_title
-ws2.cell(row=2, column=1, value="Full audit of national job portals, verification confidence, scrapeability method, and implementation status").font = font_subtitle
+ws2.cell(
+    row=2,
+    column=1,
+    value="Full audit of national job portals, verification confidence, scrapeability method, and implementation status",  # noqa: E501
+).font = font_subtitle
 
 headers_ws2 = [
-    "#", "Region", "Country / Territory", "Confidence", "Notes",
-    "Site #1 Name / Domain", "Site #1 Status", "Site #1 Method & Probe Evidence",
-    "Site #2 Name / Domain", "Site #2 Status", "Site #2 Method & Probe Evidence",
-    "Site #3 Name / Domain", "Site #3 Status", "Site #3 Method & Probe Evidence"
+    "#",
+    "Region",
+    "Country / Territory",
+    "Confidence",
+    "Notes",
+    "Site #1 Name / Domain",
+    "Site #1 Status",
+    "Site #1 Method & Probe Evidence",
+    "Site #2 Name / Domain",
+    "Site #2 Status",
+    "Site #2 Method & Probe Evidence",
+    "Site #3 Name / Domain",
+    "Site #3 Status",
+    "Site #3 Method & Probe Evidence",
 ]
 
 row_idx = 4
@@ -600,7 +641,7 @@ for r in country_rows:
     cntry = r[2]
     conf = r[6]
     notes = r[7] if len(r) > 7 else ""
-    
+
     ws2.cell(row=row_idx, column=1, value=cntry_num).alignment = Alignment(horizontal="center")
     ws2.cell(row=row_idx, column=2, value=reg)
     ws2.cell(row=row_idx, column=3, value=cntry).font = font_bold
@@ -612,7 +653,7 @@ for r in country_rows:
         site_str = r[s_idx] if len(r) > s_idx else ""
         scr_str = r[7 + idx] if len(r) > 7 + idx else ""
         domain = extract_domain(site_str)
-        
+
         stat = "No URL"
         if domain:
             code = domain_to_code.get(domain)
@@ -653,11 +694,22 @@ ws3 = wb.create_sheet(title="Thematic Boards (200)")
 ws3.views.sheetView[0].showGridLines = True
 
 ws3.cell(row=1, column=1, value="200 Thematic, Regional & Specialized Job Portals").font = font_title
-ws3.cell(row=2, column=1, value="Categorized listing of major general, remote, startup, technology, and regional niche boards").font = font_subtitle
+ws3.cell(
+    row=2,
+    column=1,
+    value="Categorized listing of major general, remote, startup, technology, and regional niche boards",
+).font = font_subtitle
 
 headers_ws3 = [
-    "#", "Category / Sector", "Job Site Name", "Focus / Niche", "Matched Domain",
-    "GitHub Status", "GitHub Code", "DB Rows", "Scrape Technique"
+    "#",
+    "Category / Sector",
+    "Job Site Name",
+    "Focus / Niche",
+    "Matched Domain",
+    "GitHub Status",
+    "GitHub Code",
+    "DB Rows",
+    "Scrape Technique",
 ]
 
 row_idx = 4
@@ -680,7 +732,7 @@ for idx, item in enumerate(docx_categories, 1):
             if cn in d:
                 domain = d
                 break
-    
+
     stat = "BACKLOG"
     code = ""
     rows = 0
@@ -698,7 +750,7 @@ for idx, item in enumerate(docx_categories, 1):
     ws3.cell(row=row_idx, column=3, value=name).font = font_bold
     ws3.cell(row=row_idx, column=4, value=focus)
     ws3.cell(row=row_idx, column=5, value=domain)
-    
+
     st_cell = ws3.cell(row=row_idx, column=6, value=stat)
     if stat == "ACTIVE":
         st_cell.fill = fill_active
@@ -729,7 +781,11 @@ ws4 = wb.create_sheet(title="Executive Summary")
 ws4.views.sheetView[0].showGridLines = True
 
 ws4.cell(row=1, column=1, value="Job Market Intelligence Platform — Pipeline Overview").font = font_title
-ws4.cell(row=2, column=1, value="Executive status summary, scraper deployment statistics, and database volume metrics").font = font_subtitle
+ws4.cell(
+    row=2,
+    column=1,
+    value="Executive status summary, scraper deployment statistics, and database volume metrics",
+).font = font_subtitle
 
 total_master = len(all_master_entries)
 active_scrapers = sum(1 for e in all_master_entries.values() if "Active" in e["github_status"])
@@ -742,15 +798,31 @@ html_count = sum(1 for e in all_master_entries.values() if e["github_group"] == 
 browser_count = sum(1 for e in all_master_entries.values() if e["github_group"] == "browser")
 
 kpis = [
-    ("Total Verified Sites Tracked", total_master, "Distinct job portals across all countries and niches"),
-    ("Active Scrapers in CI", active_scrapers, "Regularly executing on scheduled GitHub Actions crons"),
-    ("Built Scrapers Awaiting Fix", disabled_scrapers, "Implemented code present; requires CSS, browser, or proxy update"),
+    (
+        "Total Verified Sites Tracked",
+        total_master,
+        "Distinct job portals across all countries and niches",
+    ),
+    (
+        "Active Scrapers in CI",
+        active_scrapers,
+        "Regularly executing on scheduled GitHub Actions crons",
+    ),
+    (
+        "Built Scrapers Awaiting Fix",
+        disabled_scrapers,
+        "Implemented code present; requires CSS, browser, or proxy update",
+    ),
     ("Sites in Engineering Backlog", backlog_sites, "Candidate portals ready for implementation"),
-    ("Total Job Postings in DB", f"{total_jobs:,}", "Normalized, deduplicated postings in local PostgreSQL warehouse")
+    (
+        "Total Job Postings in DB",
+        f"{total_jobs:,}",
+        "Normalized, deduplicated postings in local PostgreSQL warehouse",
+    ),
 ]
 
 row_idx = 4
-for idx, (title, val, sub) in enumerate(kpis, 1):
+for _idx, (title, val, sub) in enumerate(kpis, 1):
     ws4.cell(row=row_idx, column=2, value=title).font = font_bold
     val_cell = ws4.cell(row=row_idx, column=3, value=val)
     val_cell.font = Font(name="Calibri", size=13, bold=True, color="1F4E79")
@@ -763,7 +835,11 @@ for idx, (title, val, sub) in enumerate(kpis, 1):
 row_idx += 2
 ws4.cell(row=row_idx, column=2, value="GitHub Actions Workflow Groups").font = font_bold
 row_idx += 1
-for grp_name, cnt in [("API Scrapers (JSON / RSS endpoints)", api_count), ("HTML Scrapers (Server-rendered HTML / JSON-LD)", html_count), ("Browser Scrapers (Headless Chrome / Playwright)", browser_count)]:
+for grp_name, cnt in [
+    ("API Scrapers (JSON / RSS endpoints)", api_count),
+    ("HTML Scrapers (Server-rendered HTML / JSON-LD)", html_count),
+    ("Browser Scrapers (Headless Chrome / Playwright)", browser_count),
+]:
     ws4.cell(row=row_idx, column=2, value=grp_name).font = font_data
     c_val = ws4.cell(row=row_idx, column=3, value=cnt)
     c_val.font = font_bold

@@ -1,4 +1,4 @@
-import pathlib, re
+import pathlib
 
 path = pathlib.Path("scripts/build_uniform_job_sites_master.py")
 text = path.read_text(encoding="utf-8")
@@ -20,4 +20,4 @@ else:
     else:
         print("Not found.")
         idx = text.find('"zimbojobs.com"')
-        print("Context:", repr(text[idx:idx+80]))
+        print("Context:", repr(text[idx : idx + 80]))

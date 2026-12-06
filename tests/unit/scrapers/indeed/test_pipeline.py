@@ -49,8 +49,7 @@ def _build_pipeline(
     queue_repository: MagicMock | None = None,
 ) -> tuple[IndeedPipeline, MagicMock, MagicMock]:
     client.open_detail_in_new_tab.return_value = (
-        '<html><body><div class="react-native-html-content '
-        'simple-job-description-html">Details.</div></body></html>'
+        '<html><body><div class="react-native-html-content simple-job-description-html">Details.</div></body></html>'
     )
     repository = repository or MagicMock()
     repository.get_source_id_by_code.return_value = 42
@@ -111,9 +110,7 @@ class TestQueueEmpty:
 
 class TestHappyPath:
     def test_single_page_no_next_link_marks_done_and_persists(self) -> None:
-        claimed = ClaimedQuery(
-            query_id=1, query_text="engineer", location_text="Remote", last_page_reached=0
-        )
+        claimed = ClaimedQuery(query_id=1, query_text="engineer", location_text="Remote", last_page_reached=0)
         client = MagicMock()
         client.open_session.return_value = None
         client.open_search.return_value = "<html>page one</html>"
@@ -145,9 +142,7 @@ class TestHappyPath:
         assert kwargs["error"] is None
 
     def test_session_page_cap_reached_marks_pending(self) -> None:
-        claimed = ClaimedQuery(
-            query_id=2, query_text="engineer", location_text="Remote", last_page_reached=0
-        )
+        claimed = ClaimedQuery(query_id=2, query_text="engineer", location_text="Remote", last_page_reached=0)
         client = MagicMock()
         client.open_search.return_value = "<html>page one</html>"
         client.detect_challenge.return_value = False
@@ -171,9 +166,7 @@ class TestHappyPath:
         client.go_to_next_search_page.assert_not_called()
 
     def test_dry_run_skips_persistence_but_still_scrapes_and_cleans(self) -> None:
-        claimed = ClaimedQuery(
-            query_id=3, query_text="engineer", location_text="Remote", last_page_reached=0
-        )
+        claimed = ClaimedQuery(query_id=3, query_text="engineer", location_text="Remote", last_page_reached=0)
         client = MagicMock()
         client.open_search.return_value = "<html>page one</html>"
         client.go_to_next_search_page.return_value = None
@@ -207,9 +200,7 @@ class TestBlockedSession:
         with its page progress intact instead, and the batch stops on
         blocked_reason rather than on queue_status.
         """
-        claimed = ClaimedQuery(
-            query_id=4, query_text="engineer", location_text="Remote", last_page_reached=0
-        )
+        claimed = ClaimedQuery(query_id=4, query_text="engineer", location_text="Remote", last_page_reached=0)
         client = MagicMock()
         client.open_search.return_value = "<html>Please verify you are a human</html>"
         client.detect_challenge.return_value = True
@@ -234,9 +225,7 @@ class TestBlockedSession:
         assert finish_kwargs["status"] == "failed"
 
     def test_consecutive_fetch_failures_trigger_blocked(self) -> None:
-        claimed = ClaimedQuery(
-            query_id=5, query_text="engineer", location_text="Remote", last_page_reached=0
-        )
+        claimed = ClaimedQuery(query_id=5, query_text="engineer", location_text="Remote", last_page_reached=0)
         client = MagicMock()
         client.open_search.return_value = "<html>page one</html>"
         client.detect_challenge.return_value = False
@@ -267,13 +256,9 @@ class TestBlockedSession:
         stays claimable, since a machine that was briefly out of memory is no
         reason to retire a query.
         """
-        claimed = ClaimedQuery(
-            query_id=7, query_text="engineer", location_text="Remote", last_page_reached=0
-        )
+        claimed = ClaimedQuery(query_id=7, query_text="engineer", location_text="Remote", last_page_reached=0)
         client = MagicMock()
-        client.open_session.side_effect = IndeedFetchError(
-            "chrome session failed to start after 300s: Read timed out"
-        )
+        client.open_session.side_effect = IndeedFetchError("chrome session failed to start after 300s: Read timed out")
         client.search_pages_visited = 0
         client.detail_pages_visited = 0
 
@@ -292,9 +277,7 @@ class TestBlockedSession:
         assert kwargs["error"] == results[0].blocked_reason
 
     def test_close_session_always_called_even_when_blocked(self) -> None:
-        claimed = ClaimedQuery(
-            query_id=6, query_text="engineer", location_text="Remote", last_page_reached=0
-        )
+        claimed = ClaimedQuery(query_id=6, query_text="engineer", location_text="Remote", last_page_reached=0)
         client = MagicMock()
         client.open_search.side_effect = IndeedFetchError("driver crashed")
         client.search_pages_visited = 0
@@ -312,12 +295,8 @@ class TestBlockedSession:
 class TestMultiItemRun:
     def test_claims_up_to_items_per_run_and_works_each(self) -> None:
         claimed = [
-            ClaimedQuery(
-                query_id=10, query_text="engineer", location_text="Remote", last_page_reached=0
-            ),
-            ClaimedQuery(
-                query_id=11, query_text="analyst", location_text="Berlin", last_page_reached=0
-            ),
+            ClaimedQuery(query_id=10, query_text="engineer", location_text="Remote", last_page_reached=0),
+            ClaimedQuery(query_id=11, query_text="analyst", location_text="Berlin", last_page_reached=0),
         ]
         client = MagicMock()
         client.open_search.return_value = "<html>page one</html>"
@@ -346,12 +325,8 @@ class TestMultiItemRun:
 
     def test_blocked_first_item_releases_unworked_rows_back_to_pending(self) -> None:
         claimed = [
-            ClaimedQuery(
-                query_id=20, query_text="engineer", location_text="Remote", last_page_reached=0
-            ),
-            ClaimedQuery(
-                query_id=21, query_text="analyst", location_text="Berlin", last_page_reached=0
-            ),
+            ClaimedQuery(query_id=20, query_text="engineer", location_text="Remote", last_page_reached=0),
+            ClaimedQuery(query_id=21, query_text="analyst", location_text="Berlin", last_page_reached=0),
         ]
         client = MagicMock()
         client.open_search.return_value = "<html>Please verify you are a human</html>"
@@ -402,8 +377,7 @@ class TestFillInDescriptionsDoesNotRevisit:
     def test_a_job_whose_description_is_found_is_also_not_revisited(self) -> None:
         client = MagicMock()
         client.open_detail_in_new_tab.return_value = (
-            '<html><div class="react-native-html-content '
-            'simple-job-description-html">Real description.</div></html>'
+            '<html><div class="react-native-html-content simple-job-description-html">Real description.</div></html>'
         )
         client.detect_challenge.return_value = False
         client.detail_pages_visited = 0

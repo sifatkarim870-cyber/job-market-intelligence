@@ -115,19 +115,13 @@ def main(argv: list[str] | None = None) -> int:
 
     paths = {}
     for label, rev in (("older", args.older), ("head", None)):
-        path = hf_hub_download(
-            OVERLAY_REPO, OVERLAY_FILE, repo_type="dataset", token=tok, revision=rev
-        )
+        path = hf_hub_download(OVERLAY_REPO, OVERLAY_FILE, repo_type="dataset", token=tok, revision=rev)
         paths[label] = pathlib.Path(path)
         print(f"  {label:5} {rev or 'HEAD':12} {pathlib.Path(path).stat().st_size:>12,}b")
 
     con = duckdb.connect()
-    (older_rows,) = con.execute(
-        f"SELECT count(*) FROM read_parquet('{paths['older'].as_posix()}')"
-    ).fetchone()
-    (head_rows,) = con.execute(
-        f"SELECT count(*) FROM read_parquet('{paths['head'].as_posix()}')"
-    ).fetchone()
+    (older_rows,) = con.execute(f"SELECT count(*) FROM read_parquet('{paths['older'].as_posix()}')").fetchone()
+    (head_rows,) = con.execute(f"SELECT count(*) FROM read_parquet('{paths['head'].as_posix()}')").fetchone()
 
     # The invariant the incident violated: a published overlay may never shrink.
     union_all = older_rows + head_rows

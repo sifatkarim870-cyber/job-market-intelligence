@@ -66,9 +66,7 @@ def persisted(monkeypatch: pytest.MonkeyPatch) -> list[dict[str, Any]]:
     """Capture ``_persist_with_session`` calls so no database is touched."""
     calls: list[dict[str, Any]] = []
 
-    def fake_persist(
-        self: Any, session: Any, cleaned_jobs: list[Any], raw_count: int, result: Any
-    ) -> None:
+    def fake_persist(self: Any, session: Any, cleaned_jobs: list[Any], raw_count: int, result: Any) -> None:
         result.session_id = 7
         calls.append({"cleaned_jobs": cleaned_jobs, "raw_count": raw_count, "result": result})
 
@@ -101,9 +99,7 @@ class TestStoreDbFlag:
         assert result.session_id is None
         assert persisted == []
 
-    def test_db_run_records_a_session_even_for_an_empty_batch(
-        self, persisted: list[dict[str, Any]]
-    ) -> None:
+    def test_db_run_records_a_session_even_for_an_empty_batch(self, persisted: list[dict[str, Any]]) -> None:
         pipeline = _pipeline(FakeClient())
 
         pipeline.run(store_db=True)

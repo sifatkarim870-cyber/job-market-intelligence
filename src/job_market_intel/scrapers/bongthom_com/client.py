@@ -150,13 +150,10 @@ class BongthomClient:
             )
         except TransientHTTPError as exc:
             raise BongthomFetchError(
-                f"Could not reach BongThom ({what}) after "
-                f"{self._settings.max_retry_attempts} attempts: {exc}"
+                f"Could not reach BongThom ({what}) after {self._settings.max_retry_attempts} attempts: {exc}"
             ) from exc
         except PermanentHTTPError as exc:
-            raise BongthomFetchError(
-                f"BongThom request failed permanently ({what}): {exc}"
-            ) from exc
+            raise BongthomFetchError(f"BongThom request failed permanently ({what}): {exc}") from exc
 
     # -- discovery ------------------------------------------------------
     def _discovery_page(self, page: int) -> tuple[list[dict], int | None]:
@@ -170,13 +167,10 @@ class BongthomClient:
             payload = response.json()
         except ValueError as exc:
             raise BongthomResponseError(
-                f"BongThom job feed page {page} returned non-JSON (payload shape "
-                f"change or block?): {exc}"
+                f"BongThom job feed page {page} returned non-JSON (payload shape change or block?): {exc}"
             ) from exc
         if not isinstance(payload, dict):
-            raise BongthomResponseError(
-                f"BongThom job feed page {page} returned a non-object JSON payload."
-            )
+            raise BongthomResponseError(f"BongThom job feed page {page} returned a non-object JSON payload.")
 
         data = payload.get("data")
         if not isinstance(data, list):
@@ -291,10 +285,7 @@ class BongthomClient:
         locations = list(dict.fromkeys(collected["locations"]))
         categories = list(
             dict.fromkeys(
-                part.strip()
-                for value in collected["categories"]
-                for part in value.split(",")
-                if part.strip()
+                part.strip() for value in collected["categories"] for part in value.split(",") if part.strip()
             )
         )
         return {

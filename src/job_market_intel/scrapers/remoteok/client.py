@@ -69,8 +69,7 @@ class RemoteOKClient:
             )
         except TransientHTTPError as exc:
             raise RemoteOKFetchError(
-                f"Could not reach RemoteOK after "
-                f"{self._settings.max_retry_attempts} attempts: {exc}"
+                f"Could not reach RemoteOK after {self._settings.max_retry_attempts} attempts: {exc}"
             ) from exc
         except PermanentHTTPError as exc:
             raise RemoteOKFetchError(f"RemoteOK request failed permanently: {exc}") from exc

@@ -60,9 +60,7 @@ class TestRawGreenhouseJob:
 
     def test_null_collections_become_empty(self):
         """Regression 2: these keys are present-but-null on real boards."""
-        job = RawGreenhouseJob.model_validate(
-            _payload(metadata=None, departments=None, offices=None, location=None)
-        )
+        job = RawGreenhouseJob.model_validate(_payload(metadata=None, departments=None, offices=None, location=None))
         assert job.metadata == []
         assert job.departments == []
         assert job.offices == []
@@ -149,9 +147,7 @@ class TestGreenhouseCleaner:
         score below a job board here because it publishes no salary at all;
         that is an accurate reading of the source, not a bug.
         """
-        cleaned = GreenhouseCleaner().clean_job(
-            RawGreenhouseJob.model_validate(_payload(departments=[]))
-        )
+        cleaned = GreenhouseCleaner().clean_job(RawGreenhouseJob.model_validate(_payload(departments=[])))
         assert cleaned.word_count < 50
         assert cleaned.location_cleaned is not None
         assert cleaned.skills == []
@@ -159,9 +155,7 @@ class TestGreenhouseCleaner:
 
     def test_quality_score_rises_with_a_substantial_description(self):
         long_content = "&lt;p&gt;" + ("detailed responsibilities " * 40) + "&lt;/p&gt;"
-        cleaned = GreenhouseCleaner().clean_job(
-            RawGreenhouseJob.model_validate(_payload(content=long_content))
-        )
+        cleaned = GreenhouseCleaner().clean_job(RawGreenhouseJob.model_validate(_payload(content=long_content)))
         assert cleaned.word_count >= 50
         assert cleaned.data_quality_score == 0.75
 
@@ -262,8 +256,7 @@ class TestPersistenceDurability:
         budget = GreenhouseSettings().max_jobs_per_run
         minutes = budget * self.SECONDS_PER_ROW / 60
         assert minutes < self.STEP_BUDGET_MINUTES, (
-            f"max_jobs_per_run={budget} needs {minutes:.0f} min, over the "
-            f"{self.STEP_BUDGET_MINUTES}-min step timeout"
+            f"max_jobs_per_run={budget} needs {minutes:.0f} min, over the {self.STEP_BUDGET_MINUTES}-min step timeout"
         )
 
     def test_batch_size_is_smaller_than_the_row_budget(self):
@@ -348,9 +341,7 @@ def test_rotation_covers_the_tail_within_a_day() -> None:
 
     from job_market_intel.scrapers.greenhouse.client import GreenhouseClient
 
-    client = GreenhouseClient(
-        settings=GreenhouseSettings(company_slugs=[f"b{i}" for i in range(96)])
-    )
+    client = GreenhouseClient(settings=GreenhouseSettings(company_slugs=[f"b{i}" for i in range(96)]))
     reached = set()
     for hour in range(96):
         with patch("time.time", return_value=3600 * (1000 + hour)):
@@ -363,9 +354,7 @@ def test_rotation_handles_degenerate_lists() -> None:
     """A one-board or empty list must not raise or lose the board."""
     from job_market_intel.scrapers.greenhouse.client import GreenhouseClient
 
-    assert GreenhouseClient(
-        settings=GreenhouseSettings(company_slugs=["only"])
-    )._rotated_slugs() == ["only"]
+    assert GreenhouseClient(settings=GreenhouseSettings(company_slugs=["only"]))._rotated_slugs() == ["only"]
     assert GreenhouseClient(settings=GreenhouseSettings(company_slugs=[]))._rotated_slugs() == []
 
 
@@ -375,9 +364,7 @@ def test_budget_still_stops_the_walk_within_one_run() -> None:
 
     from job_market_intel.scrapers.greenhouse.client import GreenhouseClient
 
-    client = GreenhouseClient(
-        settings=GreenhouseSettings(company_slugs=["big", "small"], max_jobs_per_run=10)
-    )
+    client = GreenhouseClient(settings=GreenhouseSettings(company_slugs=["big", "small"], max_jobs_per_run=10))
     calls: list[str] = []
 
     def fake(slug: str):

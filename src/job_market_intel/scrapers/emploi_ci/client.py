@@ -8,9 +8,10 @@ import time
 import urllib.error
 import urllib.parse
 import urllib.request
-from bs4 import BeautifulSoup
 
+from bs4 import BeautifulSoup
 from loguru import logger
+
 from job_market_intel.scrapers.emploi_ci.config import EmploiCiSettings
 from job_market_intel.scrapers.emploi_ci.exceptions import EmploiCiFetchError
 from job_market_intel.scrapers.emploi_ci.models import RawEmploiCiJob

@@ -54,8 +54,7 @@ class LexpressMuClient:
             )
         except TransientHTTPError as exc:
             raise LexpressMuFetchError(
-                f"L'Express Petites Annonces unreachable after "
-                f"{self._settings.max_retry_attempts} attempts: {exc}"
+                f"L'Express Petites Annonces unreachable after {self._settings.max_retry_attempts} attempts: {exc}"
             ) from exc
         except PermanentHTTPError as exc:
             raise LexpressMuFetchError(f"L'Express Petites Annonces refused {url}: {exc}") from exc
@@ -145,8 +144,7 @@ class LexpressMuClient:
 
         if not records and not failures:
             raise LexpressMuResponseError(
-                "discovery succeeded but every ad was dropped before "
-                "fetching -- raised rather than returned empty."
+                "discovery succeeded but every ad was dropped before fetching -- raised rather than returned empty."
             )
         logger.info("lexpress_mu: {} record(s), {} failure(s)", len(records), len(failures))
         return records, failures

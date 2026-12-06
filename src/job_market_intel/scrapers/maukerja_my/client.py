@@ -118,9 +118,7 @@ class MaukerjaMyClient:
         try:
             root = ET.fromstring(xml)
         except ET.ParseError as exc:
-            raise MaukerjaMyResponseError(
-                f"MauKerja sitemap is not well-formed XML: {exc}"
-            ) from exc
+            raise MaukerjaMyResponseError(f"MauKerja sitemap is not well-formed XML: {exc}") from exc
         return root.tag.split("}")[-1]
 
     @staticmethod
@@ -135,14 +133,11 @@ class MaukerjaMyClient:
         try:
             root = ET.fromstring(xml)
         except ET.ParseError as exc:
-            raise MaukerjaMyResponseError(
-                f"MauKerja sitemap is not well-formed XML: {exc}"
-            ) from exc
+            raise MaukerjaMyResponseError(f"MauKerja sitemap is not well-formed XML: {exc}") from exc
         root_tag = root.tag.split("}")[-1]
         if root_tag != "urlset":
             raise MaukerjaMyResponseError(
-                f"MauKerja job sitemap root is <{root_tag}>, not <urlset>; "
-                "the advertised format changed."
+                f"MauKerja job sitemap root is <{root_tag}>, not <urlset>; the advertised format changed."
             )
         out: list[tuple[str, str, str | None]] = []
         for node in root.findall(f"{_SITEMAP_NS}url"):
@@ -164,14 +159,10 @@ class MaukerjaMyClient:
         try:
             root = ET.fromstring(xml)
         except ET.ParseError as exc:
-            raise MaukerjaMyResponseError(
-                f"MauKerja sitemap is not well-formed XML: {exc}"
-            ) from exc
+            raise MaukerjaMyResponseError(f"MauKerja sitemap is not well-formed XML: {exc}") from exc
         root_tag = root.tag.split("}")[-1]
         if root_tag != "sitemapindex":
-            raise MaukerjaMyResponseError(
-                f"MauKerja sitemap root is <{root_tag}>, not <sitemapindex>"
-            )
+            raise MaukerjaMyResponseError(f"MauKerja sitemap root is <{root_tag}>, not <sitemapindex>")
         children: list[str] = []
         for node in root.findall(f"{_SITEMAP_NS}sitemap"):
             loc = (node.findtext(f"{_SITEMAP_NS}loc") or "").strip()
@@ -213,9 +204,7 @@ class MaukerjaMyClient:
             if job_id in seen:
                 continue
             seen.add(job_id)
-            entries.append(
-                SitemapEntry(job_id=job_id, url=loc, lastmod=lastmod, position=len(entries))
-            )
+            entries.append(SitemapEntry(job_id=job_id, url=loc, lastmod=lastmod, position=len(entries)))
         return entries
 
     def rotation_offset(self, window_size: int, tail_size: int) -> int:
@@ -252,9 +241,7 @@ class MaukerjaMyClient:
         response = self._get(url, timeout=self._settings.request_timeout_seconds)
         return response.text
 
-    def fetch_raw_jobs(
-        self, max_jobs: int | None = None
-    ) -> tuple[list[RawMaukerjaMyJob], dict[str, str], int]:
+    def fetch_raw_jobs(self, max_jobs: int | None = None) -> tuple[list[RawMaukerjaMyJob], dict[str, str], int]:
         """Read the sitemap and fetch the selected ad pages.
 
         Returns ``(raw_jobs, failures, sitemap_entries)``. ``failures`` maps a
@@ -309,8 +296,7 @@ class MaukerjaMyClient:
 
         if not records and not failures:
             raise MaukerjaMyResponseError(
-                "MauKerja discovery succeeded but no ad page was fetched -- "
-                "raised rather than returned empty."
+                "MauKerja discovery succeeded but no ad page was fetched -- raised rather than returned empty."
             )
         logger.info(
             "MauKerja: {} sitemap entr(ies), {} selected, {} fetched, {} failure(s)",

@@ -74,10 +74,10 @@ MODEL_NEW = "facebook/nllb-200-distilled-1.3B"
 #: script also recognises an already-partially-patched notebook.
 _WORKER_MARKERS = ('MODEL = "facebook/nllb-200-distilled-', "def translate_shard(")
 
-OLD_CHUNK_FN = '''def chunk_text(text):
+OLD_CHUNK_FN = """def chunk_text(text):
     text = clean_text(text)
     return [text[i:i + CHUNK] for i in range(0, len(text), CHUNK)] or [""]
-'''
+"""
 
 NEW_CHUNK_BLOCK = '''def _n_tokens(tok, text):
     return len(tok(text)["input_ids"])
@@ -302,9 +302,7 @@ def patch_notebook(nb_path: pathlib.Path, stage: str) -> tuple[str, str]:
     segment = ast.get_source_segment(code, node)
     if segment is None:
         raise SystemExit("could not recover the source text of the worker literal")
-    new_code = _replace_once(
-        code, segment, json.dumps(new_worker), "worker literal"
-    )
+    new_code = _replace_once(code, segment, json.dumps(new_worker), "worker literal")
     # The whole cell must still parse before anything is written.
     compile(new_code, "notebook_cell", "exec")
 

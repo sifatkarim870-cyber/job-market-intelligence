@@ -248,9 +248,7 @@ class JobSearchAzParser:
                 "page fetch failed. Discovery hints alone are not stored because "
                 "a posting with no description is not worth a row."
             )
-        return parse_detail(
-            job_id, html, url=url, listing_page=listing_page, hints=hints, today=today
-        )
+        return parse_detail(job_id, html, url=url, listing_page=listing_page, hints=hints, today=today)
 
     def parse_many(self, records: list[dict]) -> tuple[list[RawJobSearchAzJob], list[str]]:
         parsed: list[RawJobSearchAzJob] = []

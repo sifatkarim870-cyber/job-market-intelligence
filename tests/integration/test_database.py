@@ -171,9 +171,7 @@ class TestEngine:
         monkeypatch.setattr(engine_module, "_engine", None)
 
         with pytest.raises(ConfigurationError):
-            engine_module.get_engine(
-                config=DatabaseConfig(url="postgresql://localhost/db", pool_size=-1)
-            )
+            engine_module.get_engine(config=DatabaseConfig(url="postgresql://localhost/db", pool_size=-1))
 
 
 # ---------------------------------------------------------------------------

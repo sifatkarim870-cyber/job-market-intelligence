@@ -268,8 +268,7 @@ def make_raw_glints_job() -> Callable[..., RawGlintsJob]:
                 'yang bergerak di bidang kecantikan."}], "entityMap": {}}'
             ),
             "original_url": (
-                "https://glints.com/id/opportunities/jobs/penjaga-rumah/"
-                "94d7e90f-f53b-4718-8601-ff4e7d623725"
+                "https://glints.com/id/opportunities/jobs/penjaga-rumah/94d7e90f-f53b-4718-8601-ff4e7d623725"
             ),
             "posting_date": datetime(2026, 10, 6, 21, 19, 26, tzinfo=UTC),
             "closing_date": datetime(2026, 11, 6, tzinfo=UTC),
@@ -374,8 +373,7 @@ def make_raw_jobvision_job() -> Callable[..., RawJobvisionJob]:
             "job_title": "کارمند اداری - خانم",
             "company_name": "مجموعه چاپ سجادی",
             "company_logo_url": (
-                "https://fileapi.jobvision.ir/api/v1.0/files/getimage"
-                "?fileid=26838168&width=80&height=80"
+                "https://fileapi.jobvision.ir/api/v1.0/files/getimage?fileid=26838168&width=80&height=80"
             ),
             "description_html": (
                 '<div dir="rtl"><ul><li>مسئولیت امور اداری و پشتیبانی '
@@ -447,9 +445,7 @@ def make_raw_irantalent_job() -> Callable[..., RawIrantalentJob]:
             "job_title": "Customer Success Specialist",
             "language": "en",
             "company_name": "ایویز",  # employer.name (display), Persian-first
-            "company_logo_url": (
-                "https://minio1.sc.irtalent.cloud/brand-data/brand_data_2972Es2_63578d735ef59.png"
-            ),
+            "company_logo_url": ("https://minio1.sc.irtalent.cloud/brand-data/brand_data_2972Es2_63578d735ef59.png"),
             "description_html": (
                 "Role Overview:<br><br>We are looking for a Customer Success "
                 "Specialist to own onboarding, adoption and renewals for our "
@@ -465,9 +461,7 @@ def make_raw_irantalent_job() -> Callable[..., RawIrantalentJob]:
             "location_text": "تهران",
             "category_raws": ["Customer Success & Support Operations"],
             "industry_raws": ["IT, Software and Internet Services"],
-            "original_url": (
-                "https://www.irantalent.com/en/job/customer-success-specialist/184579"
-            ),
+            "original_url": ("https://www.irantalent.com/en/job/customer-success-specialist/184579"),
             "raw_payload": {
                 "id": 184579,
                 "slug": "customer-success-specialist",

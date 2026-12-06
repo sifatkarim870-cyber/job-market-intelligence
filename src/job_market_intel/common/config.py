@@ -95,8 +95,7 @@ class Settings(BaseSettings):
         normalized = value.upper()
         if normalized not in VALID_LOG_LEVELS:
             raise ValueError(
-                f"log_level={value!r} is not a valid log level. "
-                f"Choose one of: {sorted(VALID_LOG_LEVELS)}."
+                f"log_level={value!r} is not a valid log level. Choose one of: {sorted(VALID_LOG_LEVELS)}."
             )
         return normalized
 

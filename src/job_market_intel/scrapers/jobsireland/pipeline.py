@@ -27,9 +27,7 @@ class JobsIrelandPipelineRunResult(BaseModel):
     parsed_count: int = Field(..., description="Records parsed into typed models.")
     validation_passed: bool = Field(..., description="Whether batch validation passed.")
     cleaned_count: int = Field(..., description="Records cleaned and normalized.")
-    with_city_target: int = Field(
-        default=0, description="Postings whose address reduced to town + county."
-    )
+    with_city_target: int = Field(default=0, description="Postings whose address reduced to town + county.")
     with_reference: int = Field(default=0, description="Postings carrying a job reference.")
     inserted_count: int = Field(default=0, description="New jobs inserted.")
     updated_count: int = Field(default=0, description="Existing jobs updated.")
@@ -117,9 +115,7 @@ class JobsIrelandPipeline:
                         result.unchanged_count += 1
                 except Exception as exc:  # noqa: BLE001
                     result.failed_count += 1
-                    logger.warning(
-                        "failed to persist jobsireland.ie job {}: {}", job.source_job_id, exc
-                    )
+                    logger.warning("failed to persist jobsireland.ie job {}: {}", job.source_job_id, exc)
             session.commit()
         logger.info(
             "jobsireland.ie run complete: {} inserted, {} updated, {} unchanged, {} failed",

@@ -572,9 +572,7 @@ _BY_COUNTRY: dict[str, list[str]] = {
 
 
 def seed_regions(conn: Connection) -> SeedResult:
-    country_ids = get_id_map(
-        conn, schema="ref", table_name="countries", key_col="iso_code_2", id_col="country_id"
-    )
+    country_ids = get_id_map(conn, schema="ref", table_name="countries", key_col="iso_code_2", id_col="country_id")
     rows = []
     for iso2, names in _BY_COUNTRY.items():
         country_id = country_ids[iso2]

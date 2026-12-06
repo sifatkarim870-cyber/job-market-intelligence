@@ -71,9 +71,7 @@ class TestOptionalTextNormalization:
 
 class TestBenefits:
     def test_benefits_cleaned_and_empty_entries_dropped(self) -> None:
-        job = RawIndeedJob.model_validate(
-            _minimal(benefits=["  Health insurance ", "", "401(k)", "N/A"])
-        )
+        job = RawIndeedJob.model_validate(_minimal(benefits=["  Health insurance ", "", "401(k)", "N/A"]))
         assert job.benefits == ["Health insurance", "401(k)"]
 
 

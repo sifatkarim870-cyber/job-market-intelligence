@@ -84,9 +84,7 @@ def _standard_sections() -> str:
 
 class TestCoreFields:
     def test_identity_and_core_fields(self) -> None:
-        job = RawJobinjaJob.from_page_html(
-            _page(sections_html=_standard_sections()), original_url=_CANONICAL_URL
-        )
+        job = RawJobinjaJob.from_page_html(_page(sections_html=_standard_sections()), original_url=_CANONICAL_URL)
         assert job.source_job_id == "1118910"
         assert job.job_title == "کارشناس فروش بین المللی"
         assert job.company_name == "توسعه نرم افزار مارون | Maron System"
@@ -100,9 +98,7 @@ class TestCoreFields:
         assert job.posting_date == datetime(2026, 10, 6, tzinfo=UTC)
 
     def test_invalid_posting_date_is_none_not_a_crash(self) -> None:
-        job = RawJobinjaJob.from_page_html(
-            _page(_job_posting(datePosted="not-a-date")), original_url=_CANONICAL_URL
-        )
+        job = RawJobinjaJob.from_page_html(_page(_job_posting(datePosted="not-a-date")), original_url=_CANONICAL_URL)
         assert job.posting_date is None
 
     def test_missing_valid_through_is_none(self) -> None:
@@ -110,15 +106,11 @@ class TestCoreFields:
         assert job.closing_date is None
 
     def test_telecommute_absent_means_onsite(self) -> None:
-        job = RawJobinjaJob.from_page_html(
-            _page(_job_posting(jobLocationType=None)), original_url=_CANONICAL_URL
-        )
+        job = RawJobinjaJob.from_page_html(_page(_job_posting(jobLocationType=None)), original_url=_CANONICAL_URL)
         assert job.is_telecommute is False
 
     def test_identifier_as_plain_text_is_accepted(self) -> None:
-        job = RawJobinjaJob.from_page_html(
-            _page(_job_posting(identifier="1118910")), original_url=_CANONICAL_URL
-        )
+        job = RawJobinjaJob.from_page_html(_page(_job_posting(identifier="1118910")), original_url=_CANONICAL_URL)
         assert job.source_job_id == "1118910"
 
     def test_logo_imageobject_dict_is_unwrapped(self) -> None:
@@ -190,9 +182,7 @@ class TestSalaryShape:
         assert job.base_salary_value == 0
 
     def test_missing_base_salary_entirely_is_none(self) -> None:
-        job = RawJobinjaJob.from_page_html(
-            _page(_job_posting(baseSalary=None)), original_url=_CANONICAL_URL
-        )
+        job = RawJobinjaJob.from_page_html(_page(_job_posting(baseSalary=None)), original_url=_CANONICAL_URL)
         assert job.base_salary_value is None
         assert job.salary_currency is None
         assert job.salary_unit is None
@@ -200,9 +190,7 @@ class TestSalaryShape:
 
 class TestSections:
     def test_standard_sections_map_to_typed_fields(self) -> None:
-        job = RawJobinjaJob.from_page_html(
-            _page(sections_html=_standard_sections()), original_url=_CANONICAL_URL
-        )
+        job = RawJobinjaJob.from_page_html(_page(sections_html=_standard_sections()), original_url=_CANONICAL_URL)
         assert job.location_spans == ["تهران ، تهران"]
         assert job.salary_text_spans == ["از ۴۵,۰۰۰,۰۰۰ تومان"]
         assert job.skills_spans == ["فروش بین المللی", "فروش B2B"]
@@ -213,9 +201,7 @@ class TestSections:
             '<span class="black">از ۴۵,۰۰۰,۰۰۰ تومان</span>',
             '<span class="black">توافقی</span>',
         )
-        job = RawJobinjaJob.from_page_html(
-            _page(sections_html=sections), original_url=_CANONICAL_URL
-        )
+        job = RawJobinjaJob.from_page_html(_page(sections_html=sections), original_url=_CANONICAL_URL)
         assert job.salary_text_spans == ["توافقی"]
         # The JSON-LD number still rides along — the cleaner decides
         # that the visible توافقی withholds it.
@@ -257,9 +243,7 @@ class TestSections:
         assert all(len(heading) < 60 for heading in job.raw_payload["sections"])
 
     def test_sections_keep_every_heading_for_audit(self) -> None:
-        job = RawJobinjaJob.from_page_html(
-            _page(sections_html=_standard_sections()), original_url=_CANONICAL_URL
-        )
+        job = RawJobinjaJob.from_page_html(_page(sections_html=_standard_sections()), original_url=_CANONICAL_URL)
         headings = job.raw_payload["sections"]
         assert "دسته\u200cبندی شغلی" in headings
         assert "موقعیت مکانی" in headings
@@ -271,16 +255,13 @@ class TestShapeDrift:
         # The parser converts this into a skip; the model must fail loudly.
         with pytest.raises(ValueError, match="JobPosting"):
             RawJobinjaJob.from_page_html(
-                '<html><script type="application/ld+json">'
-                '{"@type": "Organization", "name": "x"}</script></html>',
+                '<html><script type="application/ld+json">{"@type": "Organization", "name": "x"}</script></html>',
                 original_url=_CANONICAL_URL,
             )
 
     def test_page_without_ldjson_raises_value_error(self) -> None:
         with pytest.raises(ValueError, match="JobPosting"):
-            RawJobinjaJob.from_page_html(
-                "<html><body>hi</body></html>", original_url=_CANONICAL_URL
-            )
+            RawJobinjaJob.from_page_html("<html><body>hi</body></html>", original_url=_CANONICAL_URL)
 
     def test_broken_ldjson_block_falls_through_to_next(self) -> None:
         html = (
@@ -303,9 +284,7 @@ class TestRequiredIdentity:
     )
     def test_missing_identity_field_is_a_validation_error(self, overrides: dict) -> None:
         with pytest.raises(ValidationError):
-            RawJobinjaJob.from_page_html(
-                _page(_job_posting(**overrides)), original_url=_CANONICAL_URL
-            )
+            RawJobinjaJob.from_page_html(_page(_job_posting(**overrides)), original_url=_CANONICAL_URL)
 
     def test_missing_original_url_is_a_validation_error(self) -> None:
         with pytest.raises(ValidationError):
@@ -313,6 +292,4 @@ class TestRequiredIdentity:
 
     def test_missing_company_becomes_a_validation_error(self) -> None:
         with pytest.raises(ValidationError):
-            RawJobinjaJob.from_page_html(
-                _page(_job_posting(hiringOrganization=None)), original_url=_CANONICAL_URL
-            )
+            RawJobinjaJob.from_page_html(_page(_job_posting(hiringOrganization=None)), original_url=_CANONICAL_URL)

@@ -109,9 +109,7 @@ def upsert_many(
     return result
 
 
-def get_id_map(
-    conn: Connection, *, schema: str, table_name: str, key_col: str, id_col: str
-) -> dict[Any, Any]:
+def get_id_map(conn: Connection, *, schema: str, table_name: str, key_col: str, id_col: str) -> dict[Any, Any]:
     """
     Convenience helper: fetch {natural_key: surrogate_id} for a just-seeded
     table, used by downstream modules that need to resolve FKs (e.g.

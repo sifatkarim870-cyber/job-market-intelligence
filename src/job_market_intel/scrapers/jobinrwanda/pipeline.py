@@ -133,9 +133,7 @@ class JobInRwandaPipeline:
                         result.unchanged_count += 1
                 except Exception as exc:  # noqa: BLE001 - one row must not stop the batch
                     result.failed_count += 1
-                    logger.warning(
-                        "failed to persist Job in Rwanda job {}: {}", job.source_job_id, exc
-                    )
+                    logger.warning("failed to persist Job in Rwanda job {}: {}", job.source_job_id, exc)
             session.commit()
 
         logger.info(

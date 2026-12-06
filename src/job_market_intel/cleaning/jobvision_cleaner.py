@@ -153,8 +153,7 @@ class JobvisionCleaner:
         # swap rather than drop — same rule Glints' cleaner applies.
         if salary_min is not None and salary_max is not None and salary_min > salary_max:
             logger.warning(
-                "Jobvision job {}: reversed salary range (min={}, max={}); "
-                "swapping to satisfy ck_job_salaries_range.",
+                "Jobvision job {}: reversed salary range (min={}, max={}); swapping to satisfy ck_job_salaries_range.",
                 raw_job.source_job_id,
                 salary_min,
                 salary_max,

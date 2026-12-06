@@ -36,9 +36,7 @@ import subprocess
 import sys
 import time
 
-TOKEN_FILE = pathlib.Path(
-    r"D:\Research_Project\JobMarketAnalysisPlatform\DataBase\Hugging_Face_token.txt"
-)
+TOKEN_FILE = pathlib.Path(r"D:\Research_Project\JobMarketAnalysisPlatform\DataBase\Hugging_Face_token.txt")
 
 STEPS = """\
 Kaggle secrets cannot be read or written through the API -- only the UI can

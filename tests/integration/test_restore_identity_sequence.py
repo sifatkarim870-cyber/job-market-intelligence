@@ -54,8 +54,7 @@ def _temp_schema(conn: Connection, table: str) -> str:
     """The session's real temp schema (pg_temp_N), not the pg_temp alias."""
     return conn.execute(
         text(
-            "SELECT table_schema FROM information_schema.tables "
-            "WHERE table_name = :t AND table_schema LIKE 'pg_temp%'"
+            "SELECT table_schema FROM information_schema.tables WHERE table_name = :t AND table_schema LIKE 'pg_temp%'"
         ),
         {"t": table},
     ).scalar_one()
@@ -108,9 +107,7 @@ def _load_ids(conn: Connection, table: str, ids: list[int]) -> None:
 
 
 class TestIdentitySequenceResync:
-    def test_explicit_insert_alone_leaves_the_sequence_behind(
-        self, conn: Connection, cities
-    ) -> None:
+    def test_explicit_insert_alone_leaves_the_sequence_behind(self, conn: Connection, cities) -> None:
         """The bug, stated as a fact Postgres itself confirms.
 
         Without this, the tests below could be passing for some other reason.
@@ -133,9 +130,7 @@ class TestIdentitySequenceResync:
         # every later command on it would be rejected.
         with pytest.raises(Exception, match="duplicate key"):
             with conn.begin_nested():
-                conn.execute(
-                    text(f"INSERT INTO {table} (country_id, city_name) VALUES (1, 'Pretoria')")
-                )
+                conn.execute(text(f"INSERT INTO {table} (country_id, city_name) VALUES (1, 'Pretoria')"))
 
     def test_resync_advances_the_sequence_to_max(self, conn: Connection, cities) -> None:
         table, schema, resync = cities
@@ -144,9 +139,7 @@ class TestIdentitySequenceResync:
         assert resync(conn, [(schema, table)]) == [f"{schema}.cities.city_id unused->42"]
         assert _last_value(conn, schema, table, "city_id") == 42
 
-    def test_after_resync_the_next_generated_row_does_not_collide(
-        self, conn: Connection, cities
-    ) -> None:
+    def test_after_resync_the_next_generated_row_does_not_collide(self, conn: Connection, cities) -> None:
         """The CI failure, fixed. This is the test that matters."""
         table, schema, resync = cities
         _load_ids(conn, table, [1, 41, 42])
@@ -155,9 +148,13 @@ class TestIdentitySequenceResync:
         conn.execute(text(f"INSERT INTO {table} (country_id, city_name) VALUES (1, 'Pretoria')"))
         conn.execute(text(f"INSERT INTO {table} (country_id, city_name) VALUES (1, 'Durban')"))
 
-        assert [
-            r[0] for r in conn.execute(text(f"SELECT city_id FROM {table} ORDER BY city_id"))
-        ] == [1, 41, 42, 43, 44]
+        assert [r[0] for r in conn.execute(text(f"SELECT city_id FROM {table} ORDER BY city_id"))] == [
+            1,
+            41,
+            42,
+            43,
+            44,
+        ]
 
     def test_resync_is_idempotent(self, conn: Connection, cities) -> None:
         """The restore may run more than once; a second call must be a no-op."""

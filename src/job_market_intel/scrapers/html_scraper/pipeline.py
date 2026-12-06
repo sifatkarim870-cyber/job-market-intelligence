@@ -65,9 +65,7 @@ class HtmlScraperPipeline:
                 pay_period=self._site_config.pay_period,
             )
 
-    def run(
-        self, *, store_db: bool = True, max_jobs: int | None = None
-    ) -> HtmlScraperPipelineRunResult:
+    def run(self, *, store_db: bool = True, max_jobs: int | None = None) -> HtmlScraperPipelineRunResult:
         from job_market_intel.db.job_repository import JobRepository
 
         logger.info(
@@ -153,9 +151,7 @@ class HtmlScraperPipeline:
                         result.unchanged_count += 1
                 except Exception as exc:  # noqa: BLE001
                     result.failed_count += 1
-                    logger.warning(
-                        "failed to persist {} job {}: {}", self._source_code, job.source_job_id, exc
-                    )
+                    logger.warning("failed to persist {} job {}: {}", self._source_code, job.source_job_id, exc)
             session.commit()
         logger.info(
             "{} run complete: {} inserted, {} updated, {} unchanged, {} failed",

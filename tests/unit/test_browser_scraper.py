@@ -63,9 +63,7 @@ def test_listing_url_without_pagination_stays_put() -> None:
 
 def test_listing_url_zero_based_pagination_starts_at_one_for_page_two() -> None:
     """A ``{zero_page}`` pager is shifted down: page 2 is the board's page 1."""
-    client = _StubClient(
-        _config(listing_path="/search/jobs", listing_pagination="?q=&start={zero_page}")
-    )
+    client = _StubClient(_config(listing_path="/search/jobs", listing_pagination="?q=&start={zero_page}"))
     assert client.listing_url(1) == "https://example.com/search/jobs"
     assert client.listing_url(2) == "https://example.com/search/jobs?q=&start=1"
     assert client.listing_url(4) == "https://example.com/search/jobs?q=&start=3"
@@ -170,9 +168,7 @@ def test_an_origin_error_page_is_a_fetch_failure_not_a_challenge() -> None:
 def test_a_long_error_page_is_still_rejected() -> None:
     """Size is not the signal: a padded 504 page passes the rendered check."""
     client = _StubClient(_config(error_markers="gateway time-out"))
-    long_page = CLOUDFLARE_504_PAGE.replace(
-        "</body>", "<p>" + ("Retry later. " * 400) + "</p></body>"
-    )
+    long_page = CLOUDFLARE_504_PAGE.replace("</body>", "<p>" + ("Retry later. " * 400) + "</p></body>")
     assert _looks_rendered(long_page) is True
     try:
         client._check_error_page(long_page, "https://example.com/jobs/1")
@@ -426,9 +422,7 @@ def test_extra_listing_paths_are_walked_in_order_and_deduped(monkeypatch) -> Non
         return pages.get(url, "")
 
     monkeypatch.setattr(client, "_render", fake_render)
-    monkeypatch.setattr(
-        "job_market_intel.scrapers.browser_scraper.client.time.sleep", lambda *_: None
-    )
+    monkeypatch.setattr("job_market_intel.scrapers.browser_scraper.client.time.sleep", lambda *_: None)
 
     result = client.discover_detail_paths()
     assert [job["url"] for job in result] == [
@@ -458,12 +452,8 @@ def test_listing_paths_respect_the_run_budget(monkeypatch) -> None:
         "https://example.com/find-jobs/a": '<a href="/jobs/3">three</a>',
     }
 
-    monkeypatch.setattr(
-        client, "_render", lambda url, ready, wait: pages.get(url, "")
-    )
-    monkeypatch.setattr(
-        "job_market_intel.scrapers.browser_scraper.client.time.sleep", lambda *_: None
-    )
+    monkeypatch.setattr(client, "_render", lambda url, ready, wait: pages.get(url, ""))
+    monkeypatch.setattr("job_market_intel.scrapers.browser_scraper.client.time.sleep", lambda *_: None)
 
     result = client.discover_detail_paths()
     assert len(result) == 2

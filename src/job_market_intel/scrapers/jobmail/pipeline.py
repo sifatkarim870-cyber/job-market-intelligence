@@ -26,9 +26,7 @@ class JobMailPipelineRunResult(BaseModel):
     validation_passed: bool = Field(..., description="Whether batch validation passed.")
     cleaned_count: int = Field(..., description="Records cleaned and normalized.")
     with_salary: int = Field(default=0, description="Postings carrying a pay figure.")
-    salary_undisclosed: int = Field(
-        default=0, description="Postings publishing a salary but not a figure."
-    )
+    salary_undisclosed: int = Field(default=0, description="Postings publishing a salary but not a figure.")
     with_city: int = Field(default=0, description="Postings whose location names a city.")
     with_province: int = Field(default=0, description="Postings whose location names a province.")
     inserted_count: int = Field(default=0, description="New jobs inserted.")
@@ -83,9 +81,7 @@ class JobMailPipeline:
             parsed_count=len(parsed),
             validation_passed=report.passed,
             cleaned_count=len(cleaned),
-            with_salary=sum(
-                1 for j in parsed if j.salary_min is not None or j.salary_max is not None
-            ),
+            with_salary=sum(1 for j in parsed if j.salary_min is not None or j.salary_max is not None),
             salary_undisclosed=sum(1 for j in parsed if j.salary_undisclosed),
             with_city=sum(1 for j in parsed if j.locality and j.locality != j.region),
             with_province=sum(1 for j in parsed if j.region),

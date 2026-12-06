@@ -44,8 +44,7 @@ def run_remoteok_pipeline_job() -> None:
         return
 
     logger.info(
-        "Scheduled RemoteOK pipeline run complete: {} inserted, {} updated, "
-        "{} unchanged, {} failed (session_id={}).",
+        "Scheduled RemoteOK pipeline run complete: {} inserted, {} updated, {} unchanged, {} failed (session_id={}).",
         result.inserted_count,
         result.updated_count,
         result.unchanged_count,
@@ -117,8 +116,7 @@ def run_indeed_pipeline_job() -> None:
     blocked = next((r for r in results if r.blocked_reason is not None), None)
 
     logger.info(
-        "Scheduled Indeed pipeline run complete: {} item(s) worked, "
-        "{} inserted, {} updated, {} unchanged, {} failed.",
+        "Scheduled Indeed pipeline run complete: {} item(s) worked, {} inserted, {} updated, {} unchanged, {} failed.",
         len(results),
         total_inserted,
         total_updated,

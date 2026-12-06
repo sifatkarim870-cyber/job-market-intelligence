@@ -768,9 +768,7 @@ _CITIES: list[tuple[str, str, str | None, float | None, float | None, str | None
 
 
 def seed_cities(conn: Connection) -> SeedResult:
-    country_ids = get_id_map(
-        conn, schema="ref", table_name="countries", key_col="iso_code_2", id_col="country_id"
-    )
+    country_ids = get_id_map(conn, schema="ref", table_name="countries", key_col="iso_code_2", id_col="country_id")
     region_rows = conn.execute(
         __import__("sqlalchemy").text("SELECT country_id, region_name, region_id FROM ref.regions")
     ).all()

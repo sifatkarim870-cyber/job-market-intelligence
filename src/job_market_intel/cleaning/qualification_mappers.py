@@ -5,7 +5,7 @@ Maps raw scraped strings or extracted text fragments into canonical foreign key 
 - ref.experience_levels.code ('entry', 'junior', 'mid', 'senior', 'lead', 'principal', 'executive')
 - ref.remote_work_types.code ('on_site', 'hybrid', 'remote_city', 'remote_country', 'remote_region', 'remote_global')
 - ref.job_categories.code (108 categories matching ref.job_categories)
-"""
+"""  # noqa: E501
 
 from __future__ import annotations
 
@@ -26,28 +26,28 @@ _EDU_PATTERNS: list[tuple[str, re.Pattern[str]]] = [
     (
         "master",
         re.compile(
-            r"\b(master'?s?|magister|msc|m\.s\.|mba|maestr[ií]a|bac\s*\+\s*5|postgraduate|graduate degree|کارشناسی[\s\u200c]*ارشد|فوق[\s\u200c]*لیسانس|\bs2\b)\b",
+            r"\b(master'?s?|magister|msc|m\.s\.|mba|maestr[ií]a|bac\s*\+\s*5|postgraduate|graduate degree|کارشناسی[\s\u200c]*ارشد|فوق[\s\u200c]*لیسانس|\bs2\b)\b",  # noqa: E501
             re.IGNORECASE,
         ),
     ),
     (
         "bachelor",
         re.compile(
-            r"\b(bachelor'?s?|licence|licenciatura|bac\s*\+\s*[34]|bsc|b\.s\.|b\.a\.|grado universitario|undergraduate|degree in|college degree|university degree|کارشناسی|لیسانس|\bs1\b|sarjana)\b",
+            r"\b(bachelor'?s?|licence|licenciatura|bac\s*\+\s*[34]|bsc|b\.s\.|b\.a\.|grado universitario|undergraduate|degree in|college degree|university degree|کارشناسی|لیسانس|\bs1\b|sarjana)\b",  # noqa: E501
             re.IGNORECASE,
         ),
     ),
     (
         "high_school",
         re.compile(
-            r"\b(high\s*school|baccalaur[eé]at|\bbac\b|secundaria|bachiller|bachillerato|ged|secondary education|دیپلم|abitur|realschulabschluss|matura|\bsma\b|\bsmk\b)\b",
+            r"\b(high\s*school|baccalaur[eé]at|\bbac\b|secundaria|bachiller|bachillerato|ged|secondary education|دیپلم|abitur|realschulabschluss|matura|\bsma\b|\bsmk\b)\b",  # noqa: E501
             re.IGNORECASE,
         ),
     ),
     (
         "associate",
         re.compile(
-            r"\b(associate'?s?|dut|bts|t[eé]cnico superior|foundation degree|college diploma|کاردانی|فوق[\s\u200c]*دیپلم|ausbildung|fachhochschulreife|\bd3\b)\b",
+            r"\b(associate'?s?|dut|bts|t[eé]cnico superior|foundation degree|college diploma|کاردانی|فوق[\s\u200c]*دیپلم|ausbildung|fachhochschulreife|\bd3\b)\b",  # noqa: E501
             re.IGNORECASE,
         ),
     ),
@@ -83,7 +83,7 @@ def map_education_level(text: str | None) -> str | None:
 # ============================================================================
 
 _EXP_YEARS_REGEX = re.compile(
-    r"(?:(\d+)\s*(?:to|-)\s*)?(\d+)\+?\s*(?:years?|yrs?|ans|a[nñ]os?)\s*(?:of)?\s*(?:exp|experience|d'exp[eé]rience|de experiencia)",
+    r"(?:(\d+)\s*(?:to|-)\s*)?(\d+)\+?\s*(?:years?|yrs?|ans|a[nñ]os?)\s*(?:of)?\s*(?:exp|experience|d'exp[eé]rience|de experiencia)",  # noqa: E501
     re.IGNORECASE,
 )
 
@@ -91,7 +91,7 @@ _EXP_TITLE_PATTERNS: list[tuple[str, re.Pattern[str]]] = [
     (
         "executive",
         re.compile(
-            r"\b(c-level|chief executive|ceo|cto|cfo|coo|cmo|vice president|\bvp\b|president|geschäftsführer|vorstand|مدیر[\s\u200c]*عامل|مدیر[\s\u200c]*ارشد)\b",
+            r"\b(c-level|chief executive|ceo|cto|cfo|coo|cmo|vice president|\bvp\b|president|geschäftsführer|vorstand|مدیر[\s\u200c]*عامل|مدیر[\s\u200c]*ارشد)\b",  # noqa: E501
             re.IGNORECASE,
         ),
     ),
@@ -133,14 +133,14 @@ _EXP_TITLE_PATTERNS: list[tuple[str, re.Pattern[str]]] = [
     (
         "entry",
         re.compile(
-            r"\b(entry[-\s]?level|trainee|stagiaire|intern|internship|pr[aá]cticas|practicante|fresh graduate|apprentice|werkstudent|praktikant|کارآموز)\b",
+            r"\b(entry[-\s]?level|trainee|stagiaire|intern|internship|pr[aá]cticas|practicante|fresh graduate|apprentice|werkstudent|praktikant|کارآموز)\b",  # noqa: E501
             re.IGNORECASE,
         ),
     ),
 ]
 
 
-def map_experience_level(
+def map_experience_level(  # noqa: C901
     text: str | None,
     title: str | None = None,
     years: float | int | None = None,
@@ -348,6 +348,7 @@ def map_job_category(title: str | None, raw_category: str | None = None) -> str 
                 return code
     return None
 
+
 # ============================================================================
 # Visa & Relocation
 # ============================================================================
@@ -391,6 +392,7 @@ def map_relocation_support(text: str | None) -> bool | None:
     if _RELOC_NEG.search(text):
         return False
     return None
+
 
 # ============================================================================
 # Education Field of Study / Discipline
@@ -578,7 +580,7 @@ _DISCIPLINE_TAXONOMY: list[tuple[str, re.Pattern[str]]] = [
 ]
 
 _DISQUALIFIED_RAW_WORDS = re.compile(
-    r"\b(nuevo|alert|cookie|apply|click|terms|privacy|equal opportunity|job|position|employment|candidate|experience|years|work|customer|country|client|account|accounts|countries|breakthrough|reality|spoken|written|english|spanish|french)\b",
+    r"\b(nuevo|alert|cookie|apply|click|terms|privacy|equal opportunity|job|position|employment|candidate|experience|years|work|customer|country|client|account|accounts|countries|breakthrough|reality|spoken|written|english|spanish|french)\b",  # noqa: E501
     re.IGNORECASE,
 )
 
@@ -640,19 +642,19 @@ def extract_education_discipline_context(text: str | None) -> tuple[str | None, 
 
 _YEARS_UNIT = r"(?:years?|yrs?|a[nñ]os?|ans?|jahre?(?:n)?|سال|tahun)"
 _EXP_WORD = r"(?:experience|exp|d'exp[eé]rience|de\s+experiencia|berufserfahrung|erfahrung|سابقه|تجربه|pengalaman)"
-_MIN_PREFIX = r"(?:at\s+least|minimum|min\.?|more\s+than|>|\+|al\s+menos|m[ií]nimo|minimo|au\s+moins|mindestens|mind\.?|حداقل|minimal)"
+_MIN_PREFIX = r"(?:at\s+least|minimum|min\.?|more\s+than|>|\+|al\s+menos|m[ií]nimo|minimo|au\s+moins|mindestens|mind\.?|حداقل|minimal)"  # noqa: E501
 _RANGE_SEP = r"(?:-|to|a|al|à|bis|تا|sampai)"
 
 _YEARS_RANGE = re.compile(
-    rf'\b(\d{{1,2}})\s*{_RANGE_SEP}\s*(\d{{1,2}})\s*(?:\+)?\s*{_YEARS_UNIT}(?:\s+(?:of\s+)?(?:relevant\s+|direct\s+)?{_EXP_WORD})?\b',
+    rf"\b(\d{{1,2}})\s*{_RANGE_SEP}\s*(\d{{1,2}})\s*(?:\+)?\s*{_YEARS_UNIT}(?:\s+(?:of\s+)?(?:relevant\s+|direct\s+)?{_EXP_WORD})?\b",
     re.IGNORECASE,
 )
 _YEARS_MIN = re.compile(
-    rf'\b(?:{_MIN_PREFIX}\s*)?(\d{{1,2}})\s*(?:\+)?\s*{_YEARS_UNIT}\s+(?:of\s+)?(?:relevant\s+|direct\s+)?{_EXP_WORD}\b',
+    rf"\b(?:{_MIN_PREFIX}\s*)?(\d{{1,2}})\s*(?:\+)?\s*{_YEARS_UNIT}\s+(?:of\s+)?(?:relevant\s+|direct\s+)?{_EXP_WORD}\b",
     re.IGNORECASE,
 )
 _YEARS_PLUS = re.compile(
-    rf'\b(\d{{1,2}})\s*\+\s*{_YEARS_UNIT}(?:\s+(?:of\s+)?(?:relevant\s+|direct\s+)?{_EXP_WORD})?\b',
+    rf"\b(\d{{1,2}})\s*\+\s*{_YEARS_UNIT}(?:\s+(?:of\s+)?(?:relevant\s+|direct\s+)?{_EXP_WORD})?\b",
     re.IGNORECASE,
 )
 
@@ -713,9 +715,7 @@ _MANAGEMENT_TEXT = re.compile(
 )
 
 
-def extract_seniority_and_management(
-    title: str | None, text: str | None = None
-) -> tuple[str | None, bool | None]:
+def extract_seniority_and_management(title: str | None, text: str | None = None) -> tuple[str | None, bool | None]:
     """Extract seniority role type and is_managerial boolean flag."""
     if not title:
         return None, None
@@ -745,11 +745,41 @@ def extract_seniority_and_management(
 # ---------------------------------------------------------------------------
 
 _SCHEDULE_PATTERNS = [
-    ("night_shift", re.compile(r'\b(?:night\s*shift|third\s*shift|graveyard\s*shift|overnights?|turno\s+de\s+noche|nocturno|nachtschicht|travail\s+de\s+nuit|شیفت\s*شب)\b', re.IGNORECASE)),
-    ("weekend", re.compile(r'\b(?:weekend\s*shift|weekends?\s*only|weekend\s*work|fines\s+de\s+semana|wochenendarbeit|آخر\s*هفته)\b', re.IGNORECASE)),
-    ("rotational", re.compile(r'\b(?:rotational\s*shift|rotating\s*shift|shift\s*work|turno\s+rotativo|schichtarbeit|travail\s+posté|شیفت\s*چرخشی)\b', re.IGNORECASE)),
-    ("flexible", re.compile(r'\b(?:flexible\s*(?:working\s*)?(?:hours|schedule)|flexitime|flextime|horario\s+flexible|gleitzeit|horaires\s+flexibles|ساعت\s*کاری\s*منعطف|ساعات\s*کاری\s*منعطف)\b', re.IGNORECASE)),
-    ("standard_day", re.compile(r'\b(?:day\s*shift|standard\s*business\s*hours|9\s*(?:am)?\s*(?:-|to)\s*5\s*(?:pm)?|monday\s*(?:-|to)\s*friday|lunes\s+a\s+viernes|montag\s+bis\s+freitag|du\s+lundi\s+au\s+vendredi|شنبه\s+تا\s+چهارشنبه)\b', re.IGNORECASE)),
+    (
+        "night_shift",
+        re.compile(
+            r"\b(?:night\s*shift|third\s*shift|graveyard\s*shift|overnights?|turno\s+de\s+noche|nocturno|nachtschicht|travail\s+de\s+nuit|شیفت\s*شب)\b",
+            re.IGNORECASE,
+        ),
+    ),
+    (
+        "weekend",
+        re.compile(
+            r"\b(?:weekend\s*shift|weekends?\s*only|weekend\s*work|fines\s+de\s+semana|wochenendarbeit|آخر\s*هفته)\b",
+            re.IGNORECASE,
+        ),
+    ),
+    (
+        "rotational",
+        re.compile(
+            r"\b(?:rotational\s*shift|rotating\s*shift|shift\s*work|turno\s+rotativo|schichtarbeit|travail\s+posté|شیفت\s*چرخشی)\b",
+            re.IGNORECASE,
+        ),
+    ),
+    (
+        "flexible",
+        re.compile(
+            r"\b(?:flexible\s*(?:working\s*)?(?:hours|schedule)|flexitime|flextime|horario\s+flexible|gleitzeit|horaires\s+flexibles|ساعت\s*کاری\s*منعطف|ساعات\s*کاری\s*منعطف)\b",
+            re.IGNORECASE,
+        ),
+    ),
+    (
+        "standard_day",
+        re.compile(
+            r"\b(?:day\s*shift|standard\s*business\s*hours|9\s*(?:am)?\s*(?:-|to)\s*5\s*(?:pm)?|monday\s*(?:-|to)\s*friday|lunes\s+a\s+viernes|montag\s+bis\s+freitag|du\s+lundi\s+au\s+vendredi|شنبه\s+تا\s+چهارشنبه)\b",
+            re.IGNORECASE,
+        ),
+    ),
 ]
 
 
@@ -768,15 +798,69 @@ def extract_work_schedule(text: str | None) -> str | None:
 # ---------------------------------------------------------------------------
 
 _BENEFIT_TAXONOMY = [
-    ("health_insurance", re.compile(r"\b(?:(?:health|medical)\s+(?:insurance|coverage|care|plan|benefits?)|seguro\s+m[eé]dico|seguro\s+de\s+salud|seguro\s+privado|seguro\s+de\s+vida|krankenversicherung|mutuelle(?:\s+sant[eé])?|بیمه(?:\s+تامین\s+اجتماعی|\s+تکمیلی)?)\b", re.IGNORECASE)),
-    ("dental_vision", re.compile(r"\b(?:(?:dental|vision)\s+(?:insurance|coverage|plan|benefits?)|seguro\s+dental|zahnzusatzversicherung)\b", re.IGNORECASE)),
-    ("retirement_401k", re.compile(r"\b(?:401\(?k\)?|pension|retirement\s*(?:plan|fund|benefits?)|superannuation|plan\s+de\s+pensiones|fondo\s+de\s+jubilaci[oó]n|betriebliche\s+altersvorsorge)\b", re.IGNORECASE)),
-    ("paid_time_off", re.compile(r"\b(?:paid\s+time\s+off|pto|vacation\s+days|annual\s+leave|vacaciones\s+pagadas|d[ií]as\s+de\s+vacaciones|urlaubstage|cong[eé]s\s+pay[eé]s|مرخصی)\b", re.IGNORECASE)),
-    ("equity_stock_options", re.compile(r"\b(?:equity|stock\s+options|esop|rsu|company\s+shares|opciones\s+sobre\s+acciones|aktienoptionen)\b", re.IGNORECASE)),
-    ("parental_leave", re.compile(r"\b(?:(?:parental|maternity|paternity)\s+leave|baja\s+por\s+maternidad|elternzeit|cong[eé]\s+maternit[eé])\b", re.IGNORECASE)),
-    ("tuition_reimbursement", re.compile(r"\b(?:tuition\s+(?:reimbursement|assistance)|education\s+stipend|learning\s+budget|formaci[oó]n\s+continua|weiterbildung|آموزش|بودجه\s*آموزشی)\b", re.IGNORECASE)),
-    ("relocation_assistance", re.compile(r"\b(?:relocation\s+(?:assistance|package|support|allowance)|ayuda\s+de\s+relocalizaci[oó]n|umzugshilfe)\b", re.IGNORECASE)),
-    ("wellness_perks", re.compile(r"\b(?:gym\s+membership|wellness\s+stipend|mental\s+health\s+support|gimnasio|fitnessstudio|صبحانه|ناهار|سرویس\s+رفت\s+و\s+برگشت)\b", re.IGNORECASE)),
+    (
+        "health_insurance",
+        re.compile(
+            r"\b(?:(?:health|medical)\s+(?:insurance|coverage|care|plan|benefits?)|seguro\s+m[eé]dico|seguro\s+de\s+salud|seguro\s+privado|seguro\s+de\s+vida|krankenversicherung|mutuelle(?:\s+sant[eé])?|بیمه(?:\s+تامین\s+اجتماعی|\s+تکمیلی)?)\b",
+            re.IGNORECASE,
+        ),
+    ),
+    (
+        "dental_vision",
+        re.compile(
+            r"\b(?:(?:dental|vision)\s+(?:insurance|coverage|plan|benefits?)|seguro\s+dental|zahnzusatzversicherung)\b",
+            re.IGNORECASE,
+        ),
+    ),
+    (
+        "retirement_401k",
+        re.compile(
+            r"\b(?:401\(?k\)?|pension|retirement\s*(?:plan|fund|benefits?)|superannuation|plan\s+de\s+pensiones|fondo\s+de\s+jubilaci[oó]n|betriebliche\s+altersvorsorge)\b",
+            re.IGNORECASE,
+        ),
+    ),
+    (
+        "paid_time_off",
+        re.compile(
+            r"\b(?:paid\s+time\s+off|pto|vacation\s+days|annual\s+leave|vacaciones\s+pagadas|d[ií]as\s+de\s+vacaciones|urlaubstage|cong[eé]s\s+pay[eé]s|مرخصی)\b",
+            re.IGNORECASE,
+        ),
+    ),
+    (
+        "equity_stock_options",
+        re.compile(
+            r"\b(?:equity|stock\s+options|esop|rsu|company\s+shares|opciones\s+sobre\s+acciones|aktienoptionen)\b",
+            re.IGNORECASE,
+        ),
+    ),
+    (
+        "parental_leave",
+        re.compile(
+            r"\b(?:(?:parental|maternity|paternity)\s+leave|baja\s+por\s+maternidad|elternzeit|cong[eé]\s+maternit[eé])\b",
+            re.IGNORECASE,
+        ),
+    ),
+    (
+        "tuition_reimbursement",
+        re.compile(
+            r"\b(?:tuition\s+(?:reimbursement|assistance)|education\s+stipend|learning\s+budget|formaci[oó]n\s+continua|weiterbildung|آموزش|بودجه\s*آموزشی)\b",
+            re.IGNORECASE,
+        ),
+    ),
+    (
+        "relocation_assistance",
+        re.compile(
+            r"\b(?:relocation\s+(?:assistance|package|support|allowance)|ayuda\s+de\s+relocalizaci[oó]n|umzugshilfe)\b",
+            re.IGNORECASE,
+        ),
+    ),
+    (
+        "wellness_perks",
+        re.compile(
+            r"\b(?:gym\s+membership|wellness\s+stipend|mental\s+health\s+support|gimnasio|fitnessstudio|صبحانه|ناهار|سرویس\s+رفت\s+و\s+برگشت)\b",
+            re.IGNORECASE,
+        ),
+    ),
 ]
 
 
@@ -796,63 +880,63 @@ def extract_normalized_benefits(text: str | None) -> str | None:
 # ---------------------------------------------------------------------------
 
 _SKILL_TAXONOMY = [
-    ("python", re.compile(r'\bpython\b', re.IGNORECASE)),
-    ("sql", re.compile(r'\bsql\b', re.IGNORECASE)),
-    ("javascript", re.compile(r'\b(?:javascript|js)\b', re.IGNORECASE)),
-    ("typescript", re.compile(r'\b(?:typescript|ts)\b', re.IGNORECASE)),
-    ("java", re.compile(r'\bjava\b(?!\s*script)', re.IGNORECASE)),
-    ("c_cpp", re.compile(r'\b(?:c\+\+|cpp)\b', re.IGNORECASE)),
-    ("c_sharp", re.compile(r'\b(?:c#|csharp)\b', re.IGNORECASE)),
-    ("go_golang", re.compile(r'\b(?:golang|go\s+programming)\b', re.IGNORECASE)),
-    ("rust", re.compile(r'\brust\b(?!\s*(?:stain|iron))', re.IGNORECASE)),
-    ("ruby", re.compile(r'\bruby(?:\s+on\s+rails)?\b', re.IGNORECASE)),
-    ("php", re.compile(r'\bphp\b', re.IGNORECASE)),
-    ("swift", re.compile(r'\bswift\b(?!\s*code)', re.IGNORECASE)),
-    ("kotlin", re.compile(r'\bkotlin\b', re.IGNORECASE)),
-    ("r_lang", re.compile(r'\b(?:r\s+programming|r\s+language)\b', re.IGNORECASE)),
-    ("scala", re.compile(r'\bscala\b', re.IGNORECASE)),
-    ("react", re.compile(r'\breact(?:\.js|js)?\b', re.IGNORECASE)),
-    ("angular", re.compile(r'\bangular(?:\.js|js)?\b', re.IGNORECASE)),
-    ("vue", re.compile(r'\bvue(?:\.js|js)?\b', re.IGNORECASE)),
-    ("node_js", re.compile(r'\bnode(?:\.js|js)?\b', re.IGNORECASE)),
-    ("django", re.compile(r'\bdjango\b', re.IGNORECASE)),
-    ("fastapi", re.compile(r'\bfastapi\b', re.IGNORECASE)),
-    ("flask", re.compile(r'\bflask\b', re.IGNORECASE)),
-    ("spring_boot", re.compile(r'\bspring\s*boot\b', re.IGNORECASE)),
-    ("dotnet", re.compile(r'\b(?:\.net|dotnet)\b', re.IGNORECASE)),
-    ("aws", re.compile(r'\baws\b|\bamazon\s+web\s+services\b', re.IGNORECASE)),
-    ("azure", re.compile(r'\b(?:azure|microsoft\s+azure)\b', re.IGNORECASE)),
-    ("gcp", re.compile(r'\b(?:gcp|google\s+cloud)\b', re.IGNORECASE)),
-    ("docker", re.compile(r'\bdocker\b', re.IGNORECASE)),
-    ("kubernetes", re.compile(r'\b(?:kubernetes|k8s)\b', re.IGNORECASE)),
-    ("terraform", re.compile(r'\bterraform\b', re.IGNORECASE)),
-    ("linux", re.compile(r'\blinux\b', re.IGNORECASE)),
-    ("git", re.compile(r'\bgit\b|\bgithub\b|\bgitlab\b', re.IGNORECASE)),
-    ("ci_cd", re.compile(r'\bci[/-]?cd\b', re.IGNORECASE)),
-    ("postgresql", re.compile(r'\b(?:postgres|postgresql)\b', re.IGNORECASE)),
-    ("mysql", re.compile(r'\bmysql\b', re.IGNORECASE)),
-    ("mongodb", re.compile(r'\bmongodb\b', re.IGNORECASE)),
-    ("redis", re.compile(r'\bredis\b', re.IGNORECASE)),
-    ("elasticsearch", re.compile(r'\belasticsearch\b', re.IGNORECASE)),
-    ("snowflake", re.compile(r'\bsnowflake\b', re.IGNORECASE)),
-    ("bigquery", re.compile(r'\bbigquery\b', re.IGNORECASE)),
-    ("pandas", re.compile(r'\bpandas\b', re.IGNORECASE)),
-    ("numpy", re.compile(r'\bnumpy\b', re.IGNORECASE)),
-    ("pytorch", re.compile(r'\bpytorch\b', re.IGNORECASE)),
-    ("tensorflow", re.compile(r'\btensorflow\b', re.IGNORECASE)),
-    ("scikit_learn", re.compile(r'\bscikit[-_]?learn\b', re.IGNORECASE)),
-    ("spark", re.compile(r'\b(?:apache\s+spark|pyspark|spark)\b', re.IGNORECASE)),
-    ("tableau", re.compile(r'\btableau\b', re.IGNORECASE)),
-    ("power_bi", re.compile(r'\bpower\s*bi\b', re.IGNORECASE)),
-    ("excel", re.compile(r'\b(?:microsoft\s+excel|advanced\s+excel)\b', re.IGNORECASE)),
-    ("machine_learning", re.compile(r'\bmachine\s+learning\b|\bml\b', re.IGNORECASE)),
-    ("deep_learning", re.compile(r'\bdeep\s+learning\b', re.IGNORECASE)),
-    ("nlp", re.compile(r'\bnatural\s+language\s+processing\b|\bnlp\b', re.IGNORECASE)),
-    ("computer_vision", re.compile(r'\bcomputer\s+vision\b', re.IGNORECASE)),
-    ("agile_scrum", re.compile(r'\b(?:agile|scrum)\b', re.IGNORECASE)),
-    ("project_management", re.compile(r'\bproject\s+management\b', re.IGNORECASE)),
-    ("salesforce", re.compile(r'\bsalesforce\b', re.IGNORECASE)),
-    ("jira", re.compile(r'\bjira\b', re.IGNORECASE)),
+    ("python", re.compile(r"\bpython\b", re.IGNORECASE)),
+    ("sql", re.compile(r"\bsql\b", re.IGNORECASE)),
+    ("javascript", re.compile(r"\b(?:javascript|js)\b", re.IGNORECASE)),
+    ("typescript", re.compile(r"\b(?:typescript|ts)\b", re.IGNORECASE)),
+    ("java", re.compile(r"\bjava\b(?!\s*script)", re.IGNORECASE)),
+    ("c_cpp", re.compile(r"\b(?:c\+\+|cpp)\b", re.IGNORECASE)),
+    ("c_sharp", re.compile(r"\b(?:c#|csharp)\b", re.IGNORECASE)),
+    ("go_golang", re.compile(r"\b(?:golang|go\s+programming)\b", re.IGNORECASE)),
+    ("rust", re.compile(r"\brust\b(?!\s*(?:stain|iron))", re.IGNORECASE)),
+    ("ruby", re.compile(r"\bruby(?:\s+on\s+rails)?\b", re.IGNORECASE)),
+    ("php", re.compile(r"\bphp\b", re.IGNORECASE)),
+    ("swift", re.compile(r"\bswift\b(?!\s*code)", re.IGNORECASE)),
+    ("kotlin", re.compile(r"\bkotlin\b", re.IGNORECASE)),
+    ("r_lang", re.compile(r"\b(?:r\s+programming|r\s+language)\b", re.IGNORECASE)),
+    ("scala", re.compile(r"\bscala\b", re.IGNORECASE)),
+    ("react", re.compile(r"\breact(?:\.js|js)?\b", re.IGNORECASE)),
+    ("angular", re.compile(r"\bangular(?:\.js|js)?\b", re.IGNORECASE)),
+    ("vue", re.compile(r"\bvue(?:\.js|js)?\b", re.IGNORECASE)),
+    ("node_js", re.compile(r"\bnode(?:\.js|js)?\b", re.IGNORECASE)),
+    ("django", re.compile(r"\bdjango\b", re.IGNORECASE)),
+    ("fastapi", re.compile(r"\bfastapi\b", re.IGNORECASE)),
+    ("flask", re.compile(r"\bflask\b", re.IGNORECASE)),
+    ("spring_boot", re.compile(r"\bspring\s*boot\b", re.IGNORECASE)),
+    ("dotnet", re.compile(r"\b(?:\.net|dotnet)\b", re.IGNORECASE)),
+    ("aws", re.compile(r"\baws\b|\bamazon\s+web\s+services\b", re.IGNORECASE)),
+    ("azure", re.compile(r"\b(?:azure|microsoft\s+azure)\b", re.IGNORECASE)),
+    ("gcp", re.compile(r"\b(?:gcp|google\s+cloud)\b", re.IGNORECASE)),
+    ("docker", re.compile(r"\bdocker\b", re.IGNORECASE)),
+    ("kubernetes", re.compile(r"\b(?:kubernetes|k8s)\b", re.IGNORECASE)),
+    ("terraform", re.compile(r"\bterraform\b", re.IGNORECASE)),
+    ("linux", re.compile(r"\blinux\b", re.IGNORECASE)),
+    ("git", re.compile(r"\bgit\b|\bgithub\b|\bgitlab\b", re.IGNORECASE)),
+    ("ci_cd", re.compile(r"\bci[/-]?cd\b", re.IGNORECASE)),
+    ("postgresql", re.compile(r"\b(?:postgres|postgresql)\b", re.IGNORECASE)),
+    ("mysql", re.compile(r"\bmysql\b", re.IGNORECASE)),
+    ("mongodb", re.compile(r"\bmongodb\b", re.IGNORECASE)),
+    ("redis", re.compile(r"\bredis\b", re.IGNORECASE)),
+    ("elasticsearch", re.compile(r"\belasticsearch\b", re.IGNORECASE)),
+    ("snowflake", re.compile(r"\bsnowflake\b", re.IGNORECASE)),
+    ("bigquery", re.compile(r"\bbigquery\b", re.IGNORECASE)),
+    ("pandas", re.compile(r"\bpandas\b", re.IGNORECASE)),
+    ("numpy", re.compile(r"\bnumpy\b", re.IGNORECASE)),
+    ("pytorch", re.compile(r"\bpytorch\b", re.IGNORECASE)),
+    ("tensorflow", re.compile(r"\btensorflow\b", re.IGNORECASE)),
+    ("scikit_learn", re.compile(r"\bscikit[-_]?learn\b", re.IGNORECASE)),
+    ("spark", re.compile(r"\b(?:apache\s+spark|pyspark|spark)\b", re.IGNORECASE)),
+    ("tableau", re.compile(r"\btableau\b", re.IGNORECASE)),
+    ("power_bi", re.compile(r"\bpower\s*bi\b", re.IGNORECASE)),
+    ("excel", re.compile(r"\b(?:microsoft\s+excel|advanced\s+excel)\b", re.IGNORECASE)),
+    ("machine_learning", re.compile(r"\bmachine\s+learning\b|\bml\b", re.IGNORECASE)),
+    ("deep_learning", re.compile(r"\bdeep\s+learning\b", re.IGNORECASE)),
+    ("nlp", re.compile(r"\bnatural\s+language\s+processing\b|\bnlp\b", re.IGNORECASE)),
+    ("computer_vision", re.compile(r"\bcomputer\s+vision\b", re.IGNORECASE)),
+    ("agile_scrum", re.compile(r"\b(?:agile|scrum)\b", re.IGNORECASE)),
+    ("project_management", re.compile(r"\bproject\s+management\b", re.IGNORECASE)),
+    ("salesforce", re.compile(r"\bsalesforce\b", re.IGNORECASE)),
+    ("jira", re.compile(r"\bjira\b", re.IGNORECASE)),
 ]
 
 

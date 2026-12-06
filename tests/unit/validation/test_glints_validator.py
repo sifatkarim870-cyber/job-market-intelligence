@@ -42,17 +42,13 @@ class TestValidateBatch:
         assert not report.passed
 
     def test_excessive_skip_rate_fails(self, make_raw_glints_job) -> None:
-        validator = GlintsBatchValidator(
-            settings=GlintsValidationSettings(min_expected_jobs=1, max_skip_rate=0.10)
-        )
+        validator = GlintsBatchValidator(settings=GlintsValidationSettings(min_expected_jobs=1, max_skip_rate=0.10))
         # 1 parsed of 10 raw = 90% skipped > 10% ceiling.
         report = validator.validate([{}] * 10, [make_raw_glints_job()])
         assert not report.passed
 
     def test_missing_field_rates_are_reported(self, make_raw_glints_job) -> None:
-        validator = GlintsBatchValidator(
-            settings=GlintsValidationSettings(min_expected_jobs=1, max_skip_rate=1.0)
-        )
+        validator = GlintsBatchValidator(settings=GlintsValidationSettings(min_expected_jobs=1, max_skip_rate=1.0))
         stripped = make_raw_glints_job(
             location_raw=None,
             description_raw=None,
@@ -73,8 +69,6 @@ class TestValidateBatch:
             assert report.missing_field_rates[field] == 1.0
 
     def test_healthy_job_has_zero_missing_rates(self, make_raw_glints_job) -> None:
-        validator = GlintsBatchValidator(
-            settings=GlintsValidationSettings(min_expected_jobs=1, max_skip_rate=1.0)
-        )
+        validator = GlintsBatchValidator(settings=GlintsValidationSettings(min_expected_jobs=1, max_skip_rate=1.0))
         report = validator.validate([{}], [make_raw_glints_job()])
         assert all(rate == 0.0 for rate in report.missing_field_rates.values())

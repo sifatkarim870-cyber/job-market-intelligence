@@ -138,9 +138,7 @@ DETAIL_HTML = (
 
 
 def _detail(html: str = DETAIL_HTML, job_id: str = "7568798", card: dict | None = None):
-    return parse_detail(
-        job_id, html, url=f"https://www.jobmail.co.za/jobs/x-id-{job_id}", card=card or {}
-    )
+    return parse_detail(job_id, html, url=f"https://www.jobmail.co.za/jobs/x-id-{job_id}", card=card or {})
 
 
 # ---------------------------------------------------------------- cards
@@ -174,9 +172,7 @@ class TestListingCards:
         card = parse_listing(CARD_MARKET_RELATED)[0]
         assert card["salary_min"] is None
         assert card["salary_max"] is None
-        assert card["salary_undisclosed"] is True, (
-            "'Market Related' is a salary that is not a number"
-        )
+        assert card["salary_undisclosed"] is True, "'Market Related' is a salary that is not a number"
 
     def test_a_card_with_no_salary_reports_none(self):
         card = parse_listing(CARD_NO_SALARY)[0]
@@ -293,9 +289,7 @@ class TestRandAmounts:
     def test_a_single_amount_is_a_range_of_one(self):
         assert parse_card_salary("R20 000,00") == (20000, 20000, False)
 
-    @pytest.mark.parametrize(
-        "marker", ["Market Related", "market related", "Negotiable", "Undisclosed"]
-    )
+    @pytest.mark.parametrize("marker", ["Market Related", "market related", "Negotiable", "Undisclosed"])
     def test_the_markers_are_unpublished_salaries_not_figures(self, marker):
         low, high, undisclosed = parse_card_salary(marker)
         assert (low, high) == (None, None)
@@ -370,9 +364,7 @@ class TestDetailFields:
             + json.dumps(data, ensure_ascii=False)
             + "</script></head><body></body></html>"
         )
-        job = _detail(
-            html, card={"salary_min": 20000, "salary_max": 30000, "pay_period": "monthly"}
-        )
+        job = _detail(html, card={"salary_min": 20000, "salary_max": 30000, "pay_period": "monthly"})
         assert job.salary_min == 20000
         assert job.salary_currency == "ZAR"
 

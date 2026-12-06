@@ -8,9 +8,10 @@ import time
 import urllib.error
 import urllib.parse
 import urllib.request
-from bs4 import BeautifulSoup
 
+from bs4 import BeautifulSoup
 from loguru import logger
+
 from job_market_intel.scrapers.jobnet_mm.config import JobnetSettings
 from job_market_intel.scrapers.jobnet_mm.exceptions import JobnetFetchError
 from job_market_intel.scrapers.jobnet_mm.models import RawJobnetJob

@@ -136,9 +136,7 @@ class TestWhatReachesTheRegionLookup:
         geo._match_comma_fallback(None, "springfield, il", None)
         assert looked_up == ["illinois"]
 
-    @pytest.mark.parametrize(
-        ("raw", "default_country"), [("x, pa", "BR"), ("x, sc", "GH"), ("x, in", "AF")]
-    )
+    @pytest.mark.parametrize(("raw", "default_country"), [("x, pa", "BR"), ("x, sc", "GH"), ("x, in", "AF")])
     def test_no_foreign_board_ever_expands(self, looked_up, raw: str, default_country: str) -> None:
         geo._match_comma_fallback(None, raw, default_country)
         assert len(looked_up) == 1

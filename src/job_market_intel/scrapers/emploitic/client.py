@@ -33,9 +33,7 @@ from job_market_intel.common.retry import call_with_retry
 from .config import EmploiticSettings
 from .exceptions import EmploiticFetchError, EmploiticResponseError
 
-_NEXT_DATA_PATTERN = re.compile(
-    r'<script id="__NEXT_DATA__" type="application/json">(.*?)</script>', re.DOTALL
-)
+_NEXT_DATA_PATTERN = re.compile(r'<script id="__NEXT_DATA__" type="application/json">(.*?)</script>', re.DOTALL)
 
 
 class EmploiticClient:
@@ -59,8 +57,7 @@ class EmploiticClient:
             )
         except TransientHTTPError as exc:
             raise EmploiticFetchError(
-                "Could not reach Emploitic after "
-                f"{self._settings.max_retry_attempts} attempts: {exc}"
+                f"Could not reach Emploitic after {self._settings.max_retry_attempts} attempts: {exc}"
             ) from exc
         except PermanentHTTPError as exc:
             raise EmploiticFetchError(f"Emploitic request failed permanently: {exc}") from exc
@@ -86,8 +83,7 @@ class EmploiticClient:
             ) from exc
         if not isinstance(search_result, dict) or not isinstance(search_result.get("data"), list):
             raise EmploiticResponseError(
-                f"Emploitic page {page}'s searchResult had no 'data' list. "
-                "The payload shape may have changed."
+                f"Emploitic page {page}'s searchResult had no 'data' list. The payload shape may have changed."
             )
         return search_result
 

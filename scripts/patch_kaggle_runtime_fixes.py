@@ -138,9 +138,7 @@ def main(argv: list[str] | None = None) -> int:
     # cell source is a quoted string that starts with a space -- so this
     # reported every function as missing and blocked a correct patch.
     code = "\n".join(
-        "".join(c["source"])
-        for c in json.loads(nb.read_text(encoding="utf-8"))["cells"]
-        if c["cell_type"] == "code"
+        "".join(c["source"]) for c in json.loads(nb.read_text(encoding="utf-8"))["cells"] if c["cell_type"] == "code"
     )
     sanity(code)
     print("sanity: functions intact, notebook compiles, constant present")

@@ -277,10 +277,7 @@ def extract_json_ld(soup: BeautifulSoup) -> dict[str, Any]:  # noqa: C901 - one 
 
             if isinstance(data, list):
                 for item in data:
-                    if (
-                        isinstance(item, dict)
-                        and str(item.get("@type", "")).lower() == "jobposting"
-                    ):
+                    if isinstance(item, dict) and str(item.get("@type", "")).lower() == "jobposting":
                         return item
             if isinstance(data, dict):
                 if str(data.get("@type", "")).lower() == "jobposting":
@@ -288,10 +285,7 @@ def extract_json_ld(soup: BeautifulSoup) -> dict[str, Any]:  # noqa: C901 - one 
                 graph = data.get("@graph")
                 if isinstance(graph, list):
                     for item in graph:
-                        if (
-                            isinstance(item, dict)
-                            and str(item.get("@type", "")).lower() == "jobposting"
-                        ):
+                        if isinstance(item, dict) and str(item.get("@type", "")).lower() == "jobposting":
                             return item
     return {}
 
@@ -329,9 +323,7 @@ class EmploiBeninParser:
         if not title and soup.title:
             title = clean_text((soup.title.string or "").split("|")[0])
         if not title:
-            raise EmploiBeninParseError(
-                f"no title in Emploi Bénin posting {raw.job_id} ({raw.url})"
-            )
+            raise EmploiBeninParseError(f"no title in Emploi Bénin posting {raw.job_id} ({raw.url})")
 
         org = json_ld.get("hiringOrganization")
         company = ""

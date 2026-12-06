@@ -131,9 +131,7 @@ def _draftjs_to_text(raw: str | None) -> str | None:
             blocks = document.get("blocks")
             if isinstance(blocks, list):
                 parts = [
-                    str(block.get("text", ""))
-                    for block in blocks
-                    if isinstance(block, dict) and block.get("text")
+                    str(block.get("text", "")) for block in blocks if isinstance(block, dict) and block.get("text")
                 ]
                 joined = " ".join(parts).strip()
                 if joined:
@@ -188,8 +186,7 @@ class GlintsCleaner:
                 salary_max = None
             if salary_min is not None and salary_max is not None and salary_min > salary_max:
                 logger.warning(
-                    "Glints job {}: reversed salary range (min={}, max={}); "
-                    "swapping to satisfy ck_job_salaries_range.",
+                    "Glints job {}: reversed salary range (min={}, max={}); swapping to satisfy ck_job_salaries_range.",
                     raw_job.source_job_id,
                     salary_min,
                     salary_max,
@@ -203,9 +200,7 @@ class GlintsCleaner:
             # always carries the country segment (…/{cc}/opportunities/…).
             match = _URL_COUNTRY_RE.match(raw_job.original_url)
             country = match.group(1).upper() if match else ""
-        currency = (
-            (raw_job.salary_currency or "").upper() or _COUNTRY_CURRENCY_MAP.get(country) or "USD"
-        )
+        currency = (raw_job.salary_currency or "").upper() or _COUNTRY_CURRENCY_MAP.get(country) or "USD"
 
         pay_period = _PAY_PERIOD_MAP.get((raw_job.salary_mode or "").strip().upper(), "monthly")
 

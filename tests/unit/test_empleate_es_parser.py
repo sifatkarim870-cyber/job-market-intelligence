@@ -81,9 +81,7 @@ def test_salary_bounds_respect_hidden_flags() -> None:
         (None, None, None),
     ],
 )
-def test_map_employment_type(
-    contract: str | None, day_type: str | None, expected: str | None
-) -> None:
+def test_map_employment_type(contract: str | None, day_type: str | None, expected: str | None) -> None:
     assert map_employment_type(contract, day_type) == expected
 
 
@@ -124,9 +122,7 @@ def test_map_work_schedule(horario: str | None, expected: str | None) -> None:
 
 
 def test_build_location_joins_city_province_and_iso() -> None:
-    location, parts = build_location(
-        {"ciudadF": "Monzón", "provinciaF": "HUESCA", "paisF": "ESPAÑA"}
-    )
+    location, parts = build_location({"ciudadF": "Monzón", "provinciaF": "HUESCA", "paisF": "ESPAÑA"})
     assert location == "Monzón; HUESCA; ES"
     assert parts["country_iso2"] == "ES"
 
@@ -250,10 +246,7 @@ class _FakeClient(EmpleateEsClient):
     def search_page(self, start: int):  # type: ignore[override]
         self.offsets.append(start)
         page_size = self._settings.page_size
-        docs = [
-            {"id": str(i), "titulo": f"job {i}"}
-            for i in range(start, min(start + page_size, self.total))
-        ]
+        docs = [{"id": str(i), "titulo": f"job {i}"} for i in range(start, min(start + page_size, self.total))]
         return docs, self.total
 
 

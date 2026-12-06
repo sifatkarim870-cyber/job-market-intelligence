@@ -150,9 +150,7 @@ def normalize_skill_term(raw: str) -> str:
 
 def fetch_skill_vocabulary(session: Session) -> list[SkillVocabularyEntry]:
     """Fetches every ``ref.skills`` row for term-index building."""
-    rows = session.execute(
-        text("SELECT skill_id, skill_name, normalized_skill_name, aliases FROM ref.skills")
-    ).all()
+    rows = session.execute(text("SELECT skill_id, skill_name, normalized_skill_name, aliases FROM ref.skills")).all()
 
     return [
         SkillVocabularyEntry(
@@ -203,9 +201,7 @@ def build_term_index(
     return short_terms, long_terms
 
 
-def _compile_boundary_pattern(
-    terms: list[str], block_chars: str, case_sensitive: bool
-) -> re.Pattern[str] | None:
+def _compile_boundary_pattern(terms: list[str], block_chars: str, case_sensitive: bool) -> re.Pattern[str] | None:
     """Builds one compiled alternation pattern matching any of `terms`,
     each bounded by "not immediately preceded/followed by a character in
     `block_chars`" instead of ``\\b`` -- see module docstring for why.
@@ -260,16 +256,12 @@ def extract_skill_ids(
 
     matched: set[int] = set()
 
-    short_pattern = _compile_boundary_pattern(
-        list(short_terms.keys()), _SHORT_BOUNDARY_BLOCK, case_sensitive=True
-    )
+    short_pattern = _compile_boundary_pattern(list(short_terms.keys()), _SHORT_BOUNDARY_BLOCK, case_sensitive=True)
     if short_pattern is not None:
         for match in short_pattern.finditer(description_text):
             matched.add(short_terms[match.group(0)])
 
-    long_pattern = _compile_boundary_pattern(
-        list(long_terms.keys()), _GENERAL_BOUNDARY_BLOCK, case_sensitive=False
-    )
+    long_pattern = _compile_boundary_pattern(list(long_terms.keys()), _GENERAL_BOUNDARY_BLOCK, case_sensitive=False)
     if long_pattern is not None:
         for match in long_pattern.finditer(description_text):
             matched.add(long_terms[match.group(0).lower()])
@@ -383,9 +375,7 @@ def apply_skill_extractions(
     return inserted
 
 
-def run_skill_extraction_batch(
-    session: Session, extracted_by_label: str = DEFAULT_EXTRACTED_BY
-) -> dict[str, int]:
+def run_skill_extraction_batch(session: Session, extracted_by_label: str = DEFAULT_EXTRACTED_BY) -> dict[str, int]:
     """End-to-end batch run: fetch the vocabulary once, build the term
     index and patterns once, then scan every not-yet-scanned job.
 

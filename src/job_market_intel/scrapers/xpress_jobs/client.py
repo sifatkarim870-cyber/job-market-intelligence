@@ -121,13 +121,10 @@ class XpressJobsClient:
             )
         except TransientHTTPError as exc:
             raise XpressJobsFetchError(
-                f"Could not reach XpressJobs ({what}) after "
-                f"{settings.max_retry_attempts} attempts: {exc}"
+                f"Could not reach XpressJobs ({what}) after {settings.max_retry_attempts} attempts: {exc}"
             ) from exc
         except PermanentHTTPError as exc:
-            raise XpressJobsFetchError(
-                f"XpressJobs request failed permanently ({what}): {exc}"
-            ) from exc
+            raise XpressJobsFetchError(f"XpressJobs request failed permanently ({what}): {exc}") from exc
 
     # -- discovery -------------------------------------------------------
     def _get_listing_page(self, page: int) -> list:
@@ -138,21 +135,17 @@ class XpressJobsClient:
             "sortBy": self._settings.sort_by,
             "keyword": "",
         }
-        response = self._request(
-            self._settings.search_url, params=params, what=f"listing page {page}"
-        )
+        response = self._request(self._settings.search_url, params=params, what=f"listing page {page}")
         try:
             payload = response.json()
         except ValueError as exc:
             raise XpressJobsFetchError(
-                f"XpressJobs listing page {page} returned non-JSON (payload "
-                f"shape change or block?): {exc}"
+                f"XpressJobs listing page {page} returned non-JSON (payload shape change or block?): {exc}"
             ) from exc
         if not isinstance(payload, list):
             got = sorted(payload) if isinstance(payload, dict) else type(payload).__name__
             raise XpressJobsFetchError(
-                f"XpressJobs listing page {page} returned a non-array JSON "
-                f"payload (got: {got})."
+                f"XpressJobs listing page {page} returned a non-array JSON payload (got: {got})."
             )
         return payload
 
@@ -196,8 +189,7 @@ class XpressJobsClient:
 
         selected = selected[:limit]
         logger.info(
-            "XpressJobs discovery selected {} unique listing rows (window {}, "
-            "listing pages {}-{} read).",
+            "XpressJobs discovery selected {} unique listing rows (window {}, listing pages {}-{} read).",
             len(selected),
             limit,
             first_page,
@@ -214,9 +206,7 @@ class XpressJobsClient:
         cannot be read is better dropped than guessed at.
         """
         try:
-            response = self._request(
-                self._settings.detail_url, params={"jobId": job_id}, what=f"detail {job_id}"
-            )
+            response = self._request(self._settings.detail_url, params={"jobId": job_id}, what=f"detail {job_id}")
         except XpressJobsFetchError as exc:
             logger.warning("Skipping XpressJobs detail {} (fetch failed): {}", job_id, exc)
             return None

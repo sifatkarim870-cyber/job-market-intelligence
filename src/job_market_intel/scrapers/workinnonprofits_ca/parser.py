@@ -6,12 +6,12 @@ import html
 import re
 from datetime import datetime
 from email.utils import parsedate_to_datetime
-from typing import Any
 
 from bs4 import BeautifulSoup
 from loguru import logger
 
 from job_market_intel.cleaning.common import CleanedJob
+
 from .models import RawWorkInNonProfitsJob
 
 _TAG_RE = re.compile(r"<[^>]+>")
@@ -57,7 +57,7 @@ def _parse_pub_date(pub_date_str: str | None) -> datetime | None:
 class WorkInNonProfitsParser:
     """Transforms RawWorkInNonProfitsJob instances into CleanedJob records."""
 
-    def parse_job(self, raw: RawWorkInNonProfitsJob) -> CleanedJob | None:
+    def parse_job(self, raw: RawWorkInNonProfitsJob) -> CleanedJob | None:  # noqa: C901
         """Parse a single RawWorkInNonProfitsJob into a validated CleanedJob."""
         item = raw.item
         title = item.title
@@ -118,7 +118,11 @@ class WorkInNonProfitsParser:
             except (ValueError, TypeError):
                 pass
         else:
-            single_m = re.search(r"\$([0-9]{2,3}(?:,[0-9]{3})*(?:\.[0-9]{2})?)\s*(?:/hr|an hour|per hour)", search_blob, re.IGNORECASE)
+            single_m = re.search(
+                r"\$([0-9]{2,3}(?:,[0-9]{3})*(?:\.[0-9]{2})?)\s*(?:/hr|an hour|per hour)",
+                search_blob,
+                re.IGNORECASE,
+            )
             if single_m:
                 try:
                     val = float(single_m.group(1).replace(",", ""))

@@ -182,9 +182,7 @@ class HRGeCleaner:
             # figures; hourly would be implausibly high, annual low).
             currency_iso_code="GEL",
             pay_period="monthly",
-            employment_type_code=_map_employment_type(
-                raw_job.work_schedule_raw, raw_job.contract_type_raw
-            ),
+            employment_type_code=_map_employment_type(raw_job.work_schedule_raw, raw_job.contract_type_raw),
         )
 
     def clean_jobs(self, raw_jobs: list[RawHRGeJob]) -> list[CleanedJob]:

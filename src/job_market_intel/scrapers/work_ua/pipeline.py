@@ -55,9 +55,7 @@ class WorkUaPipeline:
             total_results=total_results,
         )
         if fetch_failures:
-            result.issues.append(
-                f"{len(fetch_failures)} ad page(s) failed to fetch; the listing title was kept"
-            )
+            result.issues.append(f"{len(fetch_failures)} ad page(s) failed to fetch; the listing title was kept")
         if not raw_jobs:
             logger.warning("No work.ua ads were fetched.")
             result.issues.append("Zero ads fetched from the work.ua listing")

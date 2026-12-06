@@ -224,22 +224,14 @@ class JobIndexClient:
             text = raw.decode("utf-8", errors="replace")
 
         if "<sitemapindex" in text:
-            raise JobIndexParseError(
-                "area.gz is a <sitemapindex>, not the expected <urlset> of area pages"
-            )
-        areas = [
-            loc
-            for loc in (_match.strip() for _match in _LOC_RE.findall(text))
-            if "/jobsoegning/" in loc
-        ]
+            raise JobIndexParseError("area.gz is a <sitemapindex>, not the expected <urlset> of area pages")
+        areas = [loc for loc in (_match.strip() for _match in _LOC_RE.findall(text)) if "/jobsoegning/" in loc]
         # Stable order: the sitemap is regenerated often and its order is not a
         # contract, so a deterministic sort is what makes the rotating window
         # cover every area exactly once per cycle.
         areas = sorted(dict.fromkeys(areas))
         if not areas:
-            raise JobIndexResponseError(
-                f"no area pages in {self._settings.sitemap_url}; the sitemap shape changed"
-            )
+            raise JobIndexResponseError(f"no area pages in {self._settings.sitemap_url}; the sitemap shape changed")
         return areas
 
     def discover(self) -> tuple[list[dict[str, Any]], int]:  # noqa: C901 - branch per failure
@@ -394,9 +386,7 @@ class JobIndexClient:
             page_kind="vis_job",
         )
 
-    def fetch_raw_jobs(
-        self, max_jobs: int | None = None
-    ) -> tuple[list[RawJobIndexJob], list[str], int, int]:
+    def fetch_raw_jobs(self, max_jobs: int | None = None) -> tuple[list[RawJobIndexJob], list[str], int, int]:
         """Discover the board and fetch the window this run should persist.
 
         Returns ``(raw_jobs, failed_urls, pages_scraped, discovered_count)``.

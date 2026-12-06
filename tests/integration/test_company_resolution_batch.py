@@ -82,19 +82,14 @@ class TestCompanyResolutionBatchAgainstLiveDB:
         dexterra_group_id = _insert_company(db_session, "Dexterra Group")
         db_session.flush()
 
-        result = run_company_resolution_batch(
-            db_session, settings=CompanyResolutionSettings(similarity_threshold=0.5)
-        )
+        result = run_company_resolution_batch(db_session, settings=CompanyResolutionSettings(similarity_threshold=0.5))
         db_session.flush()
 
         assert result["candidates_found"] == 1
         assert result["candidates_applied"] == 1
 
         alias_row = db_session.execute(
-            text(
-                "SELECT company_id, raw_name, match_confidence FROM core.company_aliases "
-                "WHERE source_id IS NULL"
-            )
+            text("SELECT company_id, raw_name, match_confidence FROM core.company_aliases WHERE source_id IS NULL")
         ).first()
         assert alias_row is not None
         # No jobs on either company -> tiebreak is shorter normalized_name:
@@ -123,9 +118,7 @@ class TestCompanyResolutionBatchAgainstLiveDB:
         assert result["candidates_found"] == 0
         assert result["candidates_applied"] == 0
 
-    def test_no_false_positive_for_unrelated_companies_sharing_a_suffix_word(
-        self, db_session
-    ) -> None:
+    def test_no_false_positive_for_unrelated_companies_sharing_a_suffix_word(self, db_session) -> None:
         # Regression case: exactly this pair (real company_names from the
         # live database) matched at similarity=0.55 before suffix
         # stripping existed, purely because both end in "Corporation".
@@ -134,9 +127,7 @@ class TestCompanyResolutionBatchAgainstLiveDB:
         _insert_company(db_session, "YT Corporation")
         db_session.flush()
 
-        result = run_company_resolution_batch(
-            db_session, settings=CompanyResolutionSettings(similarity_threshold=0.5)
-        )
+        result = run_company_resolution_batch(db_session, settings=CompanyResolutionSettings(similarity_threshold=0.5))
         db_session.flush()
 
         assert result["candidates_found"] == 0
@@ -156,9 +147,7 @@ class TestCompanyResolutionBatchAgainstLiveDB:
         _insert_company(db_session, "Acme")
         db_session.flush()
 
-        result = run_company_resolution_batch(
-            db_session, settings=CompanyResolutionSettings(similarity_threshold=0.5)
-        )
+        result = run_company_resolution_batch(db_session, settings=CompanyResolutionSettings(similarity_threshold=0.5))
         db_session.flush()
 
         assert result["candidates_applied"] == 1

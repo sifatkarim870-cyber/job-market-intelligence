@@ -78,9 +78,7 @@ class JobsIrelandClient:
         last: Exception | None = None
         for attempt in range(1, self._settings.retry_attempts + 1):
             try:
-                response = self._session.get(
-                    url, timeout=self._settings.timeout_seconds, headers=headers
-                )
+                response = self._session.get(url, timeout=self._settings.timeout_seconds, headers=headers)
                 if response.status_code == 200:
                     return response.text
                 last = JobsIrelandResponseError(f"HTTP {response.status_code}")
@@ -96,8 +94,7 @@ class JobsIrelandClient:
             if attempt < self._settings.retry_attempts:
                 time.sleep(self._settings.retry_backoff_seconds)
         raise JobsIrelandFetchError(
-            f"jobsireland.ie request failed after {self._settings.retry_attempts} "
-            f"attempts: {url[:110]} -- {last}"
+            f"jobsireland.ie request failed after {self._settings.retry_attempts} attempts: {url[:110]} -- {last}"
         )
 
     def fetch_listing(self, page: int = 1) -> dict[str, dict]:
@@ -154,9 +151,7 @@ class JobsIrelandClient:
                 "transient and stopping.",
                 streak,
             )
-            return True, (
-                f"empty listing on {streak} consecutive pages while the HTML page reported postings"
-            )
+            return True, (f"empty listing on {streak} consecutive pages while the HTML page reported postings")
 
         time.sleep(self._settings.empty_listing_backoff_seconds)
         return False, None

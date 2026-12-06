@@ -21,9 +21,10 @@ from job_market_intel.db import get_engine
 
 def measure() -> list[tuple[str, int, int]]:
     with get_engine().connect() as conn:
-        row = conn.execute(
-            text(
-                """
+        row = (
+            conn.execute(
+                text(
+                    """
                 SELECT
                   (SELECT count(*) FROM core.jobs) AS jobs,
                   (SELECT count(*) FROM core.job_descriptions
@@ -44,8 +45,11 @@ def measure() -> list[tuple[str, int, int]]:
                        OR normalized_annual_max_usd IS NOT NULL) AS salary_usd,
                   (SELECT count(*) FROM salary.job_salaries) AS salary_rows
                 """
+                )
             )
-        ).mappings().one()
+            .mappings()
+            .one()
+        )
     total = int(row["jobs"])
     return [
         ("Jobs", total, total),

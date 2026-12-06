@@ -43,9 +43,7 @@ class TestGeorgianNoticeStripping:
         assert cleaned.description_clean == _GEO_BODY
 
     def test_notice_without_parenthetical_is_stripped(self, make_raw_hrge_job) -> None:
-        notice = (
-            "This announcement is available only in Georgian Language, please see the text below"
-        )
+        notice = "This announcement is available only in Georgian Language, please see the text below"
         raw = make_raw_hrge_job(description_raw=f"<p>{notice} {_GEO_BODY}</p>")
         cleaned = HRGeCleaner().clean_job(raw)
         assert cleaned.description_clean == _GEO_BODY
@@ -74,9 +72,7 @@ class TestEmploymentMapping:
             (None, None, None),
         ],
     )
-    def test_schedule_first_then_contract_fallback(
-        self, make_raw_hrge_job, schedule, contract, expected
-    ) -> None:
+    def test_schedule_first_then_contract_fallback(self, make_raw_hrge_job, schedule, contract, expected) -> None:
         raw = make_raw_hrge_job(work_schedule_raw=schedule, contract_type_raw=contract)
         cleaned = HRGeCleaner().clean_job(raw)
         assert cleaned.employment_type_code == expected
@@ -104,9 +100,7 @@ class TestSalaryDisclosure:
         assert cleaned.salary_min is None
 
     def test_missing_flags_with_amounts_are_disclosed(self, make_raw_hrge_job) -> None:
-        raw = make_raw_hrge_job(
-            salary_from_raw=1200, salary_to_raw=1800, show_salary=None, hide_salary=None
-        )
+        raw = make_raw_hrge_job(salary_from_raw=1200, salary_to_raw=1800, show_salary=None, hide_salary=None)
         cleaned = HRGeCleaner().clean_job(raw)
         assert cleaned.salary_disclosed is True
         assert (cleaned.salary_min, cleaned.salary_max) == (1200, 1800)

@@ -177,9 +177,7 @@ def _looks_like_city_list(locality: str, region: str) -> bool:
     tokens = [token for token in re.split(r"\s+", locality) if token]
     if len(tokens) < 3:
         return False
-    region_parts = {
-        part.strip().casefold() for part in re.split(r"\s+-\s+", region) if part.strip()
-    }
+    region_parts = {part.strip().casefold() for part in re.split(r"\s+-\s+", region) if part.strip()}
     if not region_parts:
         return False
     overlap = sum(1 for token in tokens if token.casefold() in region_parts)
@@ -307,10 +305,7 @@ def extract_json_ld(soup: BeautifulSoup) -> dict[str, Any]:  # noqa: C901 - one 
 
             if isinstance(data, list):
                 for item in data:
-                    if (
-                        isinstance(item, dict)
-                        and str(item.get("@type", "")).lower() == "jobposting"
-                    ):
+                    if isinstance(item, dict) and str(item.get("@type", "")).lower() == "jobposting":
                         return item
             if isinstance(data, dict):
                 if str(data.get("@type", "")).lower() == "jobposting":
@@ -318,10 +313,7 @@ def extract_json_ld(soup: BeautifulSoup) -> dict[str, Any]:  # noqa: C901 - one 
                 graph = data.get("@graph")
                 if isinstance(graph, list):
                     for item in graph:
-                        if (
-                            isinstance(item, dict)
-                            and str(item.get("@type", "")).lower() == "jobposting"
-                        ):
+                        if isinstance(item, dict) and str(item.get("@type", "")).lower() == "jobposting":
                             return item
     return {}
 

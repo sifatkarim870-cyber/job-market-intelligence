@@ -115,10 +115,7 @@ class TestListingLinks:
 
     def test_link_regex_needs_the_jobindex_query_string(self) -> None:
         """A real href. Anchoring on the closing quote here finds nothing."""
-        html = (
-            '<a href="/jobs/adverts/2393648-office-administrator-pretoria-east/'
-            '?jobindex=2">Office Administrator</a>'
-        )
+        html = '<a href="/jobs/adverts/2393648-office-administrator-pretoria-east/?jobindex=2">Office Administrator</a>'
         found = {m.group(2): m.group(1) for m in _JOB_LINK.finditer(html)}
         assert found == {"2393648": "/jobs/adverts/2393648-office-administrator-pretoria-east/"}
 
@@ -298,10 +295,7 @@ class TestSalaryShapes:
     )
     def test_formatted_monetary_strings_are_coerced(self, raw, expected) -> None:
         """The obvious strip-and-float leaves the spaces in and raises instead."""
-        assert (
-            _extract_salary({"baseSalary": {"value": {"value": raw, "unitText": "YEAR"}}})[0]
-            == expected
-        )
+        assert _extract_salary({"baseSalary": {"value": {"value": raw, "unitText": "YEAR"}}})[0] == expected
 
     @pytest.mark.parametrize(
         ("unit", "expected"),
@@ -333,9 +327,7 @@ class TestLocation:
         assert label == "Pretoria, Gauteng"
 
     def test_a_list_of_places_takes_the_first(self) -> None:
-        label, country, _, _ = _extract_location(
-            {"jobLocation": [POSTING["jobLocation"], {"@type": "Place"}]}
-        )
+        label, country, _, _ = _extract_location({"jobLocation": [POSTING["jobLocation"], {"@type": "Place"}]})
         assert country == "South Africa"
 
     def test_country_only_still_yields_a_label(self) -> None:
@@ -463,18 +455,14 @@ class TestCleaner:
         magnitude into the corpus. The amount is kept in the payload so the
         information is not lost, and the row is marked undisclosed.
         """
-        cleaned = Careers24Cleaner().clean_job(
-            self._job(salary_min=80.0, salary_max=80.0, salary_period=None)
-        )
+        cleaned = Careers24Cleaner().clean_job(self._job(salary_min=80.0, salary_max=80.0, salary_period=None))
         assert cleaned.salary_min is None
         assert cleaned.salary_max is None
         assert cleaned.salary_disclosed is False
         assert cleaned.raw_payload["salary_amount_without_period"] == 80.0
 
     def test_amount_with_a_known_period_is_kept(self) -> None:
-        cleaned = Careers24Cleaner().clean_job(
-            self._job(salary_min=180.0, salary_max=180.0, salary_period="daily")
-        )
+        cleaned = Careers24Cleaner().clean_job(self._job(salary_min=180.0, salary_max=180.0, salary_period="daily"))
         assert cleaned.salary_min == 180
         assert cleaned.salary_disclosed is True
         assert cleaned.pay_period == "daily"

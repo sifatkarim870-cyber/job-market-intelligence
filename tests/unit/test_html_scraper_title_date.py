@@ -63,9 +63,7 @@ def _site_config(**overrides) -> SiteConfig:
 
 def _parse(config: SiteConfig):
     parser = HtmlScraperParser(config, "unit_test")
-    return parser.parse(
-        "123_contador", DETAIL_HTML, url="https://example.invalid/puesto/123_contador"
-    )
+    return parser.parse("123_contador", DETAIL_HTML, url="https://example.invalid/puesto/123_contador")
 
 
 def test_title_strip_selector_drops_the_badge() -> None:

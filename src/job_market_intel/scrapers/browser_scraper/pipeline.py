@@ -41,15 +41,12 @@ class BrowserScraperPipeline(HtmlScraperPipeline):
             source_code=source_code,
             settings=self._browser_settings,  # type: ignore[arg-type]
             validation_settings=validation_settings,
-            client=client
-            or BrowserScraperClient(source_code, self._browser_settings, self._browser_site_config),
+            client=client or BrowserScraperClient(source_code, self._browser_settings, self._browser_site_config),
             parser=parser,
             validator=validator,
             cleaner=cleaner,
             site_config=self._browser_site_config,
         )
 
-    def run(
-        self, *, store_db: bool = True, max_jobs: int | None = None
-    ) -> HtmlScraperPipelineRunResult:
+    def run(self, *, store_db: bool = True, max_jobs: int | None = None) -> HtmlScraperPipelineRunResult:
         return super().run(store_db=store_db, max_jobs=max_jobs)

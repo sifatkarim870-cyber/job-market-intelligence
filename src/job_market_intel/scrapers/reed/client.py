@@ -88,9 +88,7 @@ class ReedClient:
                 ) from exc
             raise ReedFetchError(f"Request to {url} failed permanently: {exc}") from exc
 
-    def fetch_search_page(
-        self, query: ReedSearchQuery, *, results_to_skip: int = 0
-    ) -> tuple[list[dict], int]:
+    def fetch_search_page(self, query: ReedSearchQuery, *, results_to_skip: int = 0) -> tuple[list[dict], int]:
         """Fetch one page of Search results for a query.
 
         Args:
@@ -142,8 +140,7 @@ class ReedClient:
         results = response.get("results")
         if not isinstance(results, list):
             raise ReedResponseError(
-                "Expected Reed Search's response to contain a 'results' list. "
-                "The API's shape may have changed."
+                "Expected Reed Search's response to contain a 'results' list. The API's shape may have changed."
             )
         total_results = response.get("totalResults")
         if not isinstance(total_results, int):
@@ -173,9 +170,7 @@ class ReedClient:
         results_to_skip = 0
 
         for _page_number in range(self._settings.max_search_pages_per_query):
-            page_results, total_results = self.fetch_search_page(
-                query, results_to_skip=results_to_skip
-            )
+            page_results, total_results = self.fetch_search_page(query, results_to_skip=results_to_skip)
             if not page_results:
                 break
             all_results.extend(page_results)

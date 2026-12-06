@@ -144,9 +144,7 @@ class TestSkipKnownWiring:
 
 
 class TestKnownIdsLoading:
-    def test_uses_override_session_without_opening_a_new_one(
-        self, monkeypatch: pytest.MonkeyPatch
-    ) -> None:
+    def test_uses_override_session_without_opening_a_new_one(self, monkeypatch: pytest.MonkeyPatch) -> None:
         pipeline = _pipeline(FakeClient(), FakeRepository(ids={KNOWN_ID}))
 
         def explode() -> Any:

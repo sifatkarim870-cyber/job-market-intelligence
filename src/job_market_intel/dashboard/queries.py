@@ -99,16 +99,19 @@ def get_filter_options(force: bool = False) -> dict[str, Any]:
     def _run() -> dict[str, Any]:
         engine = get_engine()
         with engine.connect() as conn:
-            meta = conn.execute(text("""
+            meta = conn.execute(
+                text("""
                 SELECT COUNT(*) AS total_jobs,
                        MAX(first_scraped_at) AS max_first_scraped,
                        MAX(updated_at) AS max_updated
                 FROM core.jobs
-            """)).fetchone()
+            """)
+            ).fetchone()
 
             countries = [
                 r[0]
-                for r in conn.execute(text("""
+                for r in conn.execute(
+                    text("""
                     SELECT c.country_name
                     FROM core.jobs j
                     JOIN ref.locations loc ON j.location_id = loc.location_id
@@ -116,51 +119,60 @@ def get_filter_options(force: bool = False) -> dict[str, Any]:
                     GROUP BY c.country_name
                     ORDER BY COUNT(*) DESC
                     LIMIT 120
-                """)).fetchall()
+                """)
+                ).fetchall()
             ]
 
             sources = [
                 r[0]
-                for r in conn.execute(text("""
+                for r in conn.execute(
+                    text("""
                     SELECT s.source_code
                     FROM core.jobs j
                     JOIN ref.sources s ON j.source_id = s.source_id
                     GROUP BY s.source_code
                     ORDER BY COUNT(*) DESC
-                """)).fetchall()
+                """)
+                ).fetchall()
             ]
 
             languages = [
                 r[0]
-                for r in conn.execute(text("""
+                for r in conn.execute(
+                    text("""
                     SELECT COALESCE(NULLIF(j.language_code, ''), '__NULL__') AS lang
                     FROM core.jobs j
                     GROUP BY 1
                     ORDER BY COUNT(*) DESC
                     LIMIT 60
-                """)).fetchall()
+                """)
+                ).fetchall()
             ]
 
             remote_types = [
                 r[0]
-                for r in conn.execute(text("""
+                for r in conn.execute(
+                    text("""
                     SELECT COALESCE(rwt.label, 'Unspecified') AS label
                     FROM core.jobs j
                     LEFT JOIN ref.remote_work_types rwt ON j.remote_work_type_id = rwt.remote_work_type_id
                     GROUP BY 1
                     ORDER BY COUNT(*) DESC
-                """)).fetchall()
+                """)
+                ).fetchall()
             ]
 
             experience_levels = [
                 r[0]
-                for r in conn.execute(text("""
+                for r in conn.execute(
+                    text("""
                     SELECT COALESCE(el.label, 'Unspecified') AS label
                     FROM core.jobs j
                     LEFT JOIN ref.experience_levels el ON j.experience_level_id = el.experience_level_id
                     GROUP BY 1
                     ORDER BY COUNT(*) DESC
-                """)).fetchall()
+                """)
+                ).fetchall()
             ]
 
         return {
@@ -205,15 +217,18 @@ def get_overview_metrics(filters: DashboardFilters, force: bool = False) -> dict
                 params,
             ).fetchone()
 
-            salary_cnt = conn.execute(
-                text(f"""
+            salary_cnt = (
+                conn.execute(
+                    text(f"""
                     SELECT COUNT(DISTINCT sal.job_id)
                     {_BASE_JOINS}
                     JOIN salary.job_salaries sal ON sal.job_id = j.job_id AND sal.posting_date = j.posting_date
                     {where_sql + (" AND " if where_sql else "WHERE ")}(sal.salary_disclosed = TRUE OR sal.normalized_annual_min_usd IS NOT NULL)
-                """),
-                params,
-            ).scalar() or 0
+                """),  # noqa: E501
+                    params,
+                ).scalar()
+                or 0
+            )
 
             daily = conn.execute(
                 text(f"""
@@ -273,18 +288,13 @@ def get_overview_metrics(filters: DashboardFilters, force: bool = False) -> dict
                 "translated_pct": round((kpis.translated_or_en_count / filtered_total * 100), 1)
                 if filtered_total
                 else 0.0,
-                "salary_pct": round((salary_cnt / filtered_total * 100), 1)
-                if filtered_total
-                else 0.0,
+                "salary_pct": round((salary_cnt / filtered_total * 100), 1) if filtered_total else 0.0,
                 "salary_count": int(salary_cnt),
                 "last_24h_jobs": int(kpis.last_24h_jobs or 0),
                 "last_7d_jobs": int(kpis.last_7d_jobs or 0),
                 "latest_scrape": kpis.latest_scrape.isoformat() if kpis.latest_scrape else None,
             },
-            "daily_trend": [
-                {"date": r.dt, "new_jobs": int(r.new_jobs), "sources": int(r.sources)}
-                for r in daily
-            ],
+            "daily_trend": [{"date": r.dt, "new_jobs": int(r.new_jobs), "sources": int(r.sources)} for r in daily],
             "top_sources": [{"label": r.label, "count": int(r.cnt)} for r in top_sources],
             "top_countries": [{"label": r.label, "count": int(r.cnt)} for r in top_countries],
             "continents": [{"label": r.label, "count": int(r.cnt)} for r in continents],
@@ -377,10 +387,7 @@ def get_skills_and_roles(filters: DashboardFilters, force: bool = False) -> dict
             ).fetchall()
 
         return {
-            "top_skills": [
-                {"label": r.label, "category": r.category, "count": int(r.cnt)}
-                for r in top_skills
-            ],
+            "top_skills": [{"label": r.label, "category": r.category, "count": int(r.cnt)} for r in top_skills],
             "top_titles": [{"label": r.label, "count": int(r.cnt)} for r in top_titles],
             "categories": [{"label": r.label, "count": int(r.cnt)} for r in categories],
             "experience_levels": [{"label": r.label, "count": int(r.cnt)} for r in experience],
@@ -395,8 +402,7 @@ def get_salary_insights(filters: DashboardFilters, force: bool = False) -> dict[
     def _run() -> dict[str, Any]:
         where_sql, params = _build_where(filters)
         extra = (
-            "AND sal.normalized_annual_min_usd IS NOT NULL "
-            "AND sal.normalized_annual_min_usd BETWEEN 1000 AND 1000000"
+            "AND sal.normalized_annual_min_usd IS NOT NULL AND sal.normalized_annual_min_usd BETWEEN 1000 AND 1000000"
         )
         where_sal = f"{where_sql} {extra}" if where_sql else f"WHERE 1=1 {extra}"
 
@@ -491,8 +497,7 @@ def get_salary_insights(filters: DashboardFilters, force: bool = False) -> dict[
                 for r in by_country
             ],
             "by_category": [
-                {"label": r.label, "count": int(r.cnt), "median": round(float(r.median_usd), 0)}
-                for r in by_category
+                {"label": r.label, "count": int(r.cnt), "median": round(float(r.median_usd), 0)} for r in by_category
             ],
         }
 
@@ -503,7 +508,8 @@ def get_pipeline_health(force: bool = False) -> dict[str, Any]:
     def _run() -> dict[str, Any]:
         engine = get_engine()
         with engine.connect() as conn:
-            trans_daily = conn.execute(text("""
+            trans_daily = conn.execute(
+                text("""
                 SELECT
                     TO_CHAR(DATE(first_scraped_at AT TIME ZONE 'Asia/Dhaka'), 'YYYY-MM-DD') AS dt,
                     COUNT(*) FILTER (WHERE language_code = 'en') AS lang_en,
@@ -518,18 +524,22 @@ def get_pipeline_health(force: bool = False) -> dict[str, Any]:
                 WHERE first_scraped_at >= NOW() - INTERVAL '14 days'
                 GROUP BY 1
                 ORDER BY 1 ASC
-            """)).fetchall()
+            """)
+            ).fetchall()
 
-            trans_by = conn.execute(text("""
+            trans_by = conn.execute(
+                text("""
                 SELECT COALESCE(NULLIF(translated_by, ''), 'Untagged / Pending') AS label,
                        COUNT(*) AS cnt
                 FROM core.jobs
                 GROUP BY 1
                 ORDER BY cnt DESC
                 LIMIT 10
-            """)).fetchall()
+            """)
+            ).fetchall()
 
-            ci_shards = conn.execute(text("""
+            ci_shards = conn.execute(
+                text("""
                 SELECT
                     TO_CHAR(DATE(merged_at AT TIME ZONE 'Asia/Dhaka'), 'YYYY-MM-DD') AS dt,
                     COUNT(*) AS shard_count,
@@ -540,9 +550,11 @@ def get_pipeline_health(force: bool = False) -> dict[str, Any]:
                 WHERE merged_at >= NOW() - INTERVAL '14 days'
                 GROUP BY 1
                 ORDER BY 1 DESC
-            """)).fetchall()
+            """)
+            ).fetchall()
 
-            latest_jobs = conn.execute(text("""
+            latest_jobs = conn.execute(
+                text("""
                 SELECT
                     j.job_id,
                     s.source_code,
@@ -556,7 +568,8 @@ def get_pipeline_health(force: bool = False) -> dict[str, Any]:
                 LEFT JOIN ref.countries c ON loc.country_id = c.country_id
                 ORDER BY j.first_scraped_at DESC
                 LIMIT 25
-            """)).fetchall()
+            """)
+            ).fetchall()
 
         return {
             "translation_daily": [

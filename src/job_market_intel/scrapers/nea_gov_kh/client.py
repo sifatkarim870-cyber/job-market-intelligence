@@ -119,8 +119,7 @@ class NeaGovKhClient:
             )
         except TransientHTTPError as exc:
             raise NeaGovKhFetchError(
-                f"NEA Cambodia unreachable after {self._settings.max_retry_attempts} "
-                f"attempts: {exc}"
+                f"NEA Cambodia unreachable after {self._settings.max_retry_attempts} attempts: {exc}"
             ) from exc
         except PermanentHTTPError as exc:
             raise NeaGovKhFetchError(f"NEA Cambodia refused {url}: {exc}") from exc

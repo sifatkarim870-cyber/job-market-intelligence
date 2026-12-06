@@ -486,9 +486,7 @@ def _detect_remote(body: str) -> str | None:
     return None
 
 
-def parse_detail(
-    job_id: str, html: str, url: str | None = None, listing_page: int | None = None
-) -> RawLexpressMuJob:
+def parse_detail(job_id: str, html: str, url: str | None = None, listing_page: int | None = None) -> RawLexpressMuJob:
     """Parse one ad page."""
     soup = BeautifulSoup(html or "", "html.parser")
     main = soup.find("main") or soup

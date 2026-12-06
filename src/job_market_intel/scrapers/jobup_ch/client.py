@@ -115,9 +115,7 @@ class JobupChClient:
             try:
                 content = gzip.decompress(content)
             except OSError as exc:
-                raise JobupChResponseError(
-                    f"jobup.ch sitemap {url} is gzip but does not decompress: {exc}"
-                ) from exc
+                raise JobupChResponseError(f"jobup.ch sitemap {url} is gzip but does not decompress: {exc}") from exc
             if len(content) > self._settings.max_sitemap_bytes:
                 raise JobupChResponseError(
                     f"jobup.ch sitemap {url} inflates to {len(content)} bytes, over the "
@@ -147,8 +145,7 @@ class JobupChClient:
         root_tag, root = JobupChClient._root_tag(xml)
         if root_tag != "urlset":
             raise JobupChResponseError(
-                f"jobup.ch job sitemap root is <{root_tag}>, not <urlset>; "
-                "the advertised format changed."
+                f"jobup.ch job sitemap root is <{root_tag}>, not <urlset>; the advertised format changed."
             )
         out: list[tuple[str, str, str | None]] = []
         for node in root.findall(f"{_SITEMAP_NS}url"):
@@ -262,9 +259,7 @@ class JobupChClient:
         response = self._get(url, timeout=self._settings.request_timeout_seconds)
         return response.text
 
-    def fetch_raw_jobs(
-        self, max_jobs: int | None = None
-    ) -> tuple[list[RawJobupChJob], dict[str, str], int]:
+    def fetch_raw_jobs(self, max_jobs: int | None = None) -> tuple[list[RawJobupChJob], dict[str, str], int]:
         """Read the sitemap and fetch the selected ad pages.
 
         Returns ``(raw_jobs, failures, sitemap_entries)``. ``failures`` maps a
@@ -318,8 +313,7 @@ class JobupChClient:
 
         if not records and not failures:
             raise JobupChResponseError(
-                "jobup.ch discovery succeeded but no ad page was fetched -- "
-                "raised rather than returned empty."
+                "jobup.ch discovery succeeded but no ad page was fetched -- raised rather than returned empty."
             )
         logger.info(
             "jobup.ch: {} sitemap entr(ies), {} selected, {} fetched, {} failure(s)",

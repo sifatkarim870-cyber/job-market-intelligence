@@ -263,9 +263,7 @@ class TestDiscovery:
             client.discover_job_urls(max_pages=2)
 
     def test_fetch_job_urls_applies_the_budget(self):
-        client = EmploiCdClient(
-            EmploiCdSettings(rate_limit_delay=0, max_jobs_per_run=2, fresh_rows=2)
-        )
+        client = EmploiCdClient(EmploiCdSettings(rate_limit_delay=0, max_jobs_per_run=2, fresh_rows=2))
         client.discover_job_urls = lambda max_pages=None: (
             [("u0", "0"), ("u1", "1"), ("u2", "2")],
             3,
@@ -436,18 +434,12 @@ class TestParser:
         assert job.salary_disclosed is False
 
     def test_a_slug_only_url_still_gets_the_canonical_numeric_id(self):
-        job = EmploiCdParser().parse_job(
-            _raw(job_id="business-development-lead-beni-butembo-goma-bunia")
-        )
+        job = EmploiCdParser().parse_job(_raw(job_id="business-development-lead-beni-butembo-goma-bunia"))
         assert job.source_job_id == "515161"
-        assert job.raw_payload["discovered_job_id"] == (
-            "business-development-lead-beni-butembo-goma-bunia"
-        )
+        assert job.raw_payload["discovered_job_id"] == ("business-development-lead-beni-butembo-goma-bunia")
 
     def test_the_broken_jsonld_ad_still_parses(self):
-        job = EmploiCdParser().parse_job(
-            _raw(BROKEN_DETAIL, "responsable-transit-hf-kinshasa-506522")
-        )
+        job = EmploiCdParser().parse_job(_raw(BROKEN_DETAIL, "responsable-transit-hf-kinshasa-506522"))
         assert job.source_job_id == "506522"
         assert job.job_title == "Responsable Transit (H/F) - Kinshasa"
         assert job.company_name == "CFAO RDC"
@@ -485,8 +477,7 @@ class TestParser:
 
     def test_no_description_is_none_not_the_title(self):
         html = NO_JSONLD.replace(
-            '<div class="job-description">Nous recherchons un chauffeur livreur '
-            "pour Kinshasa.</div>",
+            '<div class="job-description">Nous recherchons un chauffeur livreur pour Kinshasa.</div>',
             "",
         )
         job = EmploiCdParser().parse_job(_raw(html, "chauffeur-livreur"))
@@ -529,9 +520,7 @@ class TestPipelineDryRun:
             [_raw()],
             pages=4,
         )
-        result = EmploiCdPipeline(settings=EmploiCdSettings(rate_limit_delay=0), client=client).run(
-            store_db=False
-        )
+        result = EmploiCdPipeline(settings=EmploiCdSettings(rate_limit_delay=0), client=client).run(store_db=False)
         assert result.pages_scraped == 4
         assert result.raw_count == 1
         assert result.parsed_count == 1
@@ -541,9 +530,7 @@ class TestPipelineDryRun:
 
     def test_zero_discovered_postings_is_reported(self):
         client = self._Client([], [], pages=1)
-        result = EmploiCdPipeline(settings=EmploiCdSettings(rate_limit_delay=0), client=client).run(
-            store_db=False
-        )
+        result = EmploiCdPipeline(settings=EmploiCdSettings(rate_limit_delay=0), client=client).run(store_db=False)
         assert result.validation_passed is False
         assert result.parsed_count == 0
         assert any("Zero job items" in issue for issue in result.issues)
@@ -553,8 +540,6 @@ class TestPipelineDryRun:
             [("https://www.emploi.cd/ad", "x")],
             [_raw("<html></html>", "bad")],
         )
-        result = EmploiCdPipeline(settings=EmploiCdSettings(rate_limit_delay=0), client=client).run(
-            store_db=False
-        )
+        result = EmploiCdPipeline(settings=EmploiCdSettings(rate_limit_delay=0), client=client).run(store_db=False)
         assert result.validation_passed is False
         assert any("Zero jobs successfully parsed" in issue for issue in result.issues)

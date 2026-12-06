@@ -47,9 +47,7 @@ class TestClassifyOutcome:
 
     def test_block_with_nothing_collected_is_the_silent_failure(self) -> None:
         """The case CI escalates: challenged, and zero jobs to show for it."""
-        assert _scrape._classify_outcome(any_blocked=True, jobs_inserted=0) == (
-            _scrape.OUTCOME_BLOCKED
-        )
+        assert _scrape._classify_outcome(any_blocked=True, jobs_inserted=0) == (_scrape.OUTCOME_BLOCKED)
 
     def test_block_after_real_work_is_partial_not_blocked(self) -> None:
         """Measured locally: 16 jobs over 2 pages, then a challenge on page 2.
@@ -58,9 +56,7 @@ class TestClassifyOutcome:
         and could never let a working-but-frequently-challenged scraper reach
         the alerting threshold at all.
         """
-        assert _scrape._classify_outcome(any_blocked=True, jobs_inserted=16) == (
-            _scrape.OUTCOME_PARTIAL
-        )
+        assert _scrape._classify_outcome(any_blocked=True, jobs_inserted=16) == (_scrape.OUTCOME_PARTIAL)
 
     def test_partial_and_blocked_are_distinct_outcomes(self) -> None:
         """Guard against the two collapsing back together."""

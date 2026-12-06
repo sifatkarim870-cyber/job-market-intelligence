@@ -121,9 +121,7 @@ class JobsplusMtClient:
             company_hint=company_hint,
         )
 
-    def fetch_all_details(
-        self, targets: list[tuple[str, str, str | None]]
-    ) -> list[RawJobsplusMtJob]:
+    def fetch_all_details(self, targets: list[tuple[str, str, str | None]]) -> list[RawJobsplusMtJob]:
         """Fetch detail fragments for all discovered job targets."""
         results: list[RawJobsplusMtJob] = []
         total = len(targets)

@@ -76,10 +76,7 @@ class AdemLuClient:
 
         enriched: list[dict[str, Any]] = []
         with concurrent.futures.ThreadPoolExecutor(max_workers=self.settings.detail_concurrency) as executor:
-            future_to_item = {
-                executor.submit(self.fetch_offer_detail, str(it.get("ref"))): it
-                for it in items
-            }
+            future_to_item = {executor.submit(self.fetch_offer_detail, str(it.get("ref"))): it for it in items}
             for future in concurrent.futures.as_completed(future_to_item):
                 item = future_to_item[future]
                 try:

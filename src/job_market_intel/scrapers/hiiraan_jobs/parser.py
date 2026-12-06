@@ -103,15 +103,12 @@ def parse_detail(
     text = extract_pdf_text(pdf_bytes)
     if not text.strip():
         raise HiiraanJobsParseError(
-            f"Hiiraan posting {slug} yielded no text from its PDF; the file may "
-            "be scanned or corrupt."
+            f"Hiiraan posting {slug} yielded no text from its PDF; the file may be scanned or corrupt."
         )
 
     title = _field(text, "Position Title")
     if not title:
-        raise HiiraanJobsParseError(
-            f"Hiiraan posting {slug} has no 'Position Title:' field in its PDF."
-        )
+        raise HiiraanJobsParseError(f"Hiiraan posting {slug} has no 'Position Title:' field in its PDF.")
 
     location_raw = _field(text, "Location")
     # "Mogadishu, Somalia" -> city "Mogadishu", country "Somalia".

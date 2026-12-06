@@ -218,8 +218,7 @@ class TestJobIdFromHref:
         [
             ("/offre-emploi-benin/agent-livraison-cotonou-510021", "510021"),
             (
-                "https://www.emploibenin.com/offre-emploi-benin/"
-                "executive-assistant-senior-fr-ou-fren-cotonou-507960",
+                "https://www.emploibenin.com/offre-emploi-benin/executive-assistant-senior-fr-ou-fren-cotonou-507960",
                 "507960",
             ),
             (
@@ -275,9 +274,7 @@ class TestDiscovery:
             client.discover_job_urls(max_pages=2)
 
     def test_fetch_job_urls_applies_the_budget(self):
-        client = EmploiBeninClient(
-            EmploiBeninSettings(rate_limit_delay=0, max_jobs_per_run=2, fresh_rows=2)
-        )
+        client = EmploiBeninClient(EmploiBeninSettings(rate_limit_delay=0, max_jobs_per_run=2, fresh_rows=2))
         client.discover_job_urls = lambda max_pages=None: (
             [("u0", "0"), ("u1", "1"), ("u2", "2")],
             3,
@@ -296,23 +293,17 @@ class TestWindow:
         assert client.select_window(self._items(5), 10) == self._items(5)
 
     def test_the_newest_rows_are_always_taken(self):
-        client = EmploiBeninClient(
-            EmploiBeninSettings(rate_limit_delay=0, fresh_rows=3, start_offset=0)
-        )
+        client = EmploiBeninClient(EmploiBeninSettings(rate_limit_delay=0, fresh_rows=3, start_offset=0))
         chosen = client.select_window(self._items(10), 5)
         assert [jid for _, jid in chosen] == ["0000", "0001", "0002", "0003", "0004"]
 
     def test_the_tail_window_rotates(self):
-        client = EmploiBeninClient(
-            EmploiBeninSettings(rate_limit_delay=0, fresh_rows=2, start_offset=4)
-        )
+        client = EmploiBeninClient(EmploiBeninSettings(rate_limit_delay=0, fresh_rows=2, start_offset=4))
         chosen = client.select_window(self._items(10), 5)
         assert [jid for _, jid in chosen] == ["0000", "0001", "0006", "0007", "0008"]
 
     def test_the_window_wraps_around_the_tail(self):
-        client = EmploiBeninClient(
-            EmploiBeninSettings(rate_limit_delay=0, fresh_rows=0, start_offset=8)
-        )
+        client = EmploiBeninClient(EmploiBeninSettings(rate_limit_delay=0, fresh_rows=0, start_offset=8))
         chosen = client.select_window(self._items(10), 4)
         assert [jid for _, jid in chosen] == ["0008", "0009", "0000", "0001"]
 
@@ -491,18 +482,12 @@ class TestParser:
         assert "Parakou" not in job.location_cleaned
 
     def test_a_slug_only_url_still_gets_the_canonical_numeric_id(self):
-        job = EmploiBeninParser().parse_job(
-            _raw(job_id="executive-assistant-senior-fr-ou-fren-cotonou-507960")
-        )
+        job = EmploiBeninParser().parse_job(_raw(job_id="executive-assistant-senior-fr-ou-fren-cotonou-507960"))
         assert job.source_job_id == "507960"
-        assert job.raw_payload["discovered_job_id"] == (
-            "executive-assistant-senior-fr-ou-fren-cotonou-507960"
-        )
+        assert job.raw_payload["discovered_job_id"] == ("executive-assistant-senior-fr-ou-fren-cotonou-507960")
 
     def test_the_broken_jsonld_ad_still_parses(self):
-        job = EmploiBeninParser().parse_job(
-            _raw(BROKEN_DETAIL, "chef-cuisine-siege-lagos-expatrie-beninois-504285")
-        )
+        job = EmploiBeninParser().parse_job(_raw(BROKEN_DETAIL, "chef-cuisine-siege-lagos-expatrie-beninois-504285"))
         assert job.source_job_id == "504285"
         assert job.job_title == "Chef Cuisine - Siège de Lagos (Expatrié Béninois)"
         assert job.company_name == "GROUPE ADEV"
@@ -547,8 +532,7 @@ class TestParser:
 
     def test_no_description_is_none_not_the_title(self):
         html = NO_JSONLD.replace(
-            '<div class="job-description">Nous recherchons un chauffeur livreur '
-            "pour Cotonou.</div>",
+            '<div class="job-description">Nous recherchons un chauffeur livreur pour Cotonou.</div>',
             "",
         )
         job = EmploiBeninParser().parse_job(_raw(html, "chauffeur-livreur"))
@@ -591,9 +575,9 @@ class TestPipelineDryRun:
             [_raw()],
             pages=9,
         )
-        result = EmploiBeninPipeline(
-            settings=EmploiBeninSettings(rate_limit_delay=0), client=client
-        ).run(store_db=False)
+        result = EmploiBeninPipeline(settings=EmploiBeninSettings(rate_limit_delay=0), client=client).run(
+            store_db=False
+        )
         assert result.pages_scraped == 9
         assert result.raw_count == 1
         assert result.parsed_count == 1
@@ -603,9 +587,9 @@ class TestPipelineDryRun:
 
     def test_zero_discovered_postings_is_reported(self):
         client = self._Client([], [], pages=1)
-        result = EmploiBeninPipeline(
-            settings=EmploiBeninSettings(rate_limit_delay=0), client=client
-        ).run(store_db=False)
+        result = EmploiBeninPipeline(settings=EmploiBeninSettings(rate_limit_delay=0), client=client).run(
+            store_db=False
+        )
         assert result.validation_passed is False
         assert result.parsed_count == 0
         assert any("Zero job items" in issue for issue in result.issues)
@@ -615,8 +599,8 @@ class TestPipelineDryRun:
             [("https://www.emploibenin.com/offre-emploi-benin/ad", "x")],
             [_raw("<html></html>", "bad")],
         )
-        result = EmploiBeninPipeline(
-            settings=EmploiBeninSettings(rate_limit_delay=0), client=client
-        ).run(store_db=False)
+        result = EmploiBeninPipeline(settings=EmploiBeninSettings(rate_limit_delay=0), client=client).run(
+            store_db=False
+        )
         assert result.validation_passed is False
         assert any("Zero jobs successfully parsed" in issue for issue in result.issues)

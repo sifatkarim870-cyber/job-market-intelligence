@@ -70,9 +70,7 @@ class RemoteOKPipeline:
             repository = JobRepository()
         self.repository = repository
 
-    def run(
-        self, *, store_db: bool = True, session_override: Any | None = None
-    ) -> RemoteOKPipelineRunResult:
+    def run(self, *, store_db: bool = True, session_override: Any | None = None) -> RemoteOKPipelineRunResult:
         """Run the RemoteOK pipeline end-to-end.
 
         Args:
@@ -127,9 +125,7 @@ class RemoteOKPipeline:
         result: RemoteOKPipelineRunResult,
     ) -> None:
         source_id = self.repository.get_source_id_by_code(session, "remoteok")
-        session_id = self.repository.create_scraping_session(
-            session, source_id=source_id, trigger_type="manual"
-        )
+        session_id = self.repository.create_scraping_session(session, source_id=source_id, trigger_type="manual")
         result.session_id = session_id
 
         counts = self.repository.save_cleaned_jobs(

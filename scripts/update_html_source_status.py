@@ -43,9 +43,7 @@ def load_json(path: Path):
 
 
 def git(*args: str) -> subprocess.CompletedProcess:
-    return subprocess.run(
-        ["git", *args], cwd=str(ROOT), capture_output=True, text=True, encoding="utf-8"
-    )
+    return subprocess.run(["git", *args], cwd=str(ROOT), capture_output=True, text=True, encoding="utf-8")
 
 
 def write_sources(data: dict) -> None:
@@ -66,9 +64,7 @@ def disabled_note(today: str, result: dict, audit: dict) -> str:
     if result["status"] == "OK":
         kept = int(audit.get("kept", 0))
         first = audit.get("first_reason") or "no job posting among the rows stored"
-        reason = (
-            f"parsed records but the audit kept {kept} posting(s); examples rejected as {first}"
-        )
+        reason = f"parsed records but the audit kept {kept} posting(s); examples rejected as {first}"
         detail = ""
     if detail:
         reason = f"{reason}; observed: {detail[:120]}"
@@ -165,9 +161,7 @@ def main() -> int:
         verified_list = set(json.loads(VERIFIED.read_text(encoding="utf-8")).get("sources", {}))
 
     data = json.loads(SOURCES.read_text(encoding="utf-8"))
-    verified, disabled = apply_status(
-        data, tests, persisted, audit, verified_list, date.today().isoformat()
-    )
+    verified, disabled = apply_status(data, tests, persisted, audit, verified_list, date.today().isoformat())
 
     if args.dry_run:
         for code, note in verified:
@@ -181,10 +175,7 @@ def main() -> int:
     else:
         write_sources(data)
 
-    print(
-        f"updated {len(verified) + len(disabled)} entries: "
-        f"{len(verified)} enabled, {len(disabled)} disabled"
-    )
+    print(f"updated {len(verified) + len(disabled)} entries: {len(verified)} enabled, {len(disabled)} disabled")
     return 0
 
 

@@ -80,9 +80,7 @@ _ENV_LINE_RE = re.compile(r"^\s*#?\s*([A-Z][A-Z0-9_]*)=", re.MULTILINE)
 #: invisible to this guard, which is the exact failure mode the guard exists to
 #: prevent -- a variable that is read in code but absent from the declared list
 #: (or vice versa) would drift silently.
-_DB_CONFIG_CALL_RE = re.compile(
-    r'(?:_env_int|_env_bool|os\.getenv|os\.environ\.get)\(\s*"([A-Z][A-Z0-9_]*)"'
-)
+_DB_CONFIG_CALL_RE = re.compile(r'(?:_env_int|_env_bool|os\.getenv|os\.environ\.get)\(\s*"([A-Z][A-Z0-9_]*)"')
 
 
 def _documented_vars() -> set[str]:
@@ -204,9 +202,7 @@ def test_every_remoteok_settings_var_is_documented() -> None:
 
 def test_every_remoteok_validation_settings_var_is_documented() -> None:
     missing = _pydantic_settings_env_vars(RemoteOKValidationSettings) - _documented_vars()
-    assert not missing, (
-        f"RemoteOKValidationSettings reads {sorted(missing)}, undocumented in .env.example."
-    )
+    assert not missing, f"RemoteOKValidationSettings reads {sorted(missing)}, undocumented in .env.example."
 
 
 def test_every_indeed_settings_var_is_documented() -> None:
@@ -216,9 +212,7 @@ def test_every_indeed_settings_var_is_documented() -> None:
 
 def test_every_indeed_validation_settings_var_is_documented() -> None:
     missing = _pydantic_settings_env_vars(IndeedValidationSettings) - _documented_vars()
-    assert not missing, (
-        f"IndeedValidationSettings reads {sorted(missing)}, undocumented in .env.example."
-    )
+    assert not missing, f"IndeedValidationSettings reads {sorted(missing)}, undocumented in .env.example."
 
 
 def test_every_reed_settings_var_is_documented() -> None:
@@ -228,9 +222,7 @@ def test_every_reed_settings_var_is_documented() -> None:
 
 def test_every_reed_validation_settings_var_is_documented() -> None:
     missing = _pydantic_settings_env_vars(ReedValidationSettings) - _documented_vars()
-    assert not missing, (
-        f"ReedValidationSettings reads {sorted(missing)}, undocumented in .env.example."
-    )
+    assert not missing, f"ReedValidationSettings reads {sorted(missing)}, undocumented in .env.example."
 
 
 def test_every_emploitic_settings_var_is_documented() -> None:
@@ -240,9 +232,7 @@ def test_every_emploitic_settings_var_is_documented() -> None:
 
 def test_every_emploitic_validation_settings_var_is_documented() -> None:
     missing = _pydantic_settings_env_vars(EmploiticValidationSettings) - _documented_vars()
-    assert not missing, (
-        f"EmploiticValidationSettings reads {sorted(missing)}, undocumented in .env.example."
-    )
+    assert not missing, f"EmploiticValidationSettings reads {sorted(missing)}, undocumented in .env.example."
 
 
 def test_every_myjob_settings_var_is_documented() -> None:
@@ -252,9 +242,7 @@ def test_every_myjob_settings_var_is_documented() -> None:
 
 def test_every_myjob_validation_settings_var_is_documented() -> None:
     missing = _pydantic_settings_env_vars(MyJobValidationSettings) - _documented_vars()
-    assert not missing, (
-        f"MyJobValidationSettings reads {sorted(missing)}, undocumented in .env.example."
-    )
+    assert not missing, f"MyJobValidationSettings reads {sorted(missing)}, undocumented in .env.example."
 
 
 def test_every_jobam_settings_var_is_documented() -> None:
@@ -264,9 +252,7 @@ def test_every_jobam_settings_var_is_documented() -> None:
 
 def test_every_jobam_validation_settings_var_is_documented() -> None:
     missing = _pydantic_settings_env_vars(JobAmValidationSettings) - _documented_vars()
-    assert not missing, (
-        f"JobAmValidationSettings reads {sorted(missing)}, undocumented in .env.example."
-    )
+    assert not missing, f"JobAmValidationSettings reads {sorted(missing)}, undocumented in .env.example."
 
 
 def test_every_job51_settings_var_is_documented() -> None:
@@ -281,9 +267,7 @@ def test_every_glints_settings_var_is_documented() -> None:
 
 def test_every_glints_validation_settings_var_is_documented() -> None:
     missing = _pydantic_settings_env_vars(GlintsValidationSettings) - _documented_vars()
-    assert not missing, (
-        f"GlintsValidationSettings reads {sorted(missing)}, undocumented in .env.example."
-    )
+    assert not missing, f"GlintsValidationSettings reads {sorted(missing)}, undocumented in .env.example."
 
 
 def test_every_jobinja_settings_var_is_documented() -> None:
@@ -293,9 +277,7 @@ def test_every_jobinja_settings_var_is_documented() -> None:
 
 def test_every_jobinja_validation_settings_var_is_documented() -> None:
     missing = _pydantic_settings_env_vars(JobinjaValidationSettings) - _documented_vars()
-    assert not missing, (
-        f"JobinjaValidationSettings reads {sorted(missing)}, undocumented in .env.example."
-    )
+    assert not missing, f"JobinjaValidationSettings reads {sorted(missing)}, undocumented in .env.example."
 
 
 def test_every_irantalent_settings_var_is_documented() -> None:
@@ -305,9 +287,7 @@ def test_every_irantalent_settings_var_is_documented() -> None:
 
 def test_every_irantalent_validation_settings_var_is_documented() -> None:
     missing = _pydantic_settings_env_vars(IrantalentValidationSettings) - _documented_vars()
-    assert not missing, (
-        f"IrantalentValidationSettings reads {sorted(missing)}, undocumented in .env.example."
-    )
+    assert not missing, f"IrantalentValidationSettings reads {sorted(missing)}, undocumented in .env.example."
 
 
 def test_every_jobmaster_settings_var_is_documented() -> None:
@@ -317,9 +297,7 @@ def test_every_jobmaster_settings_var_is_documented() -> None:
 
 def test_every_jobmaster_validation_settings_var_is_documented() -> None:
     missing = _pydantic_settings_env_vars(JobmasterValidationSettings) - _documented_vars()
-    assert not missing, (
-        f"JobmasterValidationSettings reads {sorted(missing)}, undocumented in .env.example."
-    )
+    assert not missing, f"JobmasterValidationSettings reads {sorted(missing)}, undocumented in .env.example."
 
 
 def test_every_jobvision_settings_var_is_documented() -> None:
@@ -329,23 +307,17 @@ def test_every_jobvision_settings_var_is_documented() -> None:
 
 def test_every_jobvision_validation_settings_var_is_documented() -> None:
     missing = _pydantic_settings_env_vars(JobvisionValidationSettings) - _documented_vars()
-    assert not missing, (
-        f"JobvisionValidationSettings reads {sorted(missing)}, undocumented in .env.example."
-    )
+    assert not missing, f"JobvisionValidationSettings reads {sorted(missing)}, undocumented in .env.example."
 
 
 def test_every_job51_validation_settings_var_is_documented() -> None:
     missing = _pydantic_settings_env_vars(Job51ValidationSettings) - _documented_vars()
-    assert not missing, (
-        f"Job51ValidationSettings reads {sorted(missing)}, undocumented in .env.example."
-    )
+    assert not missing, f"Job51ValidationSettings reads {sorted(missing)}, undocumented in .env.example."
 
 
 def test_every_translation_settings_var_is_documented() -> None:
     missing = _pydantic_settings_env_vars(TranslationSettings) - _documented_vars()
-    assert not missing, (
-        f"TranslationSettings reads {sorted(missing)}, undocumented in .env.example."
-    )
+    assert not missing, f"TranslationSettings reads {sorted(missing)}, undocumented in .env.example."
 
 
 def test_every_scheduler_settings_var_is_documented() -> None:

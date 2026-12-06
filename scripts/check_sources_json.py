@@ -1,6 +1,6 @@
 import json
 
-with open("config/sources.json", "r", encoding="utf-8") as f:
+with open("config/sources.json", encoding="utf-8") as f:
     s = json.load(f)
 
 sources = s.get("sources", [])

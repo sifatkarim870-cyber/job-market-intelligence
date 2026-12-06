@@ -47,7 +47,7 @@ def test_jobnet_parser_with_json_ld() -> None:
         <div class="company-name">Future Bright Company Limited</div>
       </body>
     </html>
-    """
+    """  # noqa: E501
     raw = RawJobnetJob(
         url="https://www.jobnet.com.mm/job/procurement-assistant-future-bright-company-limited/140310",
         job_id="140310",

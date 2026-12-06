@@ -98,9 +98,7 @@ def kaggle(*args: str) -> subprocess.CompletedProcess:
 
 
 def code_of(nb: dict) -> str:
-    return "\n".join(
-        "".join(c["source"]) for c in nb.get("cells", []) if c.get("cell_type") == "code"
-    )
+    return "\n".join("".join(c["source"]) for c in nb.get("cells", []) if c.get("cell_type") == "code")
 
 
 def top_level_names(source: str) -> set[str]:
@@ -210,10 +208,7 @@ def verify(src: str) -> None:
             "the fix is void"
         )
     print(f"sanity: compiles, {len(funcs)} functions intact")
-    print(
-        f"        find_token() at line {token_at}, open_corpus() at line {corpus_at} "
-        "(preflight first)"
-    )
+    print(f"        find_token() at line {token_at}, open_corpus() at line {corpus_at} (preflight first)")
 
 
 def main(argv: list[str] | None = None) -> int:

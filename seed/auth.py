@@ -48,9 +48,7 @@ ROLES = [
 def seed_roles(conn: Connection) -> SeedResult:
     import json
 
-    rows = [
-        {"role_name": r["role_name"], "permissions": json.dumps(r["permissions"])} for r in ROLES
-    ]
+    rows = [{"role_name": r["role_name"], "permissions": json.dumps(r["permissions"])} for r in ROLES]
     return upsert_many(
         conn,
         schema="auth",
@@ -67,17 +65,13 @@ def seed_admin_user(conn: Connection) -> SeedResult:
         logger.info("ADMIN_EMAIL not set — skipping bootstrap admin creation (roles still seeded).")
         return result
 
-    existing = conn.execute(
-        text("SELECT user_id FROM auth.users WHERE email = :email"), {"email": admin_email}
-    ).first()
+    existing = conn.execute(text("SELECT user_id FROM auth.users WHERE email = :email"), {"email": admin_email}).first()
     if existing:
         result.unchanged = 1
         logger.info("Admin user %s already exists — no changes.", admin_email)
         return result
 
-    role_id = conn.execute(
-        text("SELECT role_id FROM auth.roles WHERE role_name = 'admin'")
-    ).scalar_one()
+    role_id = conn.execute(text("SELECT role_id FROM auth.roles WHERE role_name = 'admin'")).scalar_one()
 
     bootstrap_password = os.environ.get("ADMIN_BOOTSTRAP_PASSWORD")
     generated = False
@@ -90,10 +84,7 @@ def seed_admin_user(conn: Connection) -> SeedResult:
     # We create the user + roll an initial API key here; adapt if/when a
     # direct-login password column is formally added to the schema.
     conn.execute(
-        text(
-            "INSERT INTO auth.users (email, full_name, role_id, is_active) "
-            "VALUES (:email, :name, :role_id, TRUE)"
-        ),
+        text("INSERT INTO auth.users (email, full_name, role_id, is_active) VALUES (:email, :name, :role_id, TRUE)"),
         {"email": admin_email, "name": "Platform Administrator", "role_id": role_id},
     )
     user_id = conn.execute(
@@ -107,10 +98,7 @@ def seed_admin_user(conn: Connection) -> SeedResult:
     key_hash = hashlib.sha256(raw_api_key.encode()).hexdigest()
 
     conn.execute(
-        text(
-            "INSERT INTO auth.api_keys (user_id, key_hash, scopes) "
-            "VALUES (:user_id, :key_hash, :scopes)"
-        ),
+        text("INSERT INTO auth.api_keys (user_id, key_hash, scopes) VALUES (:user_id, :key_hash, :scopes)"),
         {"user_id": user_id, "key_hash": key_hash, "scopes": ["*"]},
     )
 
@@ -118,7 +106,5 @@ def seed_admin_user(conn: Connection) -> SeedResult:
     print(f"\n[seed.auth] Bootstrap admin created: {admin_email}")
     print(f"[seed.auth] API key (shown ONCE, store securely now): {raw_api_key}")
     if generated:
-        print(
-            "[seed.auth] (Set ADMIN_BOOTSTRAP_PASSWORD to control this in future environments.)\n"
-        )
+        print("[seed.auth] (Set ADMIN_BOOTSTRAP_PASSWORD to control this in future environments.)\n")
     return result

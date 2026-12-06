@@ -186,7 +186,6 @@ class TopJobsLkCleaner:
             )
         if raw_jobs and not cleaned:
             logger.error(
-                "every TopJobs posting failed cleaning -- the scraper will report "
-                "success while persisting nothing"
+                "every TopJobs posting failed cleaning -- the scraper will report success while persisting nothing"
             )
         return cleaned

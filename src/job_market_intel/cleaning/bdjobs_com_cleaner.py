@@ -241,9 +241,7 @@ class BdjobsCleaner:
                 raw_job.benefits_html,
             )
         ]
-        description_clean = clean_plain_text(
-            "\n\n".join(part for part in description_parts if part)
-        )
+        description_clean = clean_plain_text("\n\n".join(part for part in description_parts if part))
         location_cleaned = clean_plain_text(raw_job.location_text) or None
         skills = _clean_tags(raw_job.skills_raw)
         word_count = len(description_clean.split()) if description_clean else 0
@@ -257,8 +255,7 @@ class BdjobsCleaner:
         # rather than drop -- the same rule the TimesJobs/Glints cleaners use.
         if salary_min is not None and salary_max is not None and salary_min > salary_max:
             logger.warning(
-                "Bdjobs job {}: reversed salary range (min={}, max={}); "
-                "swapping to satisfy ck_job_salaries_range.",
+                "Bdjobs job {}: reversed salary range (min={}, max={}); swapping to satisfy ck_job_salaries_range.",
                 raw_job.source_job_id,
                 salary_min,
                 salary_max,

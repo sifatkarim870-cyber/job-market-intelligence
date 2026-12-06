@@ -28,9 +28,7 @@ class TestHealthyBatch:
         raw_jobs = [{"id": i} for i in range(25)]
         parsed_jobs = [make_raw_remotive_job(id=i) for i in range(25)]
 
-        report = RemotiveBatchValidator(settings=RemotiveValidationSettings()).validate(
-            raw_jobs, parsed_jobs
-        )
+        report = RemotiveBatchValidator(settings=RemotiveValidationSettings()).validate(raw_jobs, parsed_jobs)
 
         assert report.passed is True
         assert report.issues == []
@@ -139,9 +137,7 @@ class TestMissingFieldRates:
 
     def test_empty_tags_list_counts_as_missing(self, make_raw_remotive_job) -> None:
         parsed_jobs = [make_raw_remotive_job(id=1, tags=[])]
-        report = RemotiveBatchValidator(settings=_LENIENT_SETTINGS).validate(
-            [{"id": 1}], parsed_jobs
-        )
+        report = RemotiveBatchValidator(settings=_LENIENT_SETTINGS).validate([{"id": 1}], parsed_jobs)
 
         assert report.missing_field_rates["tags"] == 1.0
 
@@ -151,8 +147,6 @@ class TestMissingFieldRates:
         # None for it (see models.py), it correctly shows as "missing"
         # here too — same honest signal noted in the cleaner's tests.
         parsed_jobs = [make_raw_remotive_job(id=1, salary="Competitive")]
-        report = RemotiveBatchValidator(settings=_LENIENT_SETTINGS).validate(
-            [{"id": 1}], parsed_jobs
-        )
+        report = RemotiveBatchValidator(settings=_LENIENT_SETTINGS).validate([{"id": 1}], parsed_jobs)
 
         assert report.missing_field_rates["salary"] == 1.0

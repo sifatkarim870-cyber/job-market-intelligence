@@ -170,8 +170,7 @@ class AngolaEmpregoCleaner:
                 # Kept as the list it arrived as, so the shape is visible downstream.
                 "employment_type": raw_job.employment_type,
                 "listing_page": raw_job.listing_page,
-                "salary_published": raw_job.salary_min is not None
-                or raw_job.salary_max is not None,
+                "salary_published": raw_job.salary_min is not None or raw_job.salary_max is not None,
                 "language": "pt",
             }
         )

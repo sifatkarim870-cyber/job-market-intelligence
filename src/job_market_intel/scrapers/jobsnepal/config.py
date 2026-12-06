@@ -46,16 +46,10 @@ class JobsNepalSettings(BaseSettings):
         ),
     )
 
-    max_pages: int = Field(
-        default=6, ge=1, le=200, description="Listing pages to walk. ~12 postings per page."
-    )
-    max_jobs_per_run: int = Field(
-        default=60, ge=1, description="Cap on postings persisted in one run."
-    )
+    max_pages: int = Field(default=6, ge=1, le=200, description="Listing pages to walk. ~12 postings per page.")
+    max_jobs_per_run: int = Field(default=60, ge=1, description="Cap on postings persisted in one run.")
 
-    user_agent: str = Field(
-        default="job-market-intel-research (research@example.org)", description="Identifying UA."
-    )
+    user_agent: str = Field(default="job-market-intel-research (research@example.org)", description="Identifying UA.")
     request_timeout_seconds: int = Field(default=60, ge=1)
     max_retry_attempts: int = Field(default=3, ge=1)
     retry_initial_wait_seconds: float = Field(default=2.0, ge=0.0)
@@ -64,13 +58,9 @@ class JobsNepalSettings(BaseSettings):
     #: Detail pages are ~70 KB. 1.5s is comfortably inside what the site tolerates.
     inter_request_delay_seconds: float = Field(default=1.5, ge=0.0)
 
-    fetch_description: bool = Field(
-        default=True, description="Fetch each detail page for the body and metadata."
-    )
+    fetch_description: bool = Field(default=True, description="Fetch each detail page for the body and metadata.")
     stop_after_repeated_empty_pages: int = Field(default=2, ge=1)
-    min_links_per_page: int = Field(
-        default=5, ge=1, description="Tail threshold. Pages carry ~12 postings."
-    )
+    min_links_per_page: int = Field(default=5, ge=1, description="Tail threshold. Pages carry ~12 postings.")
 
     #: GitHub Actions datacenter IPs score plain ``requests`` as a bot and serve
     #: a Cloudflare "Just a moment..." challenge (403) on the sitemap *and* the
@@ -79,7 +69,6 @@ class JobsNepalSettings(BaseSettings):
     impersonate: str = Field(
         default="chrome",
         description=(
-            "curl_cffi browser impersonation profile ("
-            "e.g. ``chrome``, ``edge``, ``safari``). Empty string disables it."
+            "curl_cffi browser impersonation profile (e.g. ``chrome``, ``edge``, ``safari``). Empty string disables it."
         ),
     )

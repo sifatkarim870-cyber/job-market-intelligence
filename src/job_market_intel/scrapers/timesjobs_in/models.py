@@ -253,20 +253,15 @@ class RawTimesjobsJob(BaseModel):
         return cls(
             source_job_id=str(listing.get("jobId") or detail_dict.get("jobId") or ""),
             job_title=_text(detail_dict.get("title")) or _text(listing.get("title")) or "",
-            company_name=_text(detail_dict.get("companyName"))
-            or _text(listing.get("company"))
-            or "",
-            company_logo_url=_text(detail_dict.get("companyLogo"))
-            or _text(listing.get("companyLogo")),
+            company_name=_text(detail_dict.get("companyName")) or _text(listing.get("company")) or "",
+            company_logo_url=_text(detail_dict.get("companyLogo")) or _text(listing.get("companyLogo")),
             description_html=_text(detail_dict.get("description")),
             desired_candidate_html=_text(detail_dict.get("desiredCandidate")),
             perks_raw=_text(detail_dict.get("perks")),
             skills_raw=skills,
             location_text=location_text,
-            posting_date=_iso_date(detail_dict.get("postedAt"))
-            or _iso_date(listing.get("postDate")),
-            closing_date=_iso_date(detail_dict.get("expiresAt"))
-            or _iso_date(listing.get("expiryDate")),
+            posting_date=_iso_date(detail_dict.get("postedAt")) or _iso_date(listing.get("postDate")),
+            closing_date=_iso_date(detail_dict.get("expiresAt")) or _iso_date(listing.get("expiryDate")),
             employment_type_raw=_text(detail_dict.get("employmentType")),
             work_mode_raw=_text(detail_dict.get("jobType")) or _text(listing.get("jobType")),
             salary_min_raw=_int(detail_dict.get("minCtc")),

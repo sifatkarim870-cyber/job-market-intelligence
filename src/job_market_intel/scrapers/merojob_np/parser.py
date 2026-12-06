@@ -44,7 +44,7 @@ def _parse_iso_date(dt_str: str | None) -> datetime | None:
 class MerojobParser:
     """Transforms raw Merojob API objects into validated CleanedJob instances."""
 
-    def parse_job(
+    def parse_job(  # noqa: C901
         self,
         listing: dict[str, Any],
         detail: dict[str, Any] | None = None,
@@ -58,11 +58,7 @@ class MerojobParser:
             return None
 
         client = combined.get("client") or {}
-        company = (
-            client.get("client_name")
-            or client.get("org_name")
-            or "Confidential / Undisclosed"
-        ).strip()
+        company = (client.get("client_name") or client.get("org_name") or "Confidential / Undisclosed").strip()
 
         # Logo URL
         logo_url = None

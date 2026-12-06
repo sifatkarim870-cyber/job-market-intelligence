@@ -189,9 +189,7 @@ class TestSalary:
         assert _salary(_item()) == (20000, 25000, "UAH")
 
     def test_a_single_amount_fills_both_bounds(self):
-        item = _item(
-            salary={"amount": 30000, "amountFrom": None, "amountTo": None, "currency": "UAH"}
-        )
+        item = _item(salary={"amount": 30000, "amountFrom": None, "amountTo": None, "currency": "UAH"})
         assert _salary(item) == (30000, 30000, "UAH")
 
     def test_a_missing_salary_is_undisclosed(self):
@@ -203,9 +201,7 @@ class TestSalary:
         assert _salary(item) == (None, None, "UAH")
 
     def test_reversed_bounds_are_swapped(self):
-        item = _item(
-            salary={"amount": None, "amountFrom": 50000, "amountTo": 40000, "currency": "UAH"}
-        )
+        item = _item(salary={"amount": None, "amountFrom": 50000, "amountTo": 40000, "currency": "UAH"})
         assert _salary(item) == (40000, 50000, "UAH")
 
     def test_an_unknown_currency_falls_back_to_uah(self):

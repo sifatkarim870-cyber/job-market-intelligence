@@ -89,9 +89,7 @@ class BurzaradaHrPipeline:
 
             session.commit()
 
-            session_id = self.repository.create_scraping_session(
-                session, source_id=source_id, trigger_type="scheduled"
-            )
+            session_id = self.repository.create_scraping_session(session, source_id=source_id, trigger_type="scheduled")
             result.session_id = session_id
 
             counts = self.repository.save_cleaned_jobs(

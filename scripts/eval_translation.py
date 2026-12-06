@@ -121,9 +121,7 @@ def _corpus_context(session) -> dict[str, list[dict[str, object]]]:
     ).all()
     return {
         "languages": [{"language": row.language_code, "rows": row.rows} for row in languages],
-        "provenance": [
-            {"translated_by": row.translated_by, "rows": row.rows} for row in provenance
-        ],
+        "provenance": [{"translated_by": row.translated_by, "rows": row.rows} for row in provenance],
     }
 
 
@@ -284,10 +282,8 @@ def _build_report(
         f"| truncated | long trailing line, no terminal punctuation "
         f"(≥{MIN_TRUNCATION_TAIL_WORDS} words, or ≥{MIN_TRUNCATION_WORDS} in one paragraph) "
         f"| cut off at the token cap |",
-        f"| script_leak | ≥{NON_LATIN_RATIO_THRESHOLD:.0%} non-Latin letters "
-        f"| source script left in English |",
-        f"| repetition_loop | one 5-gram is ≥{REPETITION_RATIO_THRESHOLD:.0%} of tokens "
-        f"| NLLB loop collapse |",
+        f"| script_leak | ≥{NON_LATIN_RATIO_THRESHOLD:.0%} non-Latin letters | source script left in English |",
+        f"| repetition_loop | one 5-gram is ≥{REPETITION_RATIO_THRESHOLD:.0%} of tokens | NLLB loop collapse |",
         "",
         "`length_ratio` is hypothesis units ÷ source units (CJK characters count "
         "individually, other scripts count words). It is reported, not flagged: "
@@ -321,8 +317,7 @@ def _build_report(
         sources, hypotheses = run_meta["text"]
         lines.extend(
             [
-                "| # | job_id | lang | flags | len ratio | repeat | source (truncated) "
-                "| translation (truncated) |",
+                "| # | job_id | lang | flags | len ratio | repeat | source (truncated) | translation (truncated) |",
                 "|---:|---|---|---|---:|---:|---|---|",
             ]
         )
@@ -352,10 +347,9 @@ def _build_report(
             "## Reading this report",
             "",
             "- These are reference-free failure diagnostics, not a COMET/BLEU "
-            "score. They answer \"is it broken, and how?\", which is what a "
+            'score. They answer "is it broken, and how?", which is what a '
             "before/after comparison needs.",
-            "- Compare two runs by diffing `summary.json`; the sample is stable "
-            "for the same seed and corpus.",
+            "- Compare two runs by diffing `summary.json`; the sample is stable for the same seed and corpus.",
             "- A high `truncated` rate points at chunking and `max_new_tokens`; "
             "a high `repetition_loop` rate points at greedy decoding; a high "
             "`not_english`/`script_leak` rate points at language detection or "
@@ -451,14 +445,12 @@ def main() -> int:
     parser.add_argument(
         "--out-dir",
         default="reports/translation_eval",
-        help="Base output directory; a timestamped subdirectory is created "
-        "(default: reports/translation_eval).",
+        help="Base output directory; a timestamped subdirectory is created (default: reports/translation_eval).",
     )
     parser.add_argument(
         "--input-jsonl",
         default=None,
-        help="Score this JSONL instead of the database. "
-        "Fields: job_id, language, source, hypothesis.",
+        help="Score this JSONL instead of the database. Fields: job_id, language, source, hypothesis.",
     )
     args = parser.parse_args()
 
@@ -475,9 +467,7 @@ def main() -> int:
         languages: list[str] = sorted({record.language for record in records})
     else:
         with get_session() as session:
-            languages = _parse_languages(args.languages) or _top_languages(
-                session, args.top_languages
-            )
+            languages = _parse_languages(args.languages) or _top_languages(session, args.top_languages)
             context = _corpus_context(session)
             records, sampled_text = _sample_from_database(
                 session,

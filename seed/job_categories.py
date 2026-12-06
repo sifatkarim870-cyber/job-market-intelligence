@@ -149,8 +149,7 @@ def seed_job_categories(conn: Connection) -> SeedResult:
     )
 
     parent_ids = {
-        r.code: r.job_category_id
-        for r in conn.execute(text("SELECT code, job_category_id FROM ref.job_categories"))
+        r.code: r.job_category_id for r in conn.execute(text("SELECT code, job_category_id FROM ref.job_categories"))
     }
     child_rows = [
         {

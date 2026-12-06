@@ -180,9 +180,7 @@ class BlmisCleaner:
         salary_max = None
         salary_disclosed = salary_min is not None
 
-        currency_iso_code = (
-            map_oversea_currency(raw_job.country_text) if raw_job.is_oversea else _DEFAULT_CURRENCY
-        )
+        currency_iso_code = map_oversea_currency(raw_job.country_text) if raw_job.is_oversea else _DEFAULT_CURRENCY
 
         return CleanedJob(
             source_job_id=raw_job.source_job_id,

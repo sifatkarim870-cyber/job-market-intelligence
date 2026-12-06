@@ -205,9 +205,7 @@ class ReedQueryQueueRepository(AbstractRepository[Any]):
         table's own CHECK constraint with a less legible database error.
         """
         if status not in ("done", "failed"):
-            raise RepositoryError(
-                f"mark_query_result got status={status!r}; must be 'done' or 'failed'."
-            )
+            raise RepositoryError(f"mark_query_result got status={status!r}; must be 'done' or 'failed'.")
         session.execute(
             text(
                 "UPDATE ops.reed_search_queue SET "

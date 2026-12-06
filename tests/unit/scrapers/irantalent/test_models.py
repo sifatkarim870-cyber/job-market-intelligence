@@ -115,9 +115,7 @@ ANON_PAYLOAD = {
     "salary_to": 450_000_000,
     "is_show_salary": True,
     "employment_type": {"id": 187, "title": "Part Time", "title_farsi": "نیمه وقت"},
-    "job_category": [
-        {"id": 601, "title": "Accounting", "title_farsi": "حسابداری", "slug": "accounting"}
-    ],
+    "job_category": [{"id": 601, "title": "Accounting", "title_farsi": "حسابداری", "slug": "accounting"}],
     "is_anonymous": True,
     "brand_data": None,
     "anonymous_data": {

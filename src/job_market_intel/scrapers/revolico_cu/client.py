@@ -180,8 +180,7 @@ class RevolicoCuClient:
 
         if not records and not failures:
             raise RevolicoCuResponseError(
-                "discovery succeeded but every ad was dropped before fetching -- "
-                "raised rather than returned empty."
+                "discovery succeeded but every ad was dropped before fetching -- raised rather than returned empty."
             )
         logger.info("revolico_cu: {} record(s), {} failure(s)", len(records), len(failures))
         return records, failures

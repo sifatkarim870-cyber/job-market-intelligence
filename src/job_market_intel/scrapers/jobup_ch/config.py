@@ -129,14 +129,12 @@ class JobupChSettings(BaseSettings):
     sitemap_timeout_seconds: float = Field(
         default=180.0,
         gt=0,
-        description="The gzipped job sitemap was ~0.8 MB (5.9 MB inflated) on "
-        "2026-11-20, so it gets a longer budget.",
+        description="The gzipped job sitemap was ~0.8 MB (5.9 MB inflated) on 2026-11-20, so it gets a longer budget.",
     )
     max_sitemap_bytes: int = Field(
         default=64 * 1024 * 1024,
         ge=1,
-        description="Refuse an outsized sitemap (raw or inflated) rather than "
-        "buffering it indefinitely.",
+        description="Refuse an outsized sitemap (raw or inflated) rather than buffering it indefinitely.",
     )
     max_sitemap_depth: int = Field(
         default=5,

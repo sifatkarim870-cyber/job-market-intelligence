@@ -58,12 +58,8 @@ class RawTopJobsLkJob(BaseModel):
         description="True when the ad body is an image and has no extractable text.",
     )
 
-    employment_type: str | None = Field(
-        default=None, description="Employment label, e.g. 'Full Time' or 'Contract'."
-    )
-    work_mode: str | None = Field(
-        default=None, description="Onsite/Hybrid/Remote, from the ad-status labels."
-    )
+    employment_type: str | None = Field(default=None, description="Employment label, e.g. 'Full Time' or 'Contract'.")
+    work_mode: str | None = Field(default=None, description="Onsite/Hybrid/Remote, from the ad-status labels.")
     labels: list[str] = Field(default_factory=list, description="Every ad-status label.")
 
     posted_date: date | None = Field(default=None)

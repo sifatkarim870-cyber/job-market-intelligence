@@ -232,12 +232,8 @@ class TestListingUrl:
     def test_page_one_has_no_query_string(self):
         client = RwandaJobClient(RwandaJobSettings(rate_limit_delay=0))
         assert client.listing_url(0) == "https://www.rwandajob.com/job-vacancies-search-rwanda"
-        assert client.listing_url(1) == (
-            "https://www.rwandajob.com/job-vacancies-search-rwanda?page=1"
-        )
-        assert client.listing_url(4) == (
-            "https://www.rwandajob.com/job-vacancies-search-rwanda?page=4"
-        )
+        assert client.listing_url(1) == ("https://www.rwandajob.com/job-vacancies-search-rwanda?page=1")
+        assert client.listing_url(4) == ("https://www.rwandajob.com/job-vacancies-search-rwanda?page=4")
 
 
 class TestDiscovery:
@@ -263,9 +259,7 @@ class TestDiscovery:
             client.discover_job_urls(max_pages=2)
 
     def test_fetch_job_urls_applies_the_budget(self):
-        client = RwandaJobClient(
-            RwandaJobSettings(rate_limit_delay=0, max_jobs_per_run=2, fresh_rows=2)
-        )
+        client = RwandaJobClient(RwandaJobSettings(rate_limit_delay=0, max_jobs_per_run=2, fresh_rows=2))
         client.discover_job_urls = lambda max_pages=None: (
             [("u0", "0"), ("u1", "1"), ("u2", "2")],
             3,
@@ -284,23 +278,17 @@ class TestWindow:
         assert client.select_window(self._items(5), 10) == self._items(5)
 
     def test_the_newest_rows_are_always_taken(self):
-        client = RwandaJobClient(
-            RwandaJobSettings(rate_limit_delay=0, fresh_rows=3, start_offset=0)
-        )
+        client = RwandaJobClient(RwandaJobSettings(rate_limit_delay=0, fresh_rows=3, start_offset=0))
         chosen = client.select_window(self._items(10), 5)
         assert [jid for _, jid in chosen] == ["0000", "0001", "0002", "0003", "0004"]
 
     def test_the_tail_window_rotates(self):
-        client = RwandaJobClient(
-            RwandaJobSettings(rate_limit_delay=0, fresh_rows=2, start_offset=4)
-        )
+        client = RwandaJobClient(RwandaJobSettings(rate_limit_delay=0, fresh_rows=2, start_offset=4))
         chosen = client.select_window(self._items(10), 5)
         assert [jid for _, jid in chosen] == ["0000", "0001", "0006", "0007", "0008"]
 
     def test_the_window_wraps_around_the_tail(self):
-        client = RwandaJobClient(
-            RwandaJobSettings(rate_limit_delay=0, fresh_rows=0, start_offset=8)
-        )
+        client = RwandaJobClient(RwandaJobSettings(rate_limit_delay=0, fresh_rows=0, start_offset=8))
         chosen = client.select_window(self._items(10), 4)
         assert [jid for _, jid in chosen] == ["0008", "0009", "0000", "0001"]
 
@@ -453,9 +441,7 @@ class TestParser:
         assert job.source_job_id == "184383"
         assert job.job_title.startswith("Business Development")
         assert job.company_name == "BRISK MARKETING LTD."
-        assert job.company_logo_url == (
-            "https://www.rwandajob.com/sites/rwandajob.com/files/logo/brisk.png"
-        )
+        assert job.company_logo_url == ("https://www.rwandajob.com/sites/rwandajob.com/files/logo/brisk.png")
         assert job.location_cleaned == f"Kigali, {HOME_COUNTRY}"
         assert job.posting_date == datetime(2026, 11, 20)
         assert job.closing_date == datetime(2026, 11, 21)
@@ -504,13 +490,8 @@ class TestParser:
         job = RwandaJobParser().parse_job(_raw(AGENT_DETAIL, "digital-marketer-kigali-185107"))
         assert job.source_job_id == "185107"
         assert job.job_title == "Digital Marketer - Kigali"
-        assert job.employment_type_code is None, (
-            '"Fixed-term contract - Freelance - Part-time work" is three values'
-        )
-        assert (
-            job.raw_payload["employment_type_raw"]
-            == "Fixed-term contract - Freelance - Part-time work"
-        )
+        assert job.employment_type_code is None, '"Fixed-term contract - Freelance - Part-time work" is three values'
+        assert job.raw_payload["employment_type_raw"] == "Fixed-term contract - Freelance - Part-time work"
 
     def test_html_entities_in_titles_are_decoded(self):
         html = DETAIL.replace(
@@ -533,8 +514,7 @@ class TestParser:
 
     def test_no_description_is_none_not_the_title(self):
         html = NO_JSONLD.replace(
-            '<div class="job-description">We are recruiting a Warehouse Assistant '
-            "Manager for Kigali.</div>",
+            '<div class="job-description">We are recruiting a Warehouse Assistant Manager for Kigali.</div>',
             "",
         )
         job = RwandaJobParser().parse_job(_raw(html, "warehouse-assistant-manager"))
@@ -577,9 +557,7 @@ class TestPipelineDryRun:
             [_raw()],
             pages=5,
         )
-        result = RwandaJobPipeline(
-            settings=RwandaJobSettings(rate_limit_delay=0), client=client
-        ).run(store_db=False)
+        result = RwandaJobPipeline(settings=RwandaJobSettings(rate_limit_delay=0), client=client).run(store_db=False)
         assert result.pages_scraped == 5
         assert result.raw_count == 1
         assert result.parsed_count == 1
@@ -589,9 +567,7 @@ class TestPipelineDryRun:
 
     def test_zero_discovered_postings_is_reported(self):
         client = self._Client([], [], pages=1)
-        result = RwandaJobPipeline(
-            settings=RwandaJobSettings(rate_limit_delay=0), client=client
-        ).run(store_db=False)
+        result = RwandaJobPipeline(settings=RwandaJobSettings(rate_limit_delay=0), client=client).run(store_db=False)
         assert result.validation_passed is False
         assert result.parsed_count == 0
         assert any("Zero job items" in issue for issue in result.issues)
@@ -601,8 +577,6 @@ class TestPipelineDryRun:
             [("https://www.rwandajob.com/job-vacancies-rwanda/ad", "x")],
             [_raw("<html></html>", "bad")],
         )
-        result = RwandaJobPipeline(
-            settings=RwandaJobSettings(rate_limit_delay=0), client=client
-        ).run(store_db=False)
+        result = RwandaJobPipeline(settings=RwandaJobSettings(rate_limit_delay=0), client=client).run(store_db=False)
         assert result.validation_passed is False
         assert any("Zero jobs successfully parsed" in issue for issue in result.issues)

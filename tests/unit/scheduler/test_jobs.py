@@ -31,9 +31,7 @@ from job_market_intel.scrapers.remoteok import RemoteOKError
 
 class TestRunRemoteOKPipelineJob:
     @patch("job_market_intel.scheduler.jobs.RemoteOKPipeline")
-    def test_successful_run_constructs_and_runs_pipeline(
-        self, mock_pipeline_cls: MagicMock
-    ) -> None:
+    def test_successful_run_constructs_and_runs_pipeline(self, mock_pipeline_cls: MagicMock) -> None:
         mock_pipeline = mock_pipeline_cls.return_value
         mock_pipeline.run.return_value = MagicMock(
             inserted_count=3,
@@ -101,9 +99,7 @@ def _indeed_result(**overrides: object) -> MagicMock:
 
 class TestRunIndeedPipelineJob:
     @patch("job_market_intel.scheduler.jobs.IndeedPipeline")
-    def test_successful_run_constructs_and_runs_pipeline(
-        self, mock_pipeline_cls: MagicMock
-    ) -> None:
+    def test_successful_run_constructs_and_runs_pipeline(self, mock_pipeline_cls: MagicMock) -> None:
         mock_pipeline = mock_pipeline_cls.return_value
         mock_pipeline.run.return_value = [_indeed_result()]
 
@@ -125,9 +121,7 @@ class TestRunIndeedPipelineJob:
         run_indeed_pipeline_job()
 
     @patch("job_market_intel.scheduler.jobs.IndeedPipeline")
-    def test_queue_empty_does_not_raise_and_is_treated_as_idle(
-        self, mock_pipeline_cls: MagicMock
-    ) -> None:
+    def test_queue_empty_does_not_raise_and_is_treated_as_idle(self, mock_pipeline_cls: MagicMock) -> None:
         mock_pipeline_cls.return_value.run.return_value = [_indeed_result(queue_empty=True)]
 
         # An empty queue is a legitimate idle state, not an error - must
@@ -138,9 +132,7 @@ class TestRunIndeedPipelineJob:
     @patch("job_market_intel.scheduler.jobs.IndeedPipeline")
     def test_blocked_session_does_not_raise(self, mock_pipeline_cls: MagicMock) -> None:
         mock_pipeline_cls.return_value.run.return_value = [
-            _indeed_result(
-                queue_status="pending", blocked_reason="challenge detected on search page 1"
-            )
+            _indeed_result(queue_status="pending", blocked_reason="challenge detected on search page 1")
         ]
 
         # A controlled stop (IndeedBlockedError caught inside the

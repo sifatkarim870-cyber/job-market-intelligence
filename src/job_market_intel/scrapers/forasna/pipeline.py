@@ -27,9 +27,7 @@ class ForasnaPipelineRunResult(BaseModel):
     cleaned_count: int = Field(..., description="Records cleaned and normalized.")
     with_salary: int = Field(default=0, description="Postings carrying a pay figure.")
     with_description: int = Field(default=0, description="Postings carrying a body.")
-    non_eg_countries: int = Field(
-        default=0, description="Postings whose addressCountry is not Egypt."
-    )
+    non_eg_countries: int = Field(default=0, description="Postings whose addressCountry is not Egypt.")
     inserted_count: int = Field(default=0, description="New jobs inserted.")
     updated_count: int = Field(default=0, description="Existing jobs updated.")
     unchanged_count: int = Field(default=0, description="Skipped (identical content hash).")
@@ -82,9 +80,7 @@ class ForasnaPipeline:
             parsed_count=len(parsed),
             validation_passed=report.passed,
             cleaned_count=len(cleaned),
-            with_salary=sum(
-                1 for j in parsed if j.salary_min is not None or j.salary_max is not None
-            ),
+            with_salary=sum(1 for j in parsed if j.salary_min is not None or j.salary_max is not None),
             with_description=sum(1 for j in parsed if j.description),
             non_eg_countries=sum(1 for j in parsed if j.country and j.country.upper() != "EG"),
             fetch_failures=len(fetch_failures),

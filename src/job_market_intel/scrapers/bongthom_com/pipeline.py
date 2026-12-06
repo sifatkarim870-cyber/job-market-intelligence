@@ -70,9 +70,7 @@ class BongthomPipeline:
             repository = JobRepository()
         self.repository = repository
 
-    def run(
-        self, *, store_db: bool = True, session_override: Any | None = None
-    ) -> BongthomPipelineRunResult:
+    def run(self, *, store_db: bool = True, session_override: Any | None = None) -> BongthomPipelineRunResult:
         """Run the BongThom pipeline end-to-end.
 
         Fetching walks the open discovery cursor (no exclusion -- the client
@@ -129,9 +127,7 @@ class BongthomPipeline:
         result: BongthomPipelineRunResult,
     ) -> None:
         source_id = self.repository.get_source_id_by_code(session, "bongthom_com")
-        session_id = self.repository.create_scraping_session(
-            session, source_id=source_id, trigger_type="manual"
-        )
+        session_id = self.repository.create_scraping_session(session, source_id=source_id, trigger_type="manual")
         result.session_id = session_id
 
         counts = self.repository.save_cleaned_jobs(

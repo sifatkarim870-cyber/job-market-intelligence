@@ -83,17 +83,12 @@ def main() -> int:
         "--indeed-interval-hours",
         type=float,
         default=None,
-        help=(
-            "Override SCHEDULER_INDEED_SCRAPE_INTERVAL_HOURS for this run only "
-            "(does not modify .env)."
-        ),
+        help=("Override SCHEDULER_INDEED_SCRAPE_INTERVAL_HOURS for this run only (does not modify .env)."),
     )
     args = parser.parse_args()
 
     app_settings = get_settings()
-    configure_logging(
-        log_dir="logs/scheduler", console_level=app_settings.log_level, file_level="DEBUG"
-    )
+    configure_logging(log_dir="logs/scheduler", console_level=app_settings.log_level, file_level="DEBUG")
 
     if args.run_once or args.run_once_indeed:
         if args.run_once:

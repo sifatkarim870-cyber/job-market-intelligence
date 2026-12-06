@@ -109,9 +109,7 @@ def main(argv: list[str] | None = None) -> int:  # noqa: C901 - one linear audit
         source_home_country,
     )
 
-    engine = create_engine(
-        "postgresql+psycopg://app_user:changeme@localhost:5432/job_market_intelligence"
-    )
+    engine = create_engine("postgresql+psycopg://app_user:changeme@localhost:5432/job_market_intelligence")
 
     with Session(engine) as session:
         target = collapsed_row(session)
@@ -218,14 +216,12 @@ def main(argv: list[str] | None = None) -> int:  # noqa: C901 - one linear audit
                     r.is_global_remote,
                 )
                 for r in (
-                    resolve_location_text(session, raw, default_country_iso2=iso)
-                    for raw in alias_texts[source_id]
+                    resolve_location_text(session, raw, default_country_iso2=iso) for raw in alias_texts[source_id]
                 )
             }
             if len(results) != 1:
                 logger.info(
-                    "  {:<14} SKIP - {} distinct resolutions across {} aliases, "
-                    "cannot attribute honestly",
+                    "  {:<14} SKIP - {} distinct resolutions across {} aliases, cannot attribute honestly",
                     source_code,
                     len(results),
                     len(alias_texts[source_id]),

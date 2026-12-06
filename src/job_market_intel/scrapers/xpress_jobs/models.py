@@ -196,23 +196,18 @@ class RawXpressJob(BaseModel):
 
         return cls(
             source_job_id=str(listing.get("jobId") or detail_dict.get("jobId") or ""),
-            job_title=_text(detail_dict.get("jobTitle"))
-            or _text(listing.get("jobTitle"))
-            or "",
+            job_title=_text(detail_dict.get("jobTitle")) or _text(listing.get("jobTitle")) or "",
             company_name=_text(organization.get("organizationName"))
             or _text(detail_dict.get("organizationName"))
             or _text(listing.get("organizationName"))
             or "",
             company_logo_url=logo_url,
             description_html=_text(detail_dict.get("jobInfo")),
-            location_text=_text(listing.get("locations"))
-            or _text(job_item.get("locations")),
-            posting_date=_datetime(detail_dict.get("createdDate"))
-            or _datetime(listing.get("createdDate")),
+            location_text=_text(listing.get("locations")) or _text(job_item.get("locations")),
+            posting_date=_datetime(detail_dict.get("createdDate")) or _datetime(listing.get("createdDate")),
             closing_date=_datetime(listing.get("expiryDateOnWebsite"))
             or _datetime(job_item.get("expiryDateOnWebsite")),
-            employment_type_raw=_text(listing.get("jobType"))
-            or _text(job_item.get("jobType")),
+            employment_type_raw=_text(listing.get("jobType")) or _text(job_item.get("jobType")),
             salary_min_raw=_salary_int(detail_dict.get("minSalary")),
             salary_max_raw=_salary_int(detail_dict.get("maxSalary")),
             is_remote=bool(listing.get("remote") or job_item.get("remote")),

@@ -37,9 +37,7 @@ def test_governador_celso_ramos_resolves_to_santa_catarina():
             text("SELECT count(*) FROM ref.cities WHERE city_name='Governador Celso Ramos'")
         ).scalar():
             pytest.skip("seed additions absent -- gate verified by unit suite")
-        res = resolve_location_text(
-            session, "Governador Celso Ramos, SC", default_country_iso2="BR"
-        )
+        res = resolve_location_text(session, "Governador Celso Ramos, SC", default_country_iso2="BR")
         city = (
             session.execute(
                 text("SELECT city_name FROM ref.cities WHERE city_id=:c"),
@@ -71,9 +69,7 @@ def test_governador_celso_ramos_resolves_to_santa_catarina():
 
 def test_parauapebas_resolves_to_para():
     with get_session() as session:
-        if not session.execute(
-            text("SELECT count(*) FROM ref.cities WHERE city_name='Parauapebas'")
-        ).scalar():
+        if not session.execute(text("SELECT count(*) FROM ref.cities WHERE city_name='Parauapebas'")).scalar():
             pytest.skip("seed additions absent")
         res = resolve_location_text(session, "Parauapebas, PA", default_country_iso2="BR")
         city = (
@@ -99,9 +95,7 @@ def test_parauapebas_resolves_to_para():
 def test_a_genuinely_us_posting_on_a_foreign_board_still_resolves_to_the_us():
     """The case a blanket override to the home country would corrupt."""
     with get_session() as session:
-        res = resolve_location_text(
-            session, "Philadelphia, Pennsylvania", default_country_iso2="BR"
-        )
+        res = resolve_location_text(session, "Philadelphia, Pennsylvania", default_country_iso2="BR")
         country = (
             session.execute(
                 text("SELECT iso_code_2 FROM ref.countries WHERE country_id=:c"),
@@ -115,9 +109,7 @@ def test_a_genuinely_us_posting_on_a_foreign_board_still_resolves_to_the_us():
 
 def test_vagas_com_br_source_still_has_a_home_country():
     with get_session() as session:
-        source_id = session.execute(
-            text("SELECT source_id FROM ref.sources WHERE source_code='vagas_com_br'")
-        ).scalar()
+        source_id = session.execute(text("SELECT source_id FROM ref.sources WHERE source_code='vagas_com_br'")).scalar()
         if source_id is None:
             pytest.skip("vagas_com_br absent -- integration seed tests replace ref.sources mid-run")
         assert source_home_country(session, source_id) == "BR"

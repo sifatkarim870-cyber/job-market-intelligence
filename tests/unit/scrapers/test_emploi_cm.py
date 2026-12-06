@@ -228,13 +228,11 @@ class TestJobIdFromHref:
         [
             ("/offre-emploi-cameroun/commercial-douala-1253954", "1253954"),
             (
-                "https://www.emploi.cm/offre-emploi-cameroun/"
-                "chatgee-trafic-social-seo-yaounde-1256195",
+                "https://www.emploi.cm/offre-emploi-cameroun/chatgee-trafic-social-seo-yaounde-1256195",
                 "1256195",
             ),
             (
-                "/offre-emploi-cameroun/"
-                "infirmier-formateur-clinique-hf-expatriation-djibouti-djibouti-1255712/",
+                "/offre-emploi-cameroun/infirmier-formateur-clinique-hf-expatriation-djibouti-djibouti-1255712/",
                 "1255712",
             ),
             (
@@ -286,9 +284,7 @@ class TestDiscovery:
             client.discover_job_urls(max_pages=2)
 
     def test_fetch_job_urls_applies_the_budget(self):
-        client = EmploiCmClient(
-            EmploiCmSettings(rate_limit_delay=0, max_jobs_per_run=2, fresh_rows=2)
-        )
+        client = EmploiCmClient(EmploiCmSettings(rate_limit_delay=0, max_jobs_per_run=2, fresh_rows=2))
         client.discover_job_urls = lambda max_pages=None: (
             [("u0", "0"), ("u1", "1"), ("u2", "2")],
             3,
@@ -529,9 +525,7 @@ class TestJsonLd:
 
         soup = BeautifulSoup(BROKEN_DETAIL, "html.parser")
         data = extract_json_ld(soup)
-        assert data["title"] == (
-            "Infirmier Formateur Clinique H/F - (Expatriation : Djibouti) - Djibouti"
-        )
+        assert data["title"] == ("Infirmier Formateur Clinique H/F - (Expatriation : Djibouti) - Djibouti")
         assert data["identifier"]["value"] == "1255712"
         assert data["employmentType"] == "CDI"
 
@@ -575,9 +569,7 @@ class TestParser:
             )
         )
         assert job.source_job_id == "1255712"
-        assert job.job_title == (
-            "Infirmier Formateur Clinique H/F - (Expatriation : Djibouti) - Djibouti"
-        )
+        assert job.job_title == ("Infirmier Formateur Clinique H/F - (Expatriation : Djibouti) - Djibouti")
         assert job.company_name == "AFRICAWORK"
         assert job.employment_type_code == "full_time"
         assert job.description_clean and "hôpital" in job.description_clean
@@ -663,9 +655,7 @@ class TestPipelineDryRun:
             [_raw()],
             pages=17,
         )
-        result = EmploiCmPipeline(settings=EmploiCmSettings(rate_limit_delay=0), client=client).run(
-            store_db=False
-        )
+        result = EmploiCmPipeline(settings=EmploiCmSettings(rate_limit_delay=0), client=client).run(store_db=False)
         assert result.pages_scraped == 17
         assert result.raw_count == 1
         assert result.parsed_count == 1
@@ -675,9 +665,7 @@ class TestPipelineDryRun:
 
     def test_zero_discovered_postings_is_reported(self):
         client = self._Client([], [], pages=1)
-        result = EmploiCmPipeline(settings=EmploiCmSettings(rate_limit_delay=0), client=client).run(
-            store_db=False
-        )
+        result = EmploiCmPipeline(settings=EmploiCmSettings(rate_limit_delay=0), client=client).run(store_db=False)
         assert result.validation_passed is False
         assert result.parsed_count == 0
         assert any("Zero job items" in issue for issue in result.issues)
@@ -687,8 +675,6 @@ class TestPipelineDryRun:
             [("https://www.emploi.cm/offre-emploi-cameroun/ad", "x")],
             [_raw("<html></html>", "bad")],
         )
-        result = EmploiCmPipeline(settings=EmploiCmSettings(rate_limit_delay=0), client=client).run(
-            store_db=False
-        )
+        result = EmploiCmPipeline(settings=EmploiCmSettings(rate_limit_delay=0), client=client).run(store_db=False)
         assert result.validation_passed is False
         assert any("Zero jobs successfully parsed" in issue for issue in result.issues)

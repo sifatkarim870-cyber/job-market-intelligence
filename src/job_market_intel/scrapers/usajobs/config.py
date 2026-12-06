@@ -55,10 +55,7 @@ class USAJobsSettings(BaseSettings):
     )
     user_agent: str = Field(
         default="job-market-intel-research (research@example.org)",
-        description=(
-            "data.gov requires a User-Agent identifying the caller; a bare "
-            "browser string is rejected."
-        ),
+        description=("data.gov requires a User-Agent identifying the caller; a bare browser string is rejected."),
     )
 
     #: Keywords to walk. USAJOBS has no browse-all feed, so coverage comes from

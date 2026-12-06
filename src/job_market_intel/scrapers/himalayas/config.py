@@ -76,9 +76,7 @@ class HimalayasSettings(BaseSettings):
     )
     request_timeout_seconds: float = Field(default=25.0, gt=0, description="Per-request timeout.")
     max_retries: int = Field(default=3, ge=0, description="Attempts per request before giving up.")
-    retry_backoff_seconds: float = Field(
-        default=1.5, gt=0, description="Base delay for exponential backoff."
-    )
+    retry_backoff_seconds: float = Field(default=1.5, gt=0, description="Base delay for exponential backoff.")
     #: Tags that keep the corpus on the technical side it is built around.
     #: Unfiltered, the feed is dominated by healthcare and support roles, which
     #: are legitimate postings but are not what this dataset analyses.
@@ -92,7 +90,6 @@ class HimalayasSettings(BaseSettings):
             "Product",
         ],
         description=(
-            "parentCategories to keep, case-insensitive. Empty list disables the "
-            "filter and keeps everything."
+            "parentCategories to keep, case-insensitive. Empty list disables the filter and keeps everything."
         ),
     )

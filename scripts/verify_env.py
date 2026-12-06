@@ -115,9 +115,7 @@ def main() -> int:
     except ConfigurationError as exc:
         all_ok &= check("Database configuration loads and validates", False, str(exc))
     except Exception as exc:  # noqa: BLE001 — top-level diagnostic script
-        all_ok &= check(
-            "Database configuration loads and validates", False, f"unexpected error: {exc}"
-        )
+        all_ok &= check("Database configuration loads and validates", False, f"unexpected error: {exc}")
 
     print()
     if all_ok:

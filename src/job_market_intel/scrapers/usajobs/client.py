@@ -93,8 +93,7 @@ class USAJobsClient:
         except PermanentHTTPError as exc:
             if "401" in str(exc) or "403" in str(exc):
                 raise USAJobsAuthError(
-                    f"USAJOBS rejected the API key ({exc}). Check the value and "
-                    f"the key's hourly request budget."
+                    f"USAJOBS rejected the API key ({exc}). Check the value and the key's hourly request budget."
                 ) from exc
             raise USAJobsFetchError(f"USAJOBS refused {url}: {exc}") from exc
 

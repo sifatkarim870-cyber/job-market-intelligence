@@ -89,10 +89,7 @@ POSTING = {
 
 def detail_html(posting: dict | None = None) -> str:
     body = POSTING if posting is None else posting
-    return (
-        f'<html><head><script type="application/ld+json">{json.dumps(body)}</script>'
-        "</head><body></body></html>"
-    )
+    return f'<html><head><script type="application/ld+json">{json.dumps(body)}</script></head><body></body></html>'
 
 
 #: Trimmed from the live /rss.asp feed (2026-10-29): the description is
@@ -193,9 +190,7 @@ class TestListingLinks:
             "<html><head><title>Net-Empregos - Login de Candidato</title></head>"
             '<body><a href="/loginc.asp">Login</a></body></html>'
         )
-        sitemap = "\n".join(
-            f"https://www.net-empregos.com/1618{i:04d}/posting-{i}/" for i in range(1, 6)
-        )
+        sitemap = "\n".join(f"https://www.net-empregos.com/1618{i:04d}/posting-{i}/" for i in range(1, 6))
         client = NetEmpregosClient(
             NetEmpregosSettings(
                 max_pages=1,
@@ -210,9 +205,7 @@ class TestListingLinks:
         assert found["16180001"] == {"path": "/16180001/posting-1/", "page": 0}
 
     def test_no_listing_and_no_sitemap_raises(self) -> None:
-        client = NetEmpregosClient(
-            NetEmpregosSettings(max_pages=1, inter_request_delay_seconds=0.0)
-        )
+        client = NetEmpregosClient(NetEmpregosSettings(max_pages=1, inter_request_delay_seconds=0.0))
         client._fetch = lambda url: "<html><body>nothing</body></html>"  # type: ignore[method-assign]
         with pytest.raises(NetEmpregosResponseError, match="fallback yielded none"):
             client.discover_detail_paths()
@@ -267,10 +260,7 @@ class TestListingLinks:
 
     def test_a_repeated_page_is_not_counted_twice(self) -> None:
         """First listing wins, so a posting reachable from two pages is fetched once."""
-        body = (
-            '<a href="/16131249/especialista-de-apoio/">a</a>'
-            '<a href="/16131250/carpinteiros-de-cofragem/">b</a>'
-        )
+        body = '<a href="/16131249/especialista-de-apoio/">a</a><a href="/16131250/carpinteiros-de-cofragem/">b</a>'
         client = NetEmpregosClient(
             NetEmpregosSettings(
                 max_pages=2,
@@ -335,9 +325,7 @@ class TestDates:
 
 class TestLocation:
     def test_country_is_the_iso_code(self) -> None:
-        label, country, city, region, postal, street = _extract_location(
-            {"jobLocation": POSTING["jobLocation"]}
-        )
+        label, country, city, region, postal, street = _extract_location({"jobLocation": POSTING["jobLocation"]})
         assert country == "PT"
         assert (city, region) == ("Lisboa", "Lisboa")
         assert label == "Lisboa"
@@ -386,10 +374,7 @@ class TestParser:
                 "logo": {"@type": "ImageObject", "url": "https://x/l.png"},
             },
         }
-        assert (
-            NetEmpregosParser().parse("1", detail_html(payload)).company_logo_url
-            == "https://x/l.png"
-        )
+        assert NetEmpregosParser().parse("1", detail_html(payload)).company_logo_url == "https://x/l.png"
 
     def test_no_title_raises(self) -> None:
         with pytest.raises(NetEmpregosParseError, match="no title"):

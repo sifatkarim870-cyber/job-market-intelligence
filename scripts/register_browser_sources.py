@@ -38,8 +38,7 @@ BROWSER_SCRIPT = "scripts/run_browser_scraper.py"
 #: code -> why it needs a browser
 MOVES: dict[str, str] = {
     "ethiojobs": (
-        "client-side rendered: plain HTTP returns the shell, the job list only "
-        "exists after the page's JavaScript runs"
+        "client-side rendered: plain HTTP returns the shell, the job list only exists after the page's JavaScript runs"
     ),
     "bumeran_com_ar": "client-side rendered: the job list is built by JavaScript",
     "bumeran_com_pe": "client-side rendered: the job list is built by JavaScript",
@@ -58,9 +57,7 @@ def load_results() -> dict[str, dict]:
 
 
 def git(*args: str) -> subprocess.CompletedProcess:
-    return subprocess.run(
-        ["git", *args], cwd=str(ROOT), capture_output=True, text=True, encoding="utf-8"
-    )
+    return subprocess.run(["git", *args], cwd=str(ROOT), capture_output=True, text=True, encoding="utf-8")
 
 
 def write_sources(data: dict) -> None:

@@ -2,8 +2,6 @@
 
 from __future__ import annotations
 
-import pytest
-
 from job_market_intel.scrapers.emploi_ci.models import RawEmploiCiJob
 from job_market_intel.scrapers.emploi_ci.parser import EmploiCiParser
 
@@ -94,7 +92,7 @@ SAMPLE_REPAIRED_JSON_LD_HTML = """
     </div>
 </body>
 </html>
-"""
+"""  # noqa: E501
 
 SAMPLE_FALLBACK_HTML = """
 <!DOCTYPE html>

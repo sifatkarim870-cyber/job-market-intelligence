@@ -20,9 +20,7 @@ from sqlalchemy import create_engine, text
 
 DSN = "postgresql+psycopg://app_user:changeme@localhost:5432/job_market_intelligence"
 
-BACKFILL = (
-    pathlib.Path(__file__).resolve().parents[3] / "scripts" / "backfill_missing_salary_rows.py"
-)
+BACKFILL = pathlib.Path(__file__).resolve().parents[3] / "scripts" / "backfill_missing_salary_rows.py"
 
 
 def _module():

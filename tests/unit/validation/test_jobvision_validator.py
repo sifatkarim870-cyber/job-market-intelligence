@@ -26,9 +26,7 @@ class TestSettings:
 
 class TestValidateBatch:
     def test_healthy_batch_passes(self, make_raw_jobvision_job) -> None:
-        validator = JobvisionBatchValidator(
-            settings=JobvisionValidationSettings(min_expected_jobs=2)
-        )
+        validator = JobvisionBatchValidator(settings=JobvisionValidationSettings(min_expected_jobs=2))
         raw = [{}, {}]
         parsed = [make_raw_jobvision_job(), make_raw_jobvision_job(source_job_id="2222222")]
         report = validator.validate(raw, parsed)
@@ -36,9 +34,7 @@ class TestValidateBatch:
         assert not report.issues
 
     def test_below_minimum_fails(self, make_raw_jobvision_job) -> None:
-        validator = JobvisionBatchValidator(
-            settings=JobvisionValidationSettings(min_expected_jobs=10)
-        )
+        validator = JobvisionBatchValidator(settings=JobvisionValidationSettings(min_expected_jobs=10))
         report = validator.validate([{}, {}], [make_raw_jobvision_job()])
         assert not report.passed
 

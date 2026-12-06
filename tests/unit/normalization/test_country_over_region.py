@@ -110,10 +110,7 @@ class TestTheCollisionIsReal:
     def test_both_targets_exist(self, session):
         """Guard against the fixture drifting: GE country and a US 'Georgia' region."""
         assert (
-            session.execute(
-                text("SELECT count(*) FROM ref.countries WHERE country_name = 'Georgia'")
-            ).scalar_one()
-            == 1
+            session.execute(text("SELECT count(*) FROM ref.countries WHERE country_name = 'Georgia'")).scalar_one() == 1
         )
         assert (
             session.execute(

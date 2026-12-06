@@ -127,9 +127,7 @@ _HOME_WORK_SUFFIX_RE = re.compile(
 )
 
 #: Trailing call-to-action chrome the custom-layout ad body carries.
-_TRAILING_CHROME = frozenset(
-    {"Ansøg", "Apply", "Læs mere", "Read more", "Gem", "Se jobbet", "Ansøg nu"}
-)
+_TRAILING_CHROME = frozenset({"Ansøg", "Apply", "Læs mere", "Read more", "Gem", "Se jobbet", "Ansøg nu"})
 
 _MONTHS = {
     "januar": 1,
@@ -397,9 +395,7 @@ def extract_description(  # noqa: C901 - one branch per page layout
             element = soup.select_one(selector)
             if element is None:
                 continue
-            text = _blocks_text(element) or _strip_trailing_chrome(
-                _normalise_block(element.get_text("\n", strip=True))
-            )
+            text = _blocks_text(element) or _strip_trailing_chrome(_normalise_block(element.get_text("\n", strip=True)))
             if text:
                 return text, source
 

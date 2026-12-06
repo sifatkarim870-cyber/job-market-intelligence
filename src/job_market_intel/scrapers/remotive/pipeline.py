@@ -78,9 +78,7 @@ class RemotivePipeline:
             repository = JobRepository()
         self.repository = repository
 
-    def run(
-        self, *, store_db: bool = True, session_override: Any | None = None
-    ) -> RemotivePipelineRunResult:
+    def run(self, *, store_db: bool = True, session_override: Any | None = None) -> RemotivePipelineRunResult:
         """Run the Remotive pipeline end-to-end.
 
         Args:
@@ -135,9 +133,7 @@ class RemotivePipeline:
         result: RemotivePipelineRunResult,
     ) -> None:
         source_id = self.repository.get_source_id_by_code(session, "remotive")
-        session_id = self.repository.create_scraping_session(
-            session, source_id=source_id, trigger_type="manual"
-        )
+        session_id = self.repository.create_scraping_session(session, source_id=source_id, trigger_type="manual")
         result.session_id = session_id
 
         counts = self.repository.save_cleaned_jobs(

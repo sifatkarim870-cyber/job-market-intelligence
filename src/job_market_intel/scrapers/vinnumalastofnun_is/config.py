@@ -75,9 +75,7 @@ class VinnumalastofnunIsSettings(BaseSettings):
         description="Human-facing vacancy list page (also the Referer).",
     )
     graphql_url: str = Field(default=_API, description="Apollo GraphQL endpoint.")
-    generic_list_id: str = Field(
-        default=_LIST_ID, description="Persisted id of the 'laus storf' generic list."
-    )
+    generic_list_id: str = Field(default=_LIST_ID, description="Persisted id of the 'laus storf' generic list.")
     persisted_query_hash: str = Field(
         default=_PERSISTED_HASH,
         description="Apollo persisted-query sha256 used by the listing page.",

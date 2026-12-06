@@ -73,9 +73,7 @@ class KariyerNetPipeline:
                 KariyerNetValidationSettings,
             )
 
-            validator = KariyerNetBatchValidator(
-                settings=validation_settings or KariyerNetValidationSettings()
-            )
+            validator = KariyerNetBatchValidator(settings=validation_settings or KariyerNetValidationSettings())
         self.validator = validator
 
         if cleaner is None:
@@ -102,8 +100,7 @@ class KariyerNetPipeline:
         cap = self.settings.max_jobs_per_run
         if len(cleaned_jobs) > cap:
             logger.info(
-                "Kariyer.net run cap: keeping {} of {} cleaned jobs "
-                "(KARIYER_NET_MAX_JOBS_PER_RUN={})",
+                "Kariyer.net run cap: keeping {} of {} cleaned jobs (KARIYER_NET_MAX_JOBS_PER_RUN={})",
                 cap,
                 len(cleaned_jobs),
                 cap,
@@ -119,9 +116,7 @@ class KariyerNetPipeline:
             issues=list(getattr(validation_report, "issues", []) or []),
         )
         if fetch_failures:
-            result.issues.append(
-                f"{len(fetch_failures)} detail call(s) failed; see the log for job ids"
-            )
+            result.issues.append(f"{len(fetch_failures)} detail call(s) failed; see the log for job ids")
 
         if not store_db:
             logger.info("Kariyer.net pipeline dry-run complete (store_db=False).")

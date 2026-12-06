@@ -84,9 +84,7 @@ def main() -> int:
         suspects_total += suspect
         avg = sum(d for _, _, d in items) // max(1, len(items))
         flag = "  <-- SUSPECT" if suspect or short == n else ""
-        print(
-            f"{code:28} rows={n:3} no-desc={short:3} suspect-url={suspect:3} avg-desc={avg:5}{flag}"
-        )
+        print(f"{code:28} rows={n:3} no-desc={short:3} suspect-url={suspect:3} avg-desc={avg:5}{flag}")
         for t, u, d in items[: args.show]:
             print(f"     {t[:60]!r} {u[:70]} desc={d}")
 

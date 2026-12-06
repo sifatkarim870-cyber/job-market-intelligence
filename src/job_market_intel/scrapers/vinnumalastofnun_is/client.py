@@ -119,9 +119,7 @@ class VinnumalastofnunIsClient:
                 continue
             return response
 
-        raise VinnumalastofnunIsFetchError(
-            f"island.is refused {url[:120]}: {last_error}"
-        ) from last_error
+        raise VinnumalastofnunIsFetchError(f"island.is refused {url[:120]}: {last_error}") from last_error
 
     # -- listing -----------------------------------------------------------
 
@@ -144,12 +142,8 @@ class VinnumalastofnunIsClient:
                 "sha256Hash": self._settings.persisted_query_hash,
             }
         }
-        encoded_variables = requests.utils.quote(
-            json.dumps(variables, separators=(",", ":")), safe=""
-        )
-        encoded_extensions = requests.utils.quote(
-            json.dumps(extensions, separators=(",", ":")), safe=""
-        )
+        encoded_variables = requests.utils.quote(json.dumps(variables, separators=(",", ":")), safe="")
+        encoded_extensions = requests.utils.quote(json.dumps(extensions, separators=(",", ":")), safe="")
         return (
             f"{self._settings.graphql_url}?operationName=GetGenericListItems"
             f"&variables={encoded_variables}&extensions={encoded_extensions}"
@@ -171,20 +165,15 @@ class VinnumalastofnunIsClient:
         try:
             document = response.json()
         except ValueError as exc:
-            raise VinnumalastofnunIsResponseError(
-                f"island.is GraphQL page {page} was not JSON: {exc}"
-            ) from exc
+            raise VinnumalastofnunIsResponseError(f"island.is GraphQL page {page} was not JSON: {exc}") from exc
 
         errors = document.get("errors") if isinstance(document, dict) else None
         if errors:
-            raise VinnumalastofnunIsResponseError(
-                f"island.is GraphQL page {page} returned errors: {str(errors)[:300]}"
-            )
+            raise VinnumalastofnunIsResponseError(f"island.is GraphQL page {page} returned errors: {str(errors)[:300]}")
         data = (document.get("data") or {}).get("getGenericListItems")
         if not isinstance(data, dict) or "items" not in data:
             raise VinnumalastofnunIsResponseError(
-                f"island.is GraphQL page {page} carried no getGenericListItems.items; "
-                "the API shape changed."
+                f"island.is GraphQL page {page} carried no getGenericListItems.items; the API shape changed."
             )
         return data
 
@@ -220,9 +209,7 @@ class VinnumalastofnunIsClient:
                 "the board is empty."
             )
 
-        pages_available = (
-            (total + self._settings.page_size - 1) // self._settings.page_size if total else 1
-        )
+        pages_available = (total + self._settings.page_size - 1) // self._settings.page_size if total else 1
         pages_to_scan = min(max(pages_available, 1), self._settings.max_pages_scanned)
         for page in range(2, pages_to_scan + 1):
             document = self.search_page(page)
@@ -270,9 +257,7 @@ class VinnumalastofnunIsClient:
 
         apollo = self._apollo_state(response.text)
         if not apollo:
-            raise VinnumalastofnunIsResponseError(
-                f"island.is ad {job_id} carried no __NEXT_DATA__ apolloState."
-            )
+            raise VinnumalastofnunIsResponseError(f"island.is ad {job_id} carried no __NEXT_DATA__ apolloState.")
 
         entry = apollo.get(f"GenericListItem:{job_id}")
         if not isinstance(entry, dict):
@@ -280,16 +265,12 @@ class VinnumalastofnunIsClient:
                 (
                     value
                     for key, value in apollo.items()
-                    if key.startswith("GenericListItem:")
-                    and isinstance(value, dict)
-                    and value.get("id") == job_id
+                    if key.startswith("GenericListItem:") and isinstance(value, dict) and value.get("id") == job_id
                 ),
                 None,
             )
         if not isinstance(entry, dict):
-            raise VinnumalastofnunIsResponseError(
-                f"island.is ad {job_id} had no GenericListItem in its apolloState."
-            )
+            raise VinnumalastofnunIsResponseError(f"island.is ad {job_id} had no GenericListItem in its apolloState.")
 
         chunks: list[str] = []
         for reference in entry.get("content") or []:
@@ -345,8 +326,7 @@ class VinnumalastofnunIsClient:
 
         if not records:
             raise VinnumalastofnunIsResponseError(
-                "island.is discovery succeeded but no vacancy was collected -- "
-                "raised rather than returned empty."
+                "island.is discovery succeeded but no vacancy was collected -- raised rather than returned empty."
             )
 
         if not self._settings.fetch_details:

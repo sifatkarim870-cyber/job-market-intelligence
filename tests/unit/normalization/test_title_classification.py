@@ -98,9 +98,7 @@ class TestLooksLikeNonJobContent:
         assert looks_like_non_job_content("Various", description) is False
 
     def test_real_job_with_clear_title_not_flagged(self) -> None:
-        description = (
-            f"We need an experienced backend engineer with Python. {_REMOTEOK_BOILERPLATE}"
-        )
+        description = f"We need an experienced backend engineer with Python. {_REMOTEOK_BOILERPLATE}"
         assert looks_like_non_job_content("Senior Backend Engineer", description) is False
 
     def test_none_description_not_flagged_by_title_alone(self) -> None:
@@ -154,9 +152,7 @@ class TestFetchUnclassifiedJobs:
     def test_maps_rows_and_only_queries_unclassified(self) -> None:
         mock_conn = MagicMock()
         mock_conn.execute.return_value.all.return_value = [
-            MagicMock(
-                job_id=1, posting_date="2026-08-01", job_title="Test", description_clean="desc"
-            ),
+            MagicMock(job_id=1, posting_date="2026-08-01", job_title="Test", description_clean="desc"),
         ]
         result = fetch_unclassified_jobs(mock_conn)
         assert len(result) == 1
@@ -209,8 +205,7 @@ class _FakeModel:
         # must be present so Stage 3 can embed whichever form it receives.
         "Completely unrelated gibberish content.": np.array([0.0, 0.0, 1.0]),
         "Completely unrelated gibberish content": np.array([0.0, 0.0, 1.0]),
-        "Completely unrelated gibberish content.. "
-        "Completely unrelated gibberish content.": np.array([0.0, 0.0, 1.0]),
+        "Completely unrelated gibberish content.. Completely unrelated gibberish content.": np.array([0.0, 0.0, 1.0]),
     }
 
     def encode(self, text_or_texts, normalize_embeddings: bool = True, **kwargs):
@@ -255,9 +250,7 @@ class TestClassifyJob:
 
     # Keep the original name as an alias so any external CI script that
     # references this test name does not break.
-    test_clear_title_matches_on_title_alone_without_description = (
-        test_exact_match_does_not_call_model
-    )
+    test_clear_title_matches_on_title_alone_without_description = test_exact_match_does_not_call_model
 
     def test_core_exact_match_after_seniority_strip(self) -> None:
         # Stage 2b: "Senior Backend Engineer" → strip "Senior " → "Backend Engineer"
@@ -314,9 +307,7 @@ class TestClassifyJob:
         assert result.status in ("matched", "no_match")
 
     # Keep old test name as alias
-    test_falls_back_to_combined_text_when_title_alone_is_weak = (
-        test_unrecognised_title_falls_through_to_semantic_stage
-    )
+    test_falls_back_to_combined_text_when_title_alone_is_weak = test_unrecognised_title_falls_through_to_semantic_stage
 
     def test_low_similarity_returns_no_match(self) -> None:
         # "Completely unrelated gibberish content." is not in the taxonomy
@@ -346,9 +337,7 @@ class TestClassifyJob:
         model.encode.side_effect = AssertionError("should not embed excluded content")
         taxonomy = self._taxonomy()
         embeddings = np.zeros((2, 3))
-        job = UnclassifiedJob(
-            job_id=4, posting_date="2026-08-01", job_title="test", description_clean=None
-        )
+        job = UnclassifiedJob(job_id=4, posting_date="2026-08-01", job_title="test", description_clean=None)
 
         result = classify_job(job, taxonomy, embeddings, model)
 
@@ -437,9 +426,7 @@ class TestClassifyJobsBatch:
         embeddings = model.encode([entry.normalized_title for entry in taxonomy])
         jobs = [
             UnclassifiedJob(1, "2026-08-01", "Backend Engineer", "Some description."),
-            UnclassifiedJob(
-                2, "2026-08-01", "Various", "We need someone with Python and Django."
-            ),
+            UnclassifiedJob(2, "2026-08-01", "Various", "We need someone with Python and Django."),
             UnclassifiedJob(
                 3,
                 "2026-08-01",
@@ -452,7 +439,5 @@ class TestClassifyJobsBatch:
         singles = [classify_job(job, taxonomy, embeddings, model) for job in jobs]
 
         assert [r.status for r in batch] == [r.status for r in singles]
-        assert [r.normalized_title_id for r in batch] == [
-            r.normalized_title_id for r in singles
-        ]
+        assert [r.normalized_title_id for r in batch] == [r.normalized_title_id for r in singles]
         assert [r.confidence for r in batch] == [r.confidence for r in singles]

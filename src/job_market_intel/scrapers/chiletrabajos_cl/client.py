@@ -90,15 +90,11 @@ class ChiletrabajosClClient:
                     wait = min(wait * 2, self._settings.retry_max_wait_seconds)
             finally:
                 self._last_request_at = time.monotonic()
-        raise ChiletrabajosClFetchError(
-            f"Chiletrabajos refused {url}: {last_error}"
-        ) from last_error
+        raise ChiletrabajosClFetchError(f"Chiletrabajos refused {url}: {last_error}") from last_error
 
     def fetch_sitemap(self) -> str:
         """Download the advertised sitemap, refusing an outsized body."""
-        response = self._get(
-            self._settings.sitemap_url, timeout=self._settings.sitemap_timeout_seconds
-        )
+        response = self._get(self._settings.sitemap_url, timeout=self._settings.sitemap_timeout_seconds)
         content = response.content
         if len(content) > self._settings.max_sitemap_bytes:
             raise ChiletrabajosClResponseError(
@@ -116,9 +112,7 @@ class ChiletrabajosClClient:
         try:
             root = ET.fromstring(xml)
         except ET.ParseError as exc:
-            raise ChiletrabajosClResponseError(
-                f"Chiletrabajos sitemap is not well-formed XML: {exc}"
-            ) from exc
+            raise ChiletrabajosClResponseError(f"Chiletrabajos sitemap is not well-formed XML: {exc}") from exc
 
         root_tag = root.tag.split("}")[-1]
         if root_tag == "sitemapindex":
@@ -129,8 +123,7 @@ class ChiletrabajosClClient:
             )
         if root_tag != "urlset":
             raise ChiletrabajosClResponseError(
-                f"Chiletrabajos sitemap root is <{root_tag}>, not <urlset>; "
-                "the advertised format changed."
+                f"Chiletrabajos sitemap root is <{root_tag}>, not <urlset>; the advertised format changed."
             )
 
         entries: list[SitemapEntry] = []
@@ -187,9 +180,7 @@ class ChiletrabajosClClient:
         response = self._get(url, timeout=self._settings.request_timeout_seconds)
         return response.text
 
-    def fetch_raw_jobs(
-        self, max_jobs: int | None = None
-    ) -> tuple[list[RawChiletrabajosJob], dict[str, str], int]:
+    def fetch_raw_jobs(self, max_jobs: int | None = None) -> tuple[list[RawChiletrabajosJob], dict[str, str], int]:
         """Read the sitemap and fetch the selected ad pages.
 
         Returns ``(raw_jobs, failures, sitemap_entries)``. ``failures`` maps
@@ -244,8 +235,7 @@ class ChiletrabajosClClient:
 
         if not records and not failures:
             raise ChiletrabajosClResponseError(
-                "Chiletrabajos discovery succeeded but no ad page was fetched -- "
-                "raised rather than returned empty."
+                "Chiletrabajos discovery succeeded but no ad page was fetched -- raised rather than returned empty."
             )
         logger.info(
             "Chiletrabajos: {} sitemap entr(ies), {} selected, {} fetched, {} failure(s)",

@@ -7,9 +7,10 @@ import ssl
 import time
 import urllib.error
 import urllib.request
-from bs4 import BeautifulSoup
 
+from bs4 import BeautifulSoup
 from loguru import logger
+
 from job_market_intel.scrapers.gallito_uy.config import GallitoSettings
 from job_market_intel.scrapers.gallito_uy.exceptions import GallitoNetworkError
 from job_market_intel.scrapers.gallito_uy.models import RawGallitoJob

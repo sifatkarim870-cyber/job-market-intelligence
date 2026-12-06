@@ -223,9 +223,7 @@ class TestTitle:
 
 class TestParser:
     def test_a_full_posting_is_parsed(self) -> None:
-        job = parse_detail(
-            "146202", DETAIL, url="https://www.acbar.org/en/jobs/details/146202/pedagogy-trainer"
-        )
+        job = parse_detail("146202", DETAIL, url="https://www.acbar.org/en/jobs/details/146202/pedagogy-trainer")
         assert job.source_job_id == "146202"
         assert job.title == "Pedagogy Trainer"
         assert job.employment_type == "Full Time"
@@ -305,9 +303,7 @@ class TestCleaner:
         assert cleaned.closing_date >= cleaned.posting_date
 
     def test_location_is_kept(self) -> None:
-        assert (
-            AcbarJobsCleaner().clean_job(self._job()).location_cleaned == "Baghlan - Pull-e-Khumri"
-        )
+        assert AcbarJobsCleaner().clean_job(self._job()).location_cleaned == "Baghlan - Pull-e-Khumri"
 
     def test_the_whole_info_table_is_preserved(self) -> None:
         info = AcbarJobsCleaner().clean_job(self._job()).raw_payload["info_table"]

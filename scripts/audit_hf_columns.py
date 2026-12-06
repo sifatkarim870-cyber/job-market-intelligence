@@ -45,15 +45,10 @@ import requests  # noqa: E402
 # Config
 # ---------------------------------------------------------------------------
 SAMPLE_PER_SHARD: int = int(os.getenv("SAMPLE_PER_SHARD", "50"))
-MAX_SHARDS: int | None = (
-    int(os.getenv("MAX_SHARDS")) if os.getenv("MAX_SHARDS") else None
-)
+MAX_SHARDS: int | None = int(os.getenv("MAX_SHARDS")) if os.getenv("MAX_SHARDS") else None
 MAX_DIVERGENCE: float = float(os.getenv("MAX_DIVERGENCE", "1.0"))
 
-TOKEN_PATH = (
-    Path(os.getenv("HF_TOKEN_PATH", ""))
-    or ROOT.parent / "Hugging_Face_token.txt"
-)
+TOKEN_PATH = Path(os.getenv("HF_TOKEN_PATH", "")) or ROOT.parent / "Hugging_Face_token.txt"
 # Try a few fallback locations
 _TOKEN_CANDIDATES = [
     ROOT.parent / "Hugging_Face_token.txt",
@@ -77,41 +72,89 @@ DB_DSN = os.getenv(
 
 # All 52 exported columns (SHARD_COLUMNS + origin, in order)
 ALL_COLS = [
-    "source_job_id", "source_code", "source_name", "company_name",
-    "posting_date", "posting_date_source", "closing_date", "first_scraped_at",
-    "title_original", "title_en", "language_code", "normalized_title_id",
-    "job_status", "num_vacancies", "visa_sponsorship", "relocation_support",
-    "application_method", "application_url", "job_url", "content_hash",
-    "is_duplicate_of", "data_quality_score", "location_raw", "is_global_remote",
-    "remote_work_type", "city_name", "country_code", "country_name",
-    "employment_type", "experience_level",
+    "source_job_id",
+    "source_code",
+    "source_name",
+    "company_name",
+    "posting_date",
+    "posting_date_source",
+    "closing_date",
+    "first_scraped_at",
+    "title_original",
+    "title_en",
+    "language_code",
+    "normalized_title_id",
+    "job_status",
+    "num_vacancies",
+    "visa_sponsorship",
+    "relocation_support",
+    "application_method",
+    "application_url",
+    "job_url",
+    "content_hash",
+    "is_duplicate_of",
+    "data_quality_score",
+    "location_raw",
+    "is_global_remote",
+    "remote_work_type",
+    "city_name",
+    "country_code",
+    "country_name",
+    "employment_type",
+    "experience_level",
     # Phase C intelligence
-    "experience_years_min", "experience_years_max", "seniority_role_type",
-    "is_managerial", "work_schedule", "education_level", "education_field_raw",
-    "education_field_normalized", "skills_normalized", "benefits_normalized",
+    "experience_years_min",
+    "experience_years_max",
+    "seniority_role_type",
+    "is_managerial",
+    "work_schedule",
+    "education_level",
+    "education_field_raw",
+    "education_field_normalized",
+    "skills_normalized",
+    "benefits_normalized",
     # Salary
-    "job_category", "salary_min", "salary_max", "salary_currency",
-    "pay_period", "salary_annual_min_usd", "salary_annual_max_usd",
-    "salary_disclosed", "is_negotiable",
+    "job_category",
+    "salary_min",
+    "salary_max",
+    "salary_currency",
+    "pay_period",
+    "salary_annual_min_usd",
+    "salary_annual_max_usd",
+    "salary_disclosed",
+    "is_negotiable",
     # Text
-    "description_clean", "description_en", "text_en",
-    "requirements", "responsibilities", "required_skills_text",
-    "preferred_skills_text", "word_count",
+    "description_clean",
+    "description_en",
+    "text_en",
+    "requirements",
+    "responsibilities",
+    "required_skills_text",
+    "preferred_skills_text",
+    "word_count",
     # Provenance (added by to_arrow)
     "origin",
 ]
 
 # Phase C columns we care about most
 PHASE_C_COLS = {
-    "experience_years_min", "experience_years_max", "seniority_role_type",
-    "is_managerial", "work_schedule", "education_level", "education_field_raw",
-    "education_field_normalized", "skills_normalized", "benefits_normalized",
+    "experience_years_min",
+    "experience_years_max",
+    "seniority_role_type",
+    "is_managerial",
+    "work_schedule",
+    "education_level",
+    "education_field_raw",
+    "education_field_normalized",
+    "skills_normalized",
+    "benefits_normalized",
     "experience_level",
 }
 
 # ---------------------------------------------------------------------------
 # Helpers
 # ---------------------------------------------------------------------------
+
 
 def _hf_headers() -> dict[str, str]:
     if HF_TOKEN:
@@ -121,9 +164,7 @@ def _hf_headers() -> dict[str, str]:
 
 def _fetch_shard_sources() -> list[str]:
     """Return list of source_codes from the HF repo tree."""
-    url = (
-        f"https://huggingface.co/api/datasets/{HF_REPO}/tree/main/shards"
-    )
+    url = f"https://huggingface.co/api/datasets/{HF_REPO}/tree/main/shards"
     r = requests.get(url, headers=_hf_headers(), timeout=30)
     r.raise_for_status()
     items = r.json()
@@ -258,7 +299,7 @@ def _fetch_db_rows(cur, source_code: str, job_ids: list[str]) -> dict[str, dict]
     rows = cur.fetchall()
     result = {}
     for row in rows:
-        d = dict(zip(DB_COLS, row))
+        d = dict(zip(DB_COLS, row, strict=False))
         result[str(d["source_job_id"])] = d
     return result
 
@@ -267,18 +308,26 @@ def _fetch_db_rows(cur, source_code: str, job_ids: list[str]) -> dict[str, dict]
 # Accumulator
 # ---------------------------------------------------------------------------
 
+
 class ColStats:
-    __slots__ = ("hf_total", "hf_nonnull", "db_total", "db_nonnull",
-                 "matched", "value_match", "db_found")
+    __slots__ = (
+        "hf_total",
+        "hf_nonnull",
+        "db_total",
+        "db_nonnull",
+        "matched",
+        "value_match",
+        "db_found",
+    )
 
     def __init__(self):
         self.hf_total = 0
         self.hf_nonnull = 0
         self.db_total = 0
         self.db_nonnull = 0
-        self.matched = 0        # rows where DB row was found
-        self.value_match = 0    # rows where HF == DB (among matched, non-null HF)
-        self.db_found = 0       # DB rows found for the HF sample
+        self.matched = 0  # rows where DB row was found
+        self.value_match = 0  # rows where HF == DB (among matched, non-null HF)
+        self.db_found = 0  # DB rows found for the HF sample
 
 
 def _is_null(v) -> bool:
@@ -286,6 +335,7 @@ def _is_null(v) -> bool:
         return True
     if isinstance(v, float):
         import math
+
         return math.isnan(v)
     if isinstance(v, str):
         return v.strip() == ""
@@ -306,7 +356,8 @@ def _values_equal(hf_val, db_val) -> bool:
 # Main
 # ---------------------------------------------------------------------------
 
-def main() -> None:
+
+def main() -> None:  # noqa: C901
     print("=" * 70)
     print("HF ↔ Local DB column-by-column audit")
     print("=" * 70)
@@ -386,26 +437,21 @@ def main() -> None:
         elapsed = time.time() - t0
         rate = idx / elapsed
         eta = (len(sources) - idx) / rate if rate > 0 else 0
-        print(f"    {progress}: {len(hf_rows)} HF rows, "
-              f"{len(db_map)} DB rows found  "
-              f"[ETA {eta:.0f}s]")
+        print(f"    {progress}: {len(hf_rows)} HF rows, {len(db_map)} DB rows found  [ETA {eta:.0f}s]")
 
     cur.close()
     conn.close()
 
     # 4. Build report
     print("\n" + "=" * 70)
-    print(f"AUDIT SUMMARY  ({hf_total_rows:,} HF sample rows, "
-          f"{db_found_total:,} DB matches)")
+    print(f"AUDIT SUMMARY  ({hf_total_rows:,} HF sample rows, {db_found_total:,} DB matches)")
     print("=" * 70)
 
     # Markdown table
     header = (
-        f"| {'Column':<30} | {'HF fill%':>8} | {'DB fill%':>8} | "
-        f"{'Δ fill':>7} | {'Value match%':>12} | {'Flag':>5} |"
+        f"| {'Column':<30} | {'HF fill%':>8} | {'DB fill%':>8} | {'Δ fill':>7} | {'Value match%':>12} | {'Flag':>5} |"
     )
-    sep = "|" + "-" * 32 + "|" + "-" * 10 + "|" + "-" * 10 + "|" + \
-          "-" * 9 + "|" + "-" * 14 + "|" + "-" * 7 + "|"
+    sep = "|" + "-" * 32 + "|" + "-" * 10 + "|" + "-" * 10 + "|" + "-" * 9 + "|" + "-" * 14 + "|" + "-" * 7 + "|"
 
     print()
     print(header)
@@ -419,9 +465,6 @@ def main() -> None:
         delta = abs(hf_fill - db_fill)
 
         # value match: among matched rows where HF is non-null
-        hf_nonnull_matched = sum(
-            1 for _ in range(s.matched)
-        )  # approximation — we stored aggregate
         # Recompute: value_match / (hf_nonnull rows that also have db match)
         # We stored s.value_match = count of rows where HF non-null AND values equal
         # Denominator: s.hf_nonnull (some of which may not have DB match)
@@ -448,8 +491,7 @@ def main() -> None:
     print("(* = Phase C column)\n")
 
     if flagged:
-        print("⚠  FLAGGED COLUMNS (divergence > "
-              f"{MAX_DIVERGENCE}%):")
+        print(f"⚠  FLAGGED COLUMNS (divergence > {MAX_DIVERGENCE}%):")
         for col, kind, val in flagged:
             if kind == "fill":
                 print(f"   {col}: fill-rate divergence {val:.1f}%")
@@ -463,7 +505,7 @@ def main() -> None:
         for e in errors[:10]:
             print(f"   {e}")
         if len(errors) > 10:
-            print(f"   … and {len(errors)-10} more")
+            print(f"   … and {len(errors) - 10} more")
 
     elapsed_total = time.time() - t0
     print(f"\nAudit completed in {elapsed_total:.1f}s")

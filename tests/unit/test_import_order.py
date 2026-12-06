@@ -62,8 +62,7 @@ class TestEachPackageImportsStandalone:
     def test_module_imports_alone_in_a_fresh_interpreter(self, module_name: str) -> None:
         result = _run_fresh_import(module_name)
         assert result.returncode == 0, (
-            f"`import {module_name}` failed as the first import in a fresh "
-            f"interpreter:\n{result.stderr}"
+            f"`import {module_name}` failed as the first import in a fresh interpreter:\n{result.stderr}"
         )
 
 
@@ -71,21 +70,15 @@ class TestValidationAndScrapersRemoteokImportOrderIndependence:
     """The specific pair that used to be order-dependent."""
 
     def test_validation_before_scrapers_remoteok(self) -> None:
-        result = _run_fresh_import(
-            "job_market_intel.validation", "job_market_intel.scrapers.remoteok"
-        )
+        result = _run_fresh_import("job_market_intel.validation", "job_market_intel.scrapers.remoteok")
         assert result.returncode == 0, result.stderr
 
     def test_scrapers_remoteok_before_validation(self) -> None:
-        result = _run_fresh_import(
-            "job_market_intel.scrapers.remoteok", "job_market_intel.validation"
-        )
+        result = _run_fresh_import("job_market_intel.scrapers.remoteok", "job_market_intel.validation")
         assert result.returncode == 0, result.stderr
 
     def test_cleaning_before_scrapers_remoteok(self) -> None:
-        result = _run_fresh_import(
-            "job_market_intel.cleaning", "job_market_intel.scrapers.remoteok"
-        )
+        result = _run_fresh_import("job_market_intel.cleaning", "job_market_intel.scrapers.remoteok")
         assert result.returncode == 0, result.stderr
 
     def test_all_four_together_regardless_of_order(self) -> None:
@@ -106,13 +99,9 @@ class TestNormalizationImportOrderIndependence:
     """
 
     def test_normalization_before_db_job_repository(self) -> None:
-        result = _run_fresh_import(
-            "job_market_intel.normalization", "job_market_intel.db.job_repository"
-        )
+        result = _run_fresh_import("job_market_intel.normalization", "job_market_intel.db.job_repository")
         assert result.returncode == 0, result.stderr
 
     def test_db_job_repository_before_normalization(self) -> None:
-        result = _run_fresh_import(
-            "job_market_intel.db.job_repository", "job_market_intel.normalization"
-        )
+        result = _run_fresh_import("job_market_intel.db.job_repository", "job_market_intel.normalization")
         assert result.returncode == 0, result.stderr

@@ -2144,9 +2144,7 @@ _TITLES: list[tuple[str, str, str | None]] = [
 def seed_normalized_job_titles(conn: Connection) -> SeedResult:
     seniority_ids = {
         code: exp_id
-        for code, exp_id in conn.execute(
-            text("SELECT code, experience_level_id FROM ref.experience_levels")
-        )
+        for code, exp_id in conn.execute(text("SELECT code, experience_level_id FROM ref.experience_levels"))
     }
 
     rows = [

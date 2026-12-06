@@ -49,9 +49,7 @@ SINGLE_COUNTRY_SOURCES = {
 def main(argv: list[str] | None = None) -> int:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--dry-run", action="store_true")
-    parser.add_argument(
-        "--apply", action="store_true", help="write the changes (default is dry-run-like)"
-    )
+    parser.add_argument("--apply", action="store_true", help="write the changes (default is dry-run-like)")
     args = parser.parse_args(argv)
 
     if not args.dry_run and not args.apply:
@@ -67,10 +65,7 @@ def main(argv: list[str] | None = None) -> int:
         country_ids = {
             iso: int(cid)
             for iso, cid in session.execute(
-                text(
-                    "SELECT iso_code_2, country_id FROM ref.countries "
-                    "WHERE iso_code_2 = ANY(:codes)"
-                ),
+                text("SELECT iso_code_2, country_id FROM ref.countries WHERE iso_code_2 = ANY(:codes)"),
                 {"codes": sorted(set(SINGLE_COUNTRY_SOURCES.values()))},
             ).all()
         }
@@ -90,10 +85,7 @@ def main(argv: list[str] | None = None) -> int:
                 continue
 
             null_count = session.execute(
-                text(
-                    "SELECT count(*) FROM core.jobs "
-                    "WHERE source_id = :s AND location_id IS NULL"
-                ),
+                text("SELECT count(*) FROM core.jobs WHERE source_id = :s AND location_id IS NULL"),
                 {"s": source_id},
             ).scalar_one()
             if not null_count:

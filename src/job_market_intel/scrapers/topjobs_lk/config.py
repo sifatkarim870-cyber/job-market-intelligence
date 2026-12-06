@@ -90,9 +90,7 @@ class TopJobsLkSettings(BaseSettings):
         "About 95% of ads are image-only, but the labels are only on the detail page.",
     )
 
-    user_agent: str = Field(
-        default="job-market-intel-research (research@example.org)", description="Identifying UA."
-    )
+    user_agent: str = Field(default="job-market-intel-research (research@example.org)", description="Identifying UA.")
     request_timeout_seconds: int = Field(default=45, ge=1)
     max_retry_attempts: int = Field(default=3, ge=1)
     retry_initial_wait_seconds: float = Field(default=1.0, ge=0.0)

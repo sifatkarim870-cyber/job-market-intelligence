@@ -228,8 +228,7 @@ class NetEmpregosClient:
             )
         except TransientHTTPError as exc:
             raise NetEmpregosFetchError(
-                f"Net-Empregos unreachable after "
-                f"{self._settings.max_retry_attempts} attempts: {exc}"
+                f"Net-Empregos unreachable after {self._settings.max_retry_attempts} attempts: {exc}"
             ) from exc
         except PermanentHTTPError as exc:
             raise NetEmpregosFetchError(f"Net-Empregos refused {url}: {exc}") from exc
@@ -253,8 +252,7 @@ class NetEmpregosClient:
             soup = BeautifulSoup(html or "", "html.parser")
             title = soup.title.get_text(" ", strip=True) if soup.title else ""
             logger.warning(
-                "net-empregos listing page {}: 0 postings in a {} char page "
-                "({} anchor(s), title {!r})",
+                "net-empregos listing page {}: 0 postings in a {} char page ({} anchor(s), title {!r})",
                 page,
                 len(html or ""),
                 len(soup.find_all("a", href=True)),
@@ -267,9 +265,7 @@ class NetEmpregosClient:
         """Return ``{job_id: detail_path}`` from the plain-text sitemap."""
         url = f"{self._settings.base_url}{self._settings.sitemap_path}"
         found = extract_sitemap_paths(self._fetch(url))
-        logger.info(
-            "net-empregos sitemap {}: {} posting(s)", self._settings.sitemap_path, len(found)
-        )
+        logger.info("net-empregos sitemap {}: {} posting(s)", self._settings.sitemap_path, len(found))
         return found
 
     def fetch_rss_items(self) -> list[dict]:

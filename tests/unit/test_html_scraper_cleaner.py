@@ -75,7 +75,7 @@ def test_cleaner_extracts_features_from_multilingual_and_translated_text() -> No
         url="https://example.invalid/jobs/fa-1",
         raw={
             "job_title_en": "Senior Backend Developer",
-            "description_en": "We are looking for a Senior Backend Developer with at least 3 years of experience in Python and PostgreSQL. Benefits include health insurance and lunch.",
+            "description_en": "We are looking for a Senior Backend Developer with at least 3 years of experience in Python and PostgreSQL. Benefits include health insurance and lunch.",  # noqa: E501
         },
     )
 

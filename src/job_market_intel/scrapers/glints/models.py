@@ -218,11 +218,7 @@ class RawGlintsJob(BaseModel):
         """
         company = data.get("company") if isinstance(data.get("company"), dict) else {}
         industry = company.get("industry") if isinstance(company.get("industry"), dict) else {}
-        category = (
-            data.get("hierarchicalJobCategory")
-            if isinstance(data.get("hierarchicalJobCategory"), dict)
-            else {}
-        )
+        category = data.get("hierarchicalJobCategory") if isinstance(data.get("hierarchicalJobCategory"), dict) else {}
 
         company_name = (
             _text_or_none(company.get("brandName"))
@@ -244,9 +240,7 @@ class RawGlintsJob(BaseModel):
             parents = location.get("parents") if isinstance(location.get("parents"), list) else []
             for parent in parents:
                 if isinstance(parent, dict):
-                    text = _text_or_none(parent.get("formattedName")) or _text_or_none(
-                        parent.get("name")
-                    )
+                    text = _text_or_none(parent.get("formattedName")) or _text_or_none(parent.get("name"))
                     if text and text not in parts:
                         parts.append(text)
             location_raw = ", ".join(parts) or None

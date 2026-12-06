@@ -117,8 +117,7 @@ class HRGeClient:
                 # expected: treat as transient (a later attempt, or the
                 # detail-skip fallback, recovers).
                 raise TransientHTTPError(
-                    f"non-JSON body ({response.headers.get('content-type', '?')}): "
-                    f"{response.text[:120]!r}"
+                    f"non-JSON body ({response.headers.get('content-type', '?')}): {response.text[:120]!r}"
                 ) from exc
 
         try:
@@ -131,8 +130,7 @@ class HRGeClient:
             )
         except TransientHTTPError as exc:
             raise HRGeFetchError(
-                f"Could not reach HR.ge ({what}) after "
-                f"{settings.max_retry_attempts} attempts: {exc}"
+                f"Could not reach HR.ge ({what}) after {settings.max_retry_attempts} attempts: {exc}"
             ) from exc
         except PermanentHTTPError as exc:
             raise HRGeFetchError(f"HR.ge request failed permanently ({what}): {exc}") from exc
@@ -152,21 +150,17 @@ class HRGeClient:
         )
         if not isinstance(payload, dict):
             raise HRGeResponseError(
-                f"HR.ge list start={start} returned "
-                f"{type(payload).__name__}, expected a JSON object."
+                f"HR.ge list start={start} returned {type(payload).__name__}, expected a JSON object."
             )
         data = payload.get("data")
         announcements = data.get("announcements") if isinstance(data, dict) else None
         items = announcements.get("items") if isinstance(announcements, dict) else None
         if not isinstance(items, list):
             raise HRGeResponseError(
-                "HR.ge list payload has no data.announcements.items — the "
-                "API's response shape may have changed."
+                "HR.ge list payload has no data.announcements.items — the API's response shape may have changed."
             )
         total = announcements.get("totalCount") if isinstance(announcements, dict) else None
-        clean_items = [
-            item for item in items if isinstance(item, dict) and item.get("announcementId")
-        ]
+        clean_items = [item for item in items if isinstance(item, dict) and item.get("announcementId")]
         return clean_items, total if isinstance(total, int) else None
 
     def _fetch_detail(self, announcement_id: object) -> dict | None:
@@ -297,14 +291,11 @@ class HRGeClient:
         # A non-positive budget means "no deadline", not "deadline is now" --
         # otherwise adding 0 to the start time truncates the phase at its first
         # request and no deadline can ever be disabled.
-        deadline = (
-            started + settings.detail_budget_seconds if settings.detail_budget_seconds > 0 else None
-        )
+        deadline = started + settings.detail_budget_seconds if settings.detail_budget_seconds > 0 else None
         max_details = min(total, settings.max_details_per_run)
 
         logger.info(
-            "HR.ge: {} unique postings; fetching details for the newest {} "
-            "within a {:.0f}s budget.",
+            "HR.ge: {} unique postings; fetching details for the newest {} within a {:.0f}s budget.",
             total,
             max_details,
             settings.detail_budget_seconds,
@@ -326,8 +317,7 @@ class HRGeClient:
             if deadline is not None and time.monotonic() >= deadline:
                 stop_reason = f"detail_budget_seconds={settings.detail_budget_seconds:g}"
                 logger.info(
-                    "HR.ge detail budget of {:.0f}s reached at {} postings; the "
-                    "remaining {} keep list data only.",
+                    "HR.ge detail budget of {:.0f}s reached at {} postings; the remaining {} keep list data only.",
                     settings.detail_budget_seconds,
                     fetched,
                     total - index,

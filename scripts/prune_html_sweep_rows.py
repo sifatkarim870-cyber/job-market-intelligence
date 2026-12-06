@@ -145,17 +145,11 @@ def main() -> int:
         with get_session() as session:
             for job_id, posting_date in deletes:
                 session.execute(
-                    text(
-                        "DELETE FROM core.job_descriptions "
-                        "WHERE job_id = :job_id AND posting_date = :posting_date"
-                    ),
+                    text("DELETE FROM core.job_descriptions WHERE job_id = :job_id AND posting_date = :posting_date"),
                     {"job_id": job_id, "posting_date": posting_date},
                 )
                 session.execute(
-                    text(
-                        "DELETE FROM core.jobs "
-                        "WHERE job_id = :job_id AND posting_date = :posting_date"
-                    ),
+                    text("DELETE FROM core.jobs WHERE job_id = :job_id AND posting_date = :posting_date"),
                     {"job_id": job_id, "posting_date": posting_date},
                 )
             session.commit()

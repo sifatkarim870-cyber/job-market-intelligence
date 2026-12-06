@@ -69,8 +69,7 @@ class RemotiveClient:
             )
         except TransientHTTPError as exc:
             raise RemotiveFetchError(
-                f"Could not reach Remotive after "
-                f"{self._settings.max_retry_attempts} attempts: {exc}"
+                f"Could not reach Remotive after {self._settings.max_retry_attempts} attempts: {exc}"
             ) from exc
         except PermanentHTTPError as exc:
             raise RemotiveFetchError(f"Remotive request failed permanently: {exc}") from exc
@@ -84,8 +83,7 @@ class RemotiveClient:
         jobs = raw_response.get("jobs")
         if not isinstance(jobs, list):
             raise RemotiveResponseError(
-                "Expected Remotive's response to contain a 'jobs' list. "
-                "The API's shape may have changed."
+                "Expected Remotive's response to contain a 'jobs' list. The API's shape may have changed."
             )
 
         job_records = [entry for entry in jobs if isinstance(entry, dict)]

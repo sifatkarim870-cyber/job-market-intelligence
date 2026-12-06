@@ -22,9 +22,7 @@ def _clean(job):
 class TestDescriptionCleaning:
     def test_html_becomes_text(self, make_raw_jobvision_job) -> None:
         cleaned = _clean(make_raw_jobvision_job())
-        assert cleaned.description_clean == (
-            "مسئولیت امور اداری و پشتیبانی بخش فروش تایپ و تنظیم اسناد و مکاتبات"
-        )
+        assert cleaned.description_clean == ("مسئولیت امور اداری و پشتیبانی بخش فروش تایپ و تنظیم اسناد و مکاتبات")
 
     def test_missing_description_is_none(self, make_raw_jobvision_job) -> None:
         cleaned = _clean(make_raw_jobvision_job(description_html=None))
@@ -46,12 +44,8 @@ class TestSalaryScaling:
         assert cleaned.currency_iso_code == "IRT"
         assert cleaned.pay_period == "monthly"
 
-    def test_null_salary_is_undisclosed_but_currency_stays_irt(
-        self, make_raw_jobvision_job
-    ) -> None:
-        cleaned = _clean(
-            make_raw_jobvision_job(salary_min_raw=None, salary_max_raw=None, salary_title_fa=None)
-        )
+    def test_null_salary_is_undisclosed_but_currency_stays_irt(self, make_raw_jobvision_job) -> None:
+        cleaned = _clean(make_raw_jobvision_job(salary_min_raw=None, salary_max_raw=None, salary_title_fa=None))
         assert cleaned.salary_min is None
         assert cleaned.salary_max is None
         assert cleaned.salary_disclosed is False
@@ -77,9 +71,7 @@ class TestSalaryScaling:
         assert cleaned.salary_max == 40_000_000
         assert cleaned.salary_disclosed is True
 
-    def test_currency_falls_back_to_usd_with_warning_when_no_evidence(
-        self, make_raw_jobvision_job
-    ) -> None:
+    def test_currency_falls_back_to_usd_with_warning_when_no_evidence(self, make_raw_jobvision_job) -> None:
         # Never observed live (site is Iran-only); the fallback exists
         # so unexpected payload drift degrades instead of crashing.
         cleaned = _clean(make_raw_jobvision_job(salary_title_fa=None, country_fa="کانادا"))
@@ -88,31 +80,18 @@ class TestSalaryScaling:
 
 class TestEmploymentMapping:
     def test_full_time_maps(self, make_raw_jobvision_job) -> None:
-        assert (
-            _clean(make_raw_jobvision_job(work_type_en="Full Time")).employment_type_code
-            == "full_time"
-        )
+        assert _clean(make_raw_jobvision_job(work_type_en="Full Time")).employment_type_code == "full_time"
 
     def test_part_time_maps(self, make_raw_jobvision_job) -> None:
-        assert (
-            _clean(make_raw_jobvision_job(work_type_en="Part Time")).employment_type_code
-            == "part_time"
-        )
+        assert _clean(make_raw_jobvision_job(work_type_en="Part Time")).employment_type_code == "part_time"
 
     def test_hybrid_has_no_ref_code_so_is_none(self, make_raw_jobvision_job) -> None:
         # "Full Time Or Part Time" (2/25 sampled): the ref enum has no
         # hybrid code and guessing full_time would be a lie.
-        assert (
-            _clean(
-                make_raw_jobvision_job(work_type_en="Full Time Or Part Time")
-            ).employment_type_code
-            is None
-        )
+        assert _clean(make_raw_jobvision_job(work_type_en="Full Time Or Part Time")).employment_type_code is None
 
     def test_internship_flag_overrides_work_type(self, make_raw_jobvision_job) -> None:
-        assert (
-            _clean(make_raw_jobvision_job(is_internship=True)).employment_type_code == "internship"
-        )
+        assert _clean(make_raw_jobvision_job(is_internship=True)).employment_type_code == "internship"
 
     def test_missing_work_type_is_none(self, make_raw_jobvision_job) -> None:
         assert _clean(make_raw_jobvision_job(work_type_en=None)).employment_type_code is None

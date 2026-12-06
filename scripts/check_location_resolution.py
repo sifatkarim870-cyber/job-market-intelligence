@@ -24,15 +24,10 @@ from job_market_intel.db.session import get_session
 def main() -> int:
     with get_session() as session:
         totals = session.execute(
-            text(
-                "SELECT match_method, count(*) AS n FROM core.location_aliases "
-                "GROUP BY match_method ORDER BY n DESC"
-            )
+            text("SELECT match_method, count(*) AS n FROM core.location_aliases GROUP BY match_method ORDER BY n DESC")
         ).all()
 
-        unresolved_jobs = session.execute(
-            text("SELECT count(*) FROM core.jobs WHERE location_id IS NULL")
-        ).scalar()
+        unresolved_jobs = session.execute(text("SELECT count(*) FROM core.jobs WHERE location_id IS NULL")).scalar()
 
         sample_unmatched = session.execute(
             text(

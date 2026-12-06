@@ -290,9 +290,7 @@ class TestApplyAliasCandidates:
         apply_alias_candidates(session, [candidate])
 
         insert_call = next(
-            c
-            for c in session.execute.call_args_list
-            if "INSERT INTO core.company_aliases" in str(c.args[0])
+            c for c in session.execute.call_args_list if "INSERT INTO core.company_aliases" in str(c.args[0])
         )
         assert insert_call.args[1]["match_confidence"] == 0.72
 
@@ -321,11 +319,7 @@ class TestRejectAliasCandidates:
         assert any(sql.startswith("DELETE FROM core.company_aliases") for sql in executed_sql)
         assert any(sql.startswith("INSERT INTO audit.change_log") for sql in executed_sql)
 
-        log_call = next(
-            c
-            for c in session.execute.call_args_list
-            if "INSERT INTO audit.change_log" in str(c.args[0])
-        )
+        log_call = next(c for c in session.execute.call_args_list if "INSERT INTO audit.change_log" in str(c.args[0]))
         assert log_call.args[1]["record_id"] == 96
 
     def test_empty_raw_names_is_a_noop(self) -> None:
@@ -351,11 +345,7 @@ class TestRejectAliasCandidates:
             alias_raw_names=["Foo Inc", "Foo LLC"],
         )
 
-        log_calls = [
-            c
-            for c in session.execute.call_args_list
-            if "INSERT INTO audit.change_log" in str(c.args[0])
-        ]
+        log_calls = [c for c in session.execute.call_args_list if "INSERT INTO audit.change_log" in str(c.args[0])]
         assert len(log_calls) == 2
 
     def test_never_touches_core_jobs_or_is_verified(self) -> None:

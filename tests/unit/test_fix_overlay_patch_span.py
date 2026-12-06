@@ -73,10 +73,7 @@ def notebook(cells: list[str], tmp_path: Path) -> Path:
     path.write_text(
         json.dumps(
             {
-                "cells": [
-                    {"cell_type": "code", "source": [c], "metadata": {}, "outputs": []}
-                    for c in cells
-                ],
+                "cells": [{"cell_type": "code", "source": [c], "metadata": {}, "outputs": []} for c in cells],
                 "metadata": {},
                 "nbformat": 4,
                 "nbformat_minor": 5,
@@ -88,9 +85,7 @@ def notebook(cells: list[str], tmp_path: Path) -> Path:
 
 
 def code_of(path: Path) -> str:
-    return "\n".join(
-        "".join(c["source"]) for c in json.loads(path.read_text(encoding="utf-8"))["cells"]
-    )
+    return "\n".join("".join(c["source"]) for c in json.loads(path.read_text(encoding="utf-8"))["cells"])
 
 
 def test_patch_preserves_every_module_level_name(patcher, tmp_path: Path) -> None:

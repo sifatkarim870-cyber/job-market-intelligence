@@ -70,10 +70,7 @@ DETAIL = {
     "salaryRange": "Any",
     "jobHasImage": False,
     "hasFiltering": True,
-    "jobInfo": (
-        "<p>Senura Civil Engineering (Pvt) Ltd is hiring.</p>"
-        "<ul><li>B.Sc. in Civil Engineering</li></ul>"
-    ),
+    "jobInfo": ("<p>Senura Civil Engineering (Pvt) Ltd is hiring.</p><ul><li>B.Sc. in Civil Engineering</li></ul>"),
     "jobImageUri": None,
     "benefits": None,
     "isRedirected": False,
@@ -112,9 +109,7 @@ def _raw(listing: dict | None = None, detail: dict | None = DETAIL) -> dict:
 
 class TestModels:
     def test_from_payload_merges_listing_and_detail(self) -> None:
-        job = RawXpressJob.from_payload(
-            LISTING, DETAIL, original_url="https://xpress.jobs/jobs/view/357454"
-        )
+        job = RawXpressJob.from_payload(LISTING, DETAIL, original_url="https://xpress.jobs/jobs/view/357454")
         assert job.source_job_id == "357454"
         assert job.job_title == "Material Engineer | Ruwanpura Express Way Project"
         assert job.company_name == "Senura Civil Engineering (Pvt) Ltd"
@@ -140,9 +135,7 @@ class TestModels:
         assert job.original_url == "https://xpress.jobs/jobs/view/357454"
 
     def test_from_payload_listing_only_falls_back(self) -> None:
-        job = RawXpressJob.from_payload(
-            LISTING, None, original_url="https://xpress.jobs/jobs/view/357454"
-        )
+        job = RawXpressJob.from_payload(LISTING, None, original_url="https://xpress.jobs/jobs/view/357454")
         assert job.source_job_id == "357454"
         assert job.job_title == LISTING["jobTitle"]
         assert job.company_name == LISTING["organizationName"]

@@ -247,9 +247,7 @@ def test_build_location_keeps_a_real_canton_in_the_region_slot() -> None:
 
 
 def test_build_location_prefers_locality_over_a_town_in_the_region_slot() -> None:
-    location, parts = build_location(
-        {"addressLocality": "Winterthur", "addressRegion": "Region Seeland"}
-    )
+    location, parts = build_location({"addressLocality": "Winterthur", "addressRegion": "Region Seeland"})
     assert location == "Winterthur; Region Seeland; CH"
     assert parts["city"] == "Winterthur"
     assert parts["region"] == "Region Seeland"
@@ -327,13 +325,8 @@ def _page(job_posting: dict | None = None, *, breadcrumb_first: bool = True) -> 
     ]
     if not breadcrumb_first:
         blocks.reverse()
-    scripts = "".join(
-        f'<script type="application/ld+json">{json.dumps(block)}</script>' for block in blocks
-    )
-    return (
-        "<html><head><title>Finance Clerk - Job offer on jobup.ch</title></head>"
-        f"<body>{scripts}</body></html>"
-    )
+    scripts = "".join(f'<script type="application/ld+json">{json.dumps(block)}</script>' for block in blocks)
+    return f"<html><head><title>Finance Clerk - Job offer on jobup.ch</title></head><body>{scripts}</body></html>"
 
 
 def test_extract_job_posting_skips_the_breadcrumb_block() -> None:
@@ -351,11 +344,7 @@ def test_extract_job_posting_finds_a_graph_member() -> None:
             _job_posting(title="Graph Job"),
         ],
     }
-    html = (
-        '<html><body><script type="application/ld+json">'
-        + json.dumps(graph)
-        + "</script></body></html>"
-    )
+    html = '<html><body><script type="application/ld+json">' + json.dumps(graph) + "</script></body></html>"
     soup = __import__("bs4").BeautifulSoup(html, "html.parser")
     assert extract_job_posting(soup)["title"] == "Graph Job"
 
@@ -452,9 +441,7 @@ def test_parse_job_reads_telecommute_marker() -> None:
 
 
 def test_parse_job_does_not_infer_remote_from_applicant_requirements() -> None:
-    posting = _job_posting(
-        applicantLocationRequirements={"@type": "Country", "name": "Switzerland"}
-    )
+    posting = _job_posting(applicantLocationRequirements={"@type": "Country", "name": "Switzerland"})
     job = JobupChParser().parse_job(_raw(_page(posting)))
     assert job.remote_work_type_code is None
 
@@ -502,9 +489,7 @@ def test_parse_jobs_skips_bad_pages_and_keeps_good_ones() -> None:
 
 
 def _urlset(*pairs: tuple[str, str]) -> str:
-    body = "".join(
-        f"<url><loc>{loc}</loc><lastmod>{lastmod}</lastmod></url>" for loc, lastmod in pairs
-    )
+    body = "".join(f"<url><loc>{loc}</loc><lastmod>{lastmod}</lastmod></url>" for loc, lastmod in pairs)
     return (
         '<?xml version="1.0" encoding="UTF-8"?>'
         '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">' + body + "</urlset>"
@@ -538,11 +523,7 @@ def test_parse_job_urlset_rejects_a_sitemapindex_and_empty_input() -> None:
 
 def _index(*locs: str) -> str:
     body = "".join(f"<sitemap><loc>{loc}</loc></sitemap>" for loc in locs)
-    return (
-        '<sitemapindex xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">'
-        + body
-        + "</sitemapindex>"
-    )
+    return '<sitemapindex xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">' + body + "</sitemapindex>"
 
 
 def test_child_job_sitemaps_keeps_only_job_paths() -> None:
@@ -551,16 +532,12 @@ def test_child_job_sitemaps_keeps_only_job_paths() -> None:
         "https://www.jobup.ch/sitemaps/jobup/en/company/sitemap.company_en.xml.gz",
         "https://www.jobup.ch/sitemaps/jobup/en/category/sitemap.category_en.xml.gz",
     )
-    assert JobupChClient.child_job_sitemaps(xml) == [
-        "https://www.jobup.ch/sitemaps/jobup/en/job/sitemap.job-en.xml.gz"
-    ]
+    assert JobupChClient.child_job_sitemaps(xml) == ["https://www.jobup.ch/sitemaps/jobup/en/job/sitemap.job-en.xml.gz"]
 
 
 def test_child_job_sitemaps_rejects_a_urlset() -> None:
     with pytest.raises(JobupChResponseError):
-        JobupChClient.child_job_sitemaps(
-            '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"/>'
-        )
+        JobupChClient.child_job_sitemaps('<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"/>')
 
 
 # ---------------------------------------------------------------------------
@@ -569,10 +546,7 @@ def test_child_job_sitemaps_rejects_a_urlset() -> None:
 
 
 def _entries(n: int) -> list[SitemapEntry]:
-    return [
-        SitemapEntry(job_id=f"job-{i}", url=f"https://e/{i}", lastmod="2026-11-20", position=i)
-        for i in range(n)
-    ]
+    return [SitemapEntry(job_id=f"job-{i}", url=f"https://e/{i}", lastmod="2026-11-20", position=i) for i in range(n)]
 
 
 def test_select_window_takes_fresh_rows_then_the_pinned_tail() -> None:

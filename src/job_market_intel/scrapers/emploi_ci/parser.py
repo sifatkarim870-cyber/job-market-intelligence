@@ -7,11 +7,11 @@ import json
 import re
 from datetime import datetime
 from typing import Any
-from bs4 import BeautifulSoup
 
+from bs4 import BeautifulSoup
 from loguru import logger
+
 from job_market_intel.cleaning.common import CleanedJob
-from job_market_intel.scrapers.emploi_ci.exceptions import EmploiCiParseError
 from job_market_intel.scrapers.emploi_ci.models import RawEmploiCiJob
 
 
@@ -43,7 +43,10 @@ class EmploiCiParser:
                     graph = data.get("@graph")
                     if isinstance(graph, list):
                         for item in graph:
-                            if isinstance(item, dict) and item.get("@type") in ("JobPosting", "jobposting"):
+                            if isinstance(item, dict) and item.get("@type") in (
+                                "JobPosting",
+                                "jobposting",
+                            ):
                                 return item
             except Exception:
                 pass
@@ -95,7 +98,7 @@ class EmploiCiParser:
                 pass
         return None
 
-    def parse_job(self, raw: RawEmploiCiJob) -> CleanedJob:
+    def parse_job(self, raw: RawEmploiCiJob) -> CleanedJob:  # noqa: C901
         """Parse raw Emploi.ci HTML into a CleanedJob instance."""
         soup = BeautifulSoup(raw.html_content, "html.parser")
         json_ld = self._extract_json_ld(soup)

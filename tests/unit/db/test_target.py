@@ -133,9 +133,7 @@ class TestCredentialEncoding:
             )
             if i % 3 == 0:
                 pw += "@x/y?z="  # every character the encoder must survive
-            url = make_url(
-                _encode_credentials(f"postgresql+psycopg://jmi:{pw}@203.0.113.9:5432/jmi_ci")
-            )
+            url = make_url(_encode_credentials(f"postgresql+psycopg://jmi:{pw}@203.0.113.9:5432/jmi_ci"))
             assert url.host == "203.0.113.9"
             assert url.database == "jmi_ci"
             assert url.username == "jmi"

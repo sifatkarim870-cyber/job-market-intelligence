@@ -109,8 +109,7 @@ REQUIRED_META = {
     "enable_gpu": True,
     "machine_shape": "NvidiaTeslaT4",
     "docker_image": (
-        "gcr.io/kaggle-private-byod/python@sha256:"
-        "2757e0c7d1e0a9cb43da657b97e223c321a98f5014bdf64f44f2f6b083ad2b2f"
+        "gcr.io/kaggle-private-byod/python@sha256:2757e0c7d1e0a9cb43da657b97e223c321a98f5014bdf64f44f2f6b083ad2b2f"
     ),
     "dataset_sources": ["mskarim870/jmi-translate-creds"],
 }
@@ -164,10 +163,7 @@ def credentials() -> tuple[str, str]:
     if token_file.is_file():
         token = json.loads(token_file.read_text(encoding="utf-8"))
         return token["username"], token["key"]
-    raise SystemExit(
-        "no Kaggle credentials: set KAGGLE_USERNAME and KAGGLE_KEY, or place "
-        "kaggle.json in ~/.kaggle"
-    )
+    raise SystemExit("no Kaggle credentials: set KAGGLE_USERNAME and KAGGLE_KEY, or place kaggle.json in ~/.kaggle")
 
 
 def today_utc() -> _dt.date:
@@ -409,8 +405,7 @@ def _disagreeing_calls(
             continue  # *xs can expand to any number
         if len(node.args) > limit:
             problems.append(
-                f"line {node.lineno}: {name}() takes {limit} positional "
-                f"argument(s) but is called with {len(node.args)}"
+                f"line {node.lineno}: {name}() takes {limit} positional argument(s) but is called with {len(node.args)}"
             )
     return problems
 
@@ -431,9 +426,7 @@ def _verify_internal_calls(notebook_source: str) -> None:
     try:
         tree = ast.parse(notebook_source)
     except SyntaxError as exc:
-        raise SystemExit(
-            f"pulled notebook does not parse ({exc}) -- not pushing"
-        ) from exc
+        raise SystemExit(f"pulled notebook does not parse ({exc}) -- not pushing") from exc
 
     # name -> positional arity (None means *args, i.e. unlimited). Names with
     # two different signatures are skipped: a method and a module-level
@@ -478,9 +471,7 @@ def fix_and_verify_pulled(meta: dict, notebook_source: str) -> None:
         "no new rows",
     ):
         if required not in notebook_source:
-            raise SystemExit(
-                f"pulled notebook missing {required!r} -- not pushing degraded code"
-            )
+            raise SystemExit(f"pulled notebook missing {required!r} -- not pushing degraded code")
 
     # Corpus access has two acceptable shapes, because the watchdog must be able
     # to repair whichever notebook is currently deployed -- refusing the one that
@@ -492,8 +483,7 @@ def fix_and_verify_pulled(meta: dict, notebook_source: str) -> None:
     # Both avoid the v58 failure below; v60 also avoids the resolver quota.
     mirrored = ("def download_corpus", "snapshot_download", "def build_pending")
     streamed = ("def corpus_shards", "TYPE HUGGINGFACE")
-    if not (all(f in notebook_source for f in mirrored)
-            or all(f in notebook_source for f in streamed)):
+    if not (all(f in notebook_source for f in mirrored) or all(f in notebook_source for f in streamed)):
         raise SystemExit(
             "pulled notebook has no known corpus-access strategy (neither "
             f"{mirrored} nor {streamed}) -- not pushing degraded code"
@@ -519,10 +509,7 @@ def fix_and_verify_pulled(meta: dict, notebook_source: str) -> None:
         # before translating a single row. Matched on the code (the SHARD_GLOBS
         # variable and the read_parquet call), not on the prose: the v59
         # docstring explains the bug and quotes the old glob on purpose.
-        raise SystemExit(
-            "pulled notebook still globs hf:// shards (540 tree-API calls -> "
-            "HTTP 429) -- not pushing"
-        )
+        raise SystemExit("pulled notebook still globs hf:// shards (540 tree-API calls -> HTTP 429) -- not pushing")
 
 
 def push_current_notebook(kernel: str, *, require_retranslate: bool = False) -> int:
@@ -547,11 +534,7 @@ def push_current_notebook(kernel: str, *, require_retranslate: bool = False) -> 
         return 1
     meta = json.loads(meta_path.read_text(encoding="utf-8"))
     nb = json.loads(nb_path.read_text(encoding="utf-8"))
-    source = "".join(
-        "".join(cell.get("source", []))
-        for cell in nb.get("cells", [])
-        if cell.get("cell_type") == "code"
-    )
+    source = "".join("".join(cell.get("source", [])) for cell in nb.get("cells", []) if cell.get("cell_type") == "code")
     try:
         fix_and_verify_pulled(meta, source)
         if require_retranslate and RETRANSLATE_MARKER not in source:
@@ -566,10 +549,7 @@ def push_current_notebook(kernel: str, *, require_retranslate: bool = False) -> 
     # Persist the fixed metadata so the push saves the working configuration.
     meta_path.write_text(json.dumps(meta, indent=2), encoding="utf-8")
 
-    print(
-        "pushing the current notebook (uploads AND runs; "
-        "--accelerator queues for a GPU slot)"
-    )
+    print("pushing the current notebook (uploads AND runs; --accelerator queues for a GPU slot)")
     result = kaggle_cli("kernels", "push", "-p", str(work), "--accelerator", "NvidiaTeslaT4")
     for stream in (result.stdout, result.stderr):
         for line in stream.splitlines():
@@ -619,12 +599,13 @@ def run_drain(args: argparse.Namespace) -> int:
         print("nothing to do: the re-translation queue is drained")
         return 0
     if action == "stop_max":
-        print(f"stopping: reached the {args.max_pushes}-push cap and the queue is "
-              "still not empty; raise --max-pushes to spend more GPU windows")
+        print(
+            f"stopping: reached the {args.max_pushes}-push cap and the queue is "
+            "still not empty; raise --max-pushes to spend more GPU windows"
+        )
         return 1
     if action == "noop_gap":
-        print(f"nothing to do: {gap:.0f} min since the last push "
-              f"(< {args.min_gap_minutes:.0f} min)")
+        print(f"nothing to do: {gap:.0f} min since the last push (< {args.min_gap_minutes:.0f} min)")
         return 0
 
     if args.dry_run:
@@ -638,8 +619,7 @@ def run_drain(args: argparse.Namespace) -> int:
     state["pushes"] = pushes_done + 1
     state["last_push"] = now.isoformat()
     save_drain_state(args.state_file, state)
-    print(f"re-push accepted ({pushes_done + 1}/{args.max_pushes}); "
-          "the run is queued for a GPU slot")
+    print(f"re-push accepted ({pushes_done + 1}/{args.max_pushes}); the run is queued for a GPU slot")
     return 0
 
 
@@ -654,8 +634,7 @@ def main(argv: list[str] | None = None) -> int:
     ap.add_argument(
         "--drain-retranslate",
         action="store_true",
-        help="re-push while requests/retranslate.parquet still exists (drains a "
-             "backfill over several 9-hour windows)",
+        help="re-push while requests/retranslate.parquet still exists (drains a backfill over several 9-hour windows)",
     )
     ap.add_argument(
         "--min-gap-minutes",
@@ -703,8 +682,7 @@ def main(argv: list[str] | None = None) -> int:
         elif fresh:
             print("nothing to do: today's scheduled run already published translations")
         elif not due:
-            print("nothing to do: today's schedule has not fired yet; "
-                  "yesterday's overlay is expected")
+            print("nothing to do: today's schedule has not fired yet; yesterday's overlay is expected")
         else:
             print("nothing to do")
         return 0

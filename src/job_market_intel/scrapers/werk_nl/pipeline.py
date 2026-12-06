@@ -56,9 +56,7 @@ class WerkNlPipeline:
             pages_scanned=pages_scanned,
         )
         if fetch_failures:
-            result.issues.append(
-                f"{len(fetch_failures)} detail page(s) failed to fetch; see the log for URLs"
-            )
+            result.issues.append(f"{len(fetch_failures)} detail page(s) failed to fetch; see the log for URLs")
         if not raw_jobs:
             logger.warning("No Werk.nl vacancies were fetched.")
             result.issues.append("Zero vacancies fetched from the Werk.nl search API")

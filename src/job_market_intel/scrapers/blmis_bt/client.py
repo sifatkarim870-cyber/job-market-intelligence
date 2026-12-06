@@ -133,8 +133,7 @@ class BlmisClient:
             )
         except TransientHTTPError as exc:
             raise BlmisFetchError(
-                f"Could not reach BLMIS ({what}) after "
-                f"{self._settings.max_retry_attempts} attempts: {exc}"
+                f"Could not reach BLMIS ({what}) after {self._settings.max_retry_attempts} attempts: {exc}"
             ) from exc
         except PermanentHTTPError as exc:
             raise BlmisFetchError(f"BLMIS request failed permanently ({what}): {exc}") from exc
@@ -146,8 +145,7 @@ class BlmisClient:
         match = _INITIAL_DATA_RE.search(page_html)
         if match is None:
             raise BlmisResponseError(
-                "BLMIS page carries no wire:initial-data attribute (payload "
-                "shape change or block page?)."
+                "BLMIS page carries no wire:initial-data attribute (payload shape change or block page?)."
             )
         try:
             data = json.loads(html.unescape(match.group(1)))

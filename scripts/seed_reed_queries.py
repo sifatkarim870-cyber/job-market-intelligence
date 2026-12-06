@@ -246,9 +246,7 @@ UK_CITIES_NORTHERN_IRELAND: list[str] = [
     "Newry",
 ]
 
-UK_CITIES: list[str] = (
-    UK_CITIES_ENGLAND + UK_CITIES_SCOTLAND + UK_CITIES_WALES + UK_CITIES_NORTHERN_IRELAND
-)
+UK_CITIES: list[str] = UK_CITIES_ENGLAND + UK_CITIES_SCOTLAND + UK_CITIES_WALES + UK_CITIES_NORTHERN_IRELAND
 
 
 def _seed_defaults(repo: ReedQueryQueueRepository) -> int:
@@ -271,10 +269,7 @@ def _list_queue(repo: ReedQueryQueueRepository) -> None:
     print(f"{'query_id':<10}{'status':<14}keywords @ location  (showing {len(rows)} of {total})")
     print("-" * 70)
     for row in rows:
-        print(
-            f"{row['query_id']:<10}{row['status']:<14}"
-            f"{row['keywords']!r} @ {row['location_name']!r}"
-        )
+        print(f"{row['query_id']:<10}{row['status']:<14}{row['keywords']!r} @ {row['location_name']!r}")
 
 
 def main() -> int:
@@ -293,9 +288,7 @@ def main() -> int:
 
     if args.query and args.location:
         with get_session() as session:
-            repo.seed_query(
-                session, ReedSearchQuery(keywords=args.query, location_name=args.location)
-            )
+            repo.seed_query(session, ReedSearchQuery(keywords=args.query, location_name=args.location))
         logger.info("Seeded 1 query: {!r} @ {!r}", args.query, args.location)
         return 0
     if args.query or args.location:

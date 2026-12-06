@@ -70,9 +70,7 @@ from pydantic import BaseModel, ConfigDict, Field, field_validator, model_valida
 #: figure, a "+"-suffixed floor, non-USD symbols, or free text like
 #: "Competitive"/"DOE" are intentionally NOT matched and fall through to
 #: (None, None) rather than being guessed at.
-_SALARY_RANGE_PATTERN = re.compile(
-    r"^\$\s*([\d,]+)\s*([kK])?\s*(?:-|–|to)\s*\$?\s*([\d,]+)\s*([kK])?\s*$"
-)
+_SALARY_RANGE_PATTERN = re.compile(r"^\$\s*([\d,]+)\s*([kK])?\s*(?:-|–|to)\s*\$?\s*([\d,]+)\s*([kK])?\s*$")
 
 
 def _parse_salary_range(raw_salary: str | None) -> tuple[int | None, int | None]:

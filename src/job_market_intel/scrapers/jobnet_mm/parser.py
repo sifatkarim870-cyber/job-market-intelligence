@@ -7,11 +7,11 @@ import json
 import re
 from datetime import datetime
 from typing import Any
-from bs4 import BeautifulSoup
 
+from bs4 import BeautifulSoup
 from loguru import logger
+
 from job_market_intel.cleaning.common import CleanedJob
-from job_market_intel.scrapers.jobnet_mm.exceptions import JobnetParseError
 from job_market_intel.scrapers.jobnet_mm.models import RawJobnetJob
 
 
@@ -40,7 +40,10 @@ class JobnetParser:
                     graph = data.get("@graph")
                     if isinstance(graph, list):
                         for item in graph:
-                            if isinstance(item, dict) and item.get("@type") in ("JobPosting", "jobposting"):
+                            if isinstance(item, dict) and item.get("@type") in (
+                                "JobPosting",
+                                "jobposting",
+                            ):
                                 return item
             except Exception:
                 continue
@@ -73,7 +76,7 @@ class JobnetParser:
             return f"{match_us.group(3)}-{int(match_us.group(1)):02d}-{int(match_us.group(2)):02d}"
         return None
 
-    def parse_job(self, raw: RawJobnetJob) -> CleanedJob:
+    def parse_job(self, raw: RawJobnetJob) -> CleanedJob:  # noqa: C901
         """Parse raw JobNet HTML into a CleanedJob instance."""
         soup = BeautifulSoup(raw.html_content, "html.parser")
         json_ld = self._extract_json_ld(soup)

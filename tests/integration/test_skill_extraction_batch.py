@@ -37,10 +37,7 @@ pytestmark = pytest.mark.requires_live_db
 
 def _insert_skill_category(session: Session, category_name: str) -> int:
     category_id = session.execute(
-        text(
-            "INSERT INTO ref.skill_categories (category_name) VALUES (:name) "
-            "RETURNING skill_category_id"
-        ),
+        text("INSERT INTO ref.skill_categories (category_name) VALUES (:name) RETURNING skill_category_id"),
         {"name": category_name},
     ).scalar()
     assert category_id is not None

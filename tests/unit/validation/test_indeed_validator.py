@@ -30,9 +30,7 @@ def _job(source_job_id: str, **overrides: object) -> RawIndeedJob:
 class TestIndeedBatchValidator:
     def test_healthy_batch_passes(self) -> None:
         jobs = [_job(f"id{i}") for i in range(5)]
-        report = IndeedBatchValidator().validate(
-            raw_cards=[j.raw_payload for j in jobs], parsed_jobs=jobs
-        )
+        report = IndeedBatchValidator().validate(raw_cards=[j.raw_payload for j in jobs], parsed_jobs=jobs)
         assert report.passed is True
         assert report.total_parsed == 5
 
@@ -47,16 +45,16 @@ class TestIndeedBatchValidator:
 
     def test_duplicate_source_job_ids_detected(self) -> None:
         jobs = [_job("dup"), _job("dup")]
-        report = IndeedBatchValidator(
-            settings=IndeedValidationSettings(min_expected_jobs=0)
-        ).validate(raw_cards=[j.raw_payload for j in jobs], parsed_jobs=jobs)
+        report = IndeedBatchValidator(settings=IndeedValidationSettings(min_expected_jobs=0)).validate(
+            raw_cards=[j.raw_payload for j in jobs], parsed_jobs=jobs
+        )
         assert report.passed is False
         assert "dup" in report.duplicate_source_job_ids
 
     def test_missing_field_rates_report_description_and_detail_url(self) -> None:
         jobs = [_job("a", detail_url=None), _job("b", detail_url="https://x.test/1")]
-        report = IndeedBatchValidator(
-            settings=IndeedValidationSettings(min_expected_jobs=0)
-        ).validate(raw_cards=[j.raw_payload for j in jobs], parsed_jobs=jobs)
+        report = IndeedBatchValidator(settings=IndeedValidationSettings(min_expected_jobs=0)).validate(
+            raw_cards=[j.raw_payload for j in jobs], parsed_jobs=jobs
+        )
         assert report.missing_field_rates["detail_url"] == 0.5
         assert report.missing_field_rates["description_raw"] == 1.0

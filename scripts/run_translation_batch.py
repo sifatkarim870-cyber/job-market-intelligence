@@ -153,9 +153,7 @@ def _run_title_pass_non_dry(
         for start in range(0, len(jobs), _DESC_BATCH_JOBS):
             slab = jobs[start : start + _DESC_BATCH_JOBS]
             texts = [job.job_title or "" for job in slab]
-            outputs = translator.translate_batch(
-                texts, _flores, batch_size=_DESC_BATCH_JOBS
-            )
+            outputs = translator.translate_batch(texts, _flores, batch_size=_DESC_BATCH_JOBS)
             for job, en in zip(slab, outputs, strict=True):
                 if not en or looks_like_non_english_output(en):
                     counts["recorded_unresolved"] += 1
@@ -182,9 +180,7 @@ def _run_title_pass_non_dry(
                 processed += 1
                 if processed % _COMMIT_EVERY_TITLES == 0:
                     session.commit()
-                    logger.info(
-                        "Title pass: committed after {} rows.", processed
-                    )
+                    logger.info("Title pass: committed after {} rows.", processed)
 
 
 def _maybe_commit(session, processed: int) -> None:
@@ -315,13 +311,9 @@ def main() -> int:
 
     with get_session() as session:
         if args.scope in ("titles", "both"):
-            title_counts = _run_title_pass(
-                session, translator, dry_run=args.dry_run, limit=args.limit
-            )
+            title_counts = _run_title_pass(session, translator, dry_run=args.dry_run, limit=args.limit)
         if args.scope in ("descriptions", "both"):
-            description_counts = _run_description_pass(
-                session, translator, dry_run=args.dry_run, limit=args.limit
-            )
+            description_counts = _run_description_pass(session, translator, dry_run=args.dry_run, limit=args.limit)
         # Exiting the `with` block commits whatever the last periodic
         # commit didn't cover (a no-op when --dry-run wrote nothing).
 
@@ -335,9 +327,7 @@ def main() -> int:
         print(f"Title pass rows:            {title_counts['title_pass_rows']}")
         if args.dry_run:
             detections = {
-                k.removeprefix("dry_detect_"): v
-                for k, v in sorted(title_counts.items())
-                if k.startswith("dry_detect_")
+                k.removeprefix("dry_detect_"): v for k, v in sorted(title_counts.items()) if k.startswith("dry_detect_")
             }
             print(f"  detected (dry-run):       {detections}")
         else:

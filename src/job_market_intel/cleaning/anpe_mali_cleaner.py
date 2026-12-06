@@ -64,9 +64,7 @@ _SLUG_TO_CODE: dict[str, str] = {
 }
 
 #: ``job-types`` term id -> ref.employment_types.code (class_list fallback).
-_ID_TO_CODE: dict[int, str] = {
-    term_id: _SLUG_TO_CODE[slug] for term_id, slug in JOB_TYPE_ID_TO_SLUG.items()
-}
+_ID_TO_CODE: dict[int, str] = {term_id: _SLUG_TO_CODE[slug] for term_id, slug in JOB_TYPE_ID_TO_SLUG.items()}
 
 #: "Sur site" (and English on-site variants) name a work arrangement, not a
 #: place, so they become ``on_site`` instead of a location.
@@ -163,9 +161,7 @@ class AnpeMaliCleaner:
             # required pay_period str takes the documented inert default.
             currency_iso_code="XOF",
             pay_period=DEFAULT_PAY_PERIOD,
-            employment_type_code=map_employment_type(
-                raw_job.employment_type_slugs, raw_job.job_type_ids
-            ),
+            employment_type_code=map_employment_type(raw_job.employment_type_slugs, raw_job.job_type_ids),
             remote_work_type_code=remote_code,
         )
 

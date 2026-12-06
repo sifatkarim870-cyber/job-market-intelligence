@@ -94,11 +94,7 @@ def _is_dead_session(exc: Exception) -> bool:
 
 
 def _challenge_markers(config: BrowserSiteConfig) -> tuple[str, ...]:
-    extra = tuple(
-        marker.strip().lower()
-        for marker in (config.challenge_markers or "").split(",")
-        if marker.strip()
-    )
+    extra = tuple(marker.strip().lower() for marker in (config.challenge_markers or "").split(",") if marker.strip())
     return DEFAULT_CHALLENGE_TEXT_MARKERS + extra
 
 
@@ -111,9 +107,7 @@ def _ignored_markers(config: BrowserSiteConfig) -> frozenset[str]:
     letting that one board through. Only the named markers are skipped.
     """
     return frozenset(
-        marker.strip().lower()
-        for marker in (config.ignore_challenge_markers or "").split(",")
-        if marker.strip()
+        marker.strip().lower() for marker in (config.ignore_challenge_markers or "").split(",") if marker.strip()
     )
 
 
@@ -127,11 +121,7 @@ def _error_markers(config: BrowserSiteConfig) -> tuple[str, ...]:
     run -- and because these strings ("gateway time-out") are ordinary English
     that only an errored page, never a posting, contains in bulk.
     """
-    return tuple(
-        marker.strip().lower()
-        for marker in (config.error_markers or "").split(",")
-        if marker.strip()
-    )
+    return tuple(marker.strip().lower() for marker in (config.error_markers or "").split(",") if marker.strip())
 
 
 def _visible_text(html: str) -> str:
@@ -185,9 +175,7 @@ class BrowserScraperClient:
         site_config: BrowserSiteConfig | None = None,
     ) -> None:
         self._settings = settings or BrowserScraperSettings()
-        self._site_config = site_config or load_browser_site_config(
-            source_code, self._settings.sites_dir
-        )
+        self._site_config = site_config or load_browser_site_config(source_code, self._settings.sites_dir)
         self._driver: Any = None
         self._detail_pages_visited = 0
 
@@ -284,11 +272,7 @@ class BrowserScraperClient:
         plain ``driver.get`` navigation every existing source relies on.
         """
         seconds = self._site_config.uc_reconnect_seconds
-        if (
-            self._site_config.uc_mode
-            and seconds > 0
-            and hasattr(self._driver, "uc_open_with_reconnect")
-        ):
+        if self._site_config.uc_mode and seconds > 0 and hasattr(self._driver, "uc_open_with_reconnect"):
             self._driver.uc_open_with_reconnect(url, seconds)
         else:
             self._driver.get(url)
@@ -563,9 +547,7 @@ class BrowserScraperClient:
             html = self._driver.page_source if self._driver is not None else ""
             if self._site_config.detail_ready_selector:
                 try:
-                    element = self._driver.find_element(
-                        "css selector", self._site_config.detail_ready_selector
-                    )
+                    element = self._driver.find_element("css selector", self._site_config.detail_ready_selector)
                     if element is not None:
                         return self._settle_then_read()
                 except Exception:  # noqa: BLE001 - not there yet
@@ -613,8 +595,7 @@ class BrowserScraperClient:
                 )
                 self.close_session()
         raise BrowserFetchError(
-            f"browser session died twice while scraping {self._site_config.source_code}: "
-            f"{last_error}"
+            f"browser session died twice while scraping {self._site_config.source_code}: {last_error}"
         )
 
     def _detail_html(self, html: str, url: str) -> str:

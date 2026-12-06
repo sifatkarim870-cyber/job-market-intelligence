@@ -238,15 +238,11 @@ class RawBongthomJob(BaseModel):
 
         embed_categories = _text_field(_position_list(embed_dict, "categories"), "name_en")
 
-        rendered_categories = [
-            str(value) for value in (workplace_dict.get("categories") or []) if value
-        ]
+        rendered_categories = [str(value) for value in (workplace_dict.get("categories") or []) if value]
         categories_raw = _dedupe(embed_categories + rendered_categories)
 
         experience_years_raw = [
-            years
-            for years in (_int(item.get("years")) for item in experience_items)
-            if years is not None
+            years for years in (_int(item.get("years")) for item in experience_items) if years is not None
         ]
 
         locations = [str(value) for value in (workplace_dict.get("locations") or []) if value]
@@ -271,10 +267,8 @@ class RawBongthomJob(BaseModel):
             location_text=location_text,
             salary_text_raw=_text(workplace_dict.get("salary")),
             employment_type_raw=_text(workplace_dict.get("schedule")),
-            posting_date=_parse_date(embed_dict.get("start_date"))
-            or _parse_date(listing.get("start_date")),
-            closing_date=_parse_date(embed_dict.get("close_date"))
-            or _parse_date(listing.get("close_date")),
+            posting_date=_parse_date(embed_dict.get("start_date")) or _parse_date(listing.get("start_date")),
+            closing_date=_parse_date(embed_dict.get("close_date")) or _parse_date(listing.get("close_date")),
             original_url=original_url,
             raw_payload={"listing": listing, "embed": embed_dict, "workplace": workplace_dict},
         )

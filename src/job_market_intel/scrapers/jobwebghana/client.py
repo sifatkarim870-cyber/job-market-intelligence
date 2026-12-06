@@ -80,8 +80,7 @@ class JobwebGhanaClient:
             )
         except TransientHTTPError as exc:
             raise JobwebGhanaFetchError(
-                f"Jobweb Ghana unreachable after "
-                f"{self._settings.max_retry_attempts} attempts: {exc}"
+                f"Jobweb Ghana unreachable after {self._settings.max_retry_attempts} attempts: {exc}"
             ) from exc
         except PermanentHTTPError as exc:
             raise JobwebGhanaFetchError(f"Jobweb Ghana refused {url}: {exc}") from exc

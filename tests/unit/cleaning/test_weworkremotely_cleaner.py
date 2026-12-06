@@ -39,17 +39,13 @@ class TestApplyTrailerStripping:
         assert cleaned.description_clean == "Do engineering things."
 
     def test_trailer_removal_is_case_insensitive(self, make_raw_wwr_job) -> None:
-        raw = make_raw_wwr_job(
-            description="<p>Details here.</p><p>to apply: https://weworkremotely.com/x</p>"
-        )
+        raw = make_raw_wwr_job(description="<p>Details here.</p><p>to apply: https://weworkremotely.com/x</p>")
         cleaned = WWRCleaner().clean_job(raw)
         assert cleaned.description_clean is not None
         assert "apply" not in cleaned.description_clean.lower()
 
     def test_description_that_is_only_a_trailer_becomes_none(self, make_raw_wwr_job) -> None:
-        raw = make_raw_wwr_job(
-            description="<p>To apply: https://weworkremotely.com/remote-jobs/acme-corp-engineer</p>"
-        )
+        raw = make_raw_wwr_job(description="<p>To apply: https://weworkremotely.com/remote-jobs/acme-corp-engineer</p>")
         cleaned = WWRCleaner().clean_job(raw)
         assert cleaned.description_clean is None
         assert cleaned.word_count == 0
@@ -127,11 +123,7 @@ class TestPassThroughFields:
         # double duty, same fallback RemoteOKCleaner documents.
         raw = make_raw_wwr_job(link="https://weworkremotely.com/remote-jobs/acme-corp-engineer")
         cleaned = WWRCleaner().clean_job(raw)
-        assert (
-            cleaned.apply_url
-            == cleaned.original_url
-            == "https://weworkremotely.com/remote-jobs/acme-corp-engineer"
-        )
+        assert cleaned.apply_url == cleaned.original_url == "https://weworkremotely.com/remote-jobs/acme-corp-engineer"
 
     def test_closing_date_is_passed_through(self, make_raw_wwr_job) -> None:
         raw = make_raw_wwr_job(expires_at="Thu, 24 Sep 2026 07:31:11 +0000")

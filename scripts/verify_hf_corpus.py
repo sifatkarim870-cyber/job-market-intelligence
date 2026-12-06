@@ -44,9 +44,7 @@ import requests
 from huggingface_hub import HfApi, HfFileSystem
 
 REPO = os.environ.get("CORPUS_HF_REPO", "Shifat2110724169/job-market-intel-corpus")
-TRANSLATIONS_REPO = os.environ.get(
-    "CORPUS_HF_TRANSLATIONS_REPO", "Shifat2110724169/job-market-intel-translations"
-)
+TRANSLATIONS_REPO = os.environ.get("CORPUS_HF_TRANSLATIONS_REPO", "Shifat2110724169/job-market-intel-translations")
 STATE_DIR = "state/"
 SOURCES_JSON = pathlib.Path(__file__).resolve().parents[1] / "config" / "sources.json"
 
@@ -61,9 +59,7 @@ def _resolve_token() -> str | None:
         if val and val.strip():
             return val.strip()
     for path in (
-        pathlib.Path(os.environ["CORPUS_HF_TOKEN_FILE"])
-        if os.environ.get("CORPUS_HF_TOKEN_FILE")
-        else None,
+        pathlib.Path(os.environ["CORPUS_HF_TOKEN_FILE"]) if os.environ.get("CORPUS_HF_TOKEN_FILE") else None,
         pathlib.Path(__file__).resolve().parents[2] / "Hugging_Face_token.txt",
     ):
         if path and path.exists():
@@ -116,11 +112,7 @@ def enabled_sources() -> list[str]:
 
 
 def check_sources_have_shards(files: list[str], report: Report) -> None:
-    on_hf = {
-        f.split("source=", 1)[1].split("/", 1)[0]
-        for f in files
-        if f.startswith("shards/") and ".parquet" in f
-    }
+    on_hf = {f.split("source=", 1)[1].split("/", 1)[0] for f in files if f.startswith("shards/") and ".parquet" in f}
     enabled = enabled_sources()
     missing = sorted(set(enabled) - on_hf)
     extra = sorted(on_hf - set(enabled))
@@ -197,8 +189,7 @@ def check_state_snapshot(files: list[str], report: Report) -> None:
     report.add(
         "state/ seed snapshot complete",
         not problems,
-        f"{len(ref_parquets)} reference parquets"
-        + ("" if not problems else "; " + ", ".join(problems)),
+        f"{len(ref_parquets)} reference parquets" + ("" if not problems else "; " + ", ".join(problems)),
     )
 
 
@@ -250,9 +241,7 @@ def check_translations(report: Report, token: str | None) -> None:
             f"{rows:,} rows, {len(cols)} cols" + ("" if not missing else f"; missing {missing}"),
         )
     except Exception as exc:  # noqa: BLE001
-        report.add(
-            "translations overlay non-empty", False, f"{type(exc).__name__}: {str(exc)[:60]}"
-        )
+        report.add("translations overlay non-empty", False, f"{type(exc).__name__}: {str(exc)[:60]}")
 
 
 def check_no_duplicate_identities(files: list[str], report: Report, token: str | None) -> None:

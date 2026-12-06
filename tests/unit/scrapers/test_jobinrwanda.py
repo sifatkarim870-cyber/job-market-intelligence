@@ -108,9 +108,7 @@ class TestListingLinks:
         """
         slug = "/job/accountant-172"
         for prefix in ("", "https://www.jobinrwanda.com"):
-            assert [m.group(1) for m in _JOB_LINK.finditer(f'<a href="{prefix}{slug}">x</a>')] == [
-                slug
-            ]
+            assert [m.group(1) for m in _JOB_LINK.finditer(f'<a href="{prefix}{slug}">x</a>')] == [slug]
 
     def test_non_job_paths_are_ignored(self) -> None:
         html = (
@@ -148,14 +146,11 @@ class TestTitle:
         )
         soup = BeautifulSoup(f"<html><head><title>{raw}</title></head></html>", "html.parser")
         assert _extract_title(soup) == (
-            "Invitation for Expressions of Interest (EoI) for Provision of "
-            "Project Management Consultancy Services"
+            "Invitation for Expressions of Interest (EoI) for Provision of Project Management Consultancy Services"
         )
 
     def test_a_title_without_the_suffix_is_kept_whole(self) -> None:
-        soup = BeautifulSoup(
-            "<html><head><title>Some Other Page</title></head></html>", "html.parser"
-        )
+        soup = BeautifulSoup("<html><head><title>Some Other Page</title></head></html>", "html.parser")
         assert _extract_title(soup) == "Some Other Page"
 
     def test_no_title_element_is_none(self) -> None:
@@ -169,9 +164,7 @@ class TestDeadlineExtraction:
     """THE trap: the site has no posting date, only deadlines."""
 
     def test_a_deadline_phrase_yields_a_closing_date(self) -> None:
-        date, phrase = _extract_deadline(
-            "The deadline for submission of applications is 19 October 2026 at 5:00 PM."
-        )
+        date, phrase = _extract_deadline("The deadline for submission of applications is 19 October 2026 at 5:00 PM.")
         assert date is not None and date.isoformat() == "2026-10-19"
         assert phrase is not None and "deadline" in phrase.lower()
 
@@ -223,9 +216,7 @@ class TestBoilerplate:
         assert "ACCOUNTANT" in (job.description or "")
 
     def test_the_boilerplate_pattern_matches_the_measured_sentence(self) -> None:
-        assert _BOILERPLATE.search(
-            "text Click on the APPLY button to send your application documents: more"
-        )
+        assert _BOILERPLATE.search("text Click on the APPLY button to send your application documents: more")
 
 
 # ====================================================================== parser
@@ -233,9 +224,7 @@ class TestBoilerplate:
 
 class TestParser:
     def test_a_full_page_is_parsed(self) -> None:
-        job = JobInRwandaParser().parse(
-            "accountant-172", DETAIL, url="https://www.jobinrwanda.com/job/accountant-172"
-        )
+        job = JobInRwandaParser().parse("accountant-172", DETAIL, url="https://www.jobinrwanda.com/job/accountant-172")
         assert job.source_job_id == "accountant-172"
         assert job.title == "Accountant"
         assert job.posted_date is None
@@ -270,9 +259,9 @@ class TestParser:
 
 class TestCleaner:
     def _job(self, **kw):
-        return parse_detail(
-            "accountant-172", DETAIL, url="https://www.jobinrwanda.com/job/accountant-172"
-        ).model_copy(update=kw)
+        return parse_detail("accountant-172", DETAIL, url="https://www.jobinrwanda.com/job/accountant-172").model_copy(
+            update=kw
+        )
 
     def test_posting_date_is_none_on_the_cleaned_row(self) -> None:
         assert JobInRwandaCleaner().clean_job(self._job()).posting_date is None
@@ -362,9 +351,9 @@ class TestExpiredDeadline:
     def test_a_future_deadline_is_stored_normally(self) -> None:
         from datetime import date, timedelta
 
-        job = parse_detail(
-            "future", DETAIL, url="https://www.jobinrwanda.com/job/future"
-        ).model_copy(update={"closing_date": date.today() + timedelta(days=30)})
+        job = parse_detail("future", DETAIL, url="https://www.jobinrwanda.com/job/future").model_copy(
+            update={"closing_date": date.today() + timedelta(days=30)}
+        )
         cleaned = JobInRwandaCleaner().clean_job(job)
         assert cleaned.closing_date is not None
         assert cleaned.raw_payload["deadline_expired"] is False

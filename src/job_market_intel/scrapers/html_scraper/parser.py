@@ -258,9 +258,7 @@ _DESCRIPTION_HINTS = (
 )
 
 _DESCRIPTION_SELECTOR = ", ".join(
-    [f"[class*='{h}']" for h in _DESCRIPTION_HINTS]
-    + [f"[id*='{h}']" for h in _DESCRIPTION_HINTS]
-    + ["article", "main"]
+    [f"[class*='{h}']" for h in _DESCRIPTION_HINTS] + [f"[id*='{h}']" for h in _DESCRIPTION_HINTS] + ["article", "main"]
 )
 
 
@@ -345,9 +343,7 @@ def _resolve_title(
         if slug and len(slug) > 3:
             return slug.replace("-", " ").replace("_", " ").title(), "url-slug"
 
-    raise HtmlScraperParseError(
-        f"{source_code} posting has no title. The detail page markup may have changed."
-    )
+    raise HtmlScraperParseError(f"{source_code} posting has no title. The detail page markup may have changed.")
 
 
 _LABEL_FIELDS = (
@@ -473,11 +469,7 @@ def _json_ld_value(posting: dict, keys: tuple[str, ...]) -> str | None:
             return None
         node = node.get(key)
     if isinstance(node, list):
-        str_items = [
-            str(x).strip()
-            for x in node
-            if isinstance(x, (str, int, float)) and str(x).strip()
-        ]
+        str_items = [str(x).strip() for x in node if isinstance(x, (str, int, float)) and str(x).strip()]
         if str_items:
             return ", ".join(str_items)
         node = node[0] if node else None
@@ -728,9 +720,7 @@ def _as_number(value: Any) -> float | None:
     return number
 
 
-def _resolve_description(
-    soup: BeautifulSoup, site_config: SiteConfig, html: str = ""
-) -> str | None:
+def _resolve_description(soup: BeautifulSoup, site_config: SiteConfig, html: str = "") -> str | None:
     """The ad body: selector, then a configured label, then a page-wide guess.
 
     A few boards (Slovakia's ÚPSVaR) print the ad body beside a visible
@@ -858,9 +848,7 @@ def parse_detail(
         source_job_id = job_id
     elif site_config.id_url_regex and url:
         match = re.search(site_config.id_url_regex.strip(), url)
-        source_job_id = (
-            match.group(1) if match else url.rsplit("/", 1)[-1].split("?")[0].split("#")[0]
-        )
+        source_job_id = match.group(1) if match else url.rsplit("/", 1)[-1].split("?")[0].split("#")[0]
     else:
         source_job_id = url.rsplit("/", 1)[-1] if url else ""
         if source_job_id and "/" in source_job_id:

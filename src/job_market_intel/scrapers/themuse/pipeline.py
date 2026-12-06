@@ -61,9 +61,7 @@ class ThemusePipeline:
         self.settings = settings or ThemuseSettings()
         self.client = client or ThemuseClient(settings=self.settings)
         self.parser = parser or ThemuseParser()
-        self.validator = validator or ThemuseBatchValidator(
-            settings=validation_settings or ThemuseValidationSettings()
-        )
+        self.validator = validator or ThemuseBatchValidator(settings=validation_settings or ThemuseValidationSettings())
         if cleaner is None:
             from job_market_intel.cleaning.themuse_cleaner import ThemuseCleaner
 
@@ -76,9 +74,7 @@ class ThemusePipeline:
             repository = JobRepository()
         self.repository = repository
 
-    def run(
-        self, *, store_db: bool = True, session_override: Any | None = None
-    ) -> ThemusePipelineRunResult:
+    def run(self, *, store_db: bool = True, session_override: Any | None = None) -> ThemusePipelineRunResult:
         logger.info("Starting The Muse pipeline run (store_db={}).", store_db)
 
         raw_jobs = self.client.fetch_raw_jobs()
@@ -133,9 +129,7 @@ class ThemusePipeline:
         result: ThemusePipelineRunResult,
     ) -> None:
         source_id = self.repository.get_source_id_by_code(session, "themuse")
-        session_id = self.repository.create_scraping_session(
-            session, source_id=source_id, trigger_type="scheduled"
-        )
+        session_id = self.repository.create_scraping_session(session, source_id=source_id, trigger_type="scheduled")
         result.session_id = session_id
 
         counts = self.repository.save_cleaned_jobs(

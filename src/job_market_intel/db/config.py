@@ -97,9 +97,7 @@ def _env_int(name: str, default: int) -> int:
     try:
         return int(raw)
     except ValueError as err:
-        raise ConfigurationError(
-            f"Environment variable {name!r} must be an integer, got {raw!r}."
-        ) from err
+        raise ConfigurationError(f"Environment variable {name!r} must be an integer, got {raw!r}.") from err
 
 
 def _env_bool(name: str, default: bool) -> bool:

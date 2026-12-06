@@ -54,9 +54,7 @@ class WorkUaSettings(BaseSettings):
     base_url: str = Field(default="https://www.work.ua", description="Site root.")
     listing_path: str = Field(default="/jobs/", description="Listing path (needs ?page=N).")
     listing_pagination: str = Field(default="?page={page}", description="Listing pager template.")
-    detail_url_template: str = Field(
-        default="{base_url}/jobs/{job_id}/", description="Per-ad page URL template."
-    )
+    detail_url_template: str = Field(default="{base_url}/jobs/{job_id}/", description="Per-ad page URL template.")
     max_jobs_per_run: int = Field(
         default=200,
         ge=1,
@@ -80,9 +78,7 @@ class WorkUaSettings(BaseSettings):
     #: Cloudflare refuses every Chrome/Edge profile on this site while a Safari
     #: profile is served normally. The fallbacks are tried, in order, only when
     #: the primary profile answers HTTP 403.
-    impersonate: str = Field(
-        default="safari17_0", description="curl_cffi impersonation profile for the primary try."
-    )
+    impersonate: str = Field(default="safari17_0", description="curl_cffi impersonation profile for the primary try.")
     impersonate_fallbacks: list[str] = Field(
         default_factory=lambda: ["firefox133", "safari18_0"],
         description="Profiles retried when the primary one is refused with HTTP 403.",

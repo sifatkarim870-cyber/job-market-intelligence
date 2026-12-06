@@ -24,18 +24,14 @@ def _batch(n: int, make_raw_jobmaster_job: Callable[..., RawJobmasterJob]) -> li
 
 
 class TestThresholds:
-    def test_healthy_batch_passes(
-        self, make_raw_jobmaster_job: Callable[..., RawJobmasterJob]
-    ) -> None:
+    def test_healthy_batch_passes(self, make_raw_jobmaster_job: Callable[..., RawJobmasterJob]) -> None:
         jobs = _batch(50, make_raw_jobmaster_job)
         report = JobmasterBatchValidator().validate([{}] * 50, jobs)
         assert report.passed is True
         assert report.issues == []
         assert report.total_parsed == 50
 
-    def test_below_minimum_fails(
-        self, make_raw_jobmaster_job: Callable[..., RawJobmasterJob]
-    ) -> None:
+    def test_below_minimum_fails(self, make_raw_jobmaster_job: Callable[..., RawJobmasterJob]) -> None:
         jobs = _batch(49, make_raw_jobmaster_job)
         report = JobmasterBatchValidator().validate([{}] * 49, jobs)
         assert report.passed is False
@@ -46,9 +42,7 @@ class TestThresholds:
         assert report.passed is False
         assert any("Zero raw records" in issue for issue in report.issues)
 
-    def test_skip_rate_ceiling(
-        self, make_raw_jobmaster_job: Callable[..., RawJobmasterJob]
-    ) -> None:
+    def test_skip_rate_ceiling(self, make_raw_jobmaster_job: Callable[..., RawJobmasterJob]) -> None:
         jobs = _batch(50, make_raw_jobmaster_job)
         report = JobmasterBatchValidator().validate([{}] * 50, jobs[:44])
         assert report.passed is False
@@ -75,9 +69,7 @@ class TestMissingFieldChecks:
         assert report.missing_field_rates["work_type_label"] == pytest.approx(1.0)
         assert report.missing_field_rates["salary_disclosure"] == pytest.approx(1.0)
 
-    def test_healthy_job_has_zero_missing_rates(
-        self, make_raw_jobmaster_job: Callable[..., RawJobmasterJob]
-    ) -> None:
+    def test_healthy_job_has_zero_missing_rates(self, make_raw_jobmaster_job: Callable[..., RawJobmasterJob]) -> None:
         jobs = [
             make_raw_jobmaster_job(),
             make_raw_jobmaster_job(source_job_id="9884961"),
