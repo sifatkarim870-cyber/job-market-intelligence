@@ -31846,6 +31846,573 @@
       "max_env": "CRETEC_CAREERS_MAX_JOBS_PER_RUN",
       "enabled": true,
       "notes": "Cretec Careers - Teamtailor JSON feed (cretec.teamtailor.com/jobs.json); detail_json_from_listing; company/location from _jobposting, closing_date validThrough. CC hit ~14. CI run 47652696696: 14 rows exported (HF 429 tolerated where shown). Enabled."
+    },
+    {
+      "code": "glennonbrothers_demo_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 45,
+      "max_env": "GLENNONBROTHERS_DEMO_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "Glennonbrothers Demo Careers - Teamtailor JSON feed (glennonbrothers-demo.teamtailor.com/jobs.json); detail_json_from_listing; company/location from _jobposting, closing_date validThrough. CC hit ~14."
+    },
+    {
+      "code": "kndsuk_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 45,
+      "max_env": "KNDSUK_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "Kndsuk Careers - Teamtailor JSON feed (kndsuk.teamtailor.com/jobs.json); detail_json_from_listing; company/location from _jobposting, closing_date validThrough. CC hit ~14."
+    },
+    {
+      "code": "leitmotiv_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 45,
+      "max_env": "LEITMOTIV_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "Leitmotiv Careers - Teamtailor JSON feed (leitmotiv.teamtailor.com/jobs.json); detail_json_from_listing; company/location from _jobposting, closing_date validThrough. CC hit ~14."
+    },
+    {
+      "code": "mpsystems_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 45,
+      "max_env": "MPSYSTEMS_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "Mpsystems Careers - Teamtailor JSON feed (mpsystems.teamtailor.com/jobs.json); detail_json_from_listing; company/location from _jobposting, closing_date validThrough. CC hit ~14."
+    },
+    {
+      "code": "pinchonationnorway_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 45,
+      "max_env": "PINCHONATIONNORWAY_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "Pinchonationnorway Careers - Teamtailor JSON feed (pinchonationnorway.teamtailor.com/jobs.json); detail_json_from_listing; company/location from _jobposting, closing_date validThrough. CC hit ~14."
+    },
+    {
+      "code": "smithsgloucester_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 45,
+      "max_env": "SMITHSGLOUCESTER_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "Smithsgloucester Careers - Teamtailor JSON feed (smithsgloucester.teamtailor.com/jobs.json); detail_json_from_listing; company/location from _jobposting, closing_date validThrough. CC hit ~14."
+    },
+    {
+      "code": "tacting_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 45,
+      "max_env": "TACTING_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "Tacting Careers - Teamtailor JSON feed (tacting.teamtailor.com/jobs.json); detail_json_from_listing; company/location from _jobposting, closing_date validThrough. CC hit ~14."
+    },
+    {
+      "code": "umsskeldarab_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 45,
+      "max_env": "UMSSKELDARAB_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "Umsskeldarab Careers - Teamtailor JSON feed (umsskeldarab.teamtailor.com/jobs.json); detail_json_from_listing; company/location from _jobposting, closing_date validThrough. CC hit ~14."
+    },
+    {
+      "code": "boost_1743083678_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 45,
+      "max_env": "BOOST_1743083678_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "Boost 1743083678 Careers - Teamtailor JSON feed (boost-1743083678.teamtailor.com/jobs.json); detail_json_from_listing; company/location from _jobposting, closing_date validThrough. CC hit ~13."
+    },
+    {
+      "code": "brownshotel_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 45,
+      "max_env": "BROWNSHOTEL_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "Brownshotel Careers - Teamtailor JSON feed (brownshotel.teamtailor.com/jobs.json); detail_json_from_listing; company/location from _jobposting, closing_date validThrough. CC hit ~13."
+    },
+    {
+      "code": "brutfrance_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 45,
+      "max_env": "BRUTFRANCE_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "Brutfrance Careers - Teamtailor JSON feed (brutfrance.teamtailor.com/jobs.json); detail_json_from_listing; company/location from _jobposting, closing_date validThrough. CC hit ~13."
+    },
+    {
+      "code": "colosseumklinikken_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 45,
+      "max_env": "COLOSSEUMKLINIKKEN_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "Colosseumklinikken Careers - Teamtailor JSON feed (colosseumklinikken.teamtailor.com/jobs.json); detail_json_from_listing; company/location from _jobposting, closing_date validThrough. CC hit ~13."
+    },
+    {
+      "code": "elavate_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 45,
+      "max_env": "ELAVATE_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "Elavate Careers - Teamtailor JSON feed (elavate.teamtailor.com/jobs.json); detail_json_from_listing; company/location from _jobposting, closing_date validThrough. CC hit ~13."
+    },
+    {
+      "code": "estreem_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 45,
+      "max_env": "ESTREEM_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "Estreem Careers - Teamtailor JSON feed (estreem.teamtailor.com/jobs.json); detail_json_from_listing; company/location from _jobposting, closing_date validThrough. CC hit ~13."
+    },
+    {
+      "code": "evat_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 45,
+      "max_env": "EVAT_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "Evat Careers - Teamtailor JSON feed (evat.teamtailor.com/jobs.json); detail_json_from_listing; company/location from _jobposting, closing_date validThrough. CC hit ~13."
+    },
+    {
+      "code": "fitnesspark_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 45,
+      "max_env": "FITNESSPARK_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "Fitnesspark Careers - Teamtailor JSON feed (fitnesspark.teamtailor.com/jobs.json); detail_json_from_listing; company/location from _jobposting, closing_date validThrough. CC hit ~13."
+    },
+    {
+      "code": "mendoai_1730204279_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 45,
+      "max_env": "MENDOAI_1730204279_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "Mendoai 1730204279 Careers - Teamtailor JSON feed (mendoai-1730204279.teamtailor.com/jobs.json); detail_json_from_listing; company/location from _jobposting, closing_date validThrough. CC hit ~13."
+    },
+    {
+      "code": "mgroup_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 45,
+      "max_env": "MGROUP_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "Mgroup Careers - Teamtailor JSON feed (mgroup.teamtailor.com/jobs.json); detail_json_from_listing; company/location from _jobposting, closing_date validThrough. CC hit ~13."
+    },
+    {
+      "code": "modirumplatforms_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 45,
+      "max_env": "MODIRUMPLATFORMS_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "Modirumplatforms Careers - Teamtailor JSON feed (modirumplatforms.teamtailor.com/jobs.json); detail_json_from_listing; company/location from _jobposting, closing_date validThrough. CC hit ~13."
+    },
+    {
+      "code": "multiversecomputing_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 45,
+      "max_env": "MULTIVERSECOMPUTING_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "Multiversecomputing Careers - Teamtailor JSON feed (multiversecomputing.teamtailor.com/jobs.json); detail_json_from_listing; company/location from _jobposting, closing_date validThrough. CC hit ~13."
+    },
+    {
+      "code": "oakconsulting_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 45,
+      "max_env": "OAKCONSULTING_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "Oakconsulting Careers - Teamtailor JSON feed (oakconsulting.teamtailor.com/jobs.json); detail_json_from_listing; company/location from _jobposting, closing_date validThrough. CC hit ~13."
+    },
+    {
+      "code": "pepitesemploi_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 45,
+      "max_env": "PEPITESEMPLOI_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "Pepitesemploi Careers - Teamtailor JSON feed (pepitesemploi.teamtailor.com/jobs.json); detail_json_from_listing; company/location from _jobposting, closing_date validThrough. CC hit ~13."
+    },
+    {
+      "code": "puzzel_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 45,
+      "max_env": "PUZZEL_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "Puzzel Careers - Teamtailor JSON feed (puzzel.teamtailor.com/jobs.json); detail_json_from_listing; company/location from _jobposting, closing_date validThrough. CC hit ~13."
+    },
+    {
+      "code": "scuffers_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 45,
+      "max_env": "SCUFFERS_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "Scuffers Careers - Teamtailor JSON feed (scuffers.teamtailor.com/jobs.json); detail_json_from_listing; company/location from _jobposting, closing_date validThrough. CC hit ~13."
+    },
+    {
+      "code": "telenorsweden_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 45,
+      "max_env": "TELENORSWEDEN_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "Telenorsweden Careers - Teamtailor JSON feed (telenorsweden.teamtailor.com/jobs.json); detail_json_from_listing; company/location from _jobposting, closing_date validThrough. CC hit ~13."
+    },
+    {
+      "code": "theboundary_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 45,
+      "max_env": "THEBOUNDARY_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "Theboundary Careers - Teamtailor JSON feed (theboundary.teamtailor.com/jobs.json); detail_json_from_listing; company/location from _jobposting, closing_date validThrough. CC hit ~13."
+    },
+    {
+      "code": "acumetis_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 45,
+      "max_env": "ACUMETIS_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "Acumetis Careers - Teamtailor JSON feed (acumetis.teamtailor.com/jobs.json); detail_json_from_listing; company/location from _jobposting, closing_date validThrough. CC hit ~12."
+    },
+    {
+      "code": "airshipinteractive_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 45,
+      "max_env": "AIRSHIPINTERACTIVE_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "Airshipinteractive Careers - Teamtailor JSON feed (airshipinteractive.teamtailor.com/jobs.json); detail_json_from_listing; company/location from _jobposting, closing_date validThrough. CC hit ~12."
+    },
+    {
+      "code": "avantas_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 45,
+      "max_env": "AVANTAS_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "Avantas Careers - Teamtailor JSON feed (avantas.teamtailor.com/jobs.json); detail_json_from_listing; company/location from _jobposting, closing_date validThrough. CC hit ~12."
+    },
+    {
+      "code": "groupemeteor_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 45,
+      "max_env": "GROUPEMETEOR_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "Groupemeteor Careers - Teamtailor JSON feed (groupemeteor.teamtailor.com/jobs.json); detail_json_from_listing; company/location from _jobposting, closing_date validThrough. CC hit ~12."
+    },
+    {
+      "code": "huaweifinlandrnd_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 45,
+      "max_env": "HUAWEIFINLANDRND_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "Huaweifinlandrnd Careers - Teamtailor JSON feed (huaweifinlandrnd.teamtailor.com/jobs.json); detail_json_from_listing; company/location from _jobposting, closing_date validThrough. CC hit ~12."
+    },
+    {
+      "code": "kulturhoder_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 45,
+      "max_env": "KULTURHODER_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "Kulturhoder Careers - Teamtailor JSON feed (kulturhoder.teamtailor.com/jobs.json); detail_json_from_listing; company/location from _jobposting, closing_date validThrough. CC hit ~12."
+    },
+    {
+      "code": "multisparestruckparts_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 45,
+      "max_env": "MULTISPARESTRUCKPARTS_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "Multisparestruckparts Careers - Teamtailor JSON feed (multisparestruckparts.teamtailor.com/jobs.json); detail_json_from_listing; company/location from _jobposting, closing_date validThrough. CC hit ~12."
+    },
+    {
+      "code": "nicolas_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 45,
+      "max_env": "NICOLAS_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "Nicolas Careers - Teamtailor JSON feed (nicolas.teamtailor.com/jobs.json); detail_json_from_listing; company/location from _jobposting, closing_date validThrough. CC hit ~12."
+    },
+    {
+      "code": "polypeptideus_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 45,
+      "max_env": "POLYPEPTIDEUS_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "Polypeptideus Careers - Teamtailor JSON feed (polypeptideus.teamtailor.com/jobs.json); detail_json_from_listing; company/location from _jobposting, closing_date validThrough. CC hit ~12."
+    },
+    {
+      "code": "raggededge_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 45,
+      "max_env": "RAGGEDEDGE_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "Raggededge Careers - Teamtailor JSON feed (raggededge.teamtailor.com/jobs.json); detail_json_from_listing; company/location from _jobposting, closing_date validThrough. CC hit ~12."
+    },
+    {
+      "code": "sparteo_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 45,
+      "max_env": "SPARTEO_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "Sparteo Careers - Teamtailor JSON feed (sparteo.teamtailor.com/jobs.json); detail_json_from_listing; company/location from _jobposting, closing_date validThrough. CC hit ~12."
+    },
+    {
+      "code": "tsugamiamerica_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 45,
+      "max_env": "TSUGAMIAMERICA_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "Tsugamiamerica Careers - Teamtailor JSON feed (tsugamiamerica.teamtailor.com/jobs.json); detail_json_from_listing; company/location from _jobposting, closing_date validThrough. CC hit ~12."
+    },
+    {
+      "code": "73strings_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 45,
+      "max_env": "SRC_73STRINGS_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "73strings Careers - Teamtailor JSON feed (73strings.teamtailor.com/jobs.json); detail_json_from_listing; company/location from _jobposting, closing_date validThrough. CC hit ~11."
+    },
+    {
+      "code": "ambit_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 45,
+      "max_env": "AMBIT_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "Ambit Careers - Teamtailor JSON feed (ambit.teamtailor.com/jobs.json); detail_json_from_listing; company/location from _jobposting, closing_date validThrough. CC hit ~11."
+    },
+    {
+      "code": "aowallmansgroup_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 45,
+      "max_env": "AOWALLMANSGROUP_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "Aowallmansgroup Careers - Teamtailor JSON feed (aowallmansgroup.teamtailor.com/jobs.json); detail_json_from_listing; company/location from _jobposting, closing_date validThrough. CC hit ~11."
+    },
+    {
+      "code": "bihr_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 45,
+      "max_env": "BIHR_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "Bihr Careers - Teamtailor JSON feed (bihr.teamtailor.com/jobs.json); detail_json_from_listing; company/location from _jobposting, closing_date validThrough. CC hit ~11."
+    },
+    {
+      "code": "coacgmbh_1728891424_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 45,
+      "max_env": "COACGMBH_1728891424_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "Coacgmbh 1728891424 Careers - Teamtailor JSON feed (coacgmbh-1728891424.teamtailor.com/jobs.json); detail_json_from_listing; company/location from _jobposting, closing_date validThrough. CC hit ~11."
+    },
+    {
+      "code": "crystalintelligence_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 45,
+      "max_env": "CRYSTALINTELLIGENCE_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "Crystalintelligence Careers - Teamtailor JSON feed (crystalintelligence.teamtailor.com/jobs.json); detail_json_from_listing; company/location from _jobposting, closing_date validThrough. CC hit ~11."
+    },
+    {
+      "code": "doga_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 45,
+      "max_env": "DOGA_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "Doga Careers - Teamtailor JSON feed (doga.teamtailor.com/jobs.json); detail_json_from_listing; company/location from _jobposting, closing_date validThrough. CC hit ~11."
+    },
+    {
+      "code": "maisonoptions_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 45,
+      "max_env": "MAISONOPTIONS_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "Maisonoptions Careers - Teamtailor JSON feed (maisonoptions.teamtailor.com/jobs.json); detail_json_from_listing; company/location from _jobposting, closing_date validThrough. CC hit ~11."
+    },
+    {
+      "code": "saasglobal_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 45,
+      "max_env": "SAASGLOBAL_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "Saasglobal Careers - Teamtailor JSON feed (saasglobal.teamtailor.com/jobs.json); detail_json_from_listing; company/location from _jobposting, closing_date validThrough. CC hit ~11."
+    },
+    {
+      "code": "signaturitsolutionsslu_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 45,
+      "max_env": "SIGNATURITSOLUTIONSSLU_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "Signaturitsolutionsslu Careers - Teamtailor JSON feed (signaturitsolutionsslu.teamtailor.com/jobs.json); detail_json_from_listing; company/location from _jobposting, closing_date validThrough. CC hit ~11."
+    },
+    {
+      "code": "smartgrassnz_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 45,
+      "max_env": "SMARTGRASSNZ_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "Smartgrassnz Careers - Teamtailor JSON feed (smartgrassnz.teamtailor.com/jobs.json); detail_json_from_listing; company/location from _jobposting, closing_date validThrough. CC hit ~11."
+    },
+    {
+      "code": "sofigategroupoy_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 45,
+      "max_env": "SOFIGATEGROUPOY_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "Sofigategroupoy Careers - Teamtailor JSON feed (sofigategroupoy.teamtailor.com/jobs.json); detail_json_from_listing; company/location from _jobposting, closing_date validThrough. CC hit ~11."
+    },
+    {
+      "code": "amerikanskagymnasiet_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 45,
+      "max_env": "AMERIKANSKAGYMNASIET_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "Amerikanskagymnasiet Careers - Teamtailor JSON feed (amerikanskagymnasiet.teamtailor.com/jobs.json); detail_json_from_listing; company/location from _jobposting, closing_date validThrough. CC hit ~10."
+    },
+    {
+      "code": "celene_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 45,
+      "max_env": "CELENE_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "Celene Careers - Teamtailor JSON feed (celene.teamtailor.com/jobs.json); detail_json_from_listing; company/location from _jobposting, closing_date validThrough. CC hit ~10."
+    },
+    {
+      "code": "combine_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 45,
+      "max_env": "COMBINE_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "Combine Careers - Teamtailor JSON feed (combine.teamtailor.com/jobs.json); detail_json_from_listing; company/location from _jobposting, closing_date validThrough. CC hit ~10."
+    },
+    {
+      "code": "friluftsland_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 45,
+      "max_env": "FRILUFTSLAND_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "Friluftsland Careers - Teamtailor JSON feed (friluftsland.teamtailor.com/jobs.json); detail_json_from_listing; company/location from _jobposting, closing_date validThrough. CC hit ~10."
+    },
+    {
+      "code": "grandhotelsaltsjobaden_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 45,
+      "max_env": "GRANDHOTELSALTSJOBADEN_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "Grandhotelsaltsjobaden Careers - Teamtailor JSON feed (grandhotelsaltsjobaden.teamtailor.com/jobs.json); detail_json_from_listing; company/location from _jobposting, closing_date validThrough. CC hit ~10."
+    },
+    {
+      "code": "hometree_1690194722_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 45,
+      "max_env": "HOMETREE_1690194722_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "Hometree 1690194722 Careers - Teamtailor JSON feed (hometree-1690194722.teamtailor.com/jobs.json); detail_json_from_listing; company/location from _jobposting, closing_date validThrough. CC hit ~10."
+    },
+    {
+      "code": "itminds2_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 45,
+      "max_env": "ITMINDS2_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "Itminds2 Careers - Teamtailor JSON feed (itminds2.teamtailor.com/jobs.json); detail_json_from_listing; company/location from _jobposting, closing_date validThrough. CC hit ~10."
+    },
+    {
+      "code": "mirrastone_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 45,
+      "max_env": "MIRRASTONE_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "Mirrastone Careers - Teamtailor JSON feed (mirrastone.teamtailor.com/jobs.json); detail_json_from_listing; company/location from _jobposting, closing_date validThrough. CC hit ~10."
+    },
+    {
+      "code": "nyeogklokehoder_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 45,
+      "max_env": "NYEOGKLOKEHODER_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "Nyeogklokehoder Careers - Teamtailor JSON feed (nyeogklokehoder.teamtailor.com/jobs.json); detail_json_from_listing; company/location from _jobposting, closing_date validThrough. CC hit ~10."
+    },
+    {
+      "code": "omexomno_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 45,
+      "max_env": "OMEXOMNO_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "Omexomno Careers - Teamtailor JSON feed (omexomno.teamtailor.com/jobs.json); detail_json_from_listing; company/location from _jobposting, closing_date validThrough. CC hit ~10."
+    },
+    {
+      "code": "solsteingruppen_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 45,
+      "max_env": "SOLSTEINGRUPPEN_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "Solsteingruppen Careers - Teamtailor JSON feed (solsteingruppen.teamtailor.com/jobs.json); detail_json_from_listing; company/location from _jobposting, closing_date validThrough. CC hit ~10."
+    },
+    {
+      "code": "themissiongroup_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 45,
+      "max_env": "THEMISSIONGROUP_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "Themissiongroup Careers - Teamtailor JSON feed (themissiongroup.teamtailor.com/jobs.json); detail_json_from_listing; company/location from _jobposting, closing_date validThrough. CC hit ~10."
+    },
+    {
+      "code": "wsppoland_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 45,
+      "max_env": "WSPPOLAND_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "Wsppoland Careers - Teamtailor JSON feed (wsppoland.teamtailor.com/jobs.json); detail_json_from_listing; company/location from _jobposting, closing_date validThrough. CC hit ~10."
     }
   ]
 }
