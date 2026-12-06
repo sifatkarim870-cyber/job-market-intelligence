@@ -34042,6 +34042,420 @@
       "max_env": "A_CORE_CONCRETE_SPECIALISTS_CAREERS_MAX_JOBS_PER_RUN",
       "enabled": true,
       "notes": "A Core Concrete Specialists Careers - Breezy HR /json listing + JobPosting JSON-LD detail (https://a-core-concrete-specialists.breezy.hr/json); CC hit ~19. CI run 47677825212: 19 rows exported (HF 429 tolerated where shown). Enabled."
+    },
+    {
+      "code": "a2h_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 45,
+      "max_env": "A2H_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "A2h Careers - Breezy HR /json listing + JobPosting JSON-LD detail (https://a2h.breezy.hr/json); CC hit ~19."
+    },
+    {
+      "code": "aroma360_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 45,
+      "max_env": "AROMA360_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "Aroma360 Careers - Breezy HR /json listing + JobPosting JSON-LD detail (https://aroma360.breezy.hr/json); CC hit ~19."
+    },
+    {
+      "code": "adnet_accountnet_inc_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 45,
+      "max_env": "ADNET_ACCOUNTNET_INC_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "Adnet Accountnet Inc Careers - Breezy HR /json listing + JobPosting JSON-LD detail (https://adnet-accountnet-inc.breezy.hr/json); CC hit ~18."
+    },
+    {
+      "code": "advanced_dri_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 45,
+      "max_env": "ADVANCED_DRI_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "Advanced Dri Careers - Breezy HR /json listing + JobPosting JSON-LD detail (https://advanced-dri.breezy.hr/json); CC hit ~18."
+    },
+    {
+      "code": "astro_shapes_llc_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 45,
+      "max_env": "ASTRO_SHAPES_LLC_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "Astro Shapes Llc Careers - Breezy HR /json listing + JobPosting JSON-LD detail (https://astro-shapes-llc.breezy.hr/json); CC hit ~18."
+    },
+    {
+      "code": "galveston_county_health_district_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 45,
+      "max_env": "GALVESTON_COUNTY_HEALTH_DISTRICT_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "Galveston County Health District Careers - Breezy HR /json listing + JobPosting JSON-LD detail (https://galveston-county-health-district.breezy.hr/json); CC hit ~18."
+    },
+    {
+      "code": "givzey_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 45,
+      "max_env": "GIVZEY_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "Givzey Careers - Breezy HR /json listing + JobPosting JSON-LD detail (https://givzey.breezy.hr/json); CC hit ~18."
+    },
+    {
+      "code": "alabaster_city_schools_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 45,
+      "max_env": "ALABASTER_CITY_SCHOOLS_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "Alabaster City Schools Careers - Breezy HR /json listing + JobPosting JSON-LD detail (https://alabaster-city-schools.breezy.hr/json); CC hit ~17."
+    },
+    {
+      "code": "artidis_ag_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 45,
+      "max_env": "ARTIDIS_AG_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "Artidis Ag Careers - Breezy HR /json listing + JobPosting JSON-LD detail (https://artidis-ag.breezy.hr/json); CC hit ~17."
+    },
+    {
+      "code": "austin_retina_associates_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 45,
+      "max_env": "AUSTIN_RETINA_ASSOCIATES_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "Austin Retina Associates Careers - Breezy HR /json listing + JobPosting JSON-LD detail (https://austin-retina-associates.breezy.hr/json); CC hit ~17."
+    },
+    {
+      "code": "beech_valley_solutions_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 45,
+      "max_env": "BEECH_VALLEY_SOLUTIONS_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "Beech Valley Solutions Careers - Breezy HR /json listing + JobPosting JSON-LD detail (https://beech-valley-solutions.breezy.hr/json); CC hit ~17."
+    },
+    {
+      "code": "gozem_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 45,
+      "max_env": "GOZEM_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "Gozem Careers - Breezy HR /json listing + JobPosting JSON-LD detail (https://gozem.breezy.hr/json); CC hit ~17."
+    },
+    {
+      "code": "alabama_oncology_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 45,
+      "max_env": "ALABAMA_ONCOLOGY_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "Alabama Oncology Careers - Breezy HR /json listing + JobPosting JSON-LD detail (https://alabama-oncology.breezy.hr/json); CC hit ~16."
+    },
+    {
+      "code": "apex_tk_llc_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 45,
+      "max_env": "APEX_TK_LLC_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "Apex Tk Llc Careers - Breezy HR /json listing + JobPosting JSON-LD detail (https://apex-tk-llc.breezy.hr/json); CC hit ~16."
+    },
+    {
+      "code": "at_work_cincy_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 45,
+      "max_env": "AT_WORK_CINCY_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "At Work Cincy Careers - Breezy HR /json listing + JobPosting JSON-LD detail (https://at-work-cincy.breezy.hr/json); CC hit ~16."
+    },
+    {
+      "code": "contrarian_thinking_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 45,
+      "max_env": "CONTRARIAN_THINKING_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "Contrarian Thinking Careers - Breezy HR /json listing + JobPosting JSON-LD detail (https://contrarian-thinking.breezy.hr/json); CC hit ~16."
+    },
+    {
+      "code": "deep_end_talent_strategies_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 45,
+      "max_env": "DEEP_END_TALENT_STRATEGIES_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "Deep End Talent Strategies Careers - Breezy HR /json listing + JobPosting JSON-LD detail (https://deep-end-talent-strategies.breezy.hr/json); CC hit ~16."
+    },
+    {
+      "code": "global_infotek_inc_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 45,
+      "max_env": "GLOBAL_INFOTEK_INC_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "Global Infotek Inc Careers - Breezy HR /json listing + JobPosting JSON-LD detail (https://global-infotek-inc.breezy.hr/json); CC hit ~16."
+    },
+    {
+      "code": "allana_buick_bers_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 45,
+      "max_env": "ALLANA_BUICK_BERS_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "Allana Buick Bers Careers - Breezy HR /json listing + JobPosting JSON-LD detail (https://allana-buick-bers.breezy.hr/json); CC hit ~15."
+    },
+    {
+      "code": "apollo_after_school_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 45,
+      "max_env": "APOLLO_AFTER_SCHOOL_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "Apollo After School Careers - Breezy HR /json listing + JobPosting JSON-LD detail (https://apollo-after-school.breezy.hr/json); CC hit ~15."
+    },
+    {
+      "code": "1440_foods_manufacturing_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 45,
+      "max_env": "SRC_1440_FOODS_MANUFACTURING_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "1440 Foods Manufacturing Careers - Breezy HR /json listing + JobPosting JSON-LD detail (https://1440-foods-manufacturing.breezy.hr/json); CC hit ~14."
+    },
+    {
+      "code": "barloworldequipment_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 45,
+      "max_env": "BARLOWORLDEQUIPMENT_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "Barloworldequipment Careers - Breezy HR /json listing + JobPosting JSON-LD detail (https://barloworldequipment.breezy.hr/json); CC hit ~14."
+    },
+    {
+      "code": "grid_united_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 45,
+      "max_env": "GRID_UNITED_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "Grid United Careers - Breezy HR /json listing + JobPosting JSON-LD detail (https://grid-united.breezy.hr/json); CC hit ~14."
+    },
+    {
+      "code": "ancient_crunch_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 45,
+      "max_env": "ANCIENT_CRUNCH_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "Ancient Crunch Careers - Breezy HR /json listing + JobPosting JSON-LD detail (https://ancient-crunch.breezy.hr/json); CC hit ~13."
+    },
+    {
+      "code": "beli_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 45,
+      "max_env": "BELI_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "Beli Careers - Breezy HR /json listing + JobPosting JSON-LD detail (https://beli.breezy.hr/json); CC hit ~13."
+    },
+    {
+      "code": "gritmind_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 45,
+      "max_env": "GRITMIND_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "Gritmind Careers - Breezy HR /json listing + JobPosting JSON-LD detail (https://gritmind.breezy.hr/json); CC hit ~13."
+    },
+    {
+      "code": "ninjaholdings_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 45,
+      "max_env": "NINJAHOLDINGS_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "Ninjaholdings Careers - Breezy HR /json listing + JobPosting JSON-LD detail (https://ninjaholdings.breezy.hr/json); CC hit ~13."
+    },
+    {
+      "code": "allcares_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 45,
+      "max_env": "ALLCARES_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "Allcares Careers - Breezy HR /json listing + JobPosting JSON-LD detail (https://allcares.breezy.hr/json); CC hit ~12."
+    },
+    {
+      "code": "betterme_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 45,
+      "max_env": "BETTERME_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "Betterme Careers - Breezy HR /json listing + JobPosting JSON-LD detail (https://betterme.breezy.hr/json); CC hit ~12."
+    },
+    {
+      "code": "bidvestbank_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 45,
+      "max_env": "BIDVESTBANK_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "Bidvestbank Careers - Breezy HR /json listing + JobPosting JSON-LD detail (https://bidvestbank.breezy.hr/json); CC hit ~12."
+    },
+    {
+      "code": "grace_health_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 45,
+      "max_env": "GRACE_HEALTH_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "Grace Health Careers - Breezy HR /json listing + JobPosting JSON-LD detail (https://grace-health.breezy.hr/json); CC hit ~12."
+    },
+    {
+      "code": "jarvis_ml_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 45,
+      "max_env": "JARVIS_ML_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "Jarvis Ml Careers - Breezy HR /json listing + JobPosting JSON-LD detail (https://jarvis-ml.breezy.hr/json); CC hit ~12."
+    },
+    {
+      "code": "accrete_ai_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 45,
+      "max_env": "ACCRETE_AI_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "Accrete Ai Careers - Breezy HR /json listing + JobPosting JSON-LD detail (https://accrete-ai.breezy.hr/json); CC hit ~11."
+    },
+    {
+      "code": "amazingtalker_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 45,
+      "max_env": "AMAZINGTALKER_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "Amazingtalker Careers - Breezy HR /json listing + JobPosting JSON-LD detail (https://amazingtalker.breezy.hr/json); CC hit ~11."
+    },
+    {
+      "code": "archsoftware_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 45,
+      "max_env": "ARCHSOFTWARE_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "Archsoftware Careers - Breezy HR /json listing + JobPosting JSON-LD detail (https://archsoftware.breezy.hr/json); CC hit ~11."
+    },
+    {
+      "code": "handsome_brook_farms_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 45,
+      "max_env": "HANDSOME_BROOK_FARMS_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "Handsome Brook Farms Careers - Breezy HR /json listing + JobPosting JSON-LD detail (https://handsome-brook-farms.breezy.hr/json); CC hit ~11."
+    },
+    {
+      "code": "agbo_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 45,
+      "max_env": "AGBO_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "Agbo Careers - Breezy HR /json listing + JobPosting JSON-LD detail (https://agbo.breezy.hr/json); CC hit ~10."
+    },
+    {
+      "code": "alasco_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 45,
+      "max_env": "ALASCO_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "Alasco Careers - Breezy HR /json listing + JobPosting JSON-LD detail (https://alasco.breezy.hr/json); CC hit ~10."
+    },
+    {
+      "code": "archangellightworks_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 45,
+      "max_env": "ARCHANGELLIGHTWORKS_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "Archangellightworks Careers - Breezy HR /json listing + JobPosting JSON-LD detail (https://archangellightworks.breezy.hr/json); CC hit ~10."
+    },
+    {
+      "code": "blenderbox_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 45,
+      "max_env": "BLENDERBOX_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "Blenderbox Careers - Breezy HR /json listing + JobPosting JSON-LD detail (https://blenderbox.breezy.hr/json); CC hit ~10."
+    },
+    {
+      "code": "bluestem_biosciences_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 45,
+      "max_env": "BLUESTEM_BIOSCIENCES_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "Bluestem Biosciences Careers - Breezy HR /json listing + JobPosting JSON-LD detail (https://bluestem-biosciences.breezy.hr/json); CC hit ~10."
+    },
+    {
+      "code": "bobandronna_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 45,
+      "max_env": "BOBANDRONNA_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "Bobandronna Careers - Breezy HR /json listing + JobPosting JSON-LD detail (https://bobandronna.breezy.hr/json); CC hit ~10."
+    },
+    {
+      "code": "gaggle_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 45,
+      "max_env": "GAGGLE_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "Gaggle Careers - Breezy HR /json listing + JobPosting JSON-LD detail (https://gaggle.breezy.hr/json); CC hit ~10."
+    },
+    {
+      "code": "grid_aero_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 45,
+      "max_env": "GRID_AERO_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "Grid Aero Careers - Breezy HR /json listing + JobPosting JSON-LD detail (https://grid-aero.breezy.hr/json); CC hit ~10."
+    },
+    {
+      "code": "the_kidney_experts_pllc_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 45,
+      "max_env": "THE_KIDNEY_EXPERTS_PLLC_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "The Kidney Experts Pllc Careers - Breezy HR /json listing + JobPosting JSON-LD detail (https://the-kidney-experts-pllc.breezy.hr/json); CC hit ~10."
+    },
+    {
+      "code": "westairgroupofcompanies_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 45,
+      "max_env": "WESTAIRGROUPOFCOMPANIES_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "Westairgroupofcompanies Careers - Breezy HR /json listing + JobPosting JSON-LD detail (https://westairgroupofcompanies.breezy.hr/json); CC hit ~10."
     }
   ]
 }
