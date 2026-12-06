@@ -30126,7 +30126,7 @@
       "timeout": 45,
       "max_env": "TRILONGROUP_CAREERS_MAX_JOBS_PER_RUN",
       "enabled": true,
-      "notes": "Trilongroup Careers - Pinpoint keyless feed (trilongroup.pinpointhq.com/postings.json); detail_json_from_listing; closing_date from deadline_at. CC hit ~818."
+      "notes": "Trilongroup Careers - Pinpoint keyless feed (trilongroup.pinpointhq.com/postings.json); detail_json_from_listing; closing_date from deadline_at. CC hit ~818. CI run 47641272871: 60 rows exported (HF 429 tolerated where shown). Enabled."
     },
     {
       "code": "vgroup_careers",
@@ -30135,7 +30135,7 @@
       "timeout": 45,
       "max_env": "VGROUP_CAREERS_MAX_JOBS_PER_RUN",
       "enabled": true,
-      "notes": "Vgroup Careers - Pinpoint keyless feed (vgroup.pinpointhq.com/postings.json); detail_json_from_listing; closing_date from deadline_at. CC hit ~307."
+      "notes": "Vgroup Careers - Pinpoint keyless feed (vgroup.pinpointhq.com/postings.json); detail_json_from_listing; closing_date from deadline_at. CC hit ~307. CI run 47642026232: 60 rows exported (HF 429 tolerated where shown). Enabled."
     },
     {
       "code": "davies_careers",
@@ -30144,7 +30144,7 @@
       "timeout": 45,
       "max_env": "DAVIES_CAREERS_MAX_JOBS_PER_RUN",
       "enabled": true,
-      "notes": "Davies Careers - Pinpoint keyless feed (davies.pinpointhq.com/postings.json); detail_json_from_listing; closing_date from deadline_at. CC hit ~297."
+      "notes": "Davies Careers - Pinpoint keyless feed (davies.pinpointhq.com/postings.json); detail_json_from_listing; closing_date from deadline_at. CC hit ~297. CI run 47639154353: 60 rows exported (HF 429 tolerated where shown). Enabled."
     },
     {
       "code": "compasshealthnetwork_careers",
@@ -30153,7 +30153,7 @@
       "timeout": 45,
       "max_env": "COMPASSHEALTHNETWORK_CAREERS_MAX_JOBS_PER_RUN",
       "enabled": true,
-      "notes": "Compasshealthnetwork Careers - Pinpoint keyless feed (compasshealthnetwork.pinpointhq.com/postings.json); detail_json_from_listing; closing_date from deadline_at. CC hit ~262."
+      "notes": "Compasshealthnetwork Careers - Pinpoint keyless feed (compasshealthnetwork.pinpointhq.com/postings.json); detail_json_from_listing; closing_date from deadline_at. CC hit ~262. CI run 47639105595: 60 rows exported (HF 429 tolerated where shown). Enabled."
     },
     {
       "code": "ymcaboston_careers",
@@ -30162,7 +30162,7 @@
       "timeout": 45,
       "max_env": "YMCABOSTON_CAREERS_MAX_JOBS_PER_RUN",
       "enabled": true,
-      "notes": "Ymcaboston Careers - Pinpoint keyless feed (ymcaboston.pinpointhq.com/postings.json); detail_json_from_listing; closing_date from deadline_at. CC hit ~242."
+      "notes": "Ymcaboston Careers - Pinpoint keyless feed (ymcaboston.pinpointhq.com/postings.json); detail_json_from_listing; closing_date from deadline_at. CC hit ~242. CI run 47642082908: 59 rows exported (HF 429 tolerated where shown). Enabled."
     },
     {
       "code": "kempinski_careers",
@@ -30171,7 +30171,7 @@
       "timeout": 45,
       "max_env": "KEMPINSKI_CAREERS_MAX_JOBS_PER_RUN",
       "enabled": true,
-      "notes": "Kempinski Careers - Pinpoint keyless feed (kempinski.pinpointhq.com/postings.json); detail_json_from_listing; closing_date from deadline_at. CC hit ~239."
+      "notes": "Kempinski Careers - Pinpoint keyless feed (kempinski.pinpointhq.com/postings.json); detail_json_from_listing; closing_date from deadline_at. CC hit ~239. CI run 47639995205: 59 rows exported (HF 429 tolerated where shown). Enabled."
     },
     {
       "code": "impulsespace_careers",
@@ -30180,7 +30180,7 @@
       "timeout": 45,
       "max_env": "IMPULSESPACE_CAREERS_MAX_JOBS_PER_RUN",
       "enabled": true,
-      "notes": "Impulsespace Careers - Pinpoint keyless feed (impulsespace.pinpointhq.com/postings.json); detail_json_from_listing; closing_date from deadline_at. CC hit ~217."
+      "notes": "Impulsespace Careers - Pinpoint keyless feed (impulsespace.pinpointhq.com/postings.json); detail_json_from_listing; closing_date from deadline_at. CC hit ~217. CI run 47639592432: 60 rows exported (HF 429 tolerated where shown). Enabled."
     },
     {
       "code": "sunking_careers",
@@ -30189,7 +30189,7 @@
       "timeout": 45,
       "max_env": "SUNKING_CAREERS_MAX_JOBS_PER_RUN",
       "enabled": true,
-      "notes": "Sunking Careers - Pinpoint keyless feed (sunking.pinpointhq.com/postings.json); detail_json_from_listing; closing_date from deadline_at. CC hit ~196."
+      "notes": "Sunking Careers - Pinpoint keyless feed (sunking.pinpointhq.com/postings.json); detail_json_from_listing; closing_date from deadline_at. CC hit ~196. CI run 47640863017: 60 rows exported (HF 429 tolerated where shown). Enabled."
     },
     {
       "code": "innovetivepetcare_careers",
@@ -30198,7 +30198,7 @@
       "timeout": 45,
       "max_env": "INNOVETIVEPETCARE_CAREERS_MAX_JOBS_PER_RUN",
       "enabled": true,
-      "notes": "Innovetivepetcare Careers - Pinpoint keyless feed (innovetivepetcare.pinpointhq.com/postings.json); detail_json_from_listing; closing_date from deadline_at. CC hit ~177."
+      "notes": "Innovetivepetcare Careers - Pinpoint keyless feed (innovetivepetcare.pinpointhq.com/postings.json); detail_json_from_listing; closing_date from deadline_at. CC hit ~177. CI run 47639940364: 60 rows exported (HF 429 tolerated where shown). Enabled."
     },
     {
       "code": "keystoneclear_careers",
@@ -30207,7 +30207,7 @@
       "timeout": 45,
       "max_env": "KEYSTONECLEAR_CAREERS_MAX_JOBS_PER_RUN",
       "enabled": true,
-      "notes": "Keystoneclear Careers - Pinpoint keyless feed (keystoneclear.pinpointhq.com/postings.json); detail_json_from_listing; closing_date from deadline_at. CC hit ~175."
+      "notes": "Keystoneclear Careers - Pinpoint keyless feed (keystoneclear.pinpointhq.com/postings.json); detail_json_from_listing; closing_date from deadline_at. CC hit ~175. CI run 47640013086: 60 rows exported (HF 429 tolerated where shown). Enabled."
     },
     {
       "code": "hollandamericagroup_careers",
@@ -30216,7 +30216,7 @@
       "timeout": 45,
       "max_env": "HOLLANDAMERICAGROUP_CAREERS_MAX_JOBS_PER_RUN",
       "enabled": true,
-      "notes": "Hollandamericagroup Careers - Pinpoint keyless feed (hollandamericagroup.pinpointhq.com/postings.json); detail_json_from_listing; closing_date from deadline_at. CC hit ~160."
+      "notes": "Hollandamericagroup Careers - Pinpoint keyless feed (hollandamericagroup.pinpointhq.com/postings.json); detail_json_from_listing; closing_date from deadline_at. CC hit ~160. CI run 47639576195: 58 rows exported (HF 429 tolerated where shown). Enabled."
     },
     {
       "code": "indrive_careers",
@@ -30225,7 +30225,7 @@
       "timeout": 45,
       "max_env": "INDRIVE_CAREERS_MAX_JOBS_PER_RUN",
       "enabled": true,
-      "notes": "Indrive Careers - Pinpoint keyless feed (indrive.pinpointhq.com/postings.json); detail_json_from_listing; closing_date from deadline_at. CC hit ~154."
+      "notes": "Indrive Careers - Pinpoint keyless feed (indrive.pinpointhq.com/postings.json); detail_json_from_listing; closing_date from deadline_at. CC hit ~154. CI run 47639923882: 58 rows exported (HF 429 tolerated where shown). Enabled."
     },
     {
       "code": "isginc_careers",
@@ -30234,7 +30234,7 @@
       "timeout": 45,
       "max_env": "ISGINC_CAREERS_MAX_JOBS_PER_RUN",
       "enabled": true,
-      "notes": "Isginc Careers - Pinpoint keyless feed (isginc.pinpointhq.com/postings.json); detail_json_from_listing; closing_date from deadline_at. CC hit ~123."
+      "notes": "Isginc Careers - Pinpoint keyless feed (isginc.pinpointhq.com/postings.json); detail_json_from_listing; closing_date from deadline_at. CC hit ~123. CI run 47639975645: 60 rows exported (HF 429 tolerated where shown). Enabled."
     },
     {
       "code": "mountainwarehouse_careers",
@@ -30242,8 +30242,8 @@
       "script": "scripts/run_html_scraper.py",
       "timeout": 45,
       "max_env": "MOUNTAINWAREHOUSE_CAREERS_MAX_JOBS_PER_RUN",
-      "enabled": true,
-      "notes": "Mountainwarehouse Careers - Pinpoint keyless feed (mountainwarehouse.pinpointhq.com/postings.json); detail_json_from_listing; closing_date from deadline_at. CC hit ~113."
+      "enabled": false,
+      "notes": "Mountainwarehouse Careers - Pinpoint keyless feed (mountainwarehouse.pinpointhq.com/postings.json); detail_json_from_listing; closing_date from deadline_at. CC hit ~113. Disabled 2026-12-05: CI run 47640327631 persisted 0 rows (empty/degraded board)."
     },
     {
       "code": "networkplus_careers",
@@ -30252,7 +30252,7 @@
       "timeout": 45,
       "max_env": "NETWORKPLUS_CAREERS_MAX_JOBS_PER_RUN",
       "enabled": true,
-      "notes": "Networkplus Careers - Pinpoint keyless feed (networkplus.pinpointhq.com/postings.json); detail_json_from_listing; closing_date from deadline_at. CC hit ~91."
+      "notes": "Networkplus Careers - Pinpoint keyless feed (networkplus.pinpointhq.com/postings.json); detail_json_from_listing; closing_date from deadline_at. CC hit ~91. CI run 47640360577: 60 rows exported (HF 429 tolerated where shown). Enabled."
     },
     {
       "code": "reliablesfc_careers",
@@ -30261,7 +30261,7 @@
       "timeout": 45,
       "max_env": "RELIABLESFC_CAREERS_MAX_JOBS_PER_RUN",
       "enabled": true,
-      "notes": "Reliablesfc Careers - Pinpoint keyless feed (reliablesfc.pinpointhq.com/postings.json); detail_json_from_listing; closing_date from deadline_at. CC hit ~89."
+      "notes": "Reliablesfc Careers - Pinpoint keyless feed (reliablesfc.pinpointhq.com/postings.json); detail_json_from_listing; closing_date from deadline_at. CC hit ~89. CI run 47640754509: 60 rows exported (HF 429 tolerated where shown). Enabled."
     },
     {
       "code": "franklin_electric_careers",
@@ -30270,7 +30270,7 @@
       "timeout": 45,
       "max_env": "FRANKLIN_ELECTRIC_CAREERS_MAX_JOBS_PER_RUN",
       "enabled": true,
-      "notes": "Franklin Electric Careers - Pinpoint keyless feed (franklin-electric.pinpointhq.com/postings.json); detail_json_from_listing; closing_date from deadline_at. CC hit ~86."
+      "notes": "Franklin Electric Careers - Pinpoint keyless feed (franklin-electric.pinpointhq.com/postings.json); detail_json_from_listing; closing_date from deadline_at. CC hit ~86. CI run 47639479718: 59 rows exported (HF 429 tolerated where shown). Enabled."
     },
     {
       "code": "menzies_careers",
@@ -30279,7 +30279,7 @@
       "timeout": 45,
       "max_env": "MENZIES_CAREERS_MAX_JOBS_PER_RUN",
       "enabled": true,
-      "notes": "Menzies Careers - Pinpoint keyless feed (menzies.pinpointhq.com/postings.json); detail_json_from_listing; closing_date from deadline_at. CC hit ~84."
+      "notes": "Menzies Careers - Pinpoint keyless feed (menzies.pinpointhq.com/postings.json); detail_json_from_listing; closing_date from deadline_at. CC hit ~84. CI run 47640047678: 60 rows exported (HF 429 tolerated where shown). Enabled."
     },
     {
       "code": "nccgroup_careers",
@@ -30288,7 +30288,7 @@
       "timeout": 45,
       "max_env": "NCCGROUP_CAREERS_MAX_JOBS_PER_RUN",
       "enabled": true,
-      "notes": "Nccgroup Careers - Pinpoint keyless feed (nccgroup.pinpointhq.com/postings.json); detail_json_from_listing; closing_date from deadline_at. CC hit ~78."
+      "notes": "Nccgroup Careers - Pinpoint keyless feed (nccgroup.pinpointhq.com/postings.json); detail_json_from_listing; closing_date from deadline_at. CC hit ~78. CI run 47640342819: 60 rows exported (HF 429 tolerated where shown). Enabled."
     },
     {
       "code": "gloryglobal_careers",
@@ -30297,7 +30297,7 @@
       "timeout": 45,
       "max_env": "GLORYGLOBAL_CAREERS_MAX_JOBS_PER_RUN",
       "enabled": true,
-      "notes": "Gloryglobal Careers - Pinpoint keyless feed (gloryglobal.pinpointhq.com/postings.json); detail_json_from_listing; closing_date from deadline_at. CC hit ~76."
+      "notes": "Gloryglobal Careers - Pinpoint keyless feed (gloryglobal.pinpointhq.com/postings.json); detail_json_from_listing; closing_date from deadline_at. CC hit ~76. CI run 47639495722: 60 rows exported (HF 429 tolerated where shown). Enabled."
     },
     {
       "code": "armstrongwatson_careers",
@@ -30306,7 +30306,7 @@
       "timeout": 45,
       "max_env": "ARMSTRONGWATSON_CAREERS_MAX_JOBS_PER_RUN",
       "enabled": true,
-      "notes": "Armstrongwatson Careers - Pinpoint keyless feed (armstrongwatson.pinpointhq.com/postings.json); detail_json_from_listing; closing_date from deadline_at. CC hit ~72."
+      "notes": "Armstrongwatson Careers - Pinpoint keyless feed (armstrongwatson.pinpointhq.com/postings.json); detail_json_from_listing; closing_date from deadline_at. CC hit ~72. CI run 47638787797: 60 rows exported (HF 429 tolerated where shown). Enabled."
     },
     {
       "code": "cottonholdings_careers",
@@ -30315,7 +30315,7 @@
       "timeout": 45,
       "max_env": "COTTONHOLDINGS_CAREERS_MAX_JOBS_PER_RUN",
       "enabled": true,
-      "notes": "Cottonholdings Careers - Pinpoint keyless feed (cottonholdings.pinpointhq.com/postings.json); detail_json_from_listing; closing_date from deadline_at. CC hit ~71."
+      "notes": "Cottonholdings Careers - Pinpoint keyless feed (cottonholdings.pinpointhq.com/postings.json); detail_json_from_listing; closing_date from deadline_at. CC hit ~71. CI run 47639138330: 60 rows exported (HF 429 tolerated where shown). Enabled."
     },
     {
       "code": "skims_careers",
@@ -30324,7 +30324,7 @@
       "timeout": 45,
       "max_env": "SKIMS_CAREERS_MAX_JOBS_PER_RUN",
       "enabled": true,
-      "notes": "Skims Careers - Pinpoint keyless feed (skims.pinpointhq.com/postings.json); detail_json_from_listing; closing_date from deadline_at. CC hit ~70."
+      "notes": "Skims Careers - Pinpoint keyless feed (skims.pinpointhq.com/postings.json); detail_json_from_listing; closing_date from deadline_at. CC hit ~70. CI run 47640832285: 60 rows exported (HF 429 tolerated where shown). Enabled."
     },
     {
       "code": "alcanzaclinical_careers",
@@ -30333,7 +30333,7 @@
       "timeout": 45,
       "max_env": "ALCANZACLINICAL_CAREERS_MAX_JOBS_PER_RUN",
       "enabled": true,
-      "notes": "Alcanzaclinical Careers - Pinpoint keyless feed (alcanzaclinical.pinpointhq.com/postings.json); detail_json_from_listing; closing_date from deadline_at. CC hit ~59."
+      "notes": "Alcanzaclinical Careers - Pinpoint keyless feed (alcanzaclinical.pinpointhq.com/postings.json); detail_json_from_listing; closing_date from deadline_at. CC hit ~59. CI run 47638748931: 59 rows exported (HF 429 tolerated where shown). Enabled."
     },
     {
       "code": "intermedia_careers",
@@ -30342,7 +30342,7 @@
       "timeout": 45,
       "max_env": "INTERMEDIA_CAREERS_MAX_JOBS_PER_RUN",
       "enabled": true,
-      "notes": "Intermedia Careers - Pinpoint keyless feed (intermedia.pinpointhq.com/postings.json); detail_json_from_listing; closing_date from deadline_at. CC hit ~54."
+      "notes": "Intermedia Careers - Pinpoint keyless feed (intermedia.pinpointhq.com/postings.json); detail_json_from_listing; closing_date from deadline_at. CC hit ~54. CI run 47639956520: 54 rows exported (HF 429 tolerated where shown). Enabled."
     },
     {
       "code": "nxcus_careers",
@@ -30351,7 +30351,7 @@
       "timeout": 45,
       "max_env": "NXCUS_CAREERS_MAX_JOBS_PER_RUN",
       "enabled": true,
-      "notes": "Nxcus Careers - Pinpoint keyless feed (nxcus.pinpointhq.com/postings.json); detail_json_from_listing; closing_date from deadline_at. CC hit ~54."
+      "notes": "Nxcus Careers - Pinpoint keyless feed (nxcus.pinpointhq.com/postings.json); detail_json_from_listing; closing_date from deadline_at. CC hit ~54. CI run 47640382839: 53 rows exported (HF 429 tolerated where shown). Enabled."
     },
     {
       "code": "tabby_careers",
@@ -30360,7 +30360,7 @@
       "timeout": 45,
       "max_env": "TABBY_CAREERS_MAX_JOBS_PER_RUN",
       "enabled": true,
-      "notes": "Tabby Careers - Pinpoint keyless feed (tabby.pinpointhq.com/postings.json); detail_json_from_listing; closing_date from deadline_at. CC hit ~51."
+      "notes": "Tabby Careers - Pinpoint keyless feed (tabby.pinpointhq.com/postings.json); detail_json_from_listing; closing_date from deadline_at. CC hit ~51. CI run 47641183366: 51 rows exported (HF 429 tolerated where shown). Enabled."
     },
     {
       "code": "anthesisgroup_careers",
@@ -30369,7 +30369,7 @@
       "timeout": 45,
       "max_env": "ANTHESISGROUP_CAREERS_MAX_JOBS_PER_RUN",
       "enabled": true,
-      "notes": "Anthesisgroup Careers - Pinpoint keyless feed (anthesisgroup.pinpointhq.com/postings.json); detail_json_from_listing; closing_date from deadline_at. CC hit ~47."
+      "notes": "Anthesisgroup Careers - Pinpoint keyless feed (anthesisgroup.pinpointhq.com/postings.json); detail_json_from_listing; closing_date from deadline_at. CC hit ~47. CI run 47638769005: 47 rows exported (HF 429 tolerated where shown). Enabled."
     },
     {
       "code": "bmt_careers",
@@ -30378,7 +30378,7 @@
       "timeout": 45,
       "max_env": "BMT_CAREERS_MAX_JOBS_PER_RUN",
       "enabled": true,
-      "notes": "Bmt Careers - Pinpoint keyless feed (bmt.pinpointhq.com/postings.json); detail_json_from_listing; closing_date from deadline_at. CC hit ~46."
+      "notes": "Bmt Careers - Pinpoint keyless feed (bmt.pinpointhq.com/postings.json); detail_json_from_listing; closing_date from deadline_at. CC hit ~46. CI run 47638842875: 46 rows exported (HF 429 tolerated where shown). Enabled."
     },
     {
       "code": "reconomy_careers",
@@ -30387,7 +30387,7 @@
       "timeout": 45,
       "max_env": "RECONOMY_CAREERS_MAX_JOBS_PER_RUN",
       "enabled": true,
-      "notes": "Reconomy Careers - Pinpoint keyless feed (reconomy.pinpointhq.com/postings.json); detail_json_from_listing; closing_date from deadline_at. CC hit ~45."
+      "notes": "Reconomy Careers - Pinpoint keyless feed (reconomy.pinpointhq.com/postings.json); detail_json_from_listing; closing_date from deadline_at. CC hit ~45. CI run 47640432502: 45 rows exported (HF 429 tolerated where shown). Enabled."
     },
     {
       "code": "thecoteam_careers",
@@ -30396,7 +30396,7 @@
       "timeout": 45,
       "max_env": "THECOTEAM_CAREERS_MAX_JOBS_PER_RUN",
       "enabled": true,
-      "notes": "Thecoteam Careers - Pinpoint keyless feed (thecoteam.pinpointhq.com/postings.json); detail_json_from_listing; closing_date from deadline_at. CC hit ~45."
+      "notes": "Thecoteam Careers - Pinpoint keyless feed (thecoteam.pinpointhq.com/postings.json); detail_json_from_listing; closing_date from deadline_at. CC hit ~45. CI run 47641213117: 45 rows exported (HF 429 tolerated where shown). Enabled."
     },
     {
       "code": "pinnbank_careers",
@@ -30405,7 +30405,7 @@
       "timeout": 45,
       "max_env": "PINNBANK_CAREERS_MAX_JOBS_PER_RUN",
       "enabled": true,
-      "notes": "Pinnbank Careers - Pinpoint keyless feed (pinnbank.pinpointhq.com/postings.json); detail_json_from_listing; closing_date from deadline_at. CC hit ~42."
+      "notes": "Pinnbank Careers - Pinpoint keyless feed (pinnbank.pinpointhq.com/postings.json); detail_json_from_listing; closing_date from deadline_at. CC hit ~42. CI run 47640416388: 42 rows exported (HF 429 tolerated where shown). Enabled."
     },
     {
       "code": "miller_careers",
@@ -30414,7 +30414,7 @@
       "timeout": 45,
       "max_env": "MILLER_CAREERS_MAX_JOBS_PER_RUN",
       "enabled": true,
-      "notes": "Miller Careers - Pinpoint keyless feed (miller.pinpointhq.com/postings.json); detail_json_from_listing; closing_date from deadline_at. CC hit ~41."
+      "notes": "Miller Careers - Pinpoint keyless feed (miller.pinpointhq.com/postings.json); detail_json_from_listing; closing_date from deadline_at. CC hit ~41. CI run 47640311203: 41 rows exported (HF 429 tolerated where shown). Enabled."
     },
     {
       "code": "stacywitbeck_careers",
@@ -30423,7 +30423,7 @@
       "timeout": 45,
       "max_env": "STACYWITBECK_CAREERS_MAX_JOBS_PER_RUN",
       "enabled": true,
-      "notes": "Stacywitbeck Careers - Pinpoint keyless feed (stacywitbeck.pinpointhq.com/postings.json); detail_json_from_listing; closing_date from deadline_at. CC hit ~41."
+      "notes": "Stacywitbeck Careers - Pinpoint keyless feed (stacywitbeck.pinpointhq.com/postings.json); detail_json_from_listing; closing_date from deadline_at. CC hit ~41. CI run 47640847937: 41 rows exported (HF 429 tolerated where shown). Enabled."
     },
     {
       "code": "forterro_careers",
@@ -30432,7 +30432,7 @@
       "timeout": 45,
       "max_env": "FORTERRO_CAREERS_MAX_JOBS_PER_RUN",
       "enabled": true,
-      "notes": "Forterro Careers - Pinpoint keyless feed (forterro.pinpointhq.com/postings.json); detail_json_from_listing; closing_date from deadline_at. CC hit ~40."
+      "notes": "Forterro Careers - Pinpoint keyless feed (forterro.pinpointhq.com/postings.json); detail_json_from_listing; closing_date from deadline_at. CC hit ~40. CI run 47639219232: 40 rows exported (HF 429 tolerated where shown). Enabled."
     },
     {
       "code": "weoneil_careers",
@@ -30441,7 +30441,7 @@
       "timeout": 45,
       "max_env": "WEONEIL_CAREERS_MAX_JOBS_PER_RUN",
       "enabled": true,
-      "notes": "Weoneil Careers - Pinpoint keyless feed (weoneil.pinpointhq.com/postings.json); detail_json_from_listing; closing_date from deadline_at. CC hit ~40."
+      "notes": "Weoneil Careers - Pinpoint keyless feed (weoneil.pinpointhq.com/postings.json); detail_json_from_listing; closing_date from deadline_at. CC hit ~40. CI run 47642054664: 40 rows exported (HF 429 tolerated where shown). Enabled."
     },
     {
       "code": "vadella_careers",
@@ -30450,7 +30450,7 @@
       "timeout": 45,
       "max_env": "VADELLA_CAREERS_MAX_JOBS_PER_RUN",
       "enabled": true,
-      "notes": "Vadella Careers - Pinpoint keyless feed (vadella.pinpointhq.com/postings.json); detail_json_from_listing; closing_date from deadline_at. CC hit ~39."
+      "notes": "Vadella Careers - Pinpoint keyless feed (vadella.pinpointhq.com/postings.json); detail_json_from_listing; closing_date from deadline_at. CC hit ~39. CI run 47642001683: 39 rows exported (HF 429 tolerated where shown). Enabled."
     },
     {
       "code": "togethergroup_careers",
@@ -30459,7 +30459,7 @@
       "timeout": 45,
       "max_env": "TOGETHERGROUP_CAREERS_MAX_JOBS_PER_RUN",
       "enabled": true,
-      "notes": "Togethergroup Careers - Pinpoint keyless feed (togethergroup.pinpointhq.com/postings.json); detail_json_from_listing; closing_date from deadline_at. CC hit ~35."
+      "notes": "Togethergroup Careers - Pinpoint keyless feed (togethergroup.pinpointhq.com/postings.json); detail_json_from_listing; closing_date from deadline_at. CC hit ~35. CI run 47641242337: 35 rows exported (HF 429 tolerated where shown). Enabled."
     },
     {
       "code": "thecfocentre_careers",
@@ -30468,7 +30468,7 @@
       "timeout": 45,
       "max_env": "THECFOCENTRE_CAREERS_MAX_JOBS_PER_RUN",
       "enabled": true,
-      "notes": "Thecfocentre Careers - Pinpoint keyless feed (thecfocentre.pinpointhq.com/postings.json); detail_json_from_listing; closing_date from deadline_at. CC hit ~34."
+      "notes": "Thecfocentre Careers - Pinpoint keyless feed (thecfocentre.pinpointhq.com/postings.json); detail_json_from_listing; closing_date from deadline_at. CC hit ~34. CI run 47641198379: 34 rows exported (HF 429 tolerated where shown). Enabled."
     },
     {
       "code": "rwdi_careers",
@@ -30477,7 +30477,7 @@
       "timeout": 45,
       "max_env": "RWDI_CAREERS_MAX_JOBS_PER_RUN",
       "enabled": true,
-      "notes": "Rwdi Careers - Pinpoint keyless feed (rwdi.pinpointhq.com/postings.json); detail_json_from_listing; closing_date from deadline_at. CC hit ~32."
+      "notes": "Rwdi Careers - Pinpoint keyless feed (rwdi.pinpointhq.com/postings.json); detail_json_from_listing; closing_date from deadline_at. CC hit ~32. CI run 47640800137: 32 rows exported (HF 429 tolerated where shown). Enabled."
     },
     {
       "code": "thorne_careers",
@@ -30486,7 +30486,7 @@
       "timeout": 45,
       "max_env": "THORNE_CAREERS_MAX_JOBS_PER_RUN",
       "enabled": true,
-      "notes": "Thorne Careers - Pinpoint keyless feed (thorne.pinpointhq.com/postings.json); detail_json_from_listing; closing_date from deadline_at. CC hit ~32."
+      "notes": "Thorne Careers - Pinpoint keyless feed (thorne.pinpointhq.com/postings.json); detail_json_from_listing; closing_date from deadline_at. CC hit ~32. CI run 47641226970: 32 rows exported (HF 429 tolerated where shown). Enabled."
     },
     {
       "code": "roofsbyaspen_careers",
@@ -30495,7 +30495,7 @@
       "timeout": 45,
       "max_env": "ROOFSBYASPEN_CAREERS_MAX_JOBS_PER_RUN",
       "enabled": true,
-      "notes": "Roofsbyaspen Careers - Pinpoint keyless feed (roofsbyaspen.pinpointhq.com/postings.json); detail_json_from_listing; closing_date from deadline_at. CC hit ~31."
+      "notes": "Roofsbyaspen Careers - Pinpoint keyless feed (roofsbyaspen.pinpointhq.com/postings.json); detail_json_from_listing; closing_date from deadline_at. CC hit ~31. CI run 47640784505: 31 rows exported (HF 429 tolerated where shown). Enabled."
     },
     {
       "code": "esss_careers",
@@ -30504,7 +30504,7 @@
       "timeout": 45,
       "max_env": "ESSS_CAREERS_MAX_JOBS_PER_RUN",
       "enabled": true,
-      "notes": "Esss Careers - Pinpoint keyless feed (esss.pinpointhq.com/postings.json); detail_json_from_listing; closing_date from deadline_at. CC hit ~30."
+      "notes": "Esss Careers - Pinpoint keyless feed (esss.pinpointhq.com/postings.json); detail_json_from_listing; closing_date from deadline_at. CC hit ~30. CI run 47639202080: 30 rows exported (HF 429 tolerated where shown). Enabled."
     },
     {
       "code": "roofingsource_careers",
@@ -30513,7 +30513,7 @@
       "timeout": 45,
       "max_env": "ROOFINGSOURCE_CAREERS_MAX_JOBS_PER_RUN",
       "enabled": true,
-      "notes": "Roofingsource Careers - Pinpoint keyless feed (roofingsource.pinpointhq.com/postings.json); detail_json_from_listing; closing_date from deadline_at. CC hit ~30."
+      "notes": "Roofingsource Careers - Pinpoint keyless feed (roofingsource.pinpointhq.com/postings.json); detail_json_from_listing; closing_date from deadline_at. CC hit ~30. CI run 47640769803: 30 rows exported (HF 429 tolerated where shown). Enabled."
     },
     {
       "code": "bluemantis_careers",
@@ -30522,7 +30522,7 @@
       "timeout": 45,
       "max_env": "BLUEMANTIS_CAREERS_MAX_JOBS_PER_RUN",
       "enabled": true,
-      "notes": "Bluemantis Careers - Pinpoint keyless feed (bluemantis.pinpointhq.com/postings.json); detail_json_from_listing; closing_date from deadline_at. CC hit ~29."
+      "notes": "Bluemantis Careers - Pinpoint keyless feed (bluemantis.pinpointhq.com/postings.json); detail_json_from_listing; closing_date from deadline_at. CC hit ~29. CI run 47638824401: 29 rows exported (HF 429 tolerated where shown). Enabled."
     },
     {
       "code": "dnata_careers",
@@ -30531,7 +30531,7 @@
       "timeout": 45,
       "max_env": "DNATA_CAREERS_MAX_JOBS_PER_RUN",
       "enabled": true,
-      "notes": "Dnata Careers - Pinpoint keyless feed (dnata.pinpointhq.com/postings.json); detail_json_from_listing; closing_date from deadline_at. CC hit ~28."
+      "notes": "Dnata Careers - Pinpoint keyless feed (dnata.pinpointhq.com/postings.json); detail_json_from_listing; closing_date from deadline_at. CC hit ~28. CI run 47639186120: 28 rows exported (HF 429 tolerated where shown). Enabled."
     },
     {
       "code": "bathspa_careers",
@@ -30540,7 +30540,7 @@
       "timeout": 45,
       "max_env": "BATHSPA_CAREERS_MAX_JOBS_PER_RUN",
       "enabled": true,
-      "notes": "Bathspa Careers - Pinpoint keyless feed (bathspa.pinpointhq.com/postings.json); detail_json_from_listing; closing_date from deadline_at. CC hit ~23."
+      "notes": "Bathspa Careers - Pinpoint keyless feed (bathspa.pinpointhq.com/postings.json); detail_json_from_listing; closing_date from deadline_at. CC hit ~23. CI run 47638806255: 23 rows exported (HF 429 tolerated where shown). Enabled."
     },
     {
       "code": "tradingtechnologies_careers",
@@ -30549,7 +30549,7 @@
       "timeout": 45,
       "max_env": "TRADINGTECHNOLOGIES_CAREERS_MAX_JOBS_PER_RUN",
       "enabled": true,
-      "notes": "Tradingtechnologies Careers - Pinpoint keyless feed (tradingtechnologies.pinpointhq.com/postings.json); detail_json_from_listing; closing_date from deadline_at. CC hit ~23."
+      "notes": "Tradingtechnologies Careers - Pinpoint keyless feed (tradingtechnologies.pinpointhq.com/postings.json); detail_json_from_listing; closing_date from deadline_at. CC hit ~23. CI run 47641257617: 23 rows exported (HF 429 tolerated where shown). Enabled."
     },
     {
       "code": "greenstarexteriors_careers",
@@ -30558,7 +30558,7 @@
       "timeout": 45,
       "max_env": "GREENSTAREXTERIORS_CAREERS_MAX_JOBS_PER_RUN",
       "enabled": true,
-      "notes": "Greenstarexteriors Careers - Pinpoint keyless feed (greenstarexteriors.pinpointhq.com/postings.json); detail_json_from_listing; closing_date from deadline_at. CC hit ~21."
+      "notes": "Greenstarexteriors Careers - Pinpoint keyless feed (greenstarexteriors.pinpointhq.com/postings.json); detail_json_from_listing; closing_date from deadline_at. CC hit ~21. CI run 47639526672: 21 rows exported (HF 429 tolerated where shown). Enabled."
     },
     {
       "code": "digitalscience_careers",
@@ -30567,7 +30567,7 @@
       "timeout": 45,
       "max_env": "DIGITALSCIENCE_CAREERS_MAX_JOBS_PER_RUN",
       "enabled": true,
-      "notes": "Digitalscience Careers - Pinpoint keyless feed (digitalscience.pinpointhq.com/postings.json); detail_json_from_listing; closing_date from deadline_at. CC hit ~20."
+      "notes": "Digitalscience Careers - Pinpoint keyless feed (digitalscience.pinpointhq.com/postings.json); detail_json_from_listing; closing_date from deadline_at. CC hit ~20. CI run 47639170502: 20 rows exported (HF 429 tolerated where shown). Enabled."
     },
     {
       "code": "groupo_careers",
@@ -30576,7 +30576,7 @@
       "timeout": 45,
       "max_env": "GROUPO_CAREERS_MAX_JOBS_PER_RUN",
       "enabled": true,
-      "notes": "Groupo Careers - Pinpoint keyless feed (groupo.pinpointhq.com/postings.json); detail_json_from_listing; closing_date from deadline_at. CC hit ~20."
+      "notes": "Groupo Careers - Pinpoint keyless feed (groupo.pinpointhq.com/postings.json); detail_json_from_listing; closing_date from deadline_at. CC hit ~20. CI run 47639541448: 20 rows exported (HF 429 tolerated where shown). Enabled."
     },
     {
       "code": "twiningsovocareers_careers",
@@ -30585,7 +30585,7 @@
       "timeout": 45,
       "max_env": "TWININGSOVOCAREERS_CAREERS_MAX_JOBS_PER_RUN",
       "enabled": true,
-      "notes": "Twiningsovocareers Careers - Pinpoint keyless feed (twiningsovocareers.pinpointhq.com/postings.json); detail_json_from_listing; closing_date from deadline_at. CC hit ~20."
+      "notes": "Twiningsovocareers Careers - Pinpoint keyless feed (twiningsovocareers.pinpointhq.com/postings.json); detail_json_from_listing; closing_date from deadline_at. CC hit ~20. CI run 47641287235: 20 rows exported (HF 429 tolerated where shown). Enabled."
     },
     {
       "code": "gmesupply_careers",
@@ -30594,7 +30594,7 @@
       "timeout": 45,
       "max_env": "GMESUPPLY_CAREERS_MAX_JOBS_PER_RUN",
       "enabled": true,
-      "notes": "Gmesupply Careers - Pinpoint keyless feed (gmesupply.pinpointhq.com/postings.json); detail_json_from_listing; closing_date from deadline_at. CC hit ~19."
+      "notes": "Gmesupply Careers - Pinpoint keyless feed (gmesupply.pinpointhq.com/postings.json); detail_json_from_listing; closing_date from deadline_at. CC hit ~19. CI run 47639511304: 19 rows exported (HF 429 tolerated where shown). Enabled."
     },
     {
       "code": "kharon_careers",
@@ -30603,7 +30603,7 @@
       "timeout": 45,
       "max_env": "KHARON_CAREERS_MAX_JOBS_PER_RUN",
       "enabled": true,
-      "notes": "Kharon Careers - Pinpoint keyless feed (kharon.pinpointhq.com/postings.json); detail_json_from_listing; closing_date from deadline_at. CC hit ~19."
+      "notes": "Kharon Careers - Pinpoint keyless feed (kharon.pinpointhq.com/postings.json); detail_json_from_listing; closing_date from deadline_at. CC hit ~19. CI run 47640032823: 19 rows exported (HF 429 tolerated where shown). Enabled."
     },
     {
       "code": "accenture_careers",
@@ -30612,7 +30612,7 @@
       "timeout": 45,
       "max_env": "ACCENTURE_CAREERS_MAX_JOBS_PER_RUN",
       "enabled": true,
-      "notes": "Accenture Careers - Pinpoint keyless feed (accenture.pinpointhq.com/postings.json); detail_json_from_listing; closing_date from deadline_at. CC hit ~18."
+      "notes": "Accenture Careers - Pinpoint keyless feed (accenture.pinpointhq.com/postings.json); detail_json_from_listing; closing_date from deadline_at. CC hit ~18. CI run 47638734080: 17 rows exported (HF 429 tolerated where shown). Enabled."
     },
     {
       "code": "heapy_careers",
@@ -30620,8 +30620,8 @@
       "script": "scripts/run_html_scraper.py",
       "timeout": 45,
       "max_env": "HEAPY_CAREERS_MAX_JOBS_PER_RUN",
-      "enabled": true,
-      "notes": "Heapy Careers - Pinpoint keyless feed (heapy.pinpointhq.com/postings.json); detail_json_from_listing; closing_date from deadline_at. CC hit ~18."
+      "enabled": false,
+      "notes": "Heapy Careers - Pinpoint keyless feed (heapy.pinpointhq.com/postings.json); detail_json_from_listing; closing_date from deadline_at. CC hit ~18. Disabled 2026-12-05: CI run 47639557840 persisted 0 rows (empty/degraded board)."
     },
     {
       "code": "nypl_careers",
@@ -30630,7 +30630,7 @@
       "timeout": 45,
       "max_env": "NYPL_CAREERS_MAX_JOBS_PER_RUN",
       "enabled": true,
-      "notes": "Nypl Careers - Pinpoint keyless feed (nypl.pinpointhq.com/postings.json); detail_json_from_listing; closing_date from deadline_at. CC hit ~17."
+      "notes": "Nypl Careers - Pinpoint keyless feed (nypl.pinpointhq.com/postings.json); detail_json_from_listing; closing_date from deadline_at. CC hit ~17. CI run 47640400346: 17 rows exported (HF 429 tolerated where shown). Enabled."
     },
     {
       "code": "confluence_careers",
@@ -30639,7 +30639,7 @@
       "timeout": 45,
       "max_env": "CONFLUENCE_CAREERS_MAX_JOBS_PER_RUN",
       "enabled": true,
-      "notes": "Confluence Careers - Pinpoint keyless feed (confluence.pinpointhq.com/postings.json); detail_json_from_listing; closing_date from deadline_at. CC hit ~14."
+      "notes": "Confluence Careers - Pinpoint keyless feed (confluence.pinpointhq.com/postings.json); detail_json_from_listing; closing_date from deadline_at. CC hit ~14. CI run 47639121485: 14 rows exported (HF 429 tolerated where shown). Enabled."
     },
     {
       "code": "sandpiperci_careers",
@@ -30648,7 +30648,7 @@
       "timeout": 45,
       "max_env": "SANDPIPERCI_CAREERS_MAX_JOBS_PER_RUN",
       "enabled": true,
-      "notes": "Sandpiperci Careers - Pinpoint keyless feed (sandpiperci.pinpointhq.com/postings.json); detail_json_from_listing; closing_date from deadline_at. CC hit ~14."
+      "notes": "Sandpiperci Careers - Pinpoint keyless feed (sandpiperci.pinpointhq.com/postings.json); detail_json_from_listing; closing_date from deadline_at. CC hit ~14. CI run 47640815855: 14 rows exported (HF 429 tolerated where shown). Enabled."
     },
     {
       "code": "aawdc_careers",
@@ -30657,7 +30657,7 @@
       "timeout": 45,
       "max_env": "AAWDC_CAREERS_MAX_JOBS_PER_RUN",
       "enabled": true,
-      "notes": "Aawdc Careers - Pinpoint keyless feed (aawdc.pinpointhq.com/postings.json); detail_json_from_listing; closing_date from deadline_at. CC hit ~13."
+      "notes": "Aawdc Careers - Pinpoint keyless feed (aawdc.pinpointhq.com/postings.json); detail_json_from_listing; closing_date from deadline_at. CC hit ~13. CI run 47638719991: 13 rows exported (HF 429 tolerated where shown). Enabled."
     }
   ]
 }
