@@ -31854,7 +31854,7 @@
       "timeout": 45,
       "max_env": "GLENNONBROTHERS_DEMO_CAREERS_MAX_JOBS_PER_RUN",
       "enabled": true,
-      "notes": "Glennonbrothers Demo Careers - Teamtailor JSON feed (glennonbrothers-demo.teamtailor.com/jobs.json); detail_json_from_listing; company/location from _jobposting, closing_date validThrough. CC hit ~14."
+      "notes": "Glennonbrothers Demo Careers - Teamtailor JSON feed (glennonbrothers-demo.teamtailor.com/jobs.json); detail_json_from_listing; company/location from _jobposting, closing_date validThrough. CC hit ~14. CI run 47657261500: 14 rows exported (HF 429 tolerated where shown). Enabled."
     },
     {
       "code": "kndsuk_careers",
@@ -31863,7 +31863,7 @@
       "timeout": 45,
       "max_env": "KNDSUK_CAREERS_MAX_JOBS_PER_RUN",
       "enabled": true,
-      "notes": "Kndsuk Careers - Teamtailor JSON feed (kndsuk.teamtailor.com/jobs.json); detail_json_from_listing; company/location from _jobposting, closing_date validThrough. CC hit ~14."
+      "notes": "Kndsuk Careers - Teamtailor JSON feed (kndsuk.teamtailor.com/jobs.json); detail_json_from_listing; company/location from _jobposting, closing_date validThrough. CC hit ~14. CI run 47657624321: 14 rows exported (HF 429 tolerated where shown). Enabled."
     },
     {
       "code": "leitmotiv_careers",
@@ -31872,7 +31872,7 @@
       "timeout": 45,
       "max_env": "LEITMOTIV_CAREERS_MAX_JOBS_PER_RUN",
       "enabled": true,
-      "notes": "Leitmotiv Careers - Teamtailor JSON feed (leitmotiv.teamtailor.com/jobs.json); detail_json_from_listing; company/location from _jobposting, closing_date validThrough. CC hit ~14."
+      "notes": "Leitmotiv Careers - Teamtailor JSON feed (leitmotiv.teamtailor.com/jobs.json); detail_json_from_listing; company/location from _jobposting, closing_date validThrough. CC hit ~14. CI run 47657657511: 14 rows exported (HF 429 tolerated where shown). Enabled."
     },
     {
       "code": "mpsystems_careers",
@@ -31881,7 +31881,7 @@
       "timeout": 45,
       "max_env": "MPSYSTEMS_CAREERS_MAX_JOBS_PER_RUN",
       "enabled": true,
-      "notes": "Mpsystems Careers - Teamtailor JSON feed (mpsystems.teamtailor.com/jobs.json); detail_json_from_listing; company/location from _jobposting, closing_date validThrough. CC hit ~14."
+      "notes": "Mpsystems Careers - Teamtailor JSON feed (mpsystems.teamtailor.com/jobs.json); detail_json_from_listing; company/location from _jobposting, closing_date validThrough. CC hit ~14. CI run 47658008050: 14 rows exported (HF 429 tolerated where shown). Enabled."
     },
     {
       "code": "pinchonationnorway_careers",
@@ -31890,7 +31890,7 @@
       "timeout": 45,
       "max_env": "PINCHONATIONNORWAY_CAREERS_MAX_JOBS_PER_RUN",
       "enabled": true,
-      "notes": "Pinchonationnorway Careers - Teamtailor JSON feed (pinchonationnorway.teamtailor.com/jobs.json); detail_json_from_listing; company/location from _jobposting, closing_date validThrough. CC hit ~14."
+      "notes": "Pinchonationnorway Careers - Teamtailor JSON feed (pinchonationnorway.teamtailor.com/jobs.json); detail_json_from_listing; company/location from _jobposting, closing_date validThrough. CC hit ~14. CI run 47658494013: 14 rows exported (HF 429 tolerated where shown). Enabled."
     },
     {
       "code": "smithsgloucester_careers",
@@ -31899,7 +31899,7 @@
       "timeout": 45,
       "max_env": "SMITHSGLOUCESTER_CAREERS_MAX_JOBS_PER_RUN",
       "enabled": true,
-      "notes": "Smithsgloucester Careers - Teamtailor JSON feed (smithsgloucester.teamtailor.com/jobs.json); detail_json_from_listing; company/location from _jobposting, closing_date validThrough. CC hit ~14."
+      "notes": "Smithsgloucester Careers - Teamtailor JSON feed (smithsgloucester.teamtailor.com/jobs.json); detail_json_from_listing; company/location from _jobposting, closing_date validThrough. CC hit ~14. CI run 47658955416: 14 rows exported (HF 429 tolerated where shown). Enabled."
     },
     {
       "code": "tacting_careers",
@@ -31908,7 +31908,7 @@
       "timeout": 45,
       "max_env": "TACTING_CAREERS_MAX_JOBS_PER_RUN",
       "enabled": true,
-      "notes": "Tacting Careers - Teamtailor JSON feed (tacting.teamtailor.com/jobs.json); detail_json_from_listing; company/location from _jobposting, closing_date validThrough. CC hit ~14."
+      "notes": "Tacting Careers - Teamtailor JSON feed (tacting.teamtailor.com/jobs.json); detail_json_from_listing; company/location from _jobposting, closing_date validThrough. CC hit ~14. CI run 47659294854: 14 rows exported (HF 429 tolerated where shown). Enabled."
     },
     {
       "code": "umsskeldarab_careers",
@@ -31917,7 +31917,7 @@
       "timeout": 45,
       "max_env": "UMSSKELDARAB_CAREERS_MAX_JOBS_PER_RUN",
       "enabled": true,
-      "notes": "Umsskeldarab Careers - Teamtailor JSON feed (umsskeldarab.teamtailor.com/jobs.json); detail_json_from_listing; company/location from _jobposting, closing_date validThrough. CC hit ~14."
+      "notes": "Umsskeldarab Careers - Teamtailor JSON feed (umsskeldarab.teamtailor.com/jobs.json); detail_json_from_listing; company/location from _jobposting, closing_date validThrough. CC hit ~14. CI run 47659389057: 14 rows exported (HF 429 tolerated where shown). Enabled."
     },
     {
       "code": "boost_1743083678_careers",
@@ -31926,7 +31926,7 @@
       "timeout": 45,
       "max_env": "BOOST_1743083678_CAREERS_MAX_JOBS_PER_RUN",
       "enabled": true,
-      "notes": "Boost 1743083678 Careers - Teamtailor JSON feed (boost-1743083678.teamtailor.com/jobs.json); detail_json_from_listing; company/location from _jobposting, closing_date validThrough. CC hit ~13."
+      "notes": "Boost 1743083678 Careers - Teamtailor JSON feed (boost-1743083678.teamtailor.com/jobs.json); detail_json_from_listing; company/location from _jobposting, closing_date validThrough. CC hit ~13. CI run 47656756307: 13 rows exported (HF 429 tolerated where shown). Enabled."
     },
     {
       "code": "brownshotel_careers",
@@ -31935,7 +31935,7 @@
       "timeout": 45,
       "max_env": "BROWNSHOTEL_CAREERS_MAX_JOBS_PER_RUN",
       "enabled": true,
-      "notes": "Brownshotel Careers - Teamtailor JSON feed (brownshotel.teamtailor.com/jobs.json); detail_json_from_listing; company/location from _jobposting, closing_date validThrough. CC hit ~13."
+      "notes": "Brownshotel Careers - Teamtailor JSON feed (brownshotel.teamtailor.com/jobs.json); detail_json_from_listing; company/location from _jobposting, closing_date validThrough. CC hit ~13. CI run 47656772926: 13 rows exported (HF 429 tolerated where shown). Enabled."
     },
     {
       "code": "brutfrance_careers",
@@ -31944,7 +31944,7 @@
       "timeout": 45,
       "max_env": "BRUTFRANCE_CAREERS_MAX_JOBS_PER_RUN",
       "enabled": true,
-      "notes": "Brutfrance Careers - Teamtailor JSON feed (brutfrance.teamtailor.com/jobs.json); detail_json_from_listing; company/location from _jobposting, closing_date validThrough. CC hit ~13."
+      "notes": "Brutfrance Careers - Teamtailor JSON feed (brutfrance.teamtailor.com/jobs.json); detail_json_from_listing; company/location from _jobposting, closing_date validThrough. CC hit ~13. CI run 47656789739: 13 rows exported (HF 429 tolerated where shown). Enabled."
     },
     {
       "code": "colosseumklinikken_careers",
@@ -31953,7 +31953,7 @@
       "timeout": 45,
       "max_env": "COLOSSEUMKLINIKKEN_CAREERS_MAX_JOBS_PER_RUN",
       "enabled": true,
-      "notes": "Colosseumklinikken Careers - Teamtailor JSON feed (colosseumklinikken.teamtailor.com/jobs.json); detail_json_from_listing; company/location from _jobposting, closing_date validThrough. CC hit ~13."
+      "notes": "Colosseumklinikken Careers - Teamtailor JSON feed (colosseumklinikken.teamtailor.com/jobs.json); detail_json_from_listing; company/location from _jobposting, closing_date validThrough. CC hit ~13. CI run 47656849545: 13 rows exported (HF 429 tolerated where shown). Enabled."
     },
     {
       "code": "elavate_careers",
@@ -31962,7 +31962,7 @@
       "timeout": 45,
       "max_env": "ELAVATE_CAREERS_MAX_JOBS_PER_RUN",
       "enabled": true,
-      "notes": "Elavate Careers - Teamtailor JSON feed (elavate.teamtailor.com/jobs.json); detail_json_from_listing; company/location from _jobposting, closing_date validThrough. CC hit ~13."
+      "notes": "Elavate Careers - Teamtailor JSON feed (elavate.teamtailor.com/jobs.json); detail_json_from_listing; company/location from _jobposting, closing_date validThrough. CC hit ~13. CI run 47657174740: 13 rows exported (HF 429 tolerated where shown). Enabled."
     },
     {
       "code": "estreem_careers",
@@ -31971,7 +31971,7 @@
       "timeout": 45,
       "max_env": "ESTREEM_CAREERS_MAX_JOBS_PER_RUN",
       "enabled": true,
-      "notes": "Estreem Careers - Teamtailor JSON feed (estreem.teamtailor.com/jobs.json); detail_json_from_listing; company/location from _jobposting, closing_date validThrough. CC hit ~13."
+      "notes": "Estreem Careers - Teamtailor JSON feed (estreem.teamtailor.com/jobs.json); detail_json_from_listing; company/location from _jobposting, closing_date validThrough. CC hit ~13. CI run 47657192586: 13 rows exported (HF 429 tolerated where shown). Enabled."
     },
     {
       "code": "evat_careers",
@@ -31980,7 +31980,7 @@
       "timeout": 45,
       "max_env": "EVAT_CAREERS_MAX_JOBS_PER_RUN",
       "enabled": true,
-      "notes": "Evat Careers - Teamtailor JSON feed (evat.teamtailor.com/jobs.json); detail_json_from_listing; company/location from _jobposting, closing_date validThrough. CC hit ~13."
+      "notes": "Evat Careers - Teamtailor JSON feed (evat.teamtailor.com/jobs.json); detail_json_from_listing; company/location from _jobposting, closing_date validThrough. CC hit ~13. CI run 47657210258: 13 rows exported (HF 429 tolerated where shown). Enabled."
     },
     {
       "code": "fitnesspark_careers",
@@ -31989,7 +31989,7 @@
       "timeout": 45,
       "max_env": "FITNESSPARK_CAREERS_MAX_JOBS_PER_RUN",
       "enabled": true,
-      "notes": "Fitnesspark Careers - Teamtailor JSON feed (fitnesspark.teamtailor.com/jobs.json); detail_json_from_listing; company/location from _jobposting, closing_date validThrough. CC hit ~13."
+      "notes": "Fitnesspark Careers - Teamtailor JSON feed (fitnesspark.teamtailor.com/jobs.json); detail_json_from_listing; company/location from _jobposting, closing_date validThrough. CC hit ~13. CI run 47657227893: 13 rows exported (HF 429 tolerated where shown). Enabled."
     },
     {
       "code": "mendoai_1730204279_careers",
@@ -31998,7 +31998,7 @@
       "timeout": 45,
       "max_env": "MENDOAI_1730204279_CAREERS_MAX_JOBS_PER_RUN",
       "enabled": true,
-      "notes": "Mendoai 1730204279 Careers - Teamtailor JSON feed (mendoai-1730204279.teamtailor.com/jobs.json); detail_json_from_listing; company/location from _jobposting, closing_date validThrough. CC hit ~13."
+      "notes": "Mendoai 1730204279 Careers - Teamtailor JSON feed (mendoai-1730204279.teamtailor.com/jobs.json); detail_json_from_listing; company/location from _jobposting, closing_date validThrough. CC hit ~13. CI run 47657942133: 13 rows exported (HF 429 tolerated where shown). Enabled."
     },
     {
       "code": "mgroup_careers",
@@ -32007,7 +32007,7 @@
       "timeout": 45,
       "max_env": "MGROUP_CAREERS_MAX_JOBS_PER_RUN",
       "enabled": true,
-      "notes": "Mgroup Careers - Teamtailor JSON feed (mgroup.teamtailor.com/jobs.json); detail_json_from_listing; company/location from _jobposting, closing_date validThrough. CC hit ~13."
+      "notes": "Mgroup Careers - Teamtailor JSON feed (mgroup.teamtailor.com/jobs.json); detail_json_from_listing; company/location from _jobposting, closing_date validThrough. CC hit ~13. CI run 47657958562: 13 rows exported (HF 429 tolerated where shown). Enabled."
     },
     {
       "code": "modirumplatforms_careers",
@@ -32016,7 +32016,7 @@
       "timeout": 45,
       "max_env": "MODIRUMPLATFORMS_CAREERS_MAX_JOBS_PER_RUN",
       "enabled": true,
-      "notes": "Modirumplatforms Careers - Teamtailor JSON feed (modirumplatforms.teamtailor.com/jobs.json); detail_json_from_listing; company/location from _jobposting, closing_date validThrough. CC hit ~13."
+      "notes": "Modirumplatforms Careers - Teamtailor JSON feed (modirumplatforms.teamtailor.com/jobs.json); detail_json_from_listing; company/location from _jobposting, closing_date validThrough. CC hit ~13. CI run 47657991826: 13 rows exported (HF 429 tolerated where shown). Enabled."
     },
     {
       "code": "multiversecomputing_careers",
@@ -32025,7 +32025,7 @@
       "timeout": 45,
       "max_env": "MULTIVERSECOMPUTING_CAREERS_MAX_JOBS_PER_RUN",
       "enabled": true,
-      "notes": "Multiversecomputing Careers - Teamtailor JSON feed (multiversecomputing.teamtailor.com/jobs.json); detail_json_from_listing; company/location from _jobposting, closing_date validThrough. CC hit ~13."
+      "notes": "Multiversecomputing Careers - Teamtailor JSON feed (multiversecomputing.teamtailor.com/jobs.json); detail_json_from_listing; company/location from _jobposting, closing_date validThrough. CC hit ~13. CI run 47658040384: 13 rows exported (HF 429 tolerated where shown). Enabled."
     },
     {
       "code": "oakconsulting_careers",
@@ -32034,7 +32034,7 @@
       "timeout": 45,
       "max_env": "OAKCONSULTING_CAREERS_MAX_JOBS_PER_RUN",
       "enabled": true,
-      "notes": "Oakconsulting Careers - Teamtailor JSON feed (oakconsulting.teamtailor.com/jobs.json); detail_json_from_listing; company/location from _jobposting, closing_date validThrough. CC hit ~13."
+      "notes": "Oakconsulting Careers - Teamtailor JSON feed (oakconsulting.teamtailor.com/jobs.json); detail_json_from_listing; company/location from _jobposting, closing_date validThrough. CC hit ~13. CI run 47658438244: 13 rows exported (HF 429 tolerated where shown). Enabled."
     },
     {
       "code": "pepitesemploi_careers",
@@ -32043,7 +32043,7 @@
       "timeout": 45,
       "max_env": "PEPITESEMPLOI_CAREERS_MAX_JOBS_PER_RUN",
       "enabled": true,
-      "notes": "Pepitesemploi Careers - Teamtailor JSON feed (pepitesemploi.teamtailor.com/jobs.json); detail_json_from_listing; company/location from _jobposting, closing_date validThrough. CC hit ~13."
+      "notes": "Pepitesemploi Careers - Teamtailor JSON feed (pepitesemploi.teamtailor.com/jobs.json); detail_json_from_listing; company/location from _jobposting, closing_date validThrough. CC hit ~13. CI run 47658475756: 11 rows exported (HF 429 tolerated where shown). Enabled."
     },
     {
       "code": "puzzel_careers",
@@ -32052,7 +32052,7 @@
       "timeout": 45,
       "max_env": "PUZZEL_CAREERS_MAX_JOBS_PER_RUN",
       "enabled": true,
-      "notes": "Puzzel Careers - Teamtailor JSON feed (puzzel.teamtailor.com/jobs.json); detail_json_from_listing; company/location from _jobposting, closing_date validThrough. CC hit ~13."
+      "notes": "Puzzel Careers - Teamtailor JSON feed (puzzel.teamtailor.com/jobs.json); detail_json_from_listing; company/location from _jobposting, closing_date validThrough. CC hit ~13. CI run 47658533767: 13 rows exported (HF 429 tolerated where shown). Enabled."
     },
     {
       "code": "scuffers_careers",
@@ -32061,7 +32061,7 @@
       "timeout": 45,
       "max_env": "SCUFFERS_CAREERS_MAX_JOBS_PER_RUN",
       "enabled": true,
-      "notes": "Scuffers Careers - Teamtailor JSON feed (scuffers.teamtailor.com/jobs.json); detail_json_from_listing; company/location from _jobposting, closing_date validThrough. CC hit ~13."
+      "notes": "Scuffers Careers - Teamtailor JSON feed (scuffers.teamtailor.com/jobs.json); detail_json_from_listing; company/location from _jobposting, closing_date validThrough. CC hit ~13. CI run 47658897512: 13 rows exported (HF 429 tolerated where shown). Enabled."
     },
     {
       "code": "telenorsweden_careers",
@@ -32070,7 +32070,7 @@
       "timeout": 45,
       "max_env": "TELENORSWEDEN_CAREERS_MAX_JOBS_PER_RUN",
       "enabled": true,
-      "notes": "Telenorsweden Careers - Teamtailor JSON feed (telenorsweden.teamtailor.com/jobs.json); detail_json_from_listing; company/location from _jobposting, closing_date validThrough. CC hit ~13."
+      "notes": "Telenorsweden Careers - Teamtailor JSON feed (telenorsweden.teamtailor.com/jobs.json); detail_json_from_listing; company/location from _jobposting, closing_date validThrough. CC hit ~13. CI run 47659314118: 13 rows exported (HF 429 tolerated where shown). Enabled."
     },
     {
       "code": "theboundary_careers",
@@ -32079,7 +32079,7 @@
       "timeout": 45,
       "max_env": "THEBOUNDARY_CAREERS_MAX_JOBS_PER_RUN",
       "enabled": true,
-      "notes": "Theboundary Careers - Teamtailor JSON feed (theboundary.teamtailor.com/jobs.json); detail_json_from_listing; company/location from _jobposting, closing_date validThrough. CC hit ~13."
+      "notes": "Theboundary Careers - Teamtailor JSON feed (theboundary.teamtailor.com/jobs.json); detail_json_from_listing; company/location from _jobposting, closing_date validThrough. CC hit ~13. CI run 47659334051: 13 rows exported (HF 429 tolerated where shown). Enabled."
     },
     {
       "code": "acumetis_careers",
@@ -32088,7 +32088,7 @@
       "timeout": 45,
       "max_env": "ACUMETIS_CAREERS_MAX_JOBS_PER_RUN",
       "enabled": true,
-      "notes": "Acumetis Careers - Teamtailor JSON feed (acumetis.teamtailor.com/jobs.json); detail_json_from_listing; company/location from _jobposting, closing_date validThrough. CC hit ~12."
+      "notes": "Acumetis Careers - Teamtailor JSON feed (acumetis.teamtailor.com/jobs.json); detail_json_from_listing; company/location from _jobposting, closing_date validThrough. CC hit ~12. CI run 47656375777: 12 rows exported (HF 429 tolerated where shown). Enabled."
     },
     {
       "code": "airshipinteractive_careers",
@@ -32097,7 +32097,7 @@
       "timeout": 45,
       "max_env": "AIRSHIPINTERACTIVE_CAREERS_MAX_JOBS_PER_RUN",
       "enabled": true,
-      "notes": "Airshipinteractive Careers - Teamtailor JSON feed (airshipinteractive.teamtailor.com/jobs.json); detail_json_from_listing; company/location from _jobposting, closing_date validThrough. CC hit ~12."
+      "notes": "Airshipinteractive Careers - Teamtailor JSON feed (airshipinteractive.teamtailor.com/jobs.json); detail_json_from_listing; company/location from _jobposting, closing_date validThrough. CC hit ~12. CI run 47656394022: 12 rows exported (HF 429 tolerated where shown). Enabled."
     },
     {
       "code": "avantas_careers",
@@ -32106,7 +32106,7 @@
       "timeout": 45,
       "max_env": "AVANTAS_CAREERS_MAX_JOBS_PER_RUN",
       "enabled": true,
-      "notes": "Avantas Careers - Teamtailor JSON feed (avantas.teamtailor.com/jobs.json); detail_json_from_listing; company/location from _jobposting, closing_date validThrough. CC hit ~12."
+      "notes": "Avantas Careers - Teamtailor JSON feed (avantas.teamtailor.com/jobs.json); detail_json_from_listing; company/location from _jobposting, closing_date validThrough. CC hit ~12. CI run 47656466566: 12 rows exported (HF 429 tolerated where shown). Enabled."
     },
     {
       "code": "groupemeteor_careers",
@@ -32115,7 +32115,7 @@
       "timeout": 45,
       "max_env": "GROUPEMETEOR_CAREERS_MAX_JOBS_PER_RUN",
       "enabled": true,
-      "notes": "Groupemeteor Careers - Teamtailor JSON feed (groupemeteor.teamtailor.com/jobs.json); detail_json_from_listing; company/location from _jobposting, closing_date validThrough. CC hit ~12."
+      "notes": "Groupemeteor Careers - Teamtailor JSON feed (groupemeteor.teamtailor.com/jobs.json); detail_json_from_listing; company/location from _jobposting, closing_date validThrough. CC hit ~12. CI run 47657557078: 12 rows exported (HF 429 tolerated where shown). Enabled."
     },
     {
       "code": "huaweifinlandrnd_careers",
@@ -32124,7 +32124,7 @@
       "timeout": 45,
       "max_env": "HUAWEIFINLANDRND_CAREERS_MAX_JOBS_PER_RUN",
       "enabled": true,
-      "notes": "Huaweifinlandrnd Careers - Teamtailor JSON feed (huaweifinlandrnd.teamtailor.com/jobs.json); detail_json_from_listing; company/location from _jobposting, closing_date validThrough. CC hit ~12."
+      "notes": "Huaweifinlandrnd Careers - Teamtailor JSON feed (huaweifinlandrnd.teamtailor.com/jobs.json); detail_json_from_listing; company/location from _jobposting, closing_date validThrough. CC hit ~12. CI run 47657590021: 12 rows exported (HF 429 tolerated where shown). Enabled."
     },
     {
       "code": "kulturhoder_careers",
@@ -32133,7 +32133,7 @@
       "timeout": 45,
       "max_env": "KULTURHODER_CAREERS_MAX_JOBS_PER_RUN",
       "enabled": true,
-      "notes": "Kulturhoder Careers - Teamtailor JSON feed (kulturhoder.teamtailor.com/jobs.json); detail_json_from_listing; company/location from _jobposting, closing_date validThrough. CC hit ~12."
+      "notes": "Kulturhoder Careers - Teamtailor JSON feed (kulturhoder.teamtailor.com/jobs.json); detail_json_from_listing; company/location from _jobposting, closing_date validThrough. CC hit ~12. CI run 47657641094: 12 rows exported (HF 429 tolerated where shown). Enabled."
     },
     {
       "code": "multisparestruckparts_careers",
@@ -32142,7 +32142,7 @@
       "timeout": 45,
       "max_env": "MULTISPARESTRUCKPARTS_CAREERS_MAX_JOBS_PER_RUN",
       "enabled": true,
-      "notes": "Multisparestruckparts Careers - Teamtailor JSON feed (multisparestruckparts.teamtailor.com/jobs.json); detail_json_from_listing; company/location from _jobposting, closing_date validThrough. CC hit ~12."
+      "notes": "Multisparestruckparts Careers - Teamtailor JSON feed (multisparestruckparts.teamtailor.com/jobs.json); detail_json_from_listing; company/location from _jobposting, closing_date validThrough. CC hit ~12. CI run 47658024990: 12 rows exported (HF 429 tolerated where shown). Enabled."
     },
     {
       "code": "nicolas_careers",
@@ -32151,7 +32151,7 @@
       "timeout": 45,
       "max_env": "NICOLAS_CAREERS_MAX_JOBS_PER_RUN",
       "enabled": true,
-      "notes": "Nicolas Careers - Teamtailor JSON feed (nicolas.teamtailor.com/jobs.json); detail_json_from_listing; company/location from _jobposting, closing_date validThrough. CC hit ~12."
+      "notes": "Nicolas Careers - Teamtailor JSON feed (nicolas.teamtailor.com/jobs.json); detail_json_from_listing; company/location from _jobposting, closing_date validThrough. CC hit ~12. CI run 47658057329: 12 rows exported (HF 429 tolerated where shown). Enabled."
     },
     {
       "code": "polypeptideus_careers",
@@ -32160,7 +32160,7 @@
       "timeout": 45,
       "max_env": "POLYPEPTIDEUS_CAREERS_MAX_JOBS_PER_RUN",
       "enabled": true,
-      "notes": "Polypeptideus Careers - Teamtailor JSON feed (polypeptideus.teamtailor.com/jobs.json); detail_json_from_listing; company/location from _jobposting, closing_date validThrough. CC hit ~12."
+      "notes": "Polypeptideus Careers - Teamtailor JSON feed (polypeptideus.teamtailor.com/jobs.json); detail_json_from_listing; company/location from _jobposting, closing_date validThrough. CC hit ~12. CI run 47658513776: 12 rows exported (HF 429 tolerated where shown). Enabled."
     },
     {
       "code": "raggededge_careers",
@@ -32168,8 +32168,8 @@
       "script": "scripts/run_html_scraper.py",
       "timeout": 45,
       "max_env": "RAGGEDEDGE_CAREERS_MAX_JOBS_PER_RUN",
-      "enabled": true,
-      "notes": "Raggededge Careers - Teamtailor JSON feed (raggededge.teamtailor.com/jobs.json); detail_json_from_listing; company/location from _jobposting, closing_date validThrough. CC hit ~12."
+      "enabled": false,
+      "notes": "Raggededge Careers - Teamtailor JSON feed (raggededge.teamtailor.com/jobs.json); detail_json_from_listing; company/location from _jobposting, closing_date validThrough. CC hit ~12. Disabled 2026-12-05: CI run 47658552006 persisted 0 rows (empty/degraded board)."
     },
     {
       "code": "sparteo_careers",
@@ -32178,7 +32178,7 @@
       "timeout": 45,
       "max_env": "SPARTEO_CAREERS_MAX_JOBS_PER_RUN",
       "enabled": true,
-      "notes": "Sparteo Careers - Teamtailor JSON feed (sparteo.teamtailor.com/jobs.json); detail_json_from_listing; company/location from _jobposting, closing_date validThrough. CC hit ~12."
+      "notes": "Sparteo Careers - Teamtailor JSON feed (sparteo.teamtailor.com/jobs.json); detail_json_from_listing; company/location from _jobposting, closing_date validThrough. CC hit ~12. CI run 47659007766: 12 rows exported (HF 429 tolerated where shown). Enabled."
     },
     {
       "code": "tsugamiamerica_careers",
@@ -32187,7 +32187,7 @@
       "timeout": 45,
       "max_env": "TSUGAMIAMERICA_CAREERS_MAX_JOBS_PER_RUN",
       "enabled": true,
-      "notes": "Tsugamiamerica Careers - Teamtailor JSON feed (tsugamiamerica.teamtailor.com/jobs.json); detail_json_from_listing; company/location from _jobposting, closing_date validThrough. CC hit ~12."
+      "notes": "Tsugamiamerica Careers - Teamtailor JSON feed (tsugamiamerica.teamtailor.com/jobs.json); detail_json_from_listing; company/location from _jobposting, closing_date validThrough. CC hit ~12. CI run 47659371843: 12 rows exported (HF 429 tolerated where shown). Enabled."
     },
     {
       "code": "73strings_careers",
@@ -32196,7 +32196,7 @@
       "timeout": 45,
       "max_env": "SRC_73STRINGS_CAREERS_MAX_JOBS_PER_RUN",
       "enabled": true,
-      "notes": "73strings Careers - Teamtailor JSON feed (73strings.teamtailor.com/jobs.json); detail_json_from_listing; company/location from _jobposting, closing_date validThrough. CC hit ~11."
+      "notes": "73strings Careers - Teamtailor JSON feed (73strings.teamtailor.com/jobs.json); detail_json_from_listing; company/location from _jobposting, closing_date validThrough. CC hit ~11. CI run 47656357985: 11 rows exported (HF 429 tolerated where shown). Enabled."
     },
     {
       "code": "ambit_careers",
@@ -32205,7 +32205,7 @@
       "timeout": 45,
       "max_env": "AMBIT_CAREERS_MAX_JOBS_PER_RUN",
       "enabled": true,
-      "notes": "Ambit Careers - Teamtailor JSON feed (ambit.teamtailor.com/jobs.json); detail_json_from_listing; company/location from _jobposting, closing_date validThrough. CC hit ~11."
+      "notes": "Ambit Careers - Teamtailor JSON feed (ambit.teamtailor.com/jobs.json); detail_json_from_listing; company/location from _jobposting, closing_date validThrough. CC hit ~11. CI run 47656412922: 11 rows exported (HF 429 tolerated where shown). Enabled."
     },
     {
       "code": "aowallmansgroup_careers",
@@ -32214,7 +32214,7 @@
       "timeout": 45,
       "max_env": "AOWALLMANSGROUP_CAREERS_MAX_JOBS_PER_RUN",
       "enabled": true,
-      "notes": "Aowallmansgroup Careers - Teamtailor JSON feed (aowallmansgroup.teamtailor.com/jobs.json); detail_json_from_listing; company/location from _jobposting, closing_date validThrough. CC hit ~11."
+      "notes": "Aowallmansgroup Careers - Teamtailor JSON feed (aowallmansgroup.teamtailor.com/jobs.json); detail_json_from_listing; company/location from _jobposting, closing_date validThrough. CC hit ~11. CI run 47656448676: 11 rows exported (HF 429 tolerated where shown). Enabled."
     },
     {
       "code": "bihr_careers",
@@ -32223,7 +32223,7 @@
       "timeout": 45,
       "max_env": "BIHR_CAREERS_MAX_JOBS_PER_RUN",
       "enabled": true,
-      "notes": "Bihr Careers - Teamtailor JSON feed (bihr.teamtailor.com/jobs.json); detail_json_from_listing; company/location from _jobposting, closing_date validThrough. CC hit ~11."
+      "notes": "Bihr Careers - Teamtailor JSON feed (bihr.teamtailor.com/jobs.json); detail_json_from_listing; company/location from _jobposting, closing_date validThrough. CC hit ~11. CI run 47656483396: 11 rows exported (HF 429 tolerated where shown). Enabled."
     },
     {
       "code": "coacgmbh_1728891424_careers",
@@ -32232,7 +32232,7 @@
       "timeout": 45,
       "max_env": "COACGMBH_1728891424_CAREERS_MAX_JOBS_PER_RUN",
       "enabled": true,
-      "notes": "Coacgmbh 1728891424 Careers - Teamtailor JSON feed (coacgmbh-1728891424.teamtailor.com/jobs.json); detail_json_from_listing; company/location from _jobposting, closing_date validThrough. CC hit ~11."
+      "notes": "Coacgmbh 1728891424 Careers - Teamtailor JSON feed (coacgmbh-1728891424.teamtailor.com/jobs.json); detail_json_from_listing; company/location from _jobposting, closing_date validThrough. CC hit ~11. CI run 47656830249: 11 rows exported (HF 429 tolerated where shown). Enabled."
     },
     {
       "code": "crystalintelligence_careers",
@@ -32241,7 +32241,7 @@
       "timeout": 45,
       "max_env": "CRYSTALINTELLIGENCE_CAREERS_MAX_JOBS_PER_RUN",
       "enabled": true,
-      "notes": "Crystalintelligence Careers - Teamtailor JSON feed (crystalintelligence.teamtailor.com/jobs.json); detail_json_from_listing; company/location from _jobposting, closing_date validThrough. CC hit ~11."
+      "notes": "Crystalintelligence Careers - Teamtailor JSON feed (crystalintelligence.teamtailor.com/jobs.json); detail_json_from_listing; company/location from _jobposting, closing_date validThrough. CC hit ~11. CI run 47656885441: 11 rows exported (HF 429 tolerated where shown). Enabled."
     },
     {
       "code": "doga_careers",
@@ -32250,7 +32250,7 @@
       "timeout": 45,
       "max_env": "DOGA_CAREERS_MAX_JOBS_PER_RUN",
       "enabled": true,
-      "notes": "Doga Careers - Teamtailor JSON feed (doga.teamtailor.com/jobs.json); detail_json_from_listing; company/location from _jobposting, closing_date validThrough. CC hit ~11."
+      "notes": "Doga Careers - Teamtailor JSON feed (doga.teamtailor.com/jobs.json); detail_json_from_listing; company/location from _jobposting, closing_date validThrough. CC hit ~11. CI run 47657157667: 11 rows exported (HF 429 tolerated where shown). Enabled."
     },
     {
       "code": "maisonoptions_careers",
@@ -32259,7 +32259,7 @@
       "timeout": 45,
       "max_env": "MAISONOPTIONS_CAREERS_MAX_JOBS_PER_RUN",
       "enabled": true,
-      "notes": "Maisonoptions Careers - Teamtailor JSON feed (maisonoptions.teamtailor.com/jobs.json); detail_json_from_listing; company/location from _jobposting, closing_date validThrough. CC hit ~11."
+      "notes": "Maisonoptions Careers - Teamtailor JSON feed (maisonoptions.teamtailor.com/jobs.json); detail_json_from_listing; company/location from _jobposting, closing_date validThrough. CC hit ~11. CI run 47657674939: 11 rows exported (HF 429 tolerated where shown). Enabled."
     },
     {
       "code": "saasglobal_careers",
@@ -32268,7 +32268,7 @@
       "timeout": 45,
       "max_env": "SAASGLOBAL_CAREERS_MAX_JOBS_PER_RUN",
       "enabled": true,
-      "notes": "Saasglobal Careers - Teamtailor JSON feed (saasglobal.teamtailor.com/jobs.json); detail_json_from_listing; company/location from _jobposting, closing_date validThrough. CC hit ~11."
+      "notes": "Saasglobal Careers - Teamtailor JSON feed (saasglobal.teamtailor.com/jobs.json); detail_json_from_listing; company/location from _jobposting, closing_date validThrough. CC hit ~11. CI run 47658879138: 11 rows exported (HF 429 tolerated where shown). Enabled."
     },
     {
       "code": "signaturitsolutionsslu_careers",
@@ -32277,7 +32277,7 @@
       "timeout": 45,
       "max_env": "SIGNATURITSOLUTIONSSLU_CAREERS_MAX_JOBS_PER_RUN",
       "enabled": true,
-      "notes": "Signaturitsolutionsslu Careers - Teamtailor JSON feed (signaturitsolutionsslu.teamtailor.com/jobs.json); detail_json_from_listing; company/location from _jobposting, closing_date validThrough. CC hit ~11."
+      "notes": "Signaturitsolutionsslu Careers - Teamtailor JSON feed (signaturitsolutionsslu.teamtailor.com/jobs.json); detail_json_from_listing; company/location from _jobposting, closing_date validThrough. CC hit ~11. CI run 47658917228: 11 rows exported (HF 429 tolerated where shown). Enabled."
     },
     {
       "code": "smartgrassnz_careers",
@@ -32286,7 +32286,7 @@
       "timeout": 45,
       "max_env": "SMARTGRASSNZ_CAREERS_MAX_JOBS_PER_RUN",
       "enabled": true,
-      "notes": "Smartgrassnz Careers - Teamtailor JSON feed (smartgrassnz.teamtailor.com/jobs.json); detail_json_from_listing; company/location from _jobposting, closing_date validThrough. CC hit ~11."
+      "notes": "Smartgrassnz Careers - Teamtailor JSON feed (smartgrassnz.teamtailor.com/jobs.json); detail_json_from_listing; company/location from _jobposting, closing_date validThrough. CC hit ~11. CI run 47658937482: 11 rows exported (HF 429 tolerated where shown). Enabled."
     },
     {
       "code": "sofigategroupoy_careers",
@@ -32295,7 +32295,7 @@
       "timeout": 45,
       "max_env": "SOFIGATEGROUPOY_CAREERS_MAX_JOBS_PER_RUN",
       "enabled": true,
-      "notes": "Sofigategroupoy Careers - Teamtailor JSON feed (sofigategroupoy.teamtailor.com/jobs.json); detail_json_from_listing; company/location from _jobposting, closing_date validThrough. CC hit ~11."
+      "notes": "Sofigategroupoy Careers - Teamtailor JSON feed (sofigategroupoy.teamtailor.com/jobs.json); detail_json_from_listing; company/location from _jobposting, closing_date validThrough. CC hit ~11. CI run 47658972502: 11 rows exported (HF 429 tolerated where shown). Enabled."
     },
     {
       "code": "amerikanskagymnasiet_careers",
@@ -32304,7 +32304,7 @@
       "timeout": 45,
       "max_env": "AMERIKANSKAGYMNASIET_CAREERS_MAX_JOBS_PER_RUN",
       "enabled": true,
-      "notes": "Amerikanskagymnasiet Careers - Teamtailor JSON feed (amerikanskagymnasiet.teamtailor.com/jobs.json); detail_json_from_listing; company/location from _jobposting, closing_date validThrough. CC hit ~10."
+      "notes": "Amerikanskagymnasiet Careers - Teamtailor JSON feed (amerikanskagymnasiet.teamtailor.com/jobs.json); detail_json_from_listing; company/location from _jobposting, closing_date validThrough. CC hit ~10. CI run 47656431597: 10 rows exported (HF 429 tolerated where shown). Enabled."
     },
     {
       "code": "celene_careers",
@@ -32313,7 +32313,7 @@
       "timeout": 45,
       "max_env": "CELENE_CAREERS_MAX_JOBS_PER_RUN",
       "enabled": true,
-      "notes": "Celene Careers - Teamtailor JSON feed (celene.teamtailor.com/jobs.json); detail_json_from_listing; company/location from _jobposting, closing_date validThrough. CC hit ~10."
+      "notes": "Celene Careers - Teamtailor JSON feed (celene.teamtailor.com/jobs.json); detail_json_from_listing; company/location from _jobposting, closing_date validThrough. CC hit ~10. CI run 47656810333: 10 rows exported (HF 429 tolerated where shown). Enabled."
     },
     {
       "code": "combine_careers",
@@ -32322,7 +32322,7 @@
       "timeout": 45,
       "max_env": "COMBINE_CAREERS_MAX_JOBS_PER_RUN",
       "enabled": true,
-      "notes": "Combine Careers - Teamtailor JSON feed (combine.teamtailor.com/jobs.json); detail_json_from_listing; company/location from _jobposting, closing_date validThrough. CC hit ~10."
+      "notes": "Combine Careers - Teamtailor JSON feed (combine.teamtailor.com/jobs.json); detail_json_from_listing; company/location from _jobposting, closing_date validThrough. CC hit ~10. CI run 47656868110: 10 rows exported (HF 429 tolerated where shown). Enabled."
     },
     {
       "code": "friluftsland_careers",
@@ -32331,7 +32331,7 @@
       "timeout": 45,
       "max_env": "FRILUFTSLAND_CAREERS_MAX_JOBS_PER_RUN",
       "enabled": true,
-      "notes": "Friluftsland Careers - Teamtailor JSON feed (friluftsland.teamtailor.com/jobs.json); detail_json_from_listing; company/location from _jobposting, closing_date validThrough. CC hit ~10."
+      "notes": "Friluftsland Careers - Teamtailor JSON feed (friluftsland.teamtailor.com/jobs.json); detail_json_from_listing; company/location from _jobposting, closing_date validThrough. CC hit ~10. CI run 47657244316: 10 rows exported (HF 429 tolerated where shown). Enabled."
     },
     {
       "code": "grandhotelsaltsjobaden_careers",
@@ -32340,7 +32340,7 @@
       "timeout": 45,
       "max_env": "GRANDHOTELSALTSJOBADEN_CAREERS_MAX_JOBS_PER_RUN",
       "enabled": true,
-      "notes": "Grandhotelsaltsjobaden Careers - Teamtailor JSON feed (grandhotelsaltsjobaden.teamtailor.com/jobs.json); detail_json_from_listing; company/location from _jobposting, closing_date validThrough. CC hit ~10."
+      "notes": "Grandhotelsaltsjobaden Careers - Teamtailor JSON feed (grandhotelsaltsjobaden.teamtailor.com/jobs.json); detail_json_from_listing; company/location from _jobposting, closing_date validThrough. CC hit ~10. CI run 47657280801: 10 rows exported (HF 429 tolerated where shown). Enabled."
     },
     {
       "code": "hometree_1690194722_careers",
@@ -32349,7 +32349,7 @@
       "timeout": 45,
       "max_env": "HOMETREE_1690194722_CAREERS_MAX_JOBS_PER_RUN",
       "enabled": true,
-      "notes": "Hometree 1690194722 Careers - Teamtailor JSON feed (hometree-1690194722.teamtailor.com/jobs.json); detail_json_from_listing; company/location from _jobposting, closing_date validThrough. CC hit ~10."
+      "notes": "Hometree 1690194722 Careers - Teamtailor JSON feed (hometree-1690194722.teamtailor.com/jobs.json); detail_json_from_listing; company/location from _jobposting, closing_date validThrough. CC hit ~10. CI run 47657573998: 10 rows exported (HF 429 tolerated where shown). Enabled."
     },
     {
       "code": "itminds2_careers",
@@ -32358,7 +32358,7 @@
       "timeout": 45,
       "max_env": "ITMINDS2_CAREERS_MAX_JOBS_PER_RUN",
       "enabled": true,
-      "notes": "Itminds2 Careers - Teamtailor JSON feed (itminds2.teamtailor.com/jobs.json); detail_json_from_listing; company/location from _jobposting, closing_date validThrough. CC hit ~10."
+      "notes": "Itminds2 Careers - Teamtailor JSON feed (itminds2.teamtailor.com/jobs.json); detail_json_from_listing; company/location from _jobposting, closing_date validThrough. CC hit ~10. CI run 47657607017: 10 rows exported (HF 429 tolerated where shown). Enabled."
     },
     {
       "code": "mirrastone_careers",
@@ -32367,7 +32367,7 @@
       "timeout": 45,
       "max_env": "MIRRASTONE_CAREERS_MAX_JOBS_PER_RUN",
       "enabled": true,
-      "notes": "Mirrastone Careers - Teamtailor JSON feed (mirrastone.teamtailor.com/jobs.json); detail_json_from_listing; company/location from _jobposting, closing_date validThrough. CC hit ~10."
+      "notes": "Mirrastone Careers - Teamtailor JSON feed (mirrastone.teamtailor.com/jobs.json); detail_json_from_listing; company/location from _jobposting, closing_date validThrough. CC hit ~10. CI run 47657974071: 10 rows exported (HF 429 tolerated where shown). Enabled."
     },
     {
       "code": "nyeogklokehoder_careers",
@@ -32376,7 +32376,7 @@
       "timeout": 45,
       "max_env": "NYEOGKLOKEHODER_CAREERS_MAX_JOBS_PER_RUN",
       "enabled": true,
-      "notes": "Nyeogklokehoder Careers - Teamtailor JSON feed (nyeogklokehoder.teamtailor.com/jobs.json); detail_json_from_listing; company/location from _jobposting, closing_date validThrough. CC hit ~10."
+      "notes": "Nyeogklokehoder Careers - Teamtailor JSON feed (nyeogklokehoder.teamtailor.com/jobs.json); detail_json_from_listing; company/location from _jobposting, closing_date validThrough. CC hit ~10. CI run 47658419684: 10 rows exported (HF 429 tolerated where shown). Enabled."
     },
     {
       "code": "omexomno_careers",
@@ -32385,7 +32385,7 @@
       "timeout": 45,
       "max_env": "OMEXOMNO_CAREERS_MAX_JOBS_PER_RUN",
       "enabled": true,
-      "notes": "Omexomno Careers - Teamtailor JSON feed (omexomno.teamtailor.com/jobs.json); detail_json_from_listing; company/location from _jobposting, closing_date validThrough. CC hit ~10."
+      "notes": "Omexomno Careers - Teamtailor JSON feed (omexomno.teamtailor.com/jobs.json); detail_json_from_listing; company/location from _jobposting, closing_date validThrough. CC hit ~10. CI run 47658457778: 10 rows exported (HF 429 tolerated where shown). Enabled."
     },
     {
       "code": "solsteingruppen_careers",
@@ -32394,7 +32394,7 @@
       "timeout": 45,
       "max_env": "SOLSTEINGRUPPEN_CAREERS_MAX_JOBS_PER_RUN",
       "enabled": true,
-      "notes": "Solsteingruppen Careers - Teamtailor JSON feed (solsteingruppen.teamtailor.com/jobs.json); detail_json_from_listing; company/location from _jobposting, closing_date validThrough. CC hit ~10."
+      "notes": "Solsteingruppen Careers - Teamtailor JSON feed (solsteingruppen.teamtailor.com/jobs.json); detail_json_from_listing; company/location from _jobposting, closing_date validThrough. CC hit ~10. CI run 47658990403: 10 rows exported (HF 429 tolerated where shown). Enabled."
     },
     {
       "code": "themissiongroup_careers",
@@ -32403,7 +32403,7 @@
       "timeout": 45,
       "max_env": "THEMISSIONGROUP_CAREERS_MAX_JOBS_PER_RUN",
       "enabled": true,
-      "notes": "Themissiongroup Careers - Teamtailor JSON feed (themissiongroup.teamtailor.com/jobs.json); detail_json_from_listing; company/location from _jobposting, closing_date validThrough. CC hit ~10."
+      "notes": "Themissiongroup Careers - Teamtailor JSON feed (themissiongroup.teamtailor.com/jobs.json); detail_json_from_listing; company/location from _jobposting, closing_date validThrough. CC hit ~10. CI run 47659353111: 10 rows exported (HF 429 tolerated where shown). Enabled."
     },
     {
       "code": "wsppoland_careers",
@@ -32412,7 +32412,7 @@
       "timeout": 45,
       "max_env": "WSPPOLAND_CAREERS_MAX_JOBS_PER_RUN",
       "enabled": true,
-      "notes": "Wsppoland Careers - Teamtailor JSON feed (wsppoland.teamtailor.com/jobs.json); detail_json_from_listing; company/location from _jobposting, closing_date validThrough. CC hit ~10."
+      "notes": "Wsppoland Careers - Teamtailor JSON feed (wsppoland.teamtailor.com/jobs.json); detail_json_from_listing; company/location from _jobposting, closing_date validThrough. CC hit ~10. CI run 47662748372: 10 rows exported (HF 429 tolerated where shown). Enabled."
     }
   ]
 }
