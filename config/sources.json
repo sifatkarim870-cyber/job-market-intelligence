@@ -26167,6 +26167,546 @@
       "max_env": "TRIGO_CAREERS_MAX_JOBS_PER_RUN",
       "enabled": true,
       "notes": "TRIGO Careers - SmartRecruiters v1 postings API (company=Trigo); listing content + detail postingUrl. CC hit ~131. CI run 47605466380: 60 rows exported (HF 429 tolerated where shown). Enabled."
+    },
+    {
+      "code": "ikanoretail_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 45,
+      "max_env": "IKANORETAIL_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "Ikano-Retail Careers - SmartRecruiters v1 postings API (company=IkanoRetail); listing content + detail postingUrl. CC hit ~130."
+    },
+    {
+      "code": "deloitteat_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 45,
+      "max_env": "DELOITTEAT_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "Deloitte Careers - SmartRecruiters v1 postings API (company=DeloitteAT); listing content + detail postingUrl. CC hit ~129."
+    },
+    {
+      "code": "jacklinksproteinsnacks_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 45,
+      "max_env": "JACKLINKSPROTEINSNACKS_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "Jack Link's Protein Snacks Careers - SmartRecruiters v1 postings API (company=JackLinksProteinSnacks); listing content + detail postingUrl. CC hit ~126."
+    },
+    {
+      "code": "mcwaneinc_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 45,
+      "max_env": "MCWANEINC_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "McWane, Inc. Careers - SmartRecruiters v1 postings API (company=McWaneInc); listing content + detail postingUrl. CC hit ~126."
+    },
+    {
+      "code": "ergomed_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 45,
+      "max_env": "ERGOMED_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "Ergomed Careers - SmartRecruiters v1 postings API (company=Ergomed); listing content + detail postingUrl. CC hit ~124."
+    },
+    {
+      "code": "keenfinity_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 45,
+      "max_env": "KEENFINITY_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "Keenfinity Careers - SmartRecruiters v1 postings API (company=Keenfinity); listing content + detail postingUrl. CC hit ~122."
+    },
+    {
+      "code": "asburycommunities_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 45,
+      "max_env": "ASBURYCOMMUNITIES_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "Asbury Communities Careers - SmartRecruiters v1 postings API (company=AsburyCommunities); listing content + detail postingUrl. CC hit ~121."
+    },
+    {
+      "code": "groupehelios_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 45,
+      "max_env": "GROUPEHELIOS_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "Groupe Helios Careers - SmartRecruiters v1 postings API (company=GroupeHelios); listing content + detail postingUrl. CC hit ~121."
+    },
+    {
+      "code": "motelone_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 45,
+      "max_env": "MOTELONE_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "Motel One Careers - SmartRecruiters v1 postings API (company=MotelOne); listing content + detail postingUrl. CC hit ~121."
+    },
+    {
+      "code": "lapeyre_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 45,
+      "max_env": "LAPEYRE_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "LAPEYRE Careers - SmartRecruiters v1 postings API (company=LAPEYRE); listing content + detail postingUrl. CC hit ~120."
+    },
+    {
+      "code": "uncommonschools_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 45,
+      "max_env": "UNCOMMONSCHOOLS_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "Uncommon Schools Careers - SmartRecruiters v1 postings API (company=UncommonSchools); listing content + detail postingUrl. CC hit ~120."
+    },
+    {
+      "code": "boskalis_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 45,
+      "max_env": "BOSKALIS_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "Boskalis Careers - SmartRecruiters v1 postings API (company=Boskalis); listing content + detail postingUrl. CC hit ~119."
+    },
+    {
+      "code": "citech_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 45,
+      "max_env": "CITECH_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "CITECH Careers - SmartRecruiters v1 postings API (company=CITECH); listing content + detail postingUrl. CC hit ~118."
+    },
+    {
+      "code": "aditistaffing1_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 45,
+      "max_env": "ADITISTAFFING1_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "AditiStaffing Careers - SmartRecruiters v1 postings API (company=aditistaffing1); listing content + detail postingUrl. CC hit ~114."
+    },
+    {
+      "code": "captechconsulting_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 45,
+      "max_env": "CAPTECHCONSULTING_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "CapTech Consulting Careers - SmartRecruiters v1 postings API (company=CapTechConsulting); listing content + detail postingUrl. CC hit ~113."
+    },
+    {
+      "code": "mufginvestorservices_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 45,
+      "max_env": "MUFGINVESTORSERVICES_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "MUFG Investor Services Careers - SmartRecruiters v1 postings API (company=MUFGInvestorServices); listing content + detail postingUrl. CC hit ~113."
+    },
+    {
+      "code": "colliers1_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 45,
+      "max_env": "COLLIERS1_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "Colliers Careers - SmartRecruiters v1 postings API (company=Colliers1); listing content + detail postingUrl. CC hit ~112."
+    },
+    {
+      "code": "freshworks_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 45,
+      "max_env": "FRESHWORKS_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "Freshworks Careers - SmartRecruiters v1 postings API (company=Freshworks); listing content + detail postingUrl. CC hit ~111."
+    },
+    {
+      "code": "yellltd_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 45,
+      "max_env": "YELLLTD_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "Yell Ltd Careers - SmartRecruiters v1 postings API (company=YellLtd); listing content + detail postingUrl. CC hit ~111."
+    },
+    {
+      "code": "stepstonegroup_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 45,
+      "max_env": "STEPSTONEGROUP_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "StepStone Group Careers - SmartRecruiters v1 postings API (company=StepStoneGroup); listing content + detail postingUrl. CC hit ~109."
+    },
+    {
+      "code": "thenielsencompany_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 45,
+      "max_env": "THENIELSENCOMPANY_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "The Nielsen Company Careers - SmartRecruiters v1 postings API (company=TheNielsenCompany); listing content + detail postingUrl. CC hit ~109."
+    },
+    {
+      "code": "sportradar_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 45,
+      "max_env": "SPORTRADAR_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "Sportradar Careers - SmartRecruiters v1 postings API (company=Sportradar); listing content + detail postingUrl. CC hit ~107."
+    },
+    {
+      "code": "aspenskiingcompany_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 45,
+      "max_env": "ASPENSKIINGCOMPANY_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "Aspen Skiing Company Careers - SmartRecruiters v1 postings API (company=AspenSkiingCompany); listing content + detail postingUrl. CC hit ~106."
+    },
+    {
+      "code": "nazarbayevuniversity1_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 45,
+      "max_env": "NAZARBAYEVUNIVERSITY1_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "Nazarbayev University Careers - SmartRecruiters v1 postings API (company=NazarbayevUniversity1); listing content + detail postingUrl. CC hit ~106."
+    },
+    {
+      "code": "swissmedicalnetwork1_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 45,
+      "max_env": "SWISSMEDICALNETWORK1_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "Swiss Medical Network Careers - SmartRecruiters v1 postings API (company=SwissMedicalNetwork1); listing content + detail postingUrl. CC hit ~106."
+    },
+    {
+      "code": "epiktet_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 45,
+      "max_env": "EPIKTET_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "Kinougarde-Complétude Careers - SmartRecruiters v1 postings API (company=epiktet); listing content + detail postingUrl. CC hit ~106."
+    },
+    {
+      "code": "alpadialanguageschoolssa_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 45,
+      "max_env": "ALPADIALANGUAGESCHOOLSSA_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "ALPADIA Language Schools SA Careers - SmartRecruiters v1 postings API (company=AlpadiaLanguageSchoolsSA); listing content + detail postingUrl. CC hit ~105."
+    },
+    {
+      "code": "enertrag_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 45,
+      "max_env": "ENERTRAG_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "ENERTRAG SE Careers - SmartRecruiters v1 postings API (company=ENERTRAG); listing content + detail postingUrl. CC hit ~104."
+    },
+    {
+      "code": "syntegon_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 45,
+      "max_env": "SYNTEGON_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "SYNTEGON Careers - SmartRecruiters v1 postings API (company=SYNTEGON); listing content + detail postingUrl. CC hit ~103."
+    },
+    {
+      "code": "klick1_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 45,
+      "max_env": "KLICK1_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "Klick Careers - SmartRecruiters v1 postings API (company=Klick1); listing content + detail postingUrl. CC hit ~101."
+    },
+    {
+      "code": "playtech_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 45,
+      "max_env": "PLAYTECH_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "Playtech Careers - SmartRecruiters v1 postings API (company=Playtech); listing content + detail postingUrl. CC hit ~101."
+    },
+    {
+      "code": "boulanger_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 45,
+      "max_env": "BOULANGER_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "BOULANGER Careers - SmartRecruiters v1 postings API (company=Boulanger); listing content + detail postingUrl. CC hit ~100."
+    },
+    {
+      "code": "t_systemsiberia_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 45,
+      "max_env": "T_SYSTEMSIBERIA_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "T-Systems Iberia Careers - SmartRecruiters v1 postings API (company=T-SystemsIberia); listing content + detail postingUrl. CC hit ~100."
+    },
+    {
+      "code": "xppower2_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 45,
+      "max_env": "XPPOWER2_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "XP Power Careers - SmartRecruiters v1 postings API (company=XPPower2); listing content + detail postingUrl. CC hit ~100."
+    },
+    {
+      "code": "colliersinternationalemea_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 45,
+      "max_env": "COLLIERSINTERNATIONALEMEA_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "Colliers International EMEA Careers - SmartRecruiters v1 postings API (company=ColliersInternationalEMEA); listing content + detail postingUrl. CC hit ~99."
+    },
+    {
+      "code": "wix2_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 45,
+      "max_env": "WIX2_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "Wix Careers - SmartRecruiters v1 postings API (company=Wix2); listing content + detail postingUrl. CC hit ~98."
+    },
+    {
+      "code": "allegisglobalsolutions_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 45,
+      "max_env": "ALLEGISGLOBALSOLUTIONS_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "Allegis Global Solutions Careers - SmartRecruiters v1 postings API (company=AllegisGlobalSolutions); listing content + detail postingUrl. CC hit ~95."
+    },
+    {
+      "code": "necsws_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 45,
+      "max_env": "NECSWS_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "NECSWS Careers - SmartRecruiters v1 postings API (company=NECSWS); listing content + detail postingUrl. CC hit ~95."
+    },
+    {
+      "code": "interikeagroup_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 45,
+      "max_env": "INTERIKEAGROUP_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "Inter IKEA Group Careers - SmartRecruiters v1 postings API (company=InterIKEAGroup); listing content + detail postingUrl. CC hit ~94."
+    },
+    {
+      "code": "constancehospitalitymanagement_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 45,
+      "max_env": "CONSTANCEHOSPITALITYMANAGEMENT_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "Constance Hospitality Management Careers - SmartRecruiters v1 postings API (company=ConstanceHospitalityManagement); listing content + detail postingUrl. CC hit ~93."
+    },
+    {
+      "code": "ayming_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 45,
+      "max_env": "AYMING_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "Ayming Careers - SmartRecruiters v1 postings API (company=Ayming); listing content + detail postingUrl. CC hit ~92."
+    },
+    {
+      "code": "standardbankgroup_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 45,
+      "max_env": "STANDARDBANKGROUP_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "Standard Bank Group Careers - SmartRecruiters v1 postings API (company=StandardBankGroup); listing content + detail postingUrl. CC hit ~92."
+    },
+    {
+      "code": "tessenderlogroup_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 45,
+      "max_env": "TESSENDERLOGROUP_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "Tessenderlo Group Careers - SmartRecruiters v1 postings API (company=TessenderloGroup); listing content + detail postingUrl. CC hit ~92."
+    },
+    {
+      "code": "deloittenz_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 45,
+      "max_env": "DELOITTENZ_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "Deloitte NZ Careers - SmartRecruiters v1 postings API (company=DeloitteNZ); listing content + detail postingUrl. CC hit ~91."
+    },
+    {
+      "code": "deloittenordic_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 45,
+      "max_env": "DELOITTENORDIC_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "Deloitte Careers - SmartRecruiters v1 postings API (company=DeloitteNordic); listing content + detail postingUrl. CC hit ~91."
+    },
+    {
+      "code": "lgcgroup_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 45,
+      "max_env": "LGCGROUP_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "LGC Group Careers - SmartRecruiters v1 postings API (company=LGCGroup); listing content + detail postingUrl. CC hit ~91."
+    },
+    {
+      "code": "ncc_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 45,
+      "max_env": "NCC_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "NCC Careers - SmartRecruiters v1 postings API (company=NCC); listing content + detail postingUrl. CC hit ~91."
+    },
+    {
+      "code": "fusionconsulting_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 45,
+      "max_env": "FUSIONCONSULTING_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "Fusion Consulting Careers - SmartRecruiters v1 postings API (company=FusionConsulting); listing content + detail postingUrl. CC hit ~88."
+    },
+    {
+      "code": "cglrs1_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 45,
+      "max_env": "CGLRS1_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "CGLRS Careers - SmartRecruiters v1 postings API (company=CGLRS1); listing content + detail postingUrl. CC hit ~87."
+    },
+    {
+      "code": "mirantis_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 45,
+      "max_env": "MIRANTIS_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "Mirantis Careers - SmartRecruiters v1 postings API (company=Mirantis); listing content + detail postingUrl. CC hit ~87."
+    },
+    {
+      "code": "sobi_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 45,
+      "max_env": "SOBI_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "Sobi Careers - SmartRecruiters v1 postings API (company=Sobi); listing content + detail postingUrl. CC hit ~87."
+    },
+    {
+      "code": "coffmanengineersinc_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 45,
+      "max_env": "COFFMANENGINEERSINC_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "Coffman Engineers, Inc. Careers - SmartRecruiters v1 postings API (company=CoffmanEngineersInc); listing content + detail postingUrl. CC hit ~86."
+    },
+    {
+      "code": "m3usa_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 45,
+      "max_env": "M3USA_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "M3USA Careers - SmartRecruiters v1 postings API (company=M3USA); listing content + detail postingUrl. CC hit ~85."
+    },
+    {
+      "code": "statkraft1_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 45,
+      "max_env": "STATKRAFT1_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "Statkraft Careers - SmartRecruiters v1 postings API (company=Statkraft1); listing content + detail postingUrl. CC hit ~85."
+    },
+    {
+      "code": "atexis_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 45,
+      "max_env": "ATEXIS_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "ATEXIS Careers - SmartRecruiters v1 postings API (company=atexis); listing content + detail postingUrl. CC hit ~85."
+    },
+    {
+      "code": "ignitisgroup_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 45,
+      "max_env": "IGNITISGROUP_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "Ignitis group Careers - SmartRecruiters v1 postings API (company=Ignitisgroup); listing content + detail postingUrl. CC hit ~84."
+    },
+    {
+      "code": "oliverbonacini_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 45,
+      "max_env": "OLIVERBONACINI_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "Oliver & Bonacini Careers - SmartRecruiters v1 postings API (company=OliverBonacini); listing content + detail postingUrl. CC hit ~84."
+    },
+    {
+      "code": "wjcompany_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 45,
+      "max_env": "WJCOMPANY_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "Woongjin, Inc Careers - SmartRecruiters v1 postings API (company=WJCompany); listing content + detail postingUrl. CC hit ~84."
+    },
+    {
+      "code": "deutschetelekomitsolutionsslovakia_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 45,
+      "max_env": "DEUTSCHETELEKOMITSOLUTIONSSLOVAKIA_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "Deutsche Telekom IT Solutions Slovakia Careers - SmartRecruiters v1 postings API (company=DeutscheTelekomITSolutionsSlovakia); listing content + detail postingUrl. CC hit ~83."
+    },
+    {
+      "code": "videotron_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 45,
+      "max_env": "VIDEOTRON_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "Videotron Careers - SmartRecruiters v1 postings API (company=Videotron); listing content + detail postingUrl. CC hit ~82."
     }
   ]
 }
