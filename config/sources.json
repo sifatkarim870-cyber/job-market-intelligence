@@ -33465,7 +33465,7 @@
       "timeout": 30,
       "max_env": "GLIDE_CAREERS_MAX_JOBS_PER_RUN",
       "enabled": true,
-      "notes": "Glide Careers - Ashby posting-api/job-board/glide (detail_json_from_listing); CC hit ~10 postings."
+      "notes": "Glide Careers - Ashby posting-api/job-board/glide (detail_json_from_listing); CC hit ~10 postings. CI run 47681864449: 10 rows exported (HF 429 tolerated where shown). Enabled."
     },
     {
       "code": "gearset_careers",
@@ -33474,7 +33474,7 @@
       "timeout": 30,
       "max_env": "GEARSET_CAREERS_MAX_JOBS_PER_RUN",
       "enabled": true,
-      "notes": "Gearset Careers - Ashby posting-api/job-board/gearset (detail_json_from_listing); CC hit ~10 postings."
+      "notes": "Gearset Careers - Ashby posting-api/job-board/gearset (detail_json_from_listing); CC hit ~10 postings. CI run 47681847211: 10 rows exported (HF 429 tolerated where shown). Enabled."
     },
     {
       "code": "fsh_careers",
@@ -33483,7 +33483,7 @@
       "timeout": 30,
       "max_env": "FSH_CAREERS_MAX_JOBS_PER_RUN",
       "enabled": true,
-      "notes": "Fsh Careers - Ashby posting-api/job-board/fsh (detail_json_from_listing); CC hit ~10 postings."
+      "notes": "Fsh Careers - Ashby posting-api/job-board/fsh (detail_json_from_listing); CC hit ~10 postings. CI run 47681829374: 10 rows exported (HF 429 tolerated where shown). Enabled."
     },
     {
       "code": "akasa_careers",
@@ -33492,7 +33492,7 @@
       "timeout": 30,
       "max_env": "AKASA_CAREERS_MAX_JOBS_PER_RUN",
       "enabled": true,
-      "notes": "Akasa Careers - Ashby posting-api/job-board/akasa (detail_json_from_listing); CC hit ~10 postings."
+      "notes": "Akasa Careers - Ashby posting-api/job-board/akasa (detail_json_from_listing); CC hit ~10 postings. CI run 47681810661: 10 rows exported (HF 429 tolerated where shown). Enabled."
     },
     {
       "code": "achira_careers",
@@ -33501,7 +33501,7 @@
       "timeout": 30,
       "max_env": "ACHIRA_CAREERS_MAX_JOBS_PER_RUN",
       "enabled": true,
-      "notes": "Achira Careers - Ashby posting-api/job-board/achira (detail_json_from_listing); CC hit ~10 postings."
+      "notes": "Achira Careers - Ashby posting-api/job-board/achira (detail_json_from_listing); CC hit ~10 postings. CI run 47681791773: 10 rows exported (HF 429 tolerated where shown). Enabled."
     },
     {
       "code": "american_logistics_authority_careers",
