@@ -30658,6 +30658,114 @@
       "max_env": "AAWDC_CAREERS_MAX_JOBS_PER_RUN",
       "enabled": true,
       "notes": "Aawdc Careers - Pinpoint keyless feed (aawdc.pinpointhq.com/postings.json); detail_json_from_listing; closing_date from deadline_at. CC hit ~13. CI run 47638719991: 13 rows exported (HF 429 tolerated where shown). Enabled."
+    },
+    {
+      "code": "bedellcristin_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 45,
+      "max_env": "BEDELLCRISTIN_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "Bedellcristin Careers - Pinpoint keyless feed (bedellcristin.pinpointhq.com/postings.json); detail_json_from_listing; closing_date from deadline_at. CC hit ~13."
+    },
+    {
+      "code": "careersforyou_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 45,
+      "max_env": "CAREERSFORYOU_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "Careersforyou Careers - Pinpoint keyless feed (careersforyou.pinpointhq.com/postings.json); detail_json_from_listing; closing_date from deadline_at. CC hit ~13."
+    },
+    {
+      "code": "lingoda_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 45,
+      "max_env": "LINGODA_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "Lingoda Careers - Pinpoint keyless feed (lingoda.pinpointhq.com/postings.json); detail_json_from_listing; closing_date from deadline_at. CC hit ~13."
+    },
+    {
+      "code": "nasstar_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 45,
+      "max_env": "NASSTAR_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "Nasstar Careers - Pinpoint keyless feed (nasstar.pinpointhq.com/postings.json); detail_json_from_listing; closing_date from deadline_at. CC hit ~13."
+    },
+    {
+      "code": "newfireglobal_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 45,
+      "max_env": "NEWFIREGLOBAL_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "Newfireglobal Careers - Pinpoint keyless feed (newfireglobal.pinpointhq.com/postings.json); detail_json_from_listing; closing_date from deadline_at. CC hit ~12."
+    },
+    {
+      "code": "emergn_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 45,
+      "max_env": "EMERGN_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "Emergn Careers - Pinpoint keyless feed (emergn.pinpointhq.com/postings.json); detail_json_from_listing; closing_date from deadline_at. CC hit ~11."
+    },
+    {
+      "code": "thompsonslaw_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 45,
+      "max_env": "THOMPSONSLAW_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "Thompsonslaw Careers - Pinpoint keyless feed (thompsonslaw.pinpointhq.com/postings.json); detail_json_from_listing; closing_date from deadline_at. CC hit ~11."
+    },
+    {
+      "code": "astonmartinf1_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 45,
+      "max_env": "ASTONMARTINF1_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "Astonmartinf1 Careers - Pinpoint keyless feed (astonmartinf1.pinpointhq.com/postings.json); detail_json_from_listing; closing_date from deadline_at. CC hit ~10."
+    },
+    {
+      "code": "gembaadvantage_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 45,
+      "max_env": "GEMBAADVANTAGE_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "Gembaadvantage Careers - Pinpoint keyless feed (gembaadvantage.pinpointhq.com/postings.json); detail_json_from_listing; closing_date from deadline_at. CC hit ~10."
+    },
+    {
+      "code": "lvcaregroup_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 45,
+      "max_env": "LVCAREGROUP_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "Lvcaregroup Careers - Pinpoint keyless feed (lvcaregroup.pinpointhq.com/postings.json); detail_json_from_listing; closing_date from deadline_at. CC hit ~10."
+    },
+    {
+      "code": "peverelcourtcare_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 45,
+      "max_env": "PEVERELCOURTCARE_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "Peverelcourtcare Careers - Pinpoint keyless feed (peverelcourtcare.pinpointhq.com/postings.json); detail_json_from_listing; closing_date from deadline_at. CC hit ~10."
+    },
+    {
+      "code": "wearemapp_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 45,
+      "max_env": "WEAREMAPP_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "Wearemapp Careers - Pinpoint keyless feed (wearemapp.pinpointhq.com/postings.json); detail_json_from_listing; closing_date from deadline_at. CC hit ~10."
     }
   ]
 }
