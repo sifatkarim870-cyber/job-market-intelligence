@@ -61,8 +61,8 @@ class TestNoHardcodedPaths:
     def test_source_has_no_bare_default_dsn_assignment(self):
         """LOCAL_DSN must be env-first, not a constant with an env fallback."""
         text = SCRIPT.read_text(encoding="utf-8")
-        line = next(ln for ln in text.splitlines() if ln.startswith("LOCAL_DSN"))
-        assert "os.environ.get" in line
+        assert "os.environ.get(\"LOCAL_DATABASE_URL\")" in text
+        assert "os.environ.get(\"DATABASE_URL\")" in text
 
     def test_import_never_raises_over_a_missing_token(self, monkeypatch):
         """The regression this file exists for.
@@ -140,58 +140,10 @@ class TestRepoAndDsn:
         module = _load(monkeypatch, LOCAL_DATABASE_URL="postgresql+psycopg://x/y@host/db")
         assert module.LOCAL_DSN == "postgresql+psycopg://x/y@host/db"
 
-    def test_neon_dsn_from_environment(self, monkeypatch):
+    def test_local_dsn_falls_back_to_database_url(self, monkeypatch):
         module = _load(
             monkeypatch,
-            NEON_DATABASE_URL="postgresql://u:p@neon.example/db",
-            LOCAL_DATABASE_URL="postgresql+psycopg://u:changeme@localhost/db",
+            LOCAL_DATABASE_URL=None,
+            DATABASE_URL="postgresql+psycopg://u:p@localhost/db",
         )
-        assert module.neon_dsn() == "postgresql+psycopg://u:p@neon.example/db"
-
-    def test_neon_dsn_equal_to_local_is_not_configured(self, monkeypatch):
-        """The local .env points DATABASE_URL at localhost; that is not Neon."""
-        local = "postgresql+psycopg://u:changeme@localhost/db"
-        module = _load(monkeypatch, NEON_DATABASE_URL=local, LOCAL_DATABASE_URL=local)
-        assert module.neon_dsn() is None
-
-    def test_neon_dsn_accepts_legacy_schemes(self, monkeypatch):
-        for scheme in ("postgresql", "postgres"):
-            module = _load(
-                monkeypatch,
-                NEON_DATABASE_URL=f"{scheme}://u:p@neon.example/db",
-                LOCAL_DATABASE_URL="postgresql+psycopg://u:changeme@localhost/db",
-            )
-            assert module.neon_dsn() == "postgresql+psycopg://u:p@neon.example/db"
-
-    def test_neon_dsn_absent_is_none(self, monkeypatch):
-        module = _load(monkeypatch, NEON_DATABASE_URL=None, LOCAL_DATABASE_URL=None)
-        # Falls back to reading the repo's own .env, which may or may not
-        # exist; either way it must not raise.
-        assert module.neon_dsn() is None or module.neon_dsn().startswith("postgresql+psycopg://")
-
-
-def test_env_file_parser_handles_quotes_and_comments(module, tmp_path):
-    """_env_file_values must tolerate the shapes .env files actually contain."""
-    env = tmp_path / ".env"
-    env.write_text(
-        "A=plain\nB=\"quoted\"\nC='single'\n# a comment line\n\nBAD LINE\nD=postgres://u:p@h/db\n",
-        encoding="utf-8",
-    )
-
-    parsed = module._env_file_values(env)
-    assert parsed == {
-        "A": "plain",
-        "B": "quoted",
-        "C": "single",
-        "D": "postgres://u:p@h/db",
-    }
-
-
-def test_env_file_parser_missing_file_is_empty(module, tmp_path):
-    assert module._env_file_values(tmp_path / "nope.env") == {}
-
-
-def test_env_file_parser_later_key_wins(module, tmp_path):
-    env = tmp_path / ".env"
-    env.write_text("A=first\nA=second\n", encoding="utf-8")
-    assert module._env_file_values(env) == {"A": "second"}
+        assert module.LOCAL_DSN == "postgresql+psycopg://u:p@localhost/db"

@@ -59,7 +59,7 @@ CREATE TEMP TABLE overlay_stage (
 """
 
 #: Matched on the natural key (source_code, source_job_id), NEVER job_id --
-#: each database has its own sequence, so Neon job 1 and local job 1 are
+#: each database has its own sequence, so CI job 1 and local job 1 are
 #: different postings, and joining on job_id would silently overwrite one with
 #: the other's text. NULLs in the overlay are skipped so a row whose title was
 #: already English does not blank its description.
@@ -71,6 +71,7 @@ UPDATE core.jobs j
  WHERE j.source_id = r.source_id
    AND j.source_job_id::text = s.source_job_id
    AND s.title_en IS NOT NULL
+   AND j.job_title_en IS DISTINCT FROM s.title_en
 """
 
 DESC_UPDATE = """
@@ -82,6 +83,7 @@ UPDATE core.job_descriptions d
                   AND j.source_job_id::text = s.source_job_id
  WHERE d.job_id = j.job_id
    AND s.description_en IS NOT NULL
+   AND d.description_en IS DISTINCT FROM s.description_en
 """
 
 LANG_UPDATE = """
@@ -92,6 +94,7 @@ UPDATE core.jobs j
  WHERE j.source_id = r.source_id
    AND j.source_job_id::text = s.source_job_id
    AND s.language_code IS NOT NULL AND s.language_code <> ''
+   AND j.language_code IS DISTINCT FROM s.language_code
 """
 
 
@@ -154,11 +157,13 @@ def main(argv: list[str] | None = None) -> int:
         keys = {f"{r['source_code']}:{r['source_job_id']}" for r in rows}
         matched = keys & have
         logger.info(
-            "would update {:,} rows; {:,} keys not found locally", len(matched), len(keys - have)
+            "would match {:,} rows by key; {:,} keys not found locally",
+            len(matched),
+            len(keys - have),
         )
         return 0
 
-    applied = failed = 0
+    processed = applied = failed = 0
     with engine.connect() as conn:
         for start in range(0, len(rows), args.batch):
             chunk = rows[start : start + args.batch]
@@ -182,16 +187,25 @@ def main(argv: list[str] | None = None) -> int:
                                 r.get("language_code"),
                             )
                         )
+                changed = 0
                 for stmt in (TITLE_UPDATE, DESC_UPDATE, LANG_UPDATE):
-                    conn.execute(text(stmt))
+                    result = conn.execute(text(stmt))
+                    if result.rowcount and result.rowcount > 0:
+                        changed += result.rowcount
                 conn.commit()
-                applied += len(chunk)
+                processed += len(chunk)
+                applied += changed
             except Exception as exc:  # noqa: BLE001 - one bad chunk must not stop the merge
                 conn.rollback()
                 failed += len(chunk)
                 logger.warning("chunk at {} failed ({}); continuing", start, exc)
 
-    logger.info("applied {:,} overlay rows ({} failed chunks)", applied, failed)
+    logger.info(
+        "processed {:,} overlay rows; changed {:,} rows ({} failed chunks)",
+        processed,
+        applied,
+        failed,
+    )
     if failed and args.strict:
         return 1
     return 0

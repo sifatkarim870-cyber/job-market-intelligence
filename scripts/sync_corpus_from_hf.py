@@ -12,9 +12,9 @@ missed run (see ``scripts/register_backup_task.ps1``).
 
 What it pulls
 -------------
-1. ``dumps/local_full.dump`` / ``dumps/neon_full.dump`` -- full ``pg_dump -Fc``
-   archives of both databases, restorable with ``pg_restore``. These are the
-   *complete* copies; the Parquet shards are the queryable ones.
+1. ``dumps/local_full.dump`` -- a full ``pg_dump -Fc`` archive of the local
+   database, restorable with ``pg_restore``. This is the *complete* copy; the
+   Parquet shards are the queryable ones.
 2. The Parquet shards, via DuckDB's ``httpfs``: range-reads and column-selective,
    with a hard memory cap so a 20 GB laptop stays cool.
 3. A manifest with sizes and optional hashes, so "did today's backup land?" is

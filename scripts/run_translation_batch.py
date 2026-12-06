@@ -16,7 +16,7 @@ Scope notes:
     titles        detection + title translation only (the CI step in
                   classify_titles.yml runs this; ~1-2s per non-English
                   title on CPU).
-    descriptions  the description pass only (run locally against Neon --
+    descriptions  the description pass only (run locally against the database --
                   NLLB on CPU is far too slow for a 20-minute CI job at
                   description volume; one-time backfill plus new rows).
     both          detection+titles first, then descriptions (the default).

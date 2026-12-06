@@ -78,3 +78,27 @@ class TestCleanHtmlTextStripsTags:
     def test_nested_tags_are_all_removed(self) -> None:
         html_text = "<div><p>We need a <strong>Senior</strong> engineer.</p></div>"
         assert clean_html_text(html_text) == "We need a Senior engineer."
+
+    def test_boilerplate_nav_header_footer_forms_stripped(self) -> None:
+        raw_html = (
+            "<header><nav><a href='/home'>Home</a></nav></header>"
+            "<main><p>Real job description here.</p>"
+            "<form><button>Apply Now</button></form></main>"
+            "<aside class='cookie-consent'>Accept cookies</aside>"
+            "<footer>Copyright 2026</footer>"
+        )
+        assert clean_html_text(raw_html) == "Real job description here."
+
+    def test_cookie_banner_elements_stripped(self) -> None:
+        raw_html = (
+            "<div class='job-body'>"
+            "<div class='cookie-notice'>We use cookies to enhance your experience.</div>"
+            "<p>Responsibilities include developing clean code.</p>"
+            "<div id='cookie-banner'><button>Got it</button></div>"
+            "</div>"
+        )
+        assert clean_html_text(raw_html) == "Responsibilities include developing clean code."
+
+    def test_strip_boilerplate_false_preserves_content(self) -> None:
+        raw_html = "<header>Header content</header><p>Body content</p>"
+        assert clean_html_text(raw_html, strip_boilerplate=False) == "Header content Body content"

@@ -46,7 +46,7 @@ pyproject.toml and ``kaggle`` is deliberately not a project dependency. Run it
 with the CLI provided at runtime::
 
     KAGGLE_USERNAME=... KAGGLE_KEY=... \
-        uv run --with kaggle python scripts/kaggle_watchdog_local.py
+        uv run --with kaggle --with six python scripts/kaggle_watchdog_local.py
 
 Credentials come from ``KAGGLE_USERNAME``/``KAGGLE_KEY`` environment variables
 or fall back to ``~/.kaggle/kaggle.json``. HF is read anonymously (the dataset
@@ -56,6 +56,23 @@ Usage:
     python scripts/kaggle_watchdog_local.py
     python scripts/kaggle_watchdog_local.py --dry-run
     python scripts/kaggle_watchdog_local.py --kernel mskarim870/jmi-translate-hf
+
+Draining a re-translation queue
+-------------------------------
+``--drain-retranslate`` reuses all of the machinery above but with a different
+signal. The kernel's ``TIME_CAP_S`` is 9 hours; a defect-targeted backfill
+larger than one window trims the request file (``requests/retranslate.parquet``
+in the overlay repo) after each successful run and leaves the unreached keys
+queued. Overlay freshness is the wrong test there -- a partial run *does*
+publish the overlay today -- so drain mode instead pushes whenever the request
+file still exists, no run is in flight, and a minimum gap has passed since the
+last push. It stops the moment the file disappears (the queue is drained) or
+after ``--max-pushes`` windows, which bounds GPU spend. State (push count and
+last-push time) lives in a small JSON file so the guard survives across runs,
+because the task fires repeatedly.
+
+    python scripts/kaggle_watchdog_local.py --drain-retranslate
+    python scripts/kaggle_watchdog_local.py --drain-retranslate --dry-run
 """
 
 from __future__ import annotations
@@ -101,6 +118,30 @@ REQUIRED_META = {
 #: A run in one of these states is already on Kaggle's side; re-pushing would
 #: start a second GPU session for work that is already happening.
 IN_FLIGHT = frozenset({"QUEUED", "RUNNING"})
+
+#: Re-translation request file in the overlay repo, written by
+#: ``scripts/build_defect_requests.py`` (or ``build_retranslate_requests.py``).
+#: While it exists the kernel has queued re-translation work; the 9-hour
+#: ``TIME_CAP_S`` cuts a window short, trims what it finished and leaves the
+#: rest, so draining the queue needs a fresh push per window.
+REQUEST_FILE = "requests/retranslate.parquet"
+
+#: HF tree API for the ``requests/`` folder of the overlay dataset. Public, so
+#: no token is needed for the existence check.
+HF_TREE_URL = f"https://huggingface.co/api/datasets/{HF_DATASET}/tree/main/requests"
+
+#: Notebook marker proving the forced re-translation patch is live. Pushing a
+#: notebook without it would silently ignore the request file.
+RETRANSLATE_MARKER = "def load_retranslate_keys(con, token):"
+
+#: Drain-mode guard: v80 is window 1, the queue needs ~1 more, so 2 allows one
+#: retry while keeping total GPU spend inside the remaining quota. Raise with
+#: ``--max-pushes`` if the first window stalls early.
+DRAIN_MIN_GAP = _dt.timedelta(minutes=25)
+DRAIN_MAX_PUSHES = 2
+
+#: Push count and last-push time, persisted so repeated task firings are safe.
+DRAIN_STATE_FILE = pathlib.Path("kaggle_translation_logs/retranslate_watchdog.json")
 
 
 def kaggle_cli(*args: str) -> subprocess.CompletedProcess:
@@ -182,6 +223,96 @@ def schedule_due(now: _dt.datetime | None = None) -> bool:
     return now >= window
 
 
+def request_file_state(attempts: int = 3) -> tuple[bool, int] | None:
+    """``(exists, size_bytes)`` of the re-translation request file.
+
+    Queries the public HF tree API for the overlay repo's ``requests/`` folder.
+    Returns ``None`` when HF is unreachable, so the caller refuses to push
+    blindly -- guessing "no requests" would silently abandon the remaining
+    translation work.
+    """
+    last_error: Exception | None = None
+    for attempt in range(1, attempts + 1):
+        try:
+            with urllib.request.urlopen(HF_TREE_URL, timeout=60) as response:
+                entries = json.loads(response.read().decode("utf-8"))
+            for entry in entries:
+                if str(entry.get("path", "")).endswith("retranslate.parquet"):
+                    return True, int(entry.get("size") or 0)
+            return False, 0
+        except urllib.error.HTTPError as exc:
+            if exc.code == 404:
+                return False, 0  # no requests/ directory at all: nothing queued
+            last_error = exc
+        except Exception as exc:  # noqa: BLE001 - any transport error is retryable
+            last_error = exc
+        if attempt < attempts:
+            time.sleep(10 * attempt)
+    print(f"overlay request file unreachable after {attempts} attempts: {last_error}")
+    return None
+
+
+def decide_drain(
+    status: str,
+    request_exists: bool,
+    request_size: int,
+    *,
+    minutes_since_last_push: float | None,
+    pushes_done: int,
+    min_gap_minutes: float = DRAIN_MIN_GAP.total_seconds() / 60.0,
+    max_pushes: int = DRAIN_MAX_PUSHES,
+) -> str:
+    """Map drain-mode signals to exactly one action.
+
+    Guards, in order:
+
+    * ``status`` -- a run that is queued or running will publish on its own.
+    * ``request_exists``/``request_size`` -- no file means the queue drained;
+      there is nothing to re-push for.
+    * ``pushes_done`` -- bounds total GPU windows so a stuck queue cannot burn
+      the whole quota unattended.
+    * ``minutes_since_last_push`` -- a status hiccup right after a push must not
+      start a second window for work already queued.
+    """
+    if status in IN_FLIGHT:
+        return "noop_in_flight"
+    if not request_exists or request_size <= 0:
+        return "noop_done"
+    if pushes_done >= max_pushes:
+        return "stop_max"
+    if minutes_since_last_push is not None and minutes_since_last_push < min_gap_minutes:
+        return "noop_gap"
+    return "repush"
+
+
+def load_drain_state(path: pathlib.Path) -> dict:
+    """Push count and last-push time, tolerant of a missing/corrupt file."""
+    try:
+        return json.loads(path.read_text(encoding="utf-8"))
+    except (OSError, ValueError):
+        return {"pushes": 0, "last_push": None}
+
+
+def save_drain_state(path: pathlib.Path, state: dict) -> None:
+    path.parent.mkdir(parents=True, exist_ok=True)
+    path.write_text(json.dumps(state, indent=2), encoding="utf-8")
+
+
+def minutes_since_last_push(state: dict, now: _dt.datetime | None = None) -> float | None:
+    """Minutes since the recorded last push, or ``None`` when there is none."""
+    raw = state.get("last_push")
+    if not raw:
+        return None
+    try:
+        last = _dt.datetime.fromisoformat(raw)
+    except (TypeError, ValueError):
+        return None
+    now = now or _dt.datetime.now(_dt.UTC)
+    if last.tzinfo is None:
+        last = last.replace(tzinfo=_dt.UTC)
+    return (now - last).total_seconds() / 60.0
+
+
 def decide(
     fresh: bool,
     status: str = "UNKNOWN",
@@ -221,8 +352,67 @@ def kernel_status(kernel: str) -> str:
     """
     result = kaggle_cli("kernels", "status", kernel)
     text = f"{result.stdout or ''}{result.stderr or ''}"
+    if result.returncode != 0:
+        print(f"kernel status check failed (rc={result.returncode}): {text.strip()[:500]}")
     match = re.search(r"KernelWorkerStatus\.(\w+)", text)
     return match.group(1).upper() if match else "UNKNOWN"
+
+
+def _positional_arity(node: ast.FunctionDef | ast.AsyncFunctionDef) -> int | None:
+    """Positional parameters of a function, or None for ``*args`` (unlimited)."""
+    if node.args.vararg is not None:
+        return None
+    return len(node.args.posonlyargs) + len(node.args.args)
+
+
+def _collect_signatures(
+    tree: ast.AST,
+) -> tuple[dict[str, int | None], set[str]]:
+    """Map defined function names to their positional arity.
+
+    ``None`` means ``*args`` (unlimited). A name defined with two different
+    signatures is ambiguous: a method and a module-level function can share a
+    name, and guessing there would produce false alarms, so those names are
+    returned separately and skipped by the caller.
+    """
+    signatures: dict[str, int | None] = {}
+    ambiguous: set[str] = set()
+    for node in ast.walk(tree):
+        if not isinstance(node, (ast.FunctionDef, ast.AsyncFunctionDef)):
+            continue
+        arity = _positional_arity(node)
+        if node.name in signatures:
+            if signatures[node.name] != arity:
+                ambiguous.add(node.name)
+        else:
+            signatures[node.name] = arity
+    return signatures, ambiguous
+
+
+def _disagreeing_calls(
+    tree: ast.AST,
+    signatures: dict[str, int | None],
+    ambiguous: set[str],
+) -> list[str]:
+    """Describe calls that pass more positional args than the callee accepts."""
+    problems = []
+    for node in ast.walk(tree):
+        if not isinstance(node, ast.Call) or not isinstance(node.func, ast.Name):
+            continue
+        name = node.func.id
+        if name in ambiguous:
+            continue
+        limit = signatures.get(name)
+        if limit is None:  # unknown, or *args
+            continue
+        if any(isinstance(arg, ast.Starred) for arg in node.args):
+            continue  # *xs can expand to any number
+        if len(node.args) > limit:
+            problems.append(
+                f"line {node.lineno}: {name}() takes {limit} positional "
+                f"argument(s) but is called with {len(node.args)}"
+            )
+    return problems
 
 
 def _verify_internal_calls(notebook_source: str) -> None:
@@ -241,44 +431,15 @@ def _verify_internal_calls(notebook_source: str) -> None:
     try:
         tree = ast.parse(notebook_source)
     except SyntaxError as exc:
-        raise SystemExit(f"pulled notebook does not parse ({exc}) -- not pushing")
+        raise SystemExit(
+            f"pulled notebook does not parse ({exc}) -- not pushing"
+        ) from exc
 
     # name -> positional arity (None means *args, i.e. unlimited). Names with
     # two different signatures are skipped: a method and a module-level
     # function can share a name and guessing there would produce false alarms.
-    signatures: dict[str, int | None] = {}
-    ambiguous: set[str] = set()
-    for node in ast.walk(tree):
-        if not isinstance(node, (ast.FunctionDef, ast.AsyncFunctionDef)):
-            continue
-        arity: int | None
-        if node.args.vararg is not None:
-            arity = None
-        else:
-            arity = len(node.args.posonlyargs) + len(node.args.args)
-        if node.name in signatures:
-            if signatures[node.name] != arity:
-                ambiguous.add(node.name)
-        else:
-            signatures[node.name] = arity
-
-    problems = []
-    for node in ast.walk(tree):
-        if not isinstance(node, ast.Call) or not isinstance(node.func, ast.Name):
-            continue
-        name = node.func.id
-        if name in ambiguous:
-            continue
-        limit = signatures.get(name)
-        if limit is None:  # unknown, or *args
-            continue
-        if any(isinstance(arg, ast.Starred) for arg in node.args):
-            continue  # *xs can expand to any number
-        if len(node.args) > limit:
-            problems.append(
-                f"line {node.lineno}: {name}() takes {limit} positional "
-                f"argument(s) but is called with {len(node.args)}"
-            )
+    signatures, ambiguous = _collect_signatures(tree)
+    problems = _disagreeing_calls(tree, signatures, ambiguous)
 
     if problems:
         raise SystemExit(
@@ -294,9 +455,9 @@ def fix_and_verify_pulled(meta: dict, notebook_source: str) -> None:
     image) and sometimes ``enable_gpu``/``machine_shape``. This restores them
     so the re-pushed kernel runs on CUDA with the write-token dataset.
     Refuses to push if the notebook source itself is degraded (missing
-    find_token/upload_overlay, no known corpus-access strategy, the anonymous
-    hf:// glob that caused the v58 HTTP 429, or a Neon reference) -- those are
-    code problems the watchdog cannot fix by re-pushing.
+    find_token/upload_overlay, no known corpus-access strategy, or the anonymous
+    hf:// glob that caused the v58 HTTP 429) -- those are code problems the
+    watchdog cannot fix by re-pushing.
     """
     dirty = False
     for field, expected in REQUIRED_META.items():
@@ -342,7 +503,12 @@ def fix_and_verify_pulled(meta: dict, notebook_source: str) -> None:
     # them and still raised NameError 84s into a GPU run.
     _verify_internal_calls(notebook_source)
 
-    if "hf_jjsMBFp" in notebook_source:
+    # A leaked token is ``hf_`` followed by a long run of alphanumerics (a real
+    # token is 30+ chars). Matching the shape rather than one known literal
+    # still catches the original leak after a rotate, while the notebook's
+    # legitimate ``hf_hub_download`` / ``hf_token.txt`` have no such run and
+    # must not trip this.
+    if re.search(r"hf_[A-Za-z0-9]{20,}", notebook_source):
         raise SystemExit("pulled notebook still has hardcoded HF token -- not pushing")
     if "overlay_//file" in notebook_source:
         raise SystemExit("pulled notebook still has overlay_//file typo -- not pushing")
@@ -357,8 +523,124 @@ def fix_and_verify_pulled(meta: dict, notebook_source: str) -> None:
             "pulled notebook still globs hf:// shards (540 tree-API calls -> "
             "HTTP 429) -- not pushing"
         )
-    if "NEON_DATABASE_URL" in notebook_source:
-        raise SystemExit("pulled notebook still references Neon -- not pushing")
+
+
+def push_current_notebook(kernel: str, *, require_retranslate: bool = False) -> int:
+    """Pull, restore metadata, verify and push the current notebook.
+
+    Returns 0 when the push was accepted. Shared by both modes so the
+    "``--accelerator`` queues for a GPU slot" behaviour and the notebook
+    verification never diverge between them. ``require_retranslate`` adds a
+    check that the forced re-translation patch is present -- drain mode is
+    pointless if the notebook ignores the request file.
+    """
+    work = pathlib.Path(tempfile.mkdtemp(prefix="jmi_watchdog_local_"))
+    result = kaggle_cli("kernels", "pull", kernel, "-p", str(work), "-m")
+    if result.returncode != 0:
+        print(f"pull failed: {(result.stderr or result.stdout).strip()[:300]}")
+        return 1
+
+    nb_path = next(work.glob("*.ipynb"), None)
+    meta_path = work / "kernel-metadata.json"
+    if nb_path is None or not meta_path.is_file():
+        print(f"pull produced no notebook/metadata pair in {work}")
+        return 1
+    meta = json.loads(meta_path.read_text(encoding="utf-8"))
+    nb = json.loads(nb_path.read_text(encoding="utf-8"))
+    source = "".join(
+        "".join(cell.get("source", []))
+        for cell in nb.get("cells", [])
+        if cell.get("cell_type") == "code"
+    )
+    try:
+        fix_and_verify_pulled(meta, source)
+        if require_retranslate and RETRANSLATE_MARKER not in source:
+            raise SystemExit(
+                "pulled notebook is missing the forced re-translation patch "
+                "(load_retranslate_keys) -- pushing it would ignore the request file"
+            )
+    except SystemExit as exc:
+        print(f"verification refused the push: {exc}")
+        return 1
+
+    # Persist the fixed metadata so the push saves the working configuration.
+    meta_path.write_text(json.dumps(meta, indent=2), encoding="utf-8")
+
+    print(
+        "pushing the current notebook (uploads AND runs; "
+        "--accelerator queues for a GPU slot)"
+    )
+    result = kaggle_cli("kernels", "push", "-p", str(work), "--accelerator", "NvidiaTeslaT4")
+    for stream in (result.stdout, result.stderr):
+        for line in stream.splitlines():
+            if line.strip():
+                print(f"   {line.strip()}")
+    if result.returncode != 0:
+        print("re-push FAILED -- the kernel stays dead until the next watchdog run")
+        return 1
+    return 0
+
+
+def run_drain(args: argparse.Namespace) -> int:
+    """The ``--drain-retranslate`` path: re-push while the request file exists."""
+    credentials()  # preflight: fail before any network call if none are configured
+    now = _dt.datetime.now(_dt.UTC)
+    state = load_drain_state(args.state_file)
+    pushes_done = int(state.get("pushes", 0))
+
+    status = kernel_status(args.kernel)
+    info = request_file_state()
+    gap = minutes_since_last_push(state, now)
+
+    print(f"kernel : {args.kernel}")
+    print(f"kernel status: {status}")
+    if info is None:
+        print("refusing to act: overlay request file unreachable, cannot confirm state")
+        return 1
+    exists, size = info
+    print(f"request file {REQUEST_FILE}: exists={exists} size={size} bytes")
+    print(f"pushes so far: {pushes_done}/{args.max_pushes}")
+
+    action = decide_drain(
+        status,
+        exists,
+        size,
+        minutes_since_last_push=gap,
+        pushes_done=pushes_done,
+        min_gap_minutes=args.min_gap_minutes,
+        max_pushes=args.max_pushes,
+    )
+    print(f"action : {action}")
+
+    if action == "noop_in_flight":
+        print(f"nothing to do: a run is already {status.lower()} on Kaggle")
+        return 0
+    if action == "noop_done":
+        print("nothing to do: the re-translation queue is drained")
+        return 0
+    if action == "stop_max":
+        print(f"stopping: reached the {args.max_pushes}-push cap and the queue is "
+              "still not empty; raise --max-pushes to spend more GPU windows")
+        return 1
+    if action == "noop_gap":
+        print(f"nothing to do: {gap:.0f} min since the last push "
+              f"(< {args.min_gap_minutes:.0f} min)")
+        return 0
+
+    if args.dry_run:
+        print("--dry-run: would re-push the current notebook to re-queue a GPU run")
+        return 1
+
+    rc = push_current_notebook(args.kernel, require_retranslate=True)
+    if rc != 0:
+        return 1
+
+    state["pushes"] = pushes_done + 1
+    state["last_push"] = now.isoformat()
+    save_drain_state(args.state_file, state)
+    print(f"re-push accepted ({pushes_done + 1}/{args.max_pushes}); "
+          "the run is queued for a GPU slot")
+    return 0
 
 
 def main(argv: list[str] | None = None) -> int:
@@ -369,7 +651,34 @@ def main(argv: list[str] | None = None) -> int:
         action="store_true",
         help="report the staleness decision, but never push",
     )
+    ap.add_argument(
+        "--drain-retranslate",
+        action="store_true",
+        help="re-push while requests/retranslate.parquet still exists (drains a "
+             "backfill over several 9-hour windows)",
+    )
+    ap.add_argument(
+        "--min-gap-minutes",
+        type=float,
+        default=DRAIN_MIN_GAP.total_seconds() / 60.0,
+        help="drain mode: minimum minutes between pushes (default: %(default)s)",
+    )
+    ap.add_argument(
+        "--max-pushes",
+        type=int,
+        default=DRAIN_MAX_PUSHES,
+        help="drain mode: stop after this many windows (default: %(default)s)",
+    )
+    ap.add_argument(
+        "--state-file",
+        type=pathlib.Path,
+        default=DRAIN_STATE_FILE,
+        help="drain mode: push-count/last-push state (default: %(default)s)",
+    )
     args = ap.parse_args(argv)
+
+    if args.drain_retranslate:
+        return run_drain(args)
 
     credentials()  # preflight: fail before any network call if none are configured
     last_modified = hf_last_modified()
@@ -381,7 +690,8 @@ def main(argv: list[str] | None = None) -> int:
 
     print(f"kernel : {args.kernel}")
     print(f"kernel status: {status}")
-    print(f"hf overlay last_modified: {last_modified.isoformat() if last_modified else 'unreachable'}")
+    overlay_seen = last_modified.isoformat() if last_modified else "unreachable"
+    print(f"hf overlay last_modified: {overlay_seen}")
     print(f"overlay age: {age if age is not None else 'unknown'} day(s)")
     print(f"schedule window opened today at {SCHEDULE_UTC.isoformat()} UTC (due: {due})")
     print(f"overlay fresh: {fresh}")
@@ -407,44 +717,8 @@ def main(argv: list[str] | None = None) -> int:
         print("--dry-run: would re-push the current notebook to re-queue a GPU run")
         return 1
 
-    work = pathlib.Path(tempfile.mkdtemp(prefix="jmi_watchdog_local_"))
-    result = kaggle_cli("kernels", "pull", args.kernel, "-p", str(work), "-m")
-    if result.returncode != 0:
-        print(f"pull failed: {(result.stderr or result.stdout).strip()[:300]}")
-        return 1
-
-    nb_path = next(work.glob("*.ipynb"), None)
-    meta_path = work / "kernel-metadata.json"
-    if nb_path is None or not meta_path.is_file():
-        print(f"pull produced no notebook/metadata pair in {work}")
-        return 1
-    meta = json.loads(meta_path.read_text(encoding="utf-8"))
-    nb = json.loads(nb_path.read_text(encoding="utf-8"))
-    source = "".join(
-        "".join(cell.get("source", []))
-        for cell in nb.get("cells", [])
-        if cell.get("cell_type") == "code"
-    )
-    try:
-        fix_and_verify_pulled(meta, source)
-    except SystemExit as exc:
-        print(f"verification refused the push: {exc}")
-        return 1
-
-    # Persist the fixed metadata so the push saves the working configuration.
-    meta_path.write_text(json.dumps(meta, indent=2), encoding="utf-8")
-
-    print(
-        "pushing the current notebook (uploads AND runs; "
-        "--accelerator queues for a GPU slot)"
-    )
-    result = kaggle_cli("kernels", "push", "-p", str(work), "--accelerator", "NvidiaTeslaT4")
-    for stream in (result.stdout, result.stderr):
-        for line in stream.splitlines():
-            if line.strip():
-                print(f"   {line.strip()}")
-    if result.returncode != 0:
-        print("re-push FAILED -- the kernel stays dead until the next watchdog run")
+    rc = push_current_notebook(args.kernel)
+    if rc != 0:
         return 1
 
     # Exit 1 on purpose: the scheduled run still failed today, and the non-zero

@@ -18,6 +18,7 @@ from __future__ import annotations
 import argparse
 import sys
 
+from job_market_intel.common.runner import runner_exit_code
 from job_market_intel.scrapers.angola_emprego import AngolaEmpregoPipeline, AngolaEmpregoSettings
 
 
@@ -83,7 +84,7 @@ def main() -> int:
             "report success on a source that collected nothing."
         )
         return 1
-    return 0
+    return runner_exit_code(result, store_db=store_db)
 
 
 if __name__ == "__main__":

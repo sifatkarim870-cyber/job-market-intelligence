@@ -1,12 +1,10 @@
 """Publish the state CI needs to run without a cloud database.
 
-Replaces the Neon dependency. Neon's free quota is exhausted ("Your account or
-project has exceeded the quota"), and every hosted free Postgres has some quota
-that will eventually bite the same way -- Supabase's is 500 MB, Neon's is compute
-time, and both are silent until a scrape suddenly cannot write.
+CI does not use a hosted database at all. Every hosted free Postgres has some
+quota that will eventually bite -- 500 MB of storage here, a few compute hours
+there -- and both are invisible until a scrape suddenly cannot write.
 
-So CI no longer uses a hosted database at all. It gets an EPHEMERAL Postgres
-service container, seeded from this snapshot:
+So CI gets an EPHEMERAL Postgres service container, seeded from this snapshot:
 
     state/schema.sql         full DDL, pg_dump --schema-only of local
     state/reference.parquet  ref.* + bridge.* + core.companies + company aliases

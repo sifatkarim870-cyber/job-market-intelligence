@@ -56,7 +56,6 @@ except ImportError:
 
 KNOWN_ENV_VARS: tuple[str, ...] = (
     "CI_CONTAINER_DB",
-    "CI_DATABASE_URL",
     "DATABASE_URL",
     "DB_HOST",
     "DB_PORT",
@@ -79,12 +78,11 @@ This is the single source of truth the Step 15 guard test
 ``_env_int``/``_env_bool``/``os.getenv`` call below, or the guard test
 will not know to check it.
 
-``DATABASE_URL`` and ``CI_DATABASE_URL`` are declared here but are no longer
-read by ``os.getenv`` in THIS module: they are resolved by
-``db.target.resolve_dsn()``, which applies the precedence (hosted database
-first) and percent-encodes the credentials. The names stay on this list because
-they are still part of this module's contract, and ``.env.example`` documents
-them; the guard test compares the declaration against what the package reads.
+``DATABASE_URL`` is declared here but is no longer read by ``os.getenv`` in
+THIS module: it is resolved by ``db.target.resolve_dsn()``, which
+percent-encodes the credentials. The name stays on this list because it is
+still part of this module's contract, and ``.env.example`` documents it; the
+guard test compares the declaration against what the package reads.
 
 ``GITHUB_ACTIONS`` is read by ``db.target`` but is deliberately NOT listed here.
 It is set by the CI runner, is not a setting anyone chooses, and documenting it
@@ -227,10 +225,9 @@ def _build_url_from_parts() -> str | None:
 def get_database_config() -> DatabaseConfig:
     """Builds a validated `DatabaseConfig` from the environment.
 
-    Precedence: `CI_DATABASE_URL` (the hosted database CI writes to), then
-    `DATABASE_URL`, then assembled from `DB_HOST`/`DB_PORT`/`DB_NAME`/
-    `DB_USER`/`DB_PASSWORD`. See `db.target.resolve_dsn` for why the hosted
-    database gets its own variable.
+    Precedence: `DATABASE_URL`, then the ephemeral CI service container, then
+    values assembled from `DB_HOST`/`DB_PORT`/`DB_NAME`/`DB_USER`/
+    `DB_PASSWORD`. See `db.target.resolve_dsn` for the full order.
 
     Raises
     ------

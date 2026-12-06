@@ -21,24 +21,24 @@ import argparse
 import sys
 import time
 
-sys.stdout.reconfigure(encoding="utf-8", errors="replace")  # Windows cp1252 fix
-
 import psycopg
 from psycopg.rows import dict_row
 
 from job_market_intel.cleaning.qualification_mappers import (
-    map_education_level,
-    map_experience_level,
     extract_education_discipline_context,
     extract_experience_years,
+    extract_normalized_benefits,
+    extract_normalized_skills,
     extract_seniority_and_management,
     extract_work_schedule,
-    extract_normalized_skills,
-    extract_normalized_benefits,
+    map_education_level,
+    map_experience_level,
 )
 
+sys.stdout.reconfigure(encoding="utf-8", errors="replace")  # Windows cp1252 fix
+
 DB_URL = "postgresql://app_user:changeme@localhost:5432/job_market_intelligence"
-BATCH_SIZE = 1_000
+BATCH_SIZE = 5_000
 
 FETCH_SQL = """
 SELECT
@@ -54,25 +54,49 @@ JOIN core.job_descriptions d
     ON d.job_id = j.job_id AND d.posting_date = j.posting_date
 WHERE
     {filter_clause}
-ORDER BY j.job_id, j.posting_date
+ORDER BY j.posting_date, j.job_id
 {limit_clause}
 """
 
-UPDATE_JOBS_SQL = """
-UPDATE core.jobs SET
-    experience_years_min       = %(experience_years_min)s,
-    experience_years_max       = %(experience_years_max)s,
-    seniority_role_type        = %(seniority_role_type)s,
-    is_managerial              = %(is_managerial)s,
-    work_schedule              = %(work_schedule)s,
-    skills_normalized          = %(skills_normalized)s,
-    benefits_normalized        = %(benefits_normalized)s,
-    education_field_raw        = %(education_field_raw)s,
-    education_field_normalized = %(education_field_normalized)s,
-    education_level_id         = %(education_level_id)s,
-    experience_level_id        = %(experience_level_id)s,
+STAGE_DDL = """
+CREATE TEMP TABLE stage_jobs_feat (
+    job_id bigint,
+    posting_date date,
+    experience_years_min integer,
+    experience_years_max integer,
+    seniority_role_type text,
+    is_managerial boolean,
+    work_schedule text,
+    skills_normalized text,
+    benefits_normalized text,
+    education_field_raw text,
+    education_field_normalized text,
+    education_level_id integer,
+    experience_level_id integer
+) ON COMMIT DROP;
+"""
+
+COPY_SQL = "COPY stage_jobs_feat FROM STDIN"
+
+UPDATE_FROM_STAGE_SQL = """
+UPDATE core.jobs j
+SET
+    experience_years_min       = COALESCE(s.experience_years_min, j.experience_years_min),
+    experience_years_max       = COALESCE(s.experience_years_max, j.experience_years_max),
+    seniority_role_type        = COALESCE(s.seniority_role_type, j.seniority_role_type),
+    is_managerial              = COALESCE(s.is_managerial, j.is_managerial),
+    work_schedule              = COALESCE(s.work_schedule, j.work_schedule),
+    skills_normalized          = COALESCE(j.skills_normalized, s.skills_normalized),
+    benefits_normalized        = COALESCE(s.benefits_normalized, j.benefits_normalized),
+    education_field_raw        = COALESCE(s.education_field_raw, j.education_field_raw),
+    education_field_normalized = COALESCE(
+        s.education_field_normalized, j.education_field_normalized
+    ),
+    education_level_id         = COALESCE(s.education_level_id, j.education_level_id),
+    experience_level_id        = COALESCE(s.experience_level_id, j.experience_level_id),
     updated_at                 = now()
-WHERE job_id = %(job_id)s AND posting_date = %(posting_date)s
+FROM stage_jobs_feat s
+WHERE j.job_id = s.job_id AND j.posting_date = s.posting_date;
 """
 
 
@@ -114,14 +138,26 @@ def extract_all(title: str, text: str, edu_map: dict, exp_map: dict) -> dict:
     }
 
 
-def run_backfill(limit: int | None = None, also_english: bool = False, step3_only: bool = False) -> None:
+def _get_filter_clause(also_english: bool, step3_only: bool) -> str:
     if step3_only:
-        filter_clause = "j.updated_at > now() - interval '4 hours'"
-    elif also_english:
-        filter_clause = "j.language_code IS NOT NULL AND (d.description_en IS NOT NULL OR j.job_title_en IS NOT NULL)"
-    else:
-        filter_clause = "j.language_code IS NOT NULL AND j.language_code != 'en' AND (d.description_en IS NOT NULL OR j.job_title_en IS NOT NULL)"
+        return "j.updated_at > now() - interval '4 hours'"
+    if also_english:
+        return (
+            "j.language_code IS NOT NULL AND "
+            "(d.description_en IS NOT NULL OR j.job_title_en IS NOT NULL)"
+        )
+    return (
+        "j.language_code IS NOT NULL AND j.language_code != 'en' AND "
+        "(d.description_en IS NOT NULL OR j.job_title_en IS NOT NULL)"
+    )
 
+
+def run_backfill(
+    limit: int | None = None,
+    also_english: bool = False,
+    step3_only: bool = False,
+) -> None:
+    filter_clause = _get_filter_clause(also_english, step3_only)
     limit_clause = f"LIMIT {limit}" if limit else ""
     sql = FETCH_SQL.format(filter_clause=filter_clause, limit_clause=limit_clause)
 
@@ -129,7 +165,6 @@ def run_backfill(limit: int | None = None, also_english: bool = False, step3_onl
     total_fetched = 0
     total_updated = 0
 
-    # Per-column non-null extraction counters
     col_changed: dict[str, int] = {
         "experience_years_min": 0,
         "experience_years_max": 0,
@@ -144,14 +179,12 @@ def run_backfill(limit: int | None = None, also_english: bool = False, step3_onl
         "experience_level_id": 0,
     }
 
-    # KEY FIX: use TWO separate connections.
-    # Committing on the same connection that holds a named server-side cursor
-    # causes psycopg3 to drop that cursor (cursors live inside a transaction).
-    # read_conn: holds the streaming server-side cursor, never commits mid-stream.
-    # write_conn: does all UPDATE + COMMIT operations independently.
     with psycopg.connect(DB_URL) as read_conn, psycopg.connect(DB_URL) as write_conn:
         edu_map, exp_map = load_ref_maps(read_conn)
-        print(f"  Loaded ref maps: {len(edu_map)} education levels, {len(exp_map)} experience levels")
+        print(
+            f"  Loaded ref maps: {len(edu_map)} education levels, "
+            f"{len(exp_map)} experience levels"
+        )
 
         batch_rows: list[dict] = []
 
@@ -160,8 +193,26 @@ def run_backfill(limit: int | None = None, also_english: bool = False, step3_onl
             if not batch_rows:
                 return
             with write_conn.cursor() as upd_cur:
-                upd_cur.executemany(UPDATE_JOBS_SQL, batch_rows)
-                total_updated += len(batch_rows)
+                upd_cur.execute(STAGE_DDL)
+                with upd_cur.copy(COPY_SQL) as copy:
+                    for r in batch_rows:
+                        copy.write_row((
+                            r["job_id"],
+                            r["posting_date"],
+                            r["experience_years_min"],
+                            r["experience_years_max"],
+                            r["seniority_role_type"],
+                            r["is_managerial"],
+                            r["work_schedule"],
+                            r["skills_normalized"],
+                            r["benefits_normalized"],
+                            r["education_field_raw"],
+                            r["education_field_normalized"],
+                            r["education_level_id"],
+                            r["experience_level_id"],
+                        ))
+                upd_cur.execute(UPDATE_FROM_STAGE_SQL)
+                total_updated += upd_cur.rowcount
             write_conn.commit()
             batch_rows.clear()
 
@@ -222,9 +273,17 @@ def run_backfill(limit: int | None = None, also_english: bool = False, step3_onl
 
 def main():
     parser = argparse.ArgumentParser(description="Backfill feature extractors for non-EN rows")
-    parser.add_argument("--limit", type=int, default=None, help="Max rows to process (for testing)")
-    parser.add_argument("--also-english", action="store_true", help="Also re-run on English rows")
-    parser.add_argument("--step3-only", action="store_true", help="Process only recently updated Step 3 rows")
+    parser.add_argument(
+        "--limit", type=int, default=None, help="Max rows to process (for testing)"
+    )
+    parser.add_argument(
+        "--also-english", action="store_true", help="Also re-run on English rows"
+    )
+    parser.add_argument(
+        "--step3-only",
+        action="store_true",
+        help="Process only recently updated Step 3 rows",
+    )
     args = parser.parse_args()
 
     if args.step3_only:

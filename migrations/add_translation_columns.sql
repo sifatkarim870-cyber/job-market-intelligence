@@ -58,7 +58,7 @@ COMMENT ON COLUMN core.jobs.language_code IS
 COMMENT ON COLUMN core.jobs.job_title_en IS
     'English translation of job_title produced by the translation batch (scripts/run_translation_batch.py). NULL for English originals (COALESCE with job_title) and for pending/failed rows -- additive only, the original job_title is never modified.';
 COMMENT ON COLUMN core.jobs.translated_by IS
-    'Provenance label, e.g. translation:nllb-200-distilled-600M:v1 -- mirrors title_classified_by/extracted_by conventions. NULL for English rows (detected, not translated).';
+    'Provenance label, e.g. translation:nllb-200-distilled-1.3B:v1 -- mirrors title_classified_by/extracted_by conventions. NULL for English rows (detected, not translated).';
 COMMENT ON COLUMN core.job_descriptions.description_en IS
     'English translation of description_clean from the translation batch. NULL for English originals (COALESCE with description_clean) and for pending rows.';
 

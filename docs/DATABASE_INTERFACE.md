@@ -200,8 +200,10 @@ never unbounded, this project targets 100M+ row tables), `add`,
 so repository calls compose inside whatever unit of work the caller is
 already in, instead of secretly opening their own.
 
-No concrete repository exists yet — the first one arrives with the first
-ORM model.
+A concrete `JobRepository` exists in `db/job_repository.py` (raw SQL, ~1k
+lines) and is what scrapers actually use. It does **not** subclass
+`AbstractRepository`; the ABC remains a nominal contract for future ORM
+models. There are still no SQLAlchemy models — the live schema is raw SQL.
 
 ---
 
@@ -212,6 +214,8 @@ ORM model.
 - ❌ Keeping a `Session` alive for an entire long-running process.
   → Scope it with `get_session()` per unit of work.
 - ❌ Catching `sqlalchemy.exc.*` outside `db/`.
+- ❌ Forgetting `posting_date_source`: it must be set on every job insert and
+  copied into shards; fallback dates are not identity.
   → Catch `db.exceptions.*` instead.
 - ❌ Calling `get_all()` on a repository without a `limit`.
   → It's required for a reason; these tables will be huge.

@@ -87,7 +87,7 @@ def _main() -> int:
     if args.dry_run:
         total = 0
         for code in sources:
-            found = fetch_rows(engine, code, args.since, corpus.max_rows_per_shard)
+            found, _ = fetch_rows(engine, code, args.since, corpus.max_rows_per_shard)
             total += len(found)
             print(f"  {code:<14} {len(found):>7,} rows would be exported")
         print(f"  {'TOTAL':<14} {total:>7,} rows")

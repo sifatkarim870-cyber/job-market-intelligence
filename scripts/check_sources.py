@@ -1,9 +1,8 @@
 """Per-source data check: how many jobs each source has in the target
 database, and when it last ran.
 
-This is the one-command answer to "is scraper X landing data in Neon?"
-(default: whatever DATABASE_URL points at -- Neon for this repo; export
-DATABASE_URL=LOCAL_DATABASE_URL's value first if you want the local side).
+This is the one-command answer to "is scraper X landing data?"
+(default: whatever DATABASE_URL points at -- the local database of record).
 
 Usage:
     uv run python scripts/check_sources.py

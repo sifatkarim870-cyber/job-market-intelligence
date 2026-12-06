@@ -1,6 +1,6 @@
 # Step 30 — Exploratory Data Analysis
 
-Reads Neon **production** data (read-only) and produces a data-completeness
+Reads the local corpus database (read-only) and produces a data-completeness
 assessment plus a scoped EDA report. Two ways to run it: a fixed script that
 regenerates everything from scratch, and a notebook for follow-up questions
 the fixed report doesn't answer.
@@ -18,7 +18,7 @@ Set the connection string as an environment variable for the current
 PowerShell session (do not commit this value anywhere):
 
 ```powershell
-$env:NEON_PROD_DATABASE_URL = "postgresql://neondb_owner:...@ep-damp-band-b35ije4h.c-4.ap-southeast-1.aws.neon.tech/neondb?sslmode=require&channel_binding=require"
+$env:DATABASE_URL = postgresql://app_user:changeme@localhost:5432/job_market_intelligence
 ```
 
 ## Run the fixed report

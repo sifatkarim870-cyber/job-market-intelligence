@@ -172,7 +172,7 @@ class TestRepublishedPostingIsNotASecondRow:
                 {"c": code},
             ).scalar_one()
 
-    def _fold(self, engine, mod, source_id, slug, posting_date, rows):
+    def _fold(self, engine, mod, source_id, slug, posting_date, rows, source_kind="source"):
         """Run one shard through the real merge loop, against the real schema."""
         company_id = mod.unknown_company_id(engine)
         maps = {
@@ -190,6 +190,7 @@ class TestRepublishedPostingIsNotASecondRow:
                 "title_original": "Probe Engineer",
                 "job_url": f"https://example.invalid/{slug}",
                 "posting_date": posting_date,
+                "posting_date_source": source_kind,
                 "closing_date": None,
                 "first_scraped_at": rows,
                 "last_scraped_at": rows,
@@ -212,6 +213,7 @@ class TestRepublishedPostingIsNotASecondRow:
             payload,
             "republish_probe",
             maps,
+            {},
             company_id,
             f"shards/source=republish_probe/dt=2026-10-18/probe-{slug}.parquet",
         )
@@ -225,25 +227,50 @@ class TestRepublishedPostingIsNotASecondRow:
                 {"s": source_id, "slug": slug},
             ).scalar_one()
 
-    def test_same_posting_two_posting_dates_stays_one_row(self, engine, mod):
+    def test_scrape_fallback_relisting_keeps_one_row(self, engine, mod):
+        """A fallback date is not identity: it changes every run."""
         import datetime as dt
 
         source_id = self._source_id(engine)
         slug = "republish-probe-slug-1"
         try:
             self._fold(
-                engine, mod, source_id, slug, "2026-10-15", dt.datetime(2026, 10, 15, tzinfo=dt.UTC)
+                engine, mod, source_id, slug, "2026-10-15",
+                dt.datetime(2026, 10, 15, tzinfo=dt.UTC), "scrape_fallback",
             )
             assert self._count(engine, source_id, slug) == 1
 
-            # Same posting, later derived date -- the jobsearch_az case exactly.
             self._fold(
-                engine, mod, source_id, slug, "2026-10-18", dt.datetime(2026, 10, 18, tzinfo=dt.UTC)
+                engine, mod, source_id, slug, "2026-10-18",
+                dt.datetime(2026, 10, 18, tzinfo=dt.UTC), "scrape_fallback",
             )
             assert self._count(engine, source_id, slug) == 1, (
-                "a shard whose posting_date differs inserted a SECOND row for the "
-                "same posting; that is how 2,053 duplicates got into the corpus"
+                "a fallback-dated re-scrape inserted a SECOND row; that is how "
+                "2,053 duplicates got into the corpus"
             )
+        finally:
+            with engine.begin() as conn:
+                conn.execute(
+                    text("DELETE FROM core.jobs WHERE source_id = :s AND source_job_id = :slug"),
+                    {"s": source_id, "slug": slug},
+                )
+
+    def test_source_dated_relisting_creates_a_second_row(self, engine, mod):
+        """A publisher date IS identity: a genuine re-listing is a new posting."""
+        import datetime as dt
+
+        source_id = self._source_id(engine)
+        slug = "republish-probe-slug-source"
+        try:
+            self._fold(
+                engine, mod, source_id, slug, "2026-10-15",
+                dt.datetime(2026, 10, 16, tzinfo=dt.UTC), "source",
+            )
+            self._fold(
+                engine, mod, source_id, slug, "2026-10-18",
+                dt.datetime(2026, 10, 19, tzinfo=dt.UTC), "source",
+            )
+            assert self._count(engine, source_id, slug) == 2
         finally:
             with engine.begin() as conn:
                 conn.execute(
@@ -282,7 +309,8 @@ class TestRepublishedPostingIsNotASecondRow:
         slug = "republish-probe-slug-2"
         try:
             self._fold(
-                engine, mod, source_id, slug, "2026-10-15", dt.datetime(2026, 10, 15, tzinfo=dt.UTC)
+                engine, mod, source_id, slug, "2026-10-15",
+                dt.datetime(2026, 10, 15, tzinfo=dt.UTC), "scrape_fallback",
             )
             with engine.connect() as conn:
                 before = conn.execute(
@@ -293,7 +321,8 @@ class TestRepublishedPostingIsNotASecondRow:
                     {"s": source_id, "slug": slug},
                 ).scalar_one()
             self._fold(
-                engine, mod, source_id, slug, "2026-10-18", dt.datetime(2026, 10, 18, tzinfo=dt.UTC)
+                engine, mod, source_id, slug, "2026-10-18",
+                dt.datetime(2026, 10, 18, tzinfo=dt.UTC), "scrape_fallback",
             )
             with engine.connect() as conn:
                 after = conn.execute(
@@ -379,6 +408,7 @@ class TestShardGeographySurvivesTheMerge:
             [row],
             code,
             maps,
+            {},
             company_id,
             f"shards/source={code}/dt=2026-10-18/{slug}.parquet",
         )
@@ -594,6 +624,7 @@ class TestShardSalarySurvivesTheMerge:
             [row],
             code,
             maps,
+            {},
             company_id,
             f"shards/source={code}/dt=2026-10-18/{slug}.parquet",
         )
@@ -694,3 +725,77 @@ class TestShardSalarySurvivesTheMerge:
             assert row["pay_period"] is None
         finally:
             self._cleanup(engine, source_id)
+
+
+class _CompanyResult:
+    def __init__(self, row=None, scalar=None):
+        self._row = row
+        self._scalar = scalar
+
+    def first(self):
+        return self._row
+
+    def scalar_one(self):
+        return self._scalar
+
+
+class _CompanyConn:
+    def __init__(self):
+        self.calls: list[tuple[str, str]] = []
+        self._next_id = 0
+
+    def __enter__(self):
+        return self
+
+    def __exit__(self, *args):
+        return False
+
+    def execute(self, sql, params):
+        text_sql = str(sql)
+        if text_sql.lstrip().upper().startswith("SELECT"):
+            self.calls.append(("select", params["n"]))
+            return _CompanyResult(row=None)
+        self.calls.append(("insert", params["n"]))
+        self._next_id += 1
+        return _CompanyResult(scalar=self._next_id)
+
+
+class _CompanyEngine:
+    def __init__(self, conn):
+        self.conn = conn
+
+    def begin(self):
+        return self.conn
+
+
+def test_resolve_shard_companies_creates_once_and_caches(mod):
+    """The merge must stop assigning the sentinel to every row.
+
+    Case-insensitive names share one company, and the shared cache means the
+    second shard that sees the same employer issues no query at all.
+    """
+    conn = _CompanyConn()
+    engine = _CompanyEngine(conn)
+    cache: dict[str, int] = {}
+
+    first = mod.resolve_shard_companies(
+        engine,
+        [{"company_name": "Acme"}, {"company_name": " acme "}, {"company_name": None}],
+        cache,
+    )
+    assert set(first.values()) == {1}
+    assert ("select", "acme") in conn.calls
+    inserts = [name for kind, name in conn.calls if kind == "insert"]
+    assert len(inserts) == 1
+    assert inserts[0].lower() == "acme"
+
+    before = list(conn.calls)
+    second = mod.resolve_shard_companies(engine, [{"company_name": "ACME"}], cache)
+    assert second == {"ACME": 1}
+    assert conn.calls == before, "a cached company must not hit the database again"
+
+
+def test_resolve_shard_companies_without_names_returns_empty(mod):
+    conn = _CompanyConn()
+    assert mod.resolve_shard_companies(_CompanyEngine(conn), [{"company_name": None}], {}) == {}
+    assert conn.calls == []

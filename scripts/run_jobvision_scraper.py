@@ -17,6 +17,7 @@ from loguru import logger
 
 from job_market_intel.common.config import get_settings
 from job_market_intel.common.logger import configure_logging
+from job_market_intel.common.runner import runner_exit_code
 from job_market_intel.scrapers.jobvision import JobvisionError, JobvisionPipeline
 
 
@@ -68,7 +69,7 @@ def main() -> int:
     print("=" * 70)
 
     logger.info("Jobvision pipeline run finished successfully.")
-    return 0
+    return runner_exit_code(run_result, store_db=store_db)
 
 
 if __name__ == "__main__":

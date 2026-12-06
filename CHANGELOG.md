@@ -1,6 +1,134 @@
-﻿# Changelog
+# Changelog
 
 All notable changes to this project are documented here.
+
+## [Unreleased] - 2026-11-08
+
+### Added
+
+- **`core.jobs.posting_date_source`** (`source` / `scrape_fallback`). Undated
+  postings were stamped with `date.today()`; 26,843 existing rows are now
+  explicitly labelled as the substitute they always were. Time-series work
+  must filter on `posting_date_source = 'source'`. New rows are classified
+  exactly by the repository, which knows whether the cleaner produced a date.
+- The shard schema exports `posting_date_source`, so CI's rows carry it too.
+- **Title classification actually ran on the database of record.** The CI
+  workflow had been restoring a reference-only database and classifying zero
+  rows; a batched local run classified **174,422/174,422** jobs (157,531
+  matched, 16,523 no_match, 368 excluded). Average confidence 0.774; the 0.55
+  threshold is still uncalibrated.
+- `backfill_salary_usd.py` normalized **38,215** previously-NULL salary rows
+  whose currency already had a rate (mostly IRT and GEL).
+- `backfill_null_locations.py` attributed **8,357** null-location jobs on
+  single-country boards to their source home country, with a country-only
+  `remote_country` location (7,979 before Algeria was seeded, 378 Emploitic
+  rows after).
+- `measure_normalization_coverage.py` publishes the coverage table; the
+  2026-11-08 run is in `reports/normalization_coverage_2026-11-08.md`.
+- `publish_metrics.py` generates `reports/current_metrics.md` from the live
+  database; README and the HF dataset card quote those generated figures.
+- **Dataset card** (`docs/DATASET_CARD.md`) published to
+  `Shifat2110724169/job-market-intel-corpus` with coverage and limitations.
+- **License resolved**: code MIT (`LICENSE`), data CC-BY-4.0
+  (`docs/DATA_LICENSE.md`); `pyproject.toml` no longer says "Proprietary".
+- Algeria (DZ) seeded for Emploitic; the resolver's wrong `FR` home country is
+  corrected.
+- **Translation quality harness** (`normalization/translation_quality.py` +
+  `scripts/eval_translation.py`). Reference-free, deterministic (seeded
+  `md5(job_id || seed)`, stratified per language) diagnostics over sampled
+  descriptions: blank, not-English, echoed, truncated, script-leak and
+  repetition-loop. The 2026-11-08 baseline over 400 rows flagged 38.8% (33.8%
+  truncated, 13.0% repetition loops); report in `reports/translation_eval/`.
+- **`scripts/patch_kaggle_translation_quality.py`** stages the 1.3B / chunking /
+  decoding upgrade into the live Kaggle kernel. Dry-run by default; refuses to
+  upload a worker that does not compile or that lost a required function.
+- **Re-translation / backfill handoff.** The kernel only ever *added* work, so
+  once the overlay covered all 96,649 keys a run translated zero rows and the
+  old 600M translations were never revisited. `scripts/build_retranslate_requests.py`
+  writes the keys to redo to `requests/retranslate.parquet` in the overlay repo
+  (flagged rows from an eval `records.csv`, or `--all-translated` for the full
+  backfill); `scripts/patch_kaggle_retranslate.py` teaches the kernel to read
+  it, force-select those keys even when already published, and, after a
+  successful run, trim the keys it actually wrote — deleting the file once
+  empty so the next run returns to the ordinary backlog path.
+- **Defect-targeted re-translation queue**
+  (`scripts/build_defect_requests.py`). The full non-English backfill is ~130k
+  keys (~90-110 GPU-hours); this narrows it to the rows that are actually
+  broken. A one-time staging pass scores every translated non-English row with
+  the pure diagnostics and writes per-row results to a local parquet
+  (`--reuse-staging` reselects without rescanning); selection then takes
+  `blank`/`echoed`/`not_english`/`script_leak`/`repetition_loop` plus
+  `truncated` rows whose length ratio is below `--truncation-factor` (default
+  `0.55`) of their **language's** median. Keys are written worst-first so a
+  `--limit` still spends the first GPU-hours on the worst offenders.
+- **Unattended drain for the re-translation queue.** The kernel's 9-hour
+  `TIME_CAP_S` means a backfill larger than one window needs a fresh push per
+  window. `scripts/kaggle_watchdog_local.py --drain-retranslate` re-pushes only
+  while `requests/retranslate.parquet` still exists, no run is in flight, and a
+  minimum gap has passed since the last push; push count and last-push time
+  persist in `kaggle_translation_logs/retranslate_watchdog.json`, and a
+  `--max-pushes` cap bounds total GPU spend. `scripts/run_kaggle_retranslate.cmd`
+  is invoked every 30 minutes by the "JMI Kaggle Retranslate Drain" scheduled
+  task and no-ops harmlessly once the queue is drained.
+
+### Changed
+
+- `run_title_classification_batch.py` now embeds in 2,000-job chunks and writes
+  bulk updates, instead of one model call per row.
+- `classify_titles.yml` no longer auto-triggers: it restored a reference-only
+  database and could only classify zero rows. The batch runs on the database
+  of record.
+- The 2026-11-01 system-map/runbook is marked historical; live numbers are
+  generated in `reports/current_metrics.md`.
+- **Quality diagnostics now scan the whole corpus in minutes.**
+  `translation_quality.content_unit_count` replaced its per-character CJK
+  `any()` loop with one compiled-regex `subn`, and `non_latin_letter_ratio`
+  caches `unicodedata.name` per distinct character. Behaviour is identical
+  (tests unchanged) and scoring is ~3x faster, which is what makes a
+  corpus-wide defect scan practical. The diagnostics also make explicit that
+  length ratio is script-dependent (zh ~0.39 vs fa ~0.96), so truncation is
+  judged relative to each language's median rather than a global threshold.
+
+- **Identity is now explicit.** A publisher-supplied
+  `(source_id, source_job_id, posting_date)` is a posting; a fallback date is
+  not identity, so fallback rows are matched on `(source_id, source_job_id)`
+  and keep their original stored date. Repository, merge, exporter and schema
+  now agree on that rule.
+
+### Fixed
+
+- **Translation truncation and repetition loops.** The default model moved
+  600M -> `facebook/nllb-200-distilled-1.3B`, chunking became token-aware
+  (`split_into_token_chunks`: CJK no longer overran NLLB's 512-token window and
+  lost its tail) and decoding added `num_beams=4`, `no_repeat_ngram_size=3`,
+  `length_penalty=1.0` and `early_stopping` with `max_new_tokens` raised to 512.
+  Existing rows keep their old translations and provenance; the new work lands
+  on rows translated after deployment, so a backfill was required. The
+  re-translation handoff (see Added) now covers this: re-running the 155
+  baseline-flagged rows took the flagged rate from **38.8% to 10.0%**,
+  truncation **33.8% -> 10.0%** and repetition loops **13.0% -> 0.0%**, with
+  115 rows fixed and none newly flagged. The residual flags are a mix of
+  heuristic false positives, navigational source text, and a few genuinely
+  imperfect tails; the comparison is in
+  `reports/translation_eval/20261108T171202Z/comparison_vs_baseline.md`.
+- **Kaggle watchdog status check was silently broken.** `uv run --with kaggle`
+  did not install `six`, so `kaggle kernels status` exited with
+  `ModuleNotFoundError` and the watchdog treated every run as `UNKNOWN` — it
+  could not see a `QUEUED`/`RUNNING` GPU session and could double-push. The
+  wrapper now uses `--with kaggle --with six`; the 2026-11-07 23:32 UTC run is
+  correctly reported as `ERROR` (CPU slot, no GPU).
+- **Watchdog hardcoded-token guard pinned to one literal.** It matched the exact
+  prefix `hf_jjsMBFp`, so a rotated or differently-leaked token would slip
+  through, and the unit test's placeholder token never matched (that test had
+  been failing). It now matches the token *shape* (`hf_` + 20+ alphanumerics),
+  catching any leaked token while leaving the notebook's legitimate
+  `hf_hub_download` / `hf_token.txt` untouched.
+- **3,488 duplicate rows (1,435 groups) collapsed to one each.** They were
+  created by the date fallback before this change. The canonical row prefers a
+  publisher date over a fallback, then the earliest scrape. Salary history,
+  audit changes and the one missing canonical salary were repointed first; a
+  2,053-row JSONL archive was written before deletion. Duplicate groups: 0.
+- 2,053 rows removed from the corpus: local now has 174,422 jobs.
 
 ## [Unreleased] - 2026-10-15
 
@@ -287,8 +415,9 @@ All notable changes to this project are documented here.
 
 ### Known issues (unchanged, still open)
 
-- No CI quality gate. pre-commit is local-only; no workflow runs lint, tests or
-  `verify_local_hf_parity.py` on push. Highest-value remaining work.
+- ~~No CI quality gate.~~ Resolved 2026-10-13: `quality.yml` runs ruff,
+  pytest and the env-consistency test on push/PR. The nightly parity check is
+  still local, not CI.
 - The laptop's PostgreSQL is the system of record and nothing monitors whether
   its nightly sync still runs. HF would drift ahead silently.
 - Two Kaggle GPU kernels with near-identical names (`nllb-translate`,

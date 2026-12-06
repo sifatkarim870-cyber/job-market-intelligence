@@ -1,9 +1,7 @@
 # Indeed scraper — manual run
 #
-# This is the SCRAPE half of the desktop's two-button split:
-#   Run Indeed Scrape  -> this script: writes to the LOCAL Postgres
-#   Indeed to Neon     -> run_indeed_to_neon.ps1: pushes those local rows
-#                         to Neon (scripts/push_indeed_to_neon.py), no browser.
+# Writes to the LOCAL Postgres database (jobs land here and are then picked up
+# by the HF shard export / corpus sync).
 #
 # Idempotent per-run behaviour (the pipeline already guarantees this):
 #   - claims up to INDEED_ITEMS_PER_RUN=1 queue row (one combination),
@@ -21,10 +19,7 @@ $Repo = 'D:\Research_Project\JobMarketAnalysisPlatform\DataBase\job-market-intel
 Set-Location $Repo
 
 # Scrape target = LOCAL Postgres for this process only (env is scoped to the
-# child python, nothing in the repo or CI changes). .env's DATABASE_URL
-# stays Neon for every other scraper; this is what makes the split work:
-# data lands here first, and only what you push via the other button
-# reaches Neon.
+# child python, nothing in the repo or CI changes).
 $localDsn = Select-String -Path '.env' -Pattern '^LOCAL_DATABASE_URL=(.*)$'
 if (-not $localDsn) { throw 'LOCAL_DATABASE_URL not found in .env' }
 $env:DATABASE_URL = $localDsn.Matches[0].Groups[1].Value
@@ -42,8 +37,8 @@ $env:INDEED_MAX_DETAIL_PAGES_PER_SESSION = '100'   # fetch detail pages for up t
 # they exist only because that memory-starved VM's Chrome hangs in UC mode
 # (see scrapers/indeed/config.py's uc_enabled docstring). On this machine
 # they silently turned the stealth off, and every run from the desktop
-# button was challenged by Cloudflare on search page 1 ("Indeed to Neon"
-# showed outcome=blocked, 0 jobs). Plain headless Selenium is a documented
+# button was challenged by Cloudflare on search page 1 (outcome=blocked,
+# 0 jobs). Plain headless Selenium is a documented
 # fingerprinting signal on Indeed; do not re-add those two overrides here.
 $env:INDEED_UC_ENABLED = 'true'
 $env:INDEED_HEADLESS = 'false'

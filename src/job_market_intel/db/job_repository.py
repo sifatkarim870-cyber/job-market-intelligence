@@ -469,6 +469,9 @@ class JobRepository(AbstractRepository[Any]):
             if isinstance(job.posting_date, datetime)
             else (job.posting_date or date.today())
         )
+        # The publisher's date and the scrape-date substitute are different
+        # facts. Record which one this is at insert; never rewrite it later.
+        p_source = "source" if job.posting_date else "scrape_fallback"
         # closing_date is optional metadata (not every source provides an
         # expiration date -- see CleanedJob.closing_date's docstring), so
         # unlike p_date above it has no "today" fallback: None stays None.
@@ -482,15 +485,33 @@ class JobRepository(AbstractRepository[Any]):
             job.closing_date.date() if isinstance(job.closing_date, datetime) else job.closing_date
         )
 
-        # Check existing job by (source_id, source_job_id)
-        existing = session.execute(
-            text(
-                "SELECT job_id, posting_date, content_hash FROM core.jobs "
-                "WHERE source_id = :source_id AND source_job_id = :source_job_id "
-                "ORDER BY posting_date DESC LIMIT 1"
-            ),
-            {"source_id": source_id, "source_job_id": job.source_job_id},
-        ).first()
+        # Identity: a publisher-supplied posting_date is part of the key, so a
+        # genuine re-listing on a new date is a new row. A fallback date is not
+        # identity -- it is today's scrape date and changes every run -- so
+        # those rows are matched on (source_id, source_job_id) and keep their
+        # original stored date.
+        if job.posting_date is None:
+            existing = session.execute(
+                text(
+                    "SELECT job_id, posting_date, content_hash FROM core.jobs "
+                    "WHERE source_id = :source_id AND source_job_id = :source_job_id "
+                    "ORDER BY posting_date DESC LIMIT 1"
+                ),
+                {"source_id": source_id, "source_job_id": job.source_job_id},
+            ).first()
+        else:
+            existing = session.execute(
+                text(
+                    "SELECT job_id, posting_date, content_hash FROM core.jobs "
+                    "WHERE source_id = :source_id AND source_job_id = :source_job_id "
+                    "AND posting_date = :posting_date LIMIT 1"
+                ),
+                {
+                    "source_id": source_id,
+                    "source_job_id": job.source_job_id,
+                    "posting_date": p_date,
+                },
+            ).first()
 
         currency_id = self.get_currency_id_by_code(session, job.currency_iso_code)
         # None for sources that don't report an employment type (RemoteOK,
@@ -772,7 +793,7 @@ class JobRepository(AbstractRepository[Any]):
                     "INSERT INTO core.jobs "
                     "(source_id, source_job_id, original_url, company_id, job_title, "
                     "location_id, employment_type_id, education_level_id, experience_level_id, "
-                    "remote_work_type_id, job_category_id, application_url, application_method, visa_sponsorship, relocation_support, education_field_raw, education_field_normalized, experience_years_min, experience_years_max, seniority_role_type, is_managerial, work_schedule, skills_normalized, benefits_normalized, posting_date, closing_date, "
+                    "remote_work_type_id, job_category_id, application_url, application_method, visa_sponsorship, relocation_support, education_field_raw, education_field_normalized, experience_years_min, experience_years_max, seniority_role_type, is_managerial, work_schedule, skills_normalized, benefits_normalized, posting_date, posting_date_source, closing_date, "
                     "first_scraped_at, last_scraped_at, "
                     "last_scraping_session_id, "
                     "job_status, content_hash, data_quality_score, job_title_en) "
@@ -780,7 +801,7 @@ class JobRepository(AbstractRepository[Any]):
                     "(:source_id, :source_job_id, :original_url, :company_id, :job_title, "
                     ":location_id, :employment_type_id, :education_level_id, :experience_level_id, "
                     ":remote_work_type_id, :job_category_id, :application_url, :application_method, "
-                    ":visa_sponsorship, :relocation_support, :education_field_raw, :education_field_normalized, :experience_years_min, :experience_years_max, :seniority_role_type, :is_managerial, :work_schedule, :skills_normalized, :benefits_normalized, :posting_date, :closing_date, "
+                    ":visa_sponsorship, :relocation_support, :education_field_raw, :education_field_normalized, :experience_years_min, :experience_years_max, :seniority_role_type, :is_managerial, :work_schedule, :skills_normalized, :benefits_normalized, :posting_date, :posting_date_source, :closing_date, "
                     "now(), now(), :session_id, "
                     "'active', :content_hash, :data_quality_score, :job_title_en) "
                     "RETURNING job_id"
@@ -818,6 +839,7 @@ class JobRepository(AbstractRepository[Any]):
                     "skills_normalized": job.skills_normalized,
                     "benefits_normalized": job.benefits_normalized,
                     "posting_date": p_date,
+                    "posting_date_source": p_source,
                     "closing_date": c_date,
                     "session_id": session_id,
                     "content_hash": content_hash,
@@ -924,7 +946,7 @@ class JobRepository(AbstractRepository[Any]):
         holds for the whole batch and a CI step timeout discards all of
         it. Observed on HR.ge on 2026-10-10: the detail phase had been
         trimmed to fit, then persistence ran 12.5 minutes over ~3,560
-        rows against Neon and the kill rolled back every row. Default 0
+        rows against a hosted database and the kill rolled back every row. Default 0
         keeps the caller's unit-of-work in charge and changes nothing for
         the existing callers.
 

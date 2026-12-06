@@ -83,18 +83,17 @@ class TestDatabaseConfig:
         """Neutralise every input `db.target.resolve_dsn()` consults.
 
         Clearing DATABASE_URL and the DB_* parts is not enough. resolve_dsn()
-        also reads CI_DATABASE_URL, CI_CONTAINER_DB and GITHUB_ACTIONS, and on
-        a GitHub runner GITHUB_ACTIONS is "true", so it falls through to
-        CONTAINER_DSN (jmi_ci) regardless. "Nothing is configured" then never
-        holds, get_database_config() never raises, and a URL built from DB_*
-        parts comes back containing jmi_ci.
+        also reads CI_CONTAINER_DB and GITHUB_ACTIONS, and on a GitHub runner
+        GITHUB_ACTIONS is "true", so it falls through to CONTAINER_DSN
+        (jmi_ci) regardless. "Nothing is configured" then never holds,
+        get_database_config() never raises, and a URL built from DB_* parts
+        comes back containing jmi_ci.
 
         These tests passed only because the machine that wrote them was not CI.
         Found by the quality gate on its first run.
         """
         for var in (
             "DATABASE_URL",
-            "CI_DATABASE_URL",
             "CI_CONTAINER_DB",
             "GITHUB_ACTIONS",
             "JMI_USE_REMOTE_DB",

@@ -2,7 +2,7 @@
 Step 30 - Exploratory Data Analysis
 Explainable AI Job Market Intelligence Platform
 
-Connects to Neon PRODUCTION (read-only), pulls the current dataset, and
+Connects to the local corpus database (read-only), pulls the current dataset, and
 produces:
  - analysis/step30_eda/output/*.png  (chart images)
  - analysis/step30_eda/output/report.md  (narrative report embedding them)
@@ -31,11 +31,9 @@ rationale):
      ignoring it until someone notices.
 
 Usage:
-    Set the NEON_PROD_DATABASE_URL environment variable first (never commit
-    its value):
+    Set the DATABASE_URL environment variable first (never commit its value):
 
-        $env:NEON_PROD_DATABASE_URL = "postgresql://...neon.tech/neondb?"`
-            + "sslmode=require&channel_binding=require"
+        $env:DATABASE_URL = "postgresql://app_user:changeme@localhost:5432/job_market_intelligence"
 
     Then, from the project root:
 
@@ -70,10 +68,10 @@ def log(msg: str) -> None:
 
 
 def get_connection() -> Engine:
-    dsn = os.environ.get("NEON_PROD_DATABASE_URL")
+    dsn = os.environ.get("DATABASE_URL")
     if not dsn:
         raise SystemExit(
-            "NEON_PROD_DATABASE_URL is not set. This script deliberately does "
+            "DATABASE_URL is not set. This script deliberately does "
             "not embed a production credential, since it lives in git. Set "
             "the environment variable and re-run - see README.md."
         )
@@ -319,7 +317,7 @@ def build_report(
     lines.append("# Step 30 - Exploratory Data Analysis")
     lines.append("")
     lines.append(
-        f"Generated against Neon production. Dataset size at generation time: "
+        f"Generated against the local corpus database. Dataset size at generation time: "
         f"**{total} jobs**."
     )
     lines.append("")
@@ -498,7 +496,7 @@ def build_report(
 
 def main() -> int:
     OUTPUT_DIR.mkdir(parents=True, exist_ok=True)
-    log("Connecting to Neon production...")
+    log("Connecting to the local corpus database...")
     conn = get_connection()
     log("Connected. Loading data...")
 

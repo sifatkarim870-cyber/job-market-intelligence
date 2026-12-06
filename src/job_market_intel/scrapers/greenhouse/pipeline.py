@@ -149,7 +149,7 @@ class GreenhousePipeline:
             #
             # Greenhouse is the only scraper that saves row-by-row through
             # save_cleaned_job instead of the batched save_cleaned_jobs(), which
-            # is what makes it the slowest source against Neon: measured 1.4-2.7
+            # is what makes it the slowest source against a hosted CI database: measured 1.4-2.7
             # s/row in CI, so the 2,500-row budget needs 60-110 minutes. CI caps
             # the step at the registry's 45 minutes, so the process was killed
             # mid-transaction and Postgres rolled the whole thing back --

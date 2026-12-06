@@ -23,15 +23,16 @@
 -- during Step 5's original development and never made it back into
 -- job_market_intelligence_schema.sql or into any migration file in this
 -- repo, so every environment built from schema.sql alone (confirmed via a
--- fresh Neon database created for the cloud-scheduling migration) is
+-- fresh database created for the cloud-scheduling migration) is
 -- missing it and fails on seed.cities.seed_cities with:
 --   psycopg.errors.InvalidColumnReference: there is no unique or exclusion
 --   constraint matching the ON CONFLICT specification
 --
 -- This migration captures that already-real local index so any future
--- fresh database (a new Neon branch, a teammate's machine, CI) matches
--- what local has actually been running against all along, instead of
--- relying on an undocumented manual fix that only exists on one laptop.
+-- fresh database (a CI container, a teammate's machine, a rebuilt local
+-- DB) matches what local has actually been running against all along,
+-- instead of relying on an undocumented manual fix that only exists on one
+-- laptop.
 --
 -- WHAT THIS DOES
 -- ----------------
@@ -49,11 +50,9 @@
 --   & "C:\Program Files\PostgreSQL\18\bin\psql.exe" -U postgres -h localhost -d job_market_intelligence -f add_cities_nullsafe_unique_index.sql
 --   & "C:\Program Files\PostgreSQL\18\bin\psql.exe" -U postgres -h localhost -d job_market_intelligence_test -f add_cities_nullsafe_unique_index.sql
 --
--- Neon (both branches -- production is missing this index because it was
--- built from schema.sql alone; test is missing it too because it was
--- branched from production before this fix):
---   & "C:\Program Files\PostgreSQL\18\bin\psql.exe" "<neon-production-connection-string>" -f add_cities_nullsafe_unique_index.sql
---   & "C:\Program Files\PostgreSQL\18\bin\psql.exe" "<neon-test-connection-string>" -f add_cities_nullsafe_unique_index.sql
+-- Any freshly rebuilt database (the test database, a CI container -- both
+-- are built from schema.sql alone and therefore lack this index):
+--   & "C:\Program Files\PostgreSQL\18\bin\psql.exe" -U postgres -h localhost -d job_market_intelligence_test -f add_cities_nullsafe_unique_index.sql
 -- ============================================================================
 
 BEGIN;

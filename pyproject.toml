@@ -4,7 +4,7 @@ version = "0.1.0"
 description = "Explainable AI Job Market Intelligence Platform — data foundation for a research-grade, multi-source job posting dataset."
 readme = "README.md"
 requires-python = ">=3.11"
-license = { text = "Proprietary" }
+license = { text = "MIT" }
 authors = [
     { name = "Job Market Intelligence Team" },
 ]
@@ -225,7 +225,7 @@ ignore_missing_imports = true
 minversion = "8.0"
 testpaths = ["tests"]
 pythonpath = ["."]
-addopts = "-ra -q --cov=src/job_market_intel --cov-report=term-missing"
+addopts = "-ra -q --import-mode=importlib --cov=src/job_market_intel --cov-report=term-missing"
 markers = [
     "requires_live_db: needs TEST_DATABASE_URL pointing at a live, schema-applied PostgreSQL instance (auto-skipped otherwise; see tests/integration/conftest.py).",
 ]

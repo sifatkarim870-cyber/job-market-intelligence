@@ -25,6 +25,7 @@ from loguru import logger
 
 from job_market_intel.common.config import get_settings
 from job_market_intel.common.logger import configure_logging
+from job_market_intel.common.runner import runner_exit_code
 from job_market_intel.scrapers.indeed import IndeedError, IndeedPipeline
 
 # Outcome values written to the summary JSON.
@@ -184,7 +185,7 @@ def main() -> int:
     if any_blocked:
         logger.warning("Indeed run stopped early on a controlled block — see summary above.")
     logger.info("Indeed pipeline run finished.")
-    return 0
+    return runner_exit_code(run_results, store_db=store_db)
 
 
 if __name__ == "__main__":

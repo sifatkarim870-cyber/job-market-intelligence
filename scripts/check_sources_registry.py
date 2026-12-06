@@ -2,8 +2,8 @@
 
 Catches the class of bug where a scraper is fully built, seeded, and working
 locally but absent from the registry -- and therefore in no CI matrix and on no
-cron, so it silently never runs. arbeitnow sat in exactly that state: seeded on
-Neon, 353 rows local, and absent from config/sources.json.
+cron, so it silently never runs. arbeitnow sat in exactly that state: seeded
+locally, 353 rows, and absent from config/sources.json.
 
 Run:  uv run python scripts/check_sources_registry.py
 """

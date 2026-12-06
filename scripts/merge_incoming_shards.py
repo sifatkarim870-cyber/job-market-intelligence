@@ -3,7 +3,7 @@
 The problem this solves
 -----------------------
 CI now runs against an EPHEMERAL Postgres service container (see scrape_api.yml
-for why the hosted Neon one is gone). Each job seeds that container from the
+for why there is no hosted database). Each job seeds that container from the
 ``state/`` snapshot and throws it away at the end. ``core.jobs`` is deliberately
 NOT part of that snapshot -- there is no unique constraint that makes seeding
 deduplication state safe -- so every CI run starts with an EMPTY ``core.jobs``
@@ -40,12 +40,11 @@ merged:
   * insert ``salary.job_salaries`` rows where salary data is present
   * record the shard in ``public.ci_merged_shards`` so a re-run is a no-op
 
-``company_id`` is NOT NULL and the shard has no company column at all (there is
-no ``ref.companies``; company identity is derived from the description text at
-ingest). CI rows therefore get the UNKNOWN_COMPANY sentinel rather than a
-fabricated employer. This is a real loss of fidelity -- local's own rows have
-resolved companies -- and it is recorded in the shard merge log so it is
-visible rather than silent.
+``company_id`` is NOT NULL. Shards have carried ``company_name`` since
+2026-11-04; before that they did not, so rows merged from older shards keep the
+UNKNOWN_COMPANY sentinel. New shards resolve the real employer from the shard
+instead of assigning the sentinel to every row -- that bug put 62,059 postings
+behind one fabricated company and poisoned dedup, which groups on employer.
 
 Safety
 ------
@@ -107,8 +106,9 @@ CREATE TABLE IF NOT EXISTS {LEDGER_TABLE} (
 );
 """
 
-#: company_id is NOT NULL on core.jobs but no company column exists in the
-#: shard, so merged CI rows point here rather than at a fabricated employer.
+#: Fallback for a shard row with no usable company_name. Shards written before
+#: 2026-11-04 have no company column at all; newer shards resolve the real
+#: employer, so this is a last resort rather than the default.
 UNKNOWN_COMPANY_NAME = "(unknown -- merged from CI shard)"
 
 #: shard columns that are labels in the Parquet but ids in the database.
@@ -292,6 +292,57 @@ def unknown_company_id(engine) -> int:
     return company_id
 
 
+def resolve_shard_companies(
+    engine, rows: list[dict], cache: dict[str, int] | None = None
+) -> dict[str, int]:
+    """``company_name`` -> ``company_id`` for one shard, creating missing rows.
+
+    ``core.companies`` has no unique constraint on ``normalized_name``, so this
+    is a SELECT-then-INSERT rather than ``ON CONFLICT``. The merge is a single
+    process, and the cache is shared across shards, so a name is inserted at
+    most once per run. Names are matched case-insensitively, matching
+    ``JobRepository.get_or_create_company``.
+
+    Old shards (before 2026-11-04) have no ``company_name`` column at all; this
+    returns an empty map for them and the caller falls back to the sentinel.
+    """
+    cache = cache if cache is not None else {}
+    by_name: dict[str, int] = {}
+    names = {str(r.get("company_name")).strip() for r in rows if r.get("company_name")}
+    names.discard("")
+    if not names:
+        return by_name
+
+    with engine.begin() as conn:
+        for name in names:
+            normalized = name.lower()
+            company_id = cache.get(normalized)
+            if company_id is None:
+                row = conn.execute(
+                    text(
+                        "SELECT company_id FROM core.companies "
+                        "WHERE normalized_name = :n ORDER BY company_id LIMIT 1"
+                    ),
+                    {"n": normalized},
+                ).first()
+                if row:
+                    company_id = int(row[0])
+                else:
+                    company_id = int(
+                        conn.execute(
+                            text(
+                                "INSERT INTO core.companies "
+                                "(company_name, normalized_name, is_verified) "
+                                "VALUES (:n, :norm, false) RETURNING company_id"
+                            ),
+                            {"n": name, "norm": normalized},
+                        ).scalar_one()
+                    )
+                cache[normalized] = company_id
+            by_name[name] = company_id
+    return by_name
+
+
 def _as_date(value) -> dt.date | None:
     if value is None:
         return None
@@ -358,7 +409,8 @@ def insert_shard(
     rows: list[dict],
     source_code: str,
     maps: dict[str, dict[str, int]],
-    company_id: int,
+    company_by_name: dict[str, int],
+    fallback_company_id: int,
     shard_path: str,
 ) -> tuple[int, int]:
     """Fold one shard's rows into local. Returns (inserted, conflicted)."""
@@ -375,7 +427,7 @@ def insert_shard(
             normalized_title_id, job_category_id, employment_type_id,
             experience_level_id, education_level_id, num_vacancies,
             visa_sponsorship, relocation_support, application_method,
-            application_url, posting_date, closing_date, first_scraped_at,
+            application_url, posting_date, posting_date_source, closing_date, first_scraped_at,
             last_scraped_at, job_status, content_hash, data_quality_score,
             language_code, job_title_en, created_at, updated_at
         ) VALUES (
@@ -384,7 +436,7 @@ def insert_shard(
             :normalized_title_id, :job_category_id, :employment_type_id,
             :experience_level_id, :education_level_id, :num_vacancies,
             :visa_sponsorship, :relocation_support, :application_method,
-            :application_url, :posting_date, :closing_date, :first_scraped_at,
+            :application_url, :posting_date, :posting_date_source, :closing_date, :first_scraped_at,
             :last_scraped_at, :job_status, :content_hash, :data_quality_score,
             :language_code, :job_title_en, now(), now()
         )
@@ -401,14 +453,28 @@ def insert_shard(
             logger.warning("skipping {}: no posting_date", row.get("source_job_id"))
             continue
 
+        raw_source = row.get("posting_date_source")
+        if raw_source in ("source", "scrape_fallback"):
+            p_source = raw_source
+        else:
+            # Shards written before 2026-11-08 have no provenance column.
+            # Infer conservatively: a date equal to the first scrape date is
+            # treated as the fallback, never as a publisher date.
+            first = row.get("first_scraped_at")
+            first_date = first.date() if isinstance(first, dt.datetime) else _as_date(first)
+            p_source = "scrape_fallback" if first_date and posting_date == first_date else "source"
+
+        raw_company = row.get("company_name")
+        company_name = str(raw_company).strip() if raw_company else ""
         params = {
             "source_id": maps["source_code"].get(source_code),
             "source_job_id": _text(row.get("source_job_id")),
             "original_url": _text(row.get("job_url")) or "",
-            "company_id": company_id,
+            "company_id": company_by_name.get(company_name, fallback_company_id),
             "job_title": _text(row.get("title_original")) or "",
             "location_id": location_by_raw.get(row.get("location_raw")),
             "posting_date": posting_date,
+            "posting_date_source": p_source,
             "closing_date": _as_date(row.get("closing_date")),
             "first_scraped_at": row.get("first_scraped_at") or dt.datetime.now(dt.UTC),
             "last_scraped_at": row.get("last_scraped_at") or row.get("first_scraped_at"),
@@ -435,14 +501,28 @@ def insert_shard(
         params["normalized_title_id"] = maps["normalized_title_id"].get(str(nti)) if nti else None
 
         with engine.begin() as conn:
-            existing = conn.execute(
-                text(
-                    "SELECT job_id, posting_date FROM core.jobs "
-                    "WHERE source_id = :source_id AND source_job_id = :source_job_id "
-                    "ORDER BY first_scraped_at, posting_date LIMIT 1"
-                ),
-                {"source_id": params["source_id"], "source_job_id": params["source_job_id"]},
-            ).first()
+            if p_source == "scrape_fallback":
+                existing = conn.execute(
+                    text(
+                        "SELECT job_id, posting_date FROM core.jobs "
+                        "WHERE source_id = :source_id AND source_job_id = :source_job_id "
+                        "ORDER BY first_scraped_at, posting_date LIMIT 1"
+                    ),
+                    {"source_id": params["source_id"], "source_job_id": params["source_job_id"]},
+                ).first()
+            else:
+                existing = conn.execute(
+                    text(
+                        "SELECT job_id, posting_date FROM core.jobs "
+                        "WHERE source_id = :source_id AND source_job_id = :source_job_id "
+                        "AND posting_date = :posting_date LIMIT 1"
+                    ),
+                    {
+                        "source_id": params["source_id"],
+                        "source_job_id": params["source_job_id"],
+                        "posting_date": posting_date,
+                    },
+                ).first()
 
             if existing is not None:
                 # Already have this posting, possibly under a different
@@ -702,7 +782,8 @@ def main(argv: list[str] | None = None) -> int:
         return 0
 
     maps = label_maps(engine)
-    company_id = unknown_company_id(engine)
+    company_cache: dict[str, int] = {}
+    fallback_company_id = unknown_company_id(engine)
 
     total_in = total_new = total_conflict = 0
     for code, path, expected_rows in candidates:
@@ -740,7 +821,10 @@ def main(argv: list[str] | None = None) -> int:
             total_in += len(rows)
             continue
 
-        inserted, conflicted = insert_shard(engine, rows, code, maps, company_id, path)
+        company_by_name = resolve_shard_companies(engine, rows, company_cache)
+        inserted, conflicted = insert_shard(
+            engine, rows, code, maps, company_by_name, fallback_company_id, path
+        )
         with engine.begin() as conn:
             conn.execute(
                 text(

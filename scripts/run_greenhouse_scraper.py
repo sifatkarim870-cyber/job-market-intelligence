@@ -22,6 +22,7 @@ from loguru import logger
 
 from job_market_intel.common.config import get_settings
 from job_market_intel.common.logger import configure_logging
+from job_market_intel.common.runner import runner_exit_code
 from job_market_intel.scrapers.greenhouse import (
     GreenhousePipeline,
     GreenhouseSettings,
@@ -48,31 +49,17 @@ def main() -> int:  # noqa: C901 - a flat CLI surface
     parser.add_argument(
         "--dsn",
         help=(
-            "Target database. IMPORTANT: without this the scraper writes to "
-            "DATABASE_URL, which .env points at NEON -- not the laptop. "
-            "LOCAL_DATABASE_URL exists in .env but no code reads it, so a plain "
-            "run silently inserts into Neon."
+            "Target database. Without this the scraper uses DATABASE_URL from "
+            "the environment (or the CI container inside GitHub Actions)."
         ),
     )
     args = parser.parse_args()
 
     if args.dsn:
-        # CI_DATABASE_URL, not DATABASE_URL.
-        #
-        # db.target.resolve_dsn() consults CI_DATABASE_URL first precisely so a
-        # scraper never has to repoint the environment, and this used to set
-        # DATABASE_URL instead. That is invisible while the two agree and
-        # actively wrong when they do not: with --dsn absent and an unset
-        # secret, the workflow still exports DATABASE_URL="" (GitHub renders an
-        # unset secret as the empty string), so the resolver fell through to
-        # "no configuration" and the run died with
-        #   No database configuration found.
-        # Overwriting DATABASE_URL here also silently outranked the hosted DSN
-        # whenever the two were configured differently.
-        #
         # Set before anything calls get_database_config(), which reads the
-        # environment at call time.
-        os.environ["CI_DATABASE_URL"] = args.dsn
+        # environment at call time. DATABASE_URL is the single override now
+        # that there is no separate hosted database.
+        os.environ["DATABASE_URL"] = args.dsn
 
     settings = get_settings()
     configure_logging(log_dir="logs", console_level=settings.log_level, file_level="DEBUG")
@@ -127,7 +114,7 @@ def main() -> int:  # noqa: C901 - a flat CLI surface
         print("DRY-RUN MODE (--no-db active): Database storage skipped.")
     print("=" * 70)
 
-    return 0
+    return runner_exit_code(result, store_db=store_db)
 
 
 if __name__ == "__main__":

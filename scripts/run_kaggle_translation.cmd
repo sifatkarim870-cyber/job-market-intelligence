@@ -38,5 +38,9 @@ if not exist "%UV%" (
 )
 
 cd /d "%REPO%"
-"%UV%" run --with kaggle python "%REPO%\scripts\kaggle_watchdog_local.py" >> "%LOGDIR%\kaggle_translation.log" 2>&1
+REM `six` is required by kaggle's import chain but is missing from the
+REM resolver's dependency set in this environment; without it every
+REM `kaggle kernels status` returns UNKNOWN and the watchdog cannot see a
+REM queued/running GPU session.
+"%UV%" run --with kaggle --with six python "%REPO%\scripts\kaggle_watchdog_local.py" >> "%LOGDIR%\kaggle_translation.log" 2>&1
 exit /b %ERRORLEVEL%

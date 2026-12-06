@@ -54,7 +54,6 @@ def _clean_db_env(monkeypatch):
         # had only ever been run on the laptop that wrote them; the quality
         # gate found it on its first run.
         "GITHUB_ACTIONS",
-        "CI_DATABASE_URL",
         "CI_CONTAINER_DB",
         "JMI_USE_REMOTE_DB",
     ):

@@ -100,18 +100,19 @@ CREATE INDEX IF NOT EXISTS idx_reed_search_queue_status_last_scraped
 -- creates it, or app_user silently fails with permission denied the first
 -- time real code touches it.
 --
--- Guarded, because app_user exists on the local Postgres but NOT on Neon,
--- where you connect as the owner role (neondb_owner) and that role already
+-- Guarded, because app_user exists on the local Postgres but not on every
+-- deployment, where you connect as the owner role and that role already
 -- has full access to the table it just created. An unguarded GRANT fails
 -- there with: role "app_user" does not exist -- which rolled this whole
--- migration back the first time it was run against Neon (2026-09-28).
+-- migration back the first time it was run against a fresh managed
+-- database (2026-09-28).
 -- ----------------------------------------------------------------------------
 DO $$
 BEGIN
     IF EXISTS (SELECT 1 FROM pg_roles WHERE rolname = 'app_user') THEN
         GRANT SELECT, INSERT, UPDATE, DELETE ON ops.reed_search_queue TO app_user;
     ELSE
-        RAISE NOTICE 'Role app_user does not exist; skipping GRANT (expected on Neon).';
+        RAISE NOTICE 'Role app_user does not exist; skipping GRANT (expected when the role is absent).';
     END IF;
 END
 $$;

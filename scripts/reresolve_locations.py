@@ -152,7 +152,7 @@ def main(argv: list[str] | None = None) -> int:  # noqa: C901 - one linear audit
 
         # Sources that never produced an alias row at all. Their jobs reached
         # this row without ever passing through resolve_and_cache_location --
-        # the Neon->local merge mapped location_id by raw text and wrote no
+        # the CI->local merge mapped location_id by raw text and wrote no
         # audit trail -- so there is no per-alias text to check agreement
         # against. For a single-country board the home country is still the
         # honest floor, so these are attributed directly.

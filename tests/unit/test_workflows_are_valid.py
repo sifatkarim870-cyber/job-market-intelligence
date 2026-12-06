@@ -26,8 +26,13 @@ import yaml
 
 WORKFLOW_DIR = pathlib.Path(__file__).resolve().parents[2] / ".github" / "workflows"
 
-#: No workflow should reference the dead provider's secret.
-DEAD_SECRET = "secrets.DATABASE_URL"
+#: No workflow should reference a hosted database secret; there is no hosted DB.
+DEAD_SECRETS = (
+    "secrets.DATABASE_URL",
+    "secrets.CI_DATABASE_URL",
+    "CI_DATABASE_URL",
+    "NEON_DATABASE_URL",
+)
 
 
 class StrictLoader(yaml.SafeLoader):
@@ -63,29 +68,30 @@ def test_workflow_has_no_duplicate_keys(path: pathlib.Path):
 
 
 @pytest.mark.parametrize("path", workflow_files(), ids=lambda p: p.name)
-def test_workflow_does_not_use_the_dead_neon_secret(path: pathlib.Path):
-    """The Neon quota is exhausted; every reference to it is a dead branch.
+def test_workflow_does_not_use_a_hosted_database_secret(path: pathlib.Path):
+    """There is no hosted database; CI uses a throwaway container.
 
-    The one allowed occurrence is inside a comment explaining the history, so
-    the test asserts on active uses rather than raw text.
+    The one allowed occurrence is inside a comment, so the test asserts on
+    active uses rather than raw text.
     """
     text = path.read_text(encoding="utf-8")
     active = [
         line
         for line in text.splitlines()
-        if DEAD_SECRET in line and not line.lstrip().startswith("#")
+        if any(secret in line for secret in DEAD_SECRETS)
+        and not line.lstrip().startswith("#")
     ]
-    assert not active, f"{path.name} still uses {DEAD_SECRET}: {active}"
+    assert not active, f"{path.name} still uses a hosted database secret: {active}"
 
 
 @pytest.mark.parametrize("path", workflow_files(), ids=lambda p: p.name)
 def test_steps_that_dump_a_database_name_one(path: pathlib.Path):
     """A step that actually dumps must say which database it dumps.
 
-    A step with no DATABASE_URL/CI_DATABASE_URL silently inherits whatever the
-    job set, or falls through to the local default and dumps that. That is how
-    the pg_dump step kept targeting Neon after the rest of its workflow had
-    moved: it carried its own hardcoded reference and nothing tied it to the
+    A step with no DATABASE_URL silently inherits whatever the job set, or
+    falls through to the local default and dumps that. That is how the pg_dump
+    step once kept targeting a different database than the rest of its
+    workflow: it carried its own hardcoded reference and nothing tied it to the
     seeded database.
 
     The check is on the pg_dump INVOCATION, not the mention: one step installs
@@ -100,7 +106,7 @@ def test_steps_that_dump_a_database_name_one(path: pathlib.Path):
             if '"$PG_BIN/pg_dump" -h' not in run:
                 continue
             env = step.get("env") or {}
-            assert "CI_DATABASE_URL" in env or "DATABASE_URL" in env, (
+            assert "DATABASE_URL" in env, (
                 f"{path.name}::{job_name}::{name} dumps without naming a DSN"
             )
 
@@ -118,7 +124,7 @@ def test_seed_steps_name_a_dsn(path: pathlib.Path):
                 f"{path.name}::{job_name}::{step.get('name')} restores without --dsn, "
                 "so it defaults to the laptop's DSN and fails on every runner"
             )
-            assert "CI_DATABASE_URL" in (step.get("env") or {}), (
+            assert "postgres:postgres@localhost:5432/jmi_ci" in run, (
                 f"{path.name}::{job_name}::{step.get('name')} restores without "
-                "passing the hosted DSN in its environment"
+                "pointing at the CI container DSN"
             )

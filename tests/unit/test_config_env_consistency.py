@@ -117,12 +117,11 @@ def _db_config_source_derived_vars() -> set[str]:
     bug one level removed), a test here fails instead of both silently
     agreeing with each other while being wrong.
 
-    ``db/target.py`` is scanned as well. ``DATABASE_URL`` and
-    ``CI_DATABASE_URL`` moved out of ``db/config.py`` when the hosted-database
-    precedence and credential encoding were extracted into ``db.target``;
-    scanning only the original file made this test report the two names as
-    "declared but never read" and fail, which is the test correctly noticing
-    that the reads had moved rather than the declaration being wrong.
+    ``db/target.py`` is scanned as well. ``DATABASE_URL`` moved out of
+    ``db/config.py`` when credential encoding was extracted into
+    ``db.target``; scanning only the original file made this test report the
+    name as "declared but never read" and fail, which is the test correctly
+    noticing that the read had moved rather than the declaration being wrong.
 
     Runner-set variables are excluded: ``GITHUB_ACTIONS`` is read to detect CI
     but is not a setting anyone configures.

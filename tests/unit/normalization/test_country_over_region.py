@@ -55,12 +55,12 @@ from job_market_intel.normalization.geographic_resolution import (
 #:
 #: NOT ``job_market_intel.db.session.get_session()``, which resolves the DSN
 #: from the environment. tests/integration/test_database.py's
-#: ``_hermetic_dsn_env`` clears ``DATABASE_URL``, ``CI_DATABASE_URL``,
-#: ``CI_CONTAINER_DB`` and ``GITHUB_ACTIONS`` to neutralise DSN lookup for its
-#: own purposes, and that reaches every test that runs after it -- which is
-#: exactly this file, since tests/integration/ sorts before tests/unit/.
-#: Measured: all ten DB-touching integration test files break this module, and
-#: none of them has anything to do with Georgia.
+#: ``_hermetic_dsn_env`` clears ``DATABASE_URL``, ``CI_CONTAINER_DB`` and
+#: ``GITHUB_ACTIONS`` to neutralise DSN lookup for its own purposes, and that
+#: reaches every test that runs after it -- which is exactly this file, since
+#: tests/integration/ sorts before tests/unit/. Measured: all ten DB-touching
+#: integration test files break this module, and none of them has anything to
+#: do with Georgia.
 DSN = "postgresql+psycopg://app_user:changeme@localhost:5432/job_market_intelligence"
 
 

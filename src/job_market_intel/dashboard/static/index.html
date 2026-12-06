@@ -1,0 +1,598 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Job Market Intelligence — Live PostgreSQL Dashboard</title>
+  <script src="https://cdn.plot.ly/plotly-2.35.2.min.js"></script>
+  <style>
+    :root {
+      --bg: #0f172a;
+      --panel: #1e293b;
+      --panel-alt: #162032;
+      --border: #334155;
+      --text: #f1f5f9;
+      --muted: #94a3b8;
+      --accent: #38bdf8;
+      --accent-2: #10b981;
+      --warn: #f59e0b;
+      --danger: #ef4444;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+    }
+    header {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 14px 24px;
+      background: #0b1220;
+      border-bottom: 1px solid var(--border);
+      position: sticky;
+      top: 0;
+      z-index: 20;
+    }
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+    .brand-badge {
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      background: var(--accent-2);
+      box-shadow: 0 0 10px var(--accent-2);
+      animation: pulse 2s infinite;
+    }
+    @keyframes pulse {
+      0%, 100% { opacity: 1; }
+      50% { opacity: 0.4; }
+    }
+    .brand h1 {
+      margin: 0;
+      font-size: 18px;
+      font-weight: 600;
+      letter-spacing: 0.2px;
+    }
+    .brand small {
+      color: var(--muted);
+      display: block;
+      font-size: 12px;
+    }
+    .controls-right {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+      font-size: 12px;
+    }
+    .pill {
+      background: var(--panel);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 6px 10px;
+      color: var(--muted);
+    }
+    .pill strong { color: var(--text); }
+    select, button {
+      background: var(--panel);
+      color: var(--text);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 6px 10px;
+      font-size: 12px;
+      cursor: pointer;
+    }
+    button.primary {
+      background: #0284c7;
+      border-color: #0369a1;
+      font-weight: 600;
+    }
+    button.primary:hover { background: #0369a1; }
+    .slicers {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+      gap: 10px;
+      padding: 12px 24px;
+      background: var(--panel-alt);
+      border-bottom: 1px solid var(--border);
+    }
+    .slicer label {
+      display: block;
+      font-size: 11px;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+      color: var(--muted);
+      margin-bottom: 4px;
+    }
+    .slicer select { width: 100%; }
+    .tabs {
+      display: flex;
+      gap: 6px;
+      padding: 12px 24px 0;
+      border-bottom: 1px solid var(--border);
+      background: var(--bg);
+    }
+    .tab {
+      padding: 10px 16px;
+      border-radius: 8px 8px 0 0;
+      border: 1px solid transparent;
+      border-bottom: none;
+      background: transparent;
+      color: var(--muted);
+      font-weight: 600;
+      font-size: 13px;
+    }
+    .tab.active {
+      background: var(--panel);
+      border-color: var(--border);
+      color: var(--accent);
+    }
+    main {
+      padding: 18px 24px 36px;
+      max-width: 1600px;
+      margin: 0 auto;
+    }
+    .tab-pane { display: none; }
+    .tab-pane.active { display: block; }
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(185px, 1fr));
+      gap: 12px;
+      margin-bottom: 16px;
+    }
+    .kpi-card {
+      background: var(--panel);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 14px 16px;
+    }
+    .kpi-title {
+      font-size: 11px;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+      color: var(--muted);
+    }
+    .kpi-value {
+      font-size: 26px;
+      font-weight: 700;
+      margin-top: 6px;
+      color: var(--text);
+    }
+    .kpi-sub {
+      font-size: 12px;
+      color: var(--accent-2);
+      margin-top: 4px;
+    }
+    .chart-grid {
+      display: grid;
+      grid-template-columns: repeat(12, 1fr);
+      gap: 14px;
+    }
+    .card {
+      background: var(--panel);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 14px;
+      min-height: 350px;
+    }
+    .col-12 { grid-column: span 12; }
+    .col-8 { grid-column: span 8; }
+    .col-6 { grid-column: span 6; }
+    .col-4 { grid-column: span 4; }
+    @media (max-width: 1000px) {
+      .col-8, .col-6, .col-4 { grid-column: span 12; }
+    }
+    .card h3 {
+      margin: 0 0 8px;
+      font-size: 14px;
+      font-weight: 600;
+      color: var(--text);
+    }
+    .plot { width: 100%; height: 310px; }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 12px;
+    }
+    th, td {
+      text-align: left;
+      padding: 8px 10px;
+      border-bottom: 1px solid var(--border);
+    }
+    th {
+      color: var(--muted);
+      font-weight: 600;
+      text-transform: uppercase;
+      font-size: 11px;
+    }
+    tr:hover td { background: rgba(56, 189, 248, 0.06); }
+    .badge {
+      display: inline-block;
+      padding: 2px 7px;
+      border-radius: 999px;
+      font-size: 11px;
+      font-weight: 600;
+    }
+    .badge-ok { background: rgba(16, 185, 129, 0.18); color: #34d399; }
+    .badge-warn { background: rgba(245, 158, 11, 0.18); color: #fbbf24; }
+    .status-bar { font-size: 12px; color: var(--muted); }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="brand">
+      <div class="brand-badge" id="liveDot"></div>
+      <div>
+        <h1>Job Market Intelligence — Live Local DB</h1>
+        <small>PostgreSQL `core.jobs` • Auto-syncing analytical view</small>
+      </div>
+    </div>
+    <div class="controls-right">
+      <div class="pill">Total Corpus: <strong id="allTimeJobs">—</strong></div>
+      <div class="pill">Latest Scrape: <strong id="latestScrape">—</strong></div>
+      <div class="pill">Updated: <strong id="lastUpdated">—</strong> (<span id="countdown">30s</span>)</div>
+      <select id="refreshInterval" title="Auto-refresh interval">
+        <option value="15">Auto: 15s</option>
+        <option value="30" selected>Auto: 30s</option>
+        <option value="60">Auto: 60s</option>
+        <option value="300">Auto: 5m</option>
+        <option value="0">Auto: Off</option>
+      </select>
+      <button class="primary" id="refreshBtn">Refresh Now</button>
+    </div>
+  </header>
+
+  <section class="slicers">
+    <div class="slicer">
+      <label for="fDays">Time Window</label>
+      <select id="fDays">
+        <option value="1">Last 24 Hours</option>
+        <option value="7">Last 7 Days</option>
+        <option value="30" selected>Last 30 Days</option>
+        <option value="90">Last 90 Days</option>
+        <option value="0">All Time</option>
+      </select>
+    </div>
+    <div class="slicer">
+      <label for="fCountry">Country</label>
+      <select id="fCountry"><option value="ALL">All Countries</option></select>
+    </div>
+    <div class="slicer">
+      <label for="fSource">Source</label>
+      <select id="fSource"><option value="ALL">All Sources</option></select>
+    </div>
+    <div class="slicer">
+      <label for="fLanguage">Language</label>
+      <select id="fLanguage"><option value="ALL">All Languages</option></select>
+    </div>
+    <div class="slicer">
+      <label for="fRemote">Remote Type</label>
+      <select id="fRemote"><option value="ALL">All Work Modes</option></select>
+    </div>
+    <div class="slicer">
+      <label for="fExp">Experience Level</label>
+      <select id="fExp"><option value="ALL">All Levels</option></select>
+    </div>
+  </section>
+
+  <nav class="tabs">
+    <button class="tab active" data-tab="overview">Executive Overview</button>
+    <button class="tab" data-tab="skills">Skills &amp; Occupations</button>
+    <button class="tab" data-tab="salaries">Salaries &amp; Markets</button>
+    <button class="tab" data-tab="pipeline">Pipeline, Translation &amp; Live Feed</button>
+  </nav>
+
+  <main>
+    <div id="tab-overview" class="tab-pane active">
+      <div class="kpi-grid">
+        <div class="kpi-card"><div class="kpi-title">Filtered Jobs</div><div class="kpi-value" id="kpiFiltered">—</div><div class="kpi-sub" id="kpi24h">—</div></div>
+        <div class="kpi-card"><div class="kpi-title">Last 7 Days</div><div class="kpi-value" id="kpi7d">—</div><div class="kpi-sub">New postings scraped</div></div>
+        <div class="kpi-card"><div class="kpi-title">Active Sources</div><div class="kpi-value" id="kpiSources">—</div><div class="kpi-sub">In selected window</div></div>
+        <div class="kpi-card"><div class="kpi-title">Countries Covered</div><div class="kpi-value" id="kpiCountries">—</div><div class="kpi-sub">Resolved locations</div></div>
+        <div class="kpi-card"><div class="kpi-title">English / Translated</div><div class="kpi-value" id="kpiTrans">—</div><div class="kpi-sub">Title translated or EN</div></div>
+        <div class="kpi-card"><div class="kpi-title">Salary Disclosed</div><div class="kpi-value" id="kpiSal">—</div><div class="kpi-sub" id="kpiSalCnt">—</div></div>
+      </div>
+      <div class="chart-grid">
+        <div class="card col-8"><h3>Daily Scraping Velocity (New Jobs &amp; Active Sources)</h3><div id="chartDaily" class="plot"></div></div>
+        <div class="card col-4"><h3>Jobs by Continent</h3><div id="chartContinent" class="plot"></div></div>
+        <div class="card col-6"><h3>Top 15 Sources</h3><div id="chartSources" class="plot"></div></div>
+        <div class="card col-6"><h3>Top 15 Countries</h3><div id="chartCountries" class="plot"></div></div>
+      </div>
+    </div>
+
+    <div id="tab-skills" class="tab-pane">
+      <div class="chart-grid">
+        <div class="card col-6"><h3>Top 25 Normalized Skills</h3><div id="chartSkills" class="plot" style="height:420px;"></div></div>
+        <div class="card col-6"><h3>Top 15 Job Titles</h3><div id="chartTitles" class="plot" style="height:420px;"></div></div>
+        <div class="card col-4"><h3>Job Categories</h3><div id="chartCategories" class="plot"></div></div>
+        <div class="card col-4"><h3>Experience Level Breakdown</h3><div id="chartExp" class="plot"></div></div>
+        <div class="card col-4"><h3>Education &amp; Remote Mix</h3><div id="chartRemote" class="plot"></div></div>
+      </div>
+    </div>
+
+    <div id="tab-salaries" class="tab-pane">
+      <div class="kpi-grid">
+        <div class="kpi-card"><div class="kpi-title">Salary Rows (USD Normalized)</div><div class="kpi-value" id="kpiSalRows">—</div><div class="kpi-sub">$1K–$1M annual range</div></div>
+        <div class="kpi-card"><div class="kpi-title">Median Annual Salary (USD)</div><div class="kpi-value" id="kpiSalMed">—</div><div class="kpi-sub">Across filtered postings</div></div>
+        <div class="kpi-card"><div class="kpi-title">Mean Annual Salary (USD)</div><div class="kpi-value" id="kpiSalMean">—</div><div class="kpi-sub">Across filtered postings</div></div>
+      </div>
+      <div class="chart-grid">
+        <div class="card col-6"><h3>Annual Salary Range by Country (P25 / Median / P75 USD)</h3><div id="chartSalCountry" class="plot" style="height:380px;"></div></div>
+        <div class="card col-6"><h3>Median Annual Salary by Job Category (USD)</h3><div id="chartSalCat" class="plot" style="height:380px;"></div></div>
+      </div>
+    </div>
+
+    <div id="tab-pipeline" class="tab-pane">
+      <div class="chart-grid">
+        <div class="card col-8"><h3>Last 14 Days: English vs Translated vs Pending (`lang_null`)</h3><div id="chartTransDaily" class="plot"></div></div>
+        <div class="card col-4"><h3>Translation Method Breakdown (All Time)</h3><div id="chartTransBy" class="plot"></div></div>
+        <div class="card col-5">
+          <h3>Recent CI Shard Merges (Last 14 Days)</h3>
+          <div style="overflow-x:auto; max-height:330px;">
+            <table id="tblShards"><thead><tr><th>Date</th><th>Shards</th><th>Rows</th><th>Inserted</th><th>Conflict</th></tr></thead><tbody></tbody></table>
+          </div>
+        </div>
+        <div class="card col-7">
+          <h3>Latest 25 Scraped Jobs (Live DB Feed)</h3>
+          <div style="overflow-x:auto; max-height:330px;">
+            <table id="tblLatest"><thead><tr><th>Scraped At</th><th>Source</th><th>Country</th><th>Title</th><th>Lang</th></tr></thead><tbody></tbody></table>
+          </div>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <script>
+    const fmt = n => (n === null || n === undefined) ? '—' : Number(n).toLocaleString();
+    const fmtUsd = n => (n === null || n === undefined) ? '—' : '$' + Number(n).toLocaleString();
+    let activeTab = 'overview';
+    let remaining = 30;
+    let timerId = null;
+
+    function baseLayout(extra = {}) {
+      return {
+        paper_bgcolor: 'rgba(0,0,0,0)',
+        plot_bgcolor: 'rgba(0,0,0,0)',
+        font: { color: '#e2e8f0', family: 'Segoe UI, sans-serif', size: 11 },
+        margin: { t: 18, r: 18, b: 42, l: 55 },
+        xaxis: { gridcolor: '#334155', zerolinecolor: '#334155' },
+        yaxis: { gridcolor: '#334155', zerolinecolor: '#334155' },
+        ...extra
+      };
+    }
+
+    function getParams(force = false) {
+      const p = new URLSearchParams({
+        days: document.getElementById('fDays').value,
+        country: document.getElementById('fCountry').value,
+        source: document.getElementById('fSource').value,
+        language: document.getElementById('fLanguage').value,
+        remote_type: document.getElementById('fRemote').value,
+        experience_level: document.getElementById('fExp').value,
+      });
+      if (force) p.set('force', '1');
+      return p.toString();
+    }
+
+    function fillSelect(id, items, defaultLabel) {
+      const el = document.getElementById(id);
+      const prev = el.value;
+      el.innerHTML = `<option value="ALL">${defaultLabel}</option>` +
+        items.map(v => `<option value="${v}">${v === '__NULL__' ? 'Pending / NULL' : v}</option>`).join('');
+      if ([...el.options].some(o => o.value === prev)) el.value = prev;
+    }
+
+    async function loadFilters(force = false) {
+      const res = await fetch('/api/filters' + (force ? '?force=1' : ''));
+      const d = await res.json();
+      document.getElementById('allTimeJobs').textContent = fmt(d.total_jobs_all_time);
+      if (d.max_first_scraped) {
+        document.getElementById('latestScrape').textContent = d.max_first_scraped.replace('T', ' ').slice(0, 19);
+      }
+      fillSelect('fCountry', d.countries || [], 'All Countries');
+      fillSelect('fSource', d.sources || [], 'All Sources');
+      fillSelect('fLanguage', d.languages || [], 'All Languages');
+      fillSelect('fRemote', d.remote_types || [], 'All Work Modes');
+      fillSelect('fExp', d.experience_levels || [], 'All Levels');
+    }
+
+    function hbar(divId, rows, color = '#38bdf8', leftMargin = 145) {
+      const rev = [...rows].reverse();
+      Plotly.newPlot(divId, [{
+        type: 'bar',
+        orientation: 'h',
+        x: rev.map(r => r.count),
+        y: rev.map(r => r.label),
+        marker: { color }
+      }], baseLayout({
+        margin: { t: 10, r: 20, b: 30, l: leftMargin },
+        xaxis: { type: 'linear', gridcolor: '#334155', zerolinecolor: '#334155' },
+        yaxis: { type: 'category', gridcolor: '#334155', zerolinecolor: '#334155' }
+      }), { responsive: true });
+    }
+
+    async function loadOverview(force = false) {
+      const res = await fetch('/api/overview?' + getParams(force));
+      const d = await res.json();
+      const k = d.kpis;
+      document.getElementById('kpiFiltered').textContent = fmt(k.filtered_jobs);
+      document.getElementById('kpi24h').textContent = `${fmt(k.last_24h_jobs)} in last 24h`;
+      document.getElementById('kpi7d').textContent = fmt(k.last_7d_jobs);
+      document.getElementById('kpiSources').textContent = fmt(k.active_sources);
+      document.getElementById('kpiCountries').textContent = fmt(k.countries_count);
+      document.getElementById('kpiTrans').textContent = k.translated_pct + '%';
+      document.getElementById('kpiSal').textContent = k.salary_pct + '%';
+      document.getElementById('kpiSalCnt').textContent = `${fmt(k.salary_count)} jobs with salary`;
+      if (k.latest_scrape) {
+        document.getElementById('latestScrape').textContent = k.latest_scrape.replace('T', ' ').slice(0, 19);
+      }
+
+      Plotly.newPlot('chartDaily', [
+        {
+          type: 'bar',
+          name: 'New Jobs',
+          x: d.daily_trend.map(r => r.date),
+          y: d.daily_trend.map(r => r.new_jobs),
+          marker: { color: '#38bdf8' }
+        },
+        {
+          type: 'scatter',
+          mode: 'lines+markers',
+          name: 'Active Sources',
+          yaxis: 'y2',
+          x: d.daily_trend.map(r => r.date),
+          y: d.daily_trend.map(r => r.sources),
+          line: { color: '#10b981', width: 2 }
+        }
+      ], baseLayout({
+        yaxis2: { overlaying: 'y', side: 'right', showgrid: false, title: 'Sources' },
+        legend: { orientation: 'h', y: 1.12 }
+      }), { responsive: true });
+
+      Plotly.newPlot('chartContinent', [{
+        type: 'pie',
+        hole: 0.45,
+        labels: d.continents.map(r => r.label),
+        values: d.continents.map(r => r.count),
+        textinfo: 'label+percent'
+      }], baseLayout({ margin: { t: 10, r: 10, b: 10, l: 10 }, showlegend: false }), { responsive: true });
+
+      hbar('chartSources', d.top_sources, '#38bdf8', 135);
+      hbar('chartCountries', d.top_countries, '#10b981', 135);
+    }
+
+    async function loadSkills(force = false) {
+      const res = await fetch('/api/skills?' + getParams(force));
+      const d = await res.json();
+      hbar('chartSkills', d.top_skills, '#a78bfa', 155);
+      hbar('chartTitles', d.top_titles, '#38bdf8', 175);
+      hbar('chartCategories', d.categories, '#10b981', 145);
+      hbar('chartExp', d.experience_levels, '#f59e0b', 120);
+      Plotly.newPlot('chartRemote', [{
+        type: 'pie',
+        hole: 0.45,
+        labels: d.remote_types.map(r => r.label),
+        values: d.remote_types.map(r => r.count),
+        textinfo: 'label+percent'
+      }], baseLayout({ margin: { t: 10, r: 10, b: 10, l: 10 }, showlegend: false }), { responsive: true });
+    }
+
+    async function loadSalaries(force = false) {
+      const res = await fetch('/api/salaries?' + getParams(force));
+      const d = await res.json();
+      document.getElementById('kpiSalRows').textContent = fmt(d.summary.salary_rows);
+      document.getElementById('kpiSalMed').textContent = fmtUsd(d.summary.median_usd);
+      document.getElementById('kpiSalMean').textContent = fmtUsd(d.summary.mean_usd);
+
+      const cRev = [...d.by_country].reverse();
+      Plotly.newPlot('chartSalCountry', [
+        { type: 'bar', orientation: 'h', name: 'Median USD', x: cRev.map(r => r.median), y: cRev.map(r => r.label), marker: { color: '#10b981' } },
+        { type: 'scatter', mode: 'markers', name: 'P75 USD', x: cRev.map(r => r.p75), y: cRev.map(r => r.label), marker: { color: '#f59e0b', size: 8 } }
+      ], baseLayout({
+        margin: { t: 25, r: 20, b: 35, l: 135 },
+        xaxis: { type: 'linear', gridcolor: '#334155', zerolinecolor: '#334155' },
+        yaxis: { type: 'category', gridcolor: '#334155', zerolinecolor: '#334155' },
+        legend: { orientation: 'h', y: 1.1 }
+      }), { responsive: true });
+
+      const catRev = [...d.by_category].reverse();
+      Plotly.newPlot('chartSalCat', [{
+        type: 'bar',
+        orientation: 'h',
+        x: catRev.map(r => r.median),
+        y: catRev.map(r => r.label),
+        marker: { color: '#38bdf8' }
+      }], baseLayout({
+        margin: { t: 15, r: 20, b: 35, l: 155 },
+        xaxis: { type: 'linear', gridcolor: '#334155', zerolinecolor: '#334155' },
+        yaxis: { type: 'category', gridcolor: '#334155', zerolinecolor: '#334155' }
+      }), { responsive: true });
+    }
+
+    async function loadPipeline(force = false) {
+      const res = await fetch('/api/pipeline' + (force ? '?force=1' : ''));
+      const d = await res.json();
+      Plotly.newPlot('chartTransDaily', [
+        { type: 'bar', name: 'English (en)', x: d.translation_daily.map(r => r.date), y: d.translation_daily.map(r => r.en), marker: { color: '#10b981' } },
+        { type: 'bar', name: 'Non-EN Translated', x: d.translation_daily.map(r => r.date), y: d.translation_daily.map(r => r.translated), marker: { color: '#38bdf8' } },
+        { type: 'bar', name: 'Pending (lang_null)', x: d.translation_daily.map(r => r.date), y: d.translation_daily.map(r => r.pending), marker: { color: '#f59e0b' } }
+      ], baseLayout({ barmode: 'stack', legend: { orientation: 'h', y: 1.12 } }), { responsive: true });
+
+      hbar('chartTransBy', d.translated_by, '#a78bfa', 170);
+
+      document.querySelector('#tblShards tbody').innerHTML = d.ci_shards.map(r =>
+        `<tr><td>${r.date}</td><td>${fmt(r.shards)}</td><td>${fmt(r.in_shard)}</td><td>${fmt(r.inserted)}</td><td>${fmt(r.conflict)}</td></tr>`
+      ).join('');
+
+      document.querySelector('#tblLatest tbody').innerHTML = d.latest_jobs.map(r =>
+        `<tr><td>${r.scraped_at}</td><td>${r.source}</td><td>${r.country}</td><td>${(r.title || '').slice(0, 60)}</td><td><span class="badge ${r.lang === 'pending' ? 'badge-warn' : 'badge-ok'}">${r.lang}</span></td></tr>`
+      ).join('');
+    }
+
+    async function refreshActiveTab(force = false) {
+      if (force) await loadFilters(true);
+      if (activeTab === 'overview') await loadOverview(force);
+      else if (activeTab === 'skills') await loadSkills(force);
+      else if (activeTab === 'salaries') await loadSalaries(force);
+      else if (activeTab === 'pipeline') await loadPipeline(force);
+      document.getElementById('lastUpdated').textContent = new Date().toLocaleTimeString();
+      resetCountdown();
+    }
+
+    function resetCountdown() {
+      const sec = Number(document.getElementById('refreshInterval').value);
+      remaining = sec;
+      document.getElementById('countdown').textContent = sec > 0 ? `${remaining}s` : 'Off';
+    }
+
+    function startTimer() {
+      if (timerId) clearInterval(timerId);
+      resetCountdown();
+      timerId = setInterval(() => {
+        const sec = Number(document.getElementById('refreshInterval').value);
+        if (sec <= 0) {
+          document.getElementById('countdown').textContent = 'Off';
+          return;
+        }
+        remaining -= 1;
+        if (remaining <= 0) {
+          refreshActiveTab(true);
+        } else {
+          document.getElementById('countdown').textContent = `${remaining}s`;
+        }
+      }, 1000);
+    }
+
+    document.querySelectorAll('.tab').forEach(btn => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('.tab').forEach(b => b.classList.remove('active'));
+        document.querySelectorAll('.tab-pane').forEach(p => p.classList.remove('active'));
+        btn.classList.add('active');
+        activeTab = btn.dataset.tab;
+        document.getElementById('tab-' + activeTab).classList.add('active');
+        refreshActiveTab(false);
+      });
+    });
+
+    ['fDays', 'fCountry', 'fSource', 'fLanguage', 'fRemote', 'fExp'].forEach(id => {
+      document.getElementById(id).addEventListener('change', () => refreshActiveTab(false));
+    });
+    document.getElementById('refreshBtn').addEventListener('click', () => refreshActiveTab(true));
+    document.getElementById('refreshInterval').addEventListener('change', startTimer);
+
+    (async () => {
+      await loadFilters(false);
+      await refreshActiveTab(false);
+      startTimer();
+    })();
+  </script>
+</body>
+</html>

@@ -38,6 +38,45 @@ from bs4 import BeautifulSoup
 #: Matches any run of whitespace (spaces, tabs, newlines) of length >= 1.
 _WHITESPACE_RUN = re.compile(r"\s+")
 
+#: Tags representing page chrome, navigation, scripts, forms, or UI controls that
+#: should be discarded before extracting job description text.
+_BOILERPLATE_TAGS = (
+    "script",
+    "style",
+    "noscript",
+    "svg",
+    "canvas",
+    "iframe",
+    "nav",
+    "header",
+    "footer",
+    "form",
+    "aside",
+    "button",
+    "dialog",
+    "input",
+    "select",
+    "textarea",
+)
+
+#: CSS selectors for common UI boilerplate (cookie banners, consent prompts, social sharing)
+#: that contaminate scraped job description bodies.
+_BOILERPLATE_SELECTORS = (
+    "[class*='cookie']",
+    "[id*='cookie']",
+    "[class*='consent']",
+    "[id*='consent']",
+    "[class*='privacy-banner']",
+    "[id*='privacy-banner']",
+    "[class*='breadcrumb']",
+    "[id*='breadcrumb']",
+    "[class*='social-share']",
+    "[class*='share-btn']",
+    "[class*='share-buttons']",
+    "[class*='pagination']",
+    "[id*='pagination']",
+)
+
 
 def _collapse_whitespace(text: str) -> str:
     """Collapse any run of whitespace (including newlines) into a single space, then trim ends."""
@@ -76,35 +115,39 @@ def clean_plain_text(text: str | None) -> str | None:
     return _collapse_whitespace(fixed)
 
 
-def clean_html_text(html_text: str | None) -> str | None:
+def clean_html_text(html_text: str | None, *, strip_boilerplate: bool = True) -> str | None:
     """Clean an HTML fragment into plain, readable text.
 
-    Use this for fields that are HTML markup (RemoteOK's job descriptions
-    are HTML, e.g. ``"<p>We are hiring...</p>"``), not plain text.
+    Use this for fields that are HTML markup (e.g. job descriptions),
+    not plain text.
 
     Args:
         html_text: The raw HTML fragment to clean. ``None`` and the empty
             string are passed through unchanged.
+        strip_boilerplate: When ``True`` (the default), strips page chrome,
+            navigation (``<nav>``, ``<header>``, ``<footer>``), forms, buttons,
+            scripts, and cookie/consent banners before extracting text.
 
     Returns:
         Plain text with all HTML tags removed, entities decoded, mojibake
         repaired, and whitespace normalized. ``None``/``""`` pass through
         unchanged.
-
-    Processing order:
-        1. Parse as HTML and extract text content (``BeautifulSoup`` with
-           Python's built-in ``html.parser`` — no extra parser dependency
-           needed). This also decodes HTML entities as a side effect of
-           parsing, so no separate ``html.unescape`` step is needed here.
-        2. ``ftfy.fix_text`` — repair any mojibake in the extracted text.
-        3. Collapse whitespace and trim. Block-level tags (``<p>``,
-           ``<br>``, ``<li>``, ...) are joined with a single space rather
-           than concatenated with no separator, so ``"<p>A</p><p>B</p>"``
-           becomes ``"A B"`` rather than ``"AB"``.
     """
     if html_text is None or html_text == "":
         return html_text
 
-    plain = BeautifulSoup(html_text, "html.parser").get_text(separator=" ")
+    soup = BeautifulSoup(html_text, "html.parser")
+    if strip_boilerplate:
+        for tag in _BOILERPLATE_TAGS:
+            for el in soup.find_all(tag):
+                el.decompose()
+        for sel in _BOILERPLATE_SELECTORS:
+            try:
+                for el in soup.select(sel):
+                    el.decompose()
+            except Exception:
+                pass
+
+    plain = soup.get_text(separator=" ")
     fixed = ftfy.fix_text(plain, unescape_html=False)
     return _collapse_whitespace(fixed)

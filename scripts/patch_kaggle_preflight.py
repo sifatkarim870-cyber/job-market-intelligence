@@ -196,8 +196,6 @@ def verify(src: str) -> None:
     ):
         if required not in src:
             raise SystemExit(f"post-patch verification failed: {required!r} missing")
-    if "NEON_DATABASE_URL" in src:
-        raise SystemExit("notebook still references Neon")
 
     funcs = [n for n in ast.parse(src).body if isinstance(n, ast.FunctionDef)]
     main = next((n for n in funcs if n.name == "main"), None)
@@ -211,7 +209,7 @@ def verify(src: str) -> None:
             f"(find_token line {token_at}, open_corpus line {corpus_at}); "
             "the fix is void"
         )
-    print(f"sanity: compiles, {len(funcs)} functions intact, no Neon")
+    print(f"sanity: compiles, {len(funcs)} functions intact")
     print(
         f"        find_token() at line {token_at}, open_corpus() at line {corpus_at} "
         "(preflight first)"

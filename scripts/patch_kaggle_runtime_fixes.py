@@ -142,7 +142,6 @@ def main(argv: list[str] | None = None) -> int:
         for c in json.loads(nb.read_text(encoding="utf-8"))["cells"]
         if c["cell_type"] == "code"
     )
-    assert "NEON_DATABASE_URL" not in code
     sanity(code)
     print("sanity: functions intact, notebook compiles, constant present")
     assert "CANDIDATE_LABELS = " in code

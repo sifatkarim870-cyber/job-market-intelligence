@@ -15,6 +15,7 @@ from __future__ import annotations
 import argparse
 import sys
 
+from job_market_intel.common.runner import runner_exit_code
 from job_market_intel.scrapers.html_scraper import HtmlScraperPipeline, HtmlScraperSettings
 from job_market_intel.scrapers.html_scraper.config import load_site_config
 from job_market_intel.scrapers.mynavi import MynaviClient
@@ -66,7 +67,7 @@ def main() -> int:
     if not args.no_db and not result.validation_passed and persisted == 0:
         print("\nERROR: the run persisted 0 rows and batch validation FAILED.")
         return 1
-    return 0
+    return runner_exit_code(result, store_db=store_db)
 
 
 if __name__ == "__main__":

@@ -202,21 +202,45 @@ class TestDatabaseInformedPrioritization:
         assert called_ids == {"2", "3"}  # the new jobs, not the known job "1"
 
     def test_prioritization_failure_falls_back_to_search_order_gracefully(self) -> None:
+        """A failed priority lookup must not stop a run that can still persist."""
         mock_repo = MagicMock()
-        mock_repo.get_source_id_by_code.side_effect = RuntimeError("db unreachable")
-        # Persistence will also fail in this scenario -- that's fine and
-        # expected (matches every other source's tolerance of a total DB
-        # outage); this test only asserts fetch/parse/clean still ran.
+        mock_repo.get_source_id_by_code.return_value = 7
+        mock_repo.get_existing_source_job_ids.side_effect = RuntimeError("db unreachable")
+        mock_repo.create_scraping_session.return_value = 99
+        mock_repo.save_cleaned_jobs.return_value = {
+            "inserted": 2,
+            "updated": 0,
+            "unchanged": 0,
+            "failed": 0,
+        }
 
-        pipeline, mock_client, _ = _build_pipeline(
+        pipeline, _mock_client, _ = _build_pipeline(
             search_results_by_query={"data scientist": [_search(1), _search(2)]},
             repository=mock_repo,
         )
 
-        result = pipeline.run(store_db=True, session_override=None)
+        result = pipeline.run(store_db=True, session_override=MagicMock())
 
         assert result.raw_count == 2
         assert result.cleaned_count == 2
+        mock_repo.save_cleaned_jobs.assert_called_once()
+
+    def test_total_db_outage_is_not_swallowed(self) -> None:
+        """A database outage must reach the runner, not become a green run.
+
+        The old top-level ``except Exception`` logged and returned a result,
+        so the runner printed a summary and exited 0 with every row lost.
+        """
+        mock_repo = MagicMock()
+        mock_repo.get_source_id_by_code.side_effect = RuntimeError("db unreachable")
+
+        pipeline, _mock_client, _ = _build_pipeline(
+            search_results_by_query={"data scientist": [_search(1), _search(2)]},
+            repository=mock_repo,
+        )
+
+        with pytest.raises(RuntimeError, match="db unreachable"):
+            pipeline.run(store_db=True, session_override=None)
 
 
 class TestPersistence:

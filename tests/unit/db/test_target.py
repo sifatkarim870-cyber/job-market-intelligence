@@ -1,18 +1,18 @@
 """tests/unit/db/test_target.py
 
 ``db.target.resolve_dsn`` is the single place that decides which database a run
-writes to. It replaced a DSN hardcoded to ``secrets.DATABASE_URL``, which pointed
-at Neon; when Neon's quota was exhausted every workflow died at its first write
-with "Your account or project has exceeded the quota" -- an error naming no
-provider and no remedy, in a workflow whose name says nothing about databases.
+writes to. It replaced a DSN hardcoded to one hosted provider; when that
+provider's quota was exhausted every workflow died at its first write with an
+error naming no provider and no remedy, in a workflow whose name says nothing
+about databases.
 
 Two properties are load-bearing and both are easy to break silently:
 
-  * precedence -- CI_DATABASE_URL must win, or switching provider means editing
-    code in several places again, which is what this whole change removed;
-  * credential encoding -- the provisioning script generates a base64 password,
-    and base64 routinely contains '@' and '/'. Passed through unencoded, that
-    authenticates as the wrong user against the wrong host.
+  * precedence -- DATABASE_URL must win, and the CI container must be the
+    fallback only where no DSN was supplied;
+  * credential encoding -- generated passwords routinely contain '@' and '/'.
+    Passed through unencoded, that authenticates as the wrong user against the
+    wrong host.
 """
 
 from __future__ import annotations
@@ -32,7 +32,6 @@ from job_market_intel.db.target import (
 @pytest.fixture(autouse=True)
 def _clean_env(monkeypatch):
     for name in (
-        "CI_DATABASE_URL",
         "DATABASE_URL",
         "CI_CONTAINER_DB",
         "JMI_USE_REMOTE_DB",
@@ -42,12 +41,7 @@ def _clean_env(monkeypatch):
 
 
 class TestPrecedence:
-    def test_ci_database_url_wins(self, monkeypatch):
-        monkeypatch.setenv("DATABASE_URL", "postgresql+psycopg://u:p@other:5432/other")
-        monkeypatch.setenv("CI_DATABASE_URL", "postgresql+psycopg://u:p@hosted:5432/jmi")
-        assert "hosted:5432/jmi" in resolve_dsn()
-
-    def test_database_url_used_when_no_ci_url(self, monkeypatch):
+    def test_database_url_wins(self, monkeypatch):
         monkeypatch.setenv("DATABASE_URL", "postgresql+psycopg://u:p@generic:5432/g")
         assert "generic:5432/g" in resolve_dsn()
 
@@ -55,37 +49,22 @@ class TestPrecedence:
         monkeypatch.setenv("CI_CONTAINER_DB", "1")
         assert resolve_dsn() == CONTAINER_DSN
 
-    def test_empty_secret_does_not_shadow_the_container(self, monkeypatch):
+    def test_empty_database_url_falls_back_to_the_container_in_ci(self, monkeypatch):
         """GitHub renders an unset secret as "".
 
-        Every workflow declares DATABASE_URL and CI_DATABASE_URL from
-        secrets.CI_DATABASE_URL unconditionally, so before that secret exists
-        both arrive as the empty string. With only "blank means absent" the
-        resolver found no configuration and two scrapers died with
-
-            No database configuration found. Set DATABASE_URL, or all of ...
-
-        A GitHub Actions job always has the postgres service container, so
-        falling back to it there is correct and keeps CI working before the
-        hosted database is provisioned.
+        A workflow that still passes an empty DATABASE_URL must not make the
+        resolver give up: every CI job has the postgres service container, so
+        falling back to it there is correct.
         """
         monkeypatch.setenv("GITHUB_ACTIONS", "true")
         monkeypatch.setenv("DATABASE_URL", "")
-        monkeypatch.setenv("CI_DATABASE_URL", "")
         assert resolve_dsn() == CONTAINER_DSN
 
-    def test_empty_secret_outside_ci_still_returns_none(self, monkeypatch):
+    def test_empty_database_url_outside_ci_still_returns_none(self, monkeypatch):
         """The GitHub fallback must not fire on a laptop with a blank .env."""
         monkeypatch.delenv("GITHUB_ACTIONS", raising=False)
         monkeypatch.setenv("DATABASE_URL", "")
-        monkeypatch.setenv("CI_DATABASE_URL", "")
         assert resolve_dsn() is None
-
-    def test_a_real_hosted_secret_still_wins_over_the_container(self, monkeypatch):
-        monkeypatch.setenv("GITHUB_ACTIONS", "true")
-        monkeypatch.setenv("DATABASE_URL", "")
-        monkeypatch.setenv("CI_DATABASE_URL", "postgresql+psycopg://u:p@hosted:5432/jmi")
-        assert "hosted:5432/jmi" in resolve_dsn()
 
     def test_nothing_configured_returns_none_not_a_silent_local(self, monkeypatch):
         """None lets db.config fall back to DB_* parts.
@@ -99,10 +78,9 @@ class TestPrecedence:
 
     def test_tests_can_force_local(self, monkeypatch):
         monkeypatch.setenv("JMI_USE_REMOTE_DB", "0")
-        # DATABASE_URL is set too, and must be IGNORED -- CI sets it to the
-        # hosted database, so reading it here would defeat the purpose.
+        # DATABASE_URL is set too, and must be IGNORED -- a CI-like environment
+        # sets it to a remote DSN, so reading it here would defeat the purpose.
         monkeypatch.setenv("DATABASE_URL", "postgresql+psycopg://u:p@remote:5432/r")
-        monkeypatch.setenv("CI_DATABASE_URL", "postgresql+psycopg://u:p@hosted:5432/h")
         assert resolve_dsn() == LOCAL_DSN
 
 
@@ -129,17 +107,16 @@ class TestCredentialEncoding:
         assert _encode_credentials(raw) == raw
 
     def test_encoding_applies_through_the_resolver(self, monkeypatch):
-        monkeypatch.setenv("CI_DATABASE_URL", "postgresql+psycopg://u:se/cret@host:5432/db")
+        monkeypatch.setenv("DATABASE_URL", "postgresql+psycopg://u:se/cret@host:5432/db")
         assert "%2F" in resolve_dsn()
 
     def test_generated_base64_passwords_round_trip(self):
-        """The passwords provision_ci_database.sh actually produces.
+        """Generated passwords routinely contain '@' or '/'.
 
-        That script builds a base64 password with '+' and '/' stripped, so
-        roughly one in eight contains '@' or '/'. A first implementation split
-        the authority at the FIRST '@' and the path at the FIRST '/', which
-        mangled both cases and turned the password into part of the hostname.
-        This exercises the shape end-to-end through SQLAlchemy's own parser.
+        A first implementation split the authority at the FIRST '@' and the
+        path at the FIRST '/', which mangled both cases and turned the password
+        into part of the hostname. This exercises the shape end-to-end through
+        SQLAlchemy's own parser.
         """
         import base64
         import secrets

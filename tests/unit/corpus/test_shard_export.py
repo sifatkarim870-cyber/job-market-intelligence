@@ -14,6 +14,8 @@ during the first real export:
 
 from __future__ import annotations
 
+from datetime import UTC, datetime
+
 import pyarrow as pa
 import pytest
 
@@ -21,6 +23,8 @@ from job_market_intel.corpus.shard_export import (
     SHARD_COLUMNS,
     SHARD_SELECT,
     CorpusSettings,
+    export_source,
+    fetch_rows,
     to_arrow,
 )
 
@@ -72,10 +76,10 @@ def _row(**overrides: object) -> tuple:
 
 
 def test_to_arrow_shapes_a_row_and_stamps_origin() -> None:
-    table = to_arrow([_row(title_original="Backend Engineer")], origin="neon")
+    table = to_arrow([_row(title_original="Backend Engineer")], origin="ci")
     assert table.num_rows == 1
     assert table.column_names == [*SHARD_COLUMNS, "origin"]
-    assert table.column("origin")[0].as_py() == "neon"
+    assert table.column("origin")[0].as_py() == "ci"
     assert table.column("title_original")[0].as_py() == "Backend Engineer"
 
 
@@ -89,7 +93,132 @@ def test_to_arrow_types_an_all_null_column_as_string() -> None:
 
 def test_to_arrow_rejects_a_row_of_the_wrong_width() -> None:
     with pytest.raises(ValueError, match="expected"):
-        to_arrow([("only-one-column",)], origin="neon")  # type: ignore[arg-type]
+        to_arrow([("only-one-column",)], origin="ci")  # type: ignore[arg-type]
+
+
+class _FakeResult:
+    def __init__(self, rows: list[tuple]) -> None:
+        self._rows = rows
+
+    def all(self) -> list[tuple]:
+        return self._rows
+
+
+class _FakeConn:
+    def __init__(self, rows: list[tuple]) -> None:
+        self.rows = rows
+        self.sql = ""
+        self.params: dict = {}
+
+    def __enter__(self) -> _FakeConn:
+        return self
+
+    def __exit__(self, *args: object) -> bool:
+        return False
+
+    def execute(self, sql: object, params: dict) -> _FakeResult:
+        self.sql = str(sql)
+        self.params = params
+        return _FakeResult(self.rows)
+
+
+class _FakeEngine:
+    def __init__(self, rows: list[tuple]) -> None:
+        self.conn = _FakeConn(rows)
+
+    def connect(self) -> _FakeConn:
+        return self.conn
+
+
+def test_fetch_rows_returns_the_newest_exported_timestamp() -> None:
+    """The watermark must be the max timestamp of the rows fetched.
+
+    The old code stored ``datetime.now()``. A row updated between the SELECT
+    and the state write was then older than the watermark and never exported
+    again. The timestamp is a trailing column that must be stripped before
+    ``to_arrow`` sees the row.
+    """
+    first = datetime(2026, 11, 1, 10, tzinfo=UTC)
+    second = datetime(2026, 11, 2, 10, tzinfo=UTC)
+    raw = [(*_row(source_job_id="1"), first), (*_row(source_job_id="2"), second)]
+    engine = _FakeEngine(raw)
+
+    rows, newest = fetch_rows(engine, "glints", None, 10)  # type: ignore[arg-type]
+
+    assert newest == second
+    assert len(rows) == 2
+    assert all(len(row) == len(SHARD_COLUMNS) for row in rows)
+    assert "_watermark" in engine.conn.sql
+    assert "COALESCE(j.updated_at, j.created_at)" in engine.conn.sql
+
+
+def test_fetch_rows_empty_returns_no_watermark() -> None:
+    rows, newest = fetch_rows(_FakeEngine([]), "glints", None, 10)  # type: ignore[arg-type]
+    assert rows == []
+    assert newest is None
+
+
+def test_export_source_stores_the_row_watermark_not_now(monkeypatch, tmp_path) -> None:
+    """Pin the state write: it must use the newest exported row's timestamp."""
+    from job_market_intel.corpus import shard_export as se
+
+    newest = datetime(2026, 11, 2, 10, tzinfo=UTC)
+    rows = [_row(source_job_id="1")]
+    captured: dict = {}
+
+    class _Api:
+        token = "test-token"
+
+        def upload_file(self, **kwargs: object) -> None:
+            return None
+
+    monkeypatch.setattr(se, "fetch_rows", lambda *a, **k: (rows, newest))
+    monkeypatch.setattr(se, "read_state", lambda *a, **k: {})
+    monkeypatch.setattr(se, "write_state", lambda api, repo, state, tmp: captured.update(state))
+    monkeypatch.setattr(se, "HfApi", lambda token: _Api())
+
+    summary = export_source(
+        object(),  # type: ignore[arg-type]
+        "glints",
+        settings=CorpusSettings(hf_repo="owner/repo", hf_token="test-token"),
+        tmp_dir=tmp_path,
+    )
+
+    assert summary["uploaded"] is True
+    assert captured["glints"]["watermark"] == newest.isoformat()
+
+
+def test_export_source_no_rows_is_a_noop(monkeypatch, tmp_path) -> None:
+    """A second sync with no new rows must not upload or advance the watermark."""
+    from job_market_intel.corpus import shard_export as se
+
+    uploads: list[dict] = []
+    state_writes: list[dict] = []
+
+    class _Api:
+        token = "test-token"
+
+        def upload_file(self, **kwargs: object) -> None:
+            uploads.append(kwargs)
+
+    monkeypatch.setattr(se, "fetch_rows", lambda *a, **k: ([], None))
+    monkeypatch.setattr(se, "read_state", lambda *a, **k: {"glints": {"watermark": "old"}})
+    monkeypatch.setattr(
+        se, "write_state", lambda api, repo, state, tmp: state_writes.append(state)
+    )
+    monkeypatch.setattr(se, "HfApi", lambda token: _Api())
+
+    summary = export_source(
+        object(),  # type: ignore[arg-type]
+        "glints",
+        settings=CorpusSettings(hf_repo="owner/repo", hf_token="test-token"),
+        tmp_dir=tmp_path,
+    )
+
+    assert summary["rows"] == 0
+    assert summary["uploaded"] is False
+    assert uploads == []
+    assert state_writes == []
 
 
 def test_settings_default_repo_and_prefix() -> None:
@@ -113,6 +242,12 @@ def test_settings_default_repo_and_prefix() -> None:
 # Without the flag, "WHERE country_code IS NULL" silently dropped 19,219 rows
 # -- 13% of the corpus -- into one indistinguishable bucket.
 # ---------------------------------------------------------------------------
+
+
+def test_posting_date_source_is_exported() -> None:
+    """The shard must carry whether the date was published or substituted."""
+    assert "posting_date_source" in SHARD_COLUMNS
+    assert "j.posting_date_source" in SHARD_SELECT
 
 
 def test_is_global_remote_is_exported() -> None:

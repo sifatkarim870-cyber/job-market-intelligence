@@ -1,6 +1,6 @@
 # Step 30 - Exploratory Data Analysis
 
-Generated against Neon production. Dataset size at generation time: **607 jobs**.
+Generated against the local corpus database. Dataset size at generation time: **607 jobs**.
 
 This report includes an honest data-completeness section before any market-composition claims, because several core dimensional fields are currently unpopulated and several other fields are populated for only a small fraction of the dataset. Every chart below is scoped to what the current data can actually support.
 

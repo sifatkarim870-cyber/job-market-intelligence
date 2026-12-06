@@ -11,6 +11,7 @@ from __future__ import annotations
 import argparse
 import sys
 
+from job_market_intel.common.runner import runner_exit_code
 from job_market_intel.scrapers.jobbank import JobBankPipeline, JobBankSettings
 
 
@@ -57,7 +58,7 @@ def main() -> int:
         for issue in result.issues[:5]:
             print(f"  - {issue}")
     print("=" * 64)
-    return 0
+    return runner_exit_code(result, store_db=store_db)
 
 
 if __name__ == "__main__":

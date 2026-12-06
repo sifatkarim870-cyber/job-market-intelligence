@@ -2,8 +2,8 @@
 
 The other half of scripts/export_state_snapshot.py. CI calls it against an
 ephemeral Postgres service container so a scrape can run with no hosted database
-at all -- Neon's free quota is exhausted, and every hosted free Postgres has a
-quota that will eventually do the same thing.
+at all -- every hosted free Postgres has a quota that will eventually bite, so
+none is used.
 
 Usage:
     uv run python scripts/restore_state_snapshot.py --dsn <target> --source hf

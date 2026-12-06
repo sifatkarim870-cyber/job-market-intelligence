@@ -7,16 +7,13 @@ and ``core.job_descriptions`` alone carries 4,721 bytes of payload per row. CI
 inserts roughly 6,400 rows a day across four scheduled runs, so an unpruned
 CI database grows by ~28.8 MB/day.
 
-That number decides which free tier this project can use. The identity slice
-(``core.jobs`` + ``ref`` + ``salary``) measures 251 MB, which leaves headroom
-inside Neon's Free-plan 1 GB per project -- but only if this script runs. CI's
-own seed loads just 2.6 MB of ``ref.*`` plus the growing ``core.jobs``, and at
-28.8 MB/day an unpruned database reaches 1 GB in about three weeks.
+The identity slice (``core.jobs`` + ``ref`` + ``salary``) measures 251 MB. CI
+no longer keeps a hosted database: it uses a throwaway Postgres container,
+seeded from Hugging Face and destroyed at the end of the job, so nothing
+accumulates across runs. This script prunes the local database of record once
+its rows are safely on Hugging Face.
 
-That is why the hosted database is a fresh Neon project rather than a switch
-away from Neon: Neon Free needs no card, allows 100 projects, and meters
-compute per project, so the exhausted project was a spent allowance rather
-than a dead provider. See docs/ci_database.md for the full comparison.
+See docs/ci_database.md for the current design.
 
 The rule for what is safe to delete
 -----------------------------------

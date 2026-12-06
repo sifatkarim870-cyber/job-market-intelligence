@@ -18,7 +18,7 @@ from job_market_intel.scrapers.hrge.parser import HRGeParser
 from job_market_intel.validation import HRGeBatchValidator, HRGeValidationSettings
 
 #: Rows per transaction during persistence. See the commit_every note in
-#: _persist_with_session: ~0.21 s/row observed against Neon, so 100 rows is about
+#: _persist_with_session: ~0.21 s/row observed against a hosted CI database, so 100 rows is about
 #: 20 seconds of progress that a step timeout can cost at most.
 PERSIST_BATCH_SIZE = 100
 
@@ -104,6 +104,7 @@ class HRGePipeline:
                     self._persist_with_session(session, cleaned_jobs, len(raw_jobs), result)
             except Exception as exc:
                 logger.error("Failed to connect or persist to PostgreSQL database: {}", exc)
+                raise
 
         return result
 
@@ -124,7 +125,7 @@ class HRGePipeline:
         # save_cleaned_jobs' docstring) is a nested unit of work, not a durable
         # one, so without commit points one transaction holds for all ~3,560
         # rows and a 20-minute CI step discards every one -- measured 12.5
-        # minutes of persistence over Neon on 2026-10-10, killed with nothing to
+        # minutes of persistence over the CI WAN on 2026-10-10, killed with nothing to
         # show. 100 is ~20 s of progress at the ~0.21 s/row actually observed, so
         # a timeout costs at most one short interval.
         counts = self.repository.save_cleaned_jobs(

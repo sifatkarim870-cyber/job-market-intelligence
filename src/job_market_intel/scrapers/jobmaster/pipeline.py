@@ -127,6 +127,7 @@ class JobmasterPipeline:
                     self._persist_with_session(session, cleaned_jobs, len(raw_jobs), result)
             except Exception as exc:
                 logger.error("Failed to connect or persist to PostgreSQL database: {}", exc)
+                raise
 
         return result
 

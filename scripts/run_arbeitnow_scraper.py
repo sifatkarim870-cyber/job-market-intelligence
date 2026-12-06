@@ -21,6 +21,7 @@ from loguru import logger
 
 from job_market_intel.common.config import get_settings
 from job_market_intel.common.logger import configure_logging
+from job_market_intel.common.runner import runner_exit_code
 from job_market_intel.scrapers.arbeitnow import ArbeitnowPipeline, ArbeitnowSettings
 
 
@@ -35,10 +36,8 @@ def main() -> int:
     parser.add_argument(
         "--dsn",
         help=(
-            "Target database. IMPORTANT: without this the scraper writes to "
-            "DATABASE_URL, which .env points at NEON -- not the laptop. "
-            "LOCAL_DATABASE_URL exists in .env but no code reads it, so a plain "
-            "run silently inserts into the wrong database."
+            "Target database. Without this the scraper uses DATABASE_URL from "
+            "the environment (or the CI container inside GitHub Actions)."
         ),
     )
     parser.add_argument(
@@ -49,14 +48,10 @@ def main() -> int:
     args = parser.parse_args()
 
     if args.dsn:
-        # CI_DATABASE_URL, not DATABASE_URL -- see run_greenhouse_scraper.py
-        # for why. The short version: the workflow exports DATABASE_URL="" when
-        # the hosted secret is unset, which shadowed every fallback and killed
-        # the run with "No database configuration found".
-        #
         # Set before anything calls get_database_config(), which reads the
-        # environment at call time.
-        os.environ["CI_DATABASE_URL"] = args.dsn
+        # environment at call time. DATABASE_URL is the single override now
+        # that there is no separate hosted database.
+        os.environ["DATABASE_URL"] = args.dsn
 
     settings = get_settings()
     configure_logging(log_dir="logs", console_level=settings.log_level, file_level="DEBUG")
@@ -101,7 +96,7 @@ def main() -> int:
         print("DRY-RUN MODE (--no-db active): Database storage skipped.")
     print("=" * 70)
 
-    return 0
+    return runner_exit_code(result, store_db=store_db)
 
 
 if __name__ == "__main__":

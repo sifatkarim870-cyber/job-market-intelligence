@@ -104,7 +104,7 @@ def main(argv: list[str] | None = None) -> int:
                 print("  looks healthy: the overlay upload path was reached.")
                 return 0
             if "exceeded the quota" in logs:
-                print("  still failing on NEON -- the notebook was not repointed.")
+                print("  still failing: the notebook has not been repointed at HF.")
                 return 1
             time.sleep(30)
         print("  no conclusive signal in the latest logs yet.")

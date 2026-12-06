@@ -231,7 +231,7 @@ class TestPersistenceDurability:
     whose transaction length decides whether a CI timeout loses everything."""
 
     #: Measured in CI on 2026-10-10, commit 310e948: greenhouse committed 250
-    #: rows every 7.9-8.9 minutes against Neon. Slower on a busy or distant
+    #: rows every 7.9-8.9 minutes against a hosted CI database. Slower on a busy or distant
     #: runner, so the budget check below leaves headroom rather than sitting on
     #: the measurement.
     SECONDS_PER_ROW = 1.98

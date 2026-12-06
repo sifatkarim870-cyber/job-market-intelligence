@@ -121,6 +121,7 @@ class JobicyPipeline:
                     self._persist(session, cleaned_jobs, len(raw_jobs), result)
             except Exception as exc:  # noqa: BLE001
                 logger.error("Jobicy failed to connect or persist to the database: {}", exc)
+                raise
 
         return result
 

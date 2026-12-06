@@ -2,21 +2,20 @@
 Step 31 — Interactive Dashboard
 Explainable AI Job Market Intelligence Platform
 
-A local Streamlit app for exploring Neon production data interactively.
+A local Streamlit app for exploring the local corpus database interactively.
 Data loading is intentionally NOT duplicated from Step 30 — this imports
 load_jobs/load_salaries/load_skills/data_completeness/salary_summary
 directly from analysis/step30_eda/run_eda.py, so both tools stay in sync
 and any future fix to a query only needs to happen in one place.
 
 Caching: data is cached in-session (st.cache_data) rather than re-queried
-on every interaction (every filter change would otherwise re-hit Neon).
+on every interaction (every filter change would otherwise re-hit the database).
 Use the "Refresh data" button in the sidebar to force a re-query.
 
 Usage:
-    Set NEON_PROD_DATABASE_URL first (never commit its value):
+    Set DATABASE_URL first (never commit its value):
 
-        $env:NEON_PROD_DATABASE_URL = "postgresql://...neon.tech/neondb?"`
-            + "sslmode=require&channel_binding=require"
+        $env:DATABASE_URL = "postgresql://app_user:changeme@localhost:5432/job_market_intelligence"
 
     Then, from the project root:
 
@@ -53,7 +52,7 @@ from run_eda import (  # type: ignore[import-not-found]  # noqa: E402
 st.set_page_config(page_title="Job Market Intel Dashboard", layout="wide")
 
 
-@st.cache_data(ttl=3600, show_spinner="Querying Neon production...")
+@st.cache_data(ttl=3600, show_spinner="Querying the local database...")
 def load_all_data() -> dict[str, pd.DataFrame]:
     conn = get_connection()
     data = {
@@ -71,7 +70,7 @@ def load_all_data() -> dict[str, pd.DataFrame]:
 # ---------------------------------------------------------------------------
 
 st.sidebar.title("Controls")
-if st.sidebar.button("Refresh data from Neon", type="primary"):
+if st.sidebar.button("Refresh data", type="primary"):
     load_all_data.clear()
     st.rerun()
 
@@ -116,7 +115,7 @@ jobs_filtered = jobs[jobs["source_name"].isin(selected_sources)]
 
 st.title("Job Market Intelligence — Live Dashboard")
 st.caption(
-    "Reads Neon production directly. Six dimensional columns "
+    "Reads the local corpus database directly. Six dimensional columns "
     "(job_category, experience_level, employment_type, education_level, "
     "industry, remote_work_type) are 100% null as of Step 30's EDA — no "
     "breakdown by those is possible yet, and none is attempted here."

@@ -60,8 +60,7 @@ def main(argv: list[str] | None = None) -> int:
     # The pulled copy is pushed back verbatim, so nothing can drift. Assert it.
     src = nb.read_text(encoding="utf-8")
     assert "def find_token" in src, "pulled notebook has no find_token -- unexpected"
-    assert "NEON_DATABASE_URL" not in src, "notebook still references Neon"
-    print("verified: unchanged, HF-based, no Neon reference")
+    print("verified: unchanged, HF-based")
 
     print("\npushing (uploads AND runs)")
     result = kaggle("kernels", "push", "-p", str(work), "-t", str(args.timeout))

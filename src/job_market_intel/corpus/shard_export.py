@@ -2,8 +2,8 @@
 
 Why this module exists
 ----------------------
-Neon Free refuses writes once a project passes 1 GB. Rather than buy a bigger
-database, the corpus is split by write pattern:
+The analysis-ready corpus is far larger than the relational slice that scrapers
+write into, so it is split by write pattern:
 
   * Postgres keeps the **relational slice** -- ids, taxonomy, joins, status.
     Small, indexed, and the thing scrapers write into.
@@ -15,7 +15,7 @@ database, the corpus is split by write pattern:
 Design decisions that matter
 ----------------------------
 * **Identity is ``(source_code, source_job_id)``, never ``job_id``.** Each
-  database has its own sequence, so local job 12345 and Neon job 12345 are
+  database has its own sequence, so local job 12345 and CI job 12345 are
   unrelated. Deduping on ``job_id`` silently produced nonsense once; do not
   "simplify" this back.
 * **Shards are immutable.** Every export writes a NEW part file named for its
@@ -118,6 +118,7 @@ SELECT j.source_job_id::text                 AS source_job_id,
        s.source_name,
        co.company_name,
        j.posting_date,
+       j.posting_date_source,
        j.closing_date,
        j.first_scraped_at,
        j.job_title                            AS title_original,
@@ -197,6 +198,7 @@ SHARD_COLUMNS = [
     "source_name",
     "company_name",
     "posting_date",
+    "posting_date_source",
     "closing_date",
     "first_scraped_at",
     "title_original",
@@ -254,11 +256,9 @@ SHARD_COLUMNS = [
 def to_arrow(rows: list[tuple], origin: str | Sequence[str]) -> pa.Table:
     """Build one shard table from SHARD_SELECT rows.
 
-    ``origin`` records provenance ("neon" for rows scraped by CI, "local" for a
+    ``origin`` records provenance ("ci" for rows scraped by CI, "local" for a
     backfill that only ever existed on a laptop) so a consumer can tell a
-    freshly scraped row from a historical one. A list assigns one per row, which
-    the merged snapshot needs: it draws from both databases at once, and the
-    laptop and Neon each hold rows the other does not.
+    freshly scraped row from a historical one. A list assigns one per row.
     """
     if len(SHARD_COLUMNS) + 1 != len(rows[0]) + 1:  # pragma: no cover - guard
         raise ValueError(f"expected {len(SHARD_COLUMNS)} columns, got {len(rows[0])}")
@@ -278,20 +278,44 @@ def to_arrow(rows: list[tuple], origin: str | Sequence[str]) -> pa.Table:
     return pa.table(arrays)
 
 
-def fetch_rows(engine: Engine, source_code: str, since: str | None, limit: int) -> list[tuple]:
-    """Rows for one source, newest-updated first, capped at ``limit``.
+#: Timestamp used for both the incremental predicate and the stored watermark.
+#: Kept as one expression so the two can never drift apart.
+WATERMARK_EXPR = "COALESCE(j.updated_at, j.created_at)"
+
+
+def fetch_rows(
+    engine: Engine, source_code: str, since: str | None, limit: int
+) -> tuple[list[tuple], datetime | None]:
+    """Rows for one source, newest-updated first, plus their newest timestamp.
 
     ``since`` is an ISO timestamp watermark: only rows changed after it are
     exported, so a daily run costs one indexed scan instead of a full table read.
+
+    Returns ``(rows, watermark)`` where ``watermark`` is the maximum
+    ``COALESCE(updated_at, created_at)`` across *exactly the rows returned*.
+    The caller must store that value, not ``datetime.now()``: a row updated
+    between the SELECT and the state write is older than "now" and would then
+    never be exported. The timestamp is selected as an extra trailing column
+    and stripped before the Parquet table is built, so the shard schema is
+    unchanged.
     """
-    sql = SHARD_SELECT + " WHERE s.source_code = :code"
+    sql = SHARD_SELECT.replace(
+        "FROM core.jobs j",
+        f", {WATERMARK_EXPR} AS _watermark\nFROM core.jobs j",
+        1,
+    )
+    sql += " WHERE s.source_code = :code"
     params: dict = {"code": source_code, "limit": limit}
     if since:
-        sql += " AND COALESCE(j.updated_at, j.created_at) > :since"
+        sql += f" AND {WATERMARK_EXPR} > :since"
         params["since"] = since
-    sql += " ORDER BY COALESCE(j.updated_at, j.created_at) DESC LIMIT :limit"
+    sql += f" ORDER BY {WATERMARK_EXPR} DESC LIMIT :limit"
     with engine.connect() as conn:
-        return conn.execute(text(sql), params).all()
+        raw = conn.execute(text(sql), params).all()
+    if not raw:
+        return [], None
+    watermark = max(row[-1] for row in raw)
+    return [tuple(row[:-1]) for row in raw], watermark
 
 
 def read_state(api: HfApi, repo_id: str) -> dict:
@@ -339,7 +363,7 @@ def export_source(
     engine: Engine,
     source_code: str,
     settings: CorpusSettings | None = None,
-    origin: str = "neon",
+    origin: str = "ci",
     tmp_dir: Path | None = None,
 ) -> dict:
     """Export one source's new rows to a new immutable shard on Hugging Face.
@@ -362,7 +386,7 @@ def export_source(
         api = HfApi(token=token)
         state = read_state(api, repo_id)
         since = (state.get(source_code) or {}).get("watermark")
-        rows = fetch_rows(engine, source_code, since, settings.max_rows_per_shard)
+        rows, newest = fetch_rows(engine, source_code, since, settings.max_rows_per_shard)
         summary["rows"] = len(rows)
         summary["since"] = since
         if not rows:
@@ -393,17 +417,17 @@ def export_source(
 
         # Advance the watermark from the newest row we actually exported, not
         # from "now": a row written mid-export must still be picked up next run.
-        newest = max(
+        first = min(
             (r[SHARD_COLUMNS.index("first_scraped_at")] for r in rows),
             default=None,
         )
         state[source_code] = {
-            "watermark": datetime.now(UTC).isoformat(),
+            "watermark": newest.isoformat() if newest else since,
             "last_rows": len(rows),
             "last_bytes": summary["bytes"],
             "last_path": rel,
             "last_export_at": datetime.now(UTC).isoformat(),
-            "oldest_first_scraped_in_shard": str(newest) if newest else None,
+            "oldest_first_scraped_in_shard": str(first) if first else None,
         }
         write_state(api, repo_id, state, tmp_dir)
         summary["uploaded"] = True

@@ -73,6 +73,7 @@ desktop.ini
 logs/**/*.log
 logs/**/*.log.*
 *.log
+*_log.txt
 
 # ============================================================================
 # Testing / coverage
@@ -114,6 +115,12 @@ dmypy.json
 *.dump
 data/raw/
 data/processed/
+corpus_backup/
+corpus_export_tmp/
+
+# Generated translation-quality reports (scripts/eval_translation.py):
+# timestamped run artifacts, not source.
+reports/translation_eval/
 
 diagnostics/
 

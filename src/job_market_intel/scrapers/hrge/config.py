@@ -79,7 +79,7 @@ class HRGeSettings(BaseSettings):
     page_size: int = Field(default=100, ge=1, le=100)
     # Rows per run, and therefore the real budget.
     #
-    # Measured on 2026-10-10 over the CI WAN to Neon: ~1.2 s per detail request
+    # Measured on 2026-10-10 over the CI WAN to a hosted database: ~1.2 s per detail request
     # plus ~2.04 s per persisted row, so ~3.24 s/row end to end. At that rate the
     # board's 3,560 live postings need about 121 minutes, which no step timeout
     # holds -- not 20 min, and not the workflow's 45.

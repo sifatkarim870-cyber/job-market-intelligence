@@ -1,6 +1,6 @@
 # Step 31 — Interactive Dashboard
 
-A local Streamlit app for exploring Neon production data interactively —
+A local Streamlit app for exploring the local corpus database interactively —
 filter by source and date range, search companies, adjust top-N sliders,
 all without re-running a script and re-reading a static report each time.
 
@@ -27,7 +27,7 @@ uv sync --extra dev --extra test --extra eda --extra dashboard
 Set the connection string for the session (never commit its value):
 
 ```powershell
-$env:NEON_PROD_DATABASE_URL = "postgresql://neondb_owner:...@ep-damp-band-b35ije4h.c-4.ap-southeast-1.aws.neon.tech/neondb?sslmode=require&channel_binding=require"
+$env:DATABASE_URL = postgresql://app_user:changeme@localhost:5432/job_market_intelligence
 ```
 
 ## Run it
@@ -42,8 +42,8 @@ Press Ctrl+C in the terminal to stop it.
 ## Caching and refresh
 
 Data is cached for up to 1 hour per session (`st.cache_data(ttl=3600)`) so
-adjusting filters/sliders doesn't re-query Neon on every interaction. Use
-the **"Refresh data from Neon"** button in the sidebar to force a fresh
+adjusting filters/sliders doesn't re-query the database on every interaction. Use
+the **"Refresh data"** button in the sidebar to force a fresh
 pull — useful since GitHub Actions scrapes new jobs every ~12 hours.
 
 ## What's shown, and what deliberately isn't

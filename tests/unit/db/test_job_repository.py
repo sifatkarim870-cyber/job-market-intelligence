@@ -617,6 +617,32 @@ class TestGeographicResolution:
         params = self._params_for(session, "INSERT INTO core.jobs")
         assert params["location_id"] is None
 
+    def test_posting_date_source_is_scrape_fallback_when_missing(
+        self, monkeypatch, make_cleaned_job
+    ) -> None:
+        repo = self._repo(monkeypatch, location_id=None)
+        session = _mock_session(existing_row=None, new_job_id=999)
+        job = make_cleaned_job(source_job_id="1", posting_date=None)
+
+        repo.save_cleaned_job(session, job, source_id=1, session_id=1)
+
+        params = self._params_for(session, "INSERT INTO core.jobs")
+        assert params["posting_date_source"] == "scrape_fallback"
+
+    def test_posting_date_source_is_source_when_published(
+        self, monkeypatch, make_cleaned_job
+    ) -> None:
+        repo = self._repo(monkeypatch, location_id=None)
+        session = _mock_session(existing_row=None, new_job_id=999)
+        job = make_cleaned_job(
+            source_job_id="1", posting_date=datetime(2026, 10, 6, tzinfo=UTC)
+        )
+
+        repo.save_cleaned_job(session, job, source_id=1, session_id=1)
+
+        params = self._params_for(session, "INSERT INTO core.jobs")
+        assert params["posting_date_source"] == "source"
+
     def test_location_id_is_bound_on_content_changed_update(
         self, monkeypatch, make_cleaned_job
     ) -> None:
@@ -1214,7 +1240,7 @@ class TestSaveCleanedJobsCommitBatching:
 
     Observed on HR.ge 2026-10-10: the fetch phase had already been trimmed to
     fit a 20-minute CI step, then persistence ran 12.5 minutes over ~3,560 rows
-    against Neon, the step was killed, and Postgres discarded every row.
+    against a hosted database, the step was killed, and Postgres discarded every row.
     """
 
     @staticmethod

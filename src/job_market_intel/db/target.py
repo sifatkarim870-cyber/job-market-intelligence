@@ -2,31 +2,23 @@
 
 Precedence
 ----------
-1. ``CI_DATABASE_URL`` -- the persistent, hosted database. This is the variable
-   every workflow passes, so switching providers is a one-secret change and
-   never a code change. See ``docs/ci_database.md`` for the current target and
-   the sizing arithmetic.
-2. ``DATABASE_URL`` -- whatever the caller already set.
-3. The ephemeral CI service container, inside GitHub Actions.
-4. None, so ``db.config`` can fall back to the ``DB_*`` component parts.
+1. ``DATABASE_URL`` -- whatever the caller already set. Locally this is the
+   laptop database; in CI every workflow sets it to the throwaway service
+   container.
+2. The ephemeral CI service container, inside GitHub Actions.
+3. None, so ``db.config`` can fall back to the ``DB_*`` component parts.
 
 Why a resolver at all
 ---------------------
-The DSN used to be hardcoded to ``secrets.DATABASE_URL``, which pointed at a
-Neon project whose quota was exhausted. Every workflow then died at its first
-write with "Your account or project has exceeded the quota" -- an error that
-names no provider and no remedy, in a workflow whose name says nothing about
+The DSN used to be hardcoded to one hosted provider. When that provider's quota
+was exhausted, every workflow died at its first write with an error that named
+no provider and no remedy, in a workflow whose name says nothing about
 databases.
 
-Routing every job through one resolver means the next provider change is a
-secret edit, and a failure names the variable that was wrong.
-
-Note that the exhausted Neon project is NOT evidence that Neon is unusable.
-Neon Free requires no card, allows 100 projects, and meters compute PER
-PROJECT -- so a new project in the same account starts with a fresh allowance.
-The alternative considered in detail (an Oracle Always Free VM, 200 GB, no
-card needed for the database itself but one required at signup) is documented
-in ``scripts/provision_ci_database.sh``.
+Routing every job through one resolver means a database change is one variable
+edit, and a failure names the variable that was wrong. There is no hosted
+database in the current design: CI uses a fresh Postgres container, seeds it
+from the HF state snapshot, and throws it away at job end.
 """
 
 from __future__ import annotations
@@ -34,14 +26,14 @@ from __future__ import annotations
 import os
 from urllib.parse import quote
 
-#: Set to "0" to force the local database even when CI_DATABASE_URL is present.
-#: Used by the unit tests so they never reach the network.
+#: Set to "0" to force the local database even when DATABASE_URL is present.
+#: Used by the unit tests so they never reach a configured remote database.
 USE_REMOTE_ENV = "JMI_USE_REMOTE_DB"
 
 LOCAL_DSN = "postgresql+psycopg://app_user:changeme@localhost:5432/job_market_intelligence"
 
-#: The throwaway container a scrape job starts when no hosted database is
-#: configured. Seeded from the HF state snapshot and discarded at job end.
+#: The throwaway container a scrape job starts when no DATABASE_URL is
+#: supplied. Seeded from the HF state snapshot and discarded at job end.
 CONTAINER_DSN = "postgresql+psycopg://postgres:postgres@localhost:5432/jmi_ci"
 
 
@@ -68,9 +60,9 @@ def _encode_credentials(dsn: str) -> str:
 
     A password containing ``@``, ``/`` or ``?`` silently corrupts a DSN passed
     through as-is: SQLAlchemy parses at the first ``@``, so the string
-    authenticates as the wrong user against the wrong host. The Oracle
-    provisioning script generates a base64 password, which routinely contains
-    exactly those characters, so this is the normal case rather than an edge one.
+    authenticates as the wrong user against the wrong host. Generated passwords
+    routinely contain exactly those characters, so this is the normal case
+    rather than an edge one.
 
     Parsing is done from the RIGHT, which is what RFC 3986 requires and what
     makes an unencoded ``@`` inside a password recoverable:
@@ -113,13 +105,10 @@ def resolve_dsn() -> str | None:
     """
     if os.environ.get(USE_REMOTE_ENV) == "0":
         # Force local and nothing else. Reading DATABASE_URL here would defeat
-        # the point: CI sets that variable to the hosted database, so a test
-        # run that "disabled the remote" this way would still reach the network.
+        # the point: a CI-like environment sets that variable to a remote DSN,
+        # so a test run that "disabled the remote" this way would still reach
+        # the network.
         return LOCAL_DSN
-
-    hosted = os.environ.get("CI_DATABASE_URL")
-    if hosted:
-        return _encode_credentials(hosted)
 
     generic = os.environ.get("DATABASE_URL")
     if generic:
@@ -135,7 +124,7 @@ def _in_ci() -> bool:
     """True when running inside GitHub Actions.
 
     Every workflow that declares a postgres service container gets one, so
-    this fallback only ever applies where no hosted DSN was supplied AND the
+    this fallback only ever applies where no DATABASE_URL was supplied AND the
     job has a container to fall back to. A blank value is treated as absent
     throughout, because GitHub renders an unset secret as "" rather than
     leaving the variable unset -- and an empty DSN reaches the driver as a

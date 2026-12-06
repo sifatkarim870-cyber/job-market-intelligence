@@ -280,9 +280,10 @@ class IndeedPipeline:
                     result=result,
                 )
         except Exception as exc:  # noqa: BLE001 - matches remoteok/pipeline.py's
-            # own top-level persistence guard; a DB failure here must not
-            # crash the scheduler process, only this run.
+            # Own top-level guard: log the cause, then let the runner turn this
+            # run red. Swallowing it made a database outage look like success.
             logger.error("indeed.pipeline.persist_failed error={}", exc)
+            raise
 
         return result
 

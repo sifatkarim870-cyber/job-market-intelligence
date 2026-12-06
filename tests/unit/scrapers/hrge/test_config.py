@@ -14,7 +14,7 @@ from pydantic import ValidationError
 from job_market_intel.scrapers.hrge.config import HRGeSettings
 
 #: Measured on HR.ge's CI run of 2026-10-10 (run 38082775985), which committed
-#: 100 rows every ~3.4 minutes against Neon.
+#: 100 rows every ~3.4 minutes against a hosted CI database.
 #:
 #: Recorded as named constants with their provenance so a future throughput
 #: change is a visible test failure rather than a silent timeout, and so the

@@ -1,10 +1,1690 @@
 {
+  "104_tw": {
+    "last_bytes": 116831,
+    "last_export_at": "2026-11-20T14:29:57.738055+00:00",
+    "last_path": "shards/source=104_tw/dt=2026-11-20/part-20261120T142956Z.parquet",
+    "last_rows": 60,
+    "oldest_first_scraped_in_shard": "2026-11-20 14:29:52.048992+00:00",
+    "watermark": "2026-11-20T14:29:57.738038+00:00"
+  },
+  "518_tw": {
+    "last_bytes": 98557,
+    "last_export_at": "2026-11-11T21:41:25.986807+00:00",
+    "last_path": "shards/source=518_tw/dt=2026-11-11/part-20261111T214123Z.parquet",
+    "last_rows": 60,
+    "oldest_first_scraped_in_shard": "2026-11-11 21:41:19.799655+00:00",
+    "watermark": "2026-11-11T21:41:25.986792+00:00"
+  },
+  "51job": {
+    "last_bytes": 412015,
+    "last_export_at": "2026-11-20T06:59:59.296814+00:00",
+    "last_path": "shards/source=51job/dt=2026-11-20/part-20261120T065958Z.parquet",
+    "last_rows": 300,
+    "oldest_first_scraped_in_shard": "2026-11-20 06:59:54.525885+00:00",
+    "watermark": "2026-11-20T06:59:59.296794+00:00"
+  },
+  "acbar_jobs": {
+    "last_bytes": 384451,
+    "last_export_at": "2026-11-19T20:48:01.784609+00:00",
+    "last_path": "shards/source=acbar_jobs/dt=2026-11-19/part-20261119T204800Z.parquet",
+    "last_rows": 100,
+    "oldest_first_scraped_in_shard": "2026-11-19 20:47:55.984556+00:00",
+    "watermark": "2026-11-19T20:48:01.784590+00:00"
+  },
+  "activelink_ie": {
+    "last_bytes": 180982,
+    "last_export_at": "2026-11-11T22:16:55.909478+00:00",
+    "last_path": "shards/source=activelink_ie/dt=2026-11-11/part-20261111T221654Z.parquet",
+    "last_rows": 60,
+    "oldest_first_scraped_in_shard": "2026-11-11 22:16:50.927308+00:00",
+    "watermark": "2026-11-11T22:16:55.909462+00:00"
+  },
+  "adem_lu": {
+    "last_bytes": 181742,
+    "last_export_at": "2026-11-20T19:59:39.494115+00:00",
+    "last_path": "shards/source=adem_lu/dt=2026-11-20/part-20261120T195938Z.parquet",
+    "last_rows": 60,
+    "oldest_first_scraped_in_shard": "2026-11-20 19:59:35.996023+00:00",
+    "watermark": "2026-11-20T19:59:39.494103+00:00"
+  },
+  "agenceemploijeunes": {
+    "last_bytes": 131648,
+    "last_export_at": "2026-11-19T20:46:41.817730+00:00",
+    "last_path": "shards/source=agenceemploijeunes/dt=2026-11-19/part-20261119T204641Z.parquet",
+    "last_rows": 58,
+    "oldest_first_scraped_in_shard": "2026-11-19 20:46:37.381206+00:00",
+    "watermark": "2026-11-19T20:46:41.817713+00:00"
+  },
+  "ajira_tz": {
+    "last_bytes": 45567,
+    "last_export_at": "2026-11-21T06:55:47.069201+00:00",
+    "last_path": "shards/source=ajira_tz/dt=2026-11-21/part-20261121T065545Z.parquet",
+    "last_rows": 26,
+    "oldest_first_scraped_in_shard": "2026-11-21 06:55:42.772699+00:00",
+    "watermark": "2026-11-21T06:55:47.069185+00:00"
+  },
+  "akhtaboot_com": {
+    "last_bytes": 188670,
+    "last_export_at": "2026-11-17T08:06:52.012545+00:00",
+    "last_path": "shards/source=akhtaboot_com/dt=2026-11-17/part-20261117T080650Z.parquet",
+    "last_rows": 48,
+    "oldest_first_scraped_in_shard": "2026-11-17 08:06:47.970688+00:00",
+    "watermark": "2026-11-17T08:06:52.012534+00:00"
+  },
+  "alfred": {
+    "last_bytes": 127495,
+    "last_export_at": "2026-11-19T20:47:41.601948+00:00",
+    "last_path": "shards/source=alfred/dt=2026-11-19/part-20261119T204740Z.parquet",
+    "last_rows": 112,
+    "oldest_first_scraped_in_shard": "2026-11-19 20:47:37.598711+00:00",
+    "watermark": "2026-11-19T20:47:41.601929+00:00"
+  },
+  "angola_emprego": {
+    "last_bytes": 188164,
+    "last_export_at": "2026-11-19T07:37:34.680025+00:00",
+    "last_path": "shards/source=angola_emprego/dt=2026-11-19/part-20261119T073733Z.parquet",
+    "last_rows": 120,
+    "oldest_first_scraped_in_shard": "2026-11-19 07:37:29.553832+00:00",
+    "watermark": "2026-11-19T07:37:34.680007+00:00"
+  },
+  "ar_computrabajo_com": {
+    "last_bytes": 143057,
+    "last_export_at": "2026-11-11T19:47:29.627760+00:00",
+    "last_path": "shards/source=ar_computrabajo_com/dt=2026-11-11/part-20261111T194728Z.parquet",
+    "last_rows": 50,
+    "oldest_first_scraped_in_shard": "2026-11-11 19:47:25.963594+00:00",
+    "watermark": "2026-11-11T19:47:29.627749+00:00"
+  },
+  "arbeidsplassen_nav_no": {
+    "last_bytes": 126407,
+    "last_export_at": "2026-11-20T14:24:00.966101+00:00",
+    "last_path": "shards/source=arbeidsplassen_nav_no/dt=2026-11-20/part-20261120T142359Z.parquet",
+    "last_rows": 25,
+    "oldest_first_scraped_in_shard": "2026-11-20 14:23:56.723987+00:00",
+    "watermark": "2026-11-20T14:24:00.966080+00:00"
+  },
+  "arbeitnow": {
+    "last_bytes": 874839,
+    "last_export_at": "2026-11-19T20:28:15.174166+00:00",
+    "last_path": "shards/source=arbeitnow/dt=2026-11-19/part-20261119T202814Z.parquet",
+    "last_rows": 300,
+    "oldest_first_scraped_in_shard": "2026-11-19 20:28:07.352465+00:00",
+    "watermark": "2026-11-19T20:28:15.174148+00:00"
+  },
+  "arbeitsagentur_de": {
+    "last_bytes": 72465,
+    "last_export_at": "2026-11-20T07:27:37.972053+00:00",
+    "last_path": "shards/source=arbeitsagentur_de/dt=2026-11-20/part-20261120T072737Z.parquet",
+    "last_rows": 60,
+    "oldest_first_scraped_in_shard": "2026-11-20 07:27:35.032094+00:00",
+    "watermark": "2026-11-20T07:27:37.972034+00:00"
+  },
+  "bestjobs_eu": {
+    "last_bytes": 157984,
+    "last_export_at": "2026-11-10T00:49:57.100765+00:00",
+    "last_path": "shards/source=bestjobs_eu/dt=2026-11-10/part-20261110T004956Z.parquet",
+    "last_rows": 60,
+    "oldest_first_scraped_in_shard": "2026-11-10 00:49:52.809101+00:00",
+    "watermark": "2026-11-10T00:49:57.100747+00:00"
+  },
+  "bne_cl": {
+    "last_bytes": 61213,
+    "last_export_at": "2026-11-10T19:56:28.425264+00:00",
+    "last_path": "shards/source=bne_cl/dt=2026-11-10/part-20261110T195627Z.parquet",
+    "last_rows": 60,
+    "oldest_first_scraped_in_shard": "2026-11-10 19:56:24.288071+00:00",
+    "watermark": "2026-11-10T19:56:28.425246+00:00"
+  },
+  "bo_computrabajo_com": {
+    "last_bytes": 116116,
+    "last_export_at": "2026-11-14T18:19:06.350428+00:00",
+    "last_path": "shards/source=bo_computrabajo_com/dt=2026-11-14/part-20261114T181905Z.parquet",
+    "last_rows": 50,
+    "oldest_first_scraped_in_shard": "2026-11-14 18:19:02.615806+00:00",
+    "watermark": "2026-11-14T18:19:06.350410+00:00"
+  },
+  "brightermonday_co_ug": {
+    "last_bytes": 196252,
+    "last_export_at": "2026-11-14T18:18:55.920696+00:00",
+    "last_path": "shards/source=brightermonday_co_ug/dt=2026-11-14/part-20261114T181854Z.parquet",
+    "last_rows": 60,
+    "oldest_first_scraped_in_shard": "2026-11-14 18:18:52.130388+00:00",
+    "watermark": "2026-11-14T18:18:55.920677+00:00"
+  },
+  "builtin": {
+    "last_bytes": 430507,
+    "last_export_at": "2026-10-31T21:17:43.135090+00:00",
+    "last_path": "shards/source=builtin/dt=2026-10-31/part-20261031T211740Z.parquet",
+    "last_rows": 296,
+    "oldest_first_scraped_in_shard": "2026-10-31 21:17:35.377422+00:00",
+    "watermark": "2026-10-31T21:17:43.135072+00:00"
+  },
+  "bumeran_com_ar": {
+    "last_bytes": 53803,
+    "last_export_at": "2026-11-20T14:23:13.808023+00:00",
+    "last_path": "shards/source=bumeran_com_ar/dt=2026-11-20/part-20261120T142312Z.parquet",
+    "last_rows": 5,
+    "oldest_first_scraped_in_shard": "2026-11-20 14:23:09.791694+00:00",
+    "watermark": "2026-11-20T14:23:13.808003+00:00"
+  },
+  "bumeran_com_pe": {
+    "last_bytes": 56046,
+    "last_export_at": "2026-11-19T14:42:37.178352+00:00",
+    "last_path": "shards/source=bumeran_com_pe/dt=2026-11-19/part-20261119T144235Z.parquet",
+    "last_rows": 5,
+    "oldest_first_scraped_in_shard": "2026-11-19 14:42:31.818940+00:00",
+    "watermark": "2026-11-19T14:42:37.178333+00:00"
+  },
+  "bumeran_ve": {
+    "last_bytes": 102920,
+    "last_export_at": "2026-11-11T12:30:42.740723+00:00",
+    "last_path": "shards/source=bumeran_ve/dt=2026-11-11/part-20261111T123041Z.parquet",
+    "last_rows": 60,
+    "oldest_first_scraped_in_shard": "2026-11-11 12:30:38.869837+00:00",
+    "watermark": "2026-11-11T12:30:42.740706+00:00"
+  },
+  "camhr_com": {
+    "last_bytes": 122716,
+    "last_export_at": "2026-11-21T07:20:58.713737+00:00",
+    "last_path": "shards/source=camhr_com/dt=2026-11-21/part-20261121T072057Z.parquet",
+    "last_rows": 60,
+    "oldest_first_scraped_in_shard": "2026-11-21 07:20:53.633498+00:00",
+    "watermark": "2026-11-21T07:20:58.713719+00:00"
+  },
+  "careercenter_am": {
+    "last_bytes": 63015,
+    "last_export_at": "2026-11-20T14:24:42.670080+00:00",
+    "last_path": "shards/source=careercenter_am/dt=2026-11-20/part-20261120T142441Z.parquet",
+    "last_rows": 9,
+    "oldest_first_scraped_in_shard": "2026-11-20 14:24:39.690946+00:00",
+    "watermark": "2026-11-20T14:24:42.670062+00:00"
+  },
+  "careerjunction": {
+    "last_bytes": 86723,
+    "last_export_at": "2026-11-21T07:18:49.114114+00:00",
+    "last_path": "shards/source=careerjunction/dt=2026-11-21/part-20261121T071847Z.parquet",
+    "last_rows": 25,
+    "oldest_first_scraped_in_shard": "2026-11-21 07:18:45.467104+00:00",
+    "watermark": "2026-11-21T07:18:49.114105+00:00"
+  },
+  "careers24": {
+    "last_bytes": 65088,
+    "last_export_at": "2026-11-21T07:21:27.931993+00:00",
+    "last_path": "shards/source=careers24/dt=2026-11-21/part-20261121T072127Z.parquet",
+    "last_rows": 100,
+    "oldest_first_scraped_in_shard": "2026-11-21 07:21:23.411440+00:00",
+    "watermark": "2026-11-21T07:21:27.931973+00:00"
+  },
+  "careerviet_vn": {
+    "last_bytes": 105666,
+    "last_export_at": "2026-11-20T20:31:10.219728+00:00",
+    "last_path": "shards/source=careerviet_vn/dt=2026-11-20/part-20261120T203108Z.parquet",
+    "last_rows": 50,
+    "oldest_first_scraped_in_shard": "2026-11-20 20:31:05.536280+00:00",
+    "watermark": "2026-11-20T20:31:10.219709+00:00"
+  },
+  "chiletrabajos_cl": {
+    "last_bytes": 522436,
+    "last_export_at": "2026-11-21T07:06:05.820556+00:00",
+    "last_path": "shards/source=chiletrabajos_cl/dt=2026-11-21/part-20261121T070604Z.parquet",
+    "last_rows": 500,
+    "oldest_first_scraped_in_shard": "2026-11-21 07:05:58.520449+00:00",
+    "watermark": "2026-11-21T07:06:05.820536+00:00"
+  },
+  "ci_educarriere": {
+    "last_bytes": 97440,
+    "last_export_at": "2026-11-12T20:06:51.677496+00:00",
+    "last_path": "shards/source=ci_educarriere/dt=2026-11-12/part-20261112T200649Z.parquet",
+    "last_rows": 28,
+    "oldest_first_scraped_in_shard": "2026-11-12 20:06:46.060773+00:00",
+    "watermark": "2026-11-12T20:06:51.677479+00:00"
+  },
+  "co_computrabajo_com": {
+    "last_bytes": 139490,
+    "last_export_at": "2026-11-10T19:55:14.369280+00:00",
+    "last_path": "shards/source=co_computrabajo_com/dt=2026-11-10/part-20261110T195513Z.parquet",
+    "last_rows": 50,
+    "oldest_first_scraped_in_shard": "2026-11-10 19:55:10.843732+00:00",
+    "watermark": "2026-11-10T19:55:14.369268+00:00"
+  },
+  "co_elempleo_com": {
+    "last_bytes": 63659,
+    "last_export_at": "2026-11-16T06:45:39.374650+00:00",
+    "last_path": "shards/source=co_elempleo_com/dt=2026-11-16/part-20261116T064537Z.parquet",
+    "last_rows": 22,
+    "oldest_first_scraped_in_shard": "2026-11-16 06:45:35.510404+00:00",
+    "watermark": "2026-11-16T06:45:39.374630+00:00"
+  },
+  "corporatestaffing_ke": {
+    "last_bytes": 332225,
+    "last_export_at": "2026-11-21T07:21:33.488015+00:00",
+    "last_path": "shards/source=corporatestaffing_ke/dt=2026-11-21/part-20261121T072132Z.parquet",
+    "last_rows": 120,
+    "oldest_first_scraped_in_shard": "2026-11-21 07:21:29.233602+00:00",
+    "watermark": "2026-11-21T07:21:33.487997+00:00"
+  },
+  "cpjobs_hk": {
+    "last_bytes": 123523,
+    "last_export_at": "2026-11-11T17:32:30.876976+00:00",
+    "last_path": "shards/source=cpjobs_hk/dt=2026-11-11/part-20261111T173229Z.parquet",
+    "last_rows": 60,
+    "oldest_first_scraped_in_shard": "2026-11-11 17:32:26.262578+00:00",
+    "watermark": "2026-11-11T17:32:30.876959+00:00"
+  },
+  "cr_computrabajo_com": {
+    "last_bytes": 106564,
+    "last_export_at": "2026-11-10T07:33:34.838017+00:00",
+    "last_path": "shards/source=cr_computrabajo_com/dt=2026-11-10/part-20261110T073333Z.parquet",
+    "last_rows": 50,
+    "oldest_first_scraped_in_shard": "2026-11-10 07:33:30.828304+00:00",
+    "watermark": "2026-11-10T07:33:34.837998+00:00"
+  },
+  "cv_lt": {
+    "last_bytes": 27281,
+    "last_export_at": "2026-11-15T06:47:17.389451+00:00",
+    "last_path": "shards/source=cv_lt/dt=2026-11-15/part-20261115T064715Z.parquet",
+    "last_rows": 25,
+    "oldest_first_scraped_in_shard": "2026-11-15 06:47:13.199002+00:00",
+    "watermark": "2026-11-15T06:47:17.389432+00:00"
+  },
+  "cvbankas_lt": {
+    "last_bytes": 129839,
+    "last_export_at": "2026-11-12T20:09:19.151655+00:00",
+    "last_path": "shards/source=cvbankas_lt/dt=2026-11-12/part-20261112T200917Z.parquet",
+    "last_rows": 59,
+    "oldest_first_scraped_in_shard": "2026-11-12 20:09:14.223482+00:00",
+    "watermark": "2026-11-12T20:09:19.151639+00:00"
+  },
+  "do_computrabajo_com": {
+    "last_bytes": 119732,
+    "last_export_at": "2026-11-10T07:34:11.719892+00:00",
+    "last_path": "shards/source=do_computrabajo_com/dt=2026-11-10/part-20261110T073410Z.parquet",
+    "last_rows": 50,
+    "oldest_first_scraped_in_shard": "2026-11-10 07:34:07.456958+00:00",
+    "watermark": "2026-11-10T07:34:11.719874+00:00"
+  },
+  "doda_jp": {
+    "last_bytes": 138340,
+    "last_export_at": "2026-11-12T06:04:52.665984+00:00",
+    "last_path": "shards/source=doda_jp/dt=2026-11-12/part-20261112T060451Z.parquet",
+    "last_rows": 60,
+    "oldest_first_scraped_in_shard": "2026-11-12 06:04:48.452602+00:00",
+    "watermark": "2026-11-12T06:04:52.665943+00:00"
+  },
+  "duunitori_fi": {
+    "last_bytes": 191687,
+    "last_export_at": "2026-11-17T21:07:00.688421+00:00",
+    "last_path": "shards/source=duunitori_fi/dt=2026-11-17/part-20261117T210658Z.parquet",
+    "last_rows": 60,
+    "oldest_first_scraped_in_shard": "2026-11-17 21:06:55.593959+00:00",
+    "watermark": "2026-11-17T21:07:00.688403+00:00"
+  },
+  "ec_computrabajo_com": {
+    "last_bytes": 145517,
+    "last_export_at": "2026-11-16T06:46:52.627495+00:00",
+    "last_path": "shards/source=ec_computrabajo_com/dt=2026-11-16/part-20261116T064651Z.parquet",
+    "last_rows": 50,
+    "oldest_first_scraped_in_shard": "2026-11-16 06:46:47.583567+00:00",
+    "watermark": "2026-11-16T06:46:52.627480+00:00"
+  },
+  "educarriere": {
+    "last_bytes": 90679,
+    "last_export_at": "2026-11-20T20:30:24.966783+00:00",
+    "last_path": "shards/source=educarriere/dt=2026-11-20/part-20261120T203023Z.parquet",
+    "last_rows": 33,
+    "oldest_first_scraped_in_shard": "2026-11-20 20:30:21.590828+00:00",
+    "watermark": "2026-11-20T20:30:24.966763+00:00"
+  },
+  "empleate_es": {
+    "last_bytes": 586046,
+    "last_export_at": "2026-11-21T06:56:15.414774+00:00",
+    "last_path": "shards/source=empleate_es/dt=2026-11-21/part-20261121T065614Z.parquet",
+    "last_rows": 1000,
+    "oldest_first_scraped_in_shard": "2026-11-21 06:56:03.574620+00:00",
+    "watermark": "2026-11-21T06:56:15.414756+00:00"
+  },
+  "empleos_net": {
+    "last_bytes": 60398,
+    "last_export_at": "2026-11-12T20:07:56.003126+00:00",
+    "last_path": "shards/source=empleos_net/dt=2026-11-12/part-20261112T200747Z.parquet",
+    "last_rows": 60,
+    "oldest_first_scraped_in_shard": "2026-11-12 20:07:44.651935+00:00",
+    "watermark": "2026-11-12T20:07:56.003105+00:00"
+  },
+  "emploi_cd": {
+    "last_bytes": 127456,
+    "last_export_at": "2026-11-21T07:13:01.828911+00:00",
+    "last_path": "shards/source=emploi_cd/dt=2026-11-21/part-20261121T071300Z.parquet",
+    "last_rows": 89,
+    "oldest_first_scraped_in_shard": "2026-11-21 07:12:56.868626+00:00",
+    "watermark": "2026-11-21T07:13:01.828893+00:00"
+  },
+  "emploi_ci": {
+    "last_bytes": 76113,
+    "last_export_at": "2026-11-20T20:01:19.280636+00:00",
+    "last_path": "shards/source=emploi_ci/dt=2026-11-20/part-20261120T200118Z.parquet",
+    "last_rows": 50,
+    "oldest_first_scraped_in_shard": "2026-11-20 20:01:14.759865+00:00",
+    "watermark": "2026-11-20T20:01:19.280616+00:00"
+  },
+  "emploi_cm": {
+    "last_bytes": 125107,
+    "last_export_at": "2026-11-21T07:21:05.480413+00:00",
+    "last_path": "shards/source=emploi_cm/dt=2026-11-21/part-20261121T072104Z.parquet",
+    "last_rows": 120,
+    "oldest_first_scraped_in_shard": "2026-11-21 07:21:01.666577+00:00",
+    "watermark": "2026-11-21T07:21:05.480404+00:00"
+  },
+  "emploibenin_com": {
+    "last_bytes": 131949,
+    "last_export_at": "2026-11-21T07:19:51.950901+00:00",
+    "last_path": "shards/source=emploibenin_com/dt=2026-11-21/part-20261121T071950Z.parquet",
+    "last_rows": 120,
+    "oldest_first_scraped_in_shard": "2026-11-21 07:19:46.389374+00:00",
+    "watermark": "2026-11-21T07:19:51.950882+00:00"
+  },
+  "emploidakar_com": {
+    "last_bytes": 65577,
+    "last_export_at": "2026-11-21T07:20:22.531325+00:00",
+    "last_path": "shards/source=emploidakar_com/dt=2026-11-21/part-20261121T072021Z.parquet",
+    "last_rows": 10,
+    "oldest_first_scraped_in_shard": "2026-11-21 07:20:18.770290+00:00",
+    "watermark": "2026-11-21T07:20:22.531306+00:00"
+  },
+  "emploipartner_com": {
+    "last_bytes": 39580,
+    "last_export_at": "2026-11-21T07:21:43.423793+00:00",
+    "last_path": "shards/source=emploipartner_com/dt=2026-11-21/part-20261121T072142Z.parquet",
+    "last_rows": 10,
+    "oldest_first_scraped_in_shard": "2026-11-21 07:21:39.892720+00:00",
+    "watermark": "2026-11-21T07:21:43.423774+00:00"
+  },
+  "emploitic": {
+    "last_bytes": 145825,
+    "last_export_at": "2026-11-21T07:18:26.472845+00:00",
+    "last_path": "shards/source=emploitic/dt=2026-11-21/part-20261121T071825Z.parquet",
+    "last_rows": 100,
+    "oldest_first_scraped_in_shard": "2026-11-21 07:18:22.286612+00:00",
+    "watermark": "2026-11-21T07:18:26.472825+00:00"
+  },
+  "emprego_co_mz": {
+    "last_bytes": 83531,
+    "last_export_at": "2026-11-12T06:45:35.433462+00:00",
+    "last_path": "shards/source=emprego_co_mz/dt=2026-11-12/part-20261112T064533Z.parquet",
+    "last_rows": 24,
+    "oldest_first_scraped_in_shard": "2026-11-12 06:45:31.417659+00:00",
+    "watermark": "2026-11-12T06:45:35.433442+00:00"
+  },
+  "emprego_sapo_pt": {
+    "last_bytes": 97301,
+    "last_export_at": "2026-11-11T06:42:52.163024+00:00",
+    "last_path": "shards/source=emprego_sapo_pt/dt=2026-11-11/part-20261111T064251Z.parquet",
+    "last_rows": 60,
+    "oldest_first_scraped_in_shard": "2026-11-11 06:42:47.620373+00:00",
+    "watermark": "2026-11-11T06:42:52.163007+00:00"
+  },
+  "enbek_kz": {
+    "last_bytes": 31206,
+    "last_export_at": "2026-11-19T07:35:10.103087+00:00",
+    "last_path": "shards/source=enbek_kz/dt=2026-11-19/part-20261119T073508Z.parquet",
+    "last_rows": 5,
+    "oldest_first_scraped_in_shard": "2026-11-19 07:35:07.075987+00:00",
+    "watermark": "2026-11-19T07:35:10.103069+00:00"
+  },
+  "ergodotisi_cy": {
+    "last_bytes": 168898,
+    "last_export_at": "2026-11-14T06:41:46.223206+00:00",
+    "last_path": "shards/source=ergodotisi_cy/dt=2026-11-14/part-20261114T064145Z.parquet",
+    "last_rows": 60,
+    "oldest_first_scraped_in_shard": "2026-11-14 06:41:41.027218+00:00",
+    "watermark": "2026-11-14T06:41:46.223190+00:00"
+  },
+  "ethiojobs": {
+    "last_bytes": 42987,
+    "last_export_at": "2026-11-20T14:23:40.963669+00:00",
+    "last_path": "shards/source=ethiojobs/dt=2026-11-20/part-20261120T142339Z.parquet",
+    "last_rows": 12,
+    "oldest_first_scraped_in_shard": "2026-11-20 14:23:36.067846+00:00",
+    "watermark": "2026-11-20T14:23:40.963649+00:00"
+  },
+  "ethiojobs_et": {
+    "last_bytes": 126480,
+    "last_export_at": "2026-11-11T18:58:11.481143+00:00",
+    "last_path": "shards/source=ethiojobs_et/dt=2026-11-11/part-20261111T185809Z.parquet",
+    "last_rows": 60,
+    "oldest_first_scraped_in_shard": "2026-11-11 18:58:06.006826+00:00",
+    "watermark": "2026-11-11T18:58:11.481124+00:00"
+  },
+  "fijisun_jobs": {
+    "last_bytes": 28321,
+    "last_export_at": "2026-11-20T20:29:25.063133+00:00",
+    "last_path": "shards/source=fijisun_jobs/dt=2026-11-20/part-20261120T202923Z.parquet",
+    "last_rows": 7,
+    "oldest_first_scraped_in_shard": "2026-11-20 20:29:21.779466+00:00",
+    "watermark": "2026-11-20T20:29:25.063124+00:00"
+  },
+  "finn_no": {
+    "last_bytes": 165371,
+    "last_export_at": "2026-11-20T19:59:42.203853+00:00",
+    "last_path": "shards/source=finn_no/dt=2026-11-20/part-20261120T195940Z.parquet",
+    "last_rows": 58,
+    "oldest_first_scraped_in_shard": "2026-11-20 19:59:38.260038+00:00",
+    "watermark": "2026-11-20T19:59:42.203834+00:00"
+  },
+  "fne_cm": {
+    "last_bytes": 76267,
+    "last_export_at": "2026-11-20T14:25:28.093886+00:00",
+    "last_path": "shards/source=fne_cm/dt=2026-11-20/part-20261120T142527Z.parquet",
+    "last_rows": 45,
+    "oldest_first_scraped_in_shard": "2026-11-20 14:25:25.268323+00:00",
+    "watermark": "2026-11-20T14:25:28.093867+00:00"
+  },
+  "forasna": {
+    "last_bytes": 77505,
+    "last_export_at": "2026-11-20T20:29:42.856222+00:00",
+    "last_path": "shards/source=forasna/dt=2026-11-20/part-20261120T202942Z.parquet",
+    "last_rows": 60,
+    "oldest_first_scraped_in_shard": "2026-11-20 20:29:38.758502+00:00",
+    "watermark": "2026-11-20T20:29:42.856204+00:00"
+  },
+  "gallito_uy": {
+    "last_bytes": 55884,
+    "last_export_at": "2026-11-21T06:56:27.160332+00:00",
+    "last_path": "shards/source=gallito_uy/dt=2026-11-21/part-20261121T065626Z.parquet",
+    "last_rows": 50,
+    "oldest_first_scraped_in_shard": "2026-11-21 06:56:22.771136+00:00",
+    "watermark": "2026-11-21T06:56:27.160315+00:00"
+  },
+  "glints": {
+    "last_bytes": 624785,
+    "last_export_at": "2026-11-17T21:59:01.926296+00:00",
+    "last_path": "shards/source=glints/dt=2026-11-17/part-20261117T215900Z.parquet",
+    "last_rows": 400,
+    "oldest_first_scraped_in_shard": "2026-11-17 21:58:55.286217+00:00",
+    "watermark": "2026-11-17T21:59:01.926277+00:00"
+  },
+  "goodwork_ca": {
+    "last_bytes": 274672,
+    "last_export_at": "2026-11-21T06:55:55.382518+00:00",
+    "last_path": "shards/source=goodwork_ca/dt=2026-11-21/part-20261121T065553Z.parquet",
+    "last_rows": 44,
+    "oldest_first_scraped_in_shard": "2026-11-21 06:55:51.071340+00:00",
+    "watermark": "2026-11-21T06:55:55.382499+00:00"
+  },
+  "greatzambiajobs_com": {
+    "last_bytes": 69369,
+    "last_export_at": "2026-11-18T20:43:11.395511+00:00",
+    "last_path": "shards/source=greatzambiajobs_com/dt=2026-11-18/part-20261118T204310Z.parquet",
+    "last_rows": 20,
+    "oldest_first_scraped_in_shard": "2026-11-18 20:43:08.065573+00:00",
+    "watermark": "2026-11-18T20:43:11.395495+00:00"
+  },
+  "greenhouse": {
+    "last_bytes": 1392401,
+    "last_export_at": "2026-11-21T06:56:19.763298+00:00",
+    "last_path": "shards/source=greenhouse/dt=2026-11-21/part-20261121T065618Z.parquet",
+    "last_rows": 1000,
+    "oldest_first_scraped_in_shard": "2026-11-21 06:56:10.769702+00:00",
+    "watermark": "2026-11-21T06:56:19.763280+00:00"
+  },
+  "gt_computrabajo_com": {
+    "last_bytes": 148221,
+    "last_export_at": "2026-11-17T21:07:03.754738+00:00",
+    "last_path": "shards/source=gt_computrabajo_com/dt=2026-11-17/part-20261117T210702Z.parquet",
+    "last_rows": 50,
+    "oldest_first_scraped_in_shard": "2026-11-17 21:06:58.350236+00:00",
+    "watermark": "2026-11-17T21:07:03.754718+00:00"
+  },
+  "gt_tecoloco_com": {
+    "last_bytes": 86585,
+    "last_export_at": "2026-11-12T20:07:09.191877+00:00",
+    "last_path": "shards/source=gt_tecoloco_com/dt=2026-11-12/part-20261112T200705Z.parquet",
+    "last_rows": 60,
+    "oldest_first_scraped_in_shard": "2026-11-12 20:07:02.226128+00:00",
+    "watermark": "2026-11-12T20:07:09.191859+00:00"
+  },
+  "gupy_io": {
+    "last_bytes": 99229,
+    "last_export_at": "2026-11-15T19:02:27.351077+00:00",
+    "last_path": "shards/source=gupy_io/dt=2026-11-15/part-20261115T190226Z.parquet",
+    "last_rows": 60,
+    "oldest_first_scraped_in_shard": "2026-11-15 19:02:23.739441+00:00",
+    "watermark": "2026-11-15T19:02:27.351059+00:00"
+  },
+  "hellojob": {
+    "last_bytes": 78481,
+    "last_export_at": "2026-11-19T20:47:18.502419+00:00",
+    "last_path": "shards/source=hellojob/dt=2026-11-19/part-20261119T204717Z.parquet",
+    "last_rows": 59,
+    "oldest_first_scraped_in_shard": "2026-11-19 20:47:13.539498+00:00",
+    "watermark": "2026-11-19T20:47:18.502403+00:00"
+  },
+  "hellowork_com": {
+    "last_bytes": 165201,
+    "last_export_at": "2026-11-18T20:40:37.033879+00:00",
+    "last_path": "shards/source=hellowork_com/dt=2026-11-18/part-20261118T204036Z.parquet",
+    "last_rows": 49,
+    "oldest_first_scraped_in_shard": "2026-11-18 20:40:32.298594+00:00",
+    "watermark": "2026-11-18T20:40:37.033861+00:00"
+  },
+  "helloworld_rs": {
+    "last_bytes": 362456,
+    "last_export_at": "2026-11-12T20:09:38.336472+00:00",
+    "last_path": "shards/source=helloworld_rs/dt=2026-11-12/part-20261112T200937Z.parquet",
+    "last_rows": 120,
+    "oldest_first_scraped_in_shard": "2026-11-12 20:09:32.774157+00:00",
+    "watermark": "2026-11-12T20:09:38.336455+00:00"
+  },
+  "hh_kz": {
+    "last_bytes": 140833,
+    "last_export_at": "2026-11-14T06:41:50.649622+00:00",
+    "last_path": "shards/source=hh_kz/dt=2026-11-14/part-20261114T064149Z.parquet",
+    "last_rows": 60,
+    "oldest_first_scraped_in_shard": "2026-11-14 06:41:45.247687+00:00",
+    "watermark": "2026-11-14T06:41:50.649604+00:00"
+  },
+  "hh_ru": {
+    "last_bytes": 117284,
+    "last_export_at": "2026-11-12T06:59:32.969109+00:00",
+    "last_path": "shards/source=hh_ru/dt=2026-11-12/part-20261112T065931Z.parquet",
+    "last_rows": 56,
+    "oldest_first_scraped_in_shard": "2026-11-12 06:59:28.841648+00:00",
+    "watermark": "2026-11-12T06:59:32.969091+00:00"
+  },
+  "hh_uz": {
+    "last_bytes": 141000,
+    "last_export_at": "2026-11-11T11:31:23.157204+00:00",
+    "last_path": "shards/source=hh_uz/dt=2026-11-11/part-20261111T113122Z.parquet",
+    "last_rows": 60,
+    "oldest_first_scraped_in_shard": "2026-11-11 11:31:18.399890+00:00",
+    "watermark": "2026-11-11T11:31:23.157185+00:00"
+  },
+  "hiiraan_jobs": {
+    "last_bytes": 76553,
+    "last_export_at": "2026-11-13T19:52:42.902407+00:00",
+    "last_path": "shards/source=hiiraan_jobs/dt=2026-11-13/part-20261113T195241Z.parquet",
+    "last_rows": 5,
+    "oldest_first_scraped_in_shard": "2026-11-13 19:52:38.385306+00:00",
+    "watermark": "2026-11-13T19:52:42.902390+00:00"
+  },
+  "himalayas": {
+    "last_bytes": 119468,
+    "last_export_at": "2026-11-20T19:59:24.264369+00:00",
+    "last_path": "shards/source=himalayas/dt=2026-11-20/part-20261120T195922Z.parquet",
+    "last_rows": 17,
+    "oldest_first_scraped_in_shard": "2026-11-20 19:59:20.369580+00:00",
+    "watermark": "2026-11-20T19:59:24.264349+00:00"
+  },
+  "hiredly": {
+    "last_bytes": 41461,
+    "last_export_at": "2026-11-15T19:02:34.331471+00:00",
+    "last_path": "shards/source=hiredly/dt=2026-11-15/part-20261115T190233Z.parquet",
+    "last_rows": 30,
+    "oldest_first_scraped_in_shard": "2026-11-15 19:02:30.035880+00:00",
+    "watermark": "2026-11-15T19:02:34.331451+00:00"
+  },
+  "hn_computrabajo_com": {
+    "last_bytes": 122729,
+    "last_export_at": "2026-11-11T06:42:30.943051+00:00",
+    "last_path": "shards/source=hn_computrabajo_com/dt=2026-11-11/part-20261111T064229Z.parquet",
+    "last_rows": 50,
+    "oldest_first_scraped_in_shard": "2026-11-11 06:42:26.943732+00:00",
+    "watermark": "2026-11-11T06:42:30.943029+00:00"
+  },
+  "hn_tecoloco_com": {
+    "last_bytes": 70133,
+    "last_export_at": "2026-11-12T20:07:46.190981+00:00",
+    "last_path": "shards/source=hn_tecoloco_com/dt=2026-11-12/part-20261112T200739Z.parquet",
+    "last_rows": 60,
+    "oldest_first_scraped_in_shard": "2026-11-12 20:07:37.128165+00:00",
+    "watermark": "2026-11-12T20:07:46.190963+00:00"
+  },
+  "hotnigerianjobs": {
+    "last_bytes": 61759,
+    "last_export_at": "2026-11-20T20:31:17.358011+00:00",
+    "last_path": "shards/source=hotnigerianjobs/dt=2026-11-20/part-20261120T203115Z.parquet",
+    "last_rows": 54,
+    "oldest_first_scraped_in_shard": "2026-11-20 20:31:13.294203+00:00",
+    "watermark": "2026-11-20T20:31:17.357992+00:00"
+  },
+  "hrge": {
+    "last_bytes": 1076896,
+    "last_export_at": "2026-11-20T07:30:32.659671+00:00",
+    "last_path": "shards/source=hrge/dt=2026-11-20/part-20261120T073031Z.parquet",
+    "last_rows": 700,
+    "oldest_first_scraped_in_shard": "2026-11-20 07:30:26.681953+00:00",
+    "watermark": "2026-11-20T07:30:32.659653+00:00"
+  },
+  "iefp_cv": {
+    "last_bytes": 23648,
+    "last_export_at": "2026-11-21T07:20:09.445441+00:00",
+    "last_path": "shards/source=iefp_cv/dt=2026-11-21/part-20261121T072008Z.parquet",
+    "last_rows": 7,
+    "oldest_first_scraped_in_shard": "2026-11-21 07:20:05.218145+00:00",
+    "watermark": "2026-11-21T07:20:09.445421+00:00"
+  },
+  "iefponline_iefp_pt": {
+    "last_bytes": 68250,
+    "last_export_at": "2026-11-11T06:41:34.250445+00:00",
+    "last_path": "shards/source=iefponline_iefp_pt/dt=2026-11-11/part-20261111T064132Z.parquet",
+    "last_rows": 50,
+    "oldest_first_scraped_in_shard": "2026-11-11 06:41:30.380988+00:00",
+    "watermark": "2026-11-11T06:41:34.250424+00:00"
+  },
+  "ikman_lk": {
+    "last_bytes": 83852,
+    "last_export_at": "2026-11-20T07:30:46.233226+00:00",
+    "last_path": "shards/source=ikman_lk/dt=2026-11-20/part-20261120T073045Z.parquet",
+    "last_rows": 59,
+    "oldest_first_scraped_in_shard": "2026-11-20 07:30:42.248439+00:00",
+    "watermark": "2026-11-20T07:30:46.233204+00:00"
+  },
+  "incruit_kr": {
+    "last_bytes": 28708,
+    "last_export_at": "2026-11-11T23:49:18.721065+00:00",
+    "last_path": "shards/source=incruit_kr/dt=2026-11-11/part-20261111T234900Z.parquet",
+    "last_rows": 60,
+    "oldest_first_scraped_in_shard": "2026-11-11 23:48:57.538381+00:00",
+    "watermark": "2026-11-11T23:49:18.721047+00:00"
+  },
+  "irantalent": {
+    "last_bytes": 483713,
+    "last_export_at": "2026-11-21T06:56:11.917951+00:00",
+    "last_path": "shards/source=irantalent/dt=2026-11-21/part-20261121T065611Z.parquet",
+    "last_rows": 400,
+    "oldest_first_scraped_in_shard": "2026-11-21 06:56:04.607610+00:00",
+    "watermark": "2026-11-21T06:56:11.917932+00:00"
+  },
+  "isbul_tr": {
+    "last_bytes": 71028,
+    "last_export_at": "2026-11-11T17:59:11.577890+00:00",
+    "last_path": "shards/source=isbul_tr/dt=2026-11-11/part-20261111T175910Z.parquet",
+    "last_rows": 58,
+    "oldest_first_scraped_in_shard": "2026-11-11 17:59:08.046503+00:00",
+    "watermark": "2026-11-11T17:59:11.577875+00:00"
+  },
+  "jamaica_gleaner_com": {
+    "last_bytes": 40847,
+    "last_export_at": "2026-11-12T20:30:28.969014+00:00",
+    "last_path": "shards/source=jamaica_gleaner_com/dt=2026-11-12/part-20261112T203027Z.parquet",
+    "last_rows": 52,
+    "oldest_first_scraped_in_shard": "2026-11-12 20:30:24.711973+00:00",
+    "watermark": "2026-11-12T20:30:28.968996+00:00"
+  },
+  "job_mynavi_jp": {
+    "last_bytes": 28249,
+    "last_export_at": "2026-11-21T07:56:55.842010+00:00",
+    "last_path": "shards/source=job_mynavi_jp/dt=2026-11-21/part-20261121T075654Z.parquet",
+    "last_rows": 6,
+    "oldest_first_scraped_in_shard": "2026-11-21 07:56:53.129906+00:00",
+    "watermark": "2026-11-21T07:56:55.842001+00:00"
+  },
+  "jobalert_ie": {
+    "last_bytes": 142099,
+    "last_export_at": "2026-11-12T07:08:25.144365+00:00",
+    "last_path": "shards/source=jobalert_ie/dt=2026-11-12/part-20261112T070823Z.parquet",
+    "last_rows": 60,
+    "oldest_first_scraped_in_shard": "2026-11-12 07:08:20.826320+00:00",
+    "watermark": "2026-11-12T07:08:25.144346+00:00"
+  },
+  "jobam": {
+    "last_bytes": 110083,
+    "last_export_at": "2026-11-21T06:56:58.015316+00:00",
+    "last_path": "shards/source=jobam/dt=2026-11-21/part-20261121T065657Z.parquet",
+    "last_rows": 95,
+    "oldest_first_scraped_in_shard": "2026-11-21 06:56:54.843083+00:00",
+    "watermark": "2026-11-21T06:56:58.015298+00:00"
+  },
+  "jobbank": {
+    "last_bytes": 99759,
+    "last_export_at": "2026-11-21T07:19:00.768948+00:00",
+    "last_path": "shards/source=jobbank/dt=2026-11-21/part-20261121T071859Z.parquet",
+    "last_rows": 25,
+    "oldest_first_scraped_in_shard": "2026-11-21 07:18:56.446404+00:00",
+    "watermark": "2026-11-21T07:19:00.768930+00:00"
+  },
+  "jobberman": {
+    "last_bytes": 129278,
+    "last_export_at": "2026-11-12T19:29:46.956589+00:00",
+    "last_path": "shards/source=jobberman/dt=2026-11-12/part-20261112T192946Z.parquet",
+    "last_rows": 60,
+    "oldest_first_scraped_in_shard": "2026-11-12 19:29:42.423500+00:00",
+    "watermark": "2026-11-12T19:29:46.956569+00:00"
+  },
+  "jobbkk_th": {
+    "last_bytes": 54732,
+    "last_export_at": "2026-11-21T06:56:29.600633+00:00",
+    "last_path": "shards/source=jobbkk_th/dt=2026-11-21/part-20261121T065628Z.parquet",
+    "last_rows": 60,
+    "oldest_first_scraped_in_shard": "2026-11-21 06:56:24.883207+00:00",
+    "watermark": "2026-11-21T06:56:29.600614+00:00"
+  },
+  "jobbnorge_no": {
+    "last_bytes": 163749,
+    "last_export_at": "2026-11-14T18:19:37.772025+00:00",
+    "last_path": "shards/source=jobbnorge_no/dt=2026-11-14/part-20261114T181936Z.parquet",
+    "last_rows": 59,
+    "oldest_first_scraped_in_shard": "2026-11-14 18:19:33.239735+00:00",
+    "watermark": "2026-11-14T18:19:37.772005+00:00"
+  },
+  "jobfind_gr": {
+    "last_bytes": 99243,
+    "last_export_at": "2026-11-20T07:27:31.149680+00:00",
+    "last_path": "shards/source=jobfind_gr/dt=2026-11-20/part-20261120T072730Z.parquet",
+    "last_rows": 50,
+    "oldest_first_scraped_in_shard": "2026-11-20 07:27:27.132743+00:00",
+    "watermark": "2026-11-20T07:27:31.149662+00:00"
+  },
+  "jobicy": {
+    "last_bytes": 133318,
+    "last_export_at": "2026-11-21T06:55:41.718561+00:00",
+    "last_path": "shards/source=jobicy/dt=2026-11-21/part-20261121T065540Z.parquet",
+    "last_rows": 25,
+    "oldest_first_scraped_in_shard": "2026-11-21 06:55:38.767441+00:00",
+    "watermark": "2026-11-21T06:55:41.718542+00:00"
+  },
+  "jobindex_dk": {
+    "last_bytes": 405709,
+    "last_export_at": "2026-11-20T20:28:37.115279+00:00",
+    "last_path": "shards/source=jobindex_dk/dt=2026-11-20/part-20261120T202836Z.parquet",
+    "last_rows": 389,
+    "oldest_first_scraped_in_shard": "2026-11-20 20:28:28.910179+00:00",
+    "watermark": "2026-11-20T20:28:37.115263+00:00"
+  },
+  "jobinrwanda": {
+    "last_bytes": 69790,
+    "last_export_at": "2026-11-18T07:38:48.642972+00:00",
+    "last_path": "shards/source=jobinrwanda/dt=2026-11-18/part-20261118T073847Z.parquet",
+    "last_rows": 14,
+    "oldest_first_scraped_in_shard": "2026-11-18 07:38:43.366346+00:00",
+    "watermark": "2026-11-18T07:38:48.642954+00:00"
+  },
+  "jobkorea_kr": {
+    "last_bytes": 46793,
+    "last_export_at": "2026-11-21T06:57:33.692320+00:00",
+    "last_path": "shards/source=jobkorea_kr/dt=2026-11-21/part-20261121T065732Z.parquet",
+    "last_rows": 49,
+    "oldest_first_scraped_in_shard": "2026-11-21 06:57:29.751685+00:00",
+    "watermark": "2026-11-21T06:57:33.692302+00:00"
+  },
+  "jobmail": {
+    "last_bytes": 309877,
+    "last_export_at": "2026-11-10T00:49:23.404455+00:00",
+    "last_path": "shards/source=jobmail/dt=2026-11-10/part-20261110T004921Z.parquet",
+    "last_rows": 200,
+    "oldest_first_scraped_in_shard": "2026-11-10 00:49:17.737713+00:00",
+    "watermark": "2026-11-10T00:49:23.404434+00:00"
+  },
+  "jobmaster": {
+    "last_bytes": 305023,
+    "last_export_at": "2026-11-11T19:55:35.301481+00:00",
+    "last_path": "shards/source=jobmaster/dt=2026-11-11/part-20261111T195533Z.parquet",
+    "last_rows": 310,
+    "oldest_first_scraped_in_shard": "2026-11-11 19:55:27.081671+00:00",
+    "watermark": "2026-11-11T19:55:35.301456+00:00"
+  },
+  "jobnet_dk": {
+    "last_bytes": 206327,
+    "last_export_at": "2026-11-17T21:06:54.140524+00:00",
+    "last_path": "shards/source=jobnet_dk/dt=2026-11-17/part-20261117T210650Z.parquet",
+    "last_rows": 60,
+    "oldest_first_scraped_in_shard": "2026-11-17 21:06:47.956686+00:00",
+    "watermark": "2026-11-17T21:06:54.140505+00:00"
+  },
+  "jobnet_mm": {
+    "last_bytes": 82010,
+    "last_export_at": "2026-11-21T06:56:35.977327+00:00",
+    "last_path": "shards/source=jobnet_mm/dt=2026-11-21/part-20261121T065634Z.parquet",
+    "last_rows": 30,
+    "oldest_first_scraped_in_shard": "2026-11-21 06:56:31.415661+00:00",
+    "watermark": "2026-11-21T06:56:35.977308+00:00"
+  },
+  "jobs_af": {
+    "last_bytes": 69123,
+    "last_export_at": "2026-11-21T07:18:44.447426+00:00",
+    "last_path": "shards/source=jobs_af/dt=2026-11-21/part-20261121T071843Z.parquet",
+    "last_rows": 12,
+    "oldest_first_scraped_in_shard": "2026-11-21 07:18:41.074345+00:00",
+    "watermark": "2026-11-21T07:18:44.447410+00:00"
+  },
+  "jobs_ch": {
+    "last_bytes": 157788,
+    "last_export_at": "2026-11-11T21:24:20.925115+00:00",
+    "last_path": "shards/source=jobs_ch/dt=2026-11-11/part-20261111T212348Z.parquet",
+    "last_rows": 60,
+    "oldest_first_scraped_in_shard": "2026-11-11 21:23:44.548095+00:00",
+    "watermark": "2026-11-11T21:24:20.925099+00:00"
+  },
+  "jobsearch_az": {
+    "last_bytes": 106150,
+    "last_export_at": "2026-11-17T21:05:44.480438+00:00",
+    "last_path": "shards/source=jobsearch_az/dt=2026-11-17/part-20261117T210543Z.parquet",
+    "last_rows": 30,
+    "oldest_first_scraped_in_shard": "2026-11-17 21:05:40.197284+00:00",
+    "watermark": "2026-11-17T21:05:44.480418+00:00"
+  },
+  "jobsearchmalawi_com": {
+    "last_bytes": 167212,
+    "last_export_at": "2026-11-17T21:06:57.138160+00:00",
+    "last_path": "shards/source=jobsearchmalawi_com/dt=2026-11-17/part-20261117T210655Z.parquet",
+    "last_rows": 60,
+    "oldest_first_scraped_in_shard": "2026-11-17 21:06:52.986379+00:00",
+    "watermark": "2026-11-17T21:06:57.138146+00:00"
+  },
+  "jobsge": {
+    "last_bytes": 110766,
+    "last_export_at": "2026-11-18T20:42:28.381966+00:00",
+    "last_path": "shards/source=jobsge/dt=2026-11-18/part-20261118T204226Z.parquet",
+    "last_rows": 60,
+    "oldest_first_scraped_in_shard": "2026-11-18 20:42:23.122252+00:00",
+    "watermark": "2026-11-18T20:42:28.381947+00:00"
+  },
+  "jobsinmalta_mt": {
+    "last_bytes": 163363,
+    "last_export_at": "2026-11-11T22:41:39.427102+00:00",
+    "last_path": "shards/source=jobsinmalta_mt/dt=2026-11-11/part-20261111T224107Z.parquet",
+    "last_rows": 60,
+    "oldest_first_scraped_in_shard": "2026-11-11 22:41:03.885754+00:00",
+    "watermark": "2026-11-11T22:41:39.427086+00:00"
+  },
+  "jobsireland": {
+    "last_bytes": 36982,
+    "last_export_at": "2026-10-28T18:26:51.960017+00:00",
+    "last_path": "shards/source=jobsireland/dt=2026-10-28/part-20261028T182620Z.parquet",
+    "last_rows": 59,
+    "oldest_first_scraped_in_shard": "2026-10-28 18:26:17.889510+00:00",
+    "watermark": "2026-10-28T18:26:51.960000+00:00"
+  },
+  "jobsnepal": {
+    "last_bytes": 263971,
+    "last_export_at": "2026-11-20T20:30:10.857233+00:00",
+    "last_path": "shards/source=jobsnepal/dt=2026-11-20/part-20261120T203010Z.parquet",
+    "last_rows": 60,
+    "oldest_first_scraped_in_shard": "2026-11-20 20:30:07.706350+00:00",
+    "watermark": "2026-11-20T20:30:10.857204+00:00"
+  },
+  "jobszimbabwe_co_zw": {
+    "last_bytes": 101835,
+    "last_export_at": "2026-11-11T19:08:13.126992+00:00",
+    "last_path": "shards/source=jobszimbabwe_co_zw/dt=2026-11-11/part-20261111T190811Z.parquet",
+    "last_rows": 59,
+    "oldest_first_scraped_in_shard": "2026-11-11 19:08:08.666215+00:00",
+    "watermark": "2026-11-11T19:08:13.126972+00:00"
+  },
+  "jobtech_se": {
+    "last_bytes": 138345,
+    "last_export_at": "2026-11-11T19:17:52.364145+00:00",
+    "last_path": "shards/source=jobtech_se/dt=2026-11-11/part-20261111T191750Z.parquet",
+    "last_rows": 60,
+    "oldest_first_scraped_in_shard": "2026-11-11 19:17:47.208365+00:00",
+    "watermark": "2026-11-11T19:17:52.364127+00:00"
+  },
+  "jobthai_com": {
+    "last_bytes": 29726,
+    "last_export_at": "2026-11-21T07:21:13.299550+00:00",
+    "last_path": "shards/source=jobthai_com/dt=2026-11-21/part-20261121T072111Z.parquet",
+    "last_rows": 20,
+    "oldest_first_scraped_in_shard": "2026-11-21 07:21:09.147592+00:00",
+    "watermark": "2026-11-21T07:21:13.299532+00:00"
+  },
+  "jobtiger_bg": {
+    "last_bytes": 83911,
+    "last_export_at": "2026-11-20T20:29:18.504099+00:00",
+    "last_path": "shards/source=jobtiger_bg/dt=2026-11-20/part-20261120T202917Z.parquet",
+    "last_rows": 14,
+    "oldest_first_scraped_in_shard": "2026-11-20 20:29:14.193470+00:00",
+    "watermark": "2026-11-20T20:29:18.504079+00:00"
+  },
+  "jobup_ch": {
+    "last_bytes": 719791,
+    "last_export_at": "2026-11-21T07:06:56.402878+00:00",
+    "last_path": "shards/source=jobup_ch/dt=2026-11-21/part-20261121T070655Z.parquet",
+    "last_rows": 500,
+    "oldest_first_scraped_in_shard": "2026-11-21 07:06:46.507858+00:00",
+    "watermark": "2026-11-21T07:06:56.402862+00:00"
+  },
+  "jobvision": {
+    "last_bytes": 348477,
+    "last_export_at": "2026-11-21T06:58:48.730314+00:00",
+    "last_path": "shards/source=jobvision/dt=2026-11-21/part-20261121T065847Z.parquet",
+    "last_rows": 400,
+    "oldest_first_scraped_in_shard": "2026-11-21 06:58:42.629592+00:00",
+    "watermark": "2026-11-21T06:58:48.730296+00:00"
+  },
+  "jobwebghana": {
+    "last_bytes": 165600,
+    "last_export_at": "2026-11-21T07:21:49.993988+00:00",
+    "last_path": "shards/source=jobwebghana/dt=2026-11-21/part-20261121T072149Z.parquet",
+    "last_rows": 60,
+    "oldest_first_scraped_in_shard": "2026-11-21 07:21:46.345115+00:00",
+    "watermark": "2026-11-21T07:21:49.993967+00:00"
+  },
+  "jobwebkenya_com": {
+    "last_bytes": 99886,
+    "last_export_at": "2026-11-20T07:29:49.168302+00:00",
+    "last_path": "shards/source=jobwebkenya_com/dt=2026-11-20/part-20261120T072948Z.parquet",
+    "last_rows": 22,
+    "oldest_first_scraped_in_shard": "2026-11-20 07:29:45.751298+00:00",
+    "watermark": "2026-11-20T07:29:49.168284+00:00"
+  },
+  "jobzella": {
+    "last_bytes": 70598,
+    "last_export_at": "2026-11-21T07:21:29.934323+00:00",
+    "last_path": "shards/source=jobzella/dt=2026-11-21/part-20261121T072129Z.parquet",
+    "last_rows": 58,
+    "oldest_first_scraped_in_shard": "2026-11-21 07:21:27.083186+00:00",
+    "watermark": "2026-11-21T07:21:29.934306+00:00"
+  },
+  "kalibrr_com": {
+    "last_bytes": 93193,
+    "last_export_at": "2026-11-21T07:21:37.850498+00:00",
+    "last_path": "shards/source=kalibrr_com/dt=2026-11-21/part-20261121T072136Z.parquet",
+    "last_rows": 30,
+    "oldest_first_scraped_in_shard": "2026-11-21 07:21:33.291538+00:00",
+    "watermark": "2026-11-21T07:21:37.850475+00:00"
+  },
+  "kariera_mk": {
+    "last_bytes": 69296,
+    "last_export_at": "2026-11-13T19:54:39.348418+00:00",
+    "last_path": "shards/source=kariera_mk/dt=2026-11-13/part-20261113T195438Z.parquet",
+    "last_rows": 18,
+    "oldest_first_scraped_in_shard": "2026-11-13 19:54:35.880266+00:00",
+    "watermark": "2026-11-13T19:54:39.348399+00:00"
+  },
+  "kariera_sk": {
+    "last_bytes": 86777,
+    "last_export_at": "2026-11-15T19:02:13.772598+00:00",
+    "last_path": "shards/source=kariera_sk/dt=2026-11-15/part-20261115T190212Z.parquet",
+    "last_rows": 35,
+    "oldest_first_scraped_in_shard": "2026-11-15 19:02:09.771351+00:00",
+    "watermark": "2026-11-15T19:02:13.772576+00:00"
+  },
+  "karir_com": {
+    "last_bytes": 57293,
+    "last_export_at": "2026-11-21T07:19:27.116931+00:00",
+    "last_path": "shards/source=karir_com/dt=2026-11-21/part-20261121T071925Z.parquet",
+    "last_rows": 59,
+    "oldest_first_scraped_in_shard": "2026-11-21 07:19:22.124519+00:00",
+    "watermark": "2026-11-21T07:19:27.116913+00:00"
+  },
+  "karriere_at": {
+    "last_bytes": 69333,
+    "last_export_at": "2026-11-21T07:18:35.824098+00:00",
+    "last_path": "shards/source=karriere_at/dt=2026-11-21/part-20261121T071835Z.parquet",
+    "last_rows": 15,
+    "oldest_first_scraped_in_shard": "2026-11-21 07:18:32.097460+00:00",
+    "watermark": "2026-11-21T07:18:35.824081+00:00"
+  },
+  "keejob_com": {
+    "last_bytes": 63231,
+    "last_export_at": "2026-11-20T14:24:17.851214+00:00",
+    "last_path": "shards/source=keejob_com/dt=2026-11-20/part-20261120T142416Z.parquet",
+    "last_rows": 18,
+    "oldest_first_scraped_in_shard": "2026-11-20 14:24:13.207945+00:00",
+    "watermark": "2026-11-20T14:24:17.851197+00:00"
+  },
+  "keejob_tn": {
+    "last_bytes": 126650,
+    "last_export_at": "2026-11-11T18:24:38.429576+00:00",
+    "last_path": "shards/source=keejob_tn/dt=2026-11-11/part-20261111T182437Z.parquet",
+    "last_rows": 60,
+    "oldest_first_scraped_in_shard": "2026-11-11 18:24:34.109148+00:00",
+    "watermark": "2026-11-11T18:24:38.429558+00:00"
+  },
+  "konzerta_pa": {
+    "last_bytes": 122299,
+    "last_export_at": "2026-11-11T12:07:38.195997+00:00",
+    "last_path": "shards/source=konzerta_pa/dt=2026-11-11/part-20261111T120736Z.parquet",
+    "last_rows": 60,
+    "oldest_first_scraped_in_shard": "2026-11-11 12:07:32.967917+00:00",
+    "watermark": "2026-11-11T12:07:38.195979+00:00"
+  },
+  "kosovajob_com": {
+    "last_bytes": 51009,
+    "last_export_at": "2026-11-14T18:17:10.397259+00:00",
+    "last_path": "shards/source=kosovajob_com/dt=2026-11-14/part-20261114T181708Z.parquet",
+    "last_rows": 3,
+    "oldest_first_scraped_in_shard": "2026-11-14 18:17:06.612475+00:00",
+    "watermark": "2026-11-14T18:17:10.397241+00:00"
+  },
+  "kumarijob_com": {
+    "last_bytes": 19167,
+    "last_export_at": "2026-11-20T20:31:20.896042+00:00",
+    "last_path": "shards/source=kumarijob_com/dt=2026-11-20/part-20261120T203119Z.parquet",
+    "last_rows": 1,
+    "oldest_first_scraped_in_shard": "2026-11-20 20:31:17.868535+00:00",
+    "watermark": "2026-11-20T20:31:20.896031+00:00"
+  },
+  "laborum_cl": {
+    "last_bytes": 107215,
+    "last_export_at": "2026-11-11T12:52:38.718295+00:00",
+    "last_path": "shards/source=laborum_cl/dt=2026-11-11/part-20261111T125236Z.parquet",
+    "last_rows": 60,
+    "oldest_first_scraped_in_shard": "2026-11-11 12:52:32.782989+00:00",
+    "watermark": "2026-11-11T12:52:38.718277+00:00"
+  },
+  "lavoratorio_it": {
+    "last_bytes": 32818,
+    "last_export_at": "2026-11-11T18:10:00.544245+00:00",
+    "last_path": "shards/source=lavoratorio_it/dt=2026-11-11/part-20261111T180959Z.parquet",
+    "last_rows": 20,
+    "oldest_first_scraped_in_shard": "2026-11-11 18:09:56.653432+00:00",
+    "watermark": "2026-11-11T18:10:00.544231+00:00"
+  },
+  "lexpress_mu": {
+    "last_bytes": 77877,
+    "last_export_at": "2026-11-20T20:50:01.516563+00:00",
+    "last_path": "shards/source=lexpress_mu/dt=2026-11-20/part-20261120T204959Z.parquet",
+    "last_rows": 90,
+    "oldest_first_scraped_in_shard": "2026-11-20 20:49:57.297974+00:00",
+    "watermark": "2026-11-20T20:50:01.516542+00:00"
+  },
+  "loker_id": {
+    "last_bytes": 44867,
+    "last_export_at": "2026-11-11T23:23:09.616345+00:00",
+    "last_path": "shards/source=loker_id/dt=2026-11-11/part-20261111T232307Z.parquet",
+    "last_rows": 58,
+    "oldest_first_scraped_in_shard": "2026-11-11 23:23:05.427487+00:00",
+    "watermark": "2026-11-11T23:23:09.616325+00:00"
+  },
+  "lucru_md": {
+    "last_bytes": 24581,
+    "last_export_at": "2026-11-20T14:27:03.751098+00:00",
+    "last_path": "shards/source=lucru_md/dt=2026-11-20/part-20261120T142702Z.parquet",
+    "last_rows": 49,
+    "oldest_first_scraped_in_shard": "2026-11-20 14:26:59.835601+00:00",
+    "watermark": "2026-11-20T14:27:03.751077+00:00"
+  },
+  "magneto365_com": {
+    "last_bytes": 90196,
+    "last_export_at": "2026-11-03T19:40:16.043347+00:00",
+    "last_path": "shards/source=magneto365_com/dt=2026-11-03/part-20261103T194014Z.parquet",
+    "last_rows": 60,
+    "oldest_first_scraped_in_shard": "2026-11-03 19:40:12.607948+00:00",
+    "watermark": "2026-11-03T19:40:16.043328+00:00"
+  },
+  "maukerja_my": {
+    "last_bytes": 199191,
+    "last_export_at": "2026-11-21T07:08:38.857806+00:00",
+    "last_path": "shards/source=maukerja_my/dt=2026-11-21/part-20261121T070837Z.parquet",
+    "last_rows": 500,
+    "oldest_first_scraped_in_shard": "2026-11-21 07:08:29.359238+00:00",
+    "watermark": "2026-11-21T07:08:38.857788+00:00"
+  },
+  "merojob_np": {
+    "last_bytes": 146887,
+    "last_export_at": "2026-11-21T06:56:22.860986+00:00",
+    "last_path": "shards/source=merojob_np/dt=2026-11-21/part-20261121T065622Z.parquet",
+    "last_rows": 60,
+    "oldest_first_scraped_in_shard": "2026-11-21 06:56:19.811907+00:00",
+    "watermark": "2026-11-21T06:56:22.860966+00:00"
+  },
+  "mifotra_gov_rw": {
+    "last_bytes": 30678,
+    "last_export_at": "2026-11-19T20:45:25.149020+00:00",
+    "last_path": "shards/source=mifotra_gov_rw/dt=2026-11-19/part-20261119T204523Z.parquet",
+    "last_rows": 6,
+    "oldest_first_scraped_in_shard": "2026-11-19 20:45:20.959111+00:00",
+    "watermark": "2026-11-19T20:45:25.148999+00:00"
+  },
+  "minajobs": {
+    "last_bytes": 107684,
+    "last_export_at": "2026-11-15T06:44:35.238153+00:00",
+    "last_path": "shards/source=minajobs/dt=2026-11-15/part-20261115T064433Z.parquet",
+    "last_rows": 30,
+    "oldest_first_scraped_in_shard": "2026-11-15 06:44:31.514821+00:00",
+    "watermark": "2026-11-15T06:44:35.238132+00:00"
+  },
+  "mojedelo": {
+    "last_bytes": 50816,
+    "last_export_at": "2026-11-20T14:30:10.882658+00:00",
+    "last_path": "shards/source=mojedelo/dt=2026-11-20/part-20261120T143010Z.parquet",
+    "last_rows": 60,
+    "oldest_first_scraped_in_shard": "2026-11-20 14:30:06.031432+00:00",
+    "watermark": "2026-11-20T14:30:10.882641+00:00"
+  },
+  "mojposao_ba": {
+    "last_bytes": 39579,
+    "last_export_at": "2026-11-18T20:41:01.957819+00:00",
+    "last_path": "shards/source=mojposao_ba/dt=2026-11-18/part-20261118T204100Z.parquet",
+    "last_rows": 36,
+    "oldest_first_scraped_in_shard": "2026-11-18 20:40:58.621013+00:00",
+    "watermark": "2026-11-18T20:41:01.957798+00:00"
+  },
+  "mojposao_hr": {
+    "last_bytes": 108735,
+    "last_export_at": "2026-11-18T07:10:33.259145+00:00",
+    "last_path": "shards/source=mojposao_hr/dt=2026-11-18/part-20261118T071001Z.parquet",
+    "last_rows": 60,
+    "oldest_first_scraped_in_shard": "2026-11-18 07:09:59.267411+00:00",
+    "watermark": "2026-11-18T07:10:33.259126+00:00"
+  },
+  "multitrabajos_ec": {
+    "last_bytes": 107468,
+    "last_export_at": "2026-11-14T06:42:07.634188+00:00",
+    "last_path": "shards/source=multitrabajos_ec/dt=2026-11-14/part-20261114T064206Z.parquet",
+    "last_rows": 60,
+    "oldest_first_scraped_in_shard": "2026-11-14 06:42:02.187621+00:00",
+    "watermark": "2026-11-14T06:42:07.634168+00:00"
+  },
+  "mustakbil": {
+    "last_bytes": 76384,
+    "last_export_at": "2026-10-29T06:03:30.956165+00:00",
+    "last_path": "shards/source=mustakbil/dt=2026-10-29/part-20261029T060329Z.parquet",
+    "last_rows": 103,
+    "oldest_first_scraped_in_shard": "2026-10-29 06:03:26.307147+00:00",
+    "watermark": "2026-10-29T06:03:30.956149+00:00"
+  },
+  "mx_computrabajo_com": {
+    "last_bytes": 161802,
+    "last_export_at": "2026-11-17T21:07:09.788145+00:00",
+    "last_path": "shards/source=mx_computrabajo_com/dt=2026-11-17/part-20261117T210708Z.parquet",
+    "last_rows": 50,
+    "oldest_first_scraped_in_shard": "2026-11-17 21:07:05.837283+00:00",
+    "watermark": "2026-11-17T21:07:09.788124+00:00"
+  },
+  "mycareersfuture_sg": {
+    "last_bytes": 106741,
+    "last_export_at": "2026-11-11T21:09:34.401791+00:00",
+    "last_path": "shards/source=mycareersfuture_sg/dt=2026-11-11/part-20261111T210932Z.parquet",
+    "last_rows": 60,
+    "oldest_first_scraped_in_shard": "2026-11-11 21:09:29.391500+00:00",
+    "watermark": "2026-11-11T21:09:34.401773+00:00"
+  },
+  "myjob": {
+    "last_bytes": 201206,
+    "last_export_at": "2026-11-21T06:56:55.817928+00:00",
+    "last_path": "shards/source=myjob/dt=2026-11-21/part-20261121T065655Z.parquet",
+    "last_rows": 100,
+    "oldest_first_scraped_in_shard": "2026-11-21 06:56:52.638312+00:00",
+    "watermark": "2026-11-21T06:56:55.817911+00:00"
+  },
+  "myjobs_mm": {
+    "last_bytes": 84775,
+    "last_export_at": "2026-11-11T10:55:02.022640+00:00",
+    "last_path": "shards/source=myjobs_mm/dt=2026-11-11/part-20261111T105500Z.parquet",
+    "last_rows": 60,
+    "oldest_first_scraped_in_shard": "2026-11-11 10:54:56.756540+00:00",
+    "watermark": "2026-11-11T10:55:02.022622+00:00"
+  },
+  "net_empregos": {
+    "last_bytes": 57554,
+    "last_export_at": "2026-11-21T07:18:28.899158+00:00",
+    "last_path": "shards/source=net_empregos/dt=2026-11-21/part-20261121T071827Z.parquet",
+    "last_rows": 150,
+    "oldest_first_scraped_in_shard": "2026-11-21 07:18:24.758320+00:00",
+    "watermark": "2026-11-21T07:18:28.899139+00:00"
+  },
+  "ngcareers_com": {
+    "last_bytes": 76370,
+    "last_export_at": "2026-11-20T14:24:11.826248+00:00",
+    "last_path": "shards/source=ngcareers_com/dt=2026-11-20/part-20261120T142410Z.parquet",
+    "last_rows": 16,
+    "oldest_first_scraped_in_shard": "2026-11-20 14:24:07.924704+00:00",
+    "watermark": "2026-11-20T14:24:11.826227+00:00"
+  },
+  "ni_computrabajo_com": {
+    "last_bytes": 50427,
+    "last_export_at": "2026-10-31T21:14:49.479162+00:00",
+    "last_path": "shards/source=ni_computrabajo_com/dt=2026-10-31/part-20261031T211448Z.parquet",
+    "last_rows": 50,
+    "oldest_first_scraped_in_shard": "2026-10-31 21:14:46.419164+00:00",
+    "watermark": "2026-10-31T21:14:49.479141+00:00"
+  },
+  "ni_tecoloco_com": {
+    "last_bytes": 73637,
+    "last_export_at": "2026-11-11T01:38:20.622277+00:00",
+    "last_path": "shards/source=ni_tecoloco_com/dt=2026-11-11/part-20261111T013819Z.parquet",
+    "last_rows": 60,
+    "oldest_first_scraped_in_shard": "2026-11-11 01:38:16.316108+00:00",
+    "watermark": "2026-11-11T01:38:20.622259+00:00"
+  },
+  "nsz_gov_rs": {
+    "last_bytes": 111393,
+    "last_export_at": "2026-11-12T20:09:22.521649+00:00",
+    "last_path": "shards/source=nsz_gov_rs/dt=2026-11-12/part-20261112T200921Z.parquet",
+    "last_rows": 100,
+    "oldest_first_scraped_in_shard": "2026-11-12 20:09:18.413176+00:00",
+    "watermark": "2026-11-12T20:09:22.521639+00:00"
+  },
+  "olx_pl": {
+    "last_bytes": 106934,
+    "last_export_at": "2026-11-12T06:39:36.685042+00:00",
+    "last_path": "shards/source=olx_pl/dt=2026-11-12/part-20261112T063935Z.parquet",
+    "last_rows": 60,
+    "oldest_first_scraped_in_shard": "2026-11-12 06:39:31.595580+00:00",
+    "watermark": "2026-11-12T06:39:36.685024+00:00"
+  },
+  "optius_com": {
+    "last_bytes": 66475,
+    "last_export_at": "2026-11-15T19:01:29.878176+00:00",
+    "last_path": "shards/source=optius_com/dt=2026-11-15/part-20261115T190128Z.parquet",
+    "last_rows": 20,
+    "oldest_first_scraped_in_shard": "2026-11-15 19:01:25.619405+00:00",
+    "watermark": "2026-11-15T19:01:29.878158+00:00"
+  },
+  "pa_computrabajo_com": {
+    "last_bytes": 123876,
+    "last_export_at": "2026-11-10T19:55:26.015999+00:00",
+    "last_path": "shards/source=pa_computrabajo_com/dt=2026-11-10/part-20261110T195524Z.parquet",
+    "last_rows": 50,
+    "oldest_first_scraped_in_shard": "2026-11-10 19:55:20.541057+00:00",
+    "watermark": "2026-11-10T19:55:26.015978+00:00"
+  },
+  "pe_computrabajo_com": {
+    "last_bytes": 128644,
+    "last_export_at": "2026-11-10T07:34:49.962850+00:00",
+    "last_path": "shards/source=pe_computrabajo_com/dt=2026-11-10/part-20261110T073448Z.parquet",
+    "last_rows": 50,
+    "oldest_first_scraped_in_shard": "2026-11-10 07:34:44.859272+00:00",
+    "watermark": "2026-11-10T07:34:49.962832+00:00"
+  },
+  "philjobnet": {
+    "last_bytes": 42530,
+    "last_export_at": "2026-11-04T06:37:16.701985+00:00",
+    "last_path": "shards/source=philjobnet/dt=2026-11-04/part-20261104T063715Z.parquet",
+    "last_rows": 10,
+    "oldest_first_scraped_in_shard": "2026-11-04 06:37:12.648983+00:00",
+    "watermark": "2026-11-04T06:37:16.701969+00:00"
+  },
+  "posao_hr": {
+    "last_bytes": 93574,
+    "last_export_at": "2026-11-21T07:20:35.521360+00:00",
+    "last_path": "shards/source=posao_hr/dt=2026-11-21/part-20261121T072034Z.parquet",
+    "last_rows": 60,
+    "oldest_first_scraped_in_shard": "2026-11-21 07:20:30.447847+00:00",
+    "watermark": "2026-11-21T07:20:35.521342+00:00"
+  },
+  "poslovi_infostud_com": {
+    "last_bytes": 122253,
+    "last_export_at": "2026-11-16T06:47:10.408560+00:00",
+    "last_path": "shards/source=poslovi_infostud_com/dt=2026-11-16/part-20261116T064708Z.parquet",
+    "last_rows": 48,
+    "oldest_first_scraped_in_shard": "2026-11-16 06:47:05.294389+00:00",
+    "watermark": "2026-11-16T06:47:10.408540+00:00"
+  },
+  "praca_by": {
+    "last_bytes": 28090,
+    "last_export_at": "2026-11-21T07:20:42.808082+00:00",
+    "last_path": "shards/source=praca_by/dt=2026-11-21/part-20261121T072041Z.parquet",
+    "last_rows": 9,
+    "oldest_first_scraped_in_shard": "2026-11-21 07:20:38.166085+00:00",
+    "watermark": "2026-11-21T07:20:42.808066+00:00"
+  },
+  "praca_pl": {
+    "last_bytes": 40700,
+    "last_export_at": "2026-10-31T21:16:22.577097+00:00",
+    "last_path": "shards/source=praca_pl/dt=2026-10-31/part-20261031T211551Z.parquet",
+    "last_rows": 59,
+    "oldest_first_scraped_in_shard": "2026-10-31 21:15:49.493214+00:00",
+    "watermark": "2026-10-31T21:16:22.577076+00:00"
+  },
+  "pracecz": {
+    "last_bytes": 21994,
+    "last_export_at": "2026-11-21T07:18:55.671435+00:00",
+    "last_path": "shards/source=pracecz/dt=2026-11-21/part-20261121T071854Z.parquet",
+    "last_rows": 1,
+    "oldest_first_scraped_in_shard": "2026-11-21 07:18:51.760516+00:00",
+    "watermark": "2026-11-21T07:18:55.671417+00:00"
+  },
+  "py_computrabajo_com": {
+    "last_bytes": 123524,
+    "last_export_at": "2026-11-14T06:41:35.310807+00:00",
+    "last_path": "shards/source=py_computrabajo_com/dt=2026-11-14/part-20261114T064133Z.parquet",
+    "last_rows": 50,
+    "oldest_first_scraped_in_shard": "2026-11-14 06:41:30.030507+00:00",
+    "watermark": "2026-11-14T06:41:35.310787+00:00"
+  },
+  "qatarliving_com": {
+    "last_bytes": 89193,
+    "last_export_at": "2026-11-19T07:35:50.611748+00:00",
+    "last_path": "shards/source=qatarliving_com/dt=2026-11-19/part-20261119T073549Z.parquet",
+    "last_rows": 60,
+    "oldest_first_scraped_in_shard": "2026-11-19 07:35:45.726390+00:00",
+    "watermark": "2026-11-19T07:35:50.611732+00:00"
+  },
+  "rabota_by": {
+    "last_bytes": 123840,
+    "last_export_at": "2026-11-11T08:16:49.902411+00:00",
+    "last_path": "shards/source=rabota_by/dt=2026-11-11/part-20261111T081647Z.parquet",
+    "last_rows": 60,
+    "oldest_first_scraped_in_shard": "2026-11-11 08:16:44.033870+00:00",
+    "watermark": "2026-11-11T08:16:49.902394+00:00"
+  },
+  "rekrute_com": {
+    "last_bytes": 136302,
+    "last_export_at": "2026-11-11T09:36:33.631447+00:00",
+    "last_path": "shards/source=rekrute_com/dt=2026-11-11/part-20261111T093632Z.parquet",
+    "last_rows": 60,
+    "oldest_first_scraped_in_shard": "2026-11-11 09:36:29.792414+00:00",
+    "watermark": "2026-11-11T09:36:33.631438+00:00"
+  },
   "remoteok": {
-    "last_bytes": 815646,
-    "last_export_at": "2026-10-09T07:42:24.305556+00:00",
-    "last_path": "shards/source=remoteok/dt=2026-10-09/part-20261009T074219Z.parquet",
-    "last_rows": 461,
-    "oldest_first_scraped_in_shard": "2026-10-08 18:45:03.033291+00:00",
-    "watermark": "2026-10-09T07:42:24.305523+00:00"
+    "last_bytes": 398508,
+    "last_export_at": "2026-11-21T06:55:52.171307+00:00",
+    "last_path": "shards/source=remoteok/dt=2026-11-21/part-20261121T065550Z.parquet",
+    "last_rows": 98,
+    "oldest_first_scraped_in_shard": "2026-11-21 06:55:47.475822+00:00",
+    "watermark": "2026-11-21T06:55:52.171289+00:00"
+  },
+  "remotive": {
+    "last_bytes": 76591,
+    "last_export_at": "2026-11-20T19:59:32.805903+00:00",
+    "last_path": "shards/source=remotive/dt=2026-11-20/part-20261120T195931Z.parquet",
+    "last_rows": 16,
+    "oldest_first_scraped_in_shard": "2026-11-20 19:59:28.808441+00:00",
+    "watermark": "2026-11-20T19:59:32.805886+00:00"
+  },
+  "revolico_cu": {
+    "last_bytes": 107244,
+    "last_export_at": "2026-11-20T21:29:41.208921+00:00",
+    "last_path": "shards/source=revolico_cu/dt=2026-11-20/part-20261120T212935Z.parquet",
+    "last_rows": 200,
+    "oldest_first_scraped_in_shard": "2026-11-20 21:29:31.939600+00:00",
+    "watermark": "2026-11-20T21:29:41.208903+00:00"
+  },
+  "rozee_pk": {
+    "last_bytes": 46175,
+    "last_export_at": "2026-11-20T14:24:22.632103+00:00",
+    "last_path": "shards/source=rozee_pk/dt=2026-11-20/part-20261120T142421Z.parquet",
+    "last_rows": 9,
+    "oldest_first_scraped_in_shard": "2026-11-20 14:24:18.429872+00:00",
+    "watermark": "2026-11-20T14:24:22.632084+00:00"
+  },
+  "rwandajob_com": {
+    "last_bytes": 129010,
+    "last_export_at": "2026-11-21T07:18:39.880010+00:00",
+    "last_path": "shards/source=rwandajob_com/dt=2026-11-21/part-20261121T071838Z.parquet",
+    "last_rows": 116,
+    "oldest_first_scraped_in_shard": "2026-11-21 07:18:34.709249+00:00",
+    "watermark": "2026-11-21T07:18:39.879992+00:00"
+  },
+  "shine": {
+    "last_bytes": 65076,
+    "last_export_at": "2026-11-20T20:30:46.312745+00:00",
+    "last_path": "shards/source=shine/dt=2026-11-20/part-20261120T203044Z.parquet",
+    "last_rows": 48,
+    "oldest_first_scraped_in_shard": "2026-11-20 20:30:42.528884+00:00",
+    "watermark": "2026-11-20T20:30:46.312726+00:00"
+  },
+  "skilljobs": {
+    "last_bytes": 88296,
+    "last_export_at": "2026-11-21T07:19:20.165520+00:00",
+    "last_path": "shards/source=skilljobs/dt=2026-11-21/part-20261121T071918Z.parquet",
+    "last_rows": 25,
+    "oldest_first_scraped_in_shard": "2026-11-21 07:19:15.423718+00:00",
+    "watermark": "2026-11-21T07:19:20.165503+00:00"
+  },
+  "ss_lv": {
+    "last_bytes": 77104,
+    "last_export_at": "2026-11-11T17:19:53.629623+00:00",
+    "last_path": "shards/source=ss_lv/dt=2026-11-11/part-20261111T171951Z.parquet",
+    "last_rows": 60,
+    "oldest_first_scraped_in_shard": "2026-11-11 17:19:49.196777+00:00",
+    "watermark": "2026-11-11T17:19:53.629583+00:00"
+  },
+  "staff_am": {
+    "last_bytes": 129787,
+    "last_export_at": "2026-11-12T05:45:30.995400+00:00",
+    "last_path": "shards/source=staff_am/dt=2026-11-12/part-20261112T054529Z.parquet",
+    "last_rows": 37,
+    "oldest_first_scraped_in_shard": "2026-11-12 05:45:27.018114+00:00",
+    "watermark": "2026-11-12T05:45:30.995381+00:00"
+  },
+  "sv_computrabajo_com": {
+    "last_bytes": 137675,
+    "last_export_at": "2026-11-15T19:02:00.144490+00:00",
+    "last_path": "shards/source=sv_computrabajo_com/dt=2026-11-15/part-20261115T190159Z.parquet",
+    "last_rows": 50,
+    "oldest_first_scraped_in_shard": "2026-11-15 19:01:55.827928+00:00",
+    "watermark": "2026-11-15T19:02:00.144474+00:00"
+  },
+  "sv_tecoloco_com": {
+    "last_bytes": 85318,
+    "last_export_at": "2026-11-16T06:45:58.892287+00:00",
+    "last_path": "shards/source=sv_tecoloco_com/dt=2026-11-16/part-20261116T064557Z.parquet",
+    "last_rows": 60,
+    "oldest_first_scraped_in_shard": "2026-11-16 06:45:55.000067+00:00",
+    "watermark": "2026-11-16T06:45:58.892269+00:00"
+  },
+  "tecoloco_cr": {
+    "last_bytes": 152103,
+    "last_export_at": "2026-11-11T18:40:58.965555+00:00",
+    "last_path": "shards/source=tecoloco_cr/dt=2026-11-11/part-20261111T184057Z.parquet",
+    "last_rows": 60,
+    "oldest_first_scraped_in_shard": "2026-11-11 18:40:54.101239+00:00",
+    "watermark": "2026-11-11T18:40:58.965532+00:00"
+  },
+  "tecoloco_do": {
+    "last_bytes": 138204,
+    "last_export_at": "2026-11-11T18:45:51.559133+00:00",
+    "last_path": "shards/source=tecoloco_do/dt=2026-11-11/part-20261111T184550Z.parquet",
+    "last_rows": 60,
+    "oldest_first_scraped_in_shard": "2026-11-11 18:45:47.386646+00:00",
+    "watermark": "2026-11-11T18:45:51.559116+00:00"
+  },
+  "themuse": {
+    "last_bytes": 41769,
+    "last_export_at": "2026-11-02T15:35:47.737859+00:00",
+    "last_path": "shards/source=themuse/dt=2026-11-02/part-20261102T153546Z.parquet",
+    "last_rows": 13,
+    "oldest_first_scraped_in_shard": "2026-11-02 15:35:45.195031+00:00",
+    "watermark": "2026-11-02T15:35:47.737841+00:00"
+  },
+  "timesjobs_in": {
+    "last_bytes": 397611,
+    "last_export_at": "2026-11-21T06:57:41.580236+00:00",
+    "last_path": "shards/source=timesjobs_in/dt=2026-11-21/part-20261121T065739Z.parquet",
+    "last_rows": 200,
+    "oldest_first_scraped_in_shard": "2026-11-21 06:57:34.792831+00:00",
+    "watermark": "2026-11-21T06:57:41.580217+00:00"
+  },
+  "tootukassa_ee": {
+    "last_bytes": 74007,
+    "last_export_at": "2026-11-20T14:35:20.601900+00:00",
+    "last_path": "shards/source=tootukassa_ee/dt=2026-11-20/part-20261120T143519Z.parquet",
+    "last_rows": 40,
+    "oldest_first_scraped_in_shard": "2026-11-20 14:35:15.196627+00:00",
+    "watermark": "2026-11-20T14:35:20.601883+00:00"
+  },
+  "topjobs_lk": {
+    "last_bytes": 60311,
+    "last_export_at": "2026-11-19T22:03:42.637109+00:00",
+    "last_path": "shards/source=topjobs_lk/dt=2026-11-19/part-20261119T220341Z.parquet",
+    "last_rows": 250,
+    "oldest_first_scraped_in_shard": "2026-11-19 22:03:37.859025+00:00",
+    "watermark": "2026-11-19T22:03:42.637100+00:00"
+  },
+  "trabajos_es": {
+    "last_bytes": 109562,
+    "last_export_at": "2026-11-11T21:53:40.052956+00:00",
+    "last_path": "shards/source=trabajos_es/dt=2026-11-11/part-20261111T215338Z.parquet",
+    "last_rows": 59,
+    "oldest_first_scraped_in_shard": "2026-11-11 21:53:34.968596+00:00",
+    "watermark": "2026-11-11T21:53:40.052940+00:00"
+  },
+  "trademe_nz": {
+    "last_bytes": 62122,
+    "last_export_at": "2026-11-11T17:46:58.055636+00:00",
+    "last_path": "shards/source=trademe_nz/dt=2026-11-11/part-20261111T174657Z.parquet",
+    "last_rows": 60,
+    "oldest_first_scraped_in_shard": "2026-11-11 17:46:53.617488+00:00",
+    "watermark": "2026-11-11T17:46:58.055617+00:00"
+  },
+  "trinidadjob_tt": {
+    "last_bytes": 170178,
+    "last_export_at": "2026-11-21T07:30:05.633916+00:00",
+    "last_path": "shards/source=trinidadjob_tt/dt=2026-11-21/part-20261121T073004Z.parquet",
+    "last_rows": 60,
+    "oldest_first_scraped_in_shard": "2026-11-21 07:30:01.154636+00:00",
+    "watermark": "2026-11-21T07:30:05.633899+00:00"
+  },
+  "trudvsem_ru": {
+    "last_bytes": 56330,
+    "last_export_at": "2026-11-14T18:19:17.830018+00:00",
+    "last_path": "shards/source=trudvsem_ru/dt=2026-11-14/part-20261114T181916Z.parquet",
+    "last_rows": 60,
+    "oldest_first_scraped_in_shard": "2026-11-14 18:19:13.254862+00:00",
+    "watermark": "2026-11-14T18:19:17.830002+00:00"
+  },
+  "upsvr_gov_sk": {
+    "last_bytes": 41466,
+    "last_export_at": "2026-11-14T06:42:01.164378+00:00",
+    "last_path": "shards/source=upsvr_gov_sk/dt=2026-11-14/part-20261114T064200Z.parquet",
+    "last_rows": 41,
+    "oldest_first_scraped_in_shard": "2026-11-14 06:41:56.763244+00:00",
+    "watermark": "2026-11-14T06:42:01.164364+00:00"
+  },
+  "usajobs": {
+    "last_bytes": 1103165,
+    "last_export_at": "2026-11-21T07:02:01.192031+00:00",
+    "last_path": "shards/source=usajobs/dt=2026-11-21/part-20261121T070200Z.parquet",
+    "last_rows": 300,
+    "oldest_first_scraped_in_shard": "2026-11-21 07:01:49.529259+00:00",
+    "watermark": "2026-11-21T07:02:01.192014+00:00"
+  },
+  "uy_computrabajo_com": {
+    "last_bytes": 132674,
+    "last_export_at": "2026-11-16T06:46:59.009552+00:00",
+    "last_path": "shards/source=uy_computrabajo_com/dt=2026-11-16/part-20261116T064657Z.parquet",
+    "last_rows": 50,
+    "oldest_first_scraped_in_shard": "2026-11-16 06:46:53.984209+00:00",
+    "watermark": "2026-11-16T06:46:59.009534+00:00"
+  },
+  "vagas_com_br": {
+    "last_bytes": 52738,
+    "last_export_at": "2026-11-20T07:29:33.513095+00:00",
+    "last_path": "shards/source=vagas_com_br/dt=2026-11-20/part-20261120T072932Z.parquet",
+    "last_rows": 22,
+    "oldest_first_scraped_in_shard": "2026-11-20 07:29:29.446879+00:00",
+    "watermark": "2026-11-20T07:29:33.513075+00:00"
+  },
+  "vaterland_li": {
+    "last_bytes": 50882,
+    "last_export_at": "2026-11-20T07:30:12.663462+00:00",
+    "last_path": "shards/source=vaterland_li/dt=2026-11-20/part-20261120T073011Z.parquet",
+    "last_rows": 10,
+    "oldest_first_scraped_in_shard": "2026-11-20 07:30:07.661454+00:00",
+    "watermark": "2026-11-20T07:30:12.663442+00:00"
+  },
+  "vdab_be": {
+    "last_bytes": 285069,
+    "last_export_at": "2026-11-21T07:00:35.179622+00:00",
+    "last_path": "shards/source=vdab_be/dt=2026-11-21/part-20261121T070033Z.parquet",
+    "last_rows": 500,
+    "oldest_first_scraped_in_shard": "2026-11-21 07:00:27.779911+00:00",
+    "watermark": "2026-11-21T07:00:35.179599+00:00"
+  },
+  "ve_computrabajo_com": {
+    "last_bytes": 135394,
+    "last_export_at": "2026-11-17T08:07:07.192202+00:00",
+    "last_path": "shards/source=ve_computrabajo_com/dt=2026-11-17/part-20261117T080706Z.parquet",
+    "last_rows": 50,
+    "oldest_first_scraped_in_shard": "2026-11-17 08:07:04.190430+00:00",
+    "watermark": "2026-11-17T08:07:07.192186+00:00"
+  },
+  "vietnamworks_vn": {
+    "last_bytes": 76799,
+    "last_export_at": "2026-11-12T05:58:06.095812+00:00",
+    "last_path": "shards/source=vietnamworks_vn/dt=2026-11-12/part-20261112T055804Z.parquet",
+    "last_rows": 60,
+    "oldest_first_scraped_in_shard": "2026-11-12 05:58:00.686258+00:00",
+    "watermark": "2026-11-12T05:58:06.095796+00:00"
+  },
+  "vrabotuvanje_mk": {
+    "last_bytes": 36114,
+    "last_export_at": "2026-11-21T06:56:10.270520+00:00",
+    "last_path": "shards/source=vrabotuvanje_mk/dt=2026-11-21/part-20261121T065609Z.parquet",
+    "last_rows": 60,
+    "oldest_first_scraped_in_shard": "2026-11-21 06:56:05.983350+00:00",
+    "watermark": "2026-11-21T06:56:10.270501+00:00"
+  },
+  "wellfound": {
+    "last_bytes": 898241,
+    "last_export_at": "2026-11-12T20:09:12.280191+00:00",
+    "last_path": "shards/source=wellfound/dt=2026-11-12/part-20261112T200911Z.parquet",
+    "last_rows": 296,
+    "oldest_first_scraped_in_shard": "2026-11-12 20:09:03.578213+00:00",
+    "watermark": "2026-11-12T20:09:12.280173+00:00"
+  },
+  "weworkremotely": {
+    "last_bytes": 403148,
+    "last_export_at": "2026-11-21T06:56:04.270703+00:00",
+    "last_path": "shards/source=weworkremotely/dt=2026-11-21/part-20261121T065602Z.parquet",
+    "last_rows": 97,
+    "oldest_first_scraped_in_shard": "2026-11-21 06:55:58.701620+00:00",
+    "watermark": "2026-11-21T06:56:04.270683+00:00"
+  },
+  "willhaben_at": {
+    "last_bytes": 30470,
+    "last_export_at": "2026-11-21T07:19:37.619499+00:00",
+    "last_path": "shards/source=willhaben_at/dt=2026-11-21/part-20261121T071936Z.parquet",
+    "last_rows": 10,
+    "oldest_first_scraped_in_shard": "2026-11-21 07:19:33.992392+00:00",
+    "watermark": "2026-11-21T07:19:37.619482+00:00"
+  },
+  "workandincome_govt_nz": {
+    "last_bytes": 78960,
+    "last_export_at": "2026-10-31T21:17:53.395377+00:00",
+    "last_path": "shards/source=workandincome_govt_nz/dt=2026-10-31/part-20261031T211751Z.parquet",
+    "last_rows": 119,
+    "oldest_first_scraped_in_shard": "2026-10-31 21:17:48.879609+00:00",
+    "watermark": "2026-10-31T21:17:53.395362+00:00"
+  },
+  "workinnonprofits_ca": {
+    "last_bytes": 210755,
+    "last_export_at": "2026-11-21T06:56:08.388288+00:00",
+    "last_path": "shards/source=workinnonprofits_ca/dt=2026-11-21/part-20261121T065607Z.parquet",
+    "last_rows": 50,
+    "oldest_first_scraped_in_shard": "2026-11-21 06:56:04.563269+00:00",
+    "watermark": "2026-11-21T06:56:08.388270+00:00"
+  },
+  "zangia_mn": {
+    "last_bytes": 196301,
+    "last_export_at": "2026-11-21T07:58:56.500184+00:00",
+    "last_path": "shards/source=zangia_mn/dt=2026-11-21/part-20261121T075855Z.parquet",
+    "last_rows": 200,
+    "oldest_first_scraped_in_shard": "2026-11-21 13:21:57.507483+06:00",
+    "watermark": "2026-11-21T13:21:57.507483+06:00"
+  },
+  "zaplata_bg": {
+    "last_bytes": 96832,
+    "last_export_at": "2026-11-21T07:21:09.717334+00:00",
+    "last_path": "shards/source=zaplata_bg/dt=2026-11-21/part-20261121T072108Z.parquet",
+    "last_rows": 60,
+    "oldest_first_scraped_in_shard": "2026-11-21 07:21:05.528518+00:00",
+    "watermark": "2026-11-21T07:21:09.717316+00:00"
+  },
+  "zaposli_me": {
+    "last_bytes": 53389,
+    "last_export_at": "2026-11-14T06:41:38.994865+00:00",
+    "last_path": "shards/source=zaposli_me/dt=2026-11-14/part-20261114T064137Z.parquet",
+    "last_rows": 60,
+    "oldest_first_scraped_in_shard": "2026-11-14 06:41:33.822341+00:00",
+    "watermark": "2026-11-14T06:41:38.994847+00:00"
+  },
+  "zhaopin_com": {
+    "last_bytes": 181202,
+    "last_export_at": "2026-11-12T06:20:56.869274+00:00",
+    "last_path": "shards/source=zhaopin_com/dt=2026-11-12/part-20261112T062055Z.parquet",
+    "last_rows": 54,
+    "oldest_first_scraped_in_shard": "2026-11-12 06:20:52.812943+00:00",
+    "watermark": "2026-11-12T06:20:56.869260+00:00"
+  },
+  "zimbojobs_com": {
+    "last_bytes": 119734,
+    "last_export_at": "2026-11-13T19:54:05.805858+00:00",
+    "last_path": "shards/source=zimbojobs_com/dt=2026-11-13/part-20261113T195404Z.parquet",
+    "last_rows": 50,
+    "oldest_first_scraped_in_shard": "2026-11-13 19:54:01.561113+00:00",
+    "watermark": "2026-11-13T19:54:05.805837+00:00"
+  },
+  "zonajobs_com_ar": {
+    "last_bytes": 111896,
+    "last_export_at": "2026-11-16T06:47:02.372221+00:00",
+    "last_path": "shards/source=zonajobs_com_ar/dt=2026-11-16/part-20261116T064700Z.parquet",
+    "last_rows": 60,
+    "oldest_first_scraped_in_shard": "2026-11-16 06:46:56.697184+00:00",
+    "watermark": "2026-11-16T06:47:02.372203+00:00"
   }
 }

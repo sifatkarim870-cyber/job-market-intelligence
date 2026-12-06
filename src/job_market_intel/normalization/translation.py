@@ -29,7 +29,7 @@ lives in additive columns (``language_code``/``job_title_en``/
 
 Engine choice: local NLLB, no API key, no per-character billing
 ----------------------------------------------------------------
-``facebook/nllb-200-distilled-600M`` via the already-installed
+``facebook/nllb-200-distilled-1.3B`` via the already-installed
 ``transformers``/``torch`` stack (sentence-transformers brought both) --
 keeping this project's confirmed hard requirement of zero API-key, zero
 per-request cost (the same requirement documented at the top of
@@ -38,6 +38,17 @@ languages, so the ever-growing scraper queue needs no per-pair models and
 no new dependency besides ``sentencepiece`` (the tokenizer backend) and
 ``langdetect`` (detection). Weights are downloaded once and cached
 (``~/.cache/huggingface`` locally; an ``actions/cache`` step in CI).
+
+1.3B rather than 600M, measured
+-------------------------------
+The 600M distilled model was the original default, but a reference-free
+eval harness (``scripts/eval_translation.py``) over 400 sampled non-English
+descriptions found 38.8% failing at least one output diagnostic -- 33.8%
+truncated and 13.0% caught in greedy-decoding repetition loops. 1.3B is the
+smallest NLLB distilled model that materially reduces those rates, so it is
+the default here. Chunking (token-aware: ``split_into_token_chunks``) and
+decoding (beams + ``no_repeat_ngram_size``) were fixed alongside it; the
+three are deployed together because each one masked the others' failures.
 
 Batch flow (scripts/run_translation_batch.py orchestrates)
 ----------------------------------------------------------
@@ -61,10 +72,14 @@ bookkeeping is needed:
    ``job_descriptions``.
 
 Long text is split on sentence boundaries and translated in chunks
-(NLLB's context window is ~1,024 tokens; unchunked 3,000-char job
-descriptions would silently truncate). Chunk translations are joined with
-a space -- translated descriptions are normalized single-spaced English
-prose, not formatting-preserving copies.
+(NLLB's encoder window is 512 tokens; unchunked 3,000-char job
+descriptions would silently truncate). Chunk sizing is **token-aware**
+(``split_into_token_chunks``): sentences are packed while their tokenized
+length stays within ``max_tokens_per_chunk``, so a CJK description -- where
+one character is roughly one token -- is not cut off at the 512-token
+window the way an 800-character budget made it. Chunk translations are
+joined with a space -- translated descriptions are normalized
+single-spaced English prose, not formatting-preserving copies.
 
 Determinism
 -----------
@@ -117,6 +132,7 @@ from __future__ import annotations
 
 import re
 import time
+from collections.abc import Callable
 from dataclasses import dataclass
 
 from langdetect import DetectorFactory, LangDetectException, detect
@@ -132,7 +148,7 @@ DetectorFactory.seed = 0
 
 #: Provenance label written to core.jobs.translated_by, mirroring
 #: title_classified_by's "method:model:version" shape.
-DEFAULT_TRANSLATED_BY = "translation:nllb-200-distilled-600M:v1"
+DEFAULT_TRANSLATED_BY = "translation:nllb-200-distilled-1.3B:v1"
 
 #: ISO 639-1 code langdetect emits -> NLLB/FLORES-200 source language.
 #: ``"en" -> None`` is the load-bearing entry: English is detected and
@@ -154,7 +170,7 @@ _ISO639_1_TO_FLORES: dict[str, str | None] = {
     "uk": "ukr_Cyrl",  # Ukrainian (Work.ua, VDAB's neighbor)
     "es": "spa_Latn",  # Spanish (Tecoloco x4)
     "ru": "rus_Cyrl",  # Russian (hh KZ/KG/UZ, Rabota.by)
-    "ne": "nep_Deva",  # Nepali (Merojob)
+    "ne": "npi_Deva",  # Nepali (Merojob)
     "is": "isl_Latn",  # Icelandic (Vinnumalastofnun)
     "sr": "srp_Cyrl",  # Serbian (Infostud)
     "kk": "kaz_Cyrl",  # Kazakh (hh KZ)
@@ -179,10 +195,10 @@ _ISO639_1_TO_FLORES: dict[str, str | None] = {
     "no": "nob_Latn",
     "fi": "fin_Latn",
     "et": "est_Latn",
-    "lv": "lav_Latn",
+    "lv": "lvs_Latn",
     "lt": "lit_Latn",
     "id": "ind_Latn",
-    "ms": "msa_Latn",
+    "ms": "zsm_Latn",
     "vi": "vie_Latn",
     "th": "tha_Thai",
     "ja": "jpn_Jpan",
@@ -194,15 +210,16 @@ _ISO639_1_TO_FLORES: dict[str, str | None] = {
     # Hebrew was 'heb_Arab' (no such FLORES code) until JobMaster (IL) made Hebrew live
     "he": "heb_Hebr",
     "ka": "kat_Geor",
-    "az": "aze_Latn",
-    "uz": "uzb_Latn",
+    "az": "azj_Latn",
+    "uz": "uzn_Latn",
     "ky": "kir_Cyrl",
-    "mn": "mon_Cyrl",
-    "sq": "sqi_Latn",
+    "mn": "khk_Cyrl",
+    "sq": "als_Latn",
     "ca": "cat_Latn",
     "eu": "eus_Latn",
     "gl": "glg_Latn",
     "hr": "hrv_Latn",
+    "mk": "mkd_Cyrl",
     "sl": "slv_Latn",
     "fil": "tgl_Latn",
     "tl": "tgl_Latn",  # Tagalog -- langdetect emits 'tl', not 'fil' (observed in production run)
@@ -213,8 +230,8 @@ _ISO639_1_TO_FLORES: dict[str, str | None] = {
     "ga": "gle_Latn",  # Irish
     "mt": "mlt_Latn",  # Maltese
     "lb": "ltz_Latn",  # Luxembourgish
-    "co": "cos_Latn",  # Corsican
-    "fy": "fry_Latn",  # Western Frisian
+    "co": None,  # NLLB has no Corsican code  # Corsican
+    "fy": None,  # NLLB has no West Frisian code  # Western Frisian
     "su": "sun_Latn",  # Sundanese
     "ha": "hau_Latn",  # Hausa
     "yo": "yor_Latn",  # Yoruba
@@ -224,7 +241,7 @@ _ISO639_1_TO_FLORES: dict[str, str | None] = {
     "lo": "lao_Laoo",
     "si": "sin_Sinh",
     "my": "mya_Mymr",
-    "am": "ethi_Ethi",
+    "am": "amh_Ethi",
     "gu": "guj_Gujr",
     "kn": "kan_Knda",
     "ml": "mal_Mlym",
@@ -246,15 +263,29 @@ class TranslationSettings(BaseSettings):
 
     Attributes:
         model_name: Hugging Face model id; anything NLLB-family works.
+            1.3B (not 600M) is the default: the eval harness measured the
+            600M model truncating ~34% of sampled descriptions, and 1.3B
+            is the smallest NLLB that materially reduces that.
         target_lang: FLORES-200 target -- fixed to English here by design
             (this project translates *to* English, never between others).
-        max_chars_per_chunk: Sentence-chunking budget for descriptions
-            (characters, roughly proportional to NLLB's ~1,024-token
-            window; 800 chars is comfortably inside it for CJK text where
-            chars ~= tokens).
+        max_chars_per_chunk: Sentence-segmentation budget for descriptions
+            (characters). This only bounds how far a single run-on
+            sentence drifts before a hard split; the real per-chunk limit
+            is ``max_tokens_per_chunk`` (see ``split_into_token_chunks``).
+        max_tokens_per_chunk: Encoder-token budget per chunk. NLLB's
+            encoder window is 512 tokens; staying at/under it is what
+            prevents the silent ``truncation=True`` cut that made CJK
+            descriptions come back at roughly half length.
         max_new_tokens: Generation cap per chunk.
-        num_beams: Beam width -- 2 balances quality/speed for short titles
-            on CPU; raise for a slower, sharper translation.
+        num_beams: Beam width -- 4 is a materially better quality/speed
+            point than greedy (1) or 2 for full descriptions; raise for a
+            slower, sharper translation.
+        length_penalty: Beam length normalization; >1.0 favors longer
+            outputs, <1.0 shorter.
+        no_repeat_ngram_size: Block repeated n-grams (kills the repetition
+            loops greedy decoding produced at 13% in the baseline).
+        early_stopping: Stop a beam search once every beam has finished
+            (no effect when ``num_beams == 1``).
         quantize_dynamic: Apply torch int8 dynamic quantization to linear
             layers on load. ~2x faster on CPU with negligible quality
             change for this task; set false to compare.
@@ -267,11 +298,15 @@ class TranslationSettings(BaseSettings):
         extra="ignore",
     )
 
-    model_name: str = "facebook/nllb-200-distilled-600M"
+    model_name: str = "facebook/nllb-200-distilled-1.3B"
     target_lang: str = "eng_Latn"
     max_chars_per_chunk: int = Field(default=800, ge=100)
-    max_new_tokens: int = Field(default=384, ge=16)
-    num_beams: int = Field(default=2, ge=1, le=8)
+    max_tokens_per_chunk: int = Field(default=512, ge=32)
+    max_new_tokens: int = Field(default=512, ge=16)
+    num_beams: int = Field(default=4, ge=1, le=8)
+    length_penalty: float = Field(default=1.0, gt=0.0)
+    no_repeat_ngram_size: int = Field(default=3, ge=0, le=10)
+    early_stopping: bool = True
     quantize_dynamic: bool = True
 
 
@@ -429,6 +464,115 @@ def split_into_chunks(text_to_split: str, max_chars: int) -> list[str]:
     return [c for c in chunks if c]
 
 
+def split_into_token_chunks(
+    source_text: str,
+    count_tokens: Callable[[str], int],
+    max_tokens: int,
+    *,
+    max_chars_per_piece: int,
+) -> list[str]:
+    """Sentence-aware chunks whose *token* length never exceeds ``max_tokens``.
+
+    ``split_into_chunks`` bounds chunks by characters, which under-bounds
+    token-heavy scripts: 800 Chinese characters tokenize to well over NLLB's
+    512-token encoder window, so passing ``truncation=True`` silently dropped
+    the tail -- the measured cause of roughly half-length Chinese output. This
+    wrapper keeps the sentence segmentation (chunks still break between
+    sentences wherever possible) but merges pieces by *token* count and
+    hard-splits anything that on its own exceeds the budget.
+
+    Args:
+        source_text: The text to chunk.
+        count_tokens: Callable returning the token length of a string -- the
+            tokenizer's own count (model-exact) in production, or any stand-in
+            in tests.
+        max_tokens: Hard per-chunk token ceiling.
+        max_chars_per_piece: Character budget handed to ``split_into_chunks``
+            for the initial sentence segmentation.
+
+    Returns:
+        Non-empty chunks in source order. Never returns more text than it was
+        given (the caller re-joins in order).
+    """
+    if not source_text or not source_text.strip():
+        return []
+    pieces = split_into_chunks(source_text, max_chars_per_piece)
+    chunks: list[str] = []
+    current = ""
+    for piece in pieces:
+        if count_tokens(piece) > max_tokens:
+            # Flush, then break this oversized piece further.
+            if current:
+                chunks.append(current)
+                current = ""
+            chunks.extend(_hard_split_by_tokens(piece, count_tokens, max_tokens))
+            continue
+        candidate = f"{current} {piece}".strip() if current else piece
+        if count_tokens(candidate) <= max_tokens:
+            current = candidate
+        else:
+            if current:
+                chunks.append(current)
+            current = piece
+    if current:
+        chunks.append(current)
+    return [c for c in chunks if c]
+
+
+def _hard_split_by_tokens(
+    piece: str,
+    count_tokens: Callable[[str], int],
+    max_tokens: int,
+) -> list[str]:
+    """Breaks one over-budget piece: on word boundaries first, chars if needed.
+
+    A space-less over-budget run (CJK prose, which ``split_into_chunks`` may
+    hand over as one 800-char blob) cannot be word-split, so it is sliced by
+    character with a binary search for the largest prefix that still fits --
+    O(log n) tokenizer calls per output chunk instead of one per character.
+    """
+    out: list[str] = []
+    current = ""
+    for word in piece.split(" "):
+        candidate = f"{current} {word}".strip() if current else word
+        if count_tokens(candidate) <= max_tokens:
+            current = candidate
+            continue
+        if current:
+            out.append(current)
+            current = ""
+        if count_tokens(word) > max_tokens:
+            out.extend(_split_token_dense_word(word, count_tokens, max_tokens))
+        else:
+            current = word
+    if current:
+        out.append(current)
+    return [c for c in out if c]
+
+
+def _split_token_dense_word(
+    word: str,
+    count_tokens: Callable[[str], int],
+    max_tokens: int,
+) -> list[str]:
+    """Splits a whitespace-free over-budget word into token-bounded pieces."""
+    out: list[str] = []
+    start = 0
+    while start < len(word):
+        low, high = start + 1, len(word)
+        best = start + 1
+        while low <= high:
+            mid = (low + high) // 2
+            if count_tokens(word[start:mid]) <= max_tokens:
+                best = mid
+                low = mid + 1
+            else:
+                high = mid - 1
+        out.append(word[start:best])
+        start = best
+    return [c for c in out if c]
+
+
 class NllbTranslator:
     """Translates text to English with a local NLLB model.
 
@@ -467,8 +611,13 @@ class NllbTranslator:
         tokenizer = AutoTokenizer.from_pretrained(self._settings.model_name)
         model = AutoModelForSeq2SeqLM.from_pretrained(self._settings.model_name)
         if self._settings.quantize_dynamic:
+            # inplace=True matters at 1.3B: the default deep-copies the model
+            # before quantizing, so peak memory would be ~2x the fp32 weights
+            # (~10GB) -- enough to OOM a 7GB CI runner. Converting in place
+            # keeps the peak at the fp32 model (~5GB) while producing the same
+            # int8 layers.
             model = torch.ao.quantization.quantize_dynamic(
-                model, {torch.nn.Linear}, dtype=torch.qint8
+                model, {torch.nn.Linear}, dtype=torch.qint8, inplace=True
             )
         model.eval()
         self._tokenizer = tokenizer
@@ -480,6 +629,37 @@ class NllbTranslator:
             self._settings.quantize_dynamic,
             self._settings.target_lang,
         )
+
+    def _count_tokens(self, text_to_count: str) -> int:
+        """Token length under the loaded tokenizer (special tokens included).
+
+        The special tokens (the source-language token and EOS) are part of
+        the encoder input, so they count against the window: measuring the
+        way the model does is what keeps ``max_tokens_per_chunk`` honest.
+        """
+        tokenizer = self._tokenizer
+        assert tokenizer is not None
+        return len(tokenizer(text_to_count)["input_ids"])
+
+    def _chunks_for(self, source_text: str) -> list[str]:
+        """Token-aware, sentence-preferring chunks for one text."""
+        return split_into_token_chunks(
+            source_text,
+            self._count_tokens,
+            self._settings.max_tokens_per_chunk,
+            max_chars_per_piece=self._settings.max_chars_per_chunk,
+        )
+
+    def _generation_kwargs(self) -> dict:
+        """Decoding controls shared by :meth:`translate` and the batched path."""
+        return {
+            "forced_bos_token_id": self._target_id,
+            "num_beams": self._settings.num_beams,
+            "max_new_tokens": self._settings.max_new_tokens,
+            "length_penalty": self._settings.length_penalty,
+            "no_repeat_ngram_size": self._settings.no_repeat_ngram_size,
+            "early_stopping": self._settings.early_stopping,
+        }
 
     def translate(self, source_text: str, flores_source_lang: str) -> str:
         """Translates one text to English; chunks internally.
@@ -501,20 +681,15 @@ class NllbTranslator:
         self._tokenizer.src_lang = flores_source_lang
 
         translations: list[str] = []
-        for chunk in split_into_chunks(source_text, self._settings.max_chars_per_chunk):
+        for chunk in self._chunks_for(source_text):
             encoded = self._tokenizer(
                 chunk,
                 return_tensors="pt",
                 truncation=True,
-                max_length=512,
+                max_length=self._settings.max_tokens_per_chunk,
             )
             with torch.no_grad():
-                generated = self._model.generate(
-                    **encoded,
-                    forced_bos_token_id=self._target_id,
-                    num_beams=self._settings.num_beams,
-                    max_new_tokens=self._settings.max_new_tokens,
-                )
+                generated = self._model.generate(**encoded, **self._generation_kwargs())
             decoded = self._tokenizer.decode(generated[0], skip_special_tokens=True).strip()
             if decoded:
                 translations.append(decoded)
@@ -529,7 +704,7 @@ class NllbTranslator:
     ) -> list[str]:
         """Translates a list of texts to English, batched by chunks.
 
-        Every input text is internally split into 800-char chunks (same
+        Every input text is internally split into token-bounded chunks (same
         policy as :meth:`translate`); the chunk strings are then fed to
         the tokenizer/model in groups of ``batch_size`` so a single
         ``generate`` call services several chunks. That is the big
@@ -547,13 +722,20 @@ class NllbTranslator:
         self._ensure_loaded()
         import torch
 
+        tokenizer = self._tokenizer
+        assert tokenizer is not None and self._model is not None
+        assert self._target_id is not None
+        # src_lang is set BEFORE chunking so _count_tokens measures the same
+        # encoder input (source-language token included) that generate sees.
+        tokenizer.src_lang = flores_source_lang
+
         per_text_chunks: list[list[str]] = []
         flat_chunks: list[str] = []
         for text_value in texts:
             if not text_value or not text_value.strip():
                 chunks: list[str] = []
             else:
-                chunks = list(split_into_chunks(text_value, self._settings.max_chars_per_chunk))
+                chunks = self._chunks_for(text_value)
             per_text_chunks.append(chunks)
             flat_chunks.extend(chunks)
 
@@ -561,8 +743,6 @@ class NllbTranslator:
             return [""] * len(texts)
 
         decoded_chunks: list[str] = []
-        tokenizer = self._tokenizer
-        tokenizer.src_lang = flores_source_lang
         for start in range(0, len(flat_chunks), batch_size):
             group = flat_chunks[start : start + batch_size]
             encoded = tokenizer(
@@ -570,15 +750,10 @@ class NllbTranslator:
                 return_tensors="pt",
                 padding=True,
                 truncation=True,
-                max_length=512,
+                max_length=self._settings.max_tokens_per_chunk,
             )
             with torch.no_grad():
-                generated = self._model.generate(
-                    **encoded,
-                    forced_bos_token_id=self._target_id,
-                    num_beams=self._settings.num_beams,
-                    max_new_tokens=self._settings.max_new_tokens,
-                )
+                generated = self._model.generate(**encoded, **self._generation_kwargs())
             decoded_chunks.extend(
                 d.strip() for d in tokenizer.batch_decode(generated, skip_special_tokens=True)
             )

@@ -180,7 +180,6 @@ def main(argv: list[str] | None = None) -> int:
 
     src = nb.read_text(encoding="utf-8")
     assert "UserSecretsClient" in src
-    assert "NEON_DATABASE_URL" not in src
     sanity(src)
     print("sanity: all top-level functions intact")
 

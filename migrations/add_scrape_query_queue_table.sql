@@ -83,14 +83,14 @@ CREATE TRIGGER trg_scrape_query_queue_set_updated_at
 -- privilege does not extend automatically from the rest of ops.*.
 --
 -- Guarded with a role-existence check rather than a bare GRANT: local
--- Postgres has an app_user role (per that same precedent), but Neon does
--- not -- Neon provisions its own owner role instead (neondb_owner in this
--- project's case), and a bare GRANT ... TO app_user fails outright with
--- "role does not exist" there, rolling back this entire transaction
--- (confirmed the hard way against production Neon before this guard was
--- added). Skipping the grant when app_user isn't present is safe: on
--- Neon, the connecting role IS the database owner already and needs no
--- separate grant to use a table it just created.
+-- Postgres has an app_user role (per that same precedent), but a managed
+-- database may only provide its own owner role, and a bare
+-- GRANT ... TO app_user fails outright with "role does not exist" there,
+-- rolling back this entire transaction (confirmed the hard way against a
+-- managed Postgres before this guard was added). Skipping the grant when
+-- app_user isn't present is safe: in that case the connecting role IS the
+-- database owner already and needs no separate grant to use a table it
+-- just created.
 -- ----------------------------------------------------------------------------
 DO $$
 BEGIN

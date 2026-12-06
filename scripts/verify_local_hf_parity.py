@@ -1,22 +1,18 @@
-"""Verify the Hugging Face corpus matches the databases it is built from.
+"""Verify the Hugging Face corpus matches the local database it is built from.
 
-Run after scripts/export_corpus_to_hf.py. The corpus is the UNION of local
-Postgres and Neon, so this checks HF against that union, not against local
-alone.
+Run after ``scripts/export_corpus_to_hf.py``. Local Postgres is the single
+database of record: CI scrapes into a throwaway container and publishes shards,
+``sync_corpus_from_hf.py`` + ``merge_incoming_shards.py`` fold those rows into
+local, and the full snapshot is then rebuilt from local. So HF must equal local,
+not a union of databases.
 
-Why not local alone
--------------------
-It was, for a long time, and that check is what let 5,321 rows be deleted from
-HF while it still passed: the count matched, the columns matched, and the data
-was gone. The exporter read local only, on a documented assumption that local
-was a "strict superset" of Neon -- true once, right after the one-time merge,
-and untrue from the moment CI scraped anything new into Neon, because nothing
-carries Neon rows back to the laptop.
-
-Measured 2026-10-11, neither is a superset:
-
-    local-only: jobvision +46,982   greenhouse +5,325   jobinja +207
-    Neon-only : glints     +3,183    51job     +857     jobmaster +635
+Why this is careful about identity
+----------------------------------
+The check used to key on ``(source, source_job_id)`` alone, which collapsed rows
+that a source re-listed on a later date -- a genuinely distinct row, because
+``posting_date`` is part of ``uq_jobs_source_natural_key``. That reported
+113,335 for a 113,373-row database and called a correct HF snapshot "DIVERGED".
+The key here is the full natural key.
 
 Reads with PYARROW, not DuckDB. DuckDB's httpfs extension raised
 UnicodeDecodeError on these same files with a different byte and a different
@@ -26,16 +22,6 @@ each time. That is a network-read race in the extension, not corrupt data, and
 a verifier that reports phantom corruption is worse than no verifier.
 
 Run:  uv run python scripts/verify_local_hf_parity.py
-
-Portability
------------
-Previously this script hardcoded a Windows absolute path to the HF token file
-and a `changeme` local DSN at module import. That made it crash on import
-anywhere else -- Linux, CI, another machine -- which is a large part of why
-there was no automated gate around it: the one script that could have caught a
-bad merge key could not run outside one specific laptop. Everything below is now
-resolved from the environment, with the old local values kept as fallbacks so
-existing local behaviour is unchanged.
 """
 
 from __future__ import annotations
@@ -43,7 +29,6 @@ from __future__ import annotations
 import io
 import os
 import pathlib
-import re
 import sys
 
 import pyarrow.parquet as pq
@@ -53,10 +38,11 @@ from sqlalchemy import create_engine, text
 #: Repository holding the corpus. Overridable for a fork or private mirror.
 REPO = os.environ.get("CORPUS_HF_REPO", "Shifat2110724169/job-market-intel-corpus")
 
-#: Where the local laptop database lives. Same default as before, but
-#: LOCAL_DATABASE_URL (a documented .env variable) now wins over it.
-LOCAL_DSN = os.environ.get("LOCAL_DATABASE_URL") or (
-    "postgresql+psycopg://app_user:changeme@localhost:5432/job_market_intelligence"
+#: Where the local database lives.
+LOCAL_DSN = (
+    os.environ.get("LOCAL_DATABASE_URL")
+    or os.environ.get("DATABASE_URL")
+    or "postgresql+psycopg://app_user:changeme@localhost:5432/job_market_intelligence"
 )
 
 
@@ -87,7 +73,7 @@ def _resolve_token() -> str | None:
 
 TOKEN = _resolve_token()
 
-#: Data columns compared between the databases and HF. Kept to the ones that
+#: Data columns compared between the database and HF. Kept to the ones that
 #: actually drift: a translation applied on the laptop, a re-resolved location, a
 #: merged row. ``source`` is a hive partition, handled separately.
 #: posting_date is read as the raw column (not the hive partition) because it is
@@ -101,72 +87,8 @@ DATA_COLUMNS = (
 )
 
 
-def _env_file_values(env_path: pathlib.Path | None = None) -> dict[str, str]:
-    """Parse the local .env into a dict (later keys win). Empty if absent.
-
-    ``env_path`` is injectable so the parser can be tested without patching
-    ``pathlib.Path`` globally, which would leak into every other module the
-    test process has imported.
-    """
-    if env_path is None:
-        env_path = pathlib.Path(__file__).resolve().parents[1] / ".env"
-    if not env_path.exists():
-        return {}
-    out: dict[str, str] = {}
-    for line in env_path.read_text(encoding="utf-8").splitlines():
-        m = re.match(r"^\s*([A-Za-z_][A-Za-z0-9_]*)\s*=\s*(.+)$", line)
-        if m:
-            out[m.group(1)] = m.group(2).strip().strip('"').strip("'")
-    return out
-
-
-def neon_dsn() -> str | None:
-    """Neon DSN from the environment or .env, or None.
-
-    NEON_DATABASE_URL is preferred -- it is unambiguous and is what the local
-    .env actually carries. DATABASE_URL is still accepted as a fallback because
-    it historically held the hosted DSN on this project, but on the current
-    .env it points at localhost, which is why this used to silently report
-    "no Neon DSN" and check local only. A DSN equal to the local one is treated
-    as "not configured" rather than checked twice.
-    """
-    file_values = _env_file_values()
-    url = (
-        (
-            os.environ.get("NEON_DATABASE_URL")
-            or file_values.get("NEON_DATABASE_URL")
-            or file_values.get("DATABASE_URL")
-            or ""
-        )
-        .strip()
-        .strip('"')
-        .strip("'")
-    )
-    if not url:
-        return None
-    # Accept every spelling seen in the wild: the already-normalised
-    # psycopg form from .env itself, plain postgresql:// from psql tooling,
-    # and postgres:// from Heroku-style connection strings.
-    for prefix in ("postgresql+psycopg://", "postgresql://", "postgres://"):
-        if url.startswith(prefix):
-            url = "postgresql+psycopg://" + url[len(prefix) :]
-            break
-    else:
-        return None
-    return None if url == LOCAL_DSN else url
-
-
-def _read_sources(dsn: str) -> dict[str, tuple[str, object, object, object]]:
-    """(source, source_job_id, posting_date) -> the compared columns.
-
-    ``posting_date`` is part of the key because it is part of the schema's
-    natural key (``uq_jobs_source_natural_key``) and therefore part of the
-    shard's identity. Keying on (source, source_job_id) alone made this script
-    report 113,335 for a 113,373-row database and call the correct HF snapshot
-    "DIVERGED" -- a verifier that flags the fixed thing as the bug. A source
-    that re-lists a posting on a later date is a genuinely distinct row (see
-    export_corpus_to_hf._merge_source).
-    """
+def _read_sources(dsn: str) -> dict[tuple[str, str, str], tuple]:
+    """(source, source_job_id, posting_date) -> the compared columns."""
     sql = (
         "SELECT s.source_code, j.source_job_id::text AS source_job_id, "
         "  j.posting_date::text AS posting_date, "
@@ -178,8 +100,6 @@ def _read_sources(dsn: str) -> dict[str, tuple[str, object, object, object]]:
         "LEFT JOIN ref.locations l ON l.location_id = j.location_id "
         "LEFT JOIN ref.countries c ON c.country_id = l.country_id"
     )
-    # Neon is a remote host; a bare connect() has no timeout and can hang for
-    # minutes on a network blip instead of reporting it.
     engine = create_engine(dsn, connect_args={"connect_timeout": 15})
     with engine.connect() as conn:
         rows = conn.execute(text(sql)).all()
@@ -205,7 +125,7 @@ def read_shard(url: str, shard_path: str) -> dict[str, list]:
     return out
 
 
-def main() -> int:  # noqa: C901 - a linear report, split for readability not logic
+def main() -> int:
     from huggingface_hub import HfApi
 
     if TOKEN is None:
@@ -253,38 +173,25 @@ def main() -> int:  # noqa: C901 - a linear report, split for readability not lo
             hf[key] = values
 
     local = _read_sources(LOCAL_DSN)
-    union = dict(local)
 
-    neon: dict = {}
-    dsn = None if os.environ.get("SKIP_NEON") == "1" else neon_dsn()
-    if dsn:
-        try:
-            neon = _read_sources(dsn)
-            union.update(neon)
-            print(f"merged {len(neon):,} Neon rows ({len(union):,} in the union)")
-        except Exception as exc:  # noqa: BLE001
-            print(f"  Neon unreachable ({str(exc)[:80]}); checking local only")
-    else:
-        print("  no Neon DSN; checking local only")
+    only_hf = set(hf) - set(local)
+    only_db = set(local) - set(hf)
 
-    only_hf = set(hf) - set(union)
-    only_db = set(union) - set(hf)
-
-    print(f"\n{'metric':<30}{'union':>14}{'HF':>14}  match")
+    print(f"\n{'metric':<30}{'local':>14}{'HF':>14}  match")
     print("-" * 70)
     ok = True
     for label, a, b in (
-        ("rows", len(union), hf_rows),
-        ("distinct identities", len(union), len(hf)),
+        ("rows", len(local), hf_rows),
+        ("distinct identities", len(local), len(hf)),
     ):
         same = a == b
         ok = ok and same
         print(f"{label:<30}{a:>14,}{b:>14,}  {'OK' if same else 'MISMATCH'}")
 
     desc_hf = sum(1 for v in hf.values() if v[0])
-    desc_db = sum(1 for v in union.values() if v[0])
+    desc_db = sum(1 for v in local.values() if v[0])
     nocountry_hf = sum(1 for v in hf.values() if v[1] is None)
-    nocountry_db = sum(1 for v in union.values() if v[1] is None)
+    nocountry_db = sum(1 for v in local.values() if v[1] is None)
 
     for label, a, b in (
         ("description_en filled", desc_db, desc_hf),
@@ -294,19 +201,14 @@ def main() -> int:  # noqa: C901 - a linear report, split for readability not lo
         ok = ok and same
         print(f"{label:<30}{a:>14,}{b:>14,}  {'OK' if same else 'MISMATCH'}")
 
-    # Neon-only rows are the interesting number: it is the difference the old
-    # check quietly discarded.
-    neon_only = set(neon) - set(local)
-    if neon or only_hf:
-        print(f"\n  rows only in Neon (correctly on HF): {len(neon_only):,}")
     if only_hf:
-        print(f"  on HF but in neither database      : {len(only_hf):,}  <-- investigate")
+        print(f"\n  on HF but not in the local database : {len(only_hf):,}  <-- investigate")
         ok = False
     if only_db:
-        print(f"  in the databases but not on HF     : {len(only_db):,}  <-- re-run export")
+        print(f"  in the local database but not on HF : {len(only_db):,}  <-- re-run export")
 
     top: dict[str, int] = {}
-    for (_src, _job_id, _posting_date), values in hf.items():
+    for values in hf.values():
         if values[2]:
             top[values[2]] = top.get(values[2], 0) + 1
     print("\nHF location_raw top values:")
@@ -315,7 +217,7 @@ def main() -> int:  # noqa: C901 - a linear report, split for readability not lo
 
     print(
         "\nRESULT:",
-        "HF agrees with local + Neon" if ok else "DIVERGED -- re-run export_corpus_to_hf.py",
+        "HF agrees with local" if ok else "DIVERGED -- re-run export_corpus_to_hf.py",
     )
     return 0 if ok else 1
 

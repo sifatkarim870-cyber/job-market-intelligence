@@ -45,9 +45,9 @@ equality assertion rather than an inequality.
 
 Which kernel
 ------------
-``mskarim870/jmi-translate-hf`` is the SOURCE that ``port_kaggle_kernel_to_hf``
-copies from, so it must be fixed first or the next port reverts the scheduled
-kernel. ``--kernel`` accepts either.
+``mskarim870/jmi-translate-hf`` is the SOURCE notebook, so it must be fixed
+first or a later copy overwrites the scheduled kernel. ``--kernel`` accepts
+either.
 
 Note that ``kaggle kernels push`` uploads AND runs, so pushing triggers a real
 run. Dry run is the default.
@@ -376,7 +376,6 @@ def main(argv: list[str] | None = None) -> int:
     print(f"   rewrote upload_overlay as a merge; now {nb.stat().st_size:,} bytes")
 
     src = code_of(json.loads(nb.read_text(encoding="utf-8")))
-    assert "NEON_DATABASE_URL" not in src
     sanity(src)
     after = defs_of(nb)
     lost = before - after

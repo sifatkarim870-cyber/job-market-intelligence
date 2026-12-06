@@ -54,8 +54,11 @@ def test_settings_env_prefix() -> None:
 
 def test_settings_defaults_are_the_documented_ones() -> None:
     settings = TranslationSettings()
-    assert settings.model_name == "facebook/nllb-200-distilled-600M"
+    assert settings.model_name == "facebook/nllb-200-distilled-1.3B"
     assert settings.target_lang == "eng_Latn"
+    assert settings.max_tokens_per_chunk == 512
+    assert settings.num_beams == 4
+    assert settings.no_repeat_ngram_size == 3
     assert settings.quantize_dynamic is True
 
 
@@ -83,7 +86,7 @@ def test_known_upcoming_sources_map_to_flores_codes() -> None:
         "uk": "ukr_Cyrl",  # Work.ua
         "es": "spa_Latn",  # Tecoloco x4
         "ru": "rus_Cyrl",  # hh KZ/KG/UZ, Rabota.by
-        "ne": "nep_Deva",  # Merojob
+        "ne": "npi_Deva",  # Merojob
         "is": "isl_Latn",  # Vinnumalastofnun
         "sr": "srp_Cyrl",  # Infostud
         "kk": "kaz_Cyrl",  # hh KZ
@@ -109,6 +112,33 @@ def test_langdetect_quirky_codes_from_production_are_mapped() -> None:
     assert resolve_flores_code("fil") == "tgl_Latn"
     assert resolve_flores_code("af") == "afr_Latn"
     assert resolve_flores_code("bs") == "bos_Latn"
+
+
+def test_codes_validated_against_the_nllb_tokenizer_are_pinned() -> None:
+    """The 2026-11-08 spike found ten mapping entries NLLB does not define.
+
+    They were not harmless: an invalid source token makes NLLB emit garbage
+    instead of raising, so the row looked "translated" but was unusable. These
+    are the validated FLORES-200 spellings from the model's own
+    ``additional_special_tokens``. ``co``/``fy`` have no NLLB code at all and
+    must stay None rather than guessing.
+    """
+    expected = {
+        "am": "amh_Ethi",
+        "az": "azj_Latn",
+        "lv": "lvs_Latn",
+        "mk": "mkd_Cyrl",
+        "mn": "khk_Cyrl",
+        "ms": "zsm_Latn",
+        "ne": "npi_Deva",
+        "no": "nob_Latn",
+        "sq": "als_Latn",
+        "uz": "uzn_Latn",
+    }
+    for code, flores in expected.items():
+        assert resolve_flores_code(code) == flores, code
+    assert resolve_flores_code("co") is None
+    assert resolve_flores_code("fy") is None
 
 
 def test_unmapped_language_resolves_to_none_without_crashing() -> None:
@@ -334,6 +364,48 @@ def test_blank_lines_are_piece_boundaries_packed_into_chunks() -> None:
 
 
 # ---------------------------------------------------------------------------
+# Token-aware chunking (the char-budget truncation fix)
+# ---------------------------------------------------------------------------
+
+
+def test_token_chunks_stay_within_the_token_budget() -> None:
+    text = "word " * 300  # 1500 chars, no sentence punctuation
+    chunks = translation.split_into_token_chunks(
+        text.strip(), lambda s: len(s), 100, max_chars_per_piece=1000
+    )
+    assert chunks
+    assert all(len(c) <= 100 for c in chunks)
+    # Every original character survives, in order (spaces re-join the way
+    # the caller re-joins chunk translations).
+    assert "".join(chunks).replace(" ", "") == text.replace(" ", "")
+
+
+def test_token_chunks_split_cjk_that_char_chunking_would_truncate() -> None:
+    """The measured bug: 800 Chinese characters tokenize past NLLB's
+    512-token window, so a char-bounded chunk hit ``truncation=True`` and
+    lost its tail. Token chunking sizes by the tokenizer's own count."""
+    text = "我们招聘软件工程师负责后端开发与系统维护工作" * 40  # 800 CJK chars
+    chunks = translation.split_into_token_chunks(
+        text, lambda s: len(s), 100, max_chars_per_piece=800
+    )
+    assert len(chunks) > 1
+    assert all(len(c) <= 100 for c in chunks)
+    assert "".join(chunks) == text  # not one character dropped
+
+
+def test_token_chunks_prefer_sentence_boundaries_before_hard_splitting() -> None:
+    text = "First sentence here. Second sentence follows."
+    chunks = translation.split_into_token_chunks(
+        text, lambda s: len(s), 25, max_chars_per_piece=500
+    )
+    assert chunks == ["First sentence here.", "Second sentence follows."]
+
+
+def test_token_chunks_empty_input_yields_nothing() -> None:
+    assert translation.split_into_token_chunks("", lambda s: len(s), 100, max_chars_per_piece=100) == []
+
+
+# ---------------------------------------------------------------------------
 # Row processing (injected fake translator -- no model)
 # ---------------------------------------------------------------------------
 
@@ -489,7 +561,7 @@ def test_process_description_row_dry_run_returns_none_but_translates_sample() ->
 def test_provenance_label_shape() -> None:
     """Mirrors title_classified_by's method:model:version convention."""
     label = translation.NllbTranslator(TranslationSettings()).provenance_label
-    assert label == "translation:nllb-200-distilled-600M:v1"
+    assert label == "translation:nllb-200-distilled-1.3B:v1"
 
 
 # ---------------------------------------------------------------------------

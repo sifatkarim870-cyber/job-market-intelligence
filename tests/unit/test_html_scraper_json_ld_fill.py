@@ -144,6 +144,103 @@ def test_fill_is_off_by_default() -> None:
     assert job.posted_date is None
 
 
+def test_json_ld_fills_salary_and_closing_date() -> None:
+    detail_html = """
+    <html><body>
+      <h1>Software Engineer</h1>
+      <script type="application/ld+json">
+      {
+        "@context": "http://schema.org/",
+        "@type": "JobPosting",
+        "title": "Software Engineer",
+        "datePosted": "2026-11-20",
+        "validThrough": "2026-12-31",
+        "employmentType": ["FULL_TIME", "PERMANENT"],
+        "baseSalary": {
+          "@type": "MonetaryAmount",
+          "currency": "EUR",
+          "value": {
+            "@type": "QuantitativeValue",
+            "minValue": 60000,
+            "maxValue": 80000,
+            "unitText": "YEAR"
+          }
+        }
+      }
+      </script>
+    </body></html>
+    """
+    config = _config(detail_json_ld_fill=True)
+    job = HtmlScraperParser(config, "unit_test").parse("123", detail_html, url="https://example.invalid/job/123")
+    assert job.closing_date == date(2026, 12, 31)
+    assert job.employment_type == "FULL_TIME, PERMANENT"
+    assert job.raw.get("salary_min") == 60000.0
+    assert job.raw.get("salary_max") == 80000.0
+    assert job.raw.get("salary_currency") == "EUR"
+    assert job.raw.get("salary_unit_text") == "YEAR"
+
+
+def test_json_ld_fills_structured_education_and_experience() -> None:
+    detail_html = """
+    <html><body>
+      <h1>Data Scientist</h1>
+      <script type="application/ld+json">
+      {
+        "@context": "http://schema.org/",
+        "@type": "JobPosting",
+        "title": "Data Scientist",
+        "educationRequirements": {
+          "@type": "EducationalOccupationalCredential",
+          "credentialCategory": "Master's Degree"
+        },
+        "experienceRequirements": {
+          "@type": "OccupationalExperienceRequirements",
+          "monthsOfExperience": 36
+        },
+        "jobLocation": {
+          "@type": "Place",
+          "address": {
+            "@type": "PostalAddress",
+            "addressLocality": "Berlin",
+            "addressRegion": "Berlin",
+            "addressCountry": "DE"
+          }
+        }
+      }
+      </script>
+    </body></html>
+    """
+    config = _config(detail_json_ld_fill=True)
+    job = HtmlScraperParser(config, "unit_test").parse("456", detail_html, url="https://example.invalid/job/456")
+    assert job.education_level == "Master's Degree"
+    assert job.experience_level == "36 months experience"
+    assert job.location == "Berlin"
+
+
+def test_json_ld_description_fallback_when_markup_is_empty() -> None:
+    desc_text = (
+        "We are seeking an experienced DevOps Lead to scale our "
+        "Kubernetes clusters and CI/CD pipelines across multiple clouds."
+    )
+    detail_html = f"""
+    <html><body>
+      <h1>DevOps Lead</h1>
+      <script type="application/ld+json">
+      {{
+        "@context": "http://schema.org/",
+        "@type": "JobPosting",
+        "title": "DevOps Lead",
+        "description": "{desc_text}"
+      }}
+      </script>
+    </body></html>
+    """
+    config = _config(detail_json_ld_fill=True)
+    job = HtmlScraperParser(config, "unit_test").parse("789", detail_html, url="https://example.invalid/job/789")
+    assert job.description is not None
+    assert "Kubernetes clusters and CI/CD pipelines" in job.description
+
+
 def test_json_ld_fill_reads_a_bare_string_hiring_organization() -> None:
     """schema.org allows ``hiringOrganization`` to be a plain string.
 

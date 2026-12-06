@@ -90,8 +90,10 @@ from job_market_intel.normalization.title_classification import (
     TaxonomyEntry,
     UnclassifiedJob,
     apply_classification,
+    apply_classifications_bulk,
     build_embedding_text,
     classify_job,
+    classify_jobs_batch,
     fetch_taxonomy,
     fetch_unclassified_jobs,
     looks_like_non_job_content,
@@ -115,6 +117,7 @@ from job_market_intel.normalization.translation import (
     process_detection_row,
     resolve_flores_code,
     split_into_chunks,
+    split_into_token_chunks,
 )
 
 __all__ = [
@@ -138,6 +141,7 @@ __all__ = [
     "UnclassifiedJob",
     "apply_alias_candidates",
     "apply_classification",
+    "apply_classifications_bulk",
     "apply_description_translation",
     "apply_duplicate_matches",
     "apply_skill_extractions",
@@ -147,6 +151,7 @@ __all__ = [
     "build_term_index",
     "choose_detection_text",
     "classify_job",
+    "classify_jobs_batch",
     "detect_by_script",
     "detect_language",
     "extract_skill_ids",
@@ -178,6 +183,7 @@ __all__ = [
     "run_skill_extraction_batch",
     "run_title_classification_batch",
     "split_into_chunks",
+    "split_into_token_chunks",
     "split_location_segments",
     "strip_boilerplate",
     "strip_corporate_suffixes",
