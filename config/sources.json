@@ -29947,6 +29947,177 @@
       "max_env": "ANCHORAGE_CAREERS_MAX_JOBS_PER_RUN",
       "enabled": true,
       "notes": "Anchorage Careers - Lever keyless public API (api.lever.co/v0/postings/anchorage?mode=json); detail_json_from_listing; base_url https://jobs.lever.co. CC hit ~14. CI run 47632477030: 14 rows exported (HF 429 tolerated where shown). Enabled."
+    },
+    {
+      "code": "brightmachines_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 45,
+      "max_env": "BRIGHTMACHINES_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "Brightmachines Careers - Lever keyless public API (api.lever.co/v0/postings/brightmachines?mode=json); detail_json_from_listing; base_url https://jobs.lever.co. CC hit ~14."
+    },
+    {
+      "code": "servicerocket_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 45,
+      "max_env": "SERVICEROCKET_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "Servicerocket Careers - Lever keyless public API (api.lever.co/v0/postings/servicerocket?mode=json); detail_json_from_listing; base_url https://jobs.lever.co. CC hit ~14."
+    },
+    {
+      "code": "teambuilders_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 45,
+      "max_env": "TEAMBUILDERS_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "Teambuilders Careers - Lever keyless public API (api.lever.co/v0/postings/teambuilders?mode=json); detail_json_from_listing; base_url https://jobs.lever.co. CC hit ~14."
+    },
+    {
+      "code": "achievers_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 45,
+      "max_env": "ACHIEVERS_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "Achievers Careers - Lever keyless public API (api.lever.co/v0/postings/achievers?mode=json); detail_json_from_listing; base_url https://jobs.lever.co. CC hit ~13."
+    },
+    {
+      "code": "applydigital_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 45,
+      "max_env": "APPLYDIGITAL_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "Applydigital Careers - Lever keyless public API (api.lever.co/v0/postings/applydigital?mode=json); detail_json_from_listing; base_url https://jobs.lever.co. CC hit ~13."
+    },
+    {
+      "code": "convelio_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 45,
+      "max_env": "CONVELIO_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "Convelio Careers - Lever keyless public API (api.lever.co/v0/postings/convelio?mode=json); detail_json_from_listing; base_url https://jobs.lever.co. CC hit ~13."
+    },
+    {
+      "code": "zanskar_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 45,
+      "max_env": "ZANSKAR_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "Zanskar Careers - Lever keyless public API (api.lever.co/v0/postings/Zanskar?mode=json); detail_json_from_listing; base_url https://jobs.lever.co. CC hit ~12."
+    },
+    {
+      "code": "agiloft_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 45,
+      "max_env": "AGILOFT_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "Agiloft Careers - Lever keyless public API (api.lever.co/v0/postings/agiloft?mode=json); detail_json_from_listing; base_url https://jobs.lever.co. CC hit ~12."
+    },
+    {
+      "code": "animocabrands_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 45,
+      "max_env": "ANIMOCABRANDS_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "Animocabrands Careers - Lever keyless public API (api.lever.co/v0/postings/animocabrands?mode=json); detail_json_from_listing; base_url https://jobs.lever.co. CC hit ~12."
+    },
+    {
+      "code": "kariusdx_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 45,
+      "max_env": "KARIUSDX_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "Kariusdx Careers - Lever keyless public API (api.lever.co/v0/postings/kariusdx?mode=json); detail_json_from_listing; base_url https://jobs.lever.co. CC hit ~12."
+    },
+    {
+      "code": "omnidian_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 45,
+      "max_env": "OMNIDIAN_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "Omnidian Careers - Lever keyless public API (api.lever.co/v0/postings/omnidian?mode=json); detail_json_from_listing; base_url https://jobs.lever.co. CC hit ~12."
+    },
+    {
+      "code": "missionwired_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 45,
+      "max_env": "MISSIONWIRED_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "Missionwired Careers - Lever keyless public API (api.lever.co/v0/postings/MissionWired?mode=json); detail_json_from_listing; base_url https://jobs.lever.co. CC hit ~11."
+    },
+    {
+      "code": "kivaconfections_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 45,
+      "max_env": "KIVACONFECTIONS_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "Kivaconfections Careers - Lever keyless public API (api.lever.co/v0/postings/kivaconfections?mode=json); detail_json_from_listing; base_url https://jobs.lever.co. CC hit ~11."
+    },
+    {
+      "code": "orcabiosystems_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 45,
+      "max_env": "ORCABIOSYSTEMS_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "Orcabiosystems Careers - Lever keyless public API (api.lever.co/v0/postings/orcabiosystems?mode=json); detail_json_from_listing; base_url https://jobs.lever.co. CC hit ~11."
+    },
+    {
+      "code": "sierraclub_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 45,
+      "max_env": "SIERRACLUB_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "Sierraclub Careers - Lever keyless public API (api.lever.co/v0/postings/sierraclub?mode=json); detail_json_from_listing; base_url https://jobs.lever.co. CC hit ~11."
+    },
+    {
+      "code": "100ms_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 45,
+      "max_env": "SRC_100MS_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "100ms Careers - Lever keyless public API (api.lever.co/v0/postings/100ms?mode=json); detail_json_from_listing; base_url https://jobs.lever.co. CC hit ~10."
+    },
+    {
+      "code": "scalemicrogridsolutions_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 45,
+      "max_env": "SCALEMICROGRIDSOLUTIONS_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "Scalemicrogridsolutions Careers - Lever keyless public API (api.lever.co/v0/postings/ScaleMicrogridSolutions?mode=json); detail_json_from_listing; base_url https://jobs.lever.co. CC hit ~10."
+    },
+    {
+      "code": "charmindustrial_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 45,
+      "max_env": "CHARMINDUSTRIAL_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "Charmindustrial Careers - Lever keyless public API (api.lever.co/v0/postings/charmindustrial?mode=json); detail_json_from_listing; base_url https://jobs.lever.co. CC hit ~10."
+    },
+    {
+      "code": "dulcedo_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 45,
+      "max_env": "DULCEDO_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "Dulcedo Careers - Lever keyless public API (api.lever.co/v0/postings/dulcedo?mode=json); detail_json_from_listing; base_url https://jobs.lever.co. CC hit ~10."
     }
   ]
 }
