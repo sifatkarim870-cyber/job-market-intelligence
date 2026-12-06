@@ -4,8 +4,8 @@ An explainable-AI job market intelligence platform: a multi-source,
 entity-resolved, time-varying dataset of job postings, built for reproducible
 research, forecasting, and dashboarding.
 
-**Status:** the data layer is built and running. **286 registered sources
-(233 enabled)**, **279,859 postings** from **255 boards with data**, a deployed
+**Status:** the data layer is built and running. **2,784 registered sources
+(2,718 enabled)**, **379,621 postings** from **2,745 boards with data**, a deployed
 PostgreSQL warehouse, a normalization/entity-resolution pipeline, and a
 published analysis-ready corpus. The model/serving layer (API, forecasting,
 XAI) has not been started — see *Roadmap*.
@@ -14,16 +14,16 @@ XAI) has not been started — see *Roadmap*.
 
 ## What this produces
 
-A research corpus of **279,859 job postings** across **255 boards** (286
-registered, 233 enabled), published as denormalized Parquet shards on Hugging
-Face and as full `pg_dump` archives. English descriptions: 88.8%.
-Title-classified: 247,301 attempted (182,171 matched, 65.1%). Skills: 71.6%.
-Salary amount: 34.0%, USD-normalized: 26.3%. Location resolved: 97.0%. The
+A research corpus of **379,621 job postings** across **2,745 boards** (2,784
+registered, 2,718 enabled), published as denormalized Parquet shards on Hugging
+Face and as full `pg_dump` archives. English descriptions: 66.9%.
+Title-classified: 248,758 attempted (182,477 matched, 48.1%). Skills: 53.2%.
+Salary amount: 29.1%, USD-normalized: 22.3%. Location resolved: 97.8%. The
 full, generated table is in [`reports/current_metrics.md`](reports/current_metrics.md);
 run `python scripts/publish_metrics.py` to refresh it.
 
-**The dataset is not globally representative.** Persian is 29.0% of rows and
-20.5% have no country; employer identity is unresolved for 17.2%. See the
+**The dataset is not globally representative.** A third of rows carry no
+language and 22.6% have no country; employer identity is unresolved for 12.7%. See the
 [dataset card](docs/DATASET_CARD.md) before using it for cross-country claims.
 
 ## Architecture in one picture
@@ -143,7 +143,7 @@ additive overlay; titles were backfilled locally. No hosted LLM API, so no
 per-row cost.
 
 Provenance is **partial**: `title_classified_by` is written for the title runs,
-but `translated_by` is NULL for 261,771 of 279,859 rows (93.5%; the older
+but `translated_by` is NULL for 361,533 of 379,621 rows (95.2%; the older
 backfills did not stamp it), and FX normalization uses a static in-code rate
 table (`_USD_CONVERSION_RATES`) rather than the (currently empty)
 `salary.currency_exchange_rates` table, so no per-row `fx_date` is stored. The
@@ -255,9 +255,9 @@ The data layer is operational. Not yet started:
   test on push/PR. The nightly parity check is still local (`run_corpus_sync`),
   not CI.
 
-**Recent activity.** Since 2026-11-08 the November 2026 source push has grown
-the registry from 163 to 286 sources (+123; enabled 131 → 233) and the corpus
-from 174,422 to 279,859 rows (+105,437), clearing the 188-row backlog sweep. Two
+**Recent activity.** Since 2026-11-08 the source push has grown the registry
+from 163 to 2,784 sources (enabled 131 → 2,718) and the corpus
+from 174,422 to 379,621 rows, clearing the 188-row backlog sweep. Two
 boards landed on 2026-11-20 — Emploi.ci (Côte d'Ivoire) and JobNet (Myanmar),
 both API sources, with new MMK and XOF FX rates. New boards span China, Japan,
 Russia, Vietnam, Mozambique, Taiwan, Slovenia, Luxembourg, Tanzania, Norway,
