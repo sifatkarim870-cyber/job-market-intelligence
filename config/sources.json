@@ -30118,6 +30118,546 @@
       "max_env": "DULCEDO_CAREERS_MAX_JOBS_PER_RUN",
       "enabled": true,
       "notes": "Dulcedo Careers - Lever keyless public API (api.lever.co/v0/postings/dulcedo?mode=json); detail_json_from_listing; base_url https://jobs.lever.co. CC hit ~10. CI run 47636678534: 5 rows exported (HF 429 tolerated where shown). Enabled."
+    },
+    {
+      "code": "trilongroup_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 45,
+      "max_env": "TRILONGROUP_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "Trilongroup Careers - Pinpoint keyless feed (trilongroup.pinpointhq.com/postings.json); detail_json_from_listing; closing_date from deadline_at. CC hit ~818."
+    },
+    {
+      "code": "vgroup_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 45,
+      "max_env": "VGROUP_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "Vgroup Careers - Pinpoint keyless feed (vgroup.pinpointhq.com/postings.json); detail_json_from_listing; closing_date from deadline_at. CC hit ~307."
+    },
+    {
+      "code": "davies_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 45,
+      "max_env": "DAVIES_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "Davies Careers - Pinpoint keyless feed (davies.pinpointhq.com/postings.json); detail_json_from_listing; closing_date from deadline_at. CC hit ~297."
+    },
+    {
+      "code": "compasshealthnetwork_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 45,
+      "max_env": "COMPASSHEALTHNETWORK_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "Compasshealthnetwork Careers - Pinpoint keyless feed (compasshealthnetwork.pinpointhq.com/postings.json); detail_json_from_listing; closing_date from deadline_at. CC hit ~262."
+    },
+    {
+      "code": "ymcaboston_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 45,
+      "max_env": "YMCABOSTON_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "Ymcaboston Careers - Pinpoint keyless feed (ymcaboston.pinpointhq.com/postings.json); detail_json_from_listing; closing_date from deadline_at. CC hit ~242."
+    },
+    {
+      "code": "kempinski_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 45,
+      "max_env": "KEMPINSKI_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "Kempinski Careers - Pinpoint keyless feed (kempinski.pinpointhq.com/postings.json); detail_json_from_listing; closing_date from deadline_at. CC hit ~239."
+    },
+    {
+      "code": "impulsespace_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 45,
+      "max_env": "IMPULSESPACE_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "Impulsespace Careers - Pinpoint keyless feed (impulsespace.pinpointhq.com/postings.json); detail_json_from_listing; closing_date from deadline_at. CC hit ~217."
+    },
+    {
+      "code": "sunking_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 45,
+      "max_env": "SUNKING_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "Sunking Careers - Pinpoint keyless feed (sunking.pinpointhq.com/postings.json); detail_json_from_listing; closing_date from deadline_at. CC hit ~196."
+    },
+    {
+      "code": "innovetivepetcare_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 45,
+      "max_env": "INNOVETIVEPETCARE_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "Innovetivepetcare Careers - Pinpoint keyless feed (innovetivepetcare.pinpointhq.com/postings.json); detail_json_from_listing; closing_date from deadline_at. CC hit ~177."
+    },
+    {
+      "code": "keystoneclear_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 45,
+      "max_env": "KEYSTONECLEAR_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "Keystoneclear Careers - Pinpoint keyless feed (keystoneclear.pinpointhq.com/postings.json); detail_json_from_listing; closing_date from deadline_at. CC hit ~175."
+    },
+    {
+      "code": "hollandamericagroup_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 45,
+      "max_env": "HOLLANDAMERICAGROUP_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "Hollandamericagroup Careers - Pinpoint keyless feed (hollandamericagroup.pinpointhq.com/postings.json); detail_json_from_listing; closing_date from deadline_at. CC hit ~160."
+    },
+    {
+      "code": "indrive_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 45,
+      "max_env": "INDRIVE_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "Indrive Careers - Pinpoint keyless feed (indrive.pinpointhq.com/postings.json); detail_json_from_listing; closing_date from deadline_at. CC hit ~154."
+    },
+    {
+      "code": "isginc_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 45,
+      "max_env": "ISGINC_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "Isginc Careers - Pinpoint keyless feed (isginc.pinpointhq.com/postings.json); detail_json_from_listing; closing_date from deadline_at. CC hit ~123."
+    },
+    {
+      "code": "mountainwarehouse_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 45,
+      "max_env": "MOUNTAINWAREHOUSE_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "Mountainwarehouse Careers - Pinpoint keyless feed (mountainwarehouse.pinpointhq.com/postings.json); detail_json_from_listing; closing_date from deadline_at. CC hit ~113."
+    },
+    {
+      "code": "networkplus_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 45,
+      "max_env": "NETWORKPLUS_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "Networkplus Careers - Pinpoint keyless feed (networkplus.pinpointhq.com/postings.json); detail_json_from_listing; closing_date from deadline_at. CC hit ~91."
+    },
+    {
+      "code": "reliablesfc_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 45,
+      "max_env": "RELIABLESFC_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "Reliablesfc Careers - Pinpoint keyless feed (reliablesfc.pinpointhq.com/postings.json); detail_json_from_listing; closing_date from deadline_at. CC hit ~89."
+    },
+    {
+      "code": "franklin_electric_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 45,
+      "max_env": "FRANKLIN_ELECTRIC_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "Franklin Electric Careers - Pinpoint keyless feed (franklin-electric.pinpointhq.com/postings.json); detail_json_from_listing; closing_date from deadline_at. CC hit ~86."
+    },
+    {
+      "code": "menzies_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 45,
+      "max_env": "MENZIES_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "Menzies Careers - Pinpoint keyless feed (menzies.pinpointhq.com/postings.json); detail_json_from_listing; closing_date from deadline_at. CC hit ~84."
+    },
+    {
+      "code": "nccgroup_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 45,
+      "max_env": "NCCGROUP_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "Nccgroup Careers - Pinpoint keyless feed (nccgroup.pinpointhq.com/postings.json); detail_json_from_listing; closing_date from deadline_at. CC hit ~78."
+    },
+    {
+      "code": "gloryglobal_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 45,
+      "max_env": "GLORYGLOBAL_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "Gloryglobal Careers - Pinpoint keyless feed (gloryglobal.pinpointhq.com/postings.json); detail_json_from_listing; closing_date from deadline_at. CC hit ~76."
+    },
+    {
+      "code": "armstrongwatson_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 45,
+      "max_env": "ARMSTRONGWATSON_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "Armstrongwatson Careers - Pinpoint keyless feed (armstrongwatson.pinpointhq.com/postings.json); detail_json_from_listing; closing_date from deadline_at. CC hit ~72."
+    },
+    {
+      "code": "cottonholdings_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 45,
+      "max_env": "COTTONHOLDINGS_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "Cottonholdings Careers - Pinpoint keyless feed (cottonholdings.pinpointhq.com/postings.json); detail_json_from_listing; closing_date from deadline_at. CC hit ~71."
+    },
+    {
+      "code": "skims_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 45,
+      "max_env": "SKIMS_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "Skims Careers - Pinpoint keyless feed (skims.pinpointhq.com/postings.json); detail_json_from_listing; closing_date from deadline_at. CC hit ~70."
+    },
+    {
+      "code": "alcanzaclinical_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 45,
+      "max_env": "ALCANZACLINICAL_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "Alcanzaclinical Careers - Pinpoint keyless feed (alcanzaclinical.pinpointhq.com/postings.json); detail_json_from_listing; closing_date from deadline_at. CC hit ~59."
+    },
+    {
+      "code": "intermedia_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 45,
+      "max_env": "INTERMEDIA_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "Intermedia Careers - Pinpoint keyless feed (intermedia.pinpointhq.com/postings.json); detail_json_from_listing; closing_date from deadline_at. CC hit ~54."
+    },
+    {
+      "code": "nxcus_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 45,
+      "max_env": "NXCUS_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "Nxcus Careers - Pinpoint keyless feed (nxcus.pinpointhq.com/postings.json); detail_json_from_listing; closing_date from deadline_at. CC hit ~54."
+    },
+    {
+      "code": "tabby_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 45,
+      "max_env": "TABBY_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "Tabby Careers - Pinpoint keyless feed (tabby.pinpointhq.com/postings.json); detail_json_from_listing; closing_date from deadline_at. CC hit ~51."
+    },
+    {
+      "code": "anthesisgroup_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 45,
+      "max_env": "ANTHESISGROUP_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "Anthesisgroup Careers - Pinpoint keyless feed (anthesisgroup.pinpointhq.com/postings.json); detail_json_from_listing; closing_date from deadline_at. CC hit ~47."
+    },
+    {
+      "code": "bmt_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 45,
+      "max_env": "BMT_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "Bmt Careers - Pinpoint keyless feed (bmt.pinpointhq.com/postings.json); detail_json_from_listing; closing_date from deadline_at. CC hit ~46."
+    },
+    {
+      "code": "reconomy_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 45,
+      "max_env": "RECONOMY_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "Reconomy Careers - Pinpoint keyless feed (reconomy.pinpointhq.com/postings.json); detail_json_from_listing; closing_date from deadline_at. CC hit ~45."
+    },
+    {
+      "code": "thecoteam_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 45,
+      "max_env": "THECOTEAM_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "Thecoteam Careers - Pinpoint keyless feed (thecoteam.pinpointhq.com/postings.json); detail_json_from_listing; closing_date from deadline_at. CC hit ~45."
+    },
+    {
+      "code": "pinnbank_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 45,
+      "max_env": "PINNBANK_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "Pinnbank Careers - Pinpoint keyless feed (pinnbank.pinpointhq.com/postings.json); detail_json_from_listing; closing_date from deadline_at. CC hit ~42."
+    },
+    {
+      "code": "miller_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 45,
+      "max_env": "MILLER_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "Miller Careers - Pinpoint keyless feed (miller.pinpointhq.com/postings.json); detail_json_from_listing; closing_date from deadline_at. CC hit ~41."
+    },
+    {
+      "code": "stacywitbeck_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 45,
+      "max_env": "STACYWITBECK_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "Stacywitbeck Careers - Pinpoint keyless feed (stacywitbeck.pinpointhq.com/postings.json); detail_json_from_listing; closing_date from deadline_at. CC hit ~41."
+    },
+    {
+      "code": "forterro_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 45,
+      "max_env": "FORTERRO_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "Forterro Careers - Pinpoint keyless feed (forterro.pinpointhq.com/postings.json); detail_json_from_listing; closing_date from deadline_at. CC hit ~40."
+    },
+    {
+      "code": "weoneil_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 45,
+      "max_env": "WEONEIL_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "Weoneil Careers - Pinpoint keyless feed (weoneil.pinpointhq.com/postings.json); detail_json_from_listing; closing_date from deadline_at. CC hit ~40."
+    },
+    {
+      "code": "vadella_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 45,
+      "max_env": "VADELLA_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "Vadella Careers - Pinpoint keyless feed (vadella.pinpointhq.com/postings.json); detail_json_from_listing; closing_date from deadline_at. CC hit ~39."
+    },
+    {
+      "code": "togethergroup_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 45,
+      "max_env": "TOGETHERGROUP_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "Togethergroup Careers - Pinpoint keyless feed (togethergroup.pinpointhq.com/postings.json); detail_json_from_listing; closing_date from deadline_at. CC hit ~35."
+    },
+    {
+      "code": "thecfocentre_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 45,
+      "max_env": "THECFOCENTRE_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "Thecfocentre Careers - Pinpoint keyless feed (thecfocentre.pinpointhq.com/postings.json); detail_json_from_listing; closing_date from deadline_at. CC hit ~34."
+    },
+    {
+      "code": "rwdi_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 45,
+      "max_env": "RWDI_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "Rwdi Careers - Pinpoint keyless feed (rwdi.pinpointhq.com/postings.json); detail_json_from_listing; closing_date from deadline_at. CC hit ~32."
+    },
+    {
+      "code": "thorne_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 45,
+      "max_env": "THORNE_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "Thorne Careers - Pinpoint keyless feed (thorne.pinpointhq.com/postings.json); detail_json_from_listing; closing_date from deadline_at. CC hit ~32."
+    },
+    {
+      "code": "roofsbyaspen_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 45,
+      "max_env": "ROOFSBYASPEN_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "Roofsbyaspen Careers - Pinpoint keyless feed (roofsbyaspen.pinpointhq.com/postings.json); detail_json_from_listing; closing_date from deadline_at. CC hit ~31."
+    },
+    {
+      "code": "esss_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 45,
+      "max_env": "ESSS_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "Esss Careers - Pinpoint keyless feed (esss.pinpointhq.com/postings.json); detail_json_from_listing; closing_date from deadline_at. CC hit ~30."
+    },
+    {
+      "code": "roofingsource_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 45,
+      "max_env": "ROOFINGSOURCE_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "Roofingsource Careers - Pinpoint keyless feed (roofingsource.pinpointhq.com/postings.json); detail_json_from_listing; closing_date from deadline_at. CC hit ~30."
+    },
+    {
+      "code": "bluemantis_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 45,
+      "max_env": "BLUEMANTIS_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "Bluemantis Careers - Pinpoint keyless feed (bluemantis.pinpointhq.com/postings.json); detail_json_from_listing; closing_date from deadline_at. CC hit ~29."
+    },
+    {
+      "code": "dnata_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 45,
+      "max_env": "DNATA_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "Dnata Careers - Pinpoint keyless feed (dnata.pinpointhq.com/postings.json); detail_json_from_listing; closing_date from deadline_at. CC hit ~28."
+    },
+    {
+      "code": "bathspa_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 45,
+      "max_env": "BATHSPA_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "Bathspa Careers - Pinpoint keyless feed (bathspa.pinpointhq.com/postings.json); detail_json_from_listing; closing_date from deadline_at. CC hit ~23."
+    },
+    {
+      "code": "tradingtechnologies_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 45,
+      "max_env": "TRADINGTECHNOLOGIES_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "Tradingtechnologies Careers - Pinpoint keyless feed (tradingtechnologies.pinpointhq.com/postings.json); detail_json_from_listing; closing_date from deadline_at. CC hit ~23."
+    },
+    {
+      "code": "greenstarexteriors_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 45,
+      "max_env": "GREENSTAREXTERIORS_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "Greenstarexteriors Careers - Pinpoint keyless feed (greenstarexteriors.pinpointhq.com/postings.json); detail_json_from_listing; closing_date from deadline_at. CC hit ~21."
+    },
+    {
+      "code": "digitalscience_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 45,
+      "max_env": "DIGITALSCIENCE_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "Digitalscience Careers - Pinpoint keyless feed (digitalscience.pinpointhq.com/postings.json); detail_json_from_listing; closing_date from deadline_at. CC hit ~20."
+    },
+    {
+      "code": "groupo_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 45,
+      "max_env": "GROUPO_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "Groupo Careers - Pinpoint keyless feed (groupo.pinpointhq.com/postings.json); detail_json_from_listing; closing_date from deadline_at. CC hit ~20."
+    },
+    {
+      "code": "twiningsovocareers_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 45,
+      "max_env": "TWININGSOVOCAREERS_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "Twiningsovocareers Careers - Pinpoint keyless feed (twiningsovocareers.pinpointhq.com/postings.json); detail_json_from_listing; closing_date from deadline_at. CC hit ~20."
+    },
+    {
+      "code": "gmesupply_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 45,
+      "max_env": "GMESUPPLY_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "Gmesupply Careers - Pinpoint keyless feed (gmesupply.pinpointhq.com/postings.json); detail_json_from_listing; closing_date from deadline_at. CC hit ~19."
+    },
+    {
+      "code": "kharon_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 45,
+      "max_env": "KHARON_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "Kharon Careers - Pinpoint keyless feed (kharon.pinpointhq.com/postings.json); detail_json_from_listing; closing_date from deadline_at. CC hit ~19."
+    },
+    {
+      "code": "accenture_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 45,
+      "max_env": "ACCENTURE_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "Accenture Careers - Pinpoint keyless feed (accenture.pinpointhq.com/postings.json); detail_json_from_listing; closing_date from deadline_at. CC hit ~18."
+    },
+    {
+      "code": "heapy_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 45,
+      "max_env": "HEAPY_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "Heapy Careers - Pinpoint keyless feed (heapy.pinpointhq.com/postings.json); detail_json_from_listing; closing_date from deadline_at. CC hit ~18."
+    },
+    {
+      "code": "nypl_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 45,
+      "max_env": "NYPL_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "Nypl Careers - Pinpoint keyless feed (nypl.pinpointhq.com/postings.json); detail_json_from_listing; closing_date from deadline_at. CC hit ~17."
+    },
+    {
+      "code": "confluence_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 45,
+      "max_env": "CONFLUENCE_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "Confluence Careers - Pinpoint keyless feed (confluence.pinpointhq.com/postings.json); detail_json_from_listing; closing_date from deadline_at. CC hit ~14."
+    },
+    {
+      "code": "sandpiperci_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 45,
+      "max_env": "SANDPIPERCI_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "Sandpiperci Careers - Pinpoint keyless feed (sandpiperci.pinpointhq.com/postings.json); detail_json_from_listing; closing_date from deadline_at. CC hit ~14."
+    },
+    {
+      "code": "aawdc_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 45,
+      "max_env": "AAWDC_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "Aawdc Careers - Pinpoint keyless feed (aawdc.pinpointhq.com/postings.json); detail_json_from_listing; closing_date from deadline_at. CC hit ~13."
     }
   ]
 }

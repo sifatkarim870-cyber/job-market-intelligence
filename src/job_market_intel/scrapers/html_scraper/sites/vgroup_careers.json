@@ -1,0 +1,49 @@
+{
+  "source_code": "vgroup_careers",
+  "source_name": "Vgroup Careers (Pinpoint)",
+  "country": "",
+  "base_url": "https://vgroup.pinpointhq.com",
+  "listing_path": "/",
+  "listing_json_url": "https://vgroup.pinpointhq.com/postings.json",
+  "listing_json_path": "data",
+  "listing_json_id_field": "id",
+  "listing_json_url_field": "url",
+  "detail_json_from_listing": true,
+  "detail_company_constant": "Vgroup",
+  "detail_json_map": {
+    "title": "title",
+    "location": [
+      "location.name",
+      "location.city",
+      "location.province"
+    ],
+    "description": "description",
+    "employment_type": "employment_type_text",
+    "closing_date": "deadline_at"
+  },
+  "max_pages": 1,
+  "max_jobs_per_run": 60,
+  "min_expected_jobs": 1,
+  "title_priority": "h1,selector,og:title",
+  "detail_url_pattern": "/postings/",
+  "selectors": {
+    "job_card": "",
+    "job_link": "",
+    "job_title": "h1",
+    "company": "#company",
+    "location": "#location",
+    "description": "#description",
+    "posted_date": "#posted_date",
+    "salary": "#salary",
+    "employment_type": "#employment_type",
+    "skills": ""
+  },
+  "impersonate": "chrome",
+  "user_agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/124.0.0.0 Safari/537.36",
+  "request_timeout_seconds": 30,
+  "inter_request_delay_seconds": 0.5,
+  "currency_iso_code": "USD",
+  "pay_period": "yearly",
+  "country_fallback": "",
+  "min_description_chars": 80
+}
