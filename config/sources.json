@@ -32817,7 +32817,7 @@
       "timeout": 30,
       "max_env": "WEALTHSIMPLE_CAREERS_MAX_JOBS_PER_RUN",
       "enabled": true,
-      "notes": "Wealthsimple Careers - Ashby posting-api/job-board/wealthsimple (detail_json_from_listing); CC hit ~31 postings."
+      "notes": "Wealthsimple Careers - Ashby posting-api/job-board/wealthsimple (detail_json_from_listing); CC hit ~31 postings. CI run 47672581183: 31 rows exported (HF 429 tolerated where shown). Enabled."
     },
     {
       "code": "elveo_careers",
@@ -32826,7 +32826,7 @@
       "timeout": 30,
       "max_env": "ELVEO_CAREERS_MAX_JOBS_PER_RUN",
       "enabled": true,
-      "notes": "Elveo Careers - Ashby posting-api/job-board/elveo (detail_json_from_listing); CC hit ~30 postings."
+      "notes": "Elveo Careers - Ashby posting-api/job-board/elveo (detail_json_from_listing); CC hit ~30 postings. CI run 47668831250: 26 rows exported (HF 429 tolerated where shown). Enabled."
     },
     {
       "code": "lemfi_careers",
@@ -32835,7 +32835,7 @@
       "timeout": 30,
       "max_env": "LEMFI_CAREERS_MAX_JOBS_PER_RUN",
       "enabled": true,
-      "notes": "Lemfi Careers - Ashby posting-api/job-board/lemfi (detail_json_from_listing); CC hit ~29 postings."
+      "notes": "Lemfi Careers - Ashby posting-api/job-board/lemfi (detail_json_from_listing); CC hit ~29 postings. CI run 47671812111: 29 rows exported (HF 429 tolerated where shown). Enabled."
     },
     {
       "code": "gc_ai_careers",
@@ -32844,7 +32844,7 @@
       "timeout": 30,
       "max_env": "GC_AI_CAREERS_MAX_JOBS_PER_RUN",
       "enabled": true,
-      "notes": "Gc Ai Careers - Ashby posting-api/job-board/gc-ai (detail_json_from_listing); CC hit ~29 postings."
+      "notes": "Gc Ai Careers - Ashby posting-api/job-board/gc-ai (detail_json_from_listing); CC hit ~29 postings. CI run 47669612455: 29 rows exported (HF 429 tolerated where shown). Enabled."
     },
     {
       "code": "hcompany_careers",
@@ -32853,7 +32853,7 @@
       "timeout": 30,
       "max_env": "HCOMPANY_CAREERS_MAX_JOBS_PER_RUN",
       "enabled": true,
-      "notes": "Hcompany Careers - Ashby posting-api/job-board/hcompany (detail_json_from_listing); CC hit ~27 postings."
+      "notes": "Hcompany Careers - Ashby posting-api/job-board/hcompany (detail_json_from_listing); CC hit ~27 postings. CI run 47670086813: 27 rows exported (HF 429 tolerated where shown). Enabled."
     },
     {
       "code": "eneba_careers",
@@ -32862,7 +32862,7 @@
       "timeout": 30,
       "max_env": "ENEBA_CAREERS_MAX_JOBS_PER_RUN",
       "enabled": true,
-      "notes": "Eneba Careers - Ashby posting-api/job-board/eneba (detail_json_from_listing); CC hit ~27 postings."
+      "notes": "Eneba Careers - Ashby posting-api/job-board/eneba (detail_json_from_listing); CC hit ~27 postings. CI run 47668852509: 27 rows exported (HF 429 tolerated where shown). Enabled."
     },
     {
       "code": "webai_careers",
@@ -32871,7 +32871,7 @@
       "timeout": 30,
       "max_env": "WEBAI_CAREERS_MAX_JOBS_PER_RUN",
       "enabled": true,
-      "notes": "Webai Careers - Ashby posting-api/job-board/webai (detail_json_from_listing); CC hit ~26 postings."
+      "notes": "Webai Careers - Ashby posting-api/job-board/webai (detail_json_from_listing); CC hit ~26 postings. CI run 47672601056: 26 rows exported (HF 429 tolerated where shown). Enabled."
     },
     {
       "code": "hoyoverse_careers",
@@ -32880,7 +32880,7 @@
       "timeout": 30,
       "max_env": "HOYOVERSE_CAREERS_MAX_JOBS_PER_RUN",
       "enabled": true,
-      "notes": "Hoyoverse Careers - Ashby posting-api/job-board/hoyoverse (detail_json_from_listing); CC hit ~25 postings."
+      "notes": "Hoyoverse Careers - Ashby posting-api/job-board/hoyoverse (detail_json_from_listing); CC hit ~25 postings. CI run 47670820501: 25 rows exported (HF 429 tolerated where shown). Enabled."
     },
     {
       "code": "gravie_careers",
@@ -32889,7 +32889,7 @@
       "timeout": 30,
       "max_env": "GRAVIE_CAREERS_MAX_JOBS_PER_RUN",
       "enabled": true,
-      "notes": "Gravie Careers - Ashby posting-api/job-board/gravie (detail_json_from_listing); CC hit ~25 postings."
+      "notes": "Gravie Careers - Ashby posting-api/job-board/gravie (detail_json_from_listing); CC hit ~25 postings. CI run 47670000311: 25 rows exported (HF 429 tolerated where shown). Enabled."
     },
     {
       "code": "liquid_ai_careers",
@@ -32898,7 +32898,7 @@
       "timeout": 30,
       "max_env": "LIQUID_AI_CAREERS_MAX_JOBS_PER_RUN",
       "enabled": true,
-      "notes": "Liquid Ai Careers - Ashby posting-api/job-board/liquid-ai (detail_json_from_listing); CC hit ~24 postings."
+      "notes": "Liquid Ai Careers - Ashby posting-api/job-board/liquid-ai (detail_json_from_listing); CC hit ~24 postings. CI run 47672201909: 24 rows exported (HF 429 tolerated where shown). Enabled."
     },
     {
       "code": "levelpath_careers",
@@ -32907,7 +32907,7 @@
       "timeout": 30,
       "max_env": "LEVELPATH_CAREERS_MAX_JOBS_PER_RUN",
       "enabled": true,
-      "notes": "Levelpath Careers - Ashby posting-api/job-board/levelpath (detail_json_from_listing); CC hit ~24 postings."
+      "notes": "Levelpath Careers - Ashby posting-api/job-board/levelpath (detail_json_from_listing); CC hit ~24 postings. CI run 47672130465: 24 rows exported (HF 429 tolerated where shown). Enabled."
     },
     {
       "code": "holywater_careers",
@@ -32916,7 +32916,7 @@
       "timeout": 30,
       "max_env": "HOLYWATER_CAREERS_MAX_JOBS_PER_RUN",
       "enabled": true,
-      "notes": "Holywater Careers - Ashby posting-api/job-board/holywater (detail_json_from_listing); CC hit ~24 postings."
+      "notes": "Holywater Careers - Ashby posting-api/job-board/holywater (detail_json_from_listing); CC hit ~24 postings. CI run 47670503879: 24 rows exported (HF 429 tolerated where shown). Enabled."
     },
     {
       "code": "gecko_robotics_careers",
@@ -32925,7 +32925,7 @@
       "timeout": 30,
       "max_env": "GECKO_ROBOTICS_CAREERS_MAX_JOBS_PER_RUN",
       "enabled": true,
-      "notes": "Gecko Robotics Careers - Ashby posting-api/job-board/gecko-robotics (detail_json_from_listing); CC hit ~24 postings."
+      "notes": "Gecko Robotics Careers - Ashby posting-api/job-board/gecko-robotics (detail_json_from_listing); CC hit ~24 postings. CI run 47669630577: 24 rows exported (HF 429 tolerated where shown). Enabled."
     },
     {
       "code": "kaizenlabs_careers",
@@ -32934,7 +32934,7 @@
       "timeout": 30,
       "max_env": "KAIZENLABS_CAREERS_MAX_JOBS_PER_RUN",
       "enabled": true,
-      "notes": "Kaizenlabs Careers - Ashby posting-api/job-board/kaizenlabs (detail_json_from_listing); CC hit ~23 postings."
+      "notes": "Kaizenlabs Careers - Ashby posting-api/job-board/kaizenlabs (detail_json_from_listing); CC hit ~23 postings. CI run 47671348843: 23 rows exported (HF 429 tolerated where shown). Enabled."
     },
     {
       "code": "fundamental_careers",
@@ -32943,7 +32943,7 @@
       "timeout": 30,
       "max_env": "FUNDAMENTAL_CAREERS_MAX_JOBS_PER_RUN",
       "enabled": true,
-      "notes": "Fundamental Careers - Ashby posting-api/job-board/fundamental (detail_json_from_listing); CC hit ~23 postings."
+      "notes": "Fundamental Careers - Ashby posting-api/job-board/fundamental (detail_json_from_listing); CC hit ~23 postings. CI run 47669594936: 23 rows exported (HF 429 tolerated where shown). Enabled."
     },
     {
       "code": "ironcladhq_careers",
@@ -32952,7 +32952,7 @@
       "timeout": 30,
       "max_env": "IRONCLADHQ_CAREERS_MAX_JOBS_PER_RUN",
       "enabled": true,
-      "notes": "Ironcladhq Careers - Ashby posting-api/job-board/ironcladhq (detail_json_from_listing); CC hit ~22 postings."
+      "notes": "Ironcladhq Careers - Ashby posting-api/job-board/ironcladhq (detail_json_from_listing); CC hit ~22 postings. CI run 47670944736: 22 rows exported (HF 429 tolerated where shown). Enabled."
     },
     {
       "code": "flaglerhealth_careers",
@@ -32961,7 +32961,7 @@
       "timeout": 30,
       "max_env": "FLAGLERHEALTH_CAREERS_MAX_JOBS_PER_RUN",
       "enabled": true,
-      "notes": "Flaglerhealth Careers - Ashby posting-api/job-board/flaglerhealth (detail_json_from_listing); CC hit ~22 postings."
+      "notes": "Flaglerhealth Careers - Ashby posting-api/job-board/flaglerhealth (detail_json_from_listing); CC hit ~22 postings. CI run 47669575395: 22 rows exported (HF 429 tolerated where shown). Enabled."
     },
     {
       "code": "koro_careers",
@@ -32970,7 +32970,7 @@
       "timeout": 30,
       "max_env": "KORO_CAREERS_MAX_JOBS_PER_RUN",
       "enabled": true,
-      "notes": "Koro Careers - Ashby posting-api/job-board/koro (detail_json_from_listing); CC hit ~21 postings."
+      "notes": "Koro Careers - Ashby posting-api/job-board/koro (detail_json_from_listing); CC hit ~21 postings. CI run 47671702261: 21 rows exported (HF 429 tolerated where shown). Enabled."
     },
     {
       "code": "hellobrightline_careers",
@@ -32979,7 +32979,7 @@
       "timeout": 30,
       "max_env": "HELLOBRIGHTLINE_CAREERS_MAX_JOBS_PER_RUN",
       "enabled": true,
-      "notes": "Hellobrightline Careers - Ashby posting-api/job-board/hellobrightline (detail_json_from_listing); CC hit ~21 postings."
+      "notes": "Hellobrightline Careers - Ashby posting-api/job-board/hellobrightline (detail_json_from_listing); CC hit ~21 postings. CI run 47670399260: 21 rows exported (HF 429 tolerated where shown). Enabled."
     },
     {
       "code": "kunin_careers",
@@ -32988,7 +32988,7 @@
       "timeout": 30,
       "max_env": "KUNIN_CAREERS_MAX_JOBS_PER_RUN",
       "enabled": true,
-      "notes": "Kunin Careers - Ashby posting-api/job-board/kunin (detail_json_from_listing); CC hit ~20 postings."
+      "notes": "Kunin Careers - Ashby posting-api/job-board/kunin (detail_json_from_listing); CC hit ~20 postings. CI run 47671735795: 20 rows exported (HF 429 tolerated where shown). Enabled."
     },
     {
       "code": "ledger_careers",
@@ -32997,7 +32997,7 @@
       "timeout": 30,
       "max_env": "LEDGER_CAREERS_MAX_JOBS_PER_RUN",
       "enabled": true,
-      "notes": "Ledger Careers - Ashby posting-api/job-board/ledger (detail_json_from_listing); CC hit ~19 postings."
+      "notes": "Ledger Careers - Ashby posting-api/job-board/ledger (detail_json_from_listing); CC hit ~19 postings. CI run 47671792956: 19 rows exported (HF 429 tolerated where shown). Enabled."
     },
     {
       "code": "leap_careers",
@@ -33006,7 +33006,7 @@
       "timeout": 30,
       "max_env": "LEAP_CAREERS_MAX_JOBS_PER_RUN",
       "enabled": true,
-      "notes": "Leap Careers - Ashby posting-api/job-board/leap (detail_json_from_listing); CC hit ~19 postings."
+      "notes": "Leap Careers - Ashby posting-api/job-board/leap (detail_json_from_listing); CC hit ~19 postings. CI run 47671772975: 19 rows exported (HF 429 tolerated where shown). Enabled."
     },
     {
       "code": "hived_careers",
@@ -33015,7 +33015,7 @@
       "timeout": 30,
       "max_env": "HIVED_CAREERS_MAX_JOBS_PER_RUN",
       "enabled": true,
-      "notes": "Hived Careers - Ashby posting-api/job-board/hived (detail_json_from_listing); CC hit ~19 postings."
+      "notes": "Hived Careers - Ashby posting-api/job-board/hived (detail_json_from_listing); CC hit ~19 postings. CI run 47670446354: 19 rows exported (HF 429 tolerated where shown). Enabled."
     },
     {
       "code": "greenlight_workforce_solutions_careers",
@@ -33024,7 +33024,7 @@
       "timeout": 30,
       "max_env": "GREENLIGHT_WORKFORCE_SOLUTIONS_CAREERS_MAX_JOBS_PER_RUN",
       "enabled": true,
-      "notes": "Greenlight Workforce Solutions Careers - Ashby posting-api/job-board/greenlight-workforce-solutions (detail_json_from_listing); CC hit ~19 postings."
+      "notes": "Greenlight Workforce Solutions Careers - Ashby posting-api/job-board/greenlight-workforce-solutions (detail_json_from_listing); CC hit ~19 postings. CI run 47670051195: 19 rows exported (HF 429 tolerated where shown). Enabled."
     },
     {
       "code": "first_resonance_careers",
@@ -33033,7 +33033,7 @@
       "timeout": 30,
       "max_env": "FIRST_RESONANCE_CAREERS_MAX_JOBS_PER_RUN",
       "enabled": true,
-      "notes": "First Resonance Careers - Ashby posting-api/job-board/first-resonance (detail_json_from_listing); CC hit ~19 postings."
+      "notes": "First Resonance Careers - Ashby posting-api/job-board/first-resonance (detail_json_from_listing); CC hit ~19 postings. CI run 47669556919: 19 rows exported (HF 429 tolerated where shown). Enabled."
     },
     {
       "code": "wetravel_careers",
@@ -33042,7 +33042,7 @@
       "timeout": 30,
       "max_env": "WETRAVEL_CAREERS_MAX_JOBS_PER_RUN",
       "enabled": true,
-      "notes": "Wetravel Careers - Ashby posting-api/job-board/wetravel (detail_json_from_listing); CC hit ~18 postings."
+      "notes": "Wetravel Careers - Ashby posting-api/job-board/wetravel (detail_json_from_listing); CC hit ~18 postings. CI run 47672640267: 18 rows exported (HF 429 tolerated where shown). Enabled."
     },
     {
       "code": "kyra_careers",
@@ -33051,7 +33051,7 @@
       "timeout": 30,
       "max_env": "KYRA_CAREERS_MAX_JOBS_PER_RUN",
       "enabled": true,
-      "notes": "Kyra Careers - Ashby posting-api/job-board/kyra (detail_json_from_listing); CC hit ~18 postings."
+      "notes": "Kyra Careers - Ashby posting-api/job-board/kyra (detail_json_from_listing); CC hit ~18 postings. CI run 47671753417: 18 rows exported (HF 429 tolerated where shown). Enabled."
     },
     {
       "code": "hiya_careers",
@@ -33060,7 +33060,7 @@
       "timeout": 30,
       "max_env": "HIYA_CAREERS_MAX_JOBS_PER_RUN",
       "enabled": true,
-      "notes": "Hiya Careers - Ashby posting-api/job-board/hiya (detail_json_from_listing); CC hit ~18 postings."
+      "notes": "Hiya Careers - Ashby posting-api/job-board/hiya (detail_json_from_listing); CC hit ~18 postings. CI run 47670485377: 18 rows exported (HF 429 tolerated where shown). Enabled."
     },
     {
       "code": "litellm_careers",
@@ -33069,7 +33069,7 @@
       "timeout": 30,
       "max_env": "LITELLM_CAREERS_MAX_JOBS_PER_RUN",
       "enabled": true,
-      "notes": "Litellm Careers - Ashby posting-api/job-board/litellm (detail_json_from_listing); CC hit ~17 postings."
+      "notes": "Litellm Careers - Ashby posting-api/job-board/litellm (detail_json_from_listing); CC hit ~17 postings. CI run 47672219678: 17 rows exported (HF 429 tolerated where shown). Enabled."
     },
     {
       "code": "ellipsis_health_careers",
@@ -33078,7 +33078,7 @@
       "timeout": 30,
       "max_env": "ELLIPSIS_HEALTH_CAREERS_MAX_JOBS_PER_RUN",
       "enabled": true,
-      "notes": "Ellipsis Health Careers - Ashby posting-api/job-board/ellipsis-health (detail_json_from_listing); CC hit ~17 postings."
+      "notes": "Ellipsis Health Careers - Ashby posting-api/job-board/ellipsis-health (detail_json_from_listing); CC hit ~17 postings. CI run 47668810806: 17 rows exported (HF 429 tolerated where shown). Enabled."
     },
     {
       "code": "ispeedtolead_careers",
@@ -33087,7 +33087,7 @@
       "timeout": 30,
       "max_env": "ISPEEDTOLEAD_CAREERS_MAX_JOBS_PER_RUN",
       "enabled": true,
-      "notes": "Ispeedtolead Careers - Ashby posting-api/job-board/ispeedtolead (detail_json_from_listing); CC hit ~16 postings."
+      "notes": "Ispeedtolead Careers - Ashby posting-api/job-board/ispeedtolead (detail_json_from_listing); CC hit ~16 postings. CI run 47671257030: 16 rows exported (HF 429 tolerated where shown). Enabled."
     },
     {
       "code": "inbeat_agency_careers",
@@ -33096,7 +33096,7 @@
       "timeout": 30,
       "max_env": "INBEAT_AGENCY_CAREERS_MAX_JOBS_PER_RUN",
       "enabled": true,
-      "notes": "Inbeat Agency Careers - Ashby posting-api/job-board/inbeat-agency (detail_json_from_listing); CC hit ~16 postings."
+      "notes": "Inbeat Agency Careers - Ashby posting-api/job-board/inbeat-agency (detail_json_from_listing); CC hit ~16 postings. CI run 47670864000: 16 rows exported (HF 429 tolerated where shown). Enabled."
     },
     {
       "code": "hivewatch_careers",
@@ -33105,7 +33105,7 @@
       "timeout": 30,
       "max_env": "HIVEWATCH_CAREERS_MAX_JOBS_PER_RUN",
       "enabled": true,
-      "notes": "Hivewatch Careers - Ashby posting-api/job-board/hivewatch (detail_json_from_listing); CC hit ~16 postings."
+      "notes": "Hivewatch Careers - Ashby posting-api/job-board/hivewatch (detail_json_from_listing); CC hit ~16 postings. CI run 47670466241: 16 rows exported (HF 429 tolerated where shown). Enabled."
     },
     {
       "code": "graymatter_robotics_careers",
@@ -33114,7 +33114,7 @@
       "timeout": 30,
       "max_env": "GRAYMATTER_ROBOTICS_CAREERS_MAX_JOBS_PER_RUN",
       "enabled": true,
-      "notes": "Graymatter Robotics Careers - Ashby posting-api/job-board/graymatter-robotics (detail_json_from_listing); CC hit ~16 postings."
+      "notes": "Graymatter Robotics Careers - Ashby posting-api/job-board/graymatter-robotics (detail_json_from_listing); CC hit ~16 postings. CI run 47670034617: 16 rows exported (HF 429 tolerated where shown). Enabled."
     },
     {
       "code": "jane_careers",
@@ -33123,7 +33123,7 @@
       "timeout": 30,
       "max_env": "JANE_CAREERS_MAX_JOBS_PER_RUN",
       "enabled": true,
-      "notes": "Jane Careers - Ashby posting-api/job-board/jane (detail_json_from_listing); CC hit ~15 postings."
+      "notes": "Jane Careers - Ashby posting-api/job-board/jane (detail_json_from_listing); CC hit ~15 postings. CI run 47671277253: 15 rows exported (HF 429 tolerated where shown). Enabled."
     },
     {
       "code": "generalintuition_medal_careers",
@@ -33132,7 +33132,7 @@
       "timeout": 30,
       "max_env": "GENERALINTUITION_MEDAL_CAREERS_MAX_JOBS_PER_RUN",
       "enabled": true,
-      "notes": "Generalintuition Medal Careers - Ashby posting-api/job-board/generalintuition-medal (detail_json_from_listing); CC hit ~15 postings."
+      "notes": "Generalintuition Medal Careers - Ashby posting-api/job-board/generalintuition-medal (detail_json_from_listing); CC hit ~15 postings. CI run 47669647925: 15 rows exported (HF 429 tolerated where shown). Enabled."
     },
     {
       "code": "finout_careers",
@@ -33141,7 +33141,7 @@
       "timeout": 30,
       "max_env": "FINOUT_CAREERS_MAX_JOBS_PER_RUN",
       "enabled": true,
-      "notes": "Finout Careers - Ashby posting-api/job-board/finout (detail_json_from_listing); CC hit ~15 postings."
+      "notes": "Finout Careers - Ashby posting-api/job-board/finout (detail_json_from_listing); CC hit ~15 postings. CI run 47668872400: 15 rows exported (HF 429 tolerated where shown). Enabled."
     },
     {
       "code": "wealthbox_careers",
@@ -33150,7 +33150,7 @@
       "timeout": 30,
       "max_env": "WEALTHBOX_CAREERS_MAX_JOBS_PER_RUN",
       "enabled": true,
-      "notes": "Wealthbox Careers - Ashby posting-api/job-board/wealthbox (detail_json_from_listing); CC hit ~14 postings."
+      "notes": "Wealthbox Careers - Ashby posting-api/job-board/wealthbox (detail_json_from_listing); CC hit ~14 postings. CI run 47672237350: 14 rows exported (HF 429 tolerated where shown). Enabled."
     },
     {
       "code": "january_careers",
@@ -33159,7 +33159,7 @@
       "timeout": 30,
       "max_env": "JANUARY_CAREERS_MAX_JOBS_PER_RUN",
       "enabled": true,
-      "notes": "January Careers - Ashby posting-api/job-board/january (detail_json_from_listing); CC hit ~14 postings."
+      "notes": "January Careers - Ashby posting-api/job-board/january (detail_json_from_listing); CC hit ~14 postings. CI run 47671295531: 14 rows exported (HF 429 tolerated where shown). Enabled."
     },
     {
       "code": "intellistack_careers",
@@ -33168,7 +33168,7 @@
       "timeout": 30,
       "max_env": "INTELLISTACK_CAREERS_MAX_JOBS_PER_RUN",
       "enabled": true,
-      "notes": "Intellistack Careers - Ashby posting-api/job-board/intellistack (detail_json_from_listing); CC hit ~14 postings."
+      "notes": "Intellistack Careers - Ashby posting-api/job-board/intellistack (detail_json_from_listing); CC hit ~14 postings. CI run 47670906177: 14 rows exported (HF 429 tolerated where shown). Enabled."
     },
     {
       "code": "grvt_careers",
@@ -33177,7 +33177,7 @@
       "timeout": 30,
       "max_env": "GRVT_CAREERS_MAX_JOBS_PER_RUN",
       "enabled": true,
-      "notes": "Grvt Careers - Ashby posting-api/job-board/grvt (detail_json_from_listing); CC hit ~14 postings."
+      "notes": "Grvt Careers - Ashby posting-api/job-board/grvt (detail_json_from_listing); CC hit ~14 postings. CI run 47670068340: 14 rows exported (HF 429 tolerated where shown). Enabled."
     },
     {
       "code": "3e_careers",
@@ -33186,7 +33186,7 @@
       "timeout": 30,
       "max_env": "SRC_3E_CAREERS_MAX_JOBS_PER_RUN",
       "enabled": true,
-      "notes": "3e Careers - Ashby posting-api/job-board/3e (detail_json_from_listing); CC hit ~14 postings."
+      "notes": "3e Careers - Ashby posting-api/job-board/3e (detail_json_from_listing); CC hit ~14 postings. CI run 47668741430: 14 rows exported (HF 429 tolerated where shown). Enabled."
     },
     {
       "code": "lightfield_careers",
@@ -33195,7 +33195,7 @@
       "timeout": 30,
       "max_env": "LIGHTFIELD_CAREERS_MAX_JOBS_PER_RUN",
       "enabled": true,
-      "notes": "Lightfield Careers - Ashby posting-api/job-board/lightfield (detail_json_from_listing); CC hit ~13 postings."
+      "notes": "Lightfield Careers - Ashby posting-api/job-board/lightfield (detail_json_from_listing); CC hit ~13 postings. CI run 47672149061: 13 rows exported (HF 429 tolerated where shown). Enabled."
     },
     {
       "code": "keyrock_careers",
@@ -33204,7 +33204,7 @@
       "timeout": 30,
       "max_env": "KEYROCK_CAREERS_MAX_JOBS_PER_RUN",
       "enabled": true,
-      "notes": "Keyrock Careers - Ashby posting-api/job-board/keyrock (detail_json_from_listing); CC hit ~13 postings."
+      "notes": "Keyrock Careers - Ashby posting-api/job-board/keyrock (detail_json_from_listing); CC hit ~13 postings. CI run 47671389080: 13 rows exported (HF 429 tolerated where shown). Enabled."
     },
     {
       "code": "heliux_careers",
@@ -33213,7 +33213,7 @@
       "timeout": 30,
       "max_env": "HELIUX_CAREERS_MAX_JOBS_PER_RUN",
       "enabled": true,
-      "notes": "Heliux Careers - Ashby posting-api/job-board/heliux (detail_json_from_listing); CC hit ~13 postings."
+      "notes": "Heliux Careers - Ashby posting-api/job-board/heliux (detail_json_from_listing); CC hit ~13 postings. CI run 47670376853: 13 rows exported (HF 429 tolerated where shown). Enabled."
     },
     {
       "code": "echeloncareers_careers",
@@ -33222,7 +33222,7 @@
       "timeout": 30,
       "max_env": "ECHELONCAREERS_CAREERS_MAX_JOBS_PER_RUN",
       "enabled": true,
-      "notes": "Echeloncareers Careers - Ashby posting-api/job-board/echeloncareers (detail_json_from_listing); CC hit ~13 postings."
+      "notes": "Echeloncareers Careers - Ashby posting-api/job-board/echeloncareers (detail_json_from_listing); CC hit ~13 postings. CI run 47668793685: 13 rows exported (HF 429 tolerated where shown). Enabled."
     },
     {
       "code": "ease_health_careers",
@@ -33231,7 +33231,7 @@
       "timeout": 30,
       "max_env": "EASE_HEALTH_CAREERS_MAX_JOBS_PER_RUN",
       "enabled": true,
-      "notes": "Ease Health Careers - Ashby posting-api/job-board/ease-health (detail_json_from_listing); CC hit ~13 postings."
+      "notes": "Ease Health Careers - Ashby posting-api/job-board/ease-health (detail_json_from_listing); CC hit ~13 postings. CI run 47668776951: 13 rows exported (HF 429 tolerated where shown). Enabled."
     },
     {
       "code": "dimensional_careers",
@@ -33240,7 +33240,7 @@
       "timeout": 30,
       "max_env": "DIMENSIONAL_CAREERS_MAX_JOBS_PER_RUN",
       "enabled": true,
-      "notes": "Dimensional Careers - Ashby posting-api/job-board/dimensional (detail_json_from_listing); CC hit ~13 postings."
+      "notes": "Dimensional Careers - Ashby posting-api/job-board/dimensional (detail_json_from_listing); CC hit ~13 postings. CI run 47668759756: 13 rows exported (HF 429 tolerated where shown). Enabled."
     },
     {
       "code": "withclutch_careers",
@@ -33249,7 +33249,7 @@
       "timeout": 30,
       "max_env": "WITHCLUTCH_CAREERS_MAX_JOBS_PER_RUN",
       "enabled": true,
-      "notes": "Withclutch Careers - Ashby posting-api/job-board/withclutch (detail_json_from_listing); CC hit ~12 postings."
+      "notes": "Withclutch Careers - Ashby posting-api/job-board/withclutch (detail_json_from_listing); CC hit ~12 postings. CI run 47672678144: 12 rows exported (HF 429 tolerated where shown). Enabled."
     },
     {
       "code": "whitecircle_careers",
@@ -33258,7 +33258,7 @@
       "timeout": 30,
       "max_env": "WHITECIRCLE_CAREERS_MAX_JOBS_PER_RUN",
       "enabled": true,
-      "notes": "Whitecircle Careers - Ashby posting-api/job-board/whitecircle (detail_json_from_listing); CC hit ~12 postings."
+      "notes": "Whitecircle Careers - Ashby posting-api/job-board/whitecircle (detail_json_from_listing); CC hit ~12 postings. CI run 47672659460: 12 rows exported (HF 429 tolerated where shown). Enabled."
     },
     {
       "code": "westmag_careers",
@@ -33267,7 +33267,7 @@
       "timeout": 30,
       "max_env": "WESTMAG_CAREERS_MAX_JOBS_PER_RUN",
       "enabled": true,
-      "notes": "Westmag Careers - Ashby posting-api/job-board/westmag (detail_json_from_listing); CC hit ~12 postings."
+      "notes": "Westmag Careers - Ashby posting-api/job-board/westmag (detail_json_from_listing); CC hit ~12 postings. CI run 47672620112: 12 rows exported (HF 429 tolerated where shown). Enabled."
     },
     {
       "code": "limetax_careers",
@@ -33276,7 +33276,7 @@
       "timeout": 30,
       "max_env": "LIMETAX_CAREERS_MAX_JOBS_PER_RUN",
       "enabled": true,
-      "notes": "Limetax Careers - Ashby posting-api/job-board/limetax (detail_json_from_listing); CC hit ~12 postings."
+      "notes": "Limetax Careers - Ashby posting-api/job-board/limetax (detail_json_from_listing); CC hit ~12 postings. CI run 47672166654: 12 rows exported (HF 429 tolerated where shown). Enabled."
     },
     {
       "code": "kovari_careers",
@@ -33285,7 +33285,7 @@
       "timeout": 30,
       "max_env": "KOVARI_CAREERS_MAX_JOBS_PER_RUN",
       "enabled": true,
-      "notes": "Kovari Careers - Ashby posting-api/job-board/kovari (detail_json_from_listing); CC hit ~12 postings."
+      "notes": "Kovari Careers - Ashby posting-api/job-board/kovari (detail_json_from_listing); CC hit ~12 postings. CI run 47671719125: 12 rows exported (HF 429 tolerated where shown). Enabled."
     },
     {
       "code": "irregular_careers",
@@ -33294,7 +33294,7 @@
       "timeout": 30,
       "max_env": "IRREGULAR_CAREERS_MAX_JOBS_PER_RUN",
       "enabled": true,
-      "notes": "Irregular Careers - Ashby posting-api/job-board/irregular (detail_json_from_listing); CC hit ~12 postings."
+      "notes": "Irregular Careers - Ashby posting-api/job-board/irregular (detail_json_from_listing); CC hit ~12 postings. CI run 47670963088: 12 rows exported (HF 429 tolerated where shown). Enabled."
     },
     {
       "code": "insitro_careers",
@@ -33303,7 +33303,7 @@
       "timeout": 30,
       "max_env": "INSITRO_CAREERS_MAX_JOBS_PER_RUN",
       "enabled": true,
-      "notes": "Insitro Careers - Ashby posting-api/job-board/insitro (detail_json_from_listing); CC hit ~12 postings."
+      "notes": "Insitro Careers - Ashby posting-api/job-board/insitro (detail_json_from_listing); CC hit ~12 postings. CI run 47670886116: 12 rows exported (HF 429 tolerated where shown). Enabled."
     },
     {
       "code": "hyphenate_careers",
@@ -33312,7 +33312,7 @@
       "timeout": 30,
       "max_env": "HYPHENATE_CAREERS_MAX_JOBS_PER_RUN",
       "enabled": true,
-      "notes": "Hyphenate Careers - Ashby posting-api/job-board/hyphenate (detail_json_from_listing); CC hit ~12 postings."
+      "notes": "Hyphenate Careers - Ashby posting-api/job-board/hyphenate (detail_json_from_listing); CC hit ~12 postings. CI run 47670842922: 12 rows exported (HF 429 tolerated where shown). Enabled."
     },
     {
       "code": "gravity_careers",
@@ -33321,7 +33321,7 @@
       "timeout": 30,
       "max_env": "GRAVITY_CAREERS_MAX_JOBS_PER_RUN",
       "enabled": true,
-      "notes": "Gravity Careers - Ashby posting-api/job-board/gravity (detail_json_from_listing); CC hit ~12 postings."
+      "notes": "Gravity Careers - Ashby posting-api/job-board/gravity (detail_json_from_listing); CC hit ~12 postings. CI run 47670018353: 12 rows exported (HF 429 tolerated where shown). Enabled."
     },
     {
       "code": "goodstack_careers",
@@ -33330,7 +33330,7 @@
       "timeout": 30,
       "max_env": "GOODSTACK_CAREERS_MAX_JOBS_PER_RUN",
       "enabled": true,
-      "notes": "Goodstack Careers - Ashby posting-api/job-board/goodstack (detail_json_from_listing); CC hit ~12 postings."
+      "notes": "Goodstack Careers - Ashby posting-api/job-board/goodstack (detail_json_from_listing); CC hit ~12 postings. CI run 47669965802: 12 rows exported (HF 429 tolerated where shown). Enabled."
     },
     {
       "code": "liqid_lig_careers",
@@ -33339,7 +33339,7 @@
       "timeout": 30,
       "max_env": "LIQID_LIG_CAREERS_MAX_JOBS_PER_RUN",
       "enabled": true,
-      "notes": "Liqid Lig Careers - Ashby posting-api/job-board/liqid-lig (detail_json_from_listing); CC hit ~11 postings."
+      "notes": "Liqid Lig Careers - Ashby posting-api/job-board/liqid-lig (detail_json_from_listing); CC hit ~11 postings. CI run 47672184700: 11 rows exported (HF 429 tolerated where shown). Enabled."
     },
     {
       "code": "lemrock_careers",
@@ -33348,7 +33348,7 @@
       "timeout": 30,
       "max_env": "LEMROCK_CAREERS_MAX_JOBS_PER_RUN",
       "enabled": true,
-      "notes": "Lemrock Careers - Ashby posting-api/job-board/lemrock (detail_json_from_listing); CC hit ~11 postings."
+      "notes": "Lemrock Careers - Ashby posting-api/job-board/lemrock (detail_json_from_listing); CC hit ~11 postings. CI run 47672111833: 11 rows exported (HF 429 tolerated where shown). Enabled."
     },
     {
       "code": "k_id_careers",
@@ -33357,7 +33357,7 @@
       "timeout": 30,
       "max_env": "K_ID_CAREERS_MAX_JOBS_PER_RUN",
       "enabled": true,
-      "notes": "K Id Careers - Ashby posting-api/job-board/k-id (detail_json_from_listing); CC hit ~11 postings."
+      "notes": "K Id Careers - Ashby posting-api/job-board/k-id (detail_json_from_listing); CC hit ~11 postings. CI run 47671330519: 11 rows exported (HF 429 tolerated where shown). Enabled."
     },
     {
       "code": "honeydew_careers",
@@ -33366,7 +33366,7 @@
       "timeout": 30,
       "max_env": "HONEYDEW_CAREERS_MAX_JOBS_PER_RUN",
       "enabled": true,
-      "notes": "Honeydew Careers - Ashby posting-api/job-board/honeydew (detail_json_from_listing); CC hit ~11 postings."
+      "notes": "Honeydew Careers - Ashby posting-api/job-board/honeydew (detail_json_from_listing); CC hit ~11 postings. CI run 47670521585: 11 rows exported (HF 429 tolerated where shown). Enabled."
     },
     {
       "code": "generalrobotics_careers",
@@ -33375,7 +33375,7 @@
       "timeout": 30,
       "max_env": "GENERALROBOTICS_CAREERS_MAX_JOBS_PER_RUN",
       "enabled": true,
-      "notes": "Generalrobotics Careers - Ashby posting-api/job-board/generalrobotics (detail_json_from_listing); CC hit ~11 postings."
+      "notes": "Generalrobotics Careers - Ashby posting-api/job-board/generalrobotics (detail_json_from_listing); CC hit ~11 postings. CI run 47669666932: 11 rows exported (HF 429 tolerated where shown). Enabled."
     },
     {
       "code": "ziina_careers",
@@ -33384,7 +33384,7 @@
       "timeout": 30,
       "max_env": "ZIINA_CAREERS_MAX_JOBS_PER_RUN",
       "enabled": true,
-      "notes": "Ziina Careers - Ashby posting-api/job-board/ziina (detail_json_from_listing); CC hit ~10 postings."
+      "notes": "Ziina Careers - Ashby posting-api/job-board/ziina (detail_json_from_listing); CC hit ~10 postings. CI run 47672716081: 10 rows exported (HF 429 tolerated where shown). Enabled."
     },
     {
       "code": "wynd_labs_careers",
@@ -33393,7 +33393,7 @@
       "timeout": 30,
       "max_env": "WYND_LABS_CAREERS_MAX_JOBS_PER_RUN",
       "enabled": true,
-      "notes": "Wynd Labs Careers - Ashby posting-api/job-board/wynd-labs (detail_json_from_listing); CC hit ~10 postings."
+      "notes": "Wynd Labs Careers - Ashby posting-api/job-board/wynd-labs (detail_json_from_listing); CC hit ~10 postings. CI run 47672697019: 10 rows exported (HF 429 tolerated where shown). Enabled."
     },
     {
       "code": "koahlabs_careers",
@@ -33402,7 +33402,7 @@
       "timeout": 30,
       "max_env": "KOAHLABS_CAREERS_MAX_JOBS_PER_RUN",
       "enabled": true,
-      "notes": "Koahlabs Careers - Ashby posting-api/job-board/koahlabs (detail_json_from_listing); CC hit ~10 postings."
+      "notes": "Koahlabs Careers - Ashby posting-api/job-board/koahlabs (detail_json_from_listing); CC hit ~10 postings. CI run 47671684261: 10 rows exported (HF 429 tolerated where shown). Enabled."
     },
     {
       "code": "kamiwaza_careers",
@@ -33411,7 +33411,7 @@
       "timeout": 30,
       "max_env": "KAMIWAZA_CAREERS_MAX_JOBS_PER_RUN",
       "enabled": true,
-      "notes": "Kamiwaza Careers - Ashby posting-api/job-board/kamiwaza (detail_json_from_listing); CC hit ~10 postings."
+      "notes": "Kamiwaza Careers - Ashby posting-api/job-board/kamiwaza (detail_json_from_listing); CC hit ~10 postings. CI run 47671368939: 10 rows exported (HF 429 tolerated where shown). Enabled."
     },
     {
       "code": "jump_app_careers",
@@ -33420,7 +33420,7 @@
       "timeout": 30,
       "max_env": "JUMP_APP_CAREERS_MAX_JOBS_PER_RUN",
       "enabled": true,
-      "notes": "Jump App Careers - Ashby posting-api/job-board/jump-app (detail_json_from_listing); CC hit ~10 postings."
+      "notes": "Jump App Careers - Ashby posting-api/job-board/jump-app (detail_json_from_listing); CC hit ~10 postings. CI run 47671312368: 10 rows exported (HF 429 tolerated where shown). Enabled."
     },
     {
       "code": "irestore_careers",
@@ -33429,7 +33429,7 @@
       "timeout": 30,
       "max_env": "IRESTORE_CAREERS_MAX_JOBS_PER_RUN",
       "enabled": true,
-      "notes": "Irestore Careers - Ashby posting-api/job-board/irestore (detail_json_from_listing); CC hit ~10 postings."
+      "notes": "Irestore Careers - Ashby posting-api/job-board/irestore (detail_json_from_listing); CC hit ~10 postings. CI run 47670924202: 10 rows exported (HF 429 tolerated where shown). Enabled."
     },
     {
       "code": "hive_autonomy_careers",
@@ -33438,7 +33438,7 @@
       "timeout": 30,
       "max_env": "HIVE_AUTONOMY_CAREERS_MAX_JOBS_PER_RUN",
       "enabled": true,
-      "notes": "Hive Autonomy Careers - Ashby posting-api/job-board/hive-autonomy (detail_json_from_listing); CC hit ~10 postings."
+      "notes": "Hive Autonomy Careers - Ashby posting-api/job-board/hive-autonomy (detail_json_from_listing); CC hit ~10 postings. CI run 47670423257: 10 rows exported (HF 429 tolerated where shown). Enabled."
     },
     {
       "code": "gradientrobotics_careers",
@@ -33447,7 +33447,7 @@
       "timeout": 30,
       "max_env": "GRADIENTROBOTICS_CAREERS_MAX_JOBS_PER_RUN",
       "enabled": true,
-      "notes": "Gradientrobotics Careers - Ashby posting-api/job-board/gradientrobotics (detail_json_from_listing); CC hit ~10 postings."
+      "notes": "Gradientrobotics Careers - Ashby posting-api/job-board/gradientrobotics (detail_json_from_listing); CC hit ~10 postings. CI run 47669983143: 10 rows exported (HF 429 tolerated where shown). Enabled."
     },
     {
       "code": "glinttglobal_careers",
@@ -33456,7 +33456,7 @@
       "timeout": 30,
       "max_env": "GLINTTGLOBAL_CAREERS_MAX_JOBS_PER_RUN",
       "enabled": true,
-      "notes": "Glinttglobal Careers - Ashby posting-api/job-board/glinttglobal (detail_json_from_listing); CC hit ~10 postings."
+      "notes": "Glinttglobal Careers - Ashby posting-api/job-board/glinttglobal (detail_json_from_listing); CC hit ~10 postings. CI run 47669684754: 10 rows exported (HF 429 tolerated where shown). Enabled."
     }
   ]
 }
