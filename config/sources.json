@@ -25095,7 +25095,7 @@
       "timeout": 45,
       "max_env": "MSXINTERNATIONAL_CAREERS_MAX_JOBS_PER_RUN",
       "enabled": true,
-      "notes": "MSX International Careers - SmartRecruiters v1 postings API (company=MSXInternational); listing content + detail postingUrl. CC hit ~464."
+      "notes": "MSX International Careers - SmartRecruiters v1 postings API (company=MSXInternational); listing content + detail postingUrl. CC hit ~464. CI run 47600586086: 60 rows exported (HF 429 tolerated where shown). Enabled."
     },
     {
       "code": "nbcuniversal3_careers",
@@ -25104,7 +25104,7 @@
       "timeout": 45,
       "max_env": "NBCUNIVERSAL3_CAREERS_MAX_JOBS_PER_RUN",
       "enabled": true,
-      "notes": "NBCUniversal Careers - SmartRecruiters v1 postings API (company=NBCUniversal3); listing content + detail postingUrl. CC hit ~464."
+      "notes": "NBCUniversal Careers - SmartRecruiters v1 postings API (company=NBCUniversal3); listing content + detail postingUrl. CC hit ~464. CI run 47600599297: 60 rows exported (HF 429 tolerated where shown). Enabled."
     },
     {
       "code": "christianbrothersautomotive_careers",
@@ -25113,7 +25113,7 @@
       "timeout": 45,
       "max_env": "CHRISTIANBROTHERSAUTOMOTIVE_CAREERS_MAX_JOBS_PER_RUN",
       "enabled": true,
-      "notes": "Christian Brothers Automotive Careers - SmartRecruiters v1 postings API (company=ChristianBrothersAutomotive); listing content + detail postingUrl. CC hit ~461."
+      "notes": "Christian Brothers Automotive Careers - SmartRecruiters v1 postings API (company=ChristianBrothersAutomotive); listing content + detail postingUrl. CC hit ~461. CI run 47599031320: 60 rows exported (HF 429 tolerated where shown). Enabled."
     },
     {
       "code": "syngentagroup_careers",
@@ -25122,7 +25122,7 @@
       "timeout": 45,
       "max_env": "SYNGENTAGROUP_CAREERS_MAX_JOBS_PER_RUN",
       "enabled": true,
-      "notes": "Syngenta Group Careers - SmartRecruiters v1 postings API (company=SyngentaGroup); listing content + detail postingUrl. CC hit ~458."
+      "notes": "Syngenta Group Careers - SmartRecruiters v1 postings API (company=SyngentaGroup); listing content + detail postingUrl. CC hit ~458. CI run 47600941245: 60 rows exported (HF 429 tolerated where shown). Enabled."
     },
     {
       "code": "talan_careers",
@@ -25131,7 +25131,7 @@
       "timeout": 45,
       "max_env": "TALAN_CAREERS_MAX_JOBS_PER_RUN",
       "enabled": true,
-      "notes": "Talan Careers - SmartRecruiters v1 postings API (company=Talan); listing content + detail postingUrl. CC hit ~458."
+      "notes": "Talan Careers - SmartRecruiters v1 postings API (company=Talan); listing content + detail postingUrl. CC hit ~458. CI run 47600954945: 60 rows exported (HF 429 tolerated where shown). Enabled."
     },
     {
       "code": "sutherland_careers",
@@ -25140,7 +25140,7 @@
       "timeout": 45,
       "max_env": "SUTHERLAND_CAREERS_MAX_JOBS_PER_RUN",
       "enabled": true,
-      "notes": "Sutherland Careers - SmartRecruiters v1 postings API (company=Sutherland); listing content + detail postingUrl. CC hit ~437."
+      "notes": "Sutherland Careers - SmartRecruiters v1 postings API (company=Sutherland); listing content + detail postingUrl. CC hit ~437. CI run 47600926953: 60 rows exported (HF 429 tolerated where shown). Enabled."
     },
     {
       "code": "grab_careers",
@@ -25149,7 +25149,7 @@
       "timeout": 45,
       "max_env": "GRAB_CAREERS_MAX_JOBS_PER_RUN",
       "enabled": true,
-      "notes": "Grab Careers - SmartRecruiters v1 postings API (company=Grab); listing content + detail postingUrl. CC hit ~431."
+      "notes": "Grab Careers - SmartRecruiters v1 postings API (company=Grab); listing content + detail postingUrl. CC hit ~431. CI run 47599795197: 60 rows exported (HF 429 tolerated where shown). Enabled."
     },
     {
       "code": "nielseniq_careers",
@@ -25158,7 +25158,7 @@
       "timeout": 45,
       "max_env": "NIELSENIQ_CAREERS_MAX_JOBS_PER_RUN",
       "enabled": true,
-      "notes": "NielsenIQ Careers - SmartRecruiters v1 postings API (company=NielsenIQ); listing content + detail postingUrl. CC hit ~426."
+      "notes": "NielsenIQ Careers - SmartRecruiters v1 postings API (company=NielsenIQ); listing content + detail postingUrl. CC hit ~426. CI run 47600612083: 60 rows exported (HF 429 tolerated where shown). Enabled."
     },
     {
       "code": "miratech1_careers",
@@ -25167,7 +25167,7 @@
       "timeout": 45,
       "max_env": "MIRATECH1_CAREERS_MAX_JOBS_PER_RUN",
       "enabled": true,
-      "notes": "Miratech Careers - SmartRecruiters v1 postings API (company=Miratech1); listing content + detail postingUrl. CC hit ~425."
+      "notes": "Miratech Careers - SmartRecruiters v1 postings API (company=Miratech1); listing content + detail postingUrl. CC hit ~425. CI run 47601683782: 60 rows exported (HF 429 tolerated where shown). Enabled."
     },
     {
       "code": "averydennison_careers",
@@ -25176,7 +25176,7 @@
       "timeout": 45,
       "max_env": "AVERYDENNISON_CAREERS_MAX_JOBS_PER_RUN",
       "enabled": true,
-      "notes": "Avery Dennison Careers - SmartRecruiters v1 postings API (company=AveryDennison); listing content + detail postingUrl. CC hit ~423."
+      "notes": "Avery Dennison Careers - SmartRecruiters v1 postings API (company=AveryDennison); listing content + detail postingUrl. CC hit ~423. CI run 47598599625: 60 rows exported (HF 429 tolerated where shown). Enabled."
     },
     {
       "code": "experian_careers",
@@ -25185,7 +25185,7 @@
       "timeout": 45,
       "max_env": "EXPERIAN_CAREERS_MAX_JOBS_PER_RUN",
       "enabled": true,
-      "notes": "Experian Careers - SmartRecruiters v1 postings API (company=Experian); listing content + detail postingUrl. CC hit ~417."
+      "notes": "Experian Careers - SmartRecruiters v1 postings API (company=Experian); listing content + detail postingUrl. CC hit ~417. CI run 47599780150: 60 rows exported (HF 429 tolerated where shown). Enabled."
     },
     {
       "code": "dentego_careers",
@@ -25194,7 +25194,7 @@
       "timeout": 45,
       "max_env": "DENTEGO_CAREERS_MAX_JOBS_PER_RUN",
       "enabled": true,
-      "notes": "DENTEGO Careers - SmartRecruiters v1 postings API (company=DENTEGO); listing content + detail postingUrl. CC hit ~401."
+      "notes": "DENTEGO Careers - SmartRecruiters v1 postings API (company=DENTEGO); listing content + detail postingUrl. CC hit ~401. CI run 47599359959: 60 rows exported (HF 429 tolerated where shown). Enabled."
     },
     {
       "code": "wise_careers",
@@ -25203,7 +25203,7 @@
       "timeout": 45,
       "max_env": "WISE_CAREERS_MAX_JOBS_PER_RUN",
       "enabled": true,
-      "notes": "Wise Careers - SmartRecruiters v1 postings API (company=Wise); listing content + detail postingUrl. CC hit ~399."
+      "notes": "Wise Careers - SmartRecruiters v1 postings API (company=Wise); listing content + detail postingUrl. CC hit ~399. CI run 47601363559: 60 rows exported (HF 429 tolerated where shown). Enabled."
     },
     {
       "code": "brakesplus_careers",
@@ -25212,7 +25212,7 @@
       "timeout": 45,
       "max_env": "BRAKESPLUS_CAREERS_MAX_JOBS_PER_RUN",
       "enabled": true,
-      "notes": "Brakes Plus Careers - SmartRecruiters v1 postings API (company=BrakesPlus); listing content + detail postingUrl. CC hit ~397."
+      "notes": "Brakes Plus Careers - SmartRecruiters v1 postings API (company=BrakesPlus); listing content + detail postingUrl. CC hit ~397. CI run 47598982323: 60 rows exported (HF 429 tolerated where shown). Enabled."
     },
     {
       "code": "everience_careers",
@@ -25221,7 +25221,7 @@
       "timeout": 45,
       "max_env": "EVERIENCE_CAREERS_MAX_JOBS_PER_RUN",
       "enabled": true,
-      "notes": "EVERIENCE Careers - SmartRecruiters v1 postings API (company=EVERIENCE); listing content + detail postingUrl. CC hit ~397."
+      "notes": "EVERIENCE Careers - SmartRecruiters v1 postings API (company=EVERIENCE); listing content + detail postingUrl. CC hit ~397. CI run 47599750986: 60 rows exported (HF 429 tolerated where shown). Enabled."
     },
     {
       "code": "besix_careers",
@@ -25230,7 +25230,7 @@
       "timeout": 45,
       "max_env": "BESIX_CAREERS_MAX_JOBS_PER_RUN",
       "enabled": true,
-      "notes": "BESIX Careers - SmartRecruiters v1 postings API (company=BESIX); listing content + detail postingUrl. CC hit ~379."
+      "notes": "BESIX Careers - SmartRecruiters v1 postings API (company=BESIX); listing content + detail postingUrl. CC hit ~379. CI run 47598653332: 60 rows exported (HF 429 tolerated where shown). Enabled."
     },
     {
       "code": "wnsglobalservices144_careers",
@@ -25239,7 +25239,7 @@
       "timeout": 45,
       "max_env": "WNSGLOBALSERVICES144_CAREERS_MAX_JOBS_PER_RUN",
       "enabled": true,
-      "notes": "WNS Global Services Careers - SmartRecruiters v1 postings API (company=WNSGlobalServices144); listing content + detail postingUrl. CC hit ~379."
+      "notes": "WNS Global Services Careers - SmartRecruiters v1 postings API (company=WNSGlobalServices144); listing content + detail postingUrl. CC hit ~379. CI run 47601378699: 60 rows exported (HF 429 tolerated where shown). Enabled."
     },
     {
       "code": "artemedse_careers",
@@ -25248,7 +25248,7 @@
       "timeout": 45,
       "max_env": "ARTEMEDSE_CAREERS_MAX_JOBS_PER_RUN",
       "enabled": true,
-      "notes": "Artemed SE Careers - SmartRecruiters v1 postings API (company=ArtemedSE); listing content + detail postingUrl. CC hit ~377."
+      "notes": "Artemed SE Careers - SmartRecruiters v1 postings API (company=ArtemedSE); listing content + detail postingUrl. CC hit ~377. CI run 47598580105: 60 rows exported (HF 429 tolerated where shown). Enabled."
     },
     {
       "code": "harvarduniversity_careers",
@@ -25257,7 +25257,7 @@
       "timeout": 45,
       "max_env": "HARVARDUNIVERSITY_CAREERS_MAX_JOBS_PER_RUN",
       "enabled": true,
-      "notes": "Harvard University Careers - SmartRecruiters v1 postings API (company=HarvardUniversity); listing content + detail postingUrl. CC hit ~377."
+      "notes": "Harvard University Careers - SmartRecruiters v1 postings API (company=HarvardUniversity); listing content + detail postingUrl. CC hit ~377. CI run 47599828827: 60 rows exported (HF 429 tolerated where shown). Enabled."
     },
     {
       "code": "kronospan_careers",
@@ -25266,7 +25266,7 @@
       "timeout": 45,
       "max_env": "KRONOSPAN_CAREERS_MAX_JOBS_PER_RUN",
       "enabled": true,
-      "notes": "Kronospan Careers - SmartRecruiters v1 postings API (company=Kronospan); listing content + detail postingUrl. CC hit ~371."
+      "notes": "Kronospan Careers - SmartRecruiters v1 postings API (company=Kronospan); listing content + detail postingUrl. CC hit ~371. CI run 47600189000: 60 rows exported (HF 429 tolerated where shown). Enabled."
     },
     {
       "code": "barmeniagothaerag_careers",
@@ -25275,7 +25275,7 @@
       "timeout": 45,
       "max_env": "BARMENIAGOTHAERAG_CAREERS_MAX_JOBS_PER_RUN",
       "enabled": true,
-      "notes": "BarmeniaGothaer AG Careers - SmartRecruiters v1 postings API (company=BarmeniaGothaerAG); listing content + detail postingUrl. CC hit ~365."
+      "notes": "BarmeniaGothaer AG Careers - SmartRecruiters v1 postings API (company=BarmeniaGothaerAG); listing content + detail postingUrl. CC hit ~365. CI run 47598619781: 60 rows exported (HF 429 tolerated where shown). Enabled."
     },
     {
       "code": "dungarvin_careers",
@@ -25284,7 +25284,7 @@
       "timeout": 45,
       "max_env": "DUNGARVIN_CAREERS_MAX_JOBS_PER_RUN",
       "enabled": true,
-      "notes": "Dungarvin Careers - SmartRecruiters v1 postings API (company=Dungarvin); listing content + detail postingUrl. CC hit ~357."
+      "notes": "Dungarvin Careers - SmartRecruiters v1 postings API (company=Dungarvin); listing content + detail postingUrl. CC hit ~357. CI run 47599390626: 60 rows exported (HF 429 tolerated where shown). Enabled."
     },
     {
       "code": "westerndigital_careers",
@@ -25293,7 +25293,7 @@
       "timeout": 45,
       "max_env": "WESTERNDIGITAL_CAREERS_MAX_JOBS_PER_RUN",
       "enabled": true,
-      "notes": "Western Digital Careers - SmartRecruiters v1 postings API (company=WesternDigital); listing content + detail postingUrl. CC hit ~357."
+      "notes": "Western Digital Careers - SmartRecruiters v1 postings API (company=WesternDigital); listing content + detail postingUrl. CC hit ~357. CI run 47601346566: 60 rows exported (HF 429 tolerated where shown). Enabled."
     },
     {
       "code": "covista_careers",
@@ -25302,7 +25302,7 @@
       "timeout": 45,
       "max_env": "COVISTA_CAREERS_MAX_JOBS_PER_RUN",
       "enabled": true,
-      "notes": "Covista Careers - SmartRecruiters v1 postings API (company=Covista); listing content + detail postingUrl. CC hit ~352."
+      "notes": "Covista Careers - SmartRecruiters v1 postings API (company=Covista); listing content + detail postingUrl. CC hit ~352. CI run 47599315693: 60 rows exported (HF 429 tolerated where shown). Enabled."
     },
     {
       "code": "louisdreyfuscompany_careers",
@@ -25311,7 +25311,7 @@
       "timeout": 45,
       "max_env": "LOUISDREYFUSCOMPANY_CAREERS_MAX_JOBS_PER_RUN",
       "enabled": true,
-      "notes": "Louis Dreyfus Company Careers - SmartRecruiters v1 postings API (company=LouisDreyfusCompany); listing content + detail postingUrl. CC hit ~351."
+      "notes": "Louis Dreyfus Company Careers - SmartRecruiters v1 postings API (company=LouisDreyfusCompany); listing content + detail postingUrl. CC hit ~351. CI run 47600219609: 60 rows exported (HF 429 tolerated where shown). Enabled."
     },
     {
       "code": "sosi1_careers",
@@ -25320,7 +25320,7 @@
       "timeout": 45,
       "max_env": "SOSI1_CAREERS_MAX_JOBS_PER_RUN",
       "enabled": true,
-      "notes": "SOSi Careers - SmartRecruiters v1 postings API (company=SOSi1); listing content + detail postingUrl. CC hit ~351."
+      "notes": "SOSi Careers - SmartRecruiters v1 postings API (company=SOSi1); listing content + detail postingUrl. CC hit ~351. CI run 47600642906: 60 rows exported (HF 429 tolerated where shown). Enabled."
     },
     {
       "code": "groupementmousquetaires3_careers",
@@ -25329,7 +25329,7 @@
       "timeout": 45,
       "max_env": "GROUPEMENTMOUSQUETAIRES3_CAREERS_MAX_JOBS_PER_RUN",
       "enabled": true,
-      "notes": "Groupement Mousquetaires Careers - SmartRecruiters v1 postings API (company=GroupementMousquetaires3); listing content + detail postingUrl. CC hit ~346."
+      "notes": "Groupement Mousquetaires Careers - SmartRecruiters v1 postings API (company=GroupementMousquetaires3); listing content + detail postingUrl. CC hit ~346. CI run 47599812328: 60 rows exported (HF 429 tolerated where shown). Enabled."
     },
     {
       "code": "cornerstonebuildingbrandscareers_careers",
@@ -25338,7 +25338,7 @@
       "timeout": 45,
       "max_env": "CORNERSTONEBUILDINGBRANDSCAREERS_CAREERS_MAX_JOBS_PER_RUN",
       "enabled": true,
-      "notes": "Cornerstone Building Brands Careers - SmartRecruiters v1 postings API (company=CornerstoneBuildingBrandsCareers); listing content + detail postingUrl. CC hit ~341."
+      "notes": "Cornerstone Building Brands Careers - SmartRecruiters v1 postings API (company=CornerstoneBuildingBrandsCareers); listing content + detail postingUrl. CC hit ~341. CI run 47599065527: 60 rows exported (HF 429 tolerated where shown). Enabled."
     },
     {
       "code": "courir_careers",
@@ -25347,7 +25347,7 @@
       "timeout": 45,
       "max_env": "COURIR_CAREERS_MAX_JOBS_PER_RUN",
       "enabled": true,
-      "notes": "Courir Careers - SmartRecruiters v1 postings API (company=Courir); listing content + detail postingUrl. CC hit ~338."
+      "notes": "Courir Careers - SmartRecruiters v1 postings API (company=Courir); listing content + detail postingUrl. CC hit ~338. CI run 47599082674: 60 rows exported (HF 429 tolerated where shown). Enabled."
     },
     {
       "code": "leoni1_careers",
@@ -25356,7 +25356,7 @@
       "timeout": 45,
       "max_env": "LEONI1_CAREERS_MAX_JOBS_PER_RUN",
       "enabled": true,
-      "notes": "LEONI Careers - SmartRecruiters v1 postings API (company=LEONI1); listing content + detail postingUrl. CC hit ~335."
+      "notes": "LEONI Careers - SmartRecruiters v1 postings API (company=LEONI1); listing content + detail postingUrl. CC hit ~335. CI run 47600203089: 60 rows exported (HF 429 tolerated where shown). Enabled."
     },
     {
       "code": "cermaticom_careers",
@@ -25365,7 +25365,7 @@
       "timeout": 45,
       "max_env": "CERMATICOM_CAREERS_MAX_JOBS_PER_RUN",
       "enabled": true,
-      "notes": "Cermati.com Careers - SmartRecruiters v1 postings API (company=Cermaticom); listing content + detail postingUrl. CC hit ~333."
+      "notes": "Cermati.com Careers - SmartRecruiters v1 postings API (company=Cermaticom); listing content + detail postingUrl. CC hit ~333. CI run 47598999828: 60 rows exported (HF 429 tolerated where shown). Enabled."
     },
     {
       "code": "vitosggmbh_careers",
@@ -25374,7 +25374,7 @@
       "timeout": 45,
       "max_env": "VITOSGGMBH_CAREERS_MAX_JOBS_PER_RUN",
       "enabled": true,
-      "notes": "Vitos gGmbH Careers - SmartRecruiters v1 postings API (company=VitosgGmbH); listing content + detail postingUrl. CC hit ~321."
+      "notes": "Vitos gGmbH Careers - SmartRecruiters v1 postings API (company=VitosgGmbH); listing content + detail postingUrl. CC hit ~321. CI run 47600995529: 60 rows exported (HF 429 tolerated where shown). Enabled."
     },
     {
       "code": "sonicautomotive_careers",
@@ -25383,7 +25383,7 @@
       "timeout": 45,
       "max_env": "SONICAUTOMOTIVE_CAREERS_MAX_JOBS_PER_RUN",
       "enabled": true,
-      "notes": "Sonic Automotive Careers - SmartRecruiters v1 postings API (company=SonicAutomotive); listing content + detail postingUrl. CC hit ~319."
+      "notes": "Sonic Automotive Careers - SmartRecruiters v1 postings API (company=SonicAutomotive); listing content + detail postingUrl. CC hit ~319. CI run 47600627327: 60 rows exported (HF 429 tolerated where shown). Enabled."
     },
     {
       "code": "barriere_careers",
@@ -25392,7 +25392,7 @@
       "timeout": 45,
       "max_env": "BARRIERE_CAREERS_MAX_JOBS_PER_RUN",
       "enabled": true,
-      "notes": "Barrière Careers - SmartRecruiters v1 postings API (company=Barriere); listing content + detail postingUrl. CC hit ~313."
+      "notes": "Barrière Careers - SmartRecruiters v1 postings API (company=Barriere); listing content + detail postingUrl. CC hit ~313. CI run 47598636994: 60 rows exported (HF 429 tolerated where shown). Enabled."
     },
     {
       "code": "vuoriinc_careers",
@@ -25401,7 +25401,7 @@
       "timeout": 45,
       "max_env": "VUORIINC_CAREERS_MAX_JOBS_PER_RUN",
       "enabled": true,
-      "notes": "Vuori, Inc Careers - SmartRecruiters v1 postings API (company=VuoriInc); listing content + detail postingUrl. CC hit ~313."
+      "notes": "Vuori, Inc Careers - SmartRecruiters v1 postings API (company=VuoriInc); listing content + detail postingUrl. CC hit ~313. CI run 47601014734: 60 rows exported (HF 429 tolerated where shown). Enabled."
     },
     {
       "code": "medhealth3_careers",
@@ -25410,7 +25410,7 @@
       "timeout": 45,
       "max_env": "MEDHEALTH3_CAREERS_MAX_JOBS_PER_RUN",
       "enabled": true,
-      "notes": "MedHealth Careers - SmartRecruiters v1 postings API (company=MedHealth3); listing content + detail postingUrl. CC hit ~306."
+      "notes": "MedHealth Careers - SmartRecruiters v1 postings API (company=MedHealth3); listing content + detail postingUrl. CC hit ~306. CI run 47600528858: 60 rows exported (HF 429 tolerated where shown). Enabled."
     },
     {
       "code": "junioradventuresgroup_careers",
@@ -25419,7 +25419,7 @@
       "timeout": 45,
       "max_env": "JUNIORADVENTURESGROUP_CAREERS_MAX_JOBS_PER_RUN",
       "enabled": true,
-      "notes": "Junior Adventures Group Careers - SmartRecruiters v1 postings API (company=JuniorAdventuresGroup); listing content + detail postingUrl. CC hit ~301."
+      "notes": "Junior Adventures Group Careers - SmartRecruiters v1 postings API (company=JuniorAdventuresGroup); listing content + detail postingUrl. CC hit ~301. CI run 47600174625: 60 rows exported (HF 429 tolerated where shown). Enabled."
     },
     {
       "code": "emcocorporation_careers",
@@ -25428,7 +25428,7 @@
       "timeout": 45,
       "max_env": "EMCOCORPORATION_CAREERS_MAX_JOBS_PER_RUN",
       "enabled": true,
-      "notes": "EMCO Corporation Careers - SmartRecruiters v1 postings API (company=EMCOCorporation); listing content + detail postingUrl. CC hit ~292."
+      "notes": "EMCO Corporation Careers - SmartRecruiters v1 postings API (company=EMCOCorporation); listing content + detail postingUrl. CC hit ~292. CI run 47599425828: 60 rows exported (HF 429 tolerated where shown). Enabled."
     },
     {
       "code": "strersecokgaastrergruppe_careers",
@@ -25437,7 +25437,7 @@
       "timeout": 45,
       "max_env": "STRERSECOKGAASTRERGRUPPE_CAREERS_MAX_JOBS_PER_RUN",
       "enabled": true,
-      "notes": "Ströer SE & Co. KGaA (Ströer Gruppe) Careers - SmartRecruiters v1 postings API (company=StrerSECoKGaAStrerGruppe); listing content + detail postingUrl. CC hit ~290."
+      "notes": "Ströer SE & Co. KGaA (Ströer Gruppe) Careers - SmartRecruiters v1 postings API (company=StrerSECoKGaAStrerGruppe); listing content + detail postingUrl. CC hit ~290. CI run 47600912650: 60 rows exported (HF 429 tolerated where shown). Enabled."
     },
     {
       "code": "americanironandmetal_careers",
@@ -25446,7 +25446,7 @@
       "timeout": 45,
       "max_env": "AMERICANIRONANDMETAL_CAREERS_MAX_JOBS_PER_RUN",
       "enabled": true,
-      "notes": "American Iron and Metal Careers - SmartRecruiters v1 postings API (company=AmericanIronAndMetal); listing content + detail postingUrl. CC hit ~288."
+      "notes": "American Iron and Metal Careers - SmartRecruiters v1 postings API (company=AmericanIronAndMetal); listing content + detail postingUrl. CC hit ~288. CI run 47598538683: 60 rows exported (HF 429 tolerated where shown). Enabled."
     },
     {
       "code": "evolution_careers",
@@ -25455,7 +25455,7 @@
       "timeout": 45,
       "max_env": "EVOLUTION_CAREERS_MAX_JOBS_PER_RUN",
       "enabled": true,
-      "notes": "Evolution Careers - SmartRecruiters v1 postings API (company=Evolution); listing content + detail postingUrl. CC hit ~286."
+      "notes": "Evolution Careers - SmartRecruiters v1 postings API (company=Evolution); listing content + detail postingUrl. CC hit ~286. CI run 47599765875: 60 rows exported (HF 429 tolerated where shown). Enabled."
     },
     {
       "code": "entain_careers",
@@ -25464,7 +25464,7 @@
       "timeout": 45,
       "max_env": "ENTAIN_CAREERS_MAX_JOBS_PER_RUN",
       "enabled": true,
-      "notes": "Entain Careers - SmartRecruiters v1 postings API (company=Entain); listing content + detail postingUrl. CC hit ~285."
+      "notes": "Entain Careers - SmartRecruiters v1 postings API (company=Entain); listing content + detail postingUrl. CC hit ~285. CI run 47599722974: 60 rows exported (HF 429 tolerated where shown). Enabled."
     },
     {
       "code": "deloitte6_careers",
@@ -25473,7 +25473,7 @@
       "timeout": 45,
       "max_env": "DELOITTE6_CAREERS_MAX_JOBS_PER_RUN",
       "enabled": true,
-      "notes": "Deloitte Careers - SmartRecruiters v1 postings API (company=Deloitte6); listing content + detail postingUrl. CC hit ~279."
+      "notes": "Deloitte Careers - SmartRecruiters v1 postings API (company=Deloitte6); listing content + detail postingUrl. CC hit ~279. CI run 47599345088: 60 rows exported (HF 429 tolerated where shown). Enabled."
     },
     {
       "code": "equus_careers",
@@ -25482,7 +25482,7 @@
       "timeout": 45,
       "max_env": "EQUUS_CAREERS_MAX_JOBS_PER_RUN",
       "enabled": true,
-      "notes": "Equus Careers - SmartRecruiters v1 postings API (company=Equus); listing content + detail postingUrl. CC hit ~278."
+      "notes": "Equus Careers - SmartRecruiters v1 postings API (company=Equus); listing content + detail postingUrl. CC hit ~278. CI run 47599737383: 60 rows exported (HF 429 tolerated where shown). Enabled."
     },
     {
       "code": "wavestone1_careers",
@@ -25491,7 +25491,7 @@
       "timeout": 45,
       "max_env": "WAVESTONE1_CAREERS_MAX_JOBS_PER_RUN",
       "enabled": true,
-      "notes": "Wavestone Careers - SmartRecruiters v1 postings API (company=Wavestone1); listing content + detail postingUrl. CC hit ~277."
+      "notes": "Wavestone Careers - SmartRecruiters v1 postings API (company=Wavestone1); listing content + detail postingUrl. CC hit ~277. CI run 47601330776: 60 rows exported (HF 429 tolerated where shown). Enabled."
     },
     {
       "code": "deangelocontractingservices_careers",
@@ -25500,7 +25500,7 @@
       "timeout": 45,
       "max_env": "DEANGELOCONTRACTINGSERVICES_CAREERS_MAX_JOBS_PER_RUN",
       "enabled": true,
-      "notes": "DeAngelo Contracting Services Careers - SmartRecruiters v1 postings API (company=DeAngeloContractingServices); listing content + detail postingUrl. CC hit ~276."
+      "notes": "DeAngelo Contracting Services Careers - SmartRecruiters v1 postings API (company=DeAngeloContractingServices); listing content + detail postingUrl. CC hit ~276. CI run 47599330294: 60 rows exported (HF 429 tolerated where shown). Enabled."
     },
     {
       "code": "doco1_careers",
@@ -25509,7 +25509,7 @@
       "timeout": 45,
       "max_env": "DOCO1_CAREERS_MAX_JOBS_PER_RUN",
       "enabled": true,
-      "notes": "DO & CO Careers - SmartRecruiters v1 postings API (company=DOCO1); listing content + detail postingUrl. CC hit ~274."
+      "notes": "DO & CO Careers - SmartRecruiters v1 postings API (company=DOCO1); listing content + detail postingUrl. CC hit ~274. CI run 47599374486: 60 rows exported (HF 429 tolerated where shown). Enabled."
     },
     {
       "code": "magellan_careers",
@@ -25518,7 +25518,7 @@
       "timeout": 45,
       "max_env": "MAGELLAN_CAREERS_MAX_JOBS_PER_RUN",
       "enabled": true,
-      "notes": "Magellan Careers - SmartRecruiters v1 postings API (company=Magellan); listing content + detail postingUrl. CC hit ~274."
+      "notes": "Magellan Careers - SmartRecruiters v1 postings API (company=Magellan); listing content + detail postingUrl. CC hit ~274. CI run 47600236974: 60 rows exported (HF 429 tolerated where shown). Enabled."
     },
     {
       "code": "monroinc_careers",
@@ -25527,7 +25527,7 @@
       "timeout": 45,
       "max_env": "MONROINC_CAREERS_MAX_JOBS_PER_RUN",
       "enabled": true,
-      "notes": "Monro, Inc. Careers - SmartRecruiters v1 postings API (company=MonroInc); listing content + detail postingUrl. CC hit ~272."
+      "notes": "Monro, Inc. Careers - SmartRecruiters v1 postings API (company=MonroInc); listing content + detail postingUrl. CC hit ~272. CI run 47600571423: 60 rows exported (HF 429 tolerated where shown). Enabled."
     },
     {
       "code": "altersolutions_careers",
@@ -25536,7 +25536,7 @@
       "timeout": 45,
       "max_env": "ALTERSOLUTIONS_CAREERS_MAX_JOBS_PER_RUN",
       "enabled": true,
-      "notes": "act digital Careers - SmartRecruiters v1 postings API (company=AlterSolutions); listing content + detail postingUrl. CC hit ~261."
+      "notes": "act digital Careers - SmartRecruiters v1 postings API (company=AlterSolutions); listing content + detail postingUrl. CC hit ~261. CI run 47598518144: 60 rows exported (HF 429 tolerated where shown). Enabled."
     },
     {
       "code": "antonpaar1_careers",
@@ -25545,7 +25545,7 @@
       "timeout": 45,
       "max_env": "ANTONPAAR1_CAREERS_MAX_JOBS_PER_RUN",
       "enabled": true,
-      "notes": "Anton Paar Careers - SmartRecruiters v1 postings API (company=AntonPaar1); listing content + detail postingUrl. CC hit ~260."
+      "notes": "Anton Paar Careers - SmartRecruiters v1 postings API (company=AntonPaar1); listing content + detail postingUrl. CC hit ~260. CI run 47598558725: 60 rows exported (HF 429 tolerated where shown). Enabled."
     },
     {
       "code": "ifs1_careers",
@@ -25554,7 +25554,7 @@
       "timeout": 45,
       "max_env": "IFS1_CAREERS_MAX_JOBS_PER_RUN",
       "enabled": true,
-      "notes": "IFS Careers - SmartRecruiters v1 postings API (company=IFS1); listing content + detail postingUrl. CC hit ~257."
+      "notes": "IFS Careers - SmartRecruiters v1 postings API (company=IFS1); listing content + detail postingUrl. CC hit ~257. CI run 47600130852: 60 rows exported (HF 429 tolerated where shown). Enabled."
     },
     {
       "code": "iliad_free_careers",
@@ -25563,7 +25563,7 @@
       "timeout": 45,
       "max_env": "ILIAD_FREE_CAREERS_MAX_JOBS_PER_RUN",
       "enabled": true,
-      "notes": "Iliad - Free Careers - SmartRecruiters v1 postings API (company=Iliad-Free); listing content + detail postingUrl. CC hit ~257."
+      "notes": "Iliad - Free Careers - SmartRecruiters v1 postings API (company=Iliad-Free); listing content + detail postingUrl. CC hit ~257. CI run 47600145961: 60 rows exported (HF 429 tolerated where shown). Enabled."
     },
     {
       "code": "ingrop_careers",
@@ -25572,7 +25572,7 @@
       "timeout": 45,
       "max_env": "INGROP_CAREERS_MAX_JOBS_PER_RUN",
       "enabled": true,
-      "notes": "Ingérop Careers - SmartRecruiters v1 postings API (company=Ingrop); listing content + detail postingUrl. CC hit ~248."
+      "notes": "Ingérop Careers - SmartRecruiters v1 postings API (company=Ingrop); listing content + detail postingUrl. CC hit ~248. CI run 47600160044: 60 rows exported (HF 429 tolerated where shown). Enabled."
     },
     {
       "code": "thetileshop1_careers",
@@ -25581,7 +25581,7 @@
       "timeout": 45,
       "max_env": "THETILESHOP1_CAREERS_MAX_JOBS_PER_RUN",
       "enabled": true,
-      "notes": "The Tile Shop Careers - SmartRecruiters v1 postings API (company=TheTileShop1); listing content + detail postingUrl. CC hit ~242."
+      "notes": "The Tile Shop Careers - SmartRecruiters v1 postings API (company=TheTileShop1); listing content + detail postingUrl. CC hit ~242. CI run 47600967200: 60 rows exported (HF 429 tolerated where shown). Enabled."
     },
     {
       "code": "eataly_careers",
@@ -25590,7 +25590,7 @@
       "timeout": 45,
       "max_env": "EATALY_CAREERS_MAX_JOBS_PER_RUN",
       "enabled": true,
-      "notes": "Eataly North America Careers - SmartRecruiters v1 postings API (company=Eataly); listing content + detail postingUrl. CC hit ~241."
+      "notes": "Eataly North America Careers - SmartRecruiters v1 postings API (company=Eataly); listing content + detail postingUrl. CC hit ~241. CI run 47599408319: 60 rows exported (HF 429 tolerated where shown). Enabled."
     },
     {
       "code": "ubisoft2_careers",
@@ -25599,7 +25599,7 @@
       "timeout": 45,
       "max_env": "UBISOFT2_CAREERS_MAX_JOBS_PER_RUN",
       "enabled": true,
-      "notes": "Ubisoft Careers - SmartRecruiters v1 postings API (company=Ubisoft2); listing content + detail postingUrl. CC hit ~238."
+      "notes": "Ubisoft Careers - SmartRecruiters v1 postings API (company=Ubisoft2); listing content + detail postingUrl. CC hit ~238. CI run 47600979651: 60 rows exported (HF 429 tolerated where shown). Enabled."
     },
     {
       "code": "contilia1_careers",
@@ -25608,7 +25608,7 @@
       "timeout": 45,
       "max_env": "CONTILIA1_CAREERS_MAX_JOBS_PER_RUN",
       "enabled": true,
-      "notes": "Contilia Careers - SmartRecruiters v1 postings API (company=Contilia1); listing content + detail postingUrl. CC hit ~236."
+      "notes": "Contilia Careers - SmartRecruiters v1 postings API (company=Contilia1); listing content + detail postingUrl. CC hit ~236. CI run 47599048218: 60 rows exported (HF 429 tolerated where shown). Enabled."
     },
     {
       "code": "beumergroup1_careers",
@@ -25617,7 +25617,7 @@
       "timeout": 45,
       "max_env": "BEUMERGROUP1_CAREERS_MAX_JOBS_PER_RUN",
       "enabled": true,
-      "notes": "BEUMER Group Careers - SmartRecruiters v1 postings API (company=BEUMERGroup1); listing content + detail postingUrl. CC hit ~230."
+      "notes": "BEUMER Group Careers - SmartRecruiters v1 postings API (company=BEUMERGroup1); listing content + detail postingUrl. CC hit ~230. CI run 47598966483: 60 rows exported (HF 429 tolerated where shown). Enabled."
     },
     {
       "code": "checkpointsoftwaretechnologies2_careers",
@@ -25626,7 +25626,7 @@
       "timeout": 45,
       "max_env": "CHECKPOINTSOFTWARETECHNOLOGIES2_CAREERS_MAX_JOBS_PER_RUN",
       "enabled": true,
-      "notes": "Check Point Software Technologies Careers - SmartRecruiters v1 postings API (company=CheckPointSoftwareTechnologies2); listing content + detail postingUrl. CC hit ~229."
+      "notes": "Check Point Software Technologies Careers - SmartRecruiters v1 postings API (company=CheckPointSoftwareTechnologies2); listing content + detail postingUrl. CC hit ~229. CI run 47599015600: 60 rows exported (HF 429 tolerated where shown). Enabled."
     }
   ]
 }
