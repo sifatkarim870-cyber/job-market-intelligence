@@ -34456,6 +34456,546 @@
       "max_env": "WESTAIRGROUPOFCOMPANIES_CAREERS_MAX_JOBS_PER_RUN",
       "enabled": true,
       "notes": "Westairgroupofcompanies Careers - Breezy HR /json listing + JobPosting JSON-LD detail (https://westairgroupofcompanies.breezy.hr/json); CC hit ~10. CI run 47708201008: 8 rows exported (HF 429 tolerated where shown). Enabled."
+    },
+    {
+      "code": "rippling_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 45,
+      "max_env": "RIPPLING_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "Rippling Careers - Rippling keyless board API (api.rippling.com/platform/api/ats/v1/board/rippling/jobs); listing + detail JSON. CC hit ~734."
+    },
+    {
+      "code": "contour_education_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 45,
+      "max_env": "CONTOUR_EDUCATION_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "Contour Education Careers - Rippling keyless board API (api.rippling.com/platform/api/ats/v1/board/contour-education/jobs); listing + detail JSON. CC hit ~264."
+    },
+    {
+      "code": "popstroke_job_board_1924_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 45,
+      "max_env": "POPSTROKE_JOB_BOARD_1924_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "Popstroke Job Board 1924 Careers - Rippling keyless board API (api.rippling.com/platform/api/ats/v1/board/popstroke-job-board-1924/jobs); listing + detail JSON. CC hit ~165."
+    },
+    {
+      "code": "perle_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 45,
+      "max_env": "PERLE_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "Perle Careers - Rippling keyless board API (api.rippling.com/platform/api/ats/v1/board/perle/jobs); listing + detail JSON. CC hit ~160."
+    },
+    {
+      "code": "texas_democratic_party_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 45,
+      "max_env": "TEXAS_DEMOCRATIC_PARTY_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "Texas Democratic Party Careers - Rippling keyless board API (api.rippling.com/platform/api/ats/v1/board/texas-democratic-party/jobs); listing + detail JSON. CC hit ~158."
+    },
+    {
+      "code": "brightbridge_aba_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 45,
+      "max_env": "BRIGHTBRIDGE_ABA_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "Brightbridge Aba Careers - Rippling keyless board API (api.rippling.com/platform/api/ats/v1/board/brightbridge-aba/jobs); listing + detail JSON. CC hit ~149."
+    },
+    {
+      "code": "qpwblaw_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 45,
+      "max_env": "QPWBLAW_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "Qpwblaw Careers - Rippling keyless board API (api.rippling.com/platform/api/ats/v1/board/qpwblaw/jobs); listing + detail JSON. CC hit ~145."
+    },
+    {
+      "code": "ceo_lawyer_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 45,
+      "max_env": "CEO_LAWYER_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "Ceo Lawyer Careers - Rippling keyless board API (api.rippling.com/platform/api/ats/v1/board/ceo-lawyer/jobs); listing + detail JSON. CC hit ~144."
+    },
+    {
+      "code": "tllignitejobs_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 45,
+      "max_env": "TLLIGNITEJOBS_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "Tllignitejobs Careers - Rippling keyless board API (api.rippling.com/platform/api/ats/v1/board/tllignitejobs/jobs); listing + detail JSON. CC hit ~125."
+    },
+    {
+      "code": "careers_ucfs_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 45,
+      "max_env": "CAREERS_UCFS_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "Careers Ucfs Careers - Rippling keyless board API (api.rippling.com/platform/api/ats/v1/board/careers-ucfs/jobs); listing + detail JSON. CC hit ~112."
+    },
+    {
+      "code": "vulcanforms_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 45,
+      "max_env": "VULCANFORMS_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "Vulcanforms Careers - Rippling keyless board API (api.rippling.com/platform/api/ats/v1/board/vulcanforms/jobs); listing + detail JSON. CC hit ~112."
+    },
+    {
+      "code": "acceleration_academies_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 45,
+      "max_env": "ACCELERATION_ACADEMIES_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "Acceleration Academies Careers - Rippling keyless board API (api.rippling.com/platform/api/ats/v1/board/acceleration-academies/jobs); listing + detail JSON. CC hit ~111."
+    },
+    {
+      "code": "suvida_careers_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 45,
+      "max_env": "SUVIDA_CAREERS_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "Suvida Careers Careers - Rippling keyless board API (api.rippling.com/platform/api/ats/v1/board/suvida-careers/jobs); listing + detail JSON. CC hit ~109."
+    },
+    {
+      "code": "brite_nites_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 45,
+      "max_env": "BRITE_NITES_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "Brite Nites Careers - Rippling keyless board API (api.rippling.com/platform/api/ats/v1/board/brite-nites/jobs); listing + detail JSON. CC hit ~108."
+    },
+    {
+      "code": "america_west_medical_transport_careers_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 45,
+      "max_env": "AMERICA_WEST_MEDICAL_TRANSPORT_CAREERS_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "America West Medical Transport Careers Careers - Rippling keyless board API (api.rippling.com/platform/api/ats/v1/board/america-west-medical-transport-careers/jobs); listing + detail JSON. CC hit ~107."
+    },
+    {
+      "code": "nocd_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 45,
+      "max_env": "NOCD_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "Nocd Careers - Rippling keyless board API (api.rippling.com/platform/api/ats/v1/board/nocd/jobs); listing + detail JSON. CC hit ~106."
+    },
+    {
+      "code": "clearsultingcareers_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 45,
+      "max_env": "CLEARSULTINGCAREERS_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "Clearsultingcareers Careers - Rippling keyless board API (api.rippling.com/platform/api/ats/v1/board/clearsultingcareers/jobs); listing + detail JSON. CC hit ~99."
+    },
+    {
+      "code": "obr_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 45,
+      "max_env": "OBR_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "Obr Careers - Rippling keyless board API (api.rippling.com/platform/api/ats/v1/board/obr/jobs); listing + detail JSON. CC hit ~85."
+    },
+    {
+      "code": "bethel_university_students_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 45,
+      "max_env": "BETHEL_UNIVERSITY_STUDENTS_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "Bethel University Students Careers - Rippling keyless board API (api.rippling.com/platform/api/ats/v1/board/bethel-university-students/jobs); listing + detail JSON. CC hit ~84."
+    },
+    {
+      "code": "beehive_industries_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 45,
+      "max_env": "BEEHIVE_INDUSTRIES_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "Beehive Industries Careers - Rippling keyless board API (api.rippling.com/platform/api/ats/v1/board/beehive-industries/jobs); listing + detail JSON. CC hit ~83."
+    },
+    {
+      "code": "sofive_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 45,
+      "max_env": "SOFIVE_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "Sofive Careers - Rippling keyless board API (api.rippling.com/platform/api/ats/v1/board/sofive/jobs); listing + detail JSON. CC hit ~81."
+    },
+    {
+      "code": "forterra_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 45,
+      "max_env": "FORTERRA_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "Forterra Careers - Rippling keyless board API (api.rippling.com/platform/api/ats/v1/board/forterra/jobs); listing + detail JSON. CC hit ~77."
+    },
+    {
+      "code": "havenlybrands_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 45,
+      "max_env": "HAVENLYBRANDS_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "Havenlybrands Careers - Rippling keyless board API (api.rippling.com/platform/api/ats/v1/board/havenlybrands/jobs); listing + detail JSON. CC hit ~74."
+    },
+    {
+      "code": "topdoglaw_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 45,
+      "max_env": "TOPDOGLAW_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "Topdoglaw Careers - Rippling keyless board API (api.rippling.com/platform/api/ats/v1/board/topdoglaw/jobs); listing + detail JSON. CC hit ~73."
+    },
+    {
+      "code": "raslegalgroup_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 45,
+      "max_env": "RASLEGALGROUP_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "Raslegalgroup Careers - Rippling keyless board API (api.rippling.com/platform/api/ats/v1/board/raslegalgroup/jobs); listing + detail JSON. CC hit ~72."
+    },
+    {
+      "code": "reserv_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 45,
+      "max_env": "RESERV_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "Reserv Careers - Rippling keyless board API (api.rippling.com/platform/api/ats/v1/board/reserv/jobs); listing + detail JSON. CC hit ~72."
+    },
+    {
+      "code": "camlin_careers_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 45,
+      "max_env": "CAMLIN_CAREERS_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "Camlin Careers Careers - Rippling keyless board API (api.rippling.com/platform/api/ats/v1/board/camlin-careers/jobs); listing + detail JSON. CC hit ~71."
+    },
+    {
+      "code": "cpp_careers_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 45,
+      "max_env": "CPP_CAREERS_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "Cpp Careers Careers - Rippling keyless board API (api.rippling.com/platform/api/ats/v1/board/cpp-careers/jobs); listing + detail JSON. CC hit ~67."
+    },
+    {
+      "code": "riot_platforms_careers_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 45,
+      "max_env": "RIOT_PLATFORMS_CAREERS_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "Riot Platforms Careers Careers - Rippling keyless board API (api.rippling.com/platform/api/ats/v1/board/riot-platforms-careers/jobs); listing + detail JSON. CC hit ~67."
+    },
+    {
+      "code": "careers_neuronetics_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 45,
+      "max_env": "CAREERS_NEURONETICS_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "Careers Neuronetics Careers - Rippling keyless board API (api.rippling.com/platform/api/ats/v1/board/careers-neuronetics/jobs); listing + detail JSON. CC hit ~66."
+    },
+    {
+      "code": "forbes_advisor_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 45,
+      "max_env": "FORBES_ADVISOR_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "Forbes Advisor Careers - Rippling keyless board API (api.rippling.com/platform/api/ats/v1/board/forbes-advisor/jobs); listing + detail JSON. CC hit ~66."
+    },
+    {
+      "code": "dlb_associates_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 45,
+      "max_env": "DLB_ASSOCIATES_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "Dlb Associates Careers - Rippling keyless board API (api.rippling.com/platform/api/ats/v1/board/dlb-associates/jobs); listing + detail JSON. CC hit ~64."
+    },
+    {
+      "code": "advanced_medaesthetic_partners_inc_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 45,
+      "max_env": "ADVANCED_MEDAESTHETIC_PARTNERS_INC_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "Advanced Medaesthetic Partners Inc Careers - Rippling keyless board API (api.rippling.com/platform/api/ats/v1/board/advanced-medaesthetic-partners-inc/jobs); listing + detail JSON. CC hit ~58."
+    },
+    {
+      "code": "decision_technologies_inc_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 45,
+      "max_env": "DECISION_TECHNOLOGIES_INC_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "Decision Technologies Inc Careers - Rippling keyless board API (api.rippling.com/platform/api/ats/v1/board/decision-technologies-inc/jobs); listing + detail JSON. CC hit ~58."
+    },
+    {
+      "code": "nesto_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 45,
+      "max_env": "NESTO_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "Nesto Careers - Rippling keyless board API (api.rippling.com/platform/api/ats/v1/board/nesto/jobs); listing + detail JSON. CC hit ~57."
+    },
+    {
+      "code": "valle_del_sol_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 45,
+      "max_env": "VALLE_DEL_SOL_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "Valle Del Sol Careers - Rippling keyless board API (api.rippling.com/platform/api/ats/v1/board/valle-del-sol/jobs); listing + detail JSON. CC hit ~56."
+    },
+    {
+      "code": "accelintjobboardtest_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 45,
+      "max_env": "ACCELINTJOBBOARDTEST_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "Accelintjobboardtest Careers - Rippling keyless board API (api.rippling.com/platform/api/ats/v1/board/accelintjobboardtest/jobs); listing + detail JSON. CC hit ~55."
+    },
+    {
+      "code": "malwarebytes_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 45,
+      "max_env": "MALWAREBYTES_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "Malwarebytes Careers - Rippling keyless board API (api.rippling.com/platform/api/ats/v1/board/malwarebytes/jobs); listing + detail JSON. CC hit ~54."
+    },
+    {
+      "code": "foundant_careers_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 45,
+      "max_env": "FOUNDANT_CAREERS_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "Foundant Careers Careers - Rippling keyless board API (api.rippling.com/platform/api/ats/v1/board/foundant-careers/jobs); listing + detail JSON. CC hit ~53."
+    },
+    {
+      "code": "albers_aersopace_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 45,
+      "max_env": "ALBERS_AERSOPACE_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "Albers Aersopace Careers - Rippling keyless board API (api.rippling.com/platform/api/ats/v1/board/albers-aersopace/jobs); listing + detail JSON. CC hit ~51."
+    },
+    {
+      "code": "c2mg_builders_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 45,
+      "max_env": "C2MG_BUILDERS_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "C2mg Builders Careers - Rippling keyless board API (api.rippling.com/platform/api/ats/v1/board/c2mg-builders/jobs); listing + detail JSON. CC hit ~50."
+    },
+    {
+      "code": "muth_electric_inc_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 45,
+      "max_env": "MUTH_ELECTRIC_INC_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "Muth Electric Inc Careers - Rippling keyless board API (api.rippling.com/platform/api/ats/v1/board/muth-electric-inc/jobs); listing + detail JSON. CC hit ~50."
+    },
+    {
+      "code": "copado_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 45,
+      "max_env": "COPADO_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "Copado Careers - Rippling keyless board API (api.rippling.com/platform/api/ats/v1/board/copado/jobs); listing + detail JSON. CC hit ~49."
+    },
+    {
+      "code": "pythian_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 45,
+      "max_env": "PYTHIAN_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "Pythian Careers - Rippling keyless board API (api.rippling.com/platform/api/ats/v1/board/pythian/jobs); listing + detail JSON. CC hit ~49."
+    },
+    {
+      "code": "covenant_house_new_york_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 45,
+      "max_env": "COVENANT_HOUSE_NEW_YORK_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "Covenant House New York Careers - Rippling keyless board API (api.rippling.com/platform/api/ats/v1/board/covenant-house-new-york/jobs); listing + detail JSON. CC hit ~46."
+    },
+    {
+      "code": "bmsc_careers_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 45,
+      "max_env": "BMSC_CAREERS_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "Bmsc Careers Careers - Rippling keyless board API (api.rippling.com/platform/api/ats/v1/board/bmsc-careers/jobs); listing + detail JSON. CC hit ~45."
+    },
+    {
+      "code": "rts_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 45,
+      "max_env": "RTS_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "Rts Careers - Rippling keyless board API (api.rippling.com/platform/api/ats/v1/board/rts/jobs); listing + detail JSON. CC hit ~45."
+    },
+    {
+      "code": "d_wave_quantum_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 45,
+      "max_env": "D_WAVE_QUANTUM_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "D Wave Quantum Careers - Rippling keyless board API (api.rippling.com/platform/api/ats/v1/board/d-wave-quantum/jobs); listing + detail JSON. CC hit ~44."
+    },
+    {
+      "code": "nestogroup_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 45,
+      "max_env": "NESTOGROUP_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "Nestogroup Careers - Rippling keyless board API (api.rippling.com/platform/api/ats/v1/board/nestogroup/jobs); listing + detail JSON. CC hit ~43."
+    },
+    {
+      "code": "mytra_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 45,
+      "max_env": "MYTRA_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "Mytra Careers - Rippling keyless board API (api.rippling.com/platform/api/ats/v1/board/mytra/jobs); listing + detail JSON. CC hit ~42."
+    },
+    {
+      "code": "texanabank_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 45,
+      "max_env": "TEXANABANK_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "Texanabank Careers - Rippling keyless board API (api.rippling.com/platform/api/ats/v1/board/texanabank/jobs); listing + detail JSON. CC hit ~42."
+    },
+    {
+      "code": "genlogs_corporation_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 45,
+      "max_env": "GENLOGS_CORPORATION_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "Genlogs Corporation Careers - Rippling keyless board API (api.rippling.com/platform/api/ats/v1/board/genlogs-corporation/jobs); listing + detail JSON. CC hit ~41."
+    },
+    {
+      "code": "nerdio_careers_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 45,
+      "max_env": "NERDIO_CAREERS_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "Nerdio Careers Careers - Rippling keyless board API (api.rippling.com/platform/api/ats/v1/board/nerdio-careers/jobs); listing + detail JSON. CC hit ~40."
+    },
+    {
+      "code": "aegis_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 45,
+      "max_env": "AEGIS_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "Aegis Careers - Rippling keyless board API (api.rippling.com/platform/api/ats/v1/board/aegis/jobs); listing + detail JSON. CC hit ~39."
+    },
+    {
+      "code": "covetcareers_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 45,
+      "max_env": "COVETCAREERS_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "Covetcareers Careers - Rippling keyless board API (api.rippling.com/platform/api/ats/v1/board/covetcareers/jobs); listing + detail JSON. CC hit ~39."
+    },
+    {
+      "code": "arion_care_careers_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 45,
+      "max_env": "ARION_CARE_CAREERS_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "Arion Care Careers Careers - Rippling keyless board API (api.rippling.com/platform/api/ats/v1/board/arion-care-careers/jobs); listing + detail JSON. CC hit ~38."
+    },
+    {
+      "code": "exacare_inc_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 45,
+      "max_env": "EXACARE_INC_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "Exacare Inc Careers - Rippling keyless board API (api.rippling.com/platform/api/ats/v1/board/exacare-inc/jobs); listing + detail JSON. CC hit ~37."
+    },
+    {
+      "code": "first_meridian_services_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 45,
+      "max_env": "FIRST_MERIDIAN_SERVICES_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "First Meridian Services Careers - Rippling keyless board API (api.rippling.com/platform/api/ats/v1/board/first-meridian-services/jobs); listing + detail JSON. CC hit ~37."
+    },
+    {
+      "code": "findhelp_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 45,
+      "max_env": "FINDHELP_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "Findhelp Careers - Rippling keyless board API (api.rippling.com/platform/api/ats/v1/board/findhelp/jobs); listing + detail JSON. CC hit ~36."
+    },
+    {
+      "code": "anthony_sylvan_pools_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 45,
+      "max_env": "ANTHONY_SYLVAN_POOLS_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "Anthony Sylvan Pools Careers - Rippling keyless board API (api.rippling.com/platform/api/ats/v1/board/anthony-sylvan-pools/jobs); listing + detail JSON. CC hit ~35."
     }
   ]
 }
