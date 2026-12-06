@@ -33457,6 +33457,51 @@
       "max_env": "GLINTTGLOBAL_CAREERS_MAX_JOBS_PER_RUN",
       "enabled": true,
       "notes": "Glinttglobal Careers - Ashby posting-api/job-board/glinttglobal (detail_json_from_listing); CC hit ~10 postings. CI run 47669684754: 10 rows exported (HF 429 tolerated where shown). Enabled."
+    },
+    {
+      "code": "glide_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 30,
+      "max_env": "GLIDE_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "Glide Careers - Ashby posting-api/job-board/glide (detail_json_from_listing); CC hit ~10 postings."
+    },
+    {
+      "code": "gearset_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 30,
+      "max_env": "GEARSET_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "Gearset Careers - Ashby posting-api/job-board/gearset (detail_json_from_listing); CC hit ~10 postings."
+    },
+    {
+      "code": "fsh_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 30,
+      "max_env": "FSH_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "Fsh Careers - Ashby posting-api/job-board/fsh (detail_json_from_listing); CC hit ~10 postings."
+    },
+    {
+      "code": "akasa_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 30,
+      "max_env": "AKASA_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "Akasa Careers - Ashby posting-api/job-board/akasa (detail_json_from_listing); CC hit ~10 postings."
+    },
+    {
+      "code": "achira_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 30,
+      "max_env": "ACHIRA_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "Achira Careers - Ashby posting-api/job-board/achira (detail_json_from_listing); CC hit ~10 postings."
     }
   ]
 }
