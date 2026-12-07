@@ -875,6 +875,10 @@ def parse_detail(
     }
     if salary:
         raw_payload["salary_raw"] = salary
+    if posted_date_text:
+        # The publisher's original date string, before _parse_date. Provenance
+        # for core.jobs.raw_posting_date_text (CHG-002 / Batch A).
+        raw_payload["posted_date_raw"] = posted_date_text
     if salary_facts:
         raw_payload["salary_raw_structured"] = salary_facts
         raw_payload.update(salary_facts)
