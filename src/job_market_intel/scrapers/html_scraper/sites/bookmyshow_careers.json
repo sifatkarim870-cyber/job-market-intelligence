@@ -1,0 +1,50 @@
+{
+  "source_code": "bookmyshow_careers",
+  "source_name": "Bookmyshow Careers (Recruiterbox)",
+  "country": "",
+  "base_url": "https://bookmyshow.hire.trakstar.com",
+  "listing_path": "/",
+  "listing_json_url": "https://bookmyshow.recruiterbox.com/jobfeeds/bookmyshow",
+  "listing_json_xml": true,
+  "listing_json_path": "rss.channel.item",
+  "listing_json_id_field": "guid",
+  "listing_json_url_field": "link",
+  "detail_json_from_listing": true,
+  "detail_company_constant": "Bookmyshow",
+  "detail_json_map": {
+    "title": "title",
+    "location": [
+      "locationCity",
+      "locationState",
+      "locationCountry"
+    ],
+    "description": "description",
+    "posted_date": "pubDate",
+    "employment_type": "positionType",
+    "closing_date": "closeDte"
+  },
+  "max_pages": 1,
+  "max_jobs_per_run": 60,
+  "min_expected_jobs": 1,
+  "title_priority": "h1,selector,og:title",
+  "selectors": {
+    "job_card": "",
+    "job_link": "",
+    "job_title": "h1",
+    "company": "",
+    "location": "",
+    "description": "",
+    "posted_date": "",
+    "salary": "",
+    "employment_type": "",
+    "skills": ""
+  },
+  "impersonate": "chrome",
+  "user_agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/124.0.0.0 Safari/537.36",
+  "request_timeout_seconds": 30,
+  "inter_request_delay_seconds": 0.4,
+  "currency_iso_code": "USD",
+  "pay_period": "yearly",
+  "country_fallback": "",
+  "min_description_chars": 80
+}
