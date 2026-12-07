@@ -552,7 +552,8 @@ class JobRepository(AbstractRepository[Any]):
                         "is_managerial = COALESCE(:is_managerial, is_managerial), "
                         "work_schedule = COALESCE(:work_schedule, work_schedule), "
                         "skills_normalized = COALESCE(:skills_normalized, skills_normalized), "
-                        "benefits_normalized = COALESCE(:benefits_normalized, benefits_normalized) "
+                        "benefits_normalized = COALESCE(:benefits_normalized, benefits_normalized), "
+                        "raw_posting_date_text = COALESCE(:raw_posting_date_text, raw_posting_date_text) "
                         "WHERE job_id = :job_id AND posting_date = :posting_date"
                     ),
                     {
@@ -582,6 +583,7 @@ class JobRepository(AbstractRepository[Any]):
                         "work_schedule": job.work_schedule,
                         "skills_normalized": job.skills_normalized,
                         "benefits_normalized": job.benefits_normalized,
+                        "raw_posting_date_text": job.raw_posting_date_text,
                     },
                 )
                 # The salary row is refreshed here too. The content hash
@@ -605,6 +607,7 @@ class JobRepository(AbstractRepository[Any]):
                         "pay_period = :pay_period, "
                         "salary_disclosed = :salary_disclosed, "
                         "is_negotiable = :is_negotiable, "
+                        "salary_raw_string = COALESCE(:salary_raw_string, salary_raw_string), "
                         "normalized_annual_min_usd = :normalized_annual_min_usd, "
                         "normalized_annual_max_usd = :normalized_annual_max_usd "
                         "WHERE job_id = :job_id AND posting_date = :posting_date"
@@ -616,6 +619,7 @@ class JobRepository(AbstractRepository[Any]):
                         "pay_period": job.pay_period,
                         "salary_disclosed": bool(job.salary_min is not None or job.salary_max is not None),
                         "is_negotiable": None,
+                        "salary_raw_string": job.salary_raw_string,
                         "normalized_annual_min_usd": normalized_annual_min_usd,
                         "normalized_annual_max_usd": normalized_annual_max_usd,
                     },
@@ -652,6 +656,7 @@ class JobRepository(AbstractRepository[Any]):
                         "skills_normalized = COALESCE(:skills_normalized, skills_normalized), "
                         "benefits_normalized = COALESCE(:benefits_normalized, benefits_normalized), "
                         "job_title_en = COALESCE(:job_title_en, job_title_en), "
+                        "raw_posting_date_text = COALESCE(:raw_posting_date_text, raw_posting_date_text), "
                         "last_scraped_at = now(), "
                         "last_scraping_session_id = "
                         "COALESCE(:session_id, last_scraping_session_id), "
@@ -689,6 +694,7 @@ class JobRepository(AbstractRepository[Any]):
                         "skills_normalized": job.skills_normalized,
                         "benefits_normalized": job.benefits_normalized,
                         "job_title_en": job.job_title_en,
+                        "raw_posting_date_text": job.raw_posting_date_text,
                         "session_id": session_id,
                         "job_id": job_id,
                         "posting_date": existing_posting_date,
@@ -767,6 +773,7 @@ class JobRepository(AbstractRepository[Any]):
                         "salary_disclosed = :salary_disclosed, "
                         "normalized_annual_min_usd = :normalized_annual_min_usd, "
                         "normalized_annual_max_usd = :normalized_annual_max_usd, "
+                        "salary_raw_string = COALESCE(:salary_raw_string, salary_raw_string), "
                         "updated_at = now() "
                         "WHERE job_id = :job_id AND posting_date = :posting_date"
                     ),
@@ -776,6 +783,7 @@ class JobRepository(AbstractRepository[Any]):
                         "salary_disclosed": job.salary_disclosed,
                         "normalized_annual_min_usd": normalized_annual_min_usd,
                         "normalized_annual_max_usd": normalized_annual_max_usd,
+                        "salary_raw_string": job.salary_raw_string,
                         "job_id": job_id,
                         "posting_date": existing_posting_date,
                     },
@@ -791,14 +799,14 @@ class JobRepository(AbstractRepository[Any]):
                     "remote_work_type_id, job_category_id, application_url, application_method, visa_sponsorship, relocation_support, education_field_raw, education_field_normalized, experience_years_min, experience_years_max, seniority_role_type, is_managerial, work_schedule, skills_normalized, benefits_normalized, posting_date, posting_date_source, closing_date, "  # noqa: E501
                     "first_scraped_at, last_scraped_at, "
                     "last_scraping_session_id, "
-                    "job_status, content_hash, data_quality_score, job_title_en) "
+                    "job_status, content_hash, data_quality_score, job_title_en, raw_posting_date_text) "
                     "VALUES "
                     "(:source_id, :source_job_id, :original_url, :company_id, :job_title, "
                     ":location_id, :employment_type_id, :education_level_id, :experience_level_id, "
                     ":remote_work_type_id, :job_category_id, :application_url, :application_method, "
                     ":visa_sponsorship, :relocation_support, :education_field_raw, :education_field_normalized, :experience_years_min, :experience_years_max, :seniority_role_type, :is_managerial, :work_schedule, :skills_normalized, :benefits_normalized, :posting_date, :posting_date_source, :closing_date, "  # noqa: E501
                     "now(), now(), :session_id, "
-                    "'active', :content_hash, :data_quality_score, :job_title_en) "
+                    "'active', :content_hash, :data_quality_score, :job_title_en, :raw_posting_date_text) "
                     "RETURNING job_id"
                 ),
                 {
@@ -814,6 +822,7 @@ class JobRepository(AbstractRepository[Any]):
                     # machine translation of its original. See
                     # CleanedJob.job_title_en's docstring.
                     "job_title_en": job.job_title_en,
+                    "raw_posting_date_text": job.raw_posting_date_text,
                     "location_id": location_id,
                     "employment_type_id": employment_type_id,
                     "education_level_id": education_level_id,
@@ -870,10 +879,10 @@ class JobRepository(AbstractRepository[Any]):
                     "INSERT INTO salary.job_salaries "
                     "(job_id, posting_date, salary_min, salary_max, currency_id, "
                     "pay_period, salary_disclosed, normalized_annual_min_usd, "
-                    "normalized_annual_max_usd) "
+                    "normalized_annual_max_usd, salary_raw_string) "
                     "VALUES (:job_id, :posting_date, :salary_min, :salary_max, "
                     ":currency_id, :pay_period, :salary_disclosed, "
-                    ":normalized_annual_min_usd, :normalized_annual_max_usd)"
+                    ":normalized_annual_min_usd, :normalized_annual_max_usd, :salary_raw_string)"
                 ),
                 {
                     "job_id": job_id,
@@ -885,6 +894,7 @@ class JobRepository(AbstractRepository[Any]):
                     "salary_disclosed": job.salary_disclosed,
                     "normalized_annual_min_usd": normalized_annual_min_usd,
                     "normalized_annual_max_usd": normalized_annual_max_usd,
+                    "salary_raw_string": job.salary_raw_string,
                 },
             )
 

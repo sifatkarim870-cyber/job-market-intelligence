@@ -179,6 +179,17 @@ class CleanedJob(BaseModel):
     original_url: str
     posting_date: datetime | None
     closing_date: datetime | None = None
+    #: The publisher's ORIGINAL, unparsed posting-date string (e.g. "Posted 3
+    #: days ago" / "16 דקות"), captured before ``posting_date`` is parsed.
+    #: Provenance for re-parsing with a stronger date parser later; ``None``
+    #: when the source published no date text. Maps to
+    #: ``core.jobs.raw_posting_date_text``.
+    raw_posting_date_text: str | None = None
+    #: The publisher's ORIGINAL salary/pay text before numeric parsing (e.g.
+    #: "$85k-$95k + equity" / "26 - 30 میلیون تومان"). Provenance for audit and
+    #: re-parsing; ``None`` when the source published no salary text. Maps to
+    #: ``salary.job_salaries.salary_raw_string``.
+    salary_raw_string: str | None = None
     data_quality_score: float
     raw_payload: dict
     currency_iso_code: str
