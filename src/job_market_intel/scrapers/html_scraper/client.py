@@ -277,6 +277,10 @@ def mapped_json_html(site_config: SiteConfig, payload: Any, url: str, listing: d
     location = escape(unescape(location_of(mapping.get("location", ""))))
     employment_type = plain(mapping.get("employment_type", ""))
     description = text_of(mapping.get("description", ""))
+    if site_config.detail_html_unescape:
+        # Boards like Greenhouse double-encode the body ("&lt;div&gt;"); decode
+        # once so the parser strips real markup instead of storing literal tags.
+        description = unescape(description)
     posted_date = plain(mapping.get("posted_date", ""))
     closing_date = plain(mapping.get("closing_date", ""))
     salary = plain(mapping.get("salary", ""))

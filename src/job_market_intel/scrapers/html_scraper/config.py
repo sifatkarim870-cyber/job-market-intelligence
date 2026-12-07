@@ -234,6 +234,14 @@ class SiteConfig(BaseModel):
         default_factory=dict,
         description="Output field -> dotted JSON path (or list of paths to concatenate)",
     )
+    #: A few boards ship their body already entity-escaped ("&lt;div&gt;" instead
+    #: of "<div>", Greenhouse's ``content`` among them). When set, the mapped
+    #: description is ``html.unescape``-d once before rendering, so the parser
+    #: sees real markup instead of literal ``<div>`` text.
+    detail_html_unescape: bool = Field(
+        default=False,
+        description="html.unescape() the mapped description once before rendering",
+    )
     #: Per-company ATS feeds (Lever, Ashby) are parameterised by an employer
     #: slug but never echo the company name in the payload, so a mapped feed
     #: would store "Unknown employer" for every ad. This constant fills the
