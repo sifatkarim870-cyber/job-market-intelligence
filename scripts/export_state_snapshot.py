@@ -80,6 +80,9 @@ def _dump_schema(work: pathlib.Path) -> pathlib.Path:
             "--schema-only",
             "--no-owner",
             "--no-privileges",
+            # Local-only safety schemas (backup_fixes_YYYYMMDD taken before a
+            # migration) must not leak into the CI database.
+            "--exclude-schema=backup_*",
             "--file",
             str(out),
         ],
