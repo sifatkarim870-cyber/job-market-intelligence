@@ -41457,7 +41457,7 @@
       "timeout": 45,
       "max_env": "AXISCAPITAL_CAREERS_MAX_JOBS_PER_RUN",
       "enabled": true,
-      "notes": "Axiscapital Careers - Workday keyless CXS API (axiscapital.wd1.myworkdayjobs.com/axiscareers); POST /wday/cxs/axiscapital/axiscareers/jobs + JSON detail. CC hit ~72."
+      "notes": "Axiscapital Careers - Workday keyless CXS API (axiscapital.wd1.myworkdayjobs.com/axiscareers); POST /wday/cxs/axiscapital/axiscareers/jobs + JSON detail. CC hit ~72. CI run 47844858723: 60 rows exported (HF 429 tolerated where shown). Enabled."
     },
     {
       "code": "crossoverhealth_careers",
