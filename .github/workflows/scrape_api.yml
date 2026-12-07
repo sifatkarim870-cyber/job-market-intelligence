@@ -155,6 +155,10 @@ jobs:
           # nothing. Set the secret AND pass it here -- a secret that exists but
           # is not wired to the step is indistinguishable from no secret.
           USAJOBS_API_KEY: ${{ secrets.USAJOBS_API_KEY }}
+          # CI's runner disk is ephemeral. Archiving here would write a path into
+          # core.jobs.raw_html_ref that is gone after the job; local scheduler
+          # runs archive persistently, so CI stores NULL instead.
+          RAW_ARCHIVE_ENABLED: "0"
         run: uv run python ${{ matrix.script }}
 
       - name: Did the scraper persist any rows?

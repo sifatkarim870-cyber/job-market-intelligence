@@ -147,6 +147,8 @@ jobs:
           # the framework runners (run_html_scraper.py, run_browser_scraper.py)
           # read SOURCE_CODE when their own flag is absent.
           SOURCE_CODE: ${{ matrix.code }}
+          # Ephemeral runner disk: never store a raw_html_ref that will dangle.
+          RAW_ARCHIVE_ENABLED: "0"
         run: uv run python ${{ matrix.script }}
 
       - name: Did the scraper persist any rows?

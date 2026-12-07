@@ -141,6 +141,8 @@ jobs:
           # runner reads SOURCE_CODE, and the bespoke runners in this group
           # take no argument at all.
           SOURCE_CODE: ${{ matrix.code }}
+          # Ephemeral runner disk: never store a raw_html_ref that will dangle.
+          RAW_ARCHIVE_ENABLED: "0"
         run: uv run python ${{ matrix.script }}
 
       - name: Did the scraper persist any rows?
