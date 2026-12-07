@@ -42214,6 +42214,51 @@
       "max_env": "GRANICA_CAREERS_MAX_JOBS_PER_RUN",
       "enabled": true,
       "notes": "Granica Careers - Ashby keyless posting-api (api.ashbyhq.com/posting-api/job-board/granica); JSON board with full description. CC hit ~10. CI run 47868710716: 10 rows exported (HF 429 tolerated where shown). Enabled."
+    },
+    {
+      "code": "green_tree_school_and_services_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 45,
+      "max_env": "GREEN_TREE_SCHOOL_AND_SERVICES_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "Green Tree School And Services Careers - Ashby keyless posting-api (api.ashbyhq.com/posting-api/job-board/green-tree-school-and-services); JSON board with full description. CC hit ~10."
+    },
+    {
+      "code": "growthprotocol_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 45,
+      "max_env": "GROWTHPROTOCOL_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "Growthprotocol Careers - Ashby keyless posting-api (api.ashbyhq.com/posting-api/job-board/growthprotocol); JSON board with full description. CC hit ~10."
+    },
+    {
+      "code": "hanover_park_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 45,
+      "max_env": "HANOVER_PARK_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "Hanover Park Careers - Ashby keyless posting-api (api.ashbyhq.com/posting-api/job-board/hanover-park); JSON board with full description. CC hit ~10."
+    },
+    {
+      "code": "hookmusic_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 45,
+      "max_env": "HOOKMUSIC_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "Hookmusic Careers - Ashby keyless posting-api (api.ashbyhq.com/posting-api/job-board/hookmusic); JSON board with full description. CC hit ~10."
+    },
+    {
+      "code": "infinitus_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 45,
+      "max_env": "INFINITUS_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "Infinitus Careers - Ashby keyless posting-api (api.ashbyhq.com/posting-api/job-board/infinitus); JSON board with full description. CC hit ~10."
     }
   ]
 }
