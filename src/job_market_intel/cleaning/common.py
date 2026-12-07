@@ -190,6 +190,12 @@ class CleanedJob(BaseModel):
     #: re-parsing; ``None`` when the source published no salary text. Maps to
     #: ``salary.job_salaries.salary_raw_string``.
     salary_raw_string: str | None = None
+    #: Relative path to the Zstd-compressed raw payload archived for this
+    #: posting (see ``html_scraper/archive.py``). Content-addressed, so an
+    #: identical re-scrape reuses the same file. Maps to
+    #: ``core.jobs.raw_html_ref``. ``None`` when archiving is disabled or the
+    #: write failed (archiving is best-effort and never fails a scrape).
+    raw_html_ref: str | None = None
     data_quality_score: float
     raw_payload: dict
     currency_iso_code: str

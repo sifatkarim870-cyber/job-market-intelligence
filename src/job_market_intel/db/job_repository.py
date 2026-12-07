@@ -553,7 +553,8 @@ class JobRepository(AbstractRepository[Any]):
                         "work_schedule = COALESCE(:work_schedule, work_schedule), "
                         "skills_normalized = COALESCE(:skills_normalized, skills_normalized), "
                         "benefits_normalized = COALESCE(:benefits_normalized, benefits_normalized), "
-                        "raw_posting_date_text = COALESCE(:raw_posting_date_text, raw_posting_date_text) "
+                        "raw_posting_date_text = COALESCE(:raw_posting_date_text, raw_posting_date_text), "
+                        "raw_html_ref = COALESCE(:raw_html_ref, raw_html_ref) "
                         "WHERE job_id = :job_id AND posting_date = :posting_date"
                     ),
                     {
@@ -584,6 +585,7 @@ class JobRepository(AbstractRepository[Any]):
                         "skills_normalized": job.skills_normalized,
                         "benefits_normalized": job.benefits_normalized,
                         "raw_posting_date_text": job.raw_posting_date_text,
+                        "raw_html_ref": job.raw_html_ref,
                     },
                 )
                 # The salary row is refreshed here too. The content hash
@@ -657,6 +659,7 @@ class JobRepository(AbstractRepository[Any]):
                         "benefits_normalized = COALESCE(:benefits_normalized, benefits_normalized), "
                         "job_title_en = COALESCE(:job_title_en, job_title_en), "
                         "raw_posting_date_text = COALESCE(:raw_posting_date_text, raw_posting_date_text), "
+                        "raw_html_ref = COALESCE(:raw_html_ref, raw_html_ref), "
                         "last_scraped_at = now(), "
                         "last_scraping_session_id = "
                         "COALESCE(:session_id, last_scraping_session_id), "
@@ -695,6 +698,7 @@ class JobRepository(AbstractRepository[Any]):
                         "benefits_normalized": job.benefits_normalized,
                         "job_title_en": job.job_title_en,
                         "raw_posting_date_text": job.raw_posting_date_text,
+                        "raw_html_ref": job.raw_html_ref,
                         "session_id": session_id,
                         "job_id": job_id,
                         "posting_date": existing_posting_date,
@@ -799,14 +803,15 @@ class JobRepository(AbstractRepository[Any]):
                     "remote_work_type_id, job_category_id, application_url, application_method, visa_sponsorship, relocation_support, education_field_raw, education_field_normalized, experience_years_min, experience_years_max, seniority_role_type, is_managerial, work_schedule, skills_normalized, benefits_normalized, posting_date, posting_date_source, closing_date, "  # noqa: E501
                     "first_scraped_at, last_scraped_at, "
                     "last_scraping_session_id, "
-                    "job_status, content_hash, data_quality_score, job_title_en, raw_posting_date_text) "
+                    "job_status, content_hash, data_quality_score, job_title_en, raw_posting_date_text, raw_html_ref) "
                     "VALUES "
                     "(:source_id, :source_job_id, :original_url, :company_id, :job_title, "
                     ":location_id, :employment_type_id, :education_level_id, :experience_level_id, "
                     ":remote_work_type_id, :job_category_id, :application_url, :application_method, "
                     ":visa_sponsorship, :relocation_support, :education_field_raw, :education_field_normalized, :experience_years_min, :experience_years_max, :seniority_role_type, :is_managerial, :work_schedule, :skills_normalized, :benefits_normalized, :posting_date, :posting_date_source, :closing_date, "  # noqa: E501
                     "now(), now(), :session_id, "
-                    "'active', :content_hash, :data_quality_score, :job_title_en, :raw_posting_date_text) "
+                    "'active', :content_hash, :data_quality_score, :job_title_en, "
+                    ":raw_posting_date_text, :raw_html_ref) "
                     "RETURNING job_id"
                 ),
                 {
@@ -823,6 +828,7 @@ class JobRepository(AbstractRepository[Any]):
                     # CleanedJob.job_title_en's docstring.
                     "job_title_en": job.job_title_en,
                     "raw_posting_date_text": job.raw_posting_date_text,
+                    "raw_html_ref": job.raw_html_ref,
                     "location_id": location_id,
                     "employment_type_id": employment_type_id,
                     "education_level_id": education_level_id,

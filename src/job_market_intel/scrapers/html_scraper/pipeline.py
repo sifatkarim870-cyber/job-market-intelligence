@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+import re
 from typing import Any
 from urllib.parse import urlparse
 
@@ -11,6 +12,7 @@ from sqlalchemy import text
 
 from job_market_intel.db.session import get_session
 from job_market_intel.db.transaction import transaction
+from job_market_intel.scrapers.html_scraper.archive import archive_raw_payload
 from job_market_intel.scrapers.html_scraper.client import HtmlScraperClient
 from job_market_intel.scrapers.html_scraper.config import (
     HtmlScraperSettings,
@@ -19,6 +21,8 @@ from job_market_intel.scrapers.html_scraper.config import (
 from job_market_intel.scrapers.html_scraper.parser import HtmlScraperParser
 from job_market_intel.validation.html_scraper_quality import filter_postings
 from job_market_intel.validation.html_scraper_validator import HtmlScraperBatchValidator
+
+_HTTP_STATUS_RE = re.compile(r"\b(4\d\d|5\d\d)\s+(?:Client|Server)\s+Error", re.IGNORECASE)
 
 
 class HtmlScraperPipelineRunResult(BaseModel):
@@ -109,49 +113,18 @@ class HtmlScraperPipeline:
         if not store_db:
             logger.info("--no-db: skipping persistence")
             return result
+
+        self._archive_raw_payloads(raw_jobs, cleaned)
         with get_session() as session:
             repo: Any = JobRepository()
-            source_id = session.execute(
-                text("SELECT source_id FROM ref.sources WHERE source_code = :code"),
-                {"code": self._source_code},
-            ).scalar()
+            source_id = self._resolve_source_id(session)
             if source_id is None:
-                logger.info(
-                    "ref.sources has no row for source_code={!r}; auto-registering from site_config.",
-                    self._source_code,
-                )
-                with transaction(session):
-                    source_id = session.execute(
-                        text(
-                            """
-                            INSERT INTO ref.sources
-                                (source_code, source_name, source_type, base_url,
-                                 requires_auth, is_active)
-                            VALUES (:code, :name, 'job_board', :url, false, true)
-                            ON CONFLICT (source_code) DO UPDATE
-                                SET is_active = true
-                            RETURNING source_id
-                            """
-                        ),
-                        {
-                            "code": self._site_config.source_code,
-                            "name": self._site_config.source_name,
-                            "url": self._site_config.base_url,
-                        },
-                    ).scalar()
-            for job in cleaned:
-                try:
-                    with transaction(session):
-                        outcome = repo.save_cleaned_job(session, job, source_id=int(source_id))
-                    if outcome == "inserted":
-                        result.inserted_count += 1
-                    elif outcome == "updated":
-                        result.updated_count += 1
-                    else:
-                        result.unchanged_count += 1
-                except Exception as exc:  # noqa: BLE001
-                    result.failed_count += 1
-                    logger.warning("failed to persist {} job {}: {}", self._source_code, job.source_job_id, exc)
+                logger.error("could not resolve or register source_id for {}", self._source_code)
+                session.commit()
+                return result
+            session_id = self._open_scraping_session(session, repo, source_id)
+            self._persist_cleaned_jobs(session, repo, cleaned, source_id, session_id, result)
+            self._write_run_telemetry(session, repo, source_id, session_id, result, fetch_failures, report)
             session.commit()
         logger.info(
             "{} run complete: {} inserted, {} updated, {} unchanged, {} failed",
@@ -162,3 +135,167 @@ class HtmlScraperPipeline:
             result.failed_count,
         )
         return result
+
+    def _archive_raw_payloads(self, raw_jobs: list[dict], cleaned: list[Any]) -> None:
+        """Write each posting's raw payload to the content-addressed archive.
+
+        Best-effort by design (see ``archive.py``): a failed write leaves
+        ``raw_html_ref`` NULL and logs a warning, never failing the scrape.
+        """
+        url_to_html = {r.get("url"): r.get("html") for r in raw_jobs if r.get("url") and r.get("html")}
+        for job in cleaned:
+            raw = url_to_html.get(job.original_url)
+            if raw:
+                job.raw_html_ref = archive_raw_payload(raw, self._source_code, ext="html")
+
+    def _resolve_source_id(self, session: Any) -> int | None:
+        source_id = session.execute(
+            text("SELECT source_id FROM ref.sources WHERE source_code = :code"),
+            {"code": self._source_code},
+        ).scalar()
+        if source_id is not None:
+            return int(source_id)
+        logger.info(
+            "ref.sources has no row for source_code={!r}; auto-registering from site_config.",
+            self._source_code,
+        )
+        with transaction(session):
+            created = session.execute(
+                text(
+                    """
+                    INSERT INTO ref.sources
+                        (source_code, source_name, source_type, base_url,
+                         requires_auth, is_active)
+                    VALUES (:code, :name, 'job_board', :url, false, true)
+                    ON CONFLICT (source_code) DO UPDATE
+                        SET is_active = true
+                    RETURNING source_id
+                    """
+                ),
+                {
+                    "code": self._site_config.source_code,
+                    "name": self._site_config.source_name,
+                    "url": self._site_config.base_url,
+                },
+            ).scalar()
+        return int(created) if created is not None else None
+
+    def _open_scraping_session(self, session: Any, repo: Any, source_id: int) -> int | None:
+        try:
+            with transaction(session):
+                return repo.create_scraping_session(
+                    session,
+                    source_id,
+                    scraper_version="html_scraper",
+                    trigger_type="manual",
+                )
+        except Exception as exc:  # noqa: BLE001
+            logger.warning("could not open scraping session for {}: {}", self._source_code, exc)
+            return None
+
+    def _persist_cleaned_jobs(
+        self,
+        session: Any,
+        repo: Any,
+        cleaned: list[Any],
+        source_id: int,
+        session_id: int | None,
+        result: HtmlScraperPipelineRunResult,
+    ) -> None:
+        for job in cleaned:
+            try:
+                with transaction(session):
+                    outcome = repo.save_cleaned_job(session, job, source_id=source_id, session_id=session_id)
+                if outcome == "inserted":
+                    result.inserted_count += 1
+                elif outcome == "updated":
+                    result.updated_count += 1
+                else:
+                    result.unchanged_count += 1
+            except Exception as exc:  # noqa: BLE001
+                result.failed_count += 1
+                logger.warning("failed to persist {} job {}: {}", self._source_code, job.source_job_id, exc)
+
+    def _write_run_telemetry(
+        self,
+        session: Any,
+        repo: Any,
+        source_id: int,
+        session_id: int | None,
+        result: HtmlScraperPipelineRunResult,
+        fetch_failures: dict[str, str],
+        report: Any,
+    ) -> None:
+        try:
+            with transaction(session):
+                if session_id is not None:
+                    self._write_failed_scrapes(session, session_id, source_id, fetch_failures)
+                self._write_source_statistics(session, source_id, result)
+                if session_id is not None:
+                    repo.finish_scraping_session(
+                        session,
+                        session_id,
+                        status="completed" if report.passed else "completed_with_issues",
+                        jobs_found=result.raw_count,
+                        jobs_new=result.inserted_count,
+                        jobs_updated=result.updated_count,
+                        jobs_failed=result.failed_count + result.fetch_failures,
+                    )
+        except Exception as exc:  # noqa: BLE001
+            logger.warning("telemetry write failed for {}: {}", self._source_code, exc)
+
+    @staticmethod
+    def _classify_failure(message: str) -> tuple[str, int | None]:
+        """Map a fetch-error message to ``(error_type, http_status)``.
+
+        ``http_status`` is the real 4xx/5xx code when the message carries one
+        (e.g. requests' "403 Client Error"), and ``None`` for a timeout or a
+        connection error that never reached the server.
+        """
+        lowered = message.lower()
+        if "timeout" in lowered or "timed out" in lowered:
+            return "timeout", None
+        match = _HTTP_STATUS_RE.search(message)
+        if match:
+            return "http_error", int(match.group(1))
+        return "fetch_error", None
+
+    def _write_failed_scrapes(
+        self, session: Any, session_id: int, source_id: int, fetch_failures: dict[str, str]
+    ) -> None:
+        for url, message in fetch_failures.items():
+            error_type, http_status = self._classify_failure(str(message))
+            session.execute(
+                text(
+                    "INSERT INTO ops.failed_scrapes "
+                    "(session_id, source_id, url, error_type, error_message, http_status, retry_count) "
+                    "VALUES (:session_id, :source_id, :url, :error_type, :error_message, :http_status, 0)"
+                ),
+                {
+                    "session_id": session_id,
+                    "source_id": source_id,
+                    "url": url,
+                    "error_type": error_type,
+                    "error_message": str(message)[:2000],
+                    "http_status": http_status,
+                },
+            )
+
+    def _write_source_statistics(self, session: Any, source_id: int, result: HtmlScraperPipelineRunResult) -> None:
+        persisted = result.inserted_count + result.updated_count + result.unchanged_count
+        success_rate = (persisted / result.raw_count) if result.raw_count else 0.0
+        session.execute(
+            text(
+                "INSERT INTO ops.source_statistics "
+                "(source_id, stat_date, jobs_scraped, success_rate) "
+                "VALUES (:source_id, current_date, :jobs_scraped, :success_rate) "
+                "ON CONFLICT (source_id, stat_date) DO UPDATE "
+                "SET jobs_scraped = EXCLUDED.jobs_scraped, "
+                "success_rate = EXCLUDED.success_rate"
+            ),
+            {
+                "source_id": source_id,
+                "jobs_scraped": result.raw_count,
+                "success_rate": round(success_rate, 4),
+            },
+        )
