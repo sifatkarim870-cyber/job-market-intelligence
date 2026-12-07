@@ -41053,6 +41053,546 @@
       "max_env": "FLEETPRIDE_CAREERS_MAX_JOBS_PER_RUN",
       "enabled": true,
       "notes": "Fleetpride Careers - Workday keyless CXS API (fleetpride.wd1.myworkdayjobs.com/fleetpridecareer); POST /wday/cxs/fleetpride/fleetpridecareer/jobs + JSON detail. CC hit ~406. CI run 47817366155: 60 rows exported (HF 429 tolerated where shown). Enabled."
+    },
+    {
+      "code": "barrywehmiller_bwcareers_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 45,
+      "max_env": "BARRYWEHMILLER_BWCAREERS_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "Barrywehmiller Careers - Workday keyless CXS API (barrywehmiller.wd1.myworkdayjobs.com/BWCareers); POST /wday/cxs/barrywehmiller/BWCareers/jobs + JSON detail. CC hit ~434."
+    },
+    {
+      "code": "graybar_careers_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 45,
+      "max_env": "GRAYBAR_CAREERS_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "Graybar Careers - Workday keyless CXS API (graybar.wd1.myworkdayjobs.com/Careers); POST /wday/cxs/graybar/Careers/jobs + JSON detail. CC hit ~407."
+    },
+    {
+      "code": "fleetpride_fleetpridecareer_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 45,
+      "max_env": "FLEETPRIDE_FLEETPRIDECAREER_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "Fleetpride Careers - Workday keyless CXS API (fleetpride.wd1.myworkdayjobs.com/fleetpridecareer); POST /wday/cxs/fleetpride/fleetpridecareer/jobs + JSON detail. CC hit ~406."
+    },
+    {
+      "code": "gilead_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 45,
+      "max_env": "GILEAD_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "Gilead Careers - Workday keyless CXS API (gilead.wd1.myworkdayjobs.com/gileadcareers); POST /wday/cxs/gilead/gileadcareers/jobs + JSON detail. CC hit ~393."
+    },
+    {
+      "code": "aig_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 45,
+      "max_env": "AIG_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "Aig Careers - Workday keyless CXS API (aig.wd1.myworkdayjobs.com/aig); POST /wday/cxs/aig/aig/jobs + JSON detail. CC hit ~391."
+    },
+    {
+      "code": "avav_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 45,
+      "max_env": "AVAV_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "Avav Careers - Workday keyless CXS API (avav.wd1.myworkdayjobs.com/AVAV); POST /wday/cxs/avav/AVAV/jobs + JSON detail. CC hit ~391."
+    },
+    {
+      "code": "gobeacon_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 45,
+      "max_env": "GOBEACON_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "Gobeacon Careers - Workday keyless CXS API (gobeacon.wd1.myworkdayjobs.com/beaconmobilitycareers); POST /wday/cxs/gobeacon/beaconmobilitycareers/jobs + JSON detail. CC hit ~391."
+    },
+    {
+      "code": "crhc_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 45,
+      "max_env": "CRHC_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "Crhc Careers - Workday keyless CXS API (crhc.wd1.myworkdayjobs.com/Concord_Careers); POST /wday/cxs/crhc/Concord_Careers/jobs + JSON detail. CC hit ~387."
+    },
+    {
+      "code": "costar_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 45,
+      "max_env": "COSTAR_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "Costar Careers - Workday keyless CXS API (costar.wd1.myworkdayjobs.com/CoStarCareers); POST /wday/cxs/costar/CoStarCareers/jobs + JSON detail. CC hit ~385."
+    },
+    {
+      "code": "curtisswright_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 45,
+      "max_env": "CURTISSWRIGHT_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "Curtisswright Careers - Workday keyless CXS API (curtisswright.wd1.myworkdayjobs.com/CW_External_Career_Site); POST /wday/cxs/curtisswright/CW_External_Career_Site/jobs + JSON detail. CC hit ~380."
+    },
+    {
+      "code": "genmills_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 45,
+      "max_env": "GENMILLS_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "Genmills Careers - Workday keyless CXS API (genmills.wd1.myworkdayjobs.com/GMI_External_Careers); POST /wday/cxs/genmills/GMI_External_Careers/jobs + JSON detail. CC hit ~380."
+    },
+    {
+      "code": "flowserve_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 45,
+      "max_env": "FLOWSERVE_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "Flowserve Careers - Workday keyless CXS API (flowserve.wd1.myworkdayjobs.com/applied); POST /wday/cxs/flowserve/applied/jobs + JSON detail. CC hit ~367."
+    },
+    {
+      "code": "aampower_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 45,
+      "max_env": "AAMPOWER_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "Aampower Careers - Workday keyless CXS API (aampower.wd1.myworkdayjobs.com/AAM-Career-Site); POST /wday/cxs/aampower/AAM-Career-Site/jobs + JSON detail. CC hit ~360."
+    },
+    {
+      "code": "americanredcross_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 45,
+      "max_env": "AMERICANREDCROSS_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "Americanredcross Careers - Workday keyless CXS API (americanredcross.wd1.myworkdayjobs.com/American_Red_Cross_Careers); POST /wday/cxs/americanredcross/American_Red_Cross_Careers/jobs + JSON detail. CC hit ~347."
+    },
+    {
+      "code": "denverhealth_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 45,
+      "max_env": "DENVERHEALTH_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "Denverhealth Careers - Workday keyless CXS API (denverhealth.wd1.myworkdayjobs.com/DHHA-Main); POST /wday/cxs/denverhealth/DHHA-Main/jobs + JSON detail. CC hit ~336."
+    },
+    {
+      "code": "flcancer_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 45,
+      "max_env": "FLCANCER_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "Flcancer Careers - Workday keyless CXS API (flcancer.wd1.myworkdayjobs.com/FLCancer_Careers); POST /wday/cxs/flcancer/FLCancer_Careers/jobs + JSON detail. CC hit ~329."
+    },
+    {
+      "code": "catalent_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 45,
+      "max_env": "CATALENT_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "Catalent Careers - Workday keyless CXS API (catalent.wd1.myworkdayjobs.com/External); POST /wday/cxs/catalent/External/jobs + JSON detail. CC hit ~313."
+    },
+    {
+      "code": "equinix_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 45,
+      "max_env": "EQUINIX_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "Equinix Careers - Workday keyless CXS API (equinix.wd1.myworkdayjobs.com/External); POST /wday/cxs/equinix/External/jobs + JSON detail. CC hit ~306."
+    },
+    {
+      "code": "fedex_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 45,
+      "max_env": "FEDEX_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "Fedex Careers - Workday keyless CXS API (fedex.wd1.myworkdayjobs.com/FXE-EU_External); POST /wday/cxs/fedex/FXE-EU_External/jobs + JSON detail. CC hit ~303."
+    },
+    {
+      "code": "coreandmain_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 45,
+      "max_env": "COREANDMAIN_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "Coreandmain Careers - Workday keyless CXS API (coreandmain.wd1.myworkdayjobs.com/coreandmain); POST /wday/cxs/coreandmain/coreandmain/jobs + JSON detail. CC hit ~295."
+    },
+    {
+      "code": "envista_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 45,
+      "max_env": "ENVISTA_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "Envista Careers - Workday keyless CXS API (envista.wd1.myworkdayjobs.com/envistacareers); POST /wday/cxs/envista/envistacareers/jobs + JSON detail. CC hit ~287."
+    },
+    {
+      "code": "dexcom_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 45,
+      "max_env": "DEXCOM_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "Dexcom Careers - Workday keyless CXS API (dexcom.wd1.myworkdayjobs.com/Dexcom); POST /wday/cxs/dexcom/Dexcom/jobs + JSON detail. CC hit ~286."
+    },
+    {
+      "code": "bbinsurance_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 45,
+      "max_env": "BBINSURANCE_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "Bbinsurance Careers - Workday keyless CXS API (bbinsurance.wd1.myworkdayjobs.com/careers); POST /wday/cxs/bbinsurance/careers/jobs + JSON detail. CC hit ~278."
+    },
+    {
+      "code": "heinz_kraftheinz_careers_bc_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 45,
+      "max_env": "HEINZ_KRAFTHEINZ_CAREERS_BC_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "Heinz Careers - Workday keyless CXS API (heinz.wd1.myworkdayjobs.com/KraftHeinz_Careers_BC); POST /wday/cxs/heinz/KraftHeinz_Careers_BC/jobs + JSON detail. CC hit ~267."
+    },
+    {
+      "code": "gtlaw_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 45,
+      "max_env": "GTLAW_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "Gtlaw Careers - Workday keyless CXS API (gtlaw.wd1.myworkdayjobs.com/GTLAW); POST /wday/cxs/gtlaw/GTLAW/jobs + JSON detail. CC hit ~263."
+    },
+    {
+      "code": "elevancehealth_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 45,
+      "max_env": "ELEVANCEHEALTH_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "Elevancehealth Careers - Workday keyless CXS API (elevancehealth.wd1.myworkdayjobs.com/ANT); POST /wday/cxs/elevancehealth/ANT/jobs + JSON detail. CC hit ~253."
+    },
+    {
+      "code": "henryschein_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 45,
+      "max_env": "HENRYSCHEIN_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "Henryschein Careers - Workday keyless CXS API (henryschein.wd1.myworkdayjobs.com/External_Careers); POST /wday/cxs/henryschein/External_Careers/jobs + JSON detail. CC hit ~248."
+    },
+    {
+      "code": "gapinc_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 45,
+      "max_env": "GAPINC_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "Gapinc Careers - Workday keyless CXS API (gapinc.wd1.myworkdayjobs.com/GAPINC); POST /wday/cxs/gapinc/GAPINC/jobs + JSON detail. CC hit ~238."
+    },
+    {
+      "code": "gi_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 45,
+      "max_env": "GI_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "Gi Careers - Workday keyless CXS API (gi.wd1.myworkdayjobs.com/Global_Infrastructure); POST /wday/cxs/gi/Global_Infrastructure/jobs + JSON detail. CC hit ~237."
+    },
+    {
+      "code": "ensign_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 45,
+      "max_env": "ENSIGN_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "Ensign Careers - Workday keyless CXS API (ensign.wd1.myworkdayjobs.com/SNPCareerSite); POST /wday/cxs/ensign/SNPCareerSite/jobs + JSON detail. CC hit ~234."
+    },
+    {
+      "code": "aresmgmt_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 45,
+      "max_env": "ARESMGMT_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "Aresmgmt Careers - Workday keyless CXS API (aresmgmt.wd1.myworkdayjobs.com/External); POST /wday/cxs/aresmgmt/External/jobs + JSON detail. CC hit ~231."
+    },
+    {
+      "code": "blackrock_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 45,
+      "max_env": "BLACKROCK_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "Blackrock Careers - Workday keyless CXS API (blackrock.wd1.myworkdayjobs.com/BlackRock_Professional); POST /wday/cxs/blackrock/BlackRock_Professional/jobs + JSON detail. CC hit ~230."
+    },
+    {
+      "code": "archildrens_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 45,
+      "max_env": "ARCHILDRENS_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "Archildrens Careers - Workday keyless CXS API (archildrens.wd1.myworkdayjobs.com/External_Career_Site); POST /wday/cxs/archildrens/External_Career_Site/jobs + JSON detail. CC hit ~221."
+    },
+    {
+      "code": "essentiahealth_essentia_health_credentialed_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 45,
+      "max_env": "ESSENTIAHEALTH_ESSENTIA_HEALTH_CREDENTIALED_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "Essentiahealth Careers - Workday keyless CXS API (essentiahealth.wd1.myworkdayjobs.com/Essentia_Health_Credentialed); POST /wday/cxs/essentiahealth/Essentia_Health_Credentialed/jobs + JSON detail. CC hit ~221."
+    },
+    {
+      "code": "hcsc_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 45,
+      "max_env": "HCSC_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "Hcsc Careers - Workday keyless CXS API (hcsc.wd1.myworkdayjobs.com/HCSC_External); POST /wday/cxs/hcsc/HCSC_External/jobs + JSON detail. CC hit ~220."
+    },
+    {
+      "code": "acrisure_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 45,
+      "max_env": "ACRISURE_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "Acrisure Careers - Workday keyless CXS API (acrisure.wd1.myworkdayjobs.com/Acrisure); POST /wday/cxs/acrisure/Acrisure/jobs + JSON detail. CC hit ~217."
+    },
+    {
+      "code": "gcu_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 45,
+      "max_env": "GCU_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "Gcu Careers - Workday keyless CXS API (gcu.wd1.myworkdayjobs.com/GCU); POST /wday/cxs/gcu/GCU/jobs + JSON detail. CC hit ~213."
+    },
+    {
+      "code": "ghc_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 45,
+      "max_env": "GHC_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "Ghc Careers - Workday keyless CXS API (ghc.wd1.myworkdayjobs.com/Residential_Careers); POST /wday/cxs/ghc/Residential_Careers/jobs + JSON detail. CC hit ~212."
+    },
+    {
+      "code": "archgroup_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 45,
+      "max_env": "ARCHGROUP_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "Archgroup Careers - Workday keyless CXS API (archgroup.wd1.myworkdayjobs.com/Careers); POST /wday/cxs/archgroup/Careers/jobs + JSON detail. CC hit ~195."
+    },
+    {
+      "code": "dowjones_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 45,
+      "max_env": "DOWJONES_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "Dowjones Careers - Workday keyless CXS API (dowjones.wd1.myworkdayjobs.com/Dow_Jones_Career); POST /wday/cxs/dowjones/Dow_Jones_Career/jobs + JSON detail. CC hit ~188."
+    },
+    {
+      "code": "boystown_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 45,
+      "max_env": "BOYSTOWN_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "Boystown Careers - Workday keyless CXS API (boystown.wd1.myworkdayjobs.com/boystowncareers); POST /wday/cxs/boystown/boystowncareers/jobs + JSON detail. CC hit ~187."
+    },
+    {
+      "code": "dow_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 45,
+      "max_env": "DOW_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "Dow Careers - Workday keyless CXS API (dow.wd1.myworkdayjobs.com/ExternalCareers); POST /wday/cxs/dow/ExternalCareers/jobs + JSON detail. CC hit ~186."
+    },
+    {
+      "code": "geico_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 45,
+      "max_env": "GEICO_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "Geico Careers - Workday keyless CXS API (geico.wd1.myworkdayjobs.com/External); POST /wday/cxs/geico/External/jobs + JSON detail. CC hit ~185."
+    },
+    {
+      "code": "csl_csl_external_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 45,
+      "max_env": "CSL_CSL_EXTERNAL_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "Csl Careers - Workday keyless CXS API (csl.wd1.myworkdayjobs.com/CSL_External); POST /wday/cxs/csl/CSL_External/jobs + JSON detail. CC hit ~184."
+    },
+    {
+      "code": "genesys_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 45,
+      "max_env": "GENESYS_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "Genesys Careers - Workday keyless CXS API (genesys.wd1.myworkdayjobs.com/Genesys); POST /wday/cxs/genesys/Genesys/jobs + JSON detail. CC hit ~183."
+    },
+    {
+      "code": "fedex_fxe_lac_external_career_site_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 45,
+      "max_env": "FEDEX_FXE_LAC_EXTERNAL_CAREER_SITE_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "Fedex Careers - Workday keyless CXS API (fedex.wd1.myworkdayjobs.com/FXE-LAC_External_Career_Site); POST /wday/cxs/fedex/FXE-LAC_External_Career_Site/jobs + JSON detail. CC hit ~182."
+    },
+    {
+      "code": "cornell_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 45,
+      "max_env": "CORNELL_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "Cornell Careers - Workday keyless CXS API (cornell.wd1.myworkdayjobs.com/CornellCareerPage); POST /wday/cxs/cornell/CornellCareerPage/jobs + JSON detail. CC hit ~179."
+    },
+    {
+      "code": "abcsupply_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 45,
+      "max_env": "ABCSUPPLY_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "Abcsupply Careers - Workday keyless CXS API (abcsupply.wd1.myworkdayjobs.com/ABCSupplyCareers); POST /wday/cxs/abcsupply/ABCSupplyCareers/jobs + JSON detail. CC hit ~178."
+    },
+    {
+      "code": "acg_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 45,
+      "max_env": "ACG_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "Acg Careers - Workday keyless CXS API (acg.wd1.myworkdayjobs.com/Careers); POST /wday/cxs/acg/Careers/jobs + JSON detail. CC hit ~171."
+    },
+    {
+      "code": "goodwillaz_goodwillsfb_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 45,
+      "max_env": "GOODWILLAZ_GOODWILLSFB_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "Goodwillaz Careers - Workday keyless CXS API (goodwillaz.wd1.myworkdayjobs.com/GoodwillSFB); POST /wday/cxs/goodwillaz/GoodwillSFB/jobs + JSON detail. CC hit ~170."
+    },
+    {
+      "code": "cableone_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 45,
+      "max_env": "CABLEONE_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "Cableone Careers - Workday keyless CXS API (cableone.wd1.myworkdayjobs.com/Cable_One_External_Careers); POST /wday/cxs/cableone/Cable_One_External_Careers/jobs + JSON detail. CC hit ~166."
+    },
+    {
+      "code": "capgroup_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 45,
+      "max_env": "CAPGROUP_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "Capgroup Careers - Workday keyless CXS API (capgroup.wd1.myworkdayjobs.com/capitalgroupcareers); POST /wday/cxs/capgroup/capitalgroupcareers/jobs + JSON detail. CC hit ~160."
+    },
+    {
+      "code": "dlapiper_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 45,
+      "max_env": "DLAPIPER_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "Dlapiper Careers - Workday keyless CXS API (dlapiper.wd1.myworkdayjobs.com/dlapiper); POST /wday/cxs/dlapiper/dlapiper/jobs + JSON detail. CC hit ~155."
+    },
+    {
+      "code": "associatedbank_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 45,
+      "max_env": "ASSOCIATEDBANK_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "Associatedbank Careers - Workday keyless CXS API (associatedbank.wd1.myworkdayjobs.com/external_careers); POST /wday/cxs/associatedbank/external_careers/jobs + JSON detail. CC hit ~148."
+    },
+    {
+      "code": "drivetime_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 45,
+      "max_env": "DRIVETIME_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "Drivetime Careers - Workday keyless CXS API (drivetime.wd1.myworkdayjobs.com/DriveTime); POST /wday/cxs/drivetime/DriveTime/jobs + JSON detail. CC hit ~144."
+    },
+    {
+      "code": "armaninollp_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 45,
+      "max_env": "ARMANINOLLP_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "Armaninollp Careers - Workday keyless CXS API (armaninollp.wd1.myworkdayjobs.com/Armanino); POST /wday/cxs/armaninollp/Armanino/jobs + JSON detail. CC hit ~143."
+    },
+    {
+      "code": "blackstone_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 45,
+      "max_env": "BLACKSTONE_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "Blackstone Careers - Workday keyless CXS API (blackstone.wd1.myworkdayjobs.com/Blackstone_Careers); POST /wday/cxs/blackstone/Blackstone_Careers/jobs + JSON detail. CC hit ~139."
+    },
+    {
+      "code": "baldwin_baldwin_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 45,
+      "max_env": "BALDWIN_BALDWIN_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "Baldwin Careers - Workday keyless CXS API (baldwin.wd1.myworkdayjobs.com/Baldwin); POST /wday/cxs/baldwin/Baldwin/jobs + JSON detail. CC hit ~135."
+    },
+    {
+      "code": "corebridgefinancial_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 45,
+      "max_env": "COREBRIDGEFINANCIAL_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "Corebridgefinancial Careers - Workday keyless CXS API (corebridgefinancial.wd1.myworkdayjobs.com/CorebridgeFinancial); POST /wday/cxs/corebridgefinancial/CorebridgeFinancial/jobs + JSON detail. CC hit ~135."
+    },
+    {
+      "code": "assurant_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 45,
+      "max_env": "ASSURANT_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "Assurant Careers - Workday keyless CXS API (assurant.wd1.myworkdayjobs.com/Assurant_Careers); POST /wday/cxs/assurant/Assurant_Careers/jobs + JSON detail. CC hit ~134."
     }
   ]
 }
