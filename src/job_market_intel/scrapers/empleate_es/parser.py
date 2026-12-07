@@ -392,6 +392,8 @@ class EmpleateEsParser:
             # The listing has no expiration field; ``open/offer/load/<id>``
             # carries one but would cost a request per ad for a single date.
             closing_date=None,
+            raw_posting_date_text=document.get("fechaCreacion"),
+            salary_raw_string=raw_payload.get("salary_display"),
             data_quality_score=round(min(score, 0.95), 2),
             raw_payload=raw_payload,
             currency_iso_code="EUR",

@@ -700,6 +700,7 @@ class JobupChParser:
             original_url=raw.url,
             posting_date=posting_date,
             closing_date=closing_date,
+            raw_posting_date_text=(json_ld.get("datePosted") or (posting_date.isoformat() if posting_date else None)),
             data_quality_score=round(min(score, 0.95), 2),
             raw_payload=raw_payload,
             currency_iso_code=currency,

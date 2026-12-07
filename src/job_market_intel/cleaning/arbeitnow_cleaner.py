@@ -112,6 +112,7 @@ class ArbeitnowCleaner:
             apply_url=raw_job.url,
             original_url=raw_job.url,
             posting_date=raw_job.created_at,
+            raw_posting_date_text=(raw_job.created_at.isoformat() if raw_job.created_at else None),
             # closing_date intentionally omitted: Arbeitnow exposes no
             # posting-expiration field.
             data_quality_score=_compute_data_quality_score(

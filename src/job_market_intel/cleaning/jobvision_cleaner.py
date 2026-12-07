@@ -194,6 +194,8 @@ class JobvisionCleaner:
             original_url=raw_job.original_url,
             posting_date=raw_job.posting_date,
             closing_date=raw_job.closing_date,
+            raw_posting_date_text=(raw_job.posting_date.isoformat() if raw_job.posting_date else None),
+            salary_raw_string=raw_job.salary_title_fa,
             data_quality_score=_compute_data_quality_score(
                 salary_disclosed=salary_disclosed,
                 location_cleaned=location_cleaned,

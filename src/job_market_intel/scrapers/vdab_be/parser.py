@@ -419,6 +419,7 @@ class VdabParser:
             original_url=raw.url,
             posting_date=posting_date,
             closing_date=closing_date,
+            raw_posting_date_text=(job_posting.get("datePosted") or payload.get("eerstePublicatieDatum")),
             data_quality_score=quality,
             raw_payload=raw_payload,
             currency_iso_code=HOME_CURRENCY,

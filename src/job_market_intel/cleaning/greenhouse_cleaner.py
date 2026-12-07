@@ -139,6 +139,11 @@ class GreenhouseCleaner:
             apply_url=raw_job.absolute_url,
             original_url=raw_job.absolute_url,
             posting_date=raw_job.first_published or raw_job.updated_at,
+            raw_posting_date_text=(
+                (raw_job.first_published or raw_job.updated_at).isoformat()
+                if (raw_job.first_published or raw_job.updated_at)
+                else None
+            ),
             # closing_date intentionally omitted: Greenhouse exposes no
             # posting-expiration field.
             data_quality_score=_compute_data_quality_score(

@@ -242,6 +242,8 @@ class JobinjaCleaner:
             original_url=raw_job.original_url,
             posting_date=raw_job.posting_date,
             closing_date=raw_job.closing_date,
+            raw_posting_date_text=(raw_job.posting_date.isoformat() if raw_job.posting_date else None),
+            salary_raw_string=(" ".join(raw_job.salary_text_spans) or None),
             data_quality_score=_compute_data_quality_score(
                 salary_disclosed=salary_disclosed,
                 location_cleaned=location_cleaned,
