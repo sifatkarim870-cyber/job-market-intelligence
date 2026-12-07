@@ -8,6 +8,7 @@ from __future__ import annotations
 
 import re
 from datetime import date, datetime
+from email.utils import parsedate_to_datetime
 from typing import Any
 from urllib.parse import urlparse
 
@@ -98,6 +99,11 @@ def _parse_date(text: str | None) -> date | None:
             return date(int(match.group(1)), int(match.group(2)), int(match.group(3)))
         except ValueError:
             return None
+    # RFC 2822 (RSS/Atom feeds: "Wed, 18 Nov 2026 00:00:00 +0530").
+    try:
+        return parsedate_to_datetime(text).date()
+    except (TypeError, ValueError):
+        pass
     return None
 
 
@@ -781,6 +787,12 @@ def parse_detail(
     employment_type = _extract_field(soup, sel.employment_type) if sel.employment_type else None
     salary = _extract_field(soup, sel.salary) if sel.salary else None
     posted_date_text = _extract_field(soup, sel.posted_date) if sel.posted_date else None
+    # A JSON-mapped detail renders these into ``#salary`` / ``#posted_date``
+    # (see ``mapped_json_html``); fall back to those nodes so a map-driven board
+    # (Workday, Ashby, Recruiterbox, ...) actually reads its date and pay text
+    # instead of silently storing the scrape date.
+    salary = salary or _extract_field(soup, "#salary")
+    posted_date_text = posted_date_text or _extract_field(soup, "#posted_date")
     # A JSON-mapped detail renders the mapped deadline into ``#closing_date``
     # (see ``mapped_json_html``); a plain HTML board simply has no such node.
     closing_date_text = _extract_field(soup, "#closing_date")
