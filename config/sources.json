@@ -38884,6 +38884,897 @@
       "max_env": "HARTWICKCOLLEGE_CAREERS_MAX_JOBS_PER_RUN",
       "enabled": true,
       "notes": "Hartwickcollege Careers - JazzHR keyless board (hartwickcollege.applytojob.com); listing /apply/jobs anchors + detail JSON-LD JobPosting. CC hit ~30. CI run 47767986257: 30 rows exported (HF 429 tolerated where shown). Enabled."
+    },
+    {
+      "code": "sentinelgroup_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 45,
+      "max_env": "SENTINELGROUP_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "Sentinelgroup Careers - JazzHR keyless board (sentinelgroup.applytojob.com); listing /apply/jobs anchors + detail CSS .job_title/.job_company/.job_meta/.job_description with JSON-LD gap-fill. CC hit ~14."
+    },
+    {
+      "code": "sterlingautomotivegroup_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 45,
+      "max_env": "STERLINGAUTOMOTIVEGROUP_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "Sterlingautomotivegroup Careers - JazzHR keyless board (sterlingautomotivegroup.applytojob.com); listing /apply/jobs anchors + detail CSS .job_title/.job_company/.job_meta/.job_description with JSON-LD gap-fill. CC hit ~14."
+    },
+    {
+      "code": "yorkvilleuniversity_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 45,
+      "max_env": "YORKVILLEUNIVERSITY_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "Yorkvilleuniversity Careers - JazzHR keyless board (yorkvilleuniversity.applytojob.com); listing /apply/jobs anchors + detail CSS .job_title/.job_company/.job_meta/.job_description with JSON-LD gap-fill. CC hit ~14."
+    },
+    {
+      "code": "dtprosusa_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 45,
+      "max_env": "DTPROSUSA_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "Dtprosusa Careers - JazzHR keyless board (dtprosusa.applytojob.com); listing /apply/jobs anchors + detail CSS .job_title/.job_company/.job_meta/.job_description with JSON-LD gap-fill. CC hit ~13."
+    },
+    {
+      "code": "henryscheinone_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 45,
+      "max_env": "HENRYSCHEINONE_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "Henryscheinone Careers - JazzHR keyless board (henryscheinone.applytojob.com); listing /apply/jobs anchors + detail CSS .job_title/.job_company/.job_meta/.job_description with JSON-LD gap-fill. CC hit ~13."
+    },
+    {
+      "code": "thehatchgroupinc_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 45,
+      "max_env": "THEHATCHGROUPINC_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "Thehatchgroupinc Careers - JazzHR keyless board (thehatchgroupinc.applytojob.com); listing /apply/jobs anchors + detail CSS .job_title/.job_company/.job_meta/.job_description with JSON-LD gap-fill. CC hit ~13."
+    },
+    {
+      "code": "aboutplay_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 45,
+      "max_env": "ABOUTPLAY_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "Aboutplay Careers - JazzHR keyless board (aboutplay.applytojob.com); listing /apply/jobs anchors + detail CSS .job_title/.job_company/.job_meta/.job_description with JSON-LD gap-fill. CC hit ~12."
+    },
+    {
+      "code": "ahbl_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 45,
+      "max_env": "AHBL_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "Ahbl Careers - JazzHR keyless board (ahbl.applytojob.com); listing /apply/jobs anchors + detail CSS .job_title/.job_company/.job_meta/.job_description with JSON-LD gap-fill. CC hit ~12."
+    },
+    {
+      "code": "alexandriainsights_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 45,
+      "max_env": "ALEXANDRIAINSIGHTS_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "Alexandriainsights Careers - JazzHR keyless board (alexandriainsights.applytojob.com); listing /apply/jobs anchors + detail CSS .job_title/.job_company/.job_meta/.job_description with JSON-LD gap-fill. CC hit ~12."
+    },
+    {
+      "code": "arizonaautismunited_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 45,
+      "max_env": "ARIZONAAUTISMUNITED_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "Arizonaautismunited Careers - JazzHR keyless board (arizonaautismunited.applytojob.com); listing /apply/jobs anchors + detail CSS .job_title/.job_company/.job_meta/.job_description with JSON-LD gap-fill. CC hit ~12."
+    },
+    {
+      "code": "biotabhealthcare_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 45,
+      "max_env": "BIOTABHEALTHCARE_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "Biotabhealthcare Careers - JazzHR keyless board (biotabhealthcare.applytojob.com); listing /apply/jobs anchors + detail CSS .job_title/.job_company/.job_meta/.job_description with JSON-LD gap-fill. CC hit ~12."
+    },
+    {
+      "code": "bradysullivan_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 45,
+      "max_env": "BRADYSULLIVAN_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "Bradysullivan Careers - JazzHR keyless board (bradysullivan.applytojob.com); listing /apply/jobs anchors + detail CSS .job_title/.job_company/.job_meta/.job_description with JSON-LD gap-fill. CC hit ~12."
+    },
+    {
+      "code": "greenwoodcounty_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 45,
+      "max_env": "GREENWOODCOUNTY_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "Greenwoodcounty Careers - JazzHR keyless board (greenwoodcounty.applytojob.com); listing /apply/jobs anchors + detail CSS .job_title/.job_company/.job_meta/.job_description with JSON-LD gap-fill. CC hit ~12."
+    },
+    {
+      "code": "grubbproperties_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 45,
+      "max_env": "GRUBBPROPERTIES_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "Grubbproperties Careers - JazzHR keyless board (grubbproperties.applytojob.com); listing /apply/jobs anchors + detail CSS .job_title/.job_company/.job_meta/.job_description with JSON-LD gap-fill. CC hit ~12."
+    },
+    {
+      "code": "heritage_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 45,
+      "max_env": "HERITAGE_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "Heritage Careers - JazzHR keyless board (heritage.applytojob.com); listing /apply/jobs anchors + detail CSS .job_title/.job_company/.job_meta/.job_description with JSON-LD gap-fill. CC hit ~12."
+    },
+    {
+      "code": "miles_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 45,
+      "max_env": "MILES_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "Miles Careers - JazzHR keyless board (miles.applytojob.com); listing /apply/jobs anchors + detail CSS .job_title/.job_company/.job_meta/.job_description with JSON-LD gap-fill. CC hit ~12."
+    },
+    {
+      "code": "nationalhealthtransport_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 45,
+      "max_env": "NATIONALHEALTHTRANSPORT_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "Nationalhealthtransport Careers - JazzHR keyless board (nationalhealthtransport.applytojob.com); listing /apply/jobs anchors + detail CSS .job_title/.job_company/.job_meta/.job_description with JSON-LD gap-fill. CC hit ~12."
+    },
+    {
+      "code": "theoutreachteam_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 45,
+      "max_env": "THEOUTREACHTEAM_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "Theoutreachteam Careers - JazzHR keyless board (theoutreachteam.applytojob.com); listing /apply/jobs anchors + detail CSS .job_title/.job_company/.job_meta/.job_description with JSON-LD gap-fill. CC hit ~12."
+    },
+    {
+      "code": "alterationspecialists_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 45,
+      "max_env": "ALTERATIONSPECIALISTS_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "Alterationspecialists Careers - JazzHR keyless board (alterationspecialists.applytojob.com); listing /apply/jobs anchors + detail CSS .job_title/.job_company/.job_meta/.job_description with JSON-LD gap-fill. CC hit ~11."
+    },
+    {
+      "code": "balanceclaims_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 45,
+      "max_env": "BALANCECLAIMS_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "Balanceclaims Careers - JazzHR keyless board (balanceclaims.applytojob.com); listing /apply/jobs anchors + detail CSS .job_title/.job_company/.job_meta/.job_description with JSON-LD gap-fill. CC hit ~11."
+    },
+    {
+      "code": "branchinternational_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 45,
+      "max_env": "BRANCHINTERNATIONAL_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "Branchinternational Careers - JazzHR keyless board (branchinternational.applytojob.com); listing /apply/jobs anchors + detail CSS .job_title/.job_company/.job_meta/.job_description with JSON-LD gap-fill. CC hit ~11."
+    },
+    {
+      "code": "camgiancorporation_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 45,
+      "max_env": "CAMGIANCORPORATION_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "Camgiancorporation Careers - JazzHR keyless board (camgiancorporation.applytojob.com); listing /apply/jobs anchors + detail CSS .job_title/.job_company/.job_meta/.job_description with JSON-LD gap-fill. CC hit ~11."
+    },
+    {
+      "code": "directagents_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 45,
+      "max_env": "DIRECTAGENTS_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "Directagents Careers - JazzHR keyless board (directagents.applytojob.com); listing /apply/jobs anchors + detail CSS .job_title/.job_company/.job_meta/.job_description with JSON-LD gap-fill. CC hit ~11."
+    },
+    {
+      "code": "elucid_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 45,
+      "max_env": "ELUCID_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "Elucid Careers - JazzHR keyless board (elucid.applytojob.com); listing /apply/jobs anchors + detail CSS .job_title/.job_company/.job_meta/.job_description with JSON-LD gap-fill. CC hit ~11."
+    },
+    {
+      "code": "grossmansolutions_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 45,
+      "max_env": "GROSSMANSOLUTIONS_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "Grossmansolutions Careers - JazzHR keyless board (grossmansolutions.applytojob.com); listing /apply/jobs anchors + detail CSS .job_title/.job_company/.job_meta/.job_description with JSON-LD gap-fill. CC hit ~11."
+    },
+    {
+      "code": "lastmilehealth_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 45,
+      "max_env": "LASTMILEHEALTH_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "Lastmilehealth Careers - JazzHR keyless board (lastmilehealth.applytojob.com); listing /apply/jobs anchors + detail CSS .job_title/.job_company/.job_meta/.job_description with JSON-LD gap-fill. CC hit ~11."
+    },
+    {
+      "code": "springwell_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 45,
+      "max_env": "SPRINGWELL_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "Springwell Careers - JazzHR keyless board (springwell.applytojob.com); listing /apply/jobs anchors + detail CSS .job_title/.job_company/.job_meta/.job_description with JSON-LD gap-fill. CC hit ~11."
+    },
+    {
+      "code": "suntribegroup_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 45,
+      "max_env": "SUNTRIBEGROUP_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "Suntribegroup Careers - JazzHR keyless board (suntribegroup.applytojob.com); listing /apply/jobs anchors + detail CSS .job_title/.job_company/.job_meta/.job_description with JSON-LD gap-fill. CC hit ~11."
+    },
+    {
+      "code": "themorancompany_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 45,
+      "max_env": "THEMORANCOMPANY_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "Themorancompany Careers - JazzHR keyless board (themorancompany.applytojob.com); listing /apply/jobs anchors + detail CSS .job_title/.job_company/.job_meta/.job_description with JSON-LD gap-fill. CC hit ~11."
+    },
+    {
+      "code": "antler_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 45,
+      "max_env": "ANTLER_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "Antler Careers - JazzHR keyless board (antler.applytojob.com); listing /apply/jobs anchors + detail CSS .job_title/.job_company/.job_meta/.job_description with JSON-LD gap-fill. CC hit ~10."
+    },
+    {
+      "code": "bcrta_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 45,
+      "max_env": "BCRTA_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "Bcrta Careers - JazzHR keyless board (bcrta.applytojob.com); listing /apply/jobs anchors + detail CSS .job_title/.job_company/.job_meta/.job_description with JSON-LD gap-fill. CC hit ~10."
+    },
+    {
+      "code": "beonesolutions_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 45,
+      "max_env": "BEONESOLUTIONS_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "Beonesolutions Careers - JazzHR keyless board (beonesolutions.applytojob.com); listing /apply/jobs anchors + detail CSS .job_title/.job_company/.job_meta/.job_description with JSON-LD gap-fill. CC hit ~10."
+    },
+    {
+      "code": "bitovi_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 45,
+      "max_env": "BITOVI_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "Bitovi Careers - JazzHR keyless board (bitovi.applytojob.com); listing /apply/jobs anchors + detail CSS .job_title/.job_company/.job_meta/.job_description with JSON-LD gap-fill. CC hit ~10."
+    },
+    {
+      "code": "brennancenter_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 45,
+      "max_env": "BRENNANCENTER_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "Brennancenter Careers - JazzHR keyless board (brennancenter.applytojob.com); listing /apply/jobs anchors + detail CSS .job_title/.job_company/.job_meta/.job_description with JSON-LD gap-fill. CC hit ~10."
+    },
+    {
+      "code": "downhomenc_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 45,
+      "max_env": "DOWNHOMENC_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "Downhomenc Careers - JazzHR keyless board (downhomenc.applytojob.com); listing /apply/jobs anchors + detail CSS .job_title/.job_company/.job_meta/.job_description with JSON-LD gap-fill. CC hit ~10."
+    },
+    {
+      "code": "harrisassociates_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 45,
+      "max_env": "HARRISASSOCIATES_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "Harrisassociates Careers - JazzHR keyless board (harrisassociates.applytojob.com); listing /apply/jobs anchors + detail CSS .job_title/.job_company/.job_meta/.job_description with JSON-LD gap-fill. CC hit ~10."
+    },
+    {
+      "code": "lalandbaptiste_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 45,
+      "max_env": "LALANDBAPTISTE_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "Lalandbaptiste Careers - JazzHR keyless board (lalandbaptiste.applytojob.com); listing /apply/jobs anchors + detail CSS .job_title/.job_company/.job_meta/.job_description with JSON-LD gap-fill. CC hit ~10."
+    },
+    {
+      "code": "lawyerscommitteeforcivilrightsunderlaw_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 45,
+      "max_env": "LAWYERSCOMMITTEEFORCIVILRIGHTSUNDERLAW_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "Lawyerscommitteeforcivilrightsunderlaw Careers - JazzHR keyless board (lawyerscommitteeforcivilrightsunderlaw.applytojob.com); listing /apply/jobs anchors + detail CSS .job_title/.job_company/.job_meta/.job_description with JSON-LD gap-fill. CC hit ~10."
+    },
+    {
+      "code": "peterbassoassociates_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 45,
+      "max_env": "PETERBASSOASSOCIATES_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "Peterbassoassociates Careers - JazzHR keyless board (peterbassoassociates.applytojob.com); listing /apply/jobs anchors + detail CSS .job_title/.job_company/.job_meta/.job_description with JSON-LD gap-fill. CC hit ~10."
+    },
+    {
+      "code": "henleypartners_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 45,
+      "max_env": "HENLEYPARTNERS_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "Henleypartners Careers - JazzHR keyless board (henleypartners.applytojob.com); listing /apply/jobs anchors + detail CSS .job_title/.job_company/.job_meta/.job_description with JSON-LD gap-fill. CC hit ~30."
+    },
+    {
+      "code": "strike_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 45,
+      "max_env": "STRIKE_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "Strike Careers - JazzHR keyless board (strike.applytojob.com); listing /apply/jobs anchors + detail CSS .job_title/.job_company/.job_meta/.job_description with JSON-LD gap-fill. CC hit ~29."
+    },
+    {
+      "code": "testpros_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 45,
+      "max_env": "TESTPROS_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "Testpros Careers - JazzHR keyless board (testpros.applytojob.com); listing /apply/jobs anchors + detail CSS .job_title/.job_company/.job_meta/.job_description with JSON-LD gap-fill. CC hit ~29."
+    },
+    {
+      "code": "universityofmary_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 45,
+      "max_env": "UNIVERSITYOFMARY_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "Universityofmary Careers - JazzHR keyless board (universityofmary.applytojob.com); listing /apply/jobs anchors + detail CSS .job_title/.job_company/.job_meta/.job_description with JSON-LD gap-fill. CC hit ~28."
+    },
+    {
+      "code": "aspincorporated_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 45,
+      "max_env": "ASPINCORPORATED_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "Aspincorporated Careers - JazzHR keyless board (aspincorporated.applytojob.com); listing /apply/jobs anchors + detail CSS .job_title/.job_company/.job_meta/.job_description with JSON-LD gap-fill. CC hit ~27."
+    },
+    {
+      "code": "selectra_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 45,
+      "max_env": "SELECTRA_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "Selectra Careers - JazzHR keyless board (selectra.applytojob.com); listing /apply/jobs anchors + detail CSS .job_title/.job_company/.job_meta/.job_description with JSON-LD gap-fill. CC hit ~27."
+    },
+    {
+      "code": "healthpeak_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 45,
+      "max_env": "HEALTHPEAK_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "Healthpeak Careers - JazzHR keyless board (healthpeak.applytojob.com); listing /apply/jobs anchors + detail CSS .job_title/.job_company/.job_meta/.job_description with JSON-LD gap-fill. CC hit ~26."
+    },
+    {
+      "code": "maacproject_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 45,
+      "max_env": "MAACPROJECT_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "Maacproject Careers - JazzHR keyless board (maacproject.applytojob.com); listing /apply/jobs anchors + detail CSS .job_title/.job_company/.job_meta/.job_description with JSON-LD gap-fill. CC hit ~26."
+    },
+    {
+      "code": "akesafetyequipment_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 45,
+      "max_env": "AKESAFETYEQUIPMENT_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "Akesafetyequipment Careers - JazzHR keyless board (akesafetyequipment.applytojob.com); listing /apply/jobs anchors + detail CSS .job_title/.job_company/.job_meta/.job_description with JSON-LD gap-fill. CC hit ~25."
+    },
+    {
+      "code": "blueacornici_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 45,
+      "max_env": "BLUEACORNICI_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "Blueacornici Careers - JazzHR keyless board (blueacornici.applytojob.com); listing /apply/jobs anchors + detail CSS .job_title/.job_company/.job_meta/.job_description with JSON-LD gap-fill. CC hit ~25."
+    },
+    {
+      "code": "foodchainidgroupinc_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 45,
+      "max_env": "FOODCHAINIDGROUPINC_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "Foodchainidgroupinc Careers - JazzHR keyless board (foodchainidgroupinc.applytojob.com); listing /apply/jobs anchors + detail CSS .job_title/.job_company/.job_meta/.job_description with JSON-LD gap-fill. CC hit ~25."
+    },
+    {
+      "code": "fusemachines_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 45,
+      "max_env": "FUSEMACHINES_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "Fusemachines Careers - JazzHR keyless board (fusemachines.applytojob.com); listing /apply/jobs anchors + detail CSS .job_title/.job_company/.job_meta/.job_description with JSON-LD gap-fill. CC hit ~25."
+    },
+    {
+      "code": "hirehoratiocx_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 45,
+      "max_env": "HIREHORATIOCX_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "Hirehoratiocx Careers - JazzHR keyless board (hirehoratiocx.applytojob.com); listing /apply/jobs anchors + detail CSS .job_title/.job_company/.job_meta/.job_description with JSON-LD gap-fill. CC hit ~25."
+    },
+    {
+      "code": "acceleratedental_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 45,
+      "max_env": "ACCELERATEDENTAL_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "Acceleratedental Careers - JazzHR keyless board (acceleratedental.applytojob.com); listing /apply/jobs anchors + detail CSS .job_title/.job_company/.job_meta/.job_description with JSON-LD gap-fill. CC hit ~24."
+    },
+    {
+      "code": "aliz_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 45,
+      "max_env": "ALIZ_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "Aliz Careers - JazzHR keyless board (aliz.applytojob.com); listing /apply/jobs anchors + detail CSS .job_title/.job_company/.job_meta/.job_description with JSON-LD gap-fill. CC hit ~24."
+    },
+    {
+      "code": "metlang_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 45,
+      "max_env": "METLANG_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "Metlang Careers - JazzHR keyless board (metlang.applytojob.com); listing /apply/jobs anchors + detail CSS .job_title/.job_company/.job_meta/.job_description with JSON-LD gap-fill. CC hit ~24."
+    },
+    {
+      "code": "smsstaffing_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 45,
+      "max_env": "SMSSTAFFING_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "Smsstaffing Careers - JazzHR keyless board (smsstaffing.applytojob.com); listing /apply/jobs anchors + detail CSS .job_title/.job_company/.job_meta/.job_description with JSON-LD gap-fill. CC hit ~24."
+    },
+    {
+      "code": "baptisthousingseniorsliving_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 45,
+      "max_env": "BAPTISTHOUSINGSENIORSLIVING_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "Baptisthousingseniorsliving Careers - JazzHR keyless board (baptisthousingseniorsliving.applytojob.com); listing /apply/jobs anchors + detail CSS .job_title/.job_company/.job_meta/.job_description with JSON-LD gap-fill. CC hit ~23."
+    },
+    {
+      "code": "h2oai_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 45,
+      "max_env": "H2OAI_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "H2oai Careers - JazzHR keyless board (h2oai.applytojob.com); listing /apply/jobs anchors + detail CSS .job_title/.job_company/.job_meta/.job_description with JSON-LD gap-fill. CC hit ~23."
+    },
+    {
+      "code": "adudasonsinc_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 45,
+      "max_env": "ADUDASONSINC_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "Adudasonsinc Careers - JazzHR keyless board (adudasonsinc.applytojob.com); listing /apply/jobs anchors + detail CSS .job_title/.job_company/.job_meta/.job_description with JSON-LD gap-fill. CC hit ~22."
+    },
+    {
+      "code": "bowlandheadpinzfasttrax_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 45,
+      "max_env": "BOWLANDHEADPINZFASTTRAX_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "Bowlandheadpinzfasttrax Careers - JazzHR keyless board (bowlandheadpinzfasttrax.applytojob.com); listing /apply/jobs anchors + detail CSS .job_title/.job_company/.job_meta/.job_description with JSON-LD gap-fill. CC hit ~22."
+    },
+    {
+      "code": "buckinstitute_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 45,
+      "max_env": "BUCKINSTITUTE_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "Buckinstitute Careers - JazzHR keyless board (buckinstitute.applytojob.com); listing /apply/jobs anchors + detail CSS .job_title/.job_company/.job_meta/.job_description with JSON-LD gap-fill. CC hit ~22."
+    },
+    {
+      "code": "cityofsomerville_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 45,
+      "max_env": "CITYOFSOMERVILLE_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "Cityofsomerville Careers - JazzHR keyless board (cityofsomerville.applytojob.com); listing /apply/jobs anchors + detail CSS .job_title/.job_company/.job_meta/.job_description with JSON-LD gap-fill. CC hit ~22."
+    },
+    {
+      "code": "napakiakventures_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 45,
+      "max_env": "NAPAKIAKVENTURES_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "Napakiakventures Careers - JazzHR keyless board (napakiakventures.applytojob.com); listing /apply/jobs anchors + detail CSS .job_title/.job_company/.job_meta/.job_description with JSON-LD gap-fill. CC hit ~22."
+    },
+    {
+      "code": "tetraddigitalintegrityllc_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 45,
+      "max_env": "TETRADDIGITALINTEGRITYLLC_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "Tetraddigitalintegrityllc Careers - JazzHR keyless board (tetraddigitalintegrityllc.applytojob.com); listing /apply/jobs anchors + detail CSS .job_title/.job_company/.job_meta/.job_description with JSON-LD gap-fill. CC hit ~22."
+    },
+    {
+      "code": "deka_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 45,
+      "max_env": "DEKA_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "Deka Careers - JazzHR keyless board (deka.applytojob.com); listing /apply/jobs anchors + detail CSS .job_title/.job_company/.job_meta/.job_description with JSON-LD gap-fill. CC hit ~21."
+    },
+    {
+      "code": "burrellcollegeofhealthsciences_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 45,
+      "max_env": "BURRELLCOLLEGEOFHEALTHSCIENCES_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "Burrellcollegeofhealthsciences Careers - JazzHR keyless board (burrellcollegeofhealthsciences.applytojob.com); listing /apply/jobs anchors + detail CSS .job_title/.job_company/.job_meta/.job_description with JSON-LD gap-fill. CC hit ~20."
+    },
+    {
+      "code": "montanatechuniversity_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 45,
+      "max_env": "MONTANATECHUNIVERSITY_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "Montanatechuniversity Careers - JazzHR keyless board (montanatechuniversity.applytojob.com); listing /apply/jobs anchors + detail CSS .job_title/.job_company/.job_meta/.job_description with JSON-LD gap-fill. CC hit ~20."
+    },
+    {
+      "code": "smithhoward_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 45,
+      "max_env": "SMITHHOWARD_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "Smithhoward Careers - JazzHR keyless board (smithhoward.applytojob.com); listing /apply/jobs anchors + detail CSS .job_title/.job_company/.job_meta/.job_description with JSON-LD gap-fill. CC hit ~20."
+    },
+    {
+      "code": "amycelltalent_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 45,
+      "max_env": "AMYCELLTALENT_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "Amycelltalent Careers - JazzHR keyless board (amycelltalent.applytojob.com); listing /apply/jobs anchors + detail CSS .job_title/.job_company/.job_meta/.job_description with JSON-LD gap-fill. CC hit ~19."
+    },
+    {
+      "code": "lmcorrugatedcontainer_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 45,
+      "max_env": "LMCORRUGATEDCONTAINER_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "Lmcorrugatedcontainer Careers - JazzHR keyless board (lmcorrugatedcontainer.applytojob.com); listing /apply/jobs anchors + detail CSS .job_title/.job_company/.job_meta/.job_description with JSON-LD gap-fill. CC hit ~18."
+    },
+    {
+      "code": "beleafmedical_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 45,
+      "max_env": "BELEAFMEDICAL_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "Beleafmedical Careers - JazzHR keyless board (beleafmedical.applytojob.com); listing /apply/jobs anchors + detail CSS .job_title/.job_company/.job_meta/.job_description with JSON-LD gap-fill. CC hit ~17."
+    },
+    {
+      "code": "giamed_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 45,
+      "max_env": "GIAMED_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "Giamed Careers - JazzHR keyless board (giamed.applytojob.com); listing /apply/jobs anchors + detail CSS .job_title/.job_company/.job_meta/.job_description with JSON-LD gap-fill. CC hit ~17."
+    },
+    {
+      "code": "mooreindustries_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 45,
+      "max_env": "MOOREINDUSTRIES_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "Mooreindustries Careers - JazzHR keyless board (mooreindustries.applytojob.com); listing /apply/jobs anchors + detail CSS .job_title/.job_company/.job_meta/.job_description with JSON-LD gap-fill. CC hit ~17."
+    },
+    {
+      "code": "stajets_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 45,
+      "max_env": "STAJETS_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "Stajets Careers - JazzHR keyless board (stajets.applytojob.com); listing /apply/jobs anchors + detail CSS .job_title/.job_company/.job_meta/.job_description with JSON-LD gap-fill. CC hit ~17."
+    },
+    {
+      "code": "valuetainment_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 45,
+      "max_env": "VALUETAINMENT_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "Valuetainment Careers - JazzHR keyless board (valuetainment.applytojob.com); listing /apply/jobs anchors + detail CSS .job_title/.job_company/.job_meta/.job_description with JSON-LD gap-fill. CC hit ~17."
+    },
+    {
+      "code": "academyofmotionpictureartsandsciences_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 45,
+      "max_env": "ACADEMYOFMOTIONPICTUREARTSANDSCIENCES_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "Academyofmotionpictureartsandsciences Careers - JazzHR keyless board (academyofmotionpictureartsandsciences.applytojob.com); listing /apply/jobs anchors + detail CSS .job_title/.job_company/.job_meta/.job_description with JSON-LD gap-fill. CC hit ~16."
+    },
+    {
+      "code": "boardinternationalsa_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 45,
+      "max_env": "BOARDINTERNATIONALSA_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "Boardinternationalsa Careers - JazzHR keyless board (boardinternationalsa.applytojob.com); listing /apply/jobs anchors + detail CSS .job_title/.job_company/.job_meta/.job_description with JSON-LD gap-fill. CC hit ~16."
+    },
+    {
+      "code": "laufergroup_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 45,
+      "max_env": "LAUFERGROUP_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "Laufergroup Careers - JazzHR keyless board (laufergroup.applytojob.com); listing /apply/jobs anchors + detail CSS .job_title/.job_company/.job_meta/.job_description with JSON-LD gap-fill. CC hit ~16."
+    },
+    {
+      "code": "njdepartmentofenvironmentalprotection_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 45,
+      "max_env": "NJDEPARTMENTOFENVIRONMENTALPROTECTION_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "Njdepartmentofenvironmentalprotection Careers - JazzHR keyless board (njdepartmentofenvironmentalprotection.applytojob.com); listing /apply/jobs anchors + detail CSS .job_title/.job_company/.job_meta/.job_description with JSON-LD gap-fill. CC hit ~16."
+    },
+    {
+      "code": "nonprofithr_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 45,
+      "max_env": "NONPROFITHR_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "Nonprofithr Careers - JazzHR keyless board (nonprofithr.applytojob.com); listing /apply/jobs anchors + detail CSS .job_title/.job_company/.job_meta/.job_description with JSON-LD gap-fill. CC hit ~16."
+    },
+    {
+      "code": "nrgconsultinggroup_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 45,
+      "max_env": "NRGCONSULTINGGROUP_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "Nrgconsultinggroup Careers - JazzHR keyless board (nrgconsultinggroup.applytojob.com); listing /apply/jobs anchors + detail CSS .job_title/.job_company/.job_meta/.job_description with JSON-LD gap-fill. CC hit ~16."
+    },
+    {
+      "code": "2blivinginc_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 45,
+      "max_env": "SRC_2BLIVINGINC_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "2blivinginc Careers - JazzHR keyless board (2blivinginc.applytojob.com); listing /apply/jobs anchors + detail CSS .job_title/.job_company/.job_meta/.job_description with JSON-LD gap-fill. CC hit ~15."
+    },
+    {
+      "code": "diu_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 45,
+      "max_env": "DIU_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "Diu Careers - JazzHR keyless board (diu.applytojob.com); listing /apply/jobs anchors + detail CSS .job_title/.job_company/.job_meta/.job_description with JSON-LD gap-fill. CC hit ~15."
+    },
+    {
+      "code": "eaglecreekre_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 45,
+      "max_env": "EAGLECREEKRE_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "Eaglecreekre Careers - JazzHR keyless board (eaglecreekre.applytojob.com); listing /apply/jobs anchors + detail CSS .job_title/.job_company/.job_meta/.job_description with JSON-LD gap-fill. CC hit ~15."
+    },
+    {
+      "code": "easternctstateuniversity_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 45,
+      "max_env": "EASTERNCTSTATEUNIVERSITY_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "Easternctstateuniversity Careers - JazzHR keyless board (easternctstateuniversity.applytojob.com); listing /apply/jobs anchors + detail CSS .job_title/.job_company/.job_meta/.job_description with JSON-LD gap-fill. CC hit ~15."
+    },
+    {
+      "code": "engineeredmaterialssolutions_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 45,
+      "max_env": "ENGINEEREDMATERIALSSOLUTIONS_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "Engineeredmaterialssolutions Careers - JazzHR keyless board (engineeredmaterialssolutions.applytojob.com); listing /apply/jobs anchors + detail CSS .job_title/.job_company/.job_meta/.job_description with JSON-LD gap-fill. CC hit ~15."
+    },
+    {
+      "code": "executiveaviation_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 45,
+      "max_env": "EXECUTIVEAVIATION_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "Executiveaviation Careers - JazzHR keyless board (executiveaviation.applytojob.com); listing /apply/jobs anchors + detail CSS .job_title/.job_company/.job_meta/.job_description with JSON-LD gap-fill. CC hit ~15."
+    },
+    {
+      "code": "moonlightcompanies_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 45,
+      "max_env": "MOONLIGHTCOMPANIES_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "Moonlightcompanies Careers - JazzHR keyless board (moonlightcompanies.applytojob.com); listing /apply/jobs anchors + detail CSS .job_title/.job_company/.job_meta/.job_description with JSON-LD gap-fill. CC hit ~15."
+    },
+    {
+      "code": "taranawireless_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 45,
+      "max_env": "TARANAWIRELESS_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "Taranawireless Careers - JazzHR keyless board (taranawireless.applytojob.com); listing /apply/jobs anchors + detail CSS .job_title/.job_company/.job_meta/.job_description with JSON-LD gap-fill. CC hit ~15."
+    },
+    {
+      "code": "woodgreencommunityservices_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 45,
+      "max_env": "WOODGREENCOMMUNITYSERVICES_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "Woodgreencommunityservices Careers - JazzHR keyless board (woodgreencommunityservices.applytojob.com); listing /apply/jobs anchors + detail CSS .job_title/.job_company/.job_meta/.job_description with JSON-LD gap-fill. CC hit ~15."
+    },
+    {
+      "code": "aerospecinc_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 45,
+      "max_env": "AEROSPECINC_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "Aerospecinc Careers - JazzHR keyless board (aerospecinc.applytojob.com); listing /apply/jobs anchors + detail CSS .job_title/.job_company/.job_meta/.job_description with JSON-LD gap-fill. CC hit ~14."
+    },
+    {
+      "code": "bhs_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 45,
+      "max_env": "BHS_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "Bhs Careers - JazzHR keyless board (bhs.applytojob.com); listing /apply/jobs anchors + detail CSS .job_title/.job_company/.job_meta/.job_description with JSON-LD gap-fill. CC hit ~14."
+    },
+    {
+      "code": "bluecliffcollege_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 45,
+      "max_env": "BLUECLIFFCOLLEGE_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "Bluecliffcollege Careers - JazzHR keyless board (bluecliffcollege.applytojob.com); listing /apply/jobs anchors + detail CSS .job_title/.job_company/.job_meta/.job_description with JSON-LD gap-fill. CC hit ~14."
+    },
+    {
+      "code": "cityofwindsor_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 45,
+      "max_env": "CITYOFWINDSOR_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "Cityofwindsor Careers - JazzHR keyless board (cityofwindsor.applytojob.com); listing /apply/jobs anchors + detail CSS .job_title/.job_company/.job_meta/.job_description with JSON-LD gap-fill. CC hit ~14."
+    },
+    {
+      "code": "fortmyersbroadcastingco_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 45,
+      "max_env": "FORTMYERSBROADCASTINGCO_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "Fortmyersbroadcastingco Careers - JazzHR keyless board (fortmyersbroadcastingco.applytojob.com); listing /apply/jobs anchors + detail CSS .job_title/.job_company/.job_meta/.job_description with JSON-LD gap-fill. CC hit ~14."
+    },
+    {
+      "code": "ktatatorinc_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 45,
+      "max_env": "KTATATORINC_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "Ktatatorinc Careers - JazzHR keyless board (ktatatorinc.applytojob.com); listing /apply/jobs anchors + detail CSS .job_title/.job_company/.job_meta/.job_description with JSON-LD gap-fill. CC hit ~14."
+    },
+    {
+      "code": "lutheranhomecape_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 45,
+      "max_env": "LUTHERANHOMECAPE_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "Lutheranhomecape Careers - JazzHR keyless board (lutheranhomecape.applytojob.com); listing /apply/jobs anchors + detail CSS .job_title/.job_company/.job_meta/.job_description with JSON-LD gap-fill. CC hit ~14."
+    },
+    {
+      "code": "lycomingcollege_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 45,
+      "max_env": "LYCOMINGCOLLEGE_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "Lycomingcollege Careers - JazzHR keyless board (lycomingcollege.applytojob.com); listing /apply/jobs anchors + detail CSS .job_title/.job_company/.job_meta/.job_description with JSON-LD gap-fill. CC hit ~14."
+    },
+    {
+      "code": "paradromicsinc_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 45,
+      "max_env": "PARADROMICSINC_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "Paradromicsinc Careers - JazzHR keyless board (paradromicsinc.applytojob.com); listing /apply/jobs anchors + detail CSS .job_title/.job_company/.job_meta/.job_description with JSON-LD gap-fill. CC hit ~14."
     }
   ]
 }
