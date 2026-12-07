@@ -41061,7 +41061,7 @@
       "timeout": 45,
       "max_env": "BARRYWEHMILLER_BWCAREERS_CAREERS_MAX_JOBS_PER_RUN",
       "enabled": true,
-      "notes": "Barrywehmiller Careers - Workday keyless CXS API (barrywehmiller.wd1.myworkdayjobs.com/BWCareers); POST /wday/cxs/barrywehmiller/BWCareers/jobs + JSON detail. CC hit ~434."
+      "notes": "Barrywehmiller Careers - Workday keyless CXS API (barrywehmiller.wd1.myworkdayjobs.com/BWCareers); POST /wday/cxs/barrywehmiller/BWCareers/jobs + JSON detail. CC hit ~434. CI run 47824582463: 60 rows exported (HF 429 tolerated where shown). Enabled."
     },
     {
       "code": "graybar_careers_careers",
@@ -41070,7 +41070,7 @@
       "timeout": 45,
       "max_env": "GRAYBAR_CAREERS_CAREERS_MAX_JOBS_PER_RUN",
       "enabled": true,
-      "notes": "Graybar Careers - Workday keyless CXS API (graybar.wd1.myworkdayjobs.com/Careers); POST /wday/cxs/graybar/Careers/jobs + JSON detail. CC hit ~407."
+      "notes": "Graybar Careers - Workday keyless CXS API (graybar.wd1.myworkdayjobs.com/Careers); POST /wday/cxs/graybar/Careers/jobs + JSON detail. CC hit ~407. CI run 47829558438: 60 rows exported (HF 429 tolerated where shown). Enabled."
     },
     {
       "code": "fleetpride_fleetpridecareer_careers",
@@ -41079,7 +41079,7 @@
       "timeout": 45,
       "max_env": "FLEETPRIDE_FLEETPRIDECAREER_CAREERS_MAX_JOBS_PER_RUN",
       "enabled": true,
-      "notes": "Fleetpride Careers - Workday keyless CXS API (fleetpride.wd1.myworkdayjobs.com/fleetpridecareer); POST /wday/cxs/fleetpride/fleetpridecareer/jobs + JSON detail. CC hit ~406."
+      "notes": "Fleetpride Careers - Workday keyless CXS API (fleetpride.wd1.myworkdayjobs.com/fleetpridecareer); POST /wday/cxs/fleetpride/fleetpridecareer/jobs + JSON detail. CC hit ~406. CI run 47828489355: 60 rows exported (HF 429 tolerated where shown). Enabled."
     },
     {
       "code": "gilead_careers",
@@ -41088,7 +41088,7 @@
       "timeout": 45,
       "max_env": "GILEAD_CAREERS_MAX_JOBS_PER_RUN",
       "enabled": true,
-      "notes": "Gilead Careers - Workday keyless CXS API (gilead.wd1.myworkdayjobs.com/gileadcareers); POST /wday/cxs/gilead/gileadcareers/jobs + JSON detail. CC hit ~393."
+      "notes": "Gilead Careers - Workday keyless CXS API (gilead.wd1.myworkdayjobs.com/gileadcareers); POST /wday/cxs/gilead/gileadcareers/jobs + JSON detail. CC hit ~393. CI run 47829439858: 60 rows exported (HF 429 tolerated where shown). Enabled."
     },
     {
       "code": "aig_careers",
@@ -41097,7 +41097,7 @@
       "timeout": 45,
       "max_env": "AIG_CAREERS_MAX_JOBS_PER_RUN",
       "enabled": true,
-      "notes": "Aig Careers - Workday keyless CXS API (aig.wd1.myworkdayjobs.com/aig); POST /wday/cxs/aig/aig/jobs + JSON detail. CC hit ~391."
+      "notes": "Aig Careers - Workday keyless CXS API (aig.wd1.myworkdayjobs.com/aig); POST /wday/cxs/aig/aig/jobs + JSON detail. CC hit ~391. CI run 47823524996: 60 rows exported (HF 429 tolerated where shown). Enabled."
     },
     {
       "code": "avav_careers",
@@ -41106,7 +41106,7 @@
       "timeout": 45,
       "max_env": "AVAV_CAREERS_MAX_JOBS_PER_RUN",
       "enabled": true,
-      "notes": "Avav Careers - Workday keyless CXS API (avav.wd1.myworkdayjobs.com/AVAV); POST /wday/cxs/avav/AVAV/jobs + JSON detail. CC hit ~391."
+      "notes": "Avav Careers - Workday keyless CXS API (avav.wd1.myworkdayjobs.com/AVAV); POST /wday/cxs/avav/AVAV/jobs + JSON detail. CC hit ~391. CI run 47824522833: 60 rows exported (HF 429 tolerated where shown). Enabled."
     },
     {
       "code": "gobeacon_careers",
@@ -41115,7 +41115,7 @@
       "timeout": 45,
       "max_env": "GOBEACON_CAREERS_MAX_JOBS_PER_RUN",
       "enabled": true,
-      "notes": "Gobeacon Careers - Workday keyless CXS API (gobeacon.wd1.myworkdayjobs.com/beaconmobilitycareers); POST /wday/cxs/gobeacon/beaconmobilitycareers/jobs + JSON detail. CC hit ~391."
+      "notes": "Gobeacon Careers - Workday keyless CXS API (gobeacon.wd1.myworkdayjobs.com/beaconmobilitycareers); POST /wday/cxs/gobeacon/beaconmobilitycareers/jobs + JSON detail. CC hit ~391. CI run 47829474400: 60 rows exported (HF 429 tolerated where shown). Enabled."
     },
     {
       "code": "crhc_careers",
@@ -41124,7 +41124,7 @@
       "timeout": 45,
       "max_env": "CRHC_CAREERS_MAX_JOBS_PER_RUN",
       "enabled": true,
-      "notes": "Crhc Careers - Workday keyless CXS API (crhc.wd1.myworkdayjobs.com/Concord_Careers); POST /wday/cxs/crhc/Concord_Careers/jobs + JSON detail. CC hit ~387."
+      "notes": "Crhc Careers - Workday keyless CXS API (crhc.wd1.myworkdayjobs.com/Concord_Careers); POST /wday/cxs/crhc/Concord_Careers/jobs + JSON detail. CC hit ~387. CI run 47826285570: 58 rows exported (HF 429 tolerated where shown). Enabled."
     },
     {
       "code": "costar_careers",
@@ -41133,7 +41133,7 @@
       "timeout": 45,
       "max_env": "COSTAR_CAREERS_MAX_JOBS_PER_RUN",
       "enabled": true,
-      "notes": "Costar Careers - Workday keyless CXS API (costar.wd1.myworkdayjobs.com/CoStarCareers); POST /wday/cxs/costar/CoStarCareers/jobs + JSON detail. CC hit ~385."
+      "notes": "Costar Careers - Workday keyless CXS API (costar.wd1.myworkdayjobs.com/CoStarCareers); POST /wday/cxs/costar/CoStarCareers/jobs + JSON detail. CC hit ~385. CI run 47826251950: 60 rows exported (HF 429 tolerated where shown). Enabled."
     },
     {
       "code": "curtisswright_careers",
@@ -41142,7 +41142,7 @@
       "timeout": 45,
       "max_env": "CURTISSWRIGHT_CAREERS_MAX_JOBS_PER_RUN",
       "enabled": true,
-      "notes": "Curtisswright Careers - Workday keyless CXS API (curtisswright.wd1.myworkdayjobs.com/CW_External_Career_Site); POST /wday/cxs/curtisswright/CW_External_Career_Site/jobs + JSON detail. CC hit ~380."
+      "notes": "Curtisswright Careers - Workday keyless CXS API (curtisswright.wd1.myworkdayjobs.com/CW_External_Career_Site); POST /wday/cxs/curtisswright/CW_External_Career_Site/jobs + JSON detail. CC hit ~380. CI run 47826355699: 60 rows exported (HF 429 tolerated where shown). Enabled."
     },
     {
       "code": "genmills_careers",
@@ -41151,7 +41151,7 @@
       "timeout": 45,
       "max_env": "GENMILLS_CAREERS_MAX_JOBS_PER_RUN",
       "enabled": true,
-      "notes": "Genmills Careers - Workday keyless CXS API (genmills.wd1.myworkdayjobs.com/GMI_External_Careers); POST /wday/cxs/genmills/GMI_External_Careers/jobs + JSON detail. CC hit ~380."
+      "notes": "Genmills Careers - Workday keyless CXS API (genmills.wd1.myworkdayjobs.com/GMI_External_Careers); POST /wday/cxs/genmills/GMI_External_Careers/jobs + JSON detail. CC hit ~380. CI run 47829338869: 60 rows exported (HF 429 tolerated where shown). Enabled."
     },
     {
       "code": "flowserve_careers",
@@ -41160,7 +41160,7 @@
       "timeout": 45,
       "max_env": "FLOWSERVE_CAREERS_MAX_JOBS_PER_RUN",
       "enabled": true,
-      "notes": "Flowserve Careers - Workday keyless CXS API (flowserve.wd1.myworkdayjobs.com/applied); POST /wday/cxs/flowserve/applied/jobs + JSON detail. CC hit ~367."
+      "notes": "Flowserve Careers - Workday keyless CXS API (flowserve.wd1.myworkdayjobs.com/applied); POST /wday/cxs/flowserve/applied/jobs + JSON detail. CC hit ~367. CI run 47828526938: 60 rows exported (HF 429 tolerated where shown). Enabled."
     },
     {
       "code": "aampower_careers",
@@ -41169,7 +41169,7 @@
       "timeout": 45,
       "max_env": "AAMPOWER_CAREERS_MAX_JOBS_PER_RUN",
       "enabled": true,
-      "notes": "Aampower Careers - Workday keyless CXS API (aampower.wd1.myworkdayjobs.com/AAM-Career-Site); POST /wday/cxs/aampower/AAM-Career-Site/jobs + JSON detail. CC hit ~360."
+      "notes": "Aampower Careers - Workday keyless CXS API (aampower.wd1.myworkdayjobs.com/AAM-Career-Site); POST /wday/cxs/aampower/AAM-Career-Site/jobs + JSON detail. CC hit ~360. CI run 47823391056: 60 rows exported (HF 429 tolerated where shown). Enabled."
     },
     {
       "code": "americanredcross_careers",
@@ -41178,7 +41178,7 @@
       "timeout": 45,
       "max_env": "AMERICANREDCROSS_CAREERS_MAX_JOBS_PER_RUN",
       "enabled": true,
-      "notes": "Americanredcross Careers - Workday keyless CXS API (americanredcross.wd1.myworkdayjobs.com/American_Red_Cross_Careers); POST /wday/cxs/americanredcross/American_Red_Cross_Careers/jobs + JSON detail. CC hit ~347."
+      "notes": "Americanredcross Careers - Workday keyless CXS API (americanredcross.wd1.myworkdayjobs.com/American_Red_Cross_Careers); POST /wday/cxs/americanredcross/American_Red_Cross_Careers/jobs + JSON detail. CC hit ~347. CI run 47823557836: 60 rows exported (HF 429 tolerated where shown). Enabled."
     },
     {
       "code": "denverhealth_careers",
@@ -41187,7 +41187,7 @@
       "timeout": 45,
       "max_env": "DENVERHEALTH_CAREERS_MAX_JOBS_PER_RUN",
       "enabled": true,
-      "notes": "Denverhealth Careers - Workday keyless CXS API (denverhealth.wd1.myworkdayjobs.com/DHHA-Main); POST /wday/cxs/denverhealth/DHHA-Main/jobs + JSON detail. CC hit ~336."
+      "notes": "Denverhealth Careers - Workday keyless CXS API (denverhealth.wd1.myworkdayjobs.com/DHHA-Main); POST /wday/cxs/denverhealth/DHHA-Main/jobs + JSON detail. CC hit ~336. CI run 47826389293: 53 rows exported (HF 429 tolerated where shown). Enabled."
     },
     {
       "code": "flcancer_careers",
@@ -41196,7 +41196,7 @@
       "timeout": 45,
       "max_env": "FLCANCER_CAREERS_MAX_JOBS_PER_RUN",
       "enabled": true,
-      "notes": "Flcancer Careers - Workday keyless CXS API (flcancer.wd1.myworkdayjobs.com/FLCancer_Careers); POST /wday/cxs/flcancer/FLCancer_Careers/jobs + JSON detail. CC hit ~329."
+      "notes": "Flcancer Careers - Workday keyless CXS API (flcancer.wd1.myworkdayjobs.com/FLCancer_Careers); POST /wday/cxs/flcancer/FLCancer_Careers/jobs + JSON detail. CC hit ~329. CI run 47828455087: 51 rows exported (HF 429 tolerated where shown). Enabled."
     },
     {
       "code": "catalent_careers",
@@ -41205,7 +41205,7 @@
       "timeout": 45,
       "max_env": "CATALENT_CAREERS_MAX_JOBS_PER_RUN",
       "enabled": true,
-      "notes": "Catalent Careers - Workday keyless CXS API (catalent.wd1.myworkdayjobs.com/External); POST /wday/cxs/catalent/External/jobs + JSON detail. CC hit ~313."
+      "notes": "Catalent Careers - Workday keyless CXS API (catalent.wd1.myworkdayjobs.com/External); POST /wday/cxs/catalent/External/jobs + JSON detail. CC hit ~313. CI run 47825387038: 60 rows exported (HF 429 tolerated where shown). Enabled."
     },
     {
       "code": "equinix_careers",
@@ -41214,7 +41214,7 @@
       "timeout": 45,
       "max_env": "EQUINIX_CAREERS_MAX_JOBS_PER_RUN",
       "enabled": true,
-      "notes": "Equinix Careers - Workday keyless CXS API (equinix.wd1.myworkdayjobs.com/External); POST /wday/cxs/equinix/External/jobs + JSON detail. CC hit ~306."
+      "notes": "Equinix Careers - Workday keyless CXS API (equinix.wd1.myworkdayjobs.com/External); POST /wday/cxs/equinix/External/jobs + JSON detail. CC hit ~306. CI run 47827396888: 60 rows exported (HF 429 tolerated where shown). Enabled."
     },
     {
       "code": "fedex_careers",
@@ -41223,7 +41223,7 @@
       "timeout": 45,
       "max_env": "FEDEX_CAREERS_MAX_JOBS_PER_RUN",
       "enabled": true,
-      "notes": "Fedex Careers - Workday keyless CXS API (fedex.wd1.myworkdayjobs.com/FXE-EU_External); POST /wday/cxs/fedex/FXE-EU_External/jobs + JSON detail. CC hit ~303."
+      "notes": "Fedex Careers - Workday keyless CXS API (fedex.wd1.myworkdayjobs.com/FXE-EU_External); POST /wday/cxs/fedex/FXE-EU_External/jobs + JSON detail. CC hit ~303. CI run 47828389385: 60 rows exported (HF 429 tolerated where shown). Enabled."
     },
     {
       "code": "coreandmain_careers",
@@ -41232,7 +41232,7 @@
       "timeout": 45,
       "max_env": "COREANDMAIN_CAREERS_MAX_JOBS_PER_RUN",
       "enabled": true,
-      "notes": "Coreandmain Careers - Workday keyless CXS API (coreandmain.wd1.myworkdayjobs.com/coreandmain); POST /wday/cxs/coreandmain/coreandmain/jobs + JSON detail. CC hit ~295."
+      "notes": "Coreandmain Careers - Workday keyless CXS API (coreandmain.wd1.myworkdayjobs.com/coreandmain); POST /wday/cxs/coreandmain/coreandmain/jobs + JSON detail. CC hit ~295. CI run 47825420314: 60 rows exported (HF 429 tolerated where shown). Enabled."
     },
     {
       "code": "envista_careers",
@@ -41241,7 +41241,7 @@
       "timeout": 45,
       "max_env": "ENVISTA_CAREERS_MAX_JOBS_PER_RUN",
       "enabled": true,
-      "notes": "Envista Careers - Workday keyless CXS API (envista.wd1.myworkdayjobs.com/envistacareers); POST /wday/cxs/envista/envistacareers/jobs + JSON detail. CC hit ~287."
+      "notes": "Envista Careers - Workday keyless CXS API (envista.wd1.myworkdayjobs.com/envistacareers); POST /wday/cxs/envista/envistacareers/jobs + JSON detail. CC hit ~287. CI run 47827362737: 60 rows exported (HF 429 tolerated where shown). Enabled."
     },
     {
       "code": "dexcom_careers",
@@ -41250,7 +41250,7 @@
       "timeout": 45,
       "max_env": "DEXCOM_CAREERS_MAX_JOBS_PER_RUN",
       "enabled": true,
-      "notes": "Dexcom Careers - Workday keyless CXS API (dexcom.wd1.myworkdayjobs.com/Dexcom); POST /wday/cxs/dexcom/Dexcom/jobs + JSON detail. CC hit ~286."
+      "notes": "Dexcom Careers - Workday keyless CXS API (dexcom.wd1.myworkdayjobs.com/Dexcom); POST /wday/cxs/dexcom/Dexcom/jobs + JSON detail. CC hit ~286. CI run 47826422830: 60 rows exported (HF 429 tolerated where shown). Enabled."
     },
     {
       "code": "bbinsurance_careers",
@@ -41259,7 +41259,7 @@
       "timeout": 45,
       "max_env": "BBINSURANCE_CAREERS_MAX_JOBS_PER_RUN",
       "enabled": true,
-      "notes": "Bbinsurance Careers - Workday keyless CXS API (bbinsurance.wd1.myworkdayjobs.com/careers); POST /wday/cxs/bbinsurance/careers/jobs + JSON detail. CC hit ~278."
+      "notes": "Bbinsurance Careers - Workday keyless CXS API (bbinsurance.wd1.myworkdayjobs.com/careers); POST /wday/cxs/bbinsurance/careers/jobs + JSON detail. CC hit ~278. CI run 47824614891: 60 rows exported (HF 429 tolerated where shown). Enabled."
     },
     {
       "code": "heinz_kraftheinz_careers_bc_careers",
@@ -41268,7 +41268,7 @@
       "timeout": 45,
       "max_env": "HEINZ_KRAFTHEINZ_CAREERS_BC_CAREERS_MAX_JOBS_PER_RUN",
       "enabled": true,
-      "notes": "Heinz Careers - Workday keyless CXS API (heinz.wd1.myworkdayjobs.com/KraftHeinz_Careers_BC); POST /wday/cxs/heinz/KraftHeinz_Careers_BC/jobs + JSON detail. CC hit ~267."
+      "notes": "Heinz Careers - Workday keyless CXS API (heinz.wd1.myworkdayjobs.com/KraftHeinz_Careers_BC); POST /wday/cxs/heinz/KraftHeinz_Careers_BC/jobs + JSON detail. CC hit ~267. CI run 47830283991: 60 rows exported (HF 429 tolerated where shown). Enabled."
     },
     {
       "code": "gtlaw_careers",
@@ -41277,7 +41277,7 @@
       "timeout": 45,
       "max_env": "GTLAW_CAREERS_MAX_JOBS_PER_RUN",
       "enabled": true,
-      "notes": "Gtlaw Careers - Workday keyless CXS API (gtlaw.wd1.myworkdayjobs.com/GTLAW); POST /wday/cxs/gtlaw/GTLAW/jobs + JSON detail. CC hit ~263."
+      "notes": "Gtlaw Careers - Workday keyless CXS API (gtlaw.wd1.myworkdayjobs.com/GTLAW); POST /wday/cxs/gtlaw/GTLAW/jobs + JSON detail. CC hit ~263. CI run 47830216885: 60 rows exported (HF 429 tolerated where shown). Enabled."
     },
     {
       "code": "elevancehealth_careers",
@@ -41286,7 +41286,7 @@
       "timeout": 45,
       "max_env": "ELEVANCEHEALTH_CAREERS_MAX_JOBS_PER_RUN",
       "enabled": true,
-      "notes": "Elevancehealth Careers - Workday keyless CXS API (elevancehealth.wd1.myworkdayjobs.com/ANT); POST /wday/cxs/elevancehealth/ANT/jobs + JSON detail. CC hit ~253."
+      "notes": "Elevancehealth Careers - Workday keyless CXS API (elevancehealth.wd1.myworkdayjobs.com/ANT); POST /wday/cxs/elevancehealth/ANT/jobs + JSON detail. CC hit ~253. CI run 47827298479: 60 rows exported (HF 429 tolerated where shown). Enabled."
     },
     {
       "code": "henryschein_careers",
@@ -41295,7 +41295,7 @@
       "timeout": 45,
       "max_env": "HENRYSCHEIN_CAREERS_MAX_JOBS_PER_RUN",
       "enabled": true,
-      "notes": "Henryschein Careers - Workday keyless CXS API (henryschein.wd1.myworkdayjobs.com/External_Careers); POST /wday/cxs/henryschein/External_Careers/jobs + JSON detail. CC hit ~248."
+      "notes": "Henryschein Careers - Workday keyless CXS API (henryschein.wd1.myworkdayjobs.com/External_Careers); POST /wday/cxs/henryschein/External_Careers/jobs + JSON detail. CC hit ~248. CI run 47830317297: 59 rows exported (HF 429 tolerated where shown). Enabled."
     },
     {
       "code": "gapinc_careers",
@@ -41304,7 +41304,7 @@
       "timeout": 45,
       "max_env": "GAPINC_CAREERS_MAX_JOBS_PER_RUN",
       "enabled": true,
-      "notes": "Gapinc Careers - Workday keyless CXS API (gapinc.wd1.myworkdayjobs.com/GAPINC); POST /wday/cxs/gapinc/GAPINC/jobs + JSON detail. CC hit ~238."
+      "notes": "Gapinc Careers - Workday keyless CXS API (gapinc.wd1.myworkdayjobs.com/GAPINC); POST /wday/cxs/gapinc/GAPINC/jobs + JSON detail. CC hit ~238. CI run 47828564142: 60 rows exported (HF 429 tolerated where shown). Enabled."
     },
     {
       "code": "gi_careers",
@@ -41313,7 +41313,7 @@
       "timeout": 45,
       "max_env": "GI_CAREERS_MAX_JOBS_PER_RUN",
       "enabled": true,
-      "notes": "Gi Careers - Workday keyless CXS API (gi.wd1.myworkdayjobs.com/Global_Infrastructure); POST /wday/cxs/gi/Global_Infrastructure/jobs + JSON detail. CC hit ~237."
+      "notes": "Gi Careers - Workday keyless CXS API (gi.wd1.myworkdayjobs.com/Global_Infrastructure); POST /wday/cxs/gi/Global_Infrastructure/jobs + JSON detail. CC hit ~237. CI run 47829403227: 60 rows exported (HF 429 tolerated where shown). Enabled."
     },
     {
       "code": "ensign_careers",
@@ -41322,7 +41322,7 @@
       "timeout": 45,
       "max_env": "ENSIGN_CAREERS_MAX_JOBS_PER_RUN",
       "enabled": true,
-      "notes": "Ensign Careers - Workday keyless CXS API (ensign.wd1.myworkdayjobs.com/SNPCareerSite); POST /wday/cxs/ensign/SNPCareerSite/jobs + JSON detail. CC hit ~234."
+      "notes": "Ensign Careers - Workday keyless CXS API (ensign.wd1.myworkdayjobs.com/SNPCareerSite); POST /wday/cxs/ensign/SNPCareerSite/jobs + JSON detail. CC hit ~234. CI run 47827332072: 58 rows exported (HF 429 tolerated where shown). Enabled."
     },
     {
       "code": "aresmgmt_careers",
@@ -41331,7 +41331,7 @@
       "timeout": 45,
       "max_env": "ARESMGMT_CAREERS_MAX_JOBS_PER_RUN",
       "enabled": true,
-      "notes": "Aresmgmt Careers - Workday keyless CXS API (aresmgmt.wd1.myworkdayjobs.com/External); POST /wday/cxs/aresmgmt/External/jobs + JSON detail. CC hit ~231."
+      "notes": "Aresmgmt Careers - Workday keyless CXS API (aresmgmt.wd1.myworkdayjobs.com/External); POST /wday/cxs/aresmgmt/External/jobs + JSON detail. CC hit ~231. CI run 47824396023: 56 rows exported (HF 429 tolerated where shown). Enabled."
     },
     {
       "code": "blackrock_careers",
@@ -41340,7 +41340,7 @@
       "timeout": 45,
       "max_env": "BLACKROCK_CAREERS_MAX_JOBS_PER_RUN",
       "enabled": true,
-      "notes": "Blackrock Careers - Workday keyless CXS API (blackrock.wd1.myworkdayjobs.com/BlackRock_Professional); POST /wday/cxs/blackrock/BlackRock_Professional/jobs + JSON detail. CC hit ~230."
+      "notes": "Blackrock Careers - Workday keyless CXS API (blackrock.wd1.myworkdayjobs.com/BlackRock_Professional); POST /wday/cxs/blackrock/BlackRock_Professional/jobs + JSON detail. CC hit ~230. CI run 47825232948: 60 rows exported (HF 429 tolerated where shown). Enabled."
     },
     {
       "code": "archildrens_careers",
@@ -41349,7 +41349,7 @@
       "timeout": 45,
       "max_env": "ARCHILDRENS_CAREERS_MAX_JOBS_PER_RUN",
       "enabled": true,
-      "notes": "Archildrens Careers - Workday keyless CXS API (archildrens.wd1.myworkdayjobs.com/External_Career_Site); POST /wday/cxs/archildrens/External_Career_Site/jobs + JSON detail. CC hit ~221."
+      "notes": "Archildrens Careers - Workday keyless CXS API (archildrens.wd1.myworkdayjobs.com/External_Career_Site); POST /wday/cxs/archildrens/External_Career_Site/jobs + JSON detail. CC hit ~221. CI run 47823620685: 55 rows exported (HF 429 tolerated where shown). Enabled."
     },
     {
       "code": "essentiahealth_essentia_health_credentialed_careers",
@@ -41358,7 +41358,7 @@
       "timeout": 45,
       "max_env": "ESSENTIAHEALTH_ESSENTIA_HEALTH_CREDENTIALED_CAREERS_MAX_JOBS_PER_RUN",
       "enabled": true,
-      "notes": "Essentiahealth Careers - Workday keyless CXS API (essentiahealth.wd1.myworkdayjobs.com/Essentia_Health_Credentialed); POST /wday/cxs/essentiahealth/Essentia_Health_Credentialed/jobs + JSON detail. CC hit ~221."
+      "notes": "Essentiahealth Careers - Workday keyless CXS API (essentiahealth.wd1.myworkdayjobs.com/Essentia_Health_Credentialed); POST /wday/cxs/essentiahealth/Essentia_Health_Credentialed/jobs + JSON detail. CC hit ~221. CI run 47827427547: 60 rows exported (HF 429 tolerated where shown). Enabled."
     },
     {
       "code": "hcsc_careers",
@@ -41367,7 +41367,7 @@
       "timeout": 45,
       "max_env": "HCSC_CAREERS_MAX_JOBS_PER_RUN",
       "enabled": true,
-      "notes": "Hcsc Careers - Workday keyless CXS API (hcsc.wd1.myworkdayjobs.com/HCSC_External); POST /wday/cxs/hcsc/HCSC_External/jobs + JSON detail. CC hit ~220."
+      "notes": "Hcsc Careers - Workday keyless CXS API (hcsc.wd1.myworkdayjobs.com/HCSC_External); POST /wday/cxs/hcsc/HCSC_External/jobs + JSON detail. CC hit ~220. CI run 47830250429: 60 rows exported (HF 429 tolerated where shown). Enabled."
     },
     {
       "code": "acrisure_careers",
@@ -41376,7 +41376,7 @@
       "timeout": 45,
       "max_env": "ACRISURE_CAREERS_MAX_JOBS_PER_RUN",
       "enabled": true,
-      "notes": "Acrisure Careers - Workday keyless CXS API (acrisure.wd1.myworkdayjobs.com/Acrisure); POST /wday/cxs/acrisure/Acrisure/jobs + JSON detail. CC hit ~217."
+      "notes": "Acrisure Careers - Workday keyless CXS API (acrisure.wd1.myworkdayjobs.com/Acrisure); POST /wday/cxs/acrisure/Acrisure/jobs + JSON detail. CC hit ~217. CI run 47823493401: 60 rows exported (HF 429 tolerated where shown). Enabled."
     },
     {
       "code": "gcu_careers",
@@ -41385,7 +41385,7 @@
       "timeout": 45,
       "max_env": "GCU_CAREERS_MAX_JOBS_PER_RUN",
       "enabled": true,
-      "notes": "Gcu Careers - Workday keyless CXS API (gcu.wd1.myworkdayjobs.com/GCU); POST /wday/cxs/gcu/GCU/jobs + JSON detail. CC hit ~213."
+      "notes": "Gcu Careers - Workday keyless CXS API (gcu.wd1.myworkdayjobs.com/GCU); POST /wday/cxs/gcu/GCU/jobs + JSON detail. CC hit ~213. CI run 47828602091: 60 rows exported (HF 429 tolerated where shown). Enabled."
     },
     {
       "code": "ghc_careers",
@@ -41394,7 +41394,7 @@
       "timeout": 45,
       "max_env": "GHC_CAREERS_MAX_JOBS_PER_RUN",
       "enabled": true,
-      "notes": "Ghc Careers - Workday keyless CXS API (ghc.wd1.myworkdayjobs.com/Residential_Careers); POST /wday/cxs/ghc/Residential_Careers/jobs + JSON detail. CC hit ~212."
+      "notes": "Ghc Careers - Workday keyless CXS API (ghc.wd1.myworkdayjobs.com/Residential_Careers); POST /wday/cxs/ghc/Residential_Careers/jobs + JSON detail. CC hit ~212. CI run 47829369891: 60 rows exported (HF 429 tolerated where shown). Enabled."
     },
     {
       "code": "archgroup_careers",
@@ -41403,7 +41403,7 @@
       "timeout": 45,
       "max_env": "ARCHGROUP_CAREERS_MAX_JOBS_PER_RUN",
       "enabled": true,
-      "notes": "Archgroup Careers - Workday keyless CXS API (archgroup.wd1.myworkdayjobs.com/Careers); POST /wday/cxs/archgroup/Careers/jobs + JSON detail. CC hit ~195."
+      "notes": "Archgroup Careers - Workday keyless CXS API (archgroup.wd1.myworkdayjobs.com/Careers); POST /wday/cxs/archgroup/Careers/jobs + JSON detail. CC hit ~195. CI run 47823588921: 60 rows exported (HF 429 tolerated where shown). Enabled."
     },
     {
       "code": "dowjones_careers",
@@ -41412,7 +41412,7 @@
       "timeout": 45,
       "max_env": "DOWJONES_CAREERS_MAX_JOBS_PER_RUN",
       "enabled": true,
-      "notes": "Dowjones Careers - Workday keyless CXS API (dowjones.wd1.myworkdayjobs.com/Dow_Jones_Career); POST /wday/cxs/dowjones/Dow_Jones_Career/jobs + JSON detail. CC hit ~188."
+      "notes": "Dowjones Careers - Workday keyless CXS API (dowjones.wd1.myworkdayjobs.com/Dow_Jones_Career); POST /wday/cxs/dowjones/Dow_Jones_Career/jobs + JSON detail. CC hit ~188. CI run 47827229496: 60 rows exported (HF 429 tolerated where shown). Enabled."
     },
     {
       "code": "boystown_careers",
@@ -41421,7 +41421,7 @@
       "timeout": 45,
       "max_env": "BOYSTOWN_CAREERS_MAX_JOBS_PER_RUN",
       "enabled": true,
-      "notes": "Boystown Careers - Workday keyless CXS API (boystown.wd1.myworkdayjobs.com/boystowncareers); POST /wday/cxs/boystown/boystowncareers/jobs + JSON detail. CC hit ~187."
+      "notes": "Boystown Careers - Workday keyless CXS API (boystown.wd1.myworkdayjobs.com/boystowncareers); POST /wday/cxs/boystown/boystowncareers/jobs + JSON detail. CC hit ~187. CI run 47825294701: 58 rows exported (HF 429 tolerated where shown). Enabled."
     },
     {
       "code": "dow_careers",
@@ -41430,7 +41430,7 @@
       "timeout": 45,
       "max_env": "DOW_CAREERS_MAX_JOBS_PER_RUN",
       "enabled": true,
-      "notes": "Dow Careers - Workday keyless CXS API (dow.wd1.myworkdayjobs.com/ExternalCareers); POST /wday/cxs/dow/ExternalCareers/jobs + JSON detail. CC hit ~186."
+      "notes": "Dow Careers - Workday keyless CXS API (dow.wd1.myworkdayjobs.com/ExternalCareers); POST /wday/cxs/dow/ExternalCareers/jobs + JSON detail. CC hit ~186. CI run 47827196182: 60 rows exported (HF 429 tolerated where shown). Enabled."
     },
     {
       "code": "geico_careers",
@@ -41439,7 +41439,7 @@
       "timeout": 45,
       "max_env": "GEICO_CAREERS_MAX_JOBS_PER_RUN",
       "enabled": true,
-      "notes": "Geico Careers - Workday keyless CXS API (geico.wd1.myworkdayjobs.com/External); POST /wday/cxs/geico/External/jobs + JSON detail. CC hit ~185."
+      "notes": "Geico Careers - Workday keyless CXS API (geico.wd1.myworkdayjobs.com/External); POST /wday/cxs/geico/External/jobs + JSON detail. CC hit ~185. CI run 47828636451: 60 rows exported (HF 429 tolerated where shown). Enabled."
     },
     {
       "code": "csl_csl_external_careers",
@@ -41448,7 +41448,7 @@
       "timeout": 45,
       "max_env": "CSL_CSL_EXTERNAL_CAREERS_MAX_JOBS_PER_RUN",
       "enabled": true,
-      "notes": "Csl Careers - Workday keyless CXS API (csl.wd1.myworkdayjobs.com/CSL_External); POST /wday/cxs/csl/CSL_External/jobs + JSON detail. CC hit ~184."
+      "notes": "Csl Careers - Workday keyless CXS API (csl.wd1.myworkdayjobs.com/CSL_External); POST /wday/cxs/csl/CSL_External/jobs + JSON detail. CC hit ~184. CI run 47826318261: 60 rows exported (HF 429 tolerated where shown). Enabled."
     },
     {
       "code": "genesys_careers",
@@ -41457,7 +41457,7 @@
       "timeout": 45,
       "max_env": "GENESYS_CAREERS_MAX_JOBS_PER_RUN",
       "enabled": true,
-      "notes": "Genesys Careers - Workday keyless CXS API (genesys.wd1.myworkdayjobs.com/Genesys); POST /wday/cxs/genesys/Genesys/jobs + JSON detail. CC hit ~183."
+      "notes": "Genesys Careers - Workday keyless CXS API (genesys.wd1.myworkdayjobs.com/Genesys); POST /wday/cxs/genesys/Genesys/jobs + JSON detail. CC hit ~183. CI run 47829304856: 60 rows exported (HF 429 tolerated where shown). Enabled."
     },
     {
       "code": "fedex_fxe_lac_external_career_site_careers",
@@ -41466,7 +41466,7 @@
       "timeout": 45,
       "max_env": "FEDEX_FXE_LAC_EXTERNAL_CAREER_SITE_CAREERS_MAX_JOBS_PER_RUN",
       "enabled": true,
-      "notes": "Fedex Careers - Workday keyless CXS API (fedex.wd1.myworkdayjobs.com/FXE-LAC_External_Career_Site); POST /wday/cxs/fedex/FXE-LAC_External_Career_Site/jobs + JSON detail. CC hit ~182."
+      "notes": "Fedex Careers - Workday keyless CXS API (fedex.wd1.myworkdayjobs.com/FXE-LAC_External_Career_Site); POST /wday/cxs/fedex/FXE-LAC_External_Career_Site/jobs + JSON detail. CC hit ~182. CI run 47828421911: 60 rows exported (HF 429 tolerated where shown). Enabled."
     },
     {
       "code": "cornell_careers",
@@ -41475,7 +41475,7 @@
       "timeout": 45,
       "max_env": "CORNELL_CAREERS_MAX_JOBS_PER_RUN",
       "enabled": true,
-      "notes": "Cornell Careers - Workday keyless CXS API (cornell.wd1.myworkdayjobs.com/CornellCareerPage); POST /wday/cxs/cornell/CornellCareerPage/jobs + JSON detail. CC hit ~179."
+      "notes": "Cornell Careers - Workday keyless CXS API (cornell.wd1.myworkdayjobs.com/CornellCareerPage); POST /wday/cxs/cornell/CornellCareerPage/jobs + JSON detail. CC hit ~179. CI run 47826218633: 60 rows exported (HF 429 tolerated where shown). Enabled."
     },
     {
       "code": "abcsupply_careers",
@@ -41484,7 +41484,7 @@
       "timeout": 45,
       "max_env": "ABCSUPPLY_CAREERS_MAX_JOBS_PER_RUN",
       "enabled": true,
-      "notes": "Abcsupply Careers - Workday keyless CXS API (abcsupply.wd1.myworkdayjobs.com/ABCSupplyCareers); POST /wday/cxs/abcsupply/ABCSupplyCareers/jobs + JSON detail. CC hit ~178."
+      "notes": "Abcsupply Careers - Workday keyless CXS API (abcsupply.wd1.myworkdayjobs.com/ABCSupplyCareers); POST /wday/cxs/abcsupply/ABCSupplyCareers/jobs + JSON detail. CC hit ~178. CI run 47823425068: 60 rows exported (HF 429 tolerated where shown). Enabled."
     },
     {
       "code": "acg_careers",
@@ -41493,7 +41493,7 @@
       "timeout": 45,
       "max_env": "ACG_CAREERS_MAX_JOBS_PER_RUN",
       "enabled": true,
-      "notes": "Acg Careers - Workday keyless CXS API (acg.wd1.myworkdayjobs.com/Careers); POST /wday/cxs/acg/Careers/jobs + JSON detail. CC hit ~171."
+      "notes": "Acg Careers - Workday keyless CXS API (acg.wd1.myworkdayjobs.com/Careers); POST /wday/cxs/acg/Careers/jobs + JSON detail. CC hit ~171. CI run 47823460612: 60 rows exported (HF 429 tolerated where shown). Enabled."
     },
     {
       "code": "goodwillaz_goodwillsfb_careers",
@@ -41502,7 +41502,7 @@
       "timeout": 45,
       "max_env": "GOODWILLAZ_GOODWILLSFB_CAREERS_MAX_JOBS_PER_RUN",
       "enabled": true,
-      "notes": "Goodwillaz Careers - Workday keyless CXS API (goodwillaz.wd1.myworkdayjobs.com/GoodwillSFB); POST /wday/cxs/goodwillaz/GoodwillSFB/jobs + JSON detail. CC hit ~170."
+      "notes": "Goodwillaz Careers - Workday keyless CXS API (goodwillaz.wd1.myworkdayjobs.com/GoodwillSFB); POST /wday/cxs/goodwillaz/GoodwillSFB/jobs + JSON detail. CC hit ~170. CI run 47829508560: 60 rows exported (HF 429 tolerated where shown). Enabled."
     },
     {
       "code": "cableone_careers",
@@ -41511,7 +41511,7 @@
       "timeout": 45,
       "max_env": "CABLEONE_CAREERS_MAX_JOBS_PER_RUN",
       "enabled": true,
-      "notes": "Cableone Careers - Workday keyless CXS API (cableone.wd1.myworkdayjobs.com/Cable_One_External_Careers); POST /wday/cxs/cableone/Cable_One_External_Careers/jobs + JSON detail. CC hit ~166."
+      "notes": "Cableone Careers - Workday keyless CXS API (cableone.wd1.myworkdayjobs.com/Cable_One_External_Careers); POST /wday/cxs/cableone/Cable_One_External_Careers/jobs + JSON detail. CC hit ~166. CI run 47825327140: 60 rows exported (HF 429 tolerated where shown). Enabled."
     },
     {
       "code": "capgroup_careers",
@@ -41520,7 +41520,7 @@
       "timeout": 45,
       "max_env": "CAPGROUP_CAREERS_MAX_JOBS_PER_RUN",
       "enabled": true,
-      "notes": "Capgroup Careers - Workday keyless CXS API (capgroup.wd1.myworkdayjobs.com/capitalgroupcareers); POST /wday/cxs/capgroup/capitalgroupcareers/jobs + JSON detail. CC hit ~160."
+      "notes": "Capgroup Careers - Workday keyless CXS API (capgroup.wd1.myworkdayjobs.com/capitalgroupcareers); POST /wday/cxs/capgroup/capitalgroupcareers/jobs + JSON detail. CC hit ~160. CI run 47825357762: 60 rows exported (HF 429 tolerated where shown). Enabled."
     },
     {
       "code": "dlapiper_careers",
@@ -41529,7 +41529,7 @@
       "timeout": 45,
       "max_env": "DLAPIPER_CAREERS_MAX_JOBS_PER_RUN",
       "enabled": true,
-      "notes": "Dlapiper Careers - Workday keyless CXS API (dlapiper.wd1.myworkdayjobs.com/dlapiper); POST /wday/cxs/dlapiper/dlapiper/jobs + JSON detail. CC hit ~155."
+      "notes": "Dlapiper Careers - Workday keyless CXS API (dlapiper.wd1.myworkdayjobs.com/dlapiper); POST /wday/cxs/dlapiper/dlapiper/jobs + JSON detail. CC hit ~155. CI run 47826456358: 60 rows exported (HF 429 tolerated where shown). Enabled."
     },
     {
       "code": "associatedbank_careers",
@@ -41538,7 +41538,7 @@
       "timeout": 45,
       "max_env": "ASSOCIATEDBANK_CAREERS_MAX_JOBS_PER_RUN",
       "enabled": true,
-      "notes": "Associatedbank Careers - Workday keyless CXS API (associatedbank.wd1.myworkdayjobs.com/external_careers); POST /wday/cxs/associatedbank/external_careers/jobs + JSON detail. CC hit ~148."
+      "notes": "Associatedbank Careers - Workday keyless CXS API (associatedbank.wd1.myworkdayjobs.com/external_careers); POST /wday/cxs/associatedbank/external_careers/jobs + JSON detail. CC hit ~148. CI run 47824460430: 60 rows exported (HF 429 tolerated where shown). Enabled."
     },
     {
       "code": "drivetime_careers",
@@ -41547,7 +41547,7 @@
       "timeout": 45,
       "max_env": "DRIVETIME_CAREERS_MAX_JOBS_PER_RUN",
       "enabled": true,
-      "notes": "Drivetime Careers - Workday keyless CXS API (drivetime.wd1.myworkdayjobs.com/DriveTime); POST /wday/cxs/drivetime/DriveTime/jobs + JSON detail. CC hit ~144."
+      "notes": "Drivetime Careers - Workday keyless CXS API (drivetime.wd1.myworkdayjobs.com/DriveTime); POST /wday/cxs/drivetime/DriveTime/jobs + JSON detail. CC hit ~144. CI run 47827265667: 60 rows exported (HF 429 tolerated where shown). Enabled."
     },
     {
       "code": "armaninollp_careers",
@@ -41556,7 +41556,7 @@
       "timeout": 45,
       "max_env": "ARMANINOLLP_CAREERS_MAX_JOBS_PER_RUN",
       "enabled": true,
-      "notes": "Armaninollp Careers - Workday keyless CXS API (armaninollp.wd1.myworkdayjobs.com/Armanino); POST /wday/cxs/armaninollp/Armanino/jobs + JSON detail. CC hit ~143."
+      "notes": "Armaninollp Careers - Workday keyless CXS API (armaninollp.wd1.myworkdayjobs.com/Armanino); POST /wday/cxs/armaninollp/Armanino/jobs + JSON detail. CC hit ~143. CI run 47824428932: 60 rows exported (HF 429 tolerated where shown). Enabled."
     },
     {
       "code": "blackstone_careers",
@@ -41565,7 +41565,7 @@
       "timeout": 45,
       "max_env": "BLACKSTONE_CAREERS_MAX_JOBS_PER_RUN",
       "enabled": true,
-      "notes": "Blackstone Careers - Workday keyless CXS API (blackstone.wd1.myworkdayjobs.com/Blackstone_Careers); POST /wday/cxs/blackstone/Blackstone_Careers/jobs + JSON detail. CC hit ~139."
+      "notes": "Blackstone Careers - Workday keyless CXS API (blackstone.wd1.myworkdayjobs.com/Blackstone_Careers); POST /wday/cxs/blackstone/Blackstone_Careers/jobs + JSON detail. CC hit ~139. CI run 47825262705: 60 rows exported (HF 429 tolerated where shown). Enabled."
     },
     {
       "code": "baldwin_baldwin_careers",
@@ -41574,7 +41574,7 @@
       "timeout": 45,
       "max_env": "BALDWIN_BALDWIN_CAREERS_MAX_JOBS_PER_RUN",
       "enabled": true,
-      "notes": "Baldwin Careers - Workday keyless CXS API (baldwin.wd1.myworkdayjobs.com/Baldwin); POST /wday/cxs/baldwin/Baldwin/jobs + JSON detail. CC hit ~135."
+      "notes": "Baldwin Careers - Workday keyless CXS API (baldwin.wd1.myworkdayjobs.com/Baldwin); POST /wday/cxs/baldwin/Baldwin/jobs + JSON detail. CC hit ~135. CI run 47824553880: 60 rows exported (HF 429 tolerated where shown). Enabled."
     },
     {
       "code": "corebridgefinancial_careers",
@@ -41583,7 +41583,7 @@
       "timeout": 45,
       "max_env": "COREBRIDGEFINANCIAL_CAREERS_MAX_JOBS_PER_RUN",
       "enabled": true,
-      "notes": "Corebridgefinancial Careers - Workday keyless CXS API (corebridgefinancial.wd1.myworkdayjobs.com/CorebridgeFinancial); POST /wday/cxs/corebridgefinancial/CorebridgeFinancial/jobs + JSON detail. CC hit ~135."
+      "notes": "Corebridgefinancial Careers - Workday keyless CXS API (corebridgefinancial.wd1.myworkdayjobs.com/CorebridgeFinancial); POST /wday/cxs/corebridgefinancial/CorebridgeFinancial/jobs + JSON detail. CC hit ~135. CI run 47825449923: 60 rows exported (HF 429 tolerated where shown). Enabled."
     },
     {
       "code": "assurant_careers",
@@ -41592,7 +41592,7 @@
       "timeout": 45,
       "max_env": "ASSURANT_CAREERS_MAX_JOBS_PER_RUN",
       "enabled": true,
-      "notes": "Assurant Careers - Workday keyless CXS API (assurant.wd1.myworkdayjobs.com/Assurant_Careers); POST /wday/cxs/assurant/Assurant_Careers/jobs + JSON detail. CC hit ~134."
+      "notes": "Assurant Careers - Workday keyless CXS API (assurant.wd1.myworkdayjobs.com/Assurant_Careers); POST /wday/cxs/assurant/Assurant_Careers/jobs + JSON detail. CC hit ~134. CI run 47824490767: 60 rows exported (HF 429 tolerated where shown). Enabled."
     }
   ]
 }
