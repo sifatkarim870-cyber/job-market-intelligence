@@ -42222,7 +42222,7 @@
       "timeout": 45,
       "max_env": "GREEN_TREE_SCHOOL_AND_SERVICES_CAREERS_MAX_JOBS_PER_RUN",
       "enabled": true,
-      "notes": "Green Tree School And Services Careers - Ashby keyless posting-api (api.ashbyhq.com/posting-api/job-board/green-tree-school-and-services); JSON board with full description. CC hit ~10."
+      "notes": "Green Tree School And Services Careers - Ashby keyless posting-api (api.ashbyhq.com/posting-api/job-board/green-tree-school-and-services); JSON board with full description. CC hit ~10. CI run 47910115195: 11 rows exported (HF 429 tolerated where shown). Enabled."
     },
     {
       "code": "growthprotocol_careers",
@@ -42231,7 +42231,7 @@
       "timeout": 45,
       "max_env": "GROWTHPROTOCOL_CAREERS_MAX_JOBS_PER_RUN",
       "enabled": true,
-      "notes": "Growthprotocol Careers - Ashby keyless posting-api (api.ashbyhq.com/posting-api/job-board/growthprotocol); JSON board with full description. CC hit ~10."
+      "notes": "Growthprotocol Careers - Ashby keyless posting-api (api.ashbyhq.com/posting-api/job-board/growthprotocol); JSON board with full description. CC hit ~10. CI run 47910154036: 10 rows exported (HF 429 tolerated where shown). Enabled."
     },
     {
       "code": "hanover_park_careers",
@@ -42240,7 +42240,7 @@
       "timeout": 45,
       "max_env": "HANOVER_PARK_CAREERS_MAX_JOBS_PER_RUN",
       "enabled": true,
-      "notes": "Hanover Park Careers - Ashby keyless posting-api (api.ashbyhq.com/posting-api/job-board/hanover-park); JSON board with full description. CC hit ~10."
+      "notes": "Hanover Park Careers - Ashby keyless posting-api (api.ashbyhq.com/posting-api/job-board/hanover-park); JSON board with full description. CC hit ~10. CI run 47910194197: 10 rows exported (HF 429 tolerated where shown). Enabled."
     },
     {
       "code": "hookmusic_careers",
@@ -42249,7 +42249,7 @@
       "timeout": 45,
       "max_env": "HOOKMUSIC_CAREERS_MAX_JOBS_PER_RUN",
       "enabled": true,
-      "notes": "Hookmusic Careers - Ashby keyless posting-api (api.ashbyhq.com/posting-api/job-board/hookmusic); JSON board with full description. CC hit ~10."
+      "notes": "Hookmusic Careers - Ashby keyless posting-api (api.ashbyhq.com/posting-api/job-board/hookmusic); JSON board with full description. CC hit ~10. CI run 47910232668: 10 rows exported (HF 429 tolerated where shown). Enabled."
     },
     {
       "code": "infinitus_careers",
@@ -42258,7 +42258,7 @@
       "timeout": 45,
       "max_env": "INFINITUS_CAREERS_MAX_JOBS_PER_RUN",
       "enabled": true,
-      "notes": "Infinitus Careers - Ashby keyless posting-api (api.ashbyhq.com/posting-api/job-board/infinitus); JSON board with full description. CC hit ~10."
+      "notes": "Infinitus Careers - Ashby keyless posting-api (api.ashbyhq.com/posting-api/job-board/infinitus); JSON board with full description. CC hit ~10. CI run 47910271076: 10 rows exported (HF 429 tolerated where shown). Enabled."
     }
   ]
 }
