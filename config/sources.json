@@ -38344,6 +38344,546 @@
       "max_env": "COMMIFY_CAREERS_MAX_JOBS_PER_RUN",
       "enabled": true,
       "notes": "Esendex Careers - Workable keyless widget+detail API (apply.workable.com/api/v1/accounts/commify); listing compact + detail. CC hit ~10. CI run 47757921774: 10 rows exported (HF 429 tolerated where shown). Enabled."
+    },
+    {
+      "code": "ethosveterinaryhealth_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 45,
+      "max_env": "ETHOSVETERINARYHEALTH_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "Ethosveterinaryhealth Careers - JazzHR keyless board (ethosveterinaryhealth.applytojob.com); listing /apply/jobs anchors + detail JSON-LD JobPosting. CC hit ~589."
+    },
+    {
+      "code": "centimark_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 45,
+      "max_env": "CENTIMARK_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "Centimark Careers - JazzHR keyless board (centimark.applytojob.com); listing /apply/jobs anchors + detail JSON-LD JobPosting. CC hit ~509."
+    },
+    {
+      "code": "daviesriskservices_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 45,
+      "max_env": "DAVIESRISKSERVICES_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "Daviesriskservices Careers - JazzHR keyless board (daviesriskservices.applytojob.com); listing /apply/jobs anchors + detail JSON-LD JobPosting. CC hit ~390."
+    },
+    {
+      "code": "caringtransitionscareers_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 45,
+      "max_env": "CARINGTRANSITIONSCAREERS_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "Caringtransitionscareers Careers - JazzHR keyless board (caringtransitionscareers.applytojob.com); listing /apply/jobs anchors + detail JSON-LD JobPosting. CC hit ~311."
+    },
+    {
+      "code": "bathplanet_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 45,
+      "max_env": "BATHPLANET_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "Bathplanet Careers - JazzHR keyless board (bathplanet.applytojob.com); listing /apply/jobs anchors + detail JSON-LD JobPosting. CC hit ~287."
+    },
+    {
+      "code": "ansiblegovernmentsolutions_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 45,
+      "max_env": "ANSIBLEGOVERNMENTSOLUTIONS_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "Ansiblegovernmentsolutions Careers - JazzHR keyless board (ansiblegovernmentsolutions.applytojob.com); listing /apply/jobs anchors + detail JSON-LD JobPosting. CC hit ~279."
+    },
+    {
+      "code": "symsstrategicgroup_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 45,
+      "max_env": "SYMSSTRATEGICGROUP_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "Symsstrategicgroup Careers - JazzHR keyless board (symsstrategicgroup.applytojob.com); listing /apply/jobs anchors + detail JSON-LD JobPosting. CC hit ~246."
+    },
+    {
+      "code": "allmysons_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 45,
+      "max_env": "ALLMYSONS_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "Allmysons Careers - JazzHR keyless board (allmysons.applytojob.com); listing /apply/jobs anchors + detail JSON-LD JobPosting. CC hit ~234."
+    },
+    {
+      "code": "mutualmortgage_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 45,
+      "max_env": "MUTUALMORTGAGE_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "Mutualmortgage Careers - JazzHR keyless board (mutualmortgage.applytojob.com); listing /apply/jobs anchors + detail JSON-LD JobPosting. CC hit ~194."
+    },
+    {
+      "code": "cassia_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 45,
+      "max_env": "CASSIA_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "Cassia Careers - JazzHR keyless board (cassia.applytojob.com); listing /apply/jobs anchors + detail JSON-LD JobPosting. CC hit ~188."
+    },
+    {
+      "code": "motaboards_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 45,
+      "max_env": "MOTABOARDS_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "Motaboards Careers - JazzHR keyless board (motaboards.applytojob.com); listing /apply/jobs anchors + detail JSON-LD JobPosting. CC hit ~134."
+    },
+    {
+      "code": "loccitaneenprovence_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 45,
+      "max_env": "LOCCITANEENPROVENCE_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "Loccitaneenprovence Careers - JazzHR keyless board (loccitaneenprovence.applytojob.com); listing /apply/jobs anchors + detail JSON-LD JobPosting. CC hit ~127."
+    },
+    {
+      "code": "gliacelltechnologies_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 45,
+      "max_env": "GLIACELLTECHNOLOGIES_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "Gliacelltechnologies Careers - JazzHR keyless board (gliacelltechnologies.applytojob.com); listing /apply/jobs anchors + detail JSON-LD JobPosting. CC hit ~119."
+    },
+    {
+      "code": "foxconnggroup_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 45,
+      "max_env": "FOXCONNGGROUP_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "Foxconnggroup Careers - JazzHR keyless board (foxconnggroup.applytojob.com); listing /apply/jobs anchors + detail JSON-LD JobPosting. CC hit ~103."
+    },
+    {
+      "code": "aamco_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 45,
+      "max_env": "AAMCO_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "Aamco Careers - JazzHR keyless board (aamco.applytojob.com); listing /apply/jobs anchors + detail JSON-LD JobPosting. CC hit ~96."
+    },
+    {
+      "code": "dropoffinc_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 45,
+      "max_env": "DROPOFFINC_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "Dropoffinc Careers - JazzHR keyless board (dropoffinc.applytojob.com); listing /apply/jobs anchors + detail JSON-LD JobPosting. CC hit ~96."
+    },
+    {
+      "code": "hancockclaimsconsultantstechnicians_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 45,
+      "max_env": "HANCOCKCLAIMSCONSULTANTSTECHNICIANS_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "Hancockclaimsconsultantstechnicians Careers - JazzHR keyless board (hancockclaimsconsultantstechnicians.applytojob.com); listing /apply/jobs anchors + detail JSON-LD JobPosting. CC hit ~88."
+    },
+    {
+      "code": "acclaimtechnicalservices_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 45,
+      "max_env": "ACCLAIMTECHNICALSERVICES_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "Acclaimtechnicalservices Careers - JazzHR keyless board (acclaimtechnicalservices.applytojob.com); listing /apply/jobs anchors + detail JSON-LD JobPosting. CC hit ~87."
+    },
+    {
+      "code": "belaytechnologies_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 45,
+      "max_env": "BELAYTECHNOLOGIES_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "Belaytechnologies Careers - JazzHR keyless board (belaytechnologies.applytojob.com); listing /apply/jobs anchors + detail JSON-LD JobPosting. CC hit ~83."
+    },
+    {
+      "code": "armsrm_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 45,
+      "max_env": "ARMSRM_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "Armsrm Careers - JazzHR keyless board (armsrm.applytojob.com); listing /apply/jobs anchors + detail JSON-LD JobPosting. CC hit ~80."
+    },
+    {
+      "code": "advatixinc_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 45,
+      "max_env": "ADVATIXINC_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "Advatixinc Careers - JazzHR keyless board (advatixinc.applytojob.com); listing /apply/jobs anchors + detail JSON-LD JobPosting. CC hit ~77."
+    },
+    {
+      "code": "bmdigital_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 45,
+      "max_env": "BMDIGITAL_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "Bmdigital Careers - JazzHR keyless board (bmdigital.applytojob.com); listing /apply/jobs anchors + detail JSON-LD JobPosting. CC hit ~75."
+    },
+    {
+      "code": "7brewtxflok_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 45,
+      "max_env": "SRC_7BREWTXFLOK_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "7brewtxflok Careers - JazzHR keyless board (7brewtxflok.applytojob.com); listing /apply/jobs anchors + detail JSON-LD JobPosting. CC hit ~71."
+    },
+    {
+      "code": "doughzoneusa_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 45,
+      "max_env": "DOUGHZONEUSA_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "Doughzoneusa Careers - JazzHR keyless board (doughzoneusa.applytojob.com); listing /apply/jobs anchors + detail JSON-LD JobPosting. CC hit ~69."
+    },
+    {
+      "code": "laclinicadefamiliainc_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 45,
+      "max_env": "LACLINICADEFAMILIAINC_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "Laclinicadefamiliainc Careers - JazzHR keyless board (laclinicadefamiliainc.applytojob.com); listing /apply/jobs anchors + detail JSON-LD JobPosting. CC hit ~68."
+    },
+    {
+      "code": "themintdispensary_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 45,
+      "max_env": "THEMINTDISPENSARY_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "Themintdispensary Careers - JazzHR keyless board (themintdispensary.applytojob.com); listing /apply/jobs anchors + detail JSON-LD JobPosting. CC hit ~67."
+    },
+    {
+      "code": "essar_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 45,
+      "max_env": "ESSAR_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "Essar Careers - JazzHR keyless board (essar.applytojob.com); listing /apply/jobs anchors + detail JSON-LD JobPosting. CC hit ~63."
+    },
+    {
+      "code": "neboagency_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 45,
+      "max_env": "NEBOAGENCY_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "Neboagency Careers - JazzHR keyless board (neboagency.applytojob.com); listing /apply/jobs anchors + detail JSON-LD JobPosting. CC hit ~62."
+    },
+    {
+      "code": "ctstatecommunitycollege_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 45,
+      "max_env": "CTSTATECOMMUNITYCOLLEGE_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "Ctstatecommunitycollege Careers - JazzHR keyless board (ctstatecommunitycollege.applytojob.com); listing /apply/jobs anchors + detail JSON-LD JobPosting. CC hit ~61."
+    },
+    {
+      "code": "molliestones_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 45,
+      "max_env": "MOLLIESTONES_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "Molliestones Careers - JazzHR keyless board (molliestones.applytojob.com); listing /apply/jobs anchors + detail JSON-LD JobPosting. CC hit ~61."
+    },
+    {
+      "code": "adamsoutdoor_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 45,
+      "max_env": "ADAMSOUTDOOR_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "Adamsoutdoor Careers - JazzHR keyless board (adamsoutdoor.applytojob.com); listing /apply/jobs anchors + detail JSON-LD JobPosting. CC hit ~59."
+    },
+    {
+      "code": "artisandirect_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 45,
+      "max_env": "ARTISANDIRECT_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "Artisandirect Careers - JazzHR keyless board (artisandirect.applytojob.com); listing /apply/jobs anchors + detail JSON-LD JobPosting. CC hit ~57."
+    },
+    {
+      "code": "stdiron_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 45,
+      "max_env": "STDIRON_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "Stdiron Careers - JazzHR keyless board (stdiron.applytojob.com); listing /apply/jobs anchors + detail JSON-LD JobPosting. CC hit ~57."
+    },
+    {
+      "code": "fincons_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 45,
+      "max_env": "FINCONS_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "Fincons Careers - JazzHR keyless board (fincons.applytojob.com); listing /apply/jobs anchors + detail JSON-LD JobPosting. CC hit ~56."
+    },
+    {
+      "code": "lecyrconsulting_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 45,
+      "max_env": "LECYRCONSULTING_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "Lecyrconsulting Careers - JazzHR keyless board (lecyrconsulting.applytojob.com); listing /apply/jobs anchors + detail JSON-LD JobPosting. CC hit ~52."
+    },
+    {
+      "code": "abba_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 45,
+      "max_env": "ABBA_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "Abba Careers - JazzHR keyless board (abba.applytojob.com); listing /apply/jobs anchors + detail JSON-LD JobPosting. CC hit ~47."
+    },
+    {
+      "code": "mdperm_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 45,
+      "max_env": "MDPERM_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "Mdperm Careers - JazzHR keyless board (mdperm.applytojob.com); listing /apply/jobs anchors + detail JSON-LD JobPosting. CC hit ~47."
+    },
+    {
+      "code": "bambooworks_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 45,
+      "max_env": "BAMBOOWORKS_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "Bambooworks Careers - JazzHR keyless board (bambooworks.applytojob.com); listing /apply/jobs anchors + detail JSON-LD JobPosting. CC hit ~45."
+    },
+    {
+      "code": "freshconsulting_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 45,
+      "max_env": "FRESHCONSULTING_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "Freshconsulting Careers - JazzHR keyless board (freshconsulting.applytojob.com); listing /apply/jobs anchors + detail JSON-LD JobPosting. CC hit ~43."
+    },
+    {
+      "code": "bhchpjobs_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 45,
+      "max_env": "BHCHPJOBS_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "Bhchpjobs Careers - JazzHR keyless board (bhchpjobs.applytojob.com); listing /apply/jobs anchors + detail JSON-LD JobPosting. CC hit ~42."
+    },
+    {
+      "code": "ltclanguagesolutions_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 45,
+      "max_env": "LTCLANGUAGESOLUTIONS_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "Ltclanguagesolutions Careers - JazzHR keyless board (ltclanguagesolutions.applytojob.com); listing /apply/jobs anchors + detail JSON-LD JobPosting. CC hit ~42."
+    },
+    {
+      "code": "ascendrehabservices_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 45,
+      "max_env": "ASCENDREHABSERVICES_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "Ascendrehabservices Careers - JazzHR keyless board (ascendrehabservices.applytojob.com); listing /apply/jobs anchors + detail JSON-LD JobPosting. CC hit ~41."
+    },
+    {
+      "code": "delawareparkcasinoracing_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 45,
+      "max_env": "DELAWAREPARKCASINORACING_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "Delawareparkcasinoracing Careers - JazzHR keyless board (delawareparkcasinoracing.applytojob.com); listing /apply/jobs anchors + detail JSON-LD JobPosting. CC hit ~41."
+    },
+    {
+      "code": "serioplast_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 45,
+      "max_env": "SERIOPLAST_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "Serioplast Careers - JazzHR keyless board (serioplast.applytojob.com); listing /apply/jobs anchors + detail JSON-LD JobPosting. CC hit ~41."
+    },
+    {
+      "code": "skylinegroupofcompanies_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 45,
+      "max_env": "SKYLINEGROUPOFCOMPANIES_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "Skylinegroupofcompanies Careers - JazzHR keyless board (skylinegroupofcompanies.applytojob.com); listing /apply/jobs anchors + detail JSON-LD JobPosting. CC hit ~41."
+    },
+    {
+      "code": "amsive_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 45,
+      "max_env": "AMSIVE_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "Amsive Careers - JazzHR keyless board (amsive.applytojob.com); listing /apply/jobs anchors + detail JSON-LD JobPosting. CC hit ~40."
+    },
+    {
+      "code": "alfreduniversity_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 45,
+      "max_env": "ALFREDUNIVERSITY_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "Alfreduniversity Careers - JazzHR keyless board (alfreduniversity.applytojob.com); listing /apply/jobs anchors + detail JSON-LD JobPosting. CC hit ~39."
+    },
+    {
+      "code": "asymca_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 45,
+      "max_env": "ASYMCA_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "Asymca Careers - JazzHR keyless board (asymca.applytojob.com); listing /apply/jobs anchors + detail JSON-LD JobPosting. CC hit ~39."
+    },
+    {
+      "code": "thekidzclub_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 45,
+      "max_env": "THEKIDZCLUB_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "Thekidzclub Careers - JazzHR keyless board (thekidzclub.applytojob.com); listing /apply/jobs anchors + detail JSON-LD JobPosting. CC hit ~39."
+    },
+    {
+      "code": "sunridgemanagement_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 45,
+      "max_env": "SUNRIDGEMANAGEMENT_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "Sunridgemanagement Careers - JazzHR keyless board (sunridgemanagement.applytojob.com); listing /apply/jobs anchors + detail JSON-LD JobPosting. CC hit ~38."
+    },
+    {
+      "code": "thelanguagegroup_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 45,
+      "max_env": "THELANGUAGEGROUP_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "Thelanguagegroup Careers - JazzHR keyless board (thelanguagegroup.applytojob.com); listing /apply/jobs anchors + detail JSON-LD JobPosting. CC hit ~38."
+    },
+    {
+      "code": "landing_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 45,
+      "max_env": "LANDING_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "Landing Careers - JazzHR keyless board (landing.applytojob.com); listing /apply/jobs anchors + detail JSON-LD JobPosting. CC hit ~37."
+    },
+    {
+      "code": "alluvionic_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 45,
+      "max_env": "ALLUVIONIC_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "Alluvionic Careers - JazzHR keyless board (alluvionic.applytojob.com); listing /apply/jobs anchors + detail JSON-LD JobPosting. CC hit ~34."
+    },
+    {
+      "code": "enkoeducation_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 45,
+      "max_env": "ENKOEDUCATION_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "Enkoeducation Careers - JazzHR keyless board (enkoeducation.applytojob.com); listing /apply/jobs anchors + detail JSON-LD JobPosting. CC hit ~34."
+    },
+    {
+      "code": "applewoodcenters_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 45,
+      "max_env": "APPLEWOODCENTERS_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "Applewoodcenters Careers - JazzHR keyless board (applewoodcenters.applytojob.com); listing /apply/jobs anchors + detail JSON-LD JobPosting. CC hit ~32."
+    },
+    {
+      "code": "smadexslu_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 45,
+      "max_env": "SMADEXSLU_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "Smadexslu Careers - JazzHR keyless board (smadexslu.applytojob.com); listing /apply/jobs anchors + detail JSON-LD JobPosting. CC hit ~32."
+    },
+    {
+      "code": "bluematterconsulting_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 45,
+      "max_env": "BLUEMATTERCONSULTING_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "Bluematterconsulting Careers - JazzHR keyless board (bluematterconsulting.applytojob.com); listing /apply/jobs anchors + detail JSON-LD JobPosting. CC hit ~31."
+    },
+    {
+      "code": "analyticallc_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 45,
+      "max_env": "ANALYTICALLC_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "Analyticallc Careers - JazzHR keyless board (analyticallc.applytojob.com); listing /apply/jobs anchors + detail JSON-LD JobPosting. CC hit ~30."
+    },
+    {
+      "code": "beasleymediagroup_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 45,
+      "max_env": "BEASLEYMEDIAGROUP_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "Beasleymediagroup Careers - JazzHR keyless board (beasleymediagroup.applytojob.com); listing /apply/jobs anchors + detail JSON-LD JobPosting. CC hit ~30."
+    },
+    {
+      "code": "hartwickcollege_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 45,
+      "max_env": "HARTWICKCOLLEGE_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "Hartwickcollege Careers - JazzHR keyless board (hartwickcollege.applytojob.com); listing /apply/jobs anchors + detail JSON-LD JobPosting. CC hit ~30."
     }
   ]
 }
