@@ -41682,7 +41682,7 @@
       "timeout": 45,
       "max_env": "ICEYE_CAREERS_MAX_JOBS_PER_RUN",
       "enabled": true,
-      "notes": "Iceye Careers - Ashby keyless posting-api (api.ashbyhq.com/posting-api/job-board/iceye); JSON board with full description. CC hit ~193."
+      "notes": "Iceye Careers - Ashby keyless posting-api (api.ashbyhq.com/posting-api/job-board/iceye); JSON board with full description. CC hit ~193. CI run 47872013947: 60 rows exported (HF 429 tolerated where shown). Enabled."
     },
     {
       "code": "hirehangar_careers",
@@ -41691,7 +41691,7 @@
       "timeout": 45,
       "max_env": "HIREHANGAR_CAREERS_MAX_JOBS_PER_RUN",
       "enabled": true,
-      "notes": "Hirehangar Careers - Ashby keyless posting-api (api.ashbyhq.com/posting-api/job-board/hirehangar); JSON board with full description. CC hit ~123."
+      "notes": "Hirehangar Careers - Ashby keyless posting-api (api.ashbyhq.com/posting-api/job-board/hirehangar); JSON board with full description. CC hit ~123. CI run 47870252512: 60 rows exported (HF 429 tolerated where shown). Enabled."
     },
     {
       "code": "1x_careers",
@@ -41700,7 +41700,7 @@
       "timeout": 45,
       "max_env": "SRC_1X_CAREERS_MAX_JOBS_PER_RUN",
       "enabled": true,
-      "notes": "1x Careers - Ashby keyless posting-api (api.ashbyhq.com/posting-api/job-board/1x); JSON board with full description. CC hit ~121."
+      "notes": "1x Careers - Ashby keyless posting-api (api.ashbyhq.com/posting-api/job-board/1x); JSON board with full description. CC hit ~121. CI run 47862893305: 60 rows exported (HF 429 tolerated where shown). Enabled."
     },
     {
       "code": "industrious_careers",
@@ -41709,7 +41709,7 @@
       "timeout": 45,
       "max_env": "INDUSTRIOUS_CAREERS_MAX_JOBS_PER_RUN",
       "enabled": true,
-      "notes": "Industrious Careers - Ashby keyless posting-api (api.ashbyhq.com/posting-api/job-board/industrious); JSON board with full description. CC hit ~78."
+      "notes": "Industrious Careers - Ashby keyless posting-api (api.ashbyhq.com/posting-api/job-board/industrious); JSON board with full description. CC hit ~78. CI run 47872202148: 60 rows exported (HF 429 tolerated where shown). Enabled."
     },
     {
       "code": "1password_careers",
@@ -41718,7 +41718,7 @@
       "timeout": 45,
       "max_env": "SRC_1PASSWORD_CAREERS_MAX_JOBS_PER_RUN",
       "enabled": true,
-      "notes": "1password Careers - Ashby keyless posting-api (api.ashbyhq.com/posting-api/job-board/1password); JSON board with full description. CC hit ~71."
+      "notes": "1password Careers - Ashby keyless posting-api (api.ashbyhq.com/posting-api/job-board/1password); JSON board with full description. CC hit ~71. CI run 47907392532: 60 rows exported (HF 429 tolerated where shown). Enabled."
     },
     {
       "code": "fuse_careers",
@@ -41727,7 +41727,7 @@
       "timeout": 45,
       "max_env": "FUSE_CAREERS_MAX_JOBS_PER_RUN",
       "enabled": true,
-      "notes": "Fuse Careers - Ashby keyless posting-api (api.ashbyhq.com/posting-api/job-board/fuse); JSON board with full description. CC hit ~44."
+      "notes": "Fuse Careers - Ashby keyless posting-api (api.ashbyhq.com/posting-api/job-board/fuse); JSON board with full description. CC hit ~44. CI run 47864024545: 44 rows exported (HF 429 tolerated where shown). Enabled."
     },
     {
       "code": "g2_careers",
@@ -41736,7 +41736,7 @@
       "timeout": 45,
       "max_env": "G2_CAREERS_MAX_JOBS_PER_RUN",
       "enabled": true,
-      "notes": "G2 Careers - Ashby keyless posting-api (api.ashbyhq.com/posting-api/job-board/g2); JSON board with full description. CC hit ~43."
+      "notes": "G2 Careers - Ashby keyless posting-api (api.ashbyhq.com/posting-api/job-board/g2); JSON board with full description. CC hit ~43. CI run 47864109822: 42 rows exported (HF 429 tolerated where shown). Enabled."
     },
     {
       "code": "harperinsure_careers",
@@ -41745,7 +41745,7 @@
       "timeout": 45,
       "max_env": "HARPERINSURE_CAREERS_MAX_JOBS_PER_RUN",
       "enabled": true,
-      "notes": "Harperinsure Careers - Ashby keyless posting-api (api.ashbyhq.com/posting-api/job-board/harperinsure); JSON board with full description. CC hit ~42."
+      "notes": "Harperinsure Careers - Ashby keyless posting-api (api.ashbyhq.com/posting-api/job-board/harperinsure); JSON board with full description. CC hit ~42. CI run 47870064491: 42 rows exported (HF 429 tolerated where shown). Enabled."
     },
     {
       "code": "generalist_careers",
@@ -41754,7 +41754,7 @@
       "timeout": 45,
       "max_env": "GENERALIST_CAREERS_MAX_JOBS_PER_RUN",
       "enabled": true,
-      "notes": "Generalist Careers - Ashby keyless posting-api (api.ashbyhq.com/posting-api/job-board/generalist); JSON board with full description. CC hit ~38."
+      "notes": "Generalist Careers - Ashby keyless posting-api (api.ashbyhq.com/posting-api/job-board/generalist); JSON board with full description. CC hit ~38. CI run 47864238192: 38 rows exported (HF 429 tolerated where shown). Enabled."
     },
     {
       "code": "goventi_careers",
@@ -41763,7 +41763,7 @@
       "timeout": 45,
       "max_env": "GOVENTI_CAREERS_MAX_JOBS_PER_RUN",
       "enabled": true,
-      "notes": "Goventi Careers - Ashby keyless posting-api (api.ashbyhq.com/posting-api/job-board/goventi); JSON board with full description. CC hit ~36."
+      "notes": "Goventi Careers - Ashby keyless posting-api (api.ashbyhq.com/posting-api/job-board/goventi); JSON board with full description. CC hit ~36. CI run 47865563917: 36 rows exported (HF 429 tolerated where shown). Enabled."
     },
     {
       "code": "hopper_careers",
@@ -41772,7 +41772,7 @@
       "timeout": 45,
       "max_env": "HOPPER_CAREERS_MAX_JOBS_PER_RUN",
       "enabled": true,
-      "notes": "Hopper Careers - Ashby keyless posting-api (api.ashbyhq.com/posting-api/job-board/hopper); JSON board with full description. CC hit ~36."
+      "notes": "Hopper Careers - Ashby keyless posting-api (api.ashbyhq.com/posting-api/job-board/hopper); JSON board with full description. CC hit ~36. CI run 47871048390: 36 rows exported (HF 429 tolerated where shown). Enabled."
     },
     {
       "code": "almedia_careers",
@@ -41781,7 +41781,7 @@
       "timeout": 45,
       "max_env": "ALMEDIA_CAREERS_MAX_JOBS_PER_RUN",
       "enabled": true,
-      "notes": "Almedia Careers - Ashby keyless posting-api (api.ashbyhq.com/posting-api/job-board/almedia); JSON board with full description. CC hit ~34."
+      "notes": "Almedia Careers - Ashby keyless posting-api (api.ashbyhq.com/posting-api/job-board/almedia); JSON board with full description. CC hit ~34. CI run 47862966898: 34 rows exported (HF 429 tolerated where shown). Enabled."
     },
     {
       "code": "incident_careers",
@@ -41790,7 +41790,7 @@
       "timeout": 45,
       "max_env": "INCIDENT_CAREERS_MAX_JOBS_PER_RUN",
       "enabled": true,
-      "notes": "Incident Careers - Ashby keyless posting-api (api.ashbyhq.com/posting-api/job-board/incident); JSON board with full description. CC hit ~33."
+      "notes": "Incident Careers - Ashby keyless posting-api (api.ashbyhq.com/posting-api/job-board/incident); JSON board with full description. CC hit ~33. CI run 47872126000: 32 rows exported (HF 429 tolerated where shown). Enabled."
     },
     {
       "code": "gigaml_careers",
@@ -41799,7 +41799,7 @@
       "timeout": 45,
       "max_env": "GIGAML_CAREERS_MAX_JOBS_PER_RUN",
       "enabled": true,
-      "notes": "Gigaml Careers - Ashby keyless posting-api (api.ashbyhq.com/posting-api/job-board/gigaml); JSON board with full description. CC hit ~32."
+      "notes": "Gigaml Careers - Ashby keyless posting-api (api.ashbyhq.com/posting-api/job-board/gigaml); JSON board with full description. CC hit ~32. CI run 47865348419: 32 rows exported (HF 429 tolerated where shown). Enabled."
     },
     {
       "code": "inferact_careers",
@@ -41808,7 +41808,7 @@
       "timeout": 45,
       "max_env": "INFERACT_CAREERS_MAX_JOBS_PER_RUN",
       "enabled": true,
-      "notes": "Inferact Careers - Ashby keyless posting-api (api.ashbyhq.com/posting-api/job-board/inferact); JSON board with full description. CC hit ~31."
+      "notes": "Inferact Careers - Ashby keyless posting-api (api.ashbyhq.com/posting-api/job-board/inferact); JSON board with full description. CC hit ~31. CI run 47872241078: 31 rows exported (HF 429 tolerated where shown). Enabled."
     },
     {
       "code": "hercules_careers",
@@ -41817,7 +41817,7 @@
       "timeout": 45,
       "max_env": "HERCULES_CAREERS_MAX_JOBS_PER_RUN",
       "enabled": true,
-      "notes": "Hercules Careers - Ashby keyless posting-api (api.ashbyhq.com/posting-api/job-board/hercules); JSON board with full description. CC hit ~30."
+      "notes": "Hercules Careers - Ashby keyless posting-api (api.ashbyhq.com/posting-api/job-board/hercules); JSON board with full description. CC hit ~30. CI run 47870105402: 30 rows exported (HF 429 tolerated where shown). Enabled."
     },
     {
       "code": "goteleport_careers",
@@ -41826,7 +41826,7 @@
       "timeout": 45,
       "max_env": "GOTELEPORT_CAREERS_MAX_JOBS_PER_RUN",
       "enabled": true,
-      "notes": "Goteleport Careers - Ashby keyless posting-api (api.ashbyhq.com/posting-api/job-board/goteleport); JSON board with full description. CC hit ~29."
+      "notes": "Goteleport Careers - Ashby keyless posting-api (api.ashbyhq.com/posting-api/job-board/goteleport); JSON board with full description. CC hit ~29. CI run 47865523511: 29 rows exported (HF 429 tolerated where shown). Enabled."
     },
     {
       "code": "irissoftwaregroup_careers",
@@ -41835,7 +41835,7 @@
       "timeout": 45,
       "max_env": "IRISSOFTWAREGROUP_CAREERS_MAX_JOBS_PER_RUN",
       "enabled": true,
-      "notes": "Irissoftwaregroup Careers - Ashby keyless posting-api (api.ashbyhq.com/posting-api/job-board/irissoftwaregroup); JSON board with full description. CC hit ~29."
+      "notes": "Irissoftwaregroup Careers - Ashby keyless posting-api (api.ashbyhq.com/posting-api/job-board/irissoftwaregroup); JSON board with full description. CC hit ~29. CI run 47873322351: 29 rows exported (HF 429 tolerated where shown). Enabled."
     },
     {
       "code": "imagineart_careers",
@@ -41844,7 +41844,7 @@
       "timeout": 45,
       "max_env": "IMAGINEART_CAREERS_MAX_JOBS_PER_RUN",
       "enabled": true,
-      "notes": "Imagineart Careers - Ashby keyless posting-api (api.ashbyhq.com/posting-api/job-board/imagineart); JSON board with full description. CC hit ~27."
+      "notes": "Imagineart Careers - Ashby keyless posting-api (api.ashbyhq.com/posting-api/job-board/imagineart); JSON board with full description. CC hit ~27. CI run 47872052783: 27 rows exported (HF 429 tolerated where shown). Enabled."
     },
     {
       "code": "amber_careers",
@@ -41853,7 +41853,7 @@
       "timeout": 45,
       "max_env": "AMBER_CAREERS_MAX_JOBS_PER_RUN",
       "enabled": true,
-      "notes": "Amber Careers - Ashby keyless posting-api (api.ashbyhq.com/posting-api/job-board/amber); JSON board with full description. CC hit ~26."
+      "notes": "Amber Careers - Ashby keyless posting-api (api.ashbyhq.com/posting-api/job-board/amber); JSON board with full description. CC hit ~26. CI run 47863009080: 26 rows exported (HF 429 tolerated where shown). Enabled."
     },
     {
       "code": "grow_therapy_careers",
@@ -41862,7 +41862,7 @@
       "timeout": 45,
       "max_env": "GROW_THERAPY_CAREERS_MAX_JOBS_PER_RUN",
       "enabled": true,
-      "notes": "Grow Therapy Careers - Ashby keyless posting-api (api.ashbyhq.com/posting-api/job-board/grow-therapy); JSON board with full description. CC hit ~26."
+      "notes": "Grow Therapy Careers - Ashby keyless posting-api (api.ashbyhq.com/posting-api/job-board/grow-therapy); JSON board with full description. CC hit ~26. CI run 47868867516: 26 rows exported (HF 429 tolerated where shown). Enabled."
     },
     {
       "code": "gallatin_careers",
@@ -41871,7 +41871,7 @@
       "timeout": 45,
       "max_env": "GALLATIN_CAREERS_MAX_JOBS_PER_RUN",
       "enabled": true,
-      "notes": "Gallatin Careers - Ashby keyless posting-api (api.ashbyhq.com/posting-api/job-board/gallatin); JSON board with full description. CC hit ~25."
+      "notes": "Gallatin Careers - Ashby keyless posting-api (api.ashbyhq.com/posting-api/job-board/gallatin); JSON board with full description. CC hit ~25. CI run 47864155777: 25 rows exported (HF 429 tolerated where shown). Enabled."
     },
     {
       "code": "glia_careers",
@@ -41880,7 +41880,7 @@
       "timeout": 45,
       "max_env": "GLIA_CAREERS_MAX_JOBS_PER_RUN",
       "enabled": true,
-      "notes": "Glia Careers - Ashby keyless posting-api (api.ashbyhq.com/posting-api/job-board/glia); JSON board with full description. CC hit ~24."
+      "notes": "Glia Careers - Ashby keyless posting-api (api.ashbyhq.com/posting-api/job-board/glia); JSON board with full description. CC hit ~24. CI run 47865445759: 23 rows exported (HF 429 tolerated where shown). Enabled."
     },
     {
       "code": "iambic_therapeutics_careers",
@@ -41889,7 +41889,7 @@
       "timeout": 45,
       "max_env": "IAMBIC_THERAPEUTICS_CAREERS_MAX_JOBS_PER_RUN",
       "enabled": true,
-      "notes": "Iambic Therapeutics Careers - Ashby keyless posting-api (api.ashbyhq.com/posting-api/job-board/iambic-therapeutics); JSON board with full description. CC hit ~24."
+      "notes": "Iambic Therapeutics Careers - Ashby keyless posting-api (api.ashbyhq.com/posting-api/job-board/iambic-therapeutics); JSON board with full description. CC hit ~24. CI run 47871272104: 24 rows exported (HF 429 tolerated where shown). Enabled."
     },
     {
       "code": "hexa_careers",
@@ -41898,7 +41898,7 @@
       "timeout": 45,
       "max_env": "HEXA_CAREERS_MAX_JOBS_PER_RUN",
       "enabled": true,
-      "notes": "Hexa Careers - Ashby keyless posting-api (api.ashbyhq.com/posting-api/job-board/hexa); JSON board with full description. CC hit ~23."
+      "notes": "Hexa Careers - Ashby keyless posting-api (api.ashbyhq.com/posting-api/job-board/hexa); JSON board with full description. CC hit ~23. CI run 47870139869: 23 rows exported (HF 429 tolerated where shown). Enabled."
     },
     {
       "code": "imprint_careers",
@@ -41907,7 +41907,7 @@
       "timeout": 45,
       "max_env": "IMPRINT_CAREERS_MAX_JOBS_PER_RUN",
       "enabled": true,
-      "notes": "Imprint Careers - Ashby keyless posting-api (api.ashbyhq.com/posting-api/job-board/imprint); JSON board with full description. CC hit ~23."
+      "notes": "Imprint Careers - Ashby keyless posting-api (api.ashbyhq.com/posting-api/job-board/imprint); JSON board with full description. CC hit ~23. CI run 47872088248: 23 rows exported (HF 429 tolerated where shown). Enabled."
     },
     {
       "code": "humanarchive_careers",
@@ -41916,7 +41916,7 @@
       "timeout": 45,
       "max_env": "HUMANARCHIVE_CAREERS_MAX_JOBS_PER_RUN",
       "enabled": true,
-      "notes": "Humanarchive Careers - Ashby keyless posting-api (api.ashbyhq.com/posting-api/job-board/humanarchive); JSON board with full description. CC hit ~22."
+      "notes": "Humanarchive Careers - Ashby keyless posting-api (api.ashbyhq.com/posting-api/job-board/humanarchive); JSON board with full description. CC hit ~22. CI run 47871234107: 22 rows exported (HF 429 tolerated where shown). Enabled."
     },
     {
       "code": "fundingcircle_careers",
@@ -41925,7 +41925,7 @@
       "timeout": 45,
       "max_env": "FUNDINGCIRCLE_CAREERS_MAX_JOBS_PER_RUN",
       "enabled": true,
-      "notes": "Fundingcircle Careers - Ashby keyless posting-api (api.ashbyhq.com/posting-api/job-board/fundingcircle); JSON board with full description. CC hit ~21."
+      "notes": "Fundingcircle Careers - Ashby keyless posting-api (api.ashbyhq.com/posting-api/job-board/fundingcircle); JSON board with full description. CC hit ~21. CI run 47863986164: 20 rows exported (HF 429 tolerated where shown). Enabled."
     },
     {
       "code": "granola_careers",
@@ -41934,7 +41934,7 @@
       "timeout": 45,
       "max_env": "GRANOLA_CAREERS_MAX_JOBS_PER_RUN",
       "enabled": true,
-      "notes": "Granola Careers - Ashby keyless posting-api (api.ashbyhq.com/posting-api/job-board/granola); JSON board with full description. CC hit ~21."
+      "notes": "Granola Careers - Ashby keyless posting-api (api.ashbyhq.com/posting-api/job-board/granola); JSON board with full description. CC hit ~21. CI run 47868748671: 21 rows exported (HF 429 tolerated where shown). Enabled."
     },
     {
       "code": "gimlet_careers",
@@ -41943,7 +41943,7 @@
       "timeout": 45,
       "max_env": "GIMLET_CAREERS_MAX_JOBS_PER_RUN",
       "enabled": true,
-      "notes": "Gimlet Careers - Ashby keyless posting-api (api.ashbyhq.com/posting-api/job-board/gimlet); JSON board with full description. CC hit ~18."
+      "notes": "Gimlet Careers - Ashby keyless posting-api (api.ashbyhq.com/posting-api/job-board/gimlet); JSON board with full description. CC hit ~18. CI run 47865392554: 18 rows exported (HF 429 tolerated where shown). Enabled."
     },
     {
       "code": "gritt_careers",
@@ -41952,7 +41952,7 @@
       "timeout": 45,
       "max_env": "GRITT_CAREERS_MAX_JOBS_PER_RUN",
       "enabled": true,
-      "notes": "Gritt Careers - Ashby keyless posting-api (api.ashbyhq.com/posting-api/job-board/gritt); JSON board with full description. CC hit ~18."
+      "notes": "Gritt Careers - Ashby keyless posting-api (api.ashbyhq.com/posting-api/job-board/gritt); JSON board with full description. CC hit ~18. CI run 47907437109: 18 rows exported (HF 429 tolerated where shown). Enabled."
     },
     {
       "code": "alcazar_energy_careers",
@@ -41961,7 +41961,7 @@
       "timeout": 45,
       "max_env": "ALCAZAR_ENERGY_CAREERS_MAX_JOBS_PER_RUN",
       "enabled": true,
-      "notes": "Alcazar Energy Careers - Ashby keyless posting-api (api.ashbyhq.com/posting-api/job-board/alcazar-energy); JSON board with full description. CC hit ~17."
+      "notes": "Alcazar Energy Careers - Ashby keyless posting-api (api.ashbyhq.com/posting-api/job-board/alcazar-energy); JSON board with full description. CC hit ~17. CI run 47862931162: 17 rows exported (HF 429 tolerated where shown). Enabled."
     },
     {
       "code": "integral_de_careers",
@@ -41970,7 +41970,7 @@
       "timeout": 45,
       "max_env": "INTEGRAL_DE_CAREERS_MAX_JOBS_PER_RUN",
       "enabled": true,
-      "notes": "Integral De Careers - Ashby keyless posting-api (api.ashbyhq.com/posting-api/job-board/integral-de); JSON board with full description. CC hit ~17."
+      "notes": "Integral De Careers - Ashby keyless posting-api (api.ashbyhq.com/posting-api/job-board/integral-de); JSON board with full description. CC hit ~17. CI run 47873242837: 17 rows exported (HF 429 tolerated where shown). Enabled."
     },
     {
       "code": "harmony_careers",
@@ -41979,7 +41979,7 @@
       "timeout": 45,
       "max_env": "HARMONY_CAREERS_MAX_JOBS_PER_RUN",
       "enabled": true,
-      "notes": "Harmony Careers - Ashby keyless posting-api (api.ashbyhq.com/posting-api/job-board/harmony); JSON board with full description. CC hit ~16."
+      "notes": "Harmony Careers - Ashby keyless posting-api (api.ashbyhq.com/posting-api/job-board/harmony); JSON board with full description. CC hit ~16. CI run 47870026428: 16 rows exported (HF 429 tolerated where shown). Enabled."
     },
     {
       "code": "highlightta_careers",
@@ -41988,7 +41988,7 @@
       "timeout": 45,
       "max_env": "HIGHLIGHTTA_CAREERS_MAX_JOBS_PER_RUN",
       "enabled": true,
-      "notes": "Highlightta Careers - Ashby keyless posting-api (api.ashbyhq.com/posting-api/job-board/highlightta); JSON board with full description. CC hit ~16."
+      "notes": "Highlightta Careers - Ashby keyless posting-api (api.ashbyhq.com/posting-api/job-board/highlightta); JSON board with full description. CC hit ~16. CI run 47870178886: 16 rows exported (HF 429 tolerated where shown). Enabled."
     },
     {
       "code": "garage_careers",
@@ -41997,7 +41997,7 @@
       "timeout": 45,
       "max_env": "GARAGE_CAREERS_MAX_JOBS_PER_RUN",
       "enabled": true,
-      "notes": "Garage Careers - Ashby keyless posting-api (api.ashbyhq.com/posting-api/job-board/garage); JSON board with full description. CC hit ~15."
+      "notes": "Garage Careers - Ashby keyless posting-api (api.ashbyhq.com/posting-api/job-board/garage); JSON board with full description. CC hit ~15. CI run 47864198431: 15 rows exported (HF 429 tolerated where shown). Enabled."
     },
     {
       "code": "handspring_careers",
@@ -42006,7 +42006,7 @@
       "timeout": 45,
       "max_env": "HANDSPRING_CAREERS_MAX_JOBS_PER_RUN",
       "enabled": true,
-      "notes": "Handspring Careers - Ashby keyless posting-api (api.ashbyhq.com/posting-api/job-board/handspring); JSON board with full description. CC hit ~15."
+      "notes": "Handspring Careers - Ashby keyless posting-api (api.ashbyhq.com/posting-api/job-board/handspring); JSON board with full description. CC hit ~15. CI run 47868946768: 15 rows exported (HF 429 tolerated where shown). Enabled."
     },
     {
       "code": "hoxhunt_careers",
@@ -42015,7 +42015,7 @@
       "timeout": 45,
       "max_env": "HOXHUNT_CAREERS_MAX_JOBS_PER_RUN",
       "enabled": true,
-      "notes": "Hoxhunt Careers - Ashby keyless posting-api (api.ashbyhq.com/posting-api/job-board/hoxhunt); JSON board with full description. CC hit ~15."
+      "notes": "Hoxhunt Careers - Ashby keyless posting-api (api.ashbyhq.com/posting-api/job-board/hoxhunt); JSON board with full description. CC hit ~15. CI run 47871085604: 15 rows exported (HF 429 tolerated where shown). Enabled."
     },
     {
       "code": "inworld_ai_careers",
@@ -42024,7 +42024,7 @@
       "timeout": 45,
       "max_env": "INWORLD_AI_CAREERS_MAX_JOBS_PER_RUN",
       "enabled": true,
-      "notes": "Inworld Ai Careers - Ashby keyless posting-api (api.ashbyhq.com/posting-api/job-board/inworld-ai); JSON board with full description. CC hit ~15."
+      "notes": "Inworld Ai Careers - Ashby keyless posting-api (api.ashbyhq.com/posting-api/job-board/inworld-ai); JSON board with full description. CC hit ~15. CI run 47873282625: 15 rows exported (HF 429 tolerated where shown). Enabled."
     },
     {
       "code": "futrue_neuroscience_careers",
@@ -42033,7 +42033,7 @@
       "timeout": 45,
       "max_env": "FUTRUE_NEUROSCIENCE_CAREERS_MAX_JOBS_PER_RUN",
       "enabled": true,
-      "notes": "Futrue Neuroscience Careers - Ashby keyless posting-api (api.ashbyhq.com/posting-api/job-board/futrue-neuroscience); JSON board with full description. CC hit ~14."
+      "notes": "Futrue Neuroscience Careers - Ashby keyless posting-api (api.ashbyhq.com/posting-api/job-board/futrue-neuroscience); JSON board with full description. CC hit ~14. CI run 47864067194: 14 rows exported (HF 429 tolerated where shown). Enabled."
     },
     {
       "code": "harmonic_security_inc_careers",
@@ -42042,7 +42042,7 @@
       "timeout": 45,
       "max_env": "HARMONIC_SECURITY_INC_CAREERS_MAX_JOBS_PER_RUN",
       "enabled": true,
-      "notes": "Harmonic Security Inc Careers - Ashby keyless posting-api (api.ashbyhq.com/posting-api/job-board/harmonic-security-inc); JSON board with full description. CC hit ~14."
+      "notes": "Harmonic Security Inc Careers - Ashby keyless posting-api (api.ashbyhq.com/posting-api/job-board/harmonic-security-inc); JSON board with full description. CC hit ~14. CI run 47869989167: 14 rows exported (HF 429 tolerated where shown). Enabled."
     },
     {
       "code": "homebase_careers",
@@ -42051,7 +42051,7 @@
       "timeout": 45,
       "max_env": "HOMEBASE_CAREERS_MAX_JOBS_PER_RUN",
       "enabled": true,
-      "notes": "Homebase Careers - Ashby keyless posting-api (api.ashbyhq.com/posting-api/job-board/homebase); JSON board with full description. CC hit ~14."
+      "notes": "Homebase Careers - Ashby keyless posting-api (api.ashbyhq.com/posting-api/job-board/homebase); JSON board with full description. CC hit ~14. CI run 47871010503: 14 rows exported (HF 429 tolerated where shown). Enabled."
     },
     {
       "code": "human_computer_lab_careers",
@@ -42060,7 +42060,7 @@
       "timeout": 45,
       "max_env": "HUMAN_COMPUTER_LAB_CAREERS_MAX_JOBS_PER_RUN",
       "enabled": true,
-      "notes": "Human Computer Lab Careers - Ashby keyless posting-api (api.ashbyhq.com/posting-api/job-board/human-computer-lab); JSON board with full description. CC hit ~14."
+      "notes": "Human Computer Lab Careers - Ashby keyless posting-api (api.ashbyhq.com/posting-api/job-board/human-computer-lab); JSON board with full description. CC hit ~14. CI run 47871198526: 14 rows exported (HF 429 tolerated where shown). Enabled."
     },
     {
       "code": "fullstory_careers",
@@ -42069,7 +42069,7 @@
       "timeout": 45,
       "max_env": "FULLSTORY_CAREERS_MAX_JOBS_PER_RUN",
       "enabled": true,
-      "notes": "Fullstory Careers - Ashby keyless posting-api (api.ashbyhq.com/posting-api/job-board/fullstory); JSON board with full description. CC hit ~13."
+      "notes": "Fullstory Careers - Ashby keyless posting-api (api.ashbyhq.com/posting-api/job-board/fullstory); JSON board with full description. CC hit ~13. CI run 47863088553: 13 rows exported (HF 429 tolerated where shown). Enabled."
     },
     {
       "code": "gridunity_careers",
@@ -42078,7 +42078,7 @@
       "timeout": 45,
       "max_env": "GRIDUNITY_CAREERS_MAX_JOBS_PER_RUN",
       "enabled": true,
-      "notes": "Gridunity Careers - Ashby keyless posting-api (api.ashbyhq.com/posting-api/job-board/gridunity); JSON board with full description. CC hit ~13."
+      "notes": "Gridunity Careers - Ashby keyless posting-api (api.ashbyhq.com/posting-api/job-board/gridunity); JSON board with full description. CC hit ~13. CI run 47868788863: 14 rows exported (HF 429 tolerated where shown). Enabled."
     },
     {
       "code": "hackerone_careers",
@@ -42087,7 +42087,7 @@
       "timeout": 45,
       "max_env": "HACKERONE_CAREERS_MAX_JOBS_PER_RUN",
       "enabled": true,
-      "notes": "Hackerone Careers - Ashby keyless posting-api (api.ashbyhq.com/posting-api/job-board/hackerone); JSON board with full description. CC hit ~13."
+      "notes": "Hackerone Careers - Ashby keyless posting-api (api.ashbyhq.com/posting-api/job-board/hackerone); JSON board with full description. CC hit ~13. CI run 47868908942: 13 rows exported (HF 429 tolerated where shown). Enabled."
     },
     {
       "code": "infinity_constellation_careers",
@@ -42096,7 +42096,7 @@
       "timeout": 45,
       "max_env": "INFINITY_CONSTELLATION_CAREERS_MAX_JOBS_PER_RUN",
       "enabled": true,
-      "notes": "Infinity Constellation Careers - Ashby keyless posting-api (api.ashbyhq.com/posting-api/job-board/infinity-constellation); JSON board with full description. CC hit ~13."
+      "notes": "Infinity Constellation Careers - Ashby keyless posting-api (api.ashbyhq.com/posting-api/job-board/infinity-constellation); JSON board with full description. CC hit ~13. CI run 47872278401: 13 rows exported (HF 429 tolerated where shown). Enabled."
     },
     {
       "code": "genomics_careers",
@@ -42105,7 +42105,7 @@
       "timeout": 45,
       "max_env": "GENOMICS_CAREERS_MAX_JOBS_PER_RUN",
       "enabled": true,
-      "notes": "Genomics Careers - Ashby keyless posting-api (api.ashbyhq.com/posting-api/job-board/genomics); JSON board with full description. CC hit ~12."
+      "notes": "Genomics Careers - Ashby keyless posting-api (api.ashbyhq.com/posting-api/job-board/genomics); JSON board with full description. CC hit ~12. CI run 47865260523: 12 rows exported (HF 429 tolerated where shown). Enabled."
     },
     {
       "code": "geordieai_careers",
@@ -42114,7 +42114,7 @@
       "timeout": 45,
       "max_env": "GEORDIEAI_CAREERS_MAX_JOBS_PER_RUN",
       "enabled": true,
-      "notes": "Geordieai Careers - Ashby keyless posting-api (api.ashbyhq.com/posting-api/job-board/geordieai); JSON board with full description. CC hit ~12."
+      "notes": "Geordieai Careers - Ashby keyless posting-api (api.ashbyhq.com/posting-api/job-board/geordieai); JSON board with full description. CC hit ~12. CI run 47865307772: 12 rows exported (HF 429 tolerated where shown). Enabled."
     },
     {
       "code": "hike_medical_careers",
@@ -42123,7 +42123,7 @@
       "timeout": 45,
       "max_env": "HIKE_MEDICAL_CAREERS_MAX_JOBS_PER_RUN",
       "enabled": true,
-      "notes": "Hike Medical Careers - Ashby keyless posting-api (api.ashbyhq.com/posting-api/job-board/hike-medical); JSON board with full description. CC hit ~12."
+      "notes": "Hike Medical Careers - Ashby keyless posting-api (api.ashbyhq.com/posting-api/job-board/hike-medical); JSON board with full description. CC hit ~12. CI run 47870214996: 12 rows exported (HF 429 tolerated where shown). Enabled."
     },
     {
       "code": "inductive_automation_llc_careers",
@@ -42132,7 +42132,7 @@
       "timeout": 45,
       "max_env": "INDUCTIVE_AUTOMATION_LLC_CAREERS_MAX_JOBS_PER_RUN",
       "enabled": true,
-      "notes": "Inductive Automation Llc Careers - Ashby keyless posting-api (api.ashbyhq.com/posting-api/job-board/inductive-automation-llc); JSON board with full description. CC hit ~12."
+      "notes": "Inductive Automation Llc Careers - Ashby keyless posting-api (api.ashbyhq.com/posting-api/job-board/inductive-automation-llc); JSON board with full description. CC hit ~12. CI run 47872164308: 12 rows exported (HF 429 tolerated where shown). Enabled."
     },
     {
       "code": "infisical_careers",
@@ -42141,7 +42141,7 @@
       "timeout": 45,
       "max_env": "INFISICAL_CAREERS_MAX_JOBS_PER_RUN",
       "enabled": true,
-      "notes": "Infisical Careers - Ashby keyless posting-api (api.ashbyhq.com/posting-api/job-board/infisical); JSON board with full description. CC hit ~12."
+      "notes": "Infisical Careers - Ashby keyless posting-api (api.ashbyhq.com/posting-api/job-board/infisical); JSON board with full description. CC hit ~12. CI run 47873206065: 12 rows exported (HF 429 tolerated where shown). Enabled."
     },
     {
       "code": "generate_careers",
@@ -42150,7 +42150,7 @@
       "timeout": 45,
       "max_env": "GENERATE_CAREERS_MAX_JOBS_PER_RUN",
       "enabled": true,
-      "notes": "Generate Careers - Ashby keyless posting-api (api.ashbyhq.com/posting-api/job-board/generate); JSON board with full description. CC hit ~11."
+      "notes": "Generate Careers - Ashby keyless posting-api (api.ashbyhq.com/posting-api/job-board/generate); JSON board with full description. CC hit ~11. CI run 47864278201: 11 rows exported (HF 429 tolerated where shown). Enabled."
     },
     {
       "code": "gorgias_careers",
@@ -42159,7 +42159,7 @@
       "timeout": 45,
       "max_env": "GORGIAS_CAREERS_MAX_JOBS_PER_RUN",
       "enabled": true,
-      "notes": "Gorgias Careers - Ashby keyless posting-api (api.ashbyhq.com/posting-api/job-board/gorgias); JSON board with full description. CC hit ~11."
+      "notes": "Gorgias Careers - Ashby keyless posting-api (api.ashbyhq.com/posting-api/job-board/gorgias); JSON board with full description. CC hit ~11. CI run 47865485716: 11 rows exported (HF 429 tolerated where shown). Enabled."
     },
     {
       "code": "harmonic_careers",
@@ -42168,7 +42168,7 @@
       "timeout": 45,
       "max_env": "HARMONIC_CAREERS_MAX_JOBS_PER_RUN",
       "enabled": true,
-      "notes": "Harmonic Careers - Ashby keyless posting-api (api.ashbyhq.com/posting-api/job-board/harmonic); JSON board with full description. CC hit ~11."
+      "notes": "Harmonic Careers - Ashby keyless posting-api (api.ashbyhq.com/posting-api/job-board/harmonic); JSON board with full description. CC hit ~11. CI run 47868985421: 11 rows exported (HF 429 tolerated where shown). Enabled."
     },
     {
       "code": "humaans_careers",
@@ -42177,7 +42177,7 @@
       "timeout": 45,
       "max_env": "HUMAANS_CAREERS_MAX_JOBS_PER_RUN",
       "enabled": true,
-      "notes": "Humaans Careers - Ashby keyless posting-api (api.ashbyhq.com/posting-api/job-board/humaans); JSON board with full description. CC hit ~11."
+      "notes": "Humaans Careers - Ashby keyless posting-api (api.ashbyhq.com/posting-api/job-board/humaans); JSON board with full description. CC hit ~11. CI run 47871121921: 11 rows exported (HF 429 tolerated where shown). Enabled."
     },
     {
       "code": "human_careers",
@@ -42186,7 +42186,7 @@
       "timeout": 45,
       "max_env": "HUMAN_CAREERS_MAX_JOBS_PER_RUN",
       "enabled": true,
-      "notes": "Human Careers - Ashby keyless posting-api (api.ashbyhq.com/posting-api/job-board/human); JSON board with full description. CC hit ~11."
+      "notes": "Human Careers - Ashby keyless posting-api (api.ashbyhq.com/posting-api/job-board/human); JSON board with full description. CC hit ~11. CI run 47871161584: 11 rows exported (HF 429 tolerated where shown). Enabled."
     },
     {
       "code": "1mind_careers",
@@ -42195,7 +42195,7 @@
       "timeout": 45,
       "max_env": "SRC_1MIND_CAREERS_MAX_JOBS_PER_RUN",
       "enabled": true,
-      "notes": "1mind Careers - Ashby keyless posting-api (api.ashbyhq.com/posting-api/job-board/1mind); JSON board with full description. CC hit ~10."
+      "notes": "1mind Careers - Ashby keyless posting-api (api.ashbyhq.com/posting-api/job-board/1mind); JSON board with full description. CC hit ~10. CI run 47862816050: 10 rows exported (HF 429 tolerated where shown). Enabled."
     },
     {
       "code": "ami_careers",
@@ -42204,7 +42204,7 @@
       "timeout": 45,
       "max_env": "AMI_CAREERS_MAX_JOBS_PER_RUN",
       "enabled": true,
-      "notes": "Ami Careers - Ashby keyless posting-api (api.ashbyhq.com/posting-api/job-board/ami); JSON board with full description. CC hit ~10."
+      "notes": "Ami Careers - Ashby keyless posting-api (api.ashbyhq.com/posting-api/job-board/ami); JSON board with full description. CC hit ~10. CI run 47863051993: 10 rows exported (HF 429 tolerated where shown). Enabled."
     },
     {
       "code": "granica_careers",
@@ -42213,7 +42213,7 @@
       "timeout": 45,
       "max_env": "GRANICA_CAREERS_MAX_JOBS_PER_RUN",
       "enabled": true,
-      "notes": "Granica Careers - Ashby keyless posting-api (api.ashbyhq.com/posting-api/job-board/granica); JSON board with full description. CC hit ~10."
+      "notes": "Granica Careers - Ashby keyless posting-api (api.ashbyhq.com/posting-api/job-board/granica); JSON board with full description. CC hit ~10. CI run 47868710716: 10 rows exported (HF 429 tolerated where shown). Enabled."
     }
   ]
 }
