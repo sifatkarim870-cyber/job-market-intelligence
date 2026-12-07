@@ -39775,6 +39775,204 @@
       "max_env": "PARADROMICSINC_CAREERS_MAX_JOBS_PER_RUN",
       "enabled": true,
       "notes": "Paradromicsinc Careers - JazzHR keyless board (paradromicsinc.applytojob.com); listing /apply/jobs anchors + detail CSS .job_title/.job_company/.job_meta/.job_description with JSON-LD gap-fill. CC hit ~14. CI run 47784329428: 14 rows exported (HF 429 tolerated where shown). Enabled."
+    },
+    {
+      "code": "facefoundri_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 45,
+      "max_env": "FACEFOUNDRI_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "Facefoundri Careers - JobScore keyless board (jobscore.com/careers/facefoundri); listing anchors + detail JSON-LD JobPosting. CC hit ~165."
+    },
+    {
+      "code": "ingenesis_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 45,
+      "max_env": "INGENESIS_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "Ingenesis Careers - JobScore keyless board (jobscore.com/careers/ingenesis); listing anchors + detail JSON-LD JobPosting. CC hit ~90."
+    },
+    {
+      "code": "curtiscontractinginc_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 45,
+      "max_env": "CURTISCONTRACTINGINC_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "Curtiscontractinginc Careers - JobScore keyless board (jobscore.com/careers/curtiscontractinginc); listing anchors + detail JSON-LD JobPosting. CC hit ~88."
+    },
+    {
+      "code": "professionalplastics_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 45,
+      "max_env": "PROFESSIONALPLASTICS_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "Professionalplastics Careers - JobScore keyless board (jobscore.com/careers/professionalplastics); listing anchors + detail JSON-LD JobPosting. CC hit ~41."
+    },
+    {
+      "code": "gooddayfarm_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 45,
+      "max_env": "GOODDAYFARM_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "Gooddayfarm Careers - JobScore keyless board (jobscore.com/careers/gooddayfarm); listing anchors + detail JSON-LD JobPosting. CC hit ~40."
+    },
+    {
+      "code": "ptp_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 45,
+      "max_env": "PTP_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "Ptp Careers - JobScore keyless board (jobscore.com/careers/ptp); listing anchors + detail JSON-LD JobPosting. CC hit ~36."
+    },
+    {
+      "code": "letsplaysports_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 45,
+      "max_env": "LETSPLAYSPORTS_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "Letsplaysports Careers - JobScore keyless board (jobscore.com/careers/letsplaysports); listing anchors + detail JSON-LD JobPosting. CC hit ~31."
+    },
+    {
+      "code": "avispatechnology_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 45,
+      "max_env": "AVISPATECHNOLOGY_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "Avispatechnology Careers - JobScore keyless board (jobscore.com/careers/avispatechnology); listing anchors + detail JSON-LD JobPosting. CC hit ~28."
+    },
+    {
+      "code": "cresa_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 45,
+      "max_env": "CRESA_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "Cresa Careers - JobScore keyless board (jobscore.com/careers/cresa); listing anchors + detail JSON-LD JobPosting. CC hit ~25."
+    },
+    {
+      "code": "daywireless_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 45,
+      "max_env": "DAYWIRELESS_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "Daywireless Careers - JobScore keyless board (jobscore.com/careers/daywireless); listing anchors + detail JSON-LD JobPosting. CC hit ~25."
+    },
+    {
+      "code": "roanokecollege_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 45,
+      "max_env": "ROANOKECOLLEGE_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "Roanokecollege Careers - JobScore keyless board (jobscore.com/careers/roanokecollege); listing anchors + detail JSON-LD JobPosting. CC hit ~21."
+    },
+    {
+      "code": "grimshawarchitects_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 45,
+      "max_env": "GRIMSHAWARCHITECTS_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "Grimshawarchitects Careers - JobScore keyless board (jobscore.com/careers/grimshawarchitects); listing anchors + detail JSON-LD JobPosting. CC hit ~20."
+    },
+    {
+      "code": "convo_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 45,
+      "max_env": "CONVO_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "Convo Careers - JobScore keyless board (jobscore.com/careers/convo); listing anchors + detail JSON-LD JobPosting. CC hit ~18."
+    },
+    {
+      "code": "champrosports_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 45,
+      "max_env": "CHAMPROSPORTS_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "Champrosports Careers - JobScore keyless board (jobscore.com/careers/champrosports); listing anchors + detail JSON-LD JobPosting. CC hit ~17."
+    },
+    {
+      "code": "calderamedical_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 45,
+      "max_env": "CALDERAMEDICAL_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "Calderamedical Careers - JobScore keyless board (jobscore.com/careers/calderamedical); listing anchors + detail JSON-LD JobPosting. CC hit ~16."
+    },
+    {
+      "code": "ascap_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 45,
+      "max_env": "ASCAP_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "Ascap Careers - JobScore keyless board (jobscore.com/careers/ascap); listing anchors + detail JSON-LD JobPosting. CC hit ~14."
+    },
+    {
+      "code": "clpinc_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 45,
+      "max_env": "CLPINC_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "Clpinc Careers - JobScore keyless board (jobscore.com/careers/clpinc); listing anchors + detail JSON-LD JobPosting. CC hit ~13."
+    },
+    {
+      "code": "cinqcare_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 45,
+      "max_env": "CINQCARE_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "Cinqcare Careers - JobScore keyless board (jobscore.com/careers/cinqcare); listing anchors + detail JSON-LD JobPosting. CC hit ~12."
+    },
+    {
+      "code": "finalsite_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 45,
+      "max_env": "FINALSITE_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "Finalsite Careers - JobScore keyless board (jobscore.com/careers/finalsite); listing anchors + detail JSON-LD JobPosting. CC hit ~12."
+    },
+    {
+      "code": "linkjobs_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 45,
+      "max_env": "LINKJOBS_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "Linkjobs Careers - JobScore keyless board (jobscore.com/careers/linkjobs); listing anchors + detail JSON-LD JobPosting. CC hit ~11."
+    },
+    {
+      "code": "nexonamericainc_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 45,
+      "max_env": "NEXONAMERICAINC_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "Nexonamericainc Careers - JobScore keyless board (jobscore.com/careers/nexonamericainc); listing anchors + detail JSON-LD JobPosting. CC hit ~11."
+    },
+    {
+      "code": "vec_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 45,
+      "max_env": "VEC_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "Vec Careers - JobScore keyless board (jobscore.com/careers/vec); listing anchors + detail JSON-LD JobPosting. CC hit ~10."
     }
   ]
 }
