@@ -44976,7 +44976,7 @@
       "timeout": 45,
       "max_env": "CLIENTS_BLACKBOX_INC_CAREERS_MAX_JOBS_PER_RUN",
       "enabled": true,
-      "notes": "Clients Blackbox Inc Careers - Workable keyless widget+detail API (apply.workable.com/api/v1/accounts/clients-blackbox-inc); listing compact + detail. CC hit ~2474."
+      "notes": "Clients Blackbox Inc Careers - Workable keyless widget+detail API (apply.workable.com/api/v1/accounts/clients-blackbox-inc); listing compact + detail. CC hit ~2474. CI run 47997497532: 60 rows exported (HF 429 tolerated where shown). Enabled."
     },
     {
       "code": "citywide_careers",
@@ -44985,7 +44985,7 @@
       "timeout": 45,
       "max_env": "CITYWIDE_CAREERS_MAX_JOBS_PER_RUN",
       "enabled": true,
-      "notes": "Citywide Careers - Workable keyless widget+detail API (apply.workable.com/api/v1/accounts/citywide); listing compact + detail. CC hit ~505."
+      "notes": "Citywide Careers - Workable keyless widget+detail API (apply.workable.com/api/v1/accounts/citywide); listing compact + detail. CC hit ~505. CI run 47997006193: 60 rows exported (HF 429 tolerated where shown). Enabled."
     },
     {
       "code": "consigli_construction_1_careers",
@@ -44994,7 +44994,7 @@
       "timeout": 45,
       "max_env": "CONSIGLI_CONSTRUCTION_1_CAREERS_MAX_JOBS_PER_RUN",
       "enabled": true,
-      "notes": "Consigli Construction 1 Careers - Workable keyless widget+detail API (apply.workable.com/api/v1/accounts/consigli-construction-1); listing compact + detail. CC hit ~413."
+      "notes": "Consigli Construction 1 Careers - Workable keyless widget+detail API (apply.workable.com/api/v1/accounts/consigli-construction-1); listing compact + detail. CC hit ~413. CI run 47998031278: 60 rows exported (HF 429 tolerated where shown). Enabled."
     },
     {
       "code": "cobs_bread_2_careers",
@@ -45003,7 +45003,7 @@
       "timeout": 45,
       "max_env": "COBS_BREAD_2_CAREERS_MAX_JOBS_PER_RUN",
       "enabled": true,
-      "notes": "Cobs Bread 2 Careers - Workable keyless widget+detail API (apply.workable.com/api/v1/accounts/cobs-bread-2); listing compact + detail. CC hit ~207."
+      "notes": "Cobs Bread 2 Careers - Workable keyless widget+detail API (apply.workable.com/api/v1/accounts/cobs-bread-2); listing compact + detail. CC hit ~207. CI run 47997544295: 60 rows exported (HF 429 tolerated where shown). Enabled."
     },
     {
       "code": "charlotte_tilbury_careers",
@@ -45012,7 +45012,7 @@
       "timeout": 45,
       "max_env": "CHARLOTTE_TILBURY_CAREERS_MAX_JOBS_PER_RUN",
       "enabled": true,
-      "notes": "Charlotte Tilbury Careers - Workable keyless widget+detail API (apply.workable.com/api/v1/accounts/charlotte-tilbury); listing compact + detail. CC hit ~177."
+      "notes": "Charlotte Tilbury Careers - Workable keyless widget+detail API (apply.workable.com/api/v1/accounts/charlotte-tilbury); listing compact + detail. CC hit ~177. CI run 47996959077: 60 rows exported (HF 429 tolerated where shown). Enabled."
     },
     {
       "code": "control_risks_6_careers",
@@ -45021,7 +45021,7 @@
       "timeout": 45,
       "max_env": "CONTROL_RISKS_6_CAREERS_MAX_JOBS_PER_RUN",
       "enabled": true,
-      "notes": "Control Risks 6 Careers - Workable keyless widget+detail API (apply.workable.com/api/v1/accounts/control-risks-6); listing compact + detail. CC hit ~176."
+      "notes": "Control Risks 6 Careers - Workable keyless widget+detail API (apply.workable.com/api/v1/accounts/control-risks-6); listing compact + detail. CC hit ~176. CI run 47998053813: 60 rows exported (HF 429 tolerated where shown). Enabled."
     },
     {
       "code": "avalore_careers",
@@ -45030,7 +45030,7 @@
       "timeout": 45,
       "max_env": "AVALORE_CAREERS_MAX_JOBS_PER_RUN",
       "enabled": true,
-      "notes": "Avalore Careers - Workable keyless widget+detail API (apply.workable.com/api/v1/accounts/avalore); listing compact + detail. CC hit ~93."
+      "notes": "Avalore Careers - Workable keyless widget+detail API (apply.workable.com/api/v1/accounts/avalore); listing compact + detail. CC hit ~93. CI run 47995839563: 60 rows exported (HF 429 tolerated where shown). Enabled."
     },
     {
       "code": "ccres_careers",
@@ -45039,7 +45039,7 @@
       "timeout": 45,
       "max_env": "CCRES_CAREERS_MAX_JOBS_PER_RUN",
       "enabled": true,
-      "notes": "Ccres Careers - Workable keyless widget+detail API (apply.workable.com/api/v1/accounts/ccres); listing compact + detail. CC hit ~76."
+      "notes": "Ccres Careers - Workable keyless widget+detail API (apply.workable.com/api/v1/accounts/ccres); listing compact + detail. CC hit ~76. CI run 47996886214: 60 rows exported (HF 429 tolerated where shown). Enabled."
     },
     {
       "code": "careers_ewingirrigation_careers",
@@ -45048,7 +45048,7 @@
       "timeout": 45,
       "max_env": "CAREERS_EWINGIRRIGATION_CAREERS_MAX_JOBS_PER_RUN",
       "enabled": true,
-      "notes": "Careers Ewingirrigation Careers - Workable keyless widget+detail API (apply.workable.com/api/v1/accounts/careers-ewingirrigation); listing compact + detail. CC hit ~66."
+      "notes": "Careers Ewingirrigation Careers - Workable keyless widget+detail API (apply.workable.com/api/v1/accounts/careers-ewingirrigation); listing compact + detail. CC hit ~66. CI run 47996410994: 54 rows exported (HF 429 tolerated where shown). Enabled."
     },
     {
       "code": "banana_moon_day_nurseries_careers",
@@ -45057,7 +45057,7 @@
       "timeout": 45,
       "max_env": "BANANA_MOON_DAY_NURSERIES_CAREERS_MAX_JOBS_PER_RUN",
       "enabled": true,
-      "notes": "Banana Moon Day Nurseries Careers - Workable keyless widget+detail API (apply.workable.com/api/v1/accounts/banana-moon-day-nurseries); listing compact + detail. CC hit ~64."
+      "notes": "Banana Moon Day Nurseries Careers - Workable keyless widget+detail API (apply.workable.com/api/v1/accounts/banana-moon-day-nurseries); listing compact + detail. CC hit ~64. CI run 47995885138: 60 rows exported (HF 429 tolerated where shown). Enabled."
     },
     {
       "code": "cqs_careers",
@@ -45066,7 +45066,7 @@
       "timeout": 45,
       "max_env": "CQS_CAREERS_MAX_JOBS_PER_RUN",
       "enabled": true,
-      "notes": "Cqs Careers - Workable keyless widget+detail API (apply.workable.com/api/v1/accounts/cqs); listing compact + detail. CC hit ~64."
+      "notes": "Cqs Careers - Workable keyless widget+detail API (apply.workable.com/api/v1/accounts/cqs); listing compact + detail. CC hit ~64. CI run 47998652253: 60 rows exported (HF 429 tolerated where shown). Enabled."
     },
     {
       "code": "chain_reaction_1_careers",
@@ -45075,7 +45075,7 @@
       "timeout": 45,
       "max_env": "CHAIN_REACTION_1_CAREERS_MAX_JOBS_PER_RUN",
       "enabled": true,
-      "notes": "Chain Reaction 1 Careers - Workable keyless widget+detail API (apply.workable.com/api/v1/accounts/chain-reaction-1); listing compact + detail. CC hit ~63."
+      "notes": "Chain Reaction 1 Careers - Workable keyless widget+detail API (apply.workable.com/api/v1/accounts/chain-reaction-1); listing compact + detail. CC hit ~63. CI run 47996934140: 52 rows exported (HF 429 tolerated where shown). Enabled."
     },
     {
       "code": "carazo_enterprise_sl_careers",
@@ -45084,7 +45084,7 @@
       "timeout": 45,
       "max_env": "CARAZO_ENTERPRISE_SL_CAREERS_MAX_JOBS_PER_RUN",
       "enabled": true,
-      "notes": "Carazo Enterprise Sl Careers - Workable keyless widget+detail API (apply.workable.com/api/v1/accounts/carazo-enterprise-sl); listing compact + detail. CC hit ~59."
+      "notes": "Carazo Enterprise Sl Careers - Workable keyless widget+detail API (apply.workable.com/api/v1/accounts/carazo-enterprise-sl); listing compact + detail. CC hit ~59. CI run 47996387501: 23 rows exported (HF 429 tolerated where shown). Enabled."
     },
     {
       "code": "costello_medical_careers",
@@ -45093,7 +45093,7 @@
       "timeout": 45,
       "max_env": "COSTELLO_MEDICAL_CAREERS_MAX_JOBS_PER_RUN",
       "enabled": true,
-      "notes": "Costello Medical Careers - Workable keyless widget+detail API (apply.workable.com/api/v1/accounts/costello-medical); listing compact + detail. CC hit ~56."
+      "notes": "Costello Medical Careers - Workable keyless widget+detail API (apply.workable.com/api/v1/accounts/costello-medical); listing compact + detail. CC hit ~56. CI run 47998149809: 30 rows exported (HF 429 tolerated where shown). Enabled."
     },
     {
       "code": "ai_robot_association_careers",
@@ -45102,7 +45102,7 @@
       "timeout": 45,
       "max_env": "AI_ROBOT_ASSOCIATION_CAREERS_MAX_JOBS_PER_RUN",
       "enabled": true,
-      "notes": "Ai Robot Association Careers - Workable keyless widget+detail API (apply.workable.com/api/v1/accounts/ai-robot-association); listing compact + detail. CC hit ~53."
+      "notes": "Ai Robot Association Careers - Workable keyless widget+detail API (apply.workable.com/api/v1/accounts/ai-robot-association); listing compact + detail. CC hit ~53. CI run 47995722039: 53 rows exported (HF 429 tolerated where shown). Enabled."
     },
     {
       "code": "client_accelerators_careers",
@@ -45111,7 +45111,7 @@
       "timeout": 45,
       "max_env": "CLIENT_ACCELERATORS_CAREERS_MAX_JOBS_PER_RUN",
       "enabled": true,
-      "notes": "Client Accelerators Careers - Workable keyless widget+detail API (apply.workable.com/api/v1/accounts/client-accelerators); listing compact + detail. CC hit ~44."
+      "notes": "Client Accelerators Careers - Workable keyless widget+detail API (apply.workable.com/api/v1/accounts/client-accelerators); listing compact + detail. CC hit ~44. CI run 47997473742: 19 rows exported (HF 429 tolerated where shown). Enabled."
     },
     {
       "code": "costco_france_careers",
@@ -45120,7 +45120,7 @@
       "timeout": 45,
       "max_env": "COSTCO_FRANCE_CAREERS_MAX_JOBS_PER_RUN",
       "enabled": true,
-      "notes": "Costco France Careers - Workable keyless widget+detail API (apply.workable.com/api/v1/accounts/costco-france); listing compact + detail. CC hit ~43."
+      "notes": "Costco France Careers - Workable keyless widget+detail API (apply.workable.com/api/v1/accounts/costco-france); listing compact + detail. CC hit ~43. CI run 47998126401: 43 rows exported (HF 429 tolerated where shown). Enabled."
     },
     {
       "code": "core_va_solutions_careers",
@@ -45129,7 +45129,7 @@
       "timeout": 45,
       "max_env": "CORE_VA_SOLUTIONS_CAREERS_MAX_JOBS_PER_RUN",
       "enabled": true,
-      "notes": "Core Va Solutions Careers - Workable keyless widget+detail API (apply.workable.com/api/v1/accounts/core-va-solutions); listing compact + detail. CC hit ~42."
+      "notes": "Core Va Solutions Careers - Workable keyless widget+detail API (apply.workable.com/api/v1/accounts/core-va-solutions); listing compact + detail. CC hit ~42. CI run 47998101708: 7 rows exported (HF 429 tolerated where shown). Enabled."
     },
     {
       "code": "commercial_lending_careers",
@@ -45138,7 +45138,7 @@
       "timeout": 45,
       "max_env": "COMMERCIAL_LENDING_CAREERS_MAX_JOBS_PER_RUN",
       "enabled": true,
-      "notes": "Commercial Lending Careers - Workable keyless widget+detail API (apply.workable.com/api/v1/accounts/commercial-lending); listing compact + detail. CC hit ~40."
+      "notes": "Commercial Lending Careers - Workable keyless widget+detail API (apply.workable.com/api/v1/accounts/commercial-lending); listing compact + detail. CC hit ~40. CI run 47997982325: 35 rows exported (HF 429 tolerated where shown). Enabled."
     },
     {
       "code": "associated_veterinary_partners_careers",
@@ -45147,7 +45147,7 @@
       "timeout": 45,
       "max_env": "ASSOCIATED_VETERINARY_PARTNERS_CAREERS_MAX_JOBS_PER_RUN",
       "enabled": true,
-      "notes": "Associated Veterinary Partners Careers - Workable keyless widget+detail API (apply.workable.com/api/v1/accounts/associated-veterinary-partners); listing compact + detail. CC hit ~37."
+      "notes": "Associated Veterinary Partners Careers - Workable keyless widget+detail API (apply.workable.com/api/v1/accounts/associated-veterinary-partners); listing compact + detail. CC hit ~37. CI run 47995815150: 37 rows exported (HF 429 tolerated where shown). Enabled."
     },
     {
       "code": "coconutva_careers",
@@ -45156,7 +45156,7 @@
       "timeout": 45,
       "max_env": "COCONUTVA_CAREERS_MAX_JOBS_PER_RUN",
       "enabled": true,
-      "notes": "Coconutva Careers - Workable keyless widget+detail API (apply.workable.com/api/v1/accounts/coconutva); listing compact + detail. CC hit ~36."
+      "notes": "Coconutva Careers - Workable keyless widget+detail API (apply.workable.com/api/v1/accounts/coconutva); listing compact + detail. CC hit ~36. CI run 47997566858: 36 rows exported (HF 429 tolerated where shown). Enabled."
     },
     {
       "code": "arabicai_careers",
@@ -45165,7 +45165,7 @@
       "timeout": 45,
       "max_env": "ARABICAI_CAREERS_MAX_JOBS_PER_RUN",
       "enabled": true,
-      "notes": "Arabicai Careers - Workable keyless widget+detail API (apply.workable.com/api/v1/accounts/arabicai); listing compact + detail. CC hit ~35."
+      "notes": "Arabicai Careers - Workable keyless widget+detail API (apply.workable.com/api/v1/accounts/arabicai); listing compact + detail. CC hit ~35. CI run 47995790912: 34 rows exported (HF 429 tolerated where shown). Enabled."
     },
     {
       "code": "civic_careers",
@@ -45174,7 +45174,7 @@
       "timeout": 45,
       "max_env": "CIVIC_CAREERS_MAX_JOBS_PER_RUN",
       "enabled": true,
-      "notes": "Civic Careers - Workable keyless widget+detail API (apply.workable.com/api/v1/accounts/civic); listing compact + detail. CC hit ~26."
+      "notes": "Civic Careers - Workable keyless widget+detail API (apply.workable.com/api/v1/accounts/civic); listing compact + detail. CC hit ~26. CI run 47997030372: 23 rows exported (HF 429 tolerated where shown). Enabled."
     },
     {
       "code": "americanbatterytechnologycompany_careers",
@@ -45183,7 +45183,7 @@
       "timeout": 45,
       "max_env": "AMERICANBATTERYTECHNOLOGYCOMPANY_CAREERS_MAX_JOBS_PER_RUN",
       "enabled": true,
-      "notes": "Americanbatterytechnologycompany Careers - Workable keyless widget+detail API (apply.workable.com/api/v1/accounts/americanbatterytechnologycompany); listing compact + detail. CC hit ~25."
+      "notes": "Americanbatterytechnologycompany Careers - Workable keyless widget+detail API (apply.workable.com/api/v1/accounts/americanbatterytechnologycompany); listing compact + detail. CC hit ~25. CI run 47995744214: 25 rows exported (HF 429 tolerated where shown). Enabled."
     },
     {
       "code": "cloudlinux_1_careers",
@@ -45192,7 +45192,7 @@
       "timeout": 45,
       "max_env": "CLOUDLINUX_1_CAREERS_MAX_JOBS_PER_RUN",
       "enabled": true,
-      "notes": "Cloudlinux 1 Careers - Workable keyless widget+detail API (apply.workable.com/api/v1/accounts/cloudlinux-1); listing compact + detail. CC hit ~25."
+      "notes": "Cloudlinux 1 Careers - Workable keyless widget+detail API (apply.workable.com/api/v1/accounts/cloudlinux-1); listing compact + detail. CC hit ~25. CI run 47997520776: 5 rows exported (HF 429 tolerated where shown). Enabled."
     },
     {
       "code": "conradathens_careers",
@@ -45201,7 +45201,7 @@
       "timeout": 45,
       "max_env": "CONRADATHENS_CAREERS_MAX_JOBS_PER_RUN",
       "enabled": true,
-      "notes": "Conradathens Careers - Workable keyless widget+detail API (apply.workable.com/api/v1/accounts/conradathens); listing compact + detail. CC hit ~23."
+      "notes": "Conradathens Careers - Workable keyless widget+detail API (apply.workable.com/api/v1/accounts/conradathens); listing compact + detail. CC hit ~23. CI run 47998007631: 23 rows exported (HF 429 tolerated where shown). Enabled."
     },
     {
       "code": "christie_lites_3_careers",
@@ -45210,7 +45210,7 @@
       "timeout": 45,
       "max_env": "CHRISTIE_LITES_3_CAREERS_MAX_JOBS_PER_RUN",
       "enabled": true,
-      "notes": "Christie Lites 3 Careers - Workable keyless widget+detail API (apply.workable.com/api/v1/accounts/christie-lites-3); listing compact + detail. CC hit ~20."
+      "notes": "Christie Lites 3 Careers - Workable keyless widget+detail API (apply.workable.com/api/v1/accounts/christie-lites-3); listing compact + detail. CC hit ~20. CI run 47996983291: 12 rows exported (HF 429 tolerated where shown). Enabled."
     },
     {
       "code": "cowboy_careers",
@@ -45219,7 +45219,7 @@
       "timeout": 45,
       "max_env": "COWBOY_CAREERS_MAX_JOBS_PER_RUN",
       "enabled": true,
-      "notes": "Cowboy Careers - Workable keyless widget+detail API (apply.workable.com/api/v1/accounts/cowboy); listing compact + detail. CC hit ~20."
+      "notes": "Cowboy Careers - Workable keyless widget+detail API (apply.workable.com/api/v1/accounts/cowboy); listing compact + detail. CC hit ~20. CI run 47998596061: 20 rows exported (HF 429 tolerated where shown). Enabled."
     },
     {
       "code": "convoy_finance_careers",
@@ -45228,7 +45228,7 @@
       "timeout": 45,
       "max_env": "CONVOY_FINANCE_CAREERS_MAX_JOBS_PER_RUN",
       "enabled": true,
-      "notes": "Convoy Finance Careers - Workable keyless widget+detail API (apply.workable.com/api/v1/accounts/convoy-finance); listing compact + detail. CC hit ~19."
+      "notes": "Convoy Finance Careers - Workable keyless widget+detail API (apply.workable.com/api/v1/accounts/convoy-finance); listing compact + detail. CC hit ~19. CI run 47998077091: 9 rows exported (HF 429 tolerated where shown). Enabled."
     },
     {
       "code": "ammortal_careers",
@@ -45237,7 +45237,7 @@
       "timeout": 45,
       "max_env": "AMMORTAL_CAREERS_MAX_JOBS_PER_RUN",
       "enabled": true,
-      "notes": "Ammortal Careers - Workable keyless widget+detail API (apply.workable.com/api/v1/accounts/ammortal); listing compact + detail. CC hit ~18."
+      "notes": "Ammortal Careers - Workable keyless widget+detail API (apply.workable.com/api/v1/accounts/ammortal); listing compact + detail. CC hit ~18. CI run 47995767261: 3 rows exported (HF 429 tolerated where shown). Enabled."
     },
     {
       "code": "biomapas_careers",
@@ -45246,7 +45246,7 @@
       "timeout": 45,
       "max_env": "BIOMAPAS_CAREERS_MAX_JOBS_PER_RUN",
       "enabled": true,
-      "notes": "Biomapas Careers - Workable keyless widget+detail API (apply.workable.com/api/v1/accounts/biomapas); listing compact + detail. CC hit ~18."
+      "notes": "Biomapas Careers - Workable keyless widget+detail API (apply.workable.com/api/v1/accounts/biomapas); listing compact + detail. CC hit ~18. CI run 47996272311: 10 rows exported (HF 429 tolerated where shown). Enabled."
     },
     {
       "code": "bridge33capital_careers",
@@ -45255,7 +45255,7 @@
       "timeout": 45,
       "max_env": "BRIDGE33CAPITAL_CAREERS_MAX_JOBS_PER_RUN",
       "enabled": true,
-      "notes": "Bridge33capital Careers - Workable keyless widget+detail API (apply.workable.com/api/v1/accounts/bridge33capital); listing compact + detail. CC hit ~18."
+      "notes": "Bridge33capital Careers - Workable keyless widget+detail API (apply.workable.com/api/v1/accounts/bridge33capital); listing compact + detail. CC hit ~18. CI run 47996319985: 8 rows exported (HF 429 tolerated where shown). Enabled."
     },
     {
       "code": "brilliant_corners_careers",
@@ -45264,7 +45264,7 @@
       "timeout": 45,
       "max_env": "BRILLIANT_CORNERS_CAREERS_MAX_JOBS_PER_RUN",
       "enabled": true,
-      "notes": "Brilliant Corners Careers - Workable keyless widget+detail API (apply.workable.com/api/v1/accounts/brilliant-corners); listing compact + detail. CC hit ~18."
+      "notes": "Brilliant Corners Careers - Workable keyless widget+detail API (apply.workable.com/api/v1/accounts/brilliant-corners); listing compact + detail. CC hit ~18. CI run 47996342875: 17 rows exported (HF 429 tolerated where shown). Enabled."
     },
     {
       "code": "clarkston_consulting_careers",
@@ -45273,7 +45273,7 @@
       "timeout": 45,
       "max_env": "CLARKSTON_CONSULTING_CAREERS_MAX_JOBS_PER_RUN",
       "enabled": true,
-      "notes": "Clarkston Consulting Careers - Workable keyless widget+detail API (apply.workable.com/api/v1/accounts/clarkston-consulting); listing compact + detail. CC hit ~17."
+      "notes": "Clarkston Consulting Careers - Workable keyless widget+detail API (apply.workable.com/api/v1/accounts/clarkston-consulting); listing compact + detail. CC hit ~17. CI run 47997054779: 5 rows exported (HF 429 tolerated where shown). Enabled."
     },
     {
       "code": "cpm_ireland_careers",
@@ -45282,7 +45282,7 @@
       "timeout": 45,
       "max_env": "CPM_IRELAND_CAREERS_MAX_JOBS_PER_RUN",
       "enabled": true,
-      "notes": "Cpm Ireland Careers - Workable keyless widget+detail API (apply.workable.com/api/v1/accounts/cpm-ireland); listing compact + detail. CC hit ~17."
+      "notes": "Cpm Ireland Careers - Workable keyless widget+detail API (apply.workable.com/api/v1/accounts/cpm-ireland); listing compact + detail. CC hit ~17. CI run 47998625174: 17 rows exported (HF 429 tolerated where shown). Enabled."
     },
     {
       "code": "bce_careers",
@@ -45291,7 +45291,7 @@
       "timeout": 45,
       "max_env": "BCE_CAREERS_MAX_JOBS_PER_RUN",
       "enabled": true,
-      "notes": "Bce Careers - Workable keyless widget+detail API (apply.workable.com/api/v1/accounts/bce); listing compact + detail. CC hit ~16."
+      "notes": "Bce Careers - Workable keyless widget+detail API (apply.workable.com/api/v1/accounts/bce); listing compact + detail. CC hit ~16. CI run 47996249005: 16 rows exported (HF 429 tolerated where shown). Enabled."
     },
     {
       "code": "cocreativ_careers",
@@ -45300,7 +45300,7 @@
       "timeout": 45,
       "max_env": "COCREATIV_CAREERS_MAX_JOBS_PER_RUN",
       "enabled": true,
-      "notes": "Cocreativ Careers - Workable keyless widget+detail API (apply.workable.com/api/v1/accounts/cocreativ); listing compact + detail. CC hit ~14."
+      "notes": "Cocreativ Careers - Workable keyless widget+detail API (apply.workable.com/api/v1/accounts/cocreativ); listing compact + detail. CC hit ~14. CI run 47997590913: 14 rows exported (HF 429 tolerated where shown). Enabled."
     },
     {
       "code": "clearlyagile_careers",
@@ -45309,7 +45309,7 @@
       "timeout": 45,
       "max_env": "CLEARLYAGILE_CAREERS_MAX_JOBS_PER_RUN",
       "enabled": true,
-      "notes": "Clearlyagile Careers - Workable keyless widget+detail API (apply.workable.com/api/v1/accounts/clearlyagile); listing compact + detail. CC hit ~12."
+      "notes": "Clearlyagile Careers - Workable keyless widget+detail API (apply.workable.com/api/v1/accounts/clearlyagile); listing compact + detail. CC hit ~12. CI run 47997449296: 11 rows exported (HF 429 tolerated where shown). Enabled."
     },
     {
       "code": "ballingerco_careers",
@@ -45318,7 +45318,7 @@
       "timeout": 45,
       "max_env": "BALLINGERCO_CAREERS_MAX_JOBS_PER_RUN",
       "enabled": true,
-      "notes": "Ballingerco Careers - Workable keyless widget+detail API (apply.workable.com/api/v1/accounts/ballingerco); listing compact + detail. CC hit ~11."
+      "notes": "Ballingerco Careers - Workable keyless widget+detail API (apply.workable.com/api/v1/accounts/ballingerco); listing compact + detail. CC hit ~11. CI run 47995862661: 11 rows exported (HF 429 tolerated where shown). Enabled."
     },
     {
       "code": "centrapay_careers",
@@ -45327,7 +45327,7 @@
       "timeout": 45,
       "max_env": "CENTRAPAY_CAREERS_MAX_JOBS_PER_RUN",
       "enabled": true,
-      "notes": "Centrapay Careers - Workable keyless widget+detail API (apply.workable.com/api/v1/accounts/centrapay); listing compact + detail. CC hit ~11."
+      "notes": "Centrapay Careers - Workable keyless widget+detail API (apply.workable.com/api/v1/accounts/centrapay); listing compact + detail. CC hit ~11. CI run 47996910634: 6 rows exported (HF 429 tolerated where shown). Enabled."
     },
     {
       "code": "codurance_careers",
@@ -45336,7 +45336,7 @@
       "timeout": 45,
       "max_env": "CODURANCE_CAREERS_MAX_JOBS_PER_RUN",
       "enabled": true,
-      "notes": "Codurance Careers - Workable keyless widget+detail API (apply.workable.com/api/v1/accounts/codurance); listing compact + detail. CC hit ~11."
+      "notes": "Codurance Careers - Workable keyless widget+detail API (apply.workable.com/api/v1/accounts/codurance); listing compact + detail. CC hit ~11. CI run 47997612719: 5 rows exported (HF 429 tolerated where shown). Enabled."
     },
     {
       "code": "blue_sky_plumbingand_heating_careers",
@@ -45345,7 +45345,7 @@
       "timeout": 45,
       "max_env": "BLUE_SKY_PLUMBINGAND_HEATING_CAREERS_MAX_JOBS_PER_RUN",
       "enabled": true,
-      "notes": "Blue Sky Plumbingand Heating Careers - Workable keyless widget+detail API (apply.workable.com/api/v1/accounts/blue-sky-plumbingand-heating); listing compact + detail. CC hit ~10."
+      "notes": "Blue Sky Plumbingand Heating Careers - Workable keyless widget+detail API (apply.workable.com/api/v1/accounts/blue-sky-plumbingand-heating); listing compact + detail. CC hit ~10. CI run 47996295986: 10 rows exported (HF 429 tolerated where shown). Enabled."
     },
     {
       "code": "busplanner_careers",
@@ -45354,7 +45354,7 @@
       "timeout": 45,
       "max_env": "BUSPLANNER_CAREERS_MAX_JOBS_PER_RUN",
       "enabled": true,
-      "notes": "Busplanner Careers - Workable keyless widget+detail API (apply.workable.com/api/v1/accounts/busplanner); listing compact + detail. CC hit ~10."
+      "notes": "Busplanner Careers - Workable keyless widget+detail API (apply.workable.com/api/v1/accounts/busplanner); listing compact + detail. CC hit ~10. CI run 47996365604: 5 rows exported (HF 429 tolerated where shown). Enabled."
     }
   ]
 }
