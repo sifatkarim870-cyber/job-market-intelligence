@@ -42933,7 +42933,7 @@
       "timeout": 45,
       "max_env": "ANTEAGROUP_CAREERS_MAX_JOBS_PER_RUN",
       "enabled": true,
-      "notes": "Anteagroup Careers - Recruitee keyless offers API (anteagroup.recruitee.com/api/offers/); JSON board. CC hit ~109."
+      "notes": "Anteagroup Careers - Recruitee keyless offers API (anteagroup.recruitee.com/api/offers/); JSON board. CC hit ~109. CI run 47952001964: 60 rows exported (HF 429 tolerated where shown). Enabled."
     },
     {
       "code": "cordesconsulting_careers",
@@ -42942,7 +42942,7 @@
       "timeout": 45,
       "max_env": "CORDESCONSULTING_CAREERS_MAX_JOBS_PER_RUN",
       "enabled": true,
-      "notes": "Cordesconsulting Careers - Recruitee keyless offers API (cordesconsulting.recruitee.com/api/offers/); JSON board. CC hit ~91."
+      "notes": "Cordesconsulting Careers - Recruitee keyless offers API (cordesconsulting.recruitee.com/api/offers/); JSON board. CC hit ~91. CI run 47952636532: 60 rows exported (HF 429 tolerated where shown). Enabled."
     },
     {
       "code": "amsta_careers",
@@ -42951,7 +42951,7 @@
       "timeout": 45,
       "max_env": "AMSTA_CAREERS_MAX_JOBS_PER_RUN",
       "enabled": true,
-      "notes": "Amsta Careers - Recruitee keyless offers API (amsta.recruitee.com/api/offers/); JSON board. CC hit ~89."
+      "notes": "Amsta Careers - Recruitee keyless offers API (amsta.recruitee.com/api/offers/); JSON board. CC hit ~89. CI run 47951973960: 60 rows exported (HF 429 tolerated where shown). Enabled."
     },
     {
       "code": "lumc11_careers",
@@ -42959,8 +42959,8 @@
       "script": "scripts/run_html_scraper.py",
       "timeout": 45,
       "max_env": "LUMC11_CAREERS_MAX_JOBS_PER_RUN",
-      "enabled": true,
-      "notes": "Lumc11 Careers - Recruitee keyless offers API (lumc11.recruitee.com/api/offers/); JSON board. CC hit ~73."
+      "enabled": false,
+      "notes": "Lumc11 Careers - Recruitee keyless offers API (lumc11.recruitee.com/api/offers/); JSON board. CC hit ~73. Disabled 2026-12-05: CI run 47954542972 persisted 0 rows (empty/degraded board)."
     },
     {
       "code": "altiussearchgroup_careers",
@@ -42969,7 +42969,7 @@
       "timeout": 45,
       "max_env": "ALTIUSSEARCHGROUP_CAREERS_MAX_JOBS_PER_RUN",
       "enabled": true,
-      "notes": "Altiussearchgroup Careers - Recruitee keyless offers API (altiussearchgroup.recruitee.com/api/offers/); JSON board. CC hit ~67."
+      "notes": "Altiussearchgroup Careers - Recruitee keyless offers API (altiussearchgroup.recruitee.com/api/offers/); JSON board. CC hit ~67. CI run 47951893300: 60 rows exported (HF 429 tolerated where shown). Enabled."
     },
     {
       "code": "igh_careers",
@@ -42978,7 +42978,7 @@
       "timeout": 45,
       "max_env": "IGH_CAREERS_MAX_JOBS_PER_RUN",
       "enabled": true,
-      "notes": "Igh Careers - Recruitee keyless offers API (igh.recruitee.com/api/offers/); JSON board. CC hit ~64."
+      "notes": "Igh Careers - Recruitee keyless offers API (igh.recruitee.com/api/offers/); JSON board. CC hit ~64. CI run 47953363978: 60 rows exported (HF 429 tolerated where shown). Enabled."
     },
     {
       "code": "jobsdeerns_careers",
@@ -42987,7 +42987,7 @@
       "timeout": 45,
       "max_env": "JOBSDEERNS_CAREERS_MAX_JOBS_PER_RUN",
       "enabled": true,
-      "notes": "Jobsdeerns Careers - Recruitee keyless offers API (jobsdeerns.recruitee.com/api/offers/); JSON board. CC hit ~63."
+      "notes": "Jobsdeerns Careers - Recruitee keyless offers API (jobsdeerns.recruitee.com/api/offers/); JSON board. CC hit ~63. CI run 47953907395: 60 rows exported (HF 429 tolerated where shown). Enabled."
     },
     {
       "code": "amiparis_careers",
@@ -42996,7 +42996,7 @@
       "timeout": 45,
       "max_env": "AMIPARIS_CAREERS_MAX_JOBS_PER_RUN",
       "enabled": true,
-      "notes": "Amiparis Careers - Recruitee keyless offers API (amiparis.recruitee.com/api/offers/); JSON board. CC hit ~51."
+      "notes": "Amiparis Careers - Recruitee keyless offers API (amiparis.recruitee.com/api/offers/); JSON board. CC hit ~51. CI run 47951920719: 51 rows exported (HF 429 tolerated where shown). Enabled."
     },
     {
       "code": "antonivanleeuwenhoek_careers",
@@ -43005,7 +43005,7 @@
       "timeout": 45,
       "max_env": "ANTONIVANLEEUWENHOEK_CAREERS_MAX_JOBS_PER_RUN",
       "enabled": true,
-      "notes": "Antonivanleeuwenhoek Careers - Recruitee keyless offers API (antonivanleeuwenhoek.recruitee.com/api/offers/); JSON board. CC hit ~49."
+      "notes": "Antonivanleeuwenhoek Careers - Recruitee keyless offers API (antonivanleeuwenhoek.recruitee.com/api/offers/); JSON board. CC hit ~49. CI run 47952033336: 49 rows exported (HF 429 tolerated where shown). Enabled."
     },
     {
       "code": "cornelissentransportbv_careers",
@@ -43014,7 +43014,7 @@
       "timeout": 45,
       "max_env": "CORNELISSENTRANSPORTBV_CAREERS_MAX_JOBS_PER_RUN",
       "enabled": true,
-      "notes": "Cornelissentransportbv Careers - Recruitee keyless offers API (cornelissentransportbv.recruitee.com/api/offers/); JSON board. CC hit ~40."
+      "notes": "Cornelissentransportbv Careers - Recruitee keyless offers API (cornelissentransportbv.recruitee.com/api/offers/); JSON board. CC hit ~40. CI run 47952663843: 40 rows exported (HF 429 tolerated where shown). Enabled."
     },
     {
       "code": "digitalforms_careers",
@@ -43023,7 +43023,7 @@
       "timeout": 45,
       "max_env": "DIGITALFORMS_CAREERS_MAX_JOBS_PER_RUN",
       "enabled": true,
-      "notes": "Digitalforms Careers - Recruitee keyless offers API (digitalforms.recruitee.com/api/offers/); JSON board. CC hit ~36."
+      "notes": "Digitalforms Careers - Recruitee keyless offers API (digitalforms.recruitee.com/api/offers/); JSON board. CC hit ~36. CI run 47952692014: 36 rows exported (HF 429 tolerated where shown). Enabled."
     },
     {
       "code": "lister_careers",
@@ -43032,7 +43032,7 @@
       "timeout": 45,
       "max_env": "LISTER_CAREERS_MAX_JOBS_PER_RUN",
       "enabled": true,
-      "notes": "Lister Careers - Recruitee keyless offers API (lister.recruitee.com/api/offers/); JSON board. CC hit ~36."
+      "notes": "Lister Careers - Recruitee keyless offers API (lister.recruitee.com/api/offers/); JSON board. CC hit ~36. CI run 47953992969: 36 rows exported (HF 429 tolerated where shown). Enabled."
     },
     {
       "code": "londiscareers_careers",
@@ -43041,7 +43041,7 @@
       "timeout": 45,
       "max_env": "LONDISCAREERS_CAREERS_MAX_JOBS_PER_RUN",
       "enabled": true,
-      "notes": "Londiscareers Careers - Recruitee keyless offers API (londiscareers.recruitee.com/api/offers/); JSON board. CC hit ~31."
+      "notes": "Londiscareers Careers - Recruitee keyless offers API (londiscareers.recruitee.com/api/offers/); JSON board. CC hit ~31. CI run 47954103255: 31 rows exported (HF 429 tolerated where shown). Enabled."
     },
     {
       "code": "amsaccelerateit_careers",
@@ -43050,7 +43050,7 @@
       "timeout": 45,
       "max_env": "AMSACCELERATEIT_CAREERS_MAX_JOBS_PER_RUN",
       "enabled": true,
-      "notes": "Amsaccelerateit Careers - Recruitee keyless offers API (amsaccelerateit.recruitee.com/api/offers/); JSON board. CC hit ~30."
+      "notes": "Amsaccelerateit Careers - Recruitee keyless offers API (amsaccelerateit.recruitee.com/api/offers/); JSON board. CC hit ~30. CI run 47951947868: 30 rows exported (HF 429 tolerated where shown). Enabled."
     },
     {
       "code": "groupealpena_careers",
@@ -43059,7 +43059,7 @@
       "timeout": 45,
       "max_env": "GROUPEALPENA_CAREERS_MAX_JOBS_PER_RUN",
       "enabled": true,
-      "notes": "Groupealpena Careers - Recruitee keyless offers API (groupealpena.recruitee.com/api/offers/); JSON board. CC hit ~30."
+      "notes": "Groupealpena Careers - Recruitee keyless offers API (groupealpena.recruitee.com/api/offers/); JSON board. CC hit ~30. CI run 47953337054: 30 rows exported (HF 429 tolerated where shown). Enabled."
     },
     {
       "code": "livio_careers",
@@ -43068,7 +43068,7 @@
       "timeout": 45,
       "max_env": "LIVIO_CAREERS_MAX_JOBS_PER_RUN",
       "enabled": true,
-      "notes": "Livio Careers - Recruitee keyless offers API (livio.recruitee.com/api/offers/); JSON board. CC hit ~29."
+      "notes": "Livio Careers - Recruitee keyless offers API (livio.recruitee.com/api/offers/); JSON board. CC hit ~29. CI run 47954049193: 29 rows exported (HF 429 tolerated where shown). Enabled."
     },
     {
       "code": "cms_careers",
@@ -43077,7 +43077,7 @@
       "timeout": 45,
       "max_env": "CMS_CAREERS_MAX_JOBS_PER_RUN",
       "enabled": true,
-      "notes": "Cms Careers - Recruitee keyless offers API (cms.recruitee.com/api/offers/); JSON board. CC hit ~28."
+      "notes": "Cms Careers - Recruitee keyless offers API (cms.recruitee.com/api/offers/); JSON board. CC hit ~28. CI run 47952555069: 28 rows exported (HF 429 tolerated where shown). Enabled."
     },
     {
       "code": "jobsamericatoday_careers",
@@ -43086,7 +43086,7 @@
       "timeout": 45,
       "max_env": "JOBSAMERICATODAY_CAREERS_MAX_JOBS_PER_RUN",
       "enabled": true,
-      "notes": "Jobsamericatoday Careers - Recruitee keyless offers API (jobsamericatoday.recruitee.com/api/offers/); JSON board. CC hit ~28."
+      "notes": "Jobsamericatoday Careers - Recruitee keyless offers API (jobsamericatoday.recruitee.com/api/offers/); JSON board. CC hit ~28. CI run 47953475897: 28 rows exported (HF 429 tolerated where shown). Enabled."
     },
     {
       "code": "lomography_careers",
@@ -43095,7 +43095,7 @@
       "timeout": 45,
       "max_env": "LOMOGRAPHY_CAREERS_MAX_JOBS_PER_RUN",
       "enabled": true,
-      "notes": "Lomography Careers - Recruitee keyless offers API (lomography.recruitee.com/api/offers/); JSON board. CC hit ~28."
+      "notes": "Lomography Careers - Recruitee keyless offers API (lomography.recruitee.com/api/offers/); JSON board. CC hit ~28. CI run 47954076069: 28 rows exported (HF 429 tolerated where shown). Enabled."
     },
     {
       "code": "change_careers",
@@ -43104,7 +43104,7 @@
       "timeout": 45,
       "max_env": "CHANGE_CAREERS_MAX_JOBS_PER_RUN",
       "enabled": true,
-      "notes": "Change Careers - Recruitee keyless offers API (change.recruitee.com/api/offers/); JSON board. CC hit ~23."
+      "notes": "Change Careers - Recruitee keyless offers API (change.recruitee.com/api/offers/); JSON board. CC hit ~23. CI run 47952063384: 23 rows exported (HF 429 tolerated where shown). Enabled."
     },
     {
       "code": "internetwerving_careers",
@@ -43113,7 +43113,7 @@
       "timeout": 45,
       "max_env": "INTERNETWERVING_CAREERS_MAX_JOBS_PER_RUN",
       "enabled": true,
-      "notes": "Internetwerving Careers - Recruitee keyless offers API (internetwerving.recruitee.com/api/offers/); JSON board. CC hit ~22."
+      "notes": "Internetwerving Careers - Recruitee keyless offers API (internetwerving.recruitee.com/api/offers/); JSON board. CC hit ~22. CI run 47953393256: 22 rows exported (HF 429 tolerated where shown). Enabled."
     },
     {
       "code": "chrhautesenne_careers",
@@ -43122,7 +43122,7 @@
       "timeout": 45,
       "max_env": "CHRHAUTESENNE_CAREERS_MAX_JOBS_PER_RUN",
       "enabled": true,
-      "notes": "Chrhautesenne Careers - Recruitee keyless offers API (chrhautesenne.recruitee.com/api/offers/); JSON board. CC hit ~21."
+      "notes": "Chrhautesenne Careers - Recruitee keyless offers API (chrhautesenne.recruitee.com/api/offers/); JSON board. CC hit ~21. CI run 47952527958: 21 rows exported (HF 429 tolerated where shown). Enabled."
     },
     {
       "code": "fidusheinenoord_careers",
@@ -43131,7 +43131,7 @@
       "timeout": 45,
       "max_env": "FIDUSHEINENOORD_CAREERS_MAX_JOBS_PER_RUN",
       "enabled": true,
-      "notes": "Fidusheinenoord Careers - Recruitee keyless offers API (fidusheinenoord.recruitee.com/api/offers/); JSON board. CC hit ~21."
+      "notes": "Fidusheinenoord Careers - Recruitee keyless offers API (fidusheinenoord.recruitee.com/api/offers/); JSON board. CC hit ~21. CI run 47953309554: 21 rows exported (HF 429 tolerated where shown). Enabled."
     },
     {
       "code": "jobsmistertemp_careers",
@@ -43140,7 +43140,7 @@
       "timeout": 45,
       "max_env": "JOBSMISTERTEMP_CAREERS_MAX_JOBS_PER_RUN",
       "enabled": true,
-      "notes": "Jobsmistertemp Careers - Recruitee keyless offers API (jobsmistertemp.recruitee.com/api/offers/); JSON board. CC hit ~20."
+      "notes": "Jobsmistertemp Careers - Recruitee keyless offers API (jobsmistertemp.recruitee.com/api/offers/); JSON board. CC hit ~20. CI run 47953935143: 20 rows exported (HF 429 tolerated where shown). Enabled."
     },
     {
       "code": "companiongroupltd_careers",
@@ -43149,7 +43149,7 @@
       "timeout": 45,
       "max_env": "COMPANIONGROUPLTD_CAREERS_MAX_JOBS_PER_RUN",
       "enabled": true,
-      "notes": "Companiongroupltd Careers - Recruitee keyless offers API (companiongroupltd.recruitee.com/api/offers/); JSON board. CC hit ~19."
+      "notes": "Companiongroupltd Careers - Recruitee keyless offers API (companiongroupltd.recruitee.com/api/offers/); JSON board. CC hit ~19. CI run 47952583114: 19 rows exported (HF 429 tolerated where shown). Enabled."
     },
     {
       "code": "maierheiztechnikgmbh_careers",
@@ -43158,7 +43158,7 @@
       "timeout": 45,
       "max_env": "MAIERHEIZTECHNIKGMBH_CAREERS_MAX_JOBS_PER_RUN",
       "enabled": true,
-      "notes": "Maierheiztechnikgmbh Careers - Recruitee keyless offers API (maierheiztechnikgmbh.recruitee.com/api/offers/); JSON board. CC hit ~18."
+      "notes": "Maierheiztechnikgmbh Careers - Recruitee keyless offers API (maierheiztechnikgmbh.recruitee.com/api/offers/); JSON board. CC hit ~18. CI run 47954600320: 18 rows exported (HF 429 tolerated where shown). Enabled."
     },
     {
       "code": "matera_careers",
@@ -43167,7 +43167,7 @@
       "timeout": 45,
       "max_env": "MATERA_CAREERS_MAX_JOBS_PER_RUN",
       "enabled": true,
-      "notes": "Matera Careers - Recruitee keyless offers API (matera.recruitee.com/api/offers/); JSON board. CC hit ~18."
+      "notes": "Matera Careers - Recruitee keyless offers API (matera.recruitee.com/api/offers/); JSON board. CC hit ~18. CI run 47954628530: 18 rows exported (HF 429 tolerated where shown). Enabled."
     },
     {
       "code": "chaos_careers",
@@ -43176,7 +43176,7 @@
       "timeout": 45,
       "max_env": "CHAOS_CAREERS_MAX_JOBS_PER_RUN",
       "enabled": true,
-      "notes": "Chaos Careers - Recruitee keyless offers API (chaos.recruitee.com/api/offers/); JSON board. CC hit ~17."
+      "notes": "Chaos Careers - Recruitee keyless offers API (chaos.recruitee.com/api/offers/); JSON board. CC hit ~17. CI run 47952093706: 17 rows exported (HF 429 tolerated where shown). Enabled."
     },
     {
       "code": "machinelearningreply_careers",
@@ -43185,7 +43185,7 @@
       "timeout": 45,
       "max_env": "MACHINELEARNINGREPLY_CAREERS_MAX_JOBS_PER_RUN",
       "enabled": true,
-      "notes": "Machinelearningreply Careers - Recruitee keyless offers API (machinelearningreply.recruitee.com/api/offers/); JSON board. CC hit ~15."
+      "notes": "Machinelearningreply Careers - Recruitee keyless offers API (machinelearningreply.recruitee.com/api/offers/); JSON board. CC hit ~15. CI run 47954571384: 15 rows exported (HF 429 tolerated where shown). Enabled."
     },
     {
       "code": "karriererheinzeitung_careers",
@@ -43194,7 +43194,7 @@
       "timeout": 45,
       "max_env": "KARRIERERHEINZEITUNG_CAREERS_MAX_JOBS_PER_RUN",
       "enabled": true,
-      "notes": "Karriererheinzeitung Careers - Recruitee keyless offers API (karriererheinzeitung.recruitee.com/api/offers/); JSON board. CC hit ~14."
+      "notes": "Karriererheinzeitung Careers - Recruitee keyless offers API (karriererheinzeitung.recruitee.com/api/offers/); JSON board. CC hit ~14. CI run 47953964791: 14 rows exported (HF 429 tolerated where shown). Enabled."
     },
     {
       "code": "ixonbv_careers",
@@ -43203,7 +43203,7 @@
       "timeout": 45,
       "max_env": "IXONBV_CAREERS_MAX_JOBS_PER_RUN",
       "enabled": true,
-      "notes": "Ixonbv Careers - Recruitee keyless offers API (ixonbv.recruitee.com/api/offers/); JSON board. CC hit ~13."
+      "notes": "Ixonbv Careers - Recruitee keyless offers API (ixonbv.recruitee.com/api/offers/); JSON board. CC hit ~13. CI run 47953421297: 13 rows exported (HF 429 tolerated where shown). Enabled."
     },
     {
       "code": "disabatino_careers",
@@ -43212,7 +43212,7 @@
       "timeout": 45,
       "max_env": "DISABATINO_CAREERS_MAX_JOBS_PER_RUN",
       "enabled": true,
-      "notes": "Disabatino Careers - Recruitee keyless offers API (disabatino.recruitee.com/api/offers/); JSON board. CC hit ~12."
+      "notes": "Disabatino Careers - Recruitee keyless offers API (disabatino.recruitee.com/api/offers/); JSON board. CC hit ~12. CI run 47952718602: 12 rows exported (HF 429 tolerated where shown). Enabled."
     },
     {
       "code": "livezoku_careers",
@@ -43221,7 +43221,7 @@
       "timeout": 45,
       "max_env": "LIVEZOKU_CAREERS_MAX_JOBS_PER_RUN",
       "enabled": true,
-      "notes": "Livezoku Careers - Recruitee keyless offers API (livezoku.recruitee.com/api/offers/); JSON board. CC hit ~12."
+      "notes": "Livezoku Careers - Recruitee keyless offers API (livezoku.recruitee.com/api/offers/); JSON board. CC hit ~12. CI run 47954020624: 12 rows exported (HF 429 tolerated where shown). Enabled."
     },
     {
       "code": "conflux_careers",
@@ -43230,7 +43230,7 @@
       "timeout": 45,
       "max_env": "CONFLUX_CAREERS_MAX_JOBS_PER_RUN",
       "enabled": true,
-      "notes": "Conflux Careers - Recruitee keyless offers API (conflux.recruitee.com/api/offers/); JSON board. CC hit ~11."
+      "notes": "Conflux Careers - Recruitee keyless offers API (conflux.recruitee.com/api/offers/); JSON board. CC hit ~11. CI run 47952611389: 11 rows exported (HF 429 tolerated where shown). Enabled."
     },
     {
       "code": "jobs_careers",
@@ -43239,7 +43239,7 @@
       "timeout": 45,
       "max_env": "JOBS_CAREERS_MAX_JOBS_PER_RUN",
       "enabled": true,
-      "notes": "Jobs Careers - Recruitee keyless offers API (jobs.recruitee.com/api/offers/); JSON board. CC hit ~11."
+      "notes": "Jobs Careers - Recruitee keyless offers API (jobs.recruitee.com/api/offers/); JSON board. CC hit ~11. CI run 47953448934: 11 rows exported (HF 429 tolerated where shown). Enabled."
     },
     {
       "code": "dlg_careers",
@@ -43248,7 +43248,7 @@
       "timeout": 45,
       "max_env": "DLG_CAREERS_MAX_JOBS_PER_RUN",
       "enabled": true,
-      "notes": "Dlg Careers - Recruitee keyless offers API (dlg.recruitee.com/api/offers/); JSON board. CC hit ~10."
+      "notes": "Dlg Careers - Recruitee keyless offers API (dlg.recruitee.com/api/offers/); JSON board. CC hit ~10. CI run 47953281221: 10 rows exported (HF 429 tolerated where shown). Enabled."
     }
   ]
 }
