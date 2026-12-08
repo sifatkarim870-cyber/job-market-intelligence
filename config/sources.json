@@ -46435,6 +46435,87 @@
       "max_env": "WSP_CAREERS_MAX_JOBS_PER_RUN",
       "enabled": true,
       "notes": "Wsp Careers - Rippling keyless board (api.rippling.com/platform/api/ats/v1/board/wsp/jobs); board+detail JSON. CC hit ~11. CI run 48086790746: 9 rows exported (HF 429 tolerated where shown). Enabled."
+    },
+    {
+      "code": "aptnexus_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 45,
+      "max_env": "APTNEXUS_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "Aptnexus Careers - Rippling keyless board (api.rippling.com/platform/api/ats/v1/board/aptnexus/jobs); board+detail JSON. CC hit ~10."
+    },
+    {
+      "code": "bao_consulting_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 45,
+      "max_env": "BAO_CONSULTING_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "Bao Consulting Careers - Rippling keyless board (api.rippling.com/platform/api/ats/v1/board/bao-consulting/jobs); board+detail JSON. CC hit ~10."
+    },
+    {
+      "code": "dataspring_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 45,
+      "max_env": "DATASPRING_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "Dataspring Careers - Rippling keyless board (api.rippling.com/platform/api/ats/v1/board/dataspring/jobs); board+detail JSON. CC hit ~10."
+    },
+    {
+      "code": "exus_renewables_north_america_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 45,
+      "max_env": "EXUS_RENEWABLES_NORTH_AMERICA_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "Exus Renewables North America Careers - Rippling keyless board (api.rippling.com/platform/api/ats/v1/board/exus-renewables-north-america/jobs); board+detail JSON. CC hit ~10."
+    },
+    {
+      "code": "orchestry_software_inc_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 45,
+      "max_env": "ORCHESTRY_SOFTWARE_INC_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "Orchestry Software Inc Careers - Rippling keyless board (api.rippling.com/platform/api/ats/v1/board/orchestry-software-inc/jobs); board+detail JSON. CC hit ~10."
+    },
+    {
+      "code": "psomagen_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 45,
+      "max_env": "PSOMAGEN_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "Psomagen Careers - Rippling keyless board (api.rippling.com/platform/api/ats/v1/board/psomagen/jobs); board+detail JSON. CC hit ~10."
+    },
+    {
+      "code": "revalia_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 45,
+      "max_env": "REVALIA_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "Revalia Careers - Rippling keyless board (api.rippling.com/platform/api/ats/v1/board/revalia/jobs); board+detail JSON. CC hit ~10."
+    },
+    {
+      "code": "smooth_media_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 45,
+      "max_env": "SMOOTH_MEDIA_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "Smooth Media Careers - Rippling keyless board (api.rippling.com/platform/api/ats/v1/board/smooth-media/jobs); board+detail JSON. CC hit ~10."
+    },
+    {
+      "code": "strong_technical_services_inc_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 45,
+      "max_env": "STRONG_TECHNICAL_SERVICES_INC_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "Strong Technical Services Inc Careers - Rippling keyless board (api.rippling.com/platform/api/ats/v1/board/strong-technical-services-inc/jobs); board+detail JSON. CC hit ~10."
     }
   ]
 }
