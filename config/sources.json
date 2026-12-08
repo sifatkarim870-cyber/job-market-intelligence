@@ -45804,7 +45804,7 @@
       "timeout": 45,
       "max_env": "PLMRCAREERS_CAREERS_MAX_JOBS_PER_RUN",
       "enabled": true,
-      "notes": "Plmrcareers Careers - Rippling keyless board (api.rippling.com/platform/api/ats/v1/board/plmrcareers/jobs); board+detail JSON. CC hit ~25."
+      "notes": "Plmrcareers Careers - Rippling keyless board (api.rippling.com/platform/api/ats/v1/board/plmrcareers/jobs); board+detail JSON. CC hit ~25. CI run 48077439325: 13 rows exported (HF 429 tolerated where shown). Enabled."
     },
     {
       "code": "conresllc_careers",
