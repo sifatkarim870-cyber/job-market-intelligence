@@ -46524,7 +46524,7 @@
       "timeout": 45,
       "max_env": "KIMMEL_ASSOCIATES_CAREERS_MAX_JOBS_PER_RUN",
       "enabled": true,
-      "notes": "Kimmel Associates Careers - Breezy HR keyless JSON feed (https://kimmel-associates.breezy.hr/json); list JSON + detail JSON-LD. CC hit ~518."
+      "notes": "Kimmel Associates Careers - Breezy HR keyless JSON feed (https://kimmel-associates.breezy.hr/json); list JSON + detail JSON-LD. CC hit ~518. CI run 48144737314: 60 rows exported (HF 429 tolerated where shown). Enabled."
     },
     {
       "code": "everstar_careers",
@@ -46533,7 +46533,7 @@
       "timeout": 45,
       "max_env": "EVERSTAR_CAREERS_MAX_JOBS_PER_RUN",
       "enabled": true,
-      "notes": "Everstar Careers - Breezy HR keyless JSON feed (https://everstar.breezy.hr/json); list JSON + detail JSON-LD. CC hit ~386."
+      "notes": "Everstar Careers - Breezy HR keyless JSON feed (https://everstar.breezy.hr/json); list JSON + detail JSON-LD. CC hit ~386. CI run 48144369894: 57 rows exported (HF 429 tolerated where shown). Enabled."
     },
     {
       "code": "family_resource_home_care_careers",
@@ -46542,7 +46542,7 @@
       "timeout": 45,
       "max_env": "FAMILY_RESOURCE_HOME_CARE_CAREERS_MAX_JOBS_PER_RUN",
       "enabled": true,
-      "notes": "Family Resource Home Care Careers - Breezy HR keyless JSON feed (https://family-resource-home-care.breezy.hr/json); list JSON + detail JSON-LD. CC hit ~293."
+      "notes": "Family Resource Home Care Careers - Breezy HR keyless JSON feed (https://family-resource-home-care.breezy.hr/json); list JSON + detail JSON-LD. CC hit ~293. CI run 48144605500: 60 rows exported (HF 429 tolerated where shown). Enabled."
     },
     {
       "code": "chess_wizards_careers",
@@ -46551,7 +46551,7 @@
       "timeout": 45,
       "max_env": "CHESS_WIZARDS_CAREERS_MAX_JOBS_PER_RUN",
       "enabled": true,
-      "notes": "Chess Wizards Careers - Breezy HR keyless JSON feed (https://chess-wizards.breezy.hr/json); list JSON + detail JSON-LD. CC hit ~254."
+      "notes": "Chess Wizards Careers - Breezy HR keyless JSON feed (https://chess-wizards.breezy.hr/json); list JSON + detail JSON-LD. CC hit ~254. CI run 48143147991: 60 rows exported (HF 429 tolerated where shown). Enabled."
     },
     {
       "code": "drhouse_inc_careers",
@@ -46560,7 +46560,7 @@
       "timeout": 45,
       "max_env": "DRHOUSE_INC_CAREERS_MAX_JOBS_PER_RUN",
       "enabled": true,
-      "notes": "Drhouse Inc Careers - Breezy HR keyless JSON feed (https://drhouse-inc.breezy.hr/json); list JSON + detail JSON-LD. CC hit ~227."
+      "notes": "Drhouse Inc Careers - Breezy HR keyless JSON feed (https://drhouse-inc.breezy.hr/json); list JSON + detail JSON-LD. CC hit ~227. CI run 48143675187: 60 rows exported (HF 429 tolerated where shown). Enabled."
     },
     {
       "code": "kmg_prestige_careers",
@@ -46569,7 +46569,7 @@
       "timeout": 45,
       "max_env": "KMG_PRESTIGE_CAREERS_MAX_JOBS_PER_RUN",
       "enabled": true,
-      "notes": "Kmg Prestige Careers - Breezy HR keyless JSON feed (https://kmg-prestige.breezy.hr/json); list JSON + detail JSON-LD. CC hit ~186."
+      "notes": "Kmg Prestige Careers - Breezy HR keyless JSON feed (https://kmg-prestige.breezy.hr/json); list JSON + detail JSON-LD. CC hit ~186. CI run 48144787329: 60 rows exported (HF 429 tolerated where shown). Enabled."
     },
     {
       "code": "ensemble_performing_arts_careers",
@@ -46578,7 +46578,7 @@
       "timeout": 45,
       "max_env": "ENSEMBLE_PERFORMING_ARTS_CAREERS_MAX_JOBS_PER_RUN",
       "enabled": true,
-      "notes": "Ensemble Performing Arts Careers - Breezy HR keyless JSON feed (https://ensemble-performing-arts.breezy.hr/json); list JSON + detail JSON-LD. CC hit ~166."
+      "notes": "Ensemble Performing Arts Careers - Breezy HR keyless JSON feed (https://ensemble-performing-arts.breezy.hr/json); list JSON + detail JSON-LD. CC hit ~166. CI run 48144131541: 60 rows exported (HF 429 tolerated where shown). Enabled."
     },
     {
       "code": "landmark_hospitality_careers",
@@ -46587,7 +46587,7 @@
       "timeout": 45,
       "max_env": "LANDMARK_HOSPITALITY_CAREERS_MAX_JOBS_PER_RUN",
       "enabled": true,
-      "notes": "Landmark Hospitality Careers - Breezy HR keyless JSON feed (https://landmark-hospitality.breezy.hr/json); list JSON + detail JSON-LD. CC hit ~100."
+      "notes": "Landmark Hospitality Careers - Breezy HR keyless JSON feed (https://landmark-hospitality.breezy.hr/json); list JSON + detail JSON-LD. CC hit ~100. CI run 48144933208: 60 rows exported (HF 429 tolerated where shown). Enabled."
     },
     {
       "code": "marex_careers",
@@ -46596,7 +46596,7 @@
       "timeout": 45,
       "max_env": "MAREX_CAREERS_MAX_JOBS_PER_RUN",
       "enabled": true,
-      "notes": "Marex Careers - Breezy HR keyless JSON feed (https://marex.breezy.hr/json); list JSON + detail JSON-LD. CC hit ~87."
+      "notes": "Marex Careers - Breezy HR keyless JSON feed (https://marex.breezy.hr/json); list JSON + detail JSON-LD. CC hit ~87. CI run 48145249972: 52 rows exported (HF 429 tolerated where shown). Enabled."
     },
     {
       "code": "marshall_dennehey_careers",
@@ -46605,7 +46605,7 @@
       "timeout": 45,
       "max_env": "MARSHALL_DENNEHEY_CAREERS_MAX_JOBS_PER_RUN",
       "enabled": true,
-      "notes": "Marshall Dennehey Careers - Breezy HR keyless JSON feed (https://marshall-dennehey.breezy.hr/json); list JSON + detail JSON-LD. CC hit ~82."
+      "notes": "Marshall Dennehey Careers - Breezy HR keyless JSON feed (https://marshall-dennehey.breezy.hr/json); list JSON + detail JSON-LD. CC hit ~82. CI run 48145294546: 60 rows exported (HF 429 tolerated where shown). Enabled."
     },
     {
       "code": "lumio_dental_practice_locations_careers",
@@ -46614,7 +46614,7 @@
       "timeout": 45,
       "max_env": "LUMIO_DENTAL_PRACTICE_LOCATIONS_CAREERS_MAX_JOBS_PER_RUN",
       "enabled": true,
-      "notes": "Lumio Dental Practice Locations Careers - Breezy HR keyless JSON feed (https://lumio-dental-practice-locations.breezy.hr/json); list JSON + detail JSON-LD. CC hit ~74."
+      "notes": "Lumio Dental Practice Locations Careers - Breezy HR keyless JSON feed (https://lumio-dental-practice-locations.breezy.hr/json); list JSON + detail JSON-LD. CC hit ~74. CI run 48145158967: 60 rows exported (HF 429 tolerated where shown). Enabled."
     },
     {
       "code": "doorstead_careers",
@@ -46623,7 +46623,7 @@
       "timeout": 45,
       "max_env": "DOORSTEAD_CAREERS_MAX_JOBS_PER_RUN",
       "enabled": true,
-      "notes": "Doorstead Careers - Breezy HR keyless JSON feed (https://doorstead.breezy.hr/json); list JSON + detail JSON-LD. CC hit ~73."
+      "notes": "Doorstead Careers - Breezy HR keyless JSON feed (https://doorstead.breezy.hr/json); list JSON + detail JSON-LD. CC hit ~73. CI run 48143623384: 60 rows exported (HF 429 tolerated where shown). Enabled."
     },
     {
       "code": "kredivo_group_careers",
@@ -46632,7 +46632,7 @@
       "timeout": 45,
       "max_env": "KREDIVO_GROUP_CAREERS_MAX_JOBS_PER_RUN",
       "enabled": true,
-      "notes": "Kredivo Group Careers - Breezy HR keyless JSON feed (https://kredivo-group.breezy.hr/json); list JSON + detail JSON-LD. CC hit ~70."
+      "notes": "Kredivo Group Careers - Breezy HR keyless JSON feed (https://kredivo-group.breezy.hr/json); list JSON + detail JSON-LD. CC hit ~70. CI run 48144882282: 42 rows exported (HF 429 tolerated where shown). Enabled."
     },
     {
       "code": "learn_corporation_careers",
@@ -46641,7 +46641,7 @@
       "timeout": 45,
       "max_env": "LEARN_CORPORATION_CAREERS_MAX_JOBS_PER_RUN",
       "enabled": true,
-      "notes": "Learn Corporation Careers - Breezy HR keyless JSON feed (https://learn-corporation.breezy.hr/json); list JSON + detail JSON-LD. CC hit ~70."
+      "notes": "Learn Corporation Careers - Breezy HR keyless JSON feed (https://learn-corporation.breezy.hr/json); list JSON + detail JSON-LD. CC hit ~70. CI run 48144977458: 57 rows exported (HF 429 tolerated where shown). Enabled."
     },
     {
       "code": "betclic_group_careers",
@@ -46650,7 +46650,7 @@
       "timeout": 45,
       "max_env": "BETCLIC_GROUP_CAREERS_MAX_JOBS_PER_RUN",
       "enabled": true,
-      "notes": "Betclic Group Careers - Breezy HR keyless JSON feed (https://betclic-group.breezy.hr/json); list JSON + detail JSON-LD. CC hit ~63."
+      "notes": "Betclic Group Careers - Breezy HR keyless JSON feed (https://betclic-group.breezy.hr/json); list JSON + detail JSON-LD. CC hit ~63. CI run 48142568135: 59 rows exported (HF 429 tolerated where shown). Enabled."
     },
     {
       "code": "children_s_dental_funzone_careers",
@@ -46659,7 +46659,7 @@
       "timeout": 45,
       "max_env": "CHILDREN_S_DENTAL_FUNZONE_CAREERS_MAX_JOBS_PER_RUN",
       "enabled": true,
-      "notes": "Children S Dental Funzone Careers - Breezy HR keyless JSON feed (https://children-s-dental-funzone.breezy.hr/json); list JSON + detail JSON-LD. CC hit ~63."
+      "notes": "Children S Dental Funzone Careers - Breezy HR keyless JSON feed (https://children-s-dental-funzone.breezy.hr/json); list JSON + detail JSON-LD. CC hit ~63. CI run 48143201327: 60 rows exported (HF 429 tolerated where shown). Enabled."
     },
     {
       "code": "casm_limitlessli_careers",
@@ -46668,7 +46668,7 @@
       "timeout": 45,
       "max_env": "CASM_LIMITLESSLI_CAREERS_MAX_JOBS_PER_RUN",
       "enabled": true,
-      "notes": "Casm Limitlessli Careers - Breezy HR keyless JSON feed (https://casm-limitlessli.breezy.hr/json); list JSON + detail JSON-LD. CC hit ~53."
+      "notes": "Casm Limitlessli Careers - Breezy HR keyless JSON feed (https://casm-limitlessli.breezy.hr/json); list JSON + detail JSON-LD. CC hit ~53. CI run 48143007902: 58 rows exported (HF 429 tolerated where shown). Enabled."
     },
     {
       "code": "divadance_careers",
@@ -46677,7 +46677,7 @@
       "timeout": 45,
       "max_env": "DIVADANCE_CAREERS_MAX_JOBS_PER_RUN",
       "enabled": true,
-      "notes": "Divadance Careers - Breezy HR keyless JSON feed (https://divadance.breezy.hr/json); list JSON + detail JSON-LD. CC hit ~50."
+      "notes": "Divadance Careers - Breezy HR keyless JSON feed (https://divadance.breezy.hr/json); list JSON + detail JSON-LD. CC hit ~50. CI run 48143484580: 50 rows exported (HF 429 tolerated where shown). Enabled."
     },
     {
       "code": "embraer_careers",
@@ -46686,7 +46686,7 @@
       "timeout": 45,
       "max_env": "EMBRAER_CAREERS_MAX_JOBS_PER_RUN",
       "enabled": true,
-      "notes": "Embraer Careers - Breezy HR keyless JSON feed (https://embraer.breezy.hr/json); list JSON + detail JSON-LD. CC hit ~50."
+      "notes": "Embraer Careers - Breezy HR keyless JSON feed (https://embraer.breezy.hr/json); list JSON + detail JSON-LD. CC hit ~50. CI run 48144042389: 48 rows exported (HF 429 tolerated where shown). Enabled."
     },
     {
       "code": "elevation_church_careers",
@@ -46695,7 +46695,7 @@
       "timeout": 45,
       "max_env": "ELEVATION_CHURCH_CAREERS_MAX_JOBS_PER_RUN",
       "enabled": true,
-      "notes": "Elevation Church Careers - Breezy HR keyless JSON feed (https://elevation-church.breezy.hr/json); list JSON + detail JSON-LD. CC hit ~48."
+      "notes": "Elevation Church Careers - Breezy HR keyless JSON feed (https://elevation-church.breezy.hr/json); list JSON + detail JSON-LD. CC hit ~48. CI run 48143992352: 38 rows exported (HF 429 tolerated where shown). Enabled."
     },
     {
       "code": "excellent_recruitment_careers",
@@ -46704,7 +46704,7 @@
       "timeout": 45,
       "max_env": "EXCELLENT_RECRUITMENT_CAREERS_MAX_JOBS_PER_RUN",
       "enabled": true,
-      "notes": "Excellent Recruitment Careers - Breezy HR keyless JSON feed (https://excellent-recruitment.breezy.hr/json); list JSON + detail JSON-LD. CC hit ~48."
+      "notes": "Excellent Recruitment Careers - Breezy HR keyless JSON feed (https://excellent-recruitment.breezy.hr/json); list JSON + detail JSON-LD. CC hit ~48. CI run 48144420441: 28 rows exported (HF 429 tolerated where shown). Enabled."
     },
     {
       "code": "logan_a_c_heat_services_b29ac6f9712d_careers",
@@ -46713,7 +46713,7 @@
       "timeout": 45,
       "max_env": "LOGAN_A_C_HEAT_SERVICES_B29AC6F9712D_CAREERS_MAX_JOBS_PER_RUN",
       "enabled": true,
-      "notes": "Logan A C Heat Services B29ac6f9712d Careers - Breezy HR keyless JSON feed (https://logan-a-c-heat-services-b29ac6f9712d.breezy.hr/json); list JSON + detail JSON-LD. CC hit ~47."
+      "notes": "Logan A C Heat Services B29ac6f9712d Careers - Breezy HR keyless JSON feed (https://logan-a-c-heat-services-b29ac6f9712d.breezy.hr/json); list JSON + detail JSON-LD. CC hit ~47. CI run 48145069881: 47 rows exported (HF 429 tolerated where shown). Enabled."
     },
     {
       "code": "faac_group_careers",
@@ -46722,7 +46722,7 @@
       "timeout": 45,
       "max_env": "FAAC_GROUP_CAREERS_MAX_JOBS_PER_RUN",
       "enabled": true,
-      "notes": "Faac Group Careers - Breezy HR keyless JSON feed (https://faac-group.breezy.hr/json); list JSON + detail JSON-LD. CC hit ~42."
+      "notes": "Faac Group Careers - Breezy HR keyless JSON feed (https://faac-group.breezy.hr/json); list JSON + detail JSON-LD. CC hit ~42. CI run 48144559274: 37 rows exported (HF 429 tolerated where shown). Enabled."
     },
     {
       "code": "fluxit_careers",
@@ -46731,7 +46731,7 @@
       "timeout": 45,
       "max_env": "FLUXIT_CAREERS_MAX_JOBS_PER_RUN",
       "enabled": true,
-      "notes": "Fluxit Careers - Breezy HR keyless JSON feed (https://fluxit.breezy.hr/json); list JSON + detail JSON-LD. CC hit ~42."
+      "notes": "Fluxit Careers - Breezy HR keyless JSON feed (https://fluxit.breezy.hr/json); list JSON + detail JSON-LD. CC hit ~42. CI run 48144693554: 41 rows exported (HF 429 tolerated where shown). Enabled."
     },
     {
       "code": "matrix_technologies_inc_careers",
@@ -46740,7 +46740,7 @@
       "timeout": 45,
       "max_env": "MATRIX_TECHNOLOGIES_INC_CAREERS_MAX_JOBS_PER_RUN",
       "enabled": true,
-      "notes": "Matrix Technologies Inc Careers - Breezy HR keyless JSON feed (https://matrix-technologies-inc.breezy.hr/json); list JSON + detail JSON-LD. CC hit ~40."
+      "notes": "Matrix Technologies Inc Careers - Breezy HR keyless JSON feed (https://matrix-technologies-inc.breezy.hr/json); list JSON + detail JSON-LD. CC hit ~40. CI run 48145343120: 39 rows exported (HF 429 tolerated where shown). Enabled."
     },
     {
       "code": "bullfinch_careers",
@@ -46749,7 +46749,7 @@
       "timeout": 45,
       "max_env": "BULLFINCH_CAREERS_MAX_JOBS_PER_RUN",
       "enabled": true,
-      "notes": "Bullfinch Careers - Breezy HR keyless JSON feed (https://bullfinch.breezy.hr/json); list JSON + detail JSON-LD. CC hit ~39."
+      "notes": "Bullfinch Careers - Breezy HR keyless JSON feed (https://bullfinch.breezy.hr/json); list JSON + detail JSON-LD. CC hit ~39. CI run 48142662964: 38 rows exported (HF 429 tolerated where shown). Enabled."
     },
     {
       "code": "everlight_solar_careers",
@@ -46758,7 +46758,7 @@
       "timeout": 45,
       "max_env": "EVERLIGHT_SOLAR_CAREERS_MAX_JOBS_PER_RUN",
       "enabled": true,
-      "notes": "Everlight Solar Careers - Breezy HR keyless JSON feed (https://everlight-solar.breezy.hr/json); list JSON + detail JSON-LD. CC hit ~36."
+      "notes": "Everlight Solar Careers - Breezy HR keyless JSON feed (https://everlight-solar.breezy.hr/json); list JSON + detail JSON-LD. CC hit ~36. CI run 48144324232: 36 rows exported (HF 429 tolerated where shown). Enabled."
     },
     {
       "code": "ehvert_engineering_inc_careers",
@@ -46767,7 +46767,7 @@
       "timeout": 45,
       "max_env": "EHVERT_ENGINEERING_INC_CAREERS_MAX_JOBS_PER_RUN",
       "enabled": true,
-      "notes": "Ehvert Engineering Inc Careers - Breezy HR keyless JSON feed (https://ehvert-engineering-inc.breezy.hr/json); list JSON + detail JSON-LD. CC hit ~34."
+      "notes": "Ehvert Engineering Inc Careers - Breezy HR keyless JSON feed (https://ehvert-engineering-inc.breezy.hr/json); list JSON + detail JSON-LD. CC hit ~34. CI run 48143880752: 32 rows exported (HF 429 tolerated where shown). Enabled."
     },
     {
       "code": "cove_careers",
@@ -46776,7 +46776,7 @@
       "timeout": 45,
       "max_env": "COVE_CAREERS_MAX_JOBS_PER_RUN",
       "enabled": true,
-      "notes": "Cove Careers - Breezy HR keyless JSON feed (https://cove.breezy.hr/json); list JSON + detail JSON-LD. CC hit ~32."
+      "notes": "Cove Careers - Breezy HR keyless JSON feed (https://cove.breezy.hr/json); list JSON + detail JSON-LD. CC hit ~32. CI run 48143249192: 29 rows exported (HF 429 tolerated where shown). Enabled."
     },
     {
       "code": "lufco_careers",
@@ -46785,7 +46785,7 @@
       "timeout": 45,
       "max_env": "LUFCO_CAREERS_MAX_JOBS_PER_RUN",
       "enabled": true,
-      "notes": "Lufco Careers - Breezy HR keyless JSON feed (https://lufco.breezy.hr/json); list JSON + detail JSON-LD. CC hit ~32."
+      "notes": "Lufco Careers - Breezy HR keyless JSON feed (https://lufco.breezy.hr/json); list JSON + detail JSON-LD. CC hit ~32. CI run 48145114458: 27 rows exported (HF 429 tolerated where shown). Enabled."
     },
     {
       "code": "eq3_ltd_careers",
@@ -46794,7 +46794,7 @@
       "timeout": 45,
       "max_env": "EQ3_LTD_CAREERS_MAX_JOBS_PER_RUN",
       "enabled": true,
-      "notes": "Eq3 Ltd Careers - Breezy HR keyless JSON feed (https://eq3-ltd.breezy.hr/json); list JSON + detail JSON-LD. CC hit ~31."
+      "notes": "Eq3 Ltd Careers - Breezy HR keyless JSON feed (https://eq3-ltd.breezy.hr/json); list JSON + detail JSON-LD. CC hit ~31. CI run 48144182363: 31 rows exported (HF 429 tolerated where shown). Enabled."
     },
     {
       "code": "erdman_anthony_careers",
@@ -46803,7 +46803,7 @@
       "timeout": 45,
       "max_env": "ERDMAN_ANTHONY_CAREERS_MAX_JOBS_PER_RUN",
       "enabled": true,
-      "notes": "Erdman Anthony Careers - Breezy HR keyless JSON feed (https://erdman-anthony.breezy.hr/json); list JSON + detail JSON-LD. CC hit ~31."
+      "notes": "Erdman Anthony Careers - Breezy HR keyless JSON feed (https://erdman-anthony.breezy.hr/json); list JSON + detail JSON-LD. CC hit ~31. CI run 48144230162: 31 rows exported (HF 429 tolerated where shown). Enabled."
     },
     {
       "code": "cardahealth_careers",
@@ -46812,7 +46812,7 @@
       "timeout": 45,
       "max_env": "CARDAHEALTH_CAREERS_MAX_JOBS_PER_RUN",
       "enabled": true,
-      "notes": "Cardahealth Careers - Breezy HR keyless JSON feed (https://cardahealth.breezy.hr/json); list JSON + detail JSON-LD. CC hit ~27."
+      "notes": "Cardahealth Careers - Breezy HR keyless JSON feed (https://cardahealth.breezy.hr/json); list JSON + detail JSON-LD. CC hit ~27. CI run 48142779525: 26 rows exported (HF 429 tolerated where shown). Enabled."
     },
     {
       "code": "cdpdoctor_careers",
@@ -46821,7 +46821,7 @@
       "timeout": 45,
       "max_env": "CDPDOCTOR_CAREERS_MAX_JOBS_PER_RUN",
       "enabled": true,
-      "notes": "Cdpdoctor Careers - Breezy HR keyless JSON feed (https://cdpdoctor.breezy.hr/json); list JSON + detail JSON-LD. CC hit ~26."
+      "notes": "Cdpdoctor Careers - Breezy HR keyless JSON feed (https://cdpdoctor.breezy.hr/json); list JSON + detail JSON-LD. CC hit ~26. CI run 48143056366: 26 rows exported (HF 429 tolerated where shown). Enabled."
     },
     {
       "code": "exf_careers",
@@ -46830,7 +46830,7 @@
       "timeout": 45,
       "max_env": "EXF_CAREERS_MAX_JOBS_PER_RUN",
       "enabled": true,
-      "notes": "Exf Careers - Breezy HR keyless JSON feed (https://exf.breezy.hr/json); list JSON + detail JSON-LD. CC hit ~26."
+      "notes": "Exf Careers - Breezy HR keyless JSON feed (https://exf.breezy.hr/json); list JSON + detail JSON-LD. CC hit ~26. CI run 48144465727: 26 rows exported (HF 429 tolerated where shown). Enabled."
     },
     {
       "code": "kreative_technologies_llc_careers",
@@ -46839,7 +46839,7 @@
       "timeout": 45,
       "max_env": "KREATIVE_TECHNOLOGIES_LLC_CAREERS_MAX_JOBS_PER_RUN",
       "enabled": true,
-      "notes": "Kreative Technologies Llc Careers - Breezy HR keyless JSON feed (https://kreative-technologies-llc.breezy.hr/json); list JSON + detail JSON-LD. CC hit ~26."
+      "notes": "Kreative Technologies Llc Careers - Breezy HR keyless JSON feed (https://kreative-technologies-llc.breezy.hr/json); list JSON + detail JSON-LD. CC hit ~26. CI run 48144833042: 26 rows exported (HF 429 tolerated where shown). Enabled."
     },
     {
       "code": "doodle_labs_llc_careers",
@@ -46848,7 +46848,7 @@
       "timeout": 45,
       "max_env": "DOODLE_LABS_LLC_CAREERS_MAX_JOBS_PER_RUN",
       "enabled": true,
-      "notes": "Doodle Labs Llc Careers - Breezy HR keyless JSON feed (https://doodle-labs-llc.breezy.hr/json); list JSON + detail JSON-LD. CC hit ~25."
+      "notes": "Doodle Labs Llc Careers - Breezy HR keyless JSON feed (https://doodle-labs-llc.breezy.hr/json); list JSON + detail JSON-LD. CC hit ~25. CI run 48143576809: 25 rows exported (HF 429 tolerated where shown). Enabled."
     },
     {
       "code": "capricorn_careers",
@@ -46857,7 +46857,7 @@
       "timeout": 45,
       "max_env": "CAPRICORN_CAREERS_MAX_JOBS_PER_RUN",
       "enabled": true,
-      "notes": "Capricorn Careers - Breezy HR keyless JSON feed (https://capricorn.breezy.hr/json); list JSON + detail JSON-LD. CC hit ~24."
+      "notes": "Capricorn Careers - Breezy HR keyless JSON feed (https://capricorn.breezy.hr/json); list JSON + detail JSON-LD. CC hit ~24. CI run 48142710836: 24 rows exported (HF 429 tolerated where shown). Enabled."
     },
     {
       "code": "beta_bionics_inc_careers",
@@ -46866,7 +46866,7 @@
       "timeout": 45,
       "max_env": "BETA_BIONICS_INC_CAREERS_MAX_JOBS_PER_RUN",
       "enabled": true,
-      "notes": "Beta Bionics Inc Careers - Breezy HR keyless JSON feed (https://beta-bionics-inc.breezy.hr/json); list JSON + detail JSON-LD. CC hit ~22."
+      "notes": "Beta Bionics Inc Careers - Breezy HR keyless JSON feed (https://beta-bionics-inc.breezy.hr/json); list JSON + detail JSON-LD. CC hit ~22. CI run 48142528077: 21 rows exported (HF 429 tolerated where shown). Enabled."
     },
     {
       "code": "earth_angels_home_care_careers",
@@ -46875,7 +46875,7 @@
       "timeout": 45,
       "max_env": "EARTH_ANGELS_HOME_CARE_CAREERS_MAX_JOBS_PER_RUN",
       "enabled": true,
-      "notes": "Earth Angels Home Care Careers - Breezy HR keyless JSON feed (https://earth-angels-home-care.breezy.hr/json); list JSON + detail JSON-LD. CC hit ~22."
+      "notes": "Earth Angels Home Care Careers - Breezy HR keyless JSON feed (https://earth-angels-home-care.breezy.hr/json); list JSON + detail JSON-LD. CC hit ~22. CI run 48143827960: 22 rows exported (HF 429 tolerated where shown). Enabled."
     },
     {
       "code": "madison_core_laboratories_careers",
@@ -46884,7 +46884,7 @@
       "timeout": 45,
       "max_env": "MADISON_CORE_LABORATORIES_CAREERS_MAX_JOBS_PER_RUN",
       "enabled": true,
-      "notes": "Madison Core Laboratories Careers - Breezy HR keyless JSON feed (https://madison-core-laboratories.breezy.hr/json); list JSON + detail JSON-LD. CC hit ~22."
+      "notes": "Madison Core Laboratories Careers - Breezy HR keyless JSON feed (https://madison-core-laboratories.breezy.hr/json); list JSON + detail JSON-LD. CC hit ~22. CI run 48145203229: 22 rows exported (HF 429 tolerated where shown). Enabled."
     },
     {
       "code": "behavior_treatment_analysis_careers",
@@ -46893,7 +46893,7 @@
       "timeout": 45,
       "max_env": "BEHAVIOR_TREATMENT_ANALYSIS_CAREERS_MAX_JOBS_PER_RUN",
       "enabled": true,
-      "notes": "Behavior Treatment Analysis Careers - Breezy HR keyless JSON feed (https://behavior-treatment-analysis.breezy.hr/json); list JSON + detail JSON-LD. CC hit ~20."
+      "notes": "Behavior Treatment Analysis Careers - Breezy HR keyless JSON feed (https://behavior-treatment-analysis.breezy.hr/json); list JSON + detail JSON-LD. CC hit ~20. CI run 48142482886: 18 rows exported (HF 429 tolerated where shown). Enabled."
     },
     {
       "code": "casa_speech_and_development_careers",
@@ -46902,7 +46902,7 @@
       "timeout": 45,
       "max_env": "CASA_SPEECH_AND_DEVELOPMENT_CAREERS_MAX_JOBS_PER_RUN",
       "enabled": true,
-      "notes": "Casa Speech And Development Careers - Breezy HR keyless JSON feed (https://casa-speech-and-development.breezy.hr/json); list JSON + detail JSON-LD. CC hit ~20."
+      "notes": "Casa Speech And Development Careers - Breezy HR keyless JSON feed (https://casa-speech-and-development.breezy.hr/json); list JSON + detail JSON-LD. CC hit ~20. CI run 48142959395: 19 rows exported (HF 429 tolerated where shown). Enabled."
     },
     {
       "code": "datamap_careers",
@@ -46911,7 +46911,7 @@
       "timeout": 45,
       "max_env": "DATAMAP_CAREERS_MAX_JOBS_PER_RUN",
       "enabled": true,
-      "notes": "Datamap Careers - Breezy HR keyless JSON feed (https://datamap.breezy.hr/json); list JSON + detail JSON-LD. CC hit ~20."
+      "notes": "Datamap Careers - Breezy HR keyless JSON feed (https://datamap.breezy.hr/json); list JSON + detail JSON-LD. CC hit ~20. CI run 48143388556: 20 rows exported (HF 429 tolerated where shown). Enabled."
     },
     {
       "code": "careers_hankooktire_careers",
@@ -46920,7 +46920,7 @@
       "timeout": 45,
       "max_env": "CAREERS_HANKOOKTIRE_CAREERS_MAX_JOBS_PER_RUN",
       "enabled": true,
-      "notes": "Careers Hankooktire Careers - Breezy HR keyless JSON feed (https://careers-hankooktire.breezy.hr/json); list JSON + detail JSON-LD. CC hit ~19."
+      "notes": "Careers Hankooktire Careers - Breezy HR keyless JSON feed (https://careers-hankooktire.breezy.hr/json); list JSON + detail JSON-LD. CC hit ~19. CI run 48142838508: 19 rows exported (HF 429 tolerated where shown). Enabled."
     },
     {
       "code": "dyflex_careers",
@@ -46929,7 +46929,7 @@
       "timeout": 45,
       "max_env": "DYFLEX_CAREERS_MAX_JOBS_PER_RUN",
       "enabled": true,
-      "notes": "Dyflex Careers - Breezy HR keyless JSON feed (https://dyflex.breezy.hr/json); list JSON + detail JSON-LD. CC hit ~19."
+      "notes": "Dyflex Careers - Breezy HR keyless JSON feed (https://dyflex.breezy.hr/json); list JSON + detail JSON-LD. CC hit ~19. CI run 48143724144: 18 rows exported (HF 429 tolerated where shown). Enabled."
     },
     {
       "code": "end_careers",
@@ -46938,7 +46938,7 @@
       "timeout": 45,
       "max_env": "END_CAREERS_MAX_JOBS_PER_RUN",
       "enabled": true,
-      "notes": "End Careers - Breezy HR keyless JSON feed (https://end.breezy.hr/json); list JSON + detail JSON-LD. CC hit ~19."
+      "notes": "End Careers - Breezy HR keyless JSON feed (https://end.breezy.hr/json); list JSON + detail JSON-LD. CC hit ~19. CI run 48144087134: 19 rows exported (HF 429 tolerated where shown). Enabled."
     },
     {
       "code": "creative_spirit_careers",
@@ -46947,7 +46947,7 @@
       "timeout": 45,
       "max_env": "CREATIVE_SPIRIT_CAREERS_MAX_JOBS_PER_RUN",
       "enabled": true,
-      "notes": "Creative Spirit Careers - Breezy HR keyless JSON feed (https://creative-spirit.breezy.hr/json); list JSON + detail JSON-LD. CC hit ~18."
+      "notes": "Creative Spirit Careers - Breezy HR keyless JSON feed (https://creative-spirit.breezy.hr/json); list JSON + detail JSON-LD. CC hit ~18. CI run 48143295450: 18 rows exported (HF 429 tolerated where shown). Enabled."
     },
     {
       "code": "expression_networks_careers",
@@ -46956,7 +46956,7 @@
       "timeout": 45,
       "max_env": "EXPRESSION_NETWORKS_CAREERS_MAX_JOBS_PER_RUN",
       "enabled": true,
-      "notes": "Expression Networks Careers - Breezy HR keyless JSON feed (https://expression-networks.breezy.hr/json); list JSON + detail JSON-LD. CC hit ~16."
+      "notes": "Expression Networks Careers - Breezy HR keyless JSON feed (https://expression-networks.breezy.hr/json); list JSON + detail JSON-LD. CC hit ~16. CI run 48144513514: 16 rows exported (HF 429 tolerated where shown). Enabled."
     },
     {
       "code": "felician_sisters_of_north_america_careers",
@@ -46965,7 +46965,7 @@
       "timeout": 45,
       "max_env": "FELICIAN_SISTERS_OF_NORTH_AMERICA_CAREERS_MAX_JOBS_PER_RUN",
       "enabled": true,
-      "notes": "Felician Sisters Of North America Careers - Breezy HR keyless JSON feed (https://felician-sisters-of-north-america.breezy.hr/json); list JSON + detail JSON-LD. CC hit ~16."
+      "notes": "Felician Sisters Of North America Careers - Breezy HR keyless JSON feed (https://felician-sisters-of-north-america.breezy.hr/json); list JSON + detail JSON-LD. CC hit ~16. CI run 48144649463: 16 rows exported (HF 429 tolerated where shown). Enabled."
     },
     {
       "code": "dms_international_careers",
@@ -46974,7 +46974,7 @@
       "timeout": 45,
       "max_env": "DMS_INTERNATIONAL_CAREERS_MAX_JOBS_PER_RUN",
       "enabled": true,
-      "notes": "Dms International Careers - Breezy HR keyless JSON feed (https://dms-international.breezy.hr/json); list JSON + detail JSON-LD. CC hit ~15."
+      "notes": "Dms International Careers - Breezy HR keyless JSON feed (https://dms-international.breezy.hr/json); list JSON + detail JSON-LD. CC hit ~15. CI run 48143529864: 14 rows exported (HF 429 tolerated where shown). Enabled."
     },
     {
       "code": "eagle_technologies_llc_careers",
@@ -46983,7 +46983,7 @@
       "timeout": 45,
       "max_env": "EAGLE_TECHNOLOGIES_LLC_CAREERS_MAX_JOBS_PER_RUN",
       "enabled": true,
-      "notes": "Eagle Technologies Llc Careers - Breezy HR keyless JSON feed (https://eagle-technologies-llc.breezy.hr/json); list JSON + detail JSON-LD. CC hit ~15."
+      "notes": "Eagle Technologies Llc Careers - Breezy HR keyless JSON feed (https://eagle-technologies-llc.breezy.hr/json); list JSON + detail JSON-LD. CC hit ~15. CI run 48143770621: 15 rows exported (HF 429 tolerated where shown). Enabled."
     },
     {
       "code": "eigenblue_careers",
@@ -46992,7 +46992,7 @@
       "timeout": 45,
       "max_env": "EIGENBLUE_CAREERS_MAX_JOBS_PER_RUN",
       "enabled": true,
-      "notes": "Eigenblue Careers - Breezy HR keyless JSON feed (https://eigenblue.breezy.hr/json); list JSON + detail JSON-LD. CC hit ~15."
+      "notes": "Eigenblue Careers - Breezy HR keyless JSON feed (https://eigenblue.breezy.hr/json); list JSON + detail JSON-LD. CC hit ~15. CI run 48143935162: 12 rows exported (HF 429 tolerated where shown). Enabled."
     },
     {
       "code": "eurekarobotics_careers",
@@ -47001,7 +47001,7 @@
       "timeout": 45,
       "max_env": "EUREKAROBOTICS_CAREERS_MAX_JOBS_PER_RUN",
       "enabled": true,
-      "notes": "Eurekarobotics Careers - Breezy HR keyless JSON feed (https://eurekarobotics.breezy.hr/json); list JSON + detail JSON-LD. CC hit ~15."
+      "notes": "Eurekarobotics Careers - Breezy HR keyless JSON feed (https://eurekarobotics.breezy.hr/json); list JSON + detail JSON-LD. CC hit ~15. CI run 48144275086: 14 rows exported (HF 429 tolerated where shown). Enabled."
     },
     {
       "code": "carnegie_robotics_careers",
@@ -47010,7 +47010,7 @@
       "timeout": 45,
       "max_env": "CARNEGIE_ROBOTICS_CAREERS_MAX_JOBS_PER_RUN",
       "enabled": true,
-      "notes": "Carnegie Robotics Careers - Breezy HR keyless JSON feed (https://carnegie-robotics.breezy.hr/json); list JSON + detail JSON-LD. CC hit ~14."
+      "notes": "Carnegie Robotics Careers - Breezy HR keyless JSON feed (https://carnegie-robotics.breezy.hr/json); list JSON + detail JSON-LD. CC hit ~14. CI run 48142897564: 14 rows exported (HF 429 tolerated where shown). Enabled."
     },
     {
       "code": "census_careers",
@@ -47019,7 +47019,7 @@
       "timeout": 45,
       "max_env": "CENSUS_CAREERS_MAX_JOBS_PER_RUN",
       "enabled": true,
-      "notes": "Census Careers - Breezy HR keyless JSON feed (https://census.breezy.hr/json); list JSON + detail JSON-LD. CC hit ~14."
+      "notes": "Census Careers - Breezy HR keyless JSON feed (https://census.breezy.hr/json); list JSON + detail JSON-LD. CC hit ~14. CI run 48143103932: 14 rows exported (HF 429 tolerated where shown). Enabled."
     },
     {
       "code": "lite_e_commerce_careers",
@@ -47028,7 +47028,7 @@
       "timeout": 45,
       "max_env": "LITE_E_COMMERCE_CAREERS_MAX_JOBS_PER_RUN",
       "enabled": true,
-      "notes": "Lite E Commerce Careers - Breezy HR keyless JSON feed (https://lite-e-commerce.breezy.hr/json); list JSON + detail JSON-LD. CC hit ~14."
+      "notes": "Lite E Commerce Careers - Breezy HR keyless JSON feed (https://lite-e-commerce.breezy.hr/json); list JSON + detail JSON-LD. CC hit ~14. CI run 48145024623: 11 rows exported (HF 429 tolerated where shown). Enabled."
     },
     {
       "code": "bristow_and_sutor_group_careers",
@@ -47037,7 +47037,7 @@
       "timeout": 45,
       "max_env": "BRISTOW_AND_SUTOR_GROUP_CAREERS_MAX_JOBS_PER_RUN",
       "enabled": true,
-      "notes": "Bristow And Sutor Group Careers - Breezy HR keyless JSON feed (https://bristow-and-sutor-group.breezy.hr/json); list JSON + detail JSON-LD. CC hit ~13."
+      "notes": "Bristow And Sutor Group Careers - Breezy HR keyless JSON feed (https://bristow-and-sutor-group.breezy.hr/json); list JSON + detail JSON-LD. CC hit ~13. CI run 48142619358: 13 rows exported (HF 429 tolerated where shown). Enabled."
     },
     {
       "code": "critical_software_careers",
@@ -47046,7 +47046,7 @@
       "timeout": 45,
       "max_env": "CRITICAL_SOFTWARE_CAREERS_MAX_JOBS_PER_RUN",
       "enabled": true,
-      "notes": "Critical Software Careers - Breezy HR keyless JSON feed (https://critical-software.breezy.hr/json); list JSON + detail JSON-LD. CC hit ~13."
+      "notes": "Critical Software Careers - Breezy HR keyless JSON feed (https://critical-software.breezy.hr/json); list JSON + detail JSON-LD. CC hit ~13. CI run 48143341249: 12 rows exported (HF 429 tolerated where shown). Enabled."
     },
     {
       "code": "dayton_granger_inc_careers",
@@ -47055,7 +47055,7 @@
       "timeout": 45,
       "max_env": "DAYTON_GRANGER_INC_CAREERS_MAX_JOBS_PER_RUN",
       "enabled": true,
-      "notes": "Dayton Granger Inc Careers - Breezy HR keyless JSON feed (https://dayton-granger-inc.breezy.hr/json); list JSON + detail JSON-LD. CC hit ~13."
+      "notes": "Dayton Granger Inc Careers - Breezy HR keyless JSON feed (https://dayton-granger-inc.breezy.hr/json); list JSON + detail JSON-LD. CC hit ~13. CI run 48143437045: 13 rows exported (HF 429 tolerated where shown). Enabled."
     }
   ]
 }
