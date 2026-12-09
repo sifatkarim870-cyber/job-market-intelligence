@@ -51880,6 +51880,267 @@
       "max_env": "CONTACT_CAREERS_MAX_JOBS_PER_RUN",
       "enabled": true,
       "notes": "Contact Careers - Workable keyless widget API (apply.workable.com/api/v1/widget/accounts/contact). CC hit ~10. CI run 48232901425: 8 rows exported (HF 429 tolerated where shown). Enabled."
+    },
+    {
+      "code": "parrainc_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 45,
+      "max_env": "PARRAINC_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "Parrainc Careers - BambooHR keyless careers JSON (https://parrainc.bamboohr.com/careers/list). CC hit ~35."
+    },
+    {
+      "code": "peoplescience_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 45,
+      "max_env": "PEOPLESCIENCE_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "Peoplescience Careers - BambooHR keyless careers JSON (https://peoplescience.bamboohr.com/careers/list). CC hit ~33."
+    },
+    {
+      "code": "no1collision_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 45,
+      "max_env": "NO1COLLISION_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "No1collision Careers - BambooHR keyless careers JSON (https://no1collision.bamboohr.com/careers/list). CC hit ~25."
+    },
+    {
+      "code": "pictonmahoney_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 45,
+      "max_env": "PICTONMAHONEY_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "Pictonmahoney Careers - BambooHR keyless careers JSON (https://pictonmahoney.bamboohr.com/careers/list). CC hit ~22."
+    },
+    {
+      "code": "otcflow_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 45,
+      "max_env": "OTCFLOW_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "Otcflow Careers - BambooHR keyless careers JSON (https://otcflow.bamboohr.com/careers/list). CC hit ~21."
+    },
+    {
+      "code": "pinnaclemtgcorp_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 45,
+      "max_env": "PINNACLEMTGCORP_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "Pinnaclemtgcorp Careers - BambooHR keyless careers JSON (https://pinnaclemtgcorp.bamboohr.com/careers/list). CC hit ~21."
+    },
+    {
+      "code": "nti_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 45,
+      "max_env": "NTI_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "Nti Careers - BambooHR keyless careers JSON (https://nti.bamboohr.com/careers/list). CC hit ~20."
+    },
+    {
+      "code": "oakmi_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 45,
+      "max_env": "OAKMI_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "Oakmi Careers - BambooHR keyless careers JSON (https://oakmi.bamboohr.com/careers/list). CC hit ~20."
+    },
+    {
+      "code": "peoplevisor_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 45,
+      "max_env": "PEOPLEVISOR_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "Peoplevisor Careers - BambooHR keyless careers JSON (https://peoplevisor.bamboohr.com/careers/list). CC hit ~17."
+    },
+    {
+      "code": "pfspam_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 45,
+      "max_env": "PFSPAM_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "Pfspam Careers - BambooHR keyless careers JSON (https://pfspam.bamboohr.com/careers/list). CC hit ~17."
+    },
+    {
+      "code": "oasishealthpartners_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 45,
+      "max_env": "OASISHEALTHPARTNERS_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "Oasishealthpartners Careers - BambooHR keyless careers JSON (https://oasishealthpartners.bamboohr.com/careers/list). CC hit ~15."
+    },
+    {
+      "code": "niyamit_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 45,
+      "max_env": "NIYAMIT_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "Niyamit Careers - BambooHR keyless careers JSON (https://niyamit.bamboohr.com/careers/list). CC hit ~14."
+    },
+    {
+      "code": "optimum7_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 45,
+      "max_env": "OPTIMUM7_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "Optimum7 Careers - BambooHR keyless careers JSON (https://optimum7.bamboohr.com/careers/list). CC hit ~14."
+    },
+    {
+      "code": "nourish_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 45,
+      "max_env": "NOURISH_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "Nourish Careers - BambooHR keyless careers JSON (https://nourish.bamboohr.com/careers/list). CC hit ~13."
+    },
+    {
+      "code": "nwcc_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 45,
+      "max_env": "NWCC_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "Nwcc Careers - BambooHR keyless careers JSON (https://nwcc.bamboohr.com/careers/list). CC hit ~13."
+    },
+    {
+      "code": "podhealth_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 45,
+      "max_env": "PODHEALTH_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "Podhealth Careers - BambooHR keyless careers JSON (https://podhealth.bamboohr.com/careers/list). CC hit ~13."
+    },
+    {
+      "code": "northstarpreschools_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 45,
+      "max_env": "NORTHSTARPRESCHOOLS_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "Northstarpreschools Careers - BambooHR keyless careers JSON (https://northstarpreschools.bamboohr.com/careers/list). CC hit ~12."
+    },
+    {
+      "code": "elmhurstpark_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 45,
+      "max_env": "ELMHURSTPARK_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "Elmhurstpark Careers - BambooHR keyless careers JSON (https://elmhurstpark.bamboohr.com/careers/list). CC hit ~11."
+    },
+    {
+      "code": "nzcr_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 45,
+      "max_env": "NZCR_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "Nzcr Careers - BambooHR keyless careers JSON (https://nzcr.bamboohr.com/careers/list). CC hit ~11."
+    },
+    {
+      "code": "ove_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 45,
+      "max_env": "OVE_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "Ove Careers - BambooHR keyless careers JSON (https://ove.bamboohr.com/careers/list). CC hit ~11."
+    },
+    {
+      "code": "palmettopropane_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 45,
+      "max_env": "PALMETTOPROPANE_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "Palmettopropane Careers - BambooHR keyless careers JSON (https://palmettopropane.bamboohr.com/careers/list). CC hit ~11."
+    },
+    {
+      "code": "palsworks_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 45,
+      "max_env": "PALSWORKS_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "Palsworks Careers - BambooHR keyless careers JSON (https://palsworks.bamboohr.com/careers/list). CC hit ~11."
+    },
+    {
+      "code": "agua_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 45,
+      "max_env": "AGUA_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "Agua Careers - BambooHR keyless careers JSON (https://agua.bamboohr.com/careers/list). CC hit ~10."
+    },
+    {
+      "code": "doctorshospital_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 45,
+      "max_env": "DOCTORSHOSPITAL_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "Doctorshospital Careers - BambooHR keyless careers JSON (https://doctorshospital.bamboohr.com/careers/list). CC hit ~10."
+    },
+    {
+      "code": "niricson_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 45,
+      "max_env": "NIRICSON_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "Niricson Careers - BambooHR keyless careers JSON (https://niricson.bamboohr.com/careers/list). CC hit ~10."
+    },
+    {
+      "code": "norson_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 45,
+      "max_env": "NORSON_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "Norson Careers - BambooHR keyless careers JSON (https://norson.bamboohr.com/careers/list). CC hit ~10."
+    },
+    {
+      "code": "nprc_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 45,
+      "max_env": "NPRC_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "Nprc Careers - BambooHR keyless careers JSON (https://nprc.bamboohr.com/careers/list). CC hit ~10."
+    },
+    {
+      "code": "ofntsc_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 45,
+      "max_env": "OFNTSC_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "Ofntsc Careers - BambooHR keyless careers JSON (https://ofntsc.bamboohr.com/careers/list). CC hit ~10."
+    },
+    {
+      "code": "onsiteconstructionllc_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 45,
+      "max_env": "ONSITECONSTRUCTIONLLC_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "Onsiteconstructionllc Careers - BambooHR keyless careers JSON (https://onsiteconstructionllc.bamboohr.com/careers/list). CC hit ~10."
     }
   ]
 }
