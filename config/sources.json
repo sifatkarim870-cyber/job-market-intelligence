@@ -57558,7 +57558,7 @@
       "timeout": 45,
       "max_env": "WIBAU_CAREERS_MAX_JOBS_PER_RUN",
       "enabled": true,
-      "notes": "Wibau Careers - Personio keyless search JSON (https://wibau.jobs.personio.de/search.json). CC hit ~20."
+      "notes": "Wibau Careers - Personio keyless search JSON (https://wibau.jobs.personio.de/search.json). CC hit ~20. CI run 48420479443: 20 rows exported (HF 429 tolerated where shown). Enabled."
     },
     {
       "code": "deutscher_kinderschutzbund_essen_careers",
@@ -57567,7 +57567,7 @@
       "timeout": 45,
       "max_env": "DEUTSCHER_KINDERSCHUTZBUND_ESSEN_CAREERS_MAX_JOBS_PER_RUN",
       "enabled": true,
-      "notes": "Deutscher Kinderschutzbund Essen Careers - Personio keyless search JSON (https://deutscher-kinderschutzbund-essen.jobs.personio.de/search.json). CC hit ~19."
+      "notes": "Deutscher Kinderschutzbund Essen Careers - Personio keyless search JSON (https://deutscher-kinderschutzbund-essen.jobs.personio.de/search.json). CC hit ~19. CI run 48420158548: 19 rows exported (HF 429 tolerated where shown). Enabled."
     },
     {
       "code": "trapp_careers",
@@ -57576,7 +57576,7 @@
       "timeout": 45,
       "max_env": "TRAPP_CAREERS_MAX_JOBS_PER_RUN",
       "enabled": true,
-      "notes": "Trapp Careers - Personio keyless search JSON (https://trapp.jobs.personio.de/search.json). CC hit ~17."
+      "notes": "Trapp Careers - Personio keyless search JSON (https://trapp.jobs.personio.de/search.json). CC hit ~17. CI run 48420282173: 17 rows exported (HF 429 tolerated where shown). Enabled."
     },
     {
       "code": "vollcorner_careers",
@@ -57585,7 +57585,7 @@
       "timeout": 45,
       "max_env": "VOLLCORNER_CAREERS_MAX_JOBS_PER_RUN",
       "enabled": true,
-      "notes": "Vollcorner Careers - Personio keyless search JSON (https://vollcorner.jobs.personio.de/search.json). CC hit ~15."
+      "notes": "Vollcorner Careers - Personio keyless search JSON (https://vollcorner.jobs.personio.de/search.json). CC hit ~15. CI run 48420363170: 15 rows exported (HF 429 tolerated where shown). Enabled."
     },
     {
       "code": "tp_link_gmbh_careers",
@@ -57594,7 +57594,7 @@
       "timeout": 45,
       "max_env": "TP_LINK_GMBH_CAREERS_MAX_JOBS_PER_RUN",
       "enabled": true,
-      "notes": "Tp Link Gmbh Careers - Personio keyless search JSON (https://tp-link-gmbh.jobs.personio.de/search.json). CC hit ~14."
+      "notes": "Tp Link Gmbh Careers - Personio keyless search JSON (https://tp-link-gmbh.jobs.personio.de/search.json). CC hit ~14. CI run 48420200606: 8 rows exported (HF 429 tolerated where shown). Enabled."
     },
     {
       "code": "wardow_careers",
@@ -57603,7 +57603,7 @@
       "timeout": 45,
       "max_env": "WARDOW_CAREERS_MAX_JOBS_PER_RUN",
       "enabled": true,
-      "notes": "Wardow Careers - Personio keyless search JSON (https://wardow.jobs.personio.de/search.json). CC hit ~14."
+      "notes": "Wardow Careers - Personio keyless search JSON (https://wardow.jobs.personio.de/search.json). CC hit ~14. CI run 48420401631: 14 rows exported (HF 429 tolerated where shown). Enabled."
     },
     {
       "code": "vmray_gmbh_careers",
@@ -57612,7 +57612,7 @@
       "timeout": 45,
       "max_env": "VMRAY_GMBH_CAREERS_MAX_JOBS_PER_RUN",
       "enabled": true,
-      "notes": "Vmray Gmbh Careers - Personio keyless search JSON (https://vmray-gmbh.jobs.personio.de/search.json). CC hit ~12."
+      "notes": "Vmray Gmbh Careers - Personio keyless search JSON (https://vmray-gmbh.jobs.personio.de/search.json). CC hit ~12. CI run 48420321231: 2 rows exported (HF 429 tolerated where shown). Enabled."
     },
     {
       "code": "wertgrund_careers",
@@ -57621,7 +57621,7 @@
       "timeout": 45,
       "max_env": "WERTGRUND_CAREERS_MAX_JOBS_PER_RUN",
       "enabled": true,
-      "notes": "Wertgrund Careers - Personio keyless search JSON (https://wertgrund.jobs.personio.de/search.json). CC hit ~12."
+      "notes": "Wertgrund Careers - Personio keyless search JSON (https://wertgrund.jobs.personio.de/search.json). CC hit ~12. CI run 48420439634: 12 rows exported (HF 429 tolerated where shown). Enabled."
     },
     {
       "code": "traide_ai_careers",
@@ -57630,7 +57630,7 @@
       "timeout": 45,
       "max_env": "TRAIDE_AI_CAREERS_MAX_JOBS_PER_RUN",
       "enabled": true,
-      "notes": "Traide Ai Careers - Personio keyless search JSON (https://traide-ai.jobs.personio.de/search.json). CC hit ~10."
+      "notes": "Traide Ai Careers - Personio keyless search JSON (https://traide-ai.jobs.personio.de/search.json). CC hit ~10. CI run 48420239370: 9 rows exported (HF 429 tolerated where shown). Enabled."
     }
   ]
 }
