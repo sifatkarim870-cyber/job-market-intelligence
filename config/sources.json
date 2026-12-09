@@ -56235,7 +56235,7 @@
       "timeout": 45,
       "max_env": "GFO_ONLINE_CAREERS_MAX_JOBS_PER_RUN",
       "enabled": true,
-      "notes": "Gfo Online Careers - softgarden HTML board (https://gfo-online.softgarden.io); list HTML + detail JSON-LD. probe hit ~416."
+      "notes": "Gfo Online Careers - softgarden HTML board (https://gfo-online.softgarden.io); list HTML + detail JSON-LD. probe hit ~416. CI run 48343686115: 60 rows exported (HF 429 tolerated where shown). Enabled."
     },
     {
       "code": "distribution_nord_careers",
@@ -56244,7 +56244,7 @@
       "timeout": 45,
       "max_env": "DISTRIBUTION_NORD_CAREERS_MAX_JOBS_PER_RUN",
       "enabled": true,
-      "notes": "Distribution Nord Careers - softgarden HTML board (https://distribution-nord.softgarden.io); list HTML + detail JSON-LD. probe hit ~218."
+      "notes": "Distribution Nord Careers - softgarden HTML board (https://distribution-nord.softgarden.io); list HTML + detail JSON-LD. probe hit ~218. CI run 48343310952: 60 rows exported (HF 429 tolerated where shown). Enabled."
     },
     {
       "code": "hoeffner_careers",
@@ -56253,7 +56253,7 @@
       "timeout": 45,
       "max_env": "HOEFFNER_CAREERS_MAX_JOBS_PER_RUN",
       "enabled": true,
-      "notes": "Hoeffner Careers - softgarden HTML board (https://hoeffner.softgarden.io); list HTML + detail JSON-LD. probe hit ~188."
+      "notes": "Hoeffner Careers - softgarden HTML board (https://hoeffner.softgarden.io); list HTML + detail JSON-LD. probe hit ~188. CI run 48343788307: 60 rows exported (HF 429 tolerated where shown). Enabled."
     },
     {
       "code": "builtech_careers",
@@ -56262,7 +56262,7 @@
       "timeout": 45,
       "max_env": "BUILTECH_CAREERS_MAX_JOBS_PER_RUN",
       "enabled": true,
-      "notes": "Builtech Careers - softgarden HTML board (https://builtech.softgarden.io); list HTML + detail JSON-LD. probe hit ~178."
+      "notes": "Builtech Careers - softgarden HTML board (https://builtech.softgarden.io); list HTML + detail JSON-LD. probe hit ~178. CI run 48342918053: 59 rows exported (HF 429 tolerated where shown). Enabled."
     },
     {
       "code": "substation_careers",
@@ -56271,7 +56271,7 @@
       "timeout": 45,
       "max_env": "SUBSTATION_CAREERS_MAX_JOBS_PER_RUN",
       "enabled": true,
-      "notes": "Substation Careers - softgarden HTML board (https://substation.softgarden.io); list HTML + detail JSON-LD. probe hit ~161."
+      "notes": "Substation Careers - softgarden HTML board (https://substation.softgarden.io); list HTML + detail JSON-LD. probe hit ~161. CI run 48345692953: 60 rows exported (HF 429 tolerated where shown). Enabled."
     },
     {
       "code": "karrieresemcoglas_careers",
@@ -56280,7 +56280,7 @@
       "timeout": 45,
       "max_env": "KARRIERESEMCOGLAS_CAREERS_MAX_JOBS_PER_RUN",
       "enabled": true,
-      "notes": "Karrieresemcoglas Careers - softgarden HTML board (https://karrieresemcoglas.softgarden.io); list HTML + detail JSON-LD. probe hit ~160."
+      "notes": "Karrieresemcoglas Careers - softgarden HTML board (https://karrieresemcoglas.softgarden.io); list HTML + detail JSON-LD. probe hit ~160. CI run 48344046862: 60 rows exported (HF 429 tolerated where shown). Enabled."
     },
     {
       "code": "renafan_careers",
@@ -56289,7 +56289,7 @@
       "timeout": 45,
       "max_env": "RENAFAN_CAREERS_MAX_JOBS_PER_RUN",
       "enabled": true,
-      "notes": "Renafan Careers - softgarden HTML board (https://renafan.softgarden.io); list HTML + detail JSON-LD. probe hit ~153."
+      "notes": "Renafan Careers - softgarden HTML board (https://renafan.softgarden.io); list HTML + detail JSON-LD. probe hit ~153. CI run 48345540496: 60 rows exported (HF 429 tolerated where shown). Enabled."
     },
     {
       "code": "diakonie_mark_ruhr_careers",
@@ -56298,7 +56298,7 @@
       "timeout": 45,
       "max_env": "DIAKONIE_MARK_RUHR_CAREERS_MAX_JOBS_PER_RUN",
       "enabled": true,
-      "notes": "Diakonie Mark Ruhr Careers - softgarden HTML board (https://diakonie-mark-ruhr.softgarden.io); list HTML + detail JSON-LD. probe hit ~127."
+      "notes": "Diakonie Mark Ruhr Careers - softgarden HTML board (https://diakonie-mark-ruhr.softgarden.io); list HTML + detail JSON-LD. probe hit ~127. CI run 48343258220: 60 rows exported (HF 429 tolerated where shown). Enabled."
     },
     {
       "code": "uk_augsburg_careers",
@@ -56307,7 +56307,7 @@
       "timeout": 45,
       "max_env": "UK_AUGSBURG_CAREERS_MAX_JOBS_PER_RUN",
       "enabled": true,
-      "notes": "Uk Augsburg Careers - softgarden HTML board (https://uk-augsburg.softgarden.io); list HTML + detail JSON-LD. probe hit ~117."
+      "notes": "Uk Augsburg Careers - softgarden HTML board (https://uk-augsburg.softgarden.io); list HTML + detail JSON-LD. probe hit ~117. CI run 48345743576: 60 rows exported (HF 429 tolerated where shown). Enabled."
     },
     {
       "code": "fitx_careers",
@@ -56316,7 +56316,7 @@
       "timeout": 45,
       "max_env": "FITX_CAREERS_MAX_JOBS_PER_RUN",
       "enabled": true,
-      "notes": "Fitx Careers - softgarden HTML board (https://fitx.softgarden.io); list HTML + detail JSON-LD. probe hit ~116."
+      "notes": "Fitx Careers - softgarden HTML board (https://fitx.softgarden.io); list HTML + detail JSON-LD. probe hit ~116. CI run 48343472581: 60 rows exported (HF 429 tolerated where shown). Enabled."
     },
     {
       "code": "litjobs_careers",
@@ -56325,7 +56325,7 @@
       "timeout": 45,
       "max_env": "LITJOBS_CAREERS_MAX_JOBS_PER_RUN",
       "enabled": true,
-      "notes": "Litjobs Careers - softgarden HTML board (https://litjobs.softgarden.io); list HTML + detail JSON-LD. probe hit ~95."
+      "notes": "Litjobs Careers - softgarden HTML board (https://litjobs.softgarden.io); list HTML + detail JSON-LD. probe hit ~95. CI run 48344509128: 60 rows exported (HF 429 tolerated where shown). Enabled."
     },
     {
       "code": "kraftanlagen_careers",
@@ -56334,7 +56334,7 @@
       "timeout": 45,
       "max_env": "KRAFTANLAGEN_CAREERS_MAX_JOBS_PER_RUN",
       "enabled": true,
-      "notes": "Kraftanlagen Careers - softgarden HTML board (https://kraftanlagen.softgarden.io); list HTML + detail JSON-LD. probe hit ~88."
+      "notes": "Kraftanlagen Careers - softgarden HTML board (https://kraftanlagen.softgarden.io); list HTML + detail JSON-LD. probe hit ~88. CI run 48344249500: 60 rows exported (HF 429 tolerated where shown). Enabled."
     },
     {
       "code": "sonsgermany_careers",
@@ -56343,7 +56343,7 @@
       "timeout": 45,
       "max_env": "SONSGERMANY_CAREERS_MAX_JOBS_PER_RUN",
       "enabled": true,
-      "notes": "Sonsgermany Careers - softgarden HTML board (https://sonsgermany.softgarden.io); list HTML + detail JSON-LD. probe hit ~88."
+      "notes": "Sonsgermany Careers - softgarden HTML board (https://sonsgermany.softgarden.io); list HTML + detail JSON-LD. probe hit ~88. CI run 48345592726: 60 rows exported (HF 429 tolerated where shown). Enabled."
     },
     {
       "code": "clinton_careers",
@@ -56352,7 +56352,7 @@
       "timeout": 45,
       "max_env": "CLINTON_CAREERS_MAX_JOBS_PER_RUN",
       "enabled": true,
-      "notes": "Clinton Careers - softgarden HTML board (https://clinton.softgarden.io); list HTML + detail JSON-LD. probe hit ~87."
+      "notes": "Clinton Careers - softgarden HTML board (https://clinton.softgarden.io); list HTML + detail JSON-LD. probe hit ~87. CI run 48343117485: 60 rows exported (HF 429 tolerated where shown). Enabled."
     },
     {
       "code": "max_schultz_careers",
@@ -56361,7 +56361,7 @@
       "timeout": 45,
       "max_env": "MAX_SCHULTZ_CAREERS_MAX_JOBS_PER_RUN",
       "enabled": true,
-      "notes": "Max Schultz Careers - softgarden HTML board (https://max-schultz.softgarden.io); list HTML + detail JSON-LD. probe hit ~74."
+      "notes": "Max Schultz Careers - softgarden HTML board (https://max-schultz.softgarden.io); list HTML + detail JSON-LD. probe hit ~74. CI run 48344903763: 60 rows exported (HF 429 tolerated where shown). Enabled."
     },
     {
       "code": "gfo_karriere_kliniken_niederrhein_careers",
@@ -56370,7 +56370,7 @@
       "timeout": 45,
       "max_env": "GFO_KARRIERE_KLINIKEN_NIEDERRHEIN_CAREERS_MAX_JOBS_PER_RUN",
       "enabled": true,
-      "notes": "Gfo Karriere Kliniken Niederrhein Careers - softgarden HTML board (https://gfo-karriere-kliniken-niederrhein.softgarden.io); list HTML + detail JSON-LD. probe hit ~64."
+      "notes": "Gfo Karriere Kliniken Niederrhein Careers - softgarden HTML board (https://gfo-karriere-kliniken-niederrhein.softgarden.io); list HTML + detail JSON-LD. probe hit ~64. CI run 48343578823: 60 rows exported (HF 429 tolerated where shown). Enabled."
     },
     {
       "code": "hundhausen_careers",
@@ -56379,7 +56379,7 @@
       "timeout": 45,
       "max_env": "HUNDHAUSEN_CAREERS_MAX_JOBS_PER_RUN",
       "enabled": true,
-      "notes": "Hundhausen Careers - softgarden HTML board (https://hundhausen.softgarden.io); list HTML + detail JSON-LD. probe hit ~47."
+      "notes": "Hundhausen Careers - softgarden HTML board (https://hundhausen.softgarden.io); list HTML + detail JSON-LD. probe hit ~47. CI run 48343889106: 47 rows exported (HF 429 tolerated where shown). Enabled."
     },
     {
       "code": "gfo_karriere_kliniken_bonn_careers",
@@ -56388,7 +56388,7 @@
       "timeout": 45,
       "max_env": "GFO_KARRIERE_KLINIKEN_BONN_CAREERS_MAX_JOBS_PER_RUN",
       "enabled": true,
-      "notes": "Gfo Karriere Kliniken Bonn Careers - softgarden HTML board (https://gfo-karriere-kliniken-bonn.softgarden.io); list HTML + detail JSON-LD. probe hit ~45."
+      "notes": "Gfo Karriere Kliniken Bonn Careers - softgarden HTML board (https://gfo-karriere-kliniken-bonn.softgarden.io); list HTML + detail JSON-LD. probe hit ~45. CI run 48343527373: 45 rows exported (HF 429 tolerated where shown). Enabled."
     },
     {
       "code": "pth_group_careers",
@@ -56397,7 +56397,7 @@
       "timeout": 45,
       "max_env": "PTH_GROUP_CAREERS_MAX_JOBS_PER_RUN",
       "enabled": true,
-      "notes": "Pth Group Careers - softgarden HTML board (https://pth-group.softgarden.io); list HTML + detail JSON-LD. probe hit ~44."
+      "notes": "Pth Group Careers - softgarden HTML board (https://pth-group.softgarden.io); list HTML + detail JSON-LD. probe hit ~44. CI run 48345491766: 44 rows exported (HF 429 tolerated where shown). Enabled."
     },
     {
       "code": "wenglorsensoric_careers",
@@ -56415,7 +56415,7 @@
       "timeout": 45,
       "max_env": "GFO_KARRIERE_KLINIKEN_TROISDORF_CAREERS_MAX_JOBS_PER_RUN",
       "enabled": true,
-      "notes": "Gfo Karriere Kliniken Troisdorf Careers - softgarden HTML board (https://gfo-karriere-kliniken-troisdorf.softgarden.io); list HTML + detail JSON-LD. probe hit ~42."
+      "notes": "Gfo Karriere Kliniken Troisdorf Careers - softgarden HTML board (https://gfo-karriere-kliniken-troisdorf.softgarden.io); list HTML + detail JSON-LD. probe hit ~42. CI run 48343633089: 42 rows exported (HF 429 tolerated where shown). Enabled."
     },
     {
       "code": "buo_bayern_careers",
@@ -56424,7 +56424,7 @@
       "timeout": 45,
       "max_env": "BUO_BAYERN_CAREERS_MAX_JOBS_PER_RUN",
       "enabled": true,
-      "notes": "Buo Bayern Careers - softgarden HTML board (https://buo-bayern.softgarden.io); list HTML + detail JSON-LD. probe hit ~39."
+      "notes": "Buo Bayern Careers - softgarden HTML board (https://buo-bayern.softgarden.io); list HTML + detail JSON-LD. probe hit ~39. CI run 48342964575: 39 rows exported (HF 429 tolerated where shown). Enabled."
     },
     {
       "code": "grieshaberlog_careers",
@@ -56433,7 +56433,7 @@
       "timeout": 45,
       "max_env": "GRIESHABERLOG_CAREERS_MAX_JOBS_PER_RUN",
       "enabled": true,
-      "notes": "Grieshaberlog Careers - softgarden HTML board (https://grieshaberlog.softgarden.io); list HTML + detail JSON-LD. probe hit ~39."
+      "notes": "Grieshaberlog Careers - softgarden HTML board (https://grieshaberlog.softgarden.io); list HTML + detail JSON-LD. probe hit ~39. CI run 48343740552: 39 rows exported (HF 429 tolerated where shown). Enabled."
     },
     {
       "code": "jufa_oesterreich_careers",
@@ -56442,7 +56442,7 @@
       "timeout": 45,
       "max_env": "JUFA_OESTERREICH_CAREERS_MAX_JOBS_PER_RUN",
       "enabled": true,
-      "notes": "Jufa Oesterreich Careers - softgarden HTML board (https://jufa-oesterreich.softgarden.io); list HTML + detail JSON-LD. probe hit ~38."
+      "notes": "Jufa Oesterreich Careers - softgarden HTML board (https://jufa-oesterreich.softgarden.io); list HTML + detail JSON-LD. probe hit ~38. CI run 48343994389: 38 rows exported (HF 429 tolerated where shown). Enabled."
     },
     {
       "code": "lehmbau_careers",
@@ -56451,7 +56451,7 @@
       "timeout": 45,
       "max_env": "LEHMBAU_CAREERS_MAX_JOBS_PER_RUN",
       "enabled": true,
-      "notes": "Lehmbau Careers - softgarden HTML board (https://lehmbau.softgarden.io); list HTML + detail JSON-LD. probe hit ~35."
+      "notes": "Lehmbau Careers - softgarden HTML board (https://lehmbau.softgarden.io); list HTML + detail JSON-LD. probe hit ~35. CI run 48344456721: 35 rows exported (HF 429 tolerated where shown). Enabled."
     },
     {
       "code": "lantzerath_group_careers",
@@ -56460,7 +56460,7 @@
       "timeout": 45,
       "max_env": "LANTZERATH_GROUP_CAREERS_MAX_JOBS_PER_RUN",
       "enabled": true,
-      "notes": "Lantzerath Group Careers - softgarden HTML board (https://lantzerath-group.softgarden.io); list HTML + detail JSON-LD. probe hit ~34."
+      "notes": "Lantzerath Group Careers - softgarden HTML board (https://lantzerath-group.softgarden.io); list HTML + detail JSON-LD. probe hit ~34. CI run 48344406614: 34 rows exported (HF 429 tolerated where shown). Enabled."
     },
     {
       "code": "newtec_careers",
@@ -56469,7 +56469,7 @@
       "timeout": 45,
       "max_env": "NEWTEC_CAREERS_MAX_JOBS_PER_RUN",
       "enabled": true,
-      "notes": "Newtec Careers - softgarden HTML board (https://newtec.softgarden.io); list HTML + detail JSON-LD. probe hit ~33."
+      "notes": "Newtec Careers - softgarden HTML board (https://newtec.softgarden.io); list HTML + detail JSON-LD. probe hit ~33. CI run 48345151177: 33 rows exported (HF 429 tolerated where shown). Enabled."
     },
     {
       "code": "zech_umwelt_careers",
@@ -56478,7 +56478,7 @@
       "timeout": 45,
       "max_env": "ZECH_UMWELT_CAREERS_MAX_JOBS_PER_RUN",
       "enabled": true,
-      "notes": "Zech Umwelt Careers - softgarden HTML board (https://zech-umwelt.softgarden.io); list HTML + detail JSON-LD. probe hit ~32."
+      "notes": "Zech Umwelt Careers - softgarden HTML board (https://zech-umwelt.softgarden.io); list HTML + detail JSON-LD. probe hit ~32. CI run 48345942068: 32 rows exported (HF 429 tolerated where shown). Enabled."
     },
     {
       "code": "josefinum_careers",
@@ -56487,7 +56487,7 @@
       "timeout": 45,
       "max_env": "JOSEFINUM_CAREERS_MAX_JOBS_PER_RUN",
       "enabled": true,
-      "notes": "Josefinum Careers - softgarden HTML board (https://josefinum.softgarden.io); list HTML + detail JSON-LD. probe hit ~30."
+      "notes": "Josefinum Careers - softgarden HTML board (https://josefinum.softgarden.io); list HTML + detail JSON-LD. probe hit ~30. CI run 48343941167: 30 rows exported (HF 429 tolerated where shown). Enabled."
     },
     {
       "code": "chancenwerk_careers",
@@ -56496,7 +56496,7 @@
       "timeout": 45,
       "max_env": "CHANCENWERK_CAREERS_MAX_JOBS_PER_RUN",
       "enabled": true,
-      "notes": "Chancenwerk Careers - softgarden HTML board (https://chancenwerk.softgarden.io); list HTML + detail JSON-LD. probe hit ~29."
+      "notes": "Chancenwerk Careers - softgarden HTML board (https://chancenwerk.softgarden.io); list HTML + detail JSON-LD. probe hit ~29. CI run 48343064605: 29 rows exported (HF 429 tolerated where shown). Enabled."
     },
     {
       "code": "pfanner_careers",
@@ -56505,7 +56505,7 @@
       "timeout": 45,
       "max_env": "PFANNER_CAREERS_MAX_JOBS_PER_RUN",
       "enabled": true,
-      "notes": "Pfanner Careers - softgarden HTML board (https://pfanner.softgarden.io); list HTML + detail JSON-LD. probe hit ~28."
+      "notes": "Pfanner Careers - softgarden HTML board (https://pfanner.softgarden.io); list HTML + detail JSON-LD. probe hit ~28. CI run 48345299354: 28 rows exported (HF 429 tolerated where shown). Enabled."
     },
     {
       "code": "eins_karriere_careers",
@@ -56514,7 +56514,7 @@
       "timeout": 45,
       "max_env": "EINS_KARRIERE_CAREERS_MAX_JOBS_PER_RUN",
       "enabled": true,
-      "notes": "Eins Karriere Careers - softgarden HTML board (https://eins-karriere.softgarden.io); list HTML + detail JSON-LD. probe hit ~27."
+      "notes": "Eins Karriere Careers - softgarden HTML board (https://eins-karriere.softgarden.io); list HTML + detail JSON-LD. probe hit ~27. CI run 48343419044: 27 rows exported (HF 429 tolerated where shown). Enabled."
     },
     {
       "code": "lohmann_tapes_careers",
@@ -56523,7 +56523,7 @@
       "timeout": 45,
       "max_env": "LOHMANN_TAPES_CAREERS_MAX_JOBS_PER_RUN",
       "enabled": true,
-      "notes": "Lohmann Tapes Careers - softgarden HTML board (https://lohmann-tapes.softgarden.io); list HTML + detail JSON-LD. probe hit ~27."
+      "notes": "Lohmann Tapes Careers - softgarden HTML board (https://lohmann-tapes.softgarden.io); list HTML + detail JSON-LD. probe hit ~27. CI run 48344585463: 26 rows exported (HF 429 tolerated where shown). Enabled."
     },
     {
       "code": "objektkultur_careers",
@@ -56532,7 +56532,7 @@
       "timeout": 45,
       "max_env": "OBJEKTKULTUR_CAREERS_MAX_JOBS_PER_RUN",
       "enabled": true,
-      "notes": "Objektkultur Careers - softgarden HTML board (https://objektkultur.softgarden.io); list HTML + detail JSON-LD. probe hit ~25."
+      "notes": "Objektkultur Careers - softgarden HTML board (https://objektkultur.softgarden.io); list HTML + detail JSON-LD. probe hit ~25. CI run 48345199857: 25 rows exported (HF 429 tolerated where shown). Enabled."
     },
     {
       "code": "vhw_hamburg_careers",
@@ -56541,7 +56541,7 @@
       "timeout": 45,
       "max_env": "VHW_HAMBURG_CAREERS_MAX_JOBS_PER_RUN",
       "enabled": true,
-      "notes": "Vhw Hamburg Careers - softgarden HTML board (https://vhw-hamburg.softgarden.io); list HTML + detail JSON-LD. probe hit ~25."
+      "notes": "Vhw Hamburg Careers - softgarden HTML board (https://vhw-hamburg.softgarden.io); list HTML + detail JSON-LD. probe hit ~25. CI run 48345844190: 25 rows exported (HF 429 tolerated where shown). Enabled."
     },
     {
       "code": "klipa_careers",
@@ -56550,7 +56550,7 @@
       "timeout": 45,
       "max_env": "KLIPA_CAREERS_MAX_JOBS_PER_RUN",
       "enabled": true,
-      "notes": "Klipa Careers - softgarden HTML board (https://klipa.softgarden.io); list HTML + detail JSON-LD. probe hit ~24."
+      "notes": "Klipa Careers - softgarden HTML board (https://klipa.softgarden.io); list HTML + detail JSON-LD. probe hit ~24. CI run 48344097038: 24 rows exported (HF 429 tolerated where shown). Enabled."
     },
     {
       "code": "centrotherm_karriere_careers",
@@ -56559,7 +56559,7 @@
       "timeout": 45,
       "max_env": "CENTROTHERM_KARRIERE_CAREERS_MAX_JOBS_PER_RUN",
       "enabled": true,
-      "notes": "Centrotherm Karriere Careers - softgarden HTML board (https://centrotherm-karriere.softgarden.io); list HTML + detail JSON-LD. probe hit ~23."
+      "notes": "Centrotherm Karriere Careers - softgarden HTML board (https://centrotherm-karriere.softgarden.io); list HTML + detail JSON-LD. probe hit ~23. CI run 48343015335: 23 rows exported (HF 429 tolerated where shown). Enabled."
     },
     {
       "code": "krankenhaus_nordwest_careers",
@@ -56568,7 +56568,7 @@
       "timeout": 45,
       "max_env": "KRANKENHAUS_NORDWEST_CAREERS_MAX_JOBS_PER_RUN",
       "enabled": true,
-      "notes": "Krankenhaus Nordwest Careers - softgarden HTML board (https://krankenhaus-nordwest.softgarden.io); list HTML + detail JSON-LD. probe hit ~23."
+      "notes": "Krankenhaus Nordwest Careers - softgarden HTML board (https://krankenhaus-nordwest.softgarden.io); list HTML + detail JSON-LD. probe hit ~23. CI run 48344303803: 23 rows exported (HF 429 tolerated where shown). Enabled."
     },
     {
       "code": "merz_pharma_careers",
@@ -56577,7 +56577,7 @@
       "timeout": 45,
       "max_env": "MERZ_PHARMA_CAREERS_MAX_JOBS_PER_RUN",
       "enabled": true,
-      "notes": "Merz Pharma Careers - softgarden HTML board (https://merz-pharma.softgarden.io); list HTML + detail JSON-LD. probe hit ~22."
+      "notes": "Merz Pharma Careers - softgarden HTML board (https://merz-pharma.softgarden.io); list HTML + detail JSON-LD. probe hit ~22. CI run 48344956969: 22 rows exported (HF 429 tolerated where shown). Enabled."
     },
     {
       "code": "koenig_neurath_careers",
@@ -56586,7 +56586,7 @@
       "timeout": 45,
       "max_env": "KOENIG_NEURATH_CAREERS_MAX_JOBS_PER_RUN",
       "enabled": true,
-      "notes": "Koenig Neurath Careers - softgarden HTML board (https://koenig-neurath.softgarden.io); list HTML + detail JSON-LD. probe hit ~21."
+      "notes": "Koenig Neurath Careers - softgarden HTML board (https://koenig-neurath.softgarden.io); list HTML + detail JSON-LD. probe hit ~21. CI run 48344146797: 21 rows exported (HF 429 tolerated where shown). Enabled."
     },
     {
       "code": "universa_careers",
@@ -56595,7 +56595,7 @@
       "timeout": 45,
       "max_env": "UNIVERSA_CAREERS_MAX_JOBS_PER_RUN",
       "enabled": true,
-      "notes": "Universa Careers - softgarden HTML board (https://universa.softgarden.io); list HTML + detail JSON-LD. probe hit ~21."
+      "notes": "Universa Careers - softgarden HTML board (https://universa.softgarden.io); list HTML + detail JSON-LD. probe hit ~21. CI run 48345791278: 21 rows exported (HF 429 tolerated where shown). Enabled."
     },
     {
       "code": "mundus_leben_careers",
@@ -56604,7 +56604,7 @@
       "timeout": 45,
       "max_env": "MUNDUS_LEBEN_CAREERS_MAX_JOBS_PER_RUN",
       "enabled": true,
-      "notes": "Mundus Leben Careers - softgarden HTML board (https://mundus-leben.softgarden.io); list HTML + detail JSON-LD. probe hit ~20."
+      "notes": "Mundus Leben Careers - softgarden HTML board (https://mundus-leben.softgarden.io); list HTML + detail JSON-LD. probe hit ~20. CI run 48345003999: 20 rows exported (HF 429 tolerated where shown). Enabled."
     },
     {
       "code": "paracelsus_klinik_henstedt_ulzburg_careers",
@@ -56613,7 +56613,7 @@
       "timeout": 45,
       "max_env": "PARACELSUS_KLINIK_HENSTEDT_ULZBURG_CAREERS_MAX_JOBS_PER_RUN",
       "enabled": true,
-      "notes": "Paracelsus Klinik Henstedt Ulzburg Careers - softgarden HTML board (https://paracelsus-klinik-henstedt-ulzburg.softgarden.io); list HTML + detail JSON-LD. probe hit ~20."
+      "notes": "Paracelsus Klinik Henstedt Ulzburg Careers - softgarden HTML board (https://paracelsus-klinik-henstedt-ulzburg.softgarden.io); list HTML + detail JSON-LD. probe hit ~20. CI run 48345250178: 20 rows exported (HF 429 tolerated where shown). Enabled."
     },
     {
       "code": "munzing_careers",
@@ -56622,7 +56622,7 @@
       "timeout": 45,
       "max_env": "MUNZING_CAREERS_MAX_JOBS_PER_RUN",
       "enabled": true,
-      "notes": "Munzing Careers - softgarden HTML board (https://munzing.softgarden.io); list HTML + detail JSON-LD. probe hit ~19."
+      "notes": "Munzing Careers - softgarden HTML board (https://munzing.softgarden.io); list HTML + detail JSON-LD. probe hit ~19. CI run 48345052530: 19 rows exported (HF 429 tolerated where shown). Enabled."
     },
     {
       "code": "lutz_aufzuege_careers",
@@ -56631,7 +56631,7 @@
       "timeout": 45,
       "max_env": "LUTZ_AUFZUEGE_CAREERS_MAX_JOBS_PER_RUN",
       "enabled": true,
-      "notes": "Lutz Aufzuege Careers - softgarden HTML board (https://lutz-aufzuege.softgarden.io); list HTML + detail JSON-LD. probe hit ~18."
+      "notes": "Lutz Aufzuege Careers - softgarden HTML board (https://lutz-aufzuege.softgarden.io); list HTML + detail JSON-LD. probe hit ~18. CI run 48344673548: 18 rows exported (HF 429 tolerated where shown). Enabled."
     },
     {
       "code": "polyclip_careers",
@@ -56640,7 +56640,7 @@
       "timeout": 45,
       "max_env": "POLYCLIP_CAREERS_MAX_JOBS_PER_RUN",
       "enabled": true,
-      "notes": "Polyclip Careers - softgarden HTML board (https://polyclip.softgarden.io); list HTML + detail JSON-LD. probe hit ~16."
+      "notes": "Polyclip Careers - softgarden HTML board (https://polyclip.softgarden.io); list HTML + detail JSON-LD. probe hit ~16. CI run 48345349369: 16 rows exported (HF 429 tolerated where shown). Enabled."
     },
     {
       "code": "lutze_group_careers",
@@ -56649,7 +56649,7 @@
       "timeout": 45,
       "max_env": "LUTZE_GROUP_CAREERS_MAX_JOBS_PER_RUN",
       "enabled": true,
-      "notes": "Lutze Group Careers - softgarden HTML board (https://lutze-group.softgarden.io); list HTML + detail JSON-LD. probe hit ~15."
+      "notes": "Lutze Group Careers - softgarden HTML board (https://lutze-group.softgarden.io); list HTML + detail JSON-LD. probe hit ~15. CI run 48344797126: 15 rows exported (HF 429 tolerated where shown). Enabled."
     },
     {
       "code": "promedent_careers",
@@ -56658,7 +56658,7 @@
       "timeout": 45,
       "max_env": "PROMEDENT_CAREERS_MAX_JOBS_PER_RUN",
       "enabled": true,
-      "notes": "Promedent Careers - softgarden HTML board (https://promedent.softgarden.io); list HTML + detail JSON-LD. probe hit ~15."
+      "notes": "Promedent Careers - softgarden HTML board (https://promedent.softgarden.io); list HTML + detail JSON-LD. probe hit ~15. CI run 48345395348: 15 rows exported (HF 429 tolerated where shown). Enabled."
     },
     {
       "code": "kull_kg_careers",
@@ -56667,7 +56667,7 @@
       "timeout": 45,
       "max_env": "KULL_KG_CAREERS_MAX_JOBS_PER_RUN",
       "enabled": true,
-      "notes": "Kull Kg Careers - softgarden HTML board (https://kull-kg.softgarden.io); list HTML + detail JSON-LD. probe hit ~14."
+      "notes": "Kull Kg Careers - softgarden HTML board (https://kull-kg.softgarden.io); list HTML + detail JSON-LD. probe hit ~14. CI run 48344357987: 14 rows exported (HF 429 tolerated where shown). Enabled."
     },
     {
       "code": "mar_ko_careers",
@@ -56676,7 +56676,7 @@
       "timeout": 45,
       "max_env": "MAR_KO_CAREERS_MAX_JOBS_PER_RUN",
       "enabled": true,
-      "notes": "Mar Ko Careers - softgarden HTML board (https://mar-ko.softgarden.io); list HTML + detail JSON-LD. probe hit ~14."
+      "notes": "Mar Ko Careers - softgarden HTML board (https://mar-ko.softgarden.io); list HTML + detail JSON-LD. probe hit ~14. CI run 48344850244: 14 rows exported (HF 429 tolerated where shown). Enabled."
     },
     {
       "code": "damovo_careers",
@@ -56685,7 +56685,7 @@
       "timeout": 45,
       "max_env": "DAMOVO_CAREERS_MAX_JOBS_PER_RUN",
       "enabled": true,
-      "notes": "Damovo Careers - softgarden HTML board (https://damovo.softgarden.io); list HTML + detail JSON-LD. probe hit ~13."
+      "notes": "Damovo Careers - softgarden HTML board (https://damovo.softgarden.io); list HTML + detail JSON-LD. probe hit ~13. CI run 48343163598: 13 rows exported (HF 429 tolerated where shown). Enabled."
     },
     {
       "code": "huettig_rompf_careers",
@@ -56694,7 +56694,7 @@
       "timeout": 45,
       "max_env": "HUETTIG_ROMPF_CAREERS_MAX_JOBS_PER_RUN",
       "enabled": true,
-      "notes": "Huettig Rompf Careers - softgarden HTML board (https://huettig-rompf.softgarden.io); list HTML + detail JSON-LD. probe hit ~13."
+      "notes": "Huettig Rompf Careers - softgarden HTML board (https://huettig-rompf.softgarden.io); list HTML + detail JSON-LD. probe hit ~13. CI run 48343838319: 13 rows exported (HF 429 tolerated where shown). Enabled."
     },
     {
       "code": "beech_resort_boltenhagen_careers",
@@ -56703,7 +56703,7 @@
       "timeout": 45,
       "max_env": "BEECH_RESORT_BOLTENHAGEN_CAREERS_MAX_JOBS_PER_RUN",
       "enabled": true,
-      "notes": "Beech Resort Boltenhagen Careers - softgarden HTML board (https://beech-resort-boltenhagen.softgarden.io); list HTML + detail JSON-LD. probe hit ~12."
+      "notes": "Beech Resort Boltenhagen Careers - softgarden HTML board (https://beech-resort-boltenhagen.softgarden.io); list HTML + detail JSON-LD. probe hit ~12. CI run 48342866974: 12 rows exported (HF 429 tolerated where shown). Enabled."
     },
     {
       "code": "das_ee_careers",
@@ -56712,7 +56712,7 @@
       "timeout": 45,
       "max_env": "DAS_EE_CAREERS_MAX_JOBS_PER_RUN",
       "enabled": true,
-      "notes": "Das Ee Careers - softgarden HTML board (https://das-ee.softgarden.io); list HTML + detail JSON-LD. probe hit ~12."
+      "notes": "Das Ee Careers - softgarden HTML board (https://das-ee.softgarden.io); list HTML + detail JSON-LD. probe hit ~12. CI run 48343209778: 12 rows exported (HF 429 tolerated where shown). Enabled."
     },
     {
       "code": "eco_schulte_karriere_careers",
@@ -56721,7 +56721,7 @@
       "timeout": 45,
       "max_env": "ECO_SCHULTE_KARRIERE_CAREERS_MAX_JOBS_PER_RUN",
       "enabled": true,
-      "notes": "Eco Schulte Karriere Careers - softgarden HTML board (https://eco-schulte-karriere.softgarden.io); list HTML + detail JSON-LD. probe hit ~12."
+      "notes": "Eco Schulte Karriere Careers - softgarden HTML board (https://eco-schulte-karriere.softgarden.io); list HTML + detail JSON-LD. probe hit ~12. CI run 48343360074: 12 rows exported (HF 429 tolerated where shown). Enabled."
     },
     {
       "code": "koestner_fachzentrum_careers",
@@ -56730,7 +56730,7 @@
       "timeout": 45,
       "max_env": "KOESTNER_FACHZENTRUM_CAREERS_MAX_JOBS_PER_RUN",
       "enabled": true,
-      "notes": "Koestner Fachzentrum Careers - softgarden HTML board (https://koestner-fachzentrum.softgarden.io); list HTML + detail JSON-LD. probe hit ~12."
+      "notes": "Koestner Fachzentrum Careers - softgarden HTML board (https://koestner-fachzentrum.softgarden.io); list HTML + detail JSON-LD. probe hit ~12. CI run 48344198657: 12 rows exported (HF 429 tolerated where shown). Enabled."
     },
     {
       "code": "nect_careers",
@@ -56739,7 +56739,7 @@
       "timeout": 45,
       "max_env": "NECT_CAREERS_MAX_JOBS_PER_RUN",
       "enabled": true,
-      "notes": "Nect Careers - softgarden HTML board (https://nect.softgarden.io); list HTML + detail JSON-LD. probe hit ~12."
+      "notes": "Nect Careers - softgarden HTML board (https://nect.softgarden.io); list HTML + detail JSON-LD. probe hit ~12. CI run 48345103963: 12 rows exported (HF 429 tolerated where shown). Enabled."
     },
     {
       "code": "protektor_careers",
@@ -56748,7 +56748,7 @@
       "timeout": 45,
       "max_env": "PROTEKTOR_CAREERS_MAX_JOBS_PER_RUN",
       "enabled": true,
-      "notes": "Protektor Careers - softgarden HTML board (https://protektor.softgarden.io); list HTML + detail JSON-LD. probe hit ~12."
+      "notes": "Protektor Careers - softgarden HTML board (https://protektor.softgarden.io); list HTML + detail JSON-LD. probe hit ~12. CI run 48345443005: 12 rows exported (HF 429 tolerated where shown). Enabled."
     },
     {
       "code": "weidemann_catering_careers",
@@ -56757,7 +56757,7 @@
       "timeout": 45,
       "max_env": "WEIDEMANN_CATERING_CAREERS_MAX_JOBS_PER_RUN",
       "enabled": true,
-      "notes": "Weidemann Catering Careers - softgarden HTML board (https://weidemann-catering.softgarden.io); list HTML + detail JSON-LD. probe hit ~12."
+      "notes": "Weidemann Catering Careers - softgarden HTML board (https://weidemann-catering.softgarden.io); list HTML + detail JSON-LD. probe hit ~12. CI run 48345894492: 12 rows exported (HF 429 tolerated where shown). Enabled."
     },
     {
       "code": "spielbanken_niedersachsen_careers",
@@ -56766,7 +56766,7 @@
       "timeout": 45,
       "max_env": "SPIELBANKEN_NIEDERSACHSEN_CAREERS_MAX_JOBS_PER_RUN",
       "enabled": true,
-      "notes": "Spielbanken Niedersachsen Careers - softgarden HTML board (https://spielbanken-niedersachsen.softgarden.io); list HTML + detail JSON-LD. probe hit ~11."
+      "notes": "Spielbanken Niedersachsen Careers - softgarden HTML board (https://spielbanken-niedersachsen.softgarden.io); list HTML + detail JSON-LD. probe hit ~11. CI run 48345642881: 11 rows exported (HF 429 tolerated where shown). Enabled."
     }
   ]
 }
