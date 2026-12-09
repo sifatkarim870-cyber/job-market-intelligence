@@ -57631,6 +57631,51 @@
       "max_env": "TRAIDE_AI_CAREERS_MAX_JOBS_PER_RUN",
       "enabled": true,
       "notes": "Traide Ai Careers - Personio keyless search JSON (https://traide-ai.jobs.personio.de/search.json). CC hit ~10. CI run 48420239370: 9 rows exported (HF 429 tolerated where shown). Enabled."
+    },
+    {
+      "code": "wolf_geisenfeld_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 45,
+      "max_env": "WOLF_GEISENFELD_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "Wolf Geisenfeld Careers - Personio keyless search JSON (https://wolf-geisenfeld.jobs.personio.de/search.json). CC hit ~17."
+    },
+    {
+      "code": "klk_kolb_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 45,
+      "max_env": "KLK_KOLB_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "Klk Kolb Careers - Personio keyless search JSON (https://klk-kolb.jobs.personio.de/search.json). CC hit ~14."
+    },
+    {
+      "code": "morten_group_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 45,
+      "max_env": "MORTEN_GROUP_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "Morten Group Careers - Personio keyless search JSON (https://morten-group.jobs.personio.de/search.json). CC hit ~11."
+    },
+    {
+      "code": "legartis_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 45,
+      "max_env": "LEGARTIS_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "Legartis Careers - Personio keyless search JSON (https://legartis.jobs.personio.de/search.json). CC hit ~10."
+    },
+    {
+      "code": "mbs_logistics_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 45,
+      "max_env": "MBS_LOGISTICS_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "Mbs Logistics Careers - Personio keyless search JSON (https://mbs-logistics.jobs.personio.de/search.json). CC hit ~10."
     }
   ]
 }
