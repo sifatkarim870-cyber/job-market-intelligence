@@ -55984,6 +55984,249 @@
       "max_env": "ZTR_CAREERS_MAX_JOBS_PER_RUN",
       "enabled": true,
       "notes": "Ztr Careers - BambooHR keyless careers JSON (https://ztr.bamboohr.com/careers/list). CC hit ~10. CI run 48319499119: 10 rows exported (HF 429 tolerated where shown). Enabled."
+    },
+    {
+      "code": "ierustechnologiesinc_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 45,
+      "max_env": "IERUSTECHNOLOGIESINC_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "Ierustechnologiesinc Careers - JobScore HTML board (https://www.jobscore.com/careers/ierustechnologiesinc); list HTML + detail JSON-LD. CC hit ~124."
+    },
+    {
+      "code": "blossom_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 45,
+      "max_env": "BLOSSOM_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "Blossom Careers - JobScore HTML board (https://www.jobscore.com/careers/blossom); list HTML + detail JSON-LD. CC hit ~20."
+    },
+    {
+      "code": "ariasystems_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 45,
+      "max_env": "ARIASYSTEMS_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "Ariasystems Careers - JobScore HTML board (https://www.jobscore.com/careers/ariasystems); list HTML + detail JSON-LD. CC hit ~18."
+    },
+    {
+      "code": "imagetrend_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 45,
+      "max_env": "IMAGETREND_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "Imagetrend Careers - JobScore HTML board (https://www.jobscore.com/careers/imagetrend); list HTML + detail JSON-LD. CC hit ~18."
+    },
+    {
+      "code": "pkf_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 45,
+      "max_env": "PKF_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "Pkf Careers - JobScore HTML board (https://www.jobscore.com/careers/pkf); list HTML + detail JSON-LD. CC hit ~18."
+    },
+    {
+      "code": "lighthousecharter_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 45,
+      "max_env": "LIGHTHOUSECHARTER_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "Lighthousecharter Careers - JobScore HTML board (https://www.jobscore.com/careers/lighthousecharter); list HTML + detail JSON-LD. CC hit ~16."
+    },
+    {
+      "code": "matrixspace_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 45,
+      "max_env": "MATRIXSPACE_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "Matrixspace Careers - JobScore HTML board (https://www.jobscore.com/careers/matrixspace); list HTML + detail JSON-LD. CC hit ~16."
+    },
+    {
+      "code": "allogene_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 45,
+      "max_env": "ALLOGENE_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "Allogene Careers - JobScore HTML board (https://www.jobscore.com/careers/allogene); list HTML + detail JSON-LD. CC hit ~14."
+    },
+    {
+      "code": "iac_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 45,
+      "max_env": "IAC_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "Iac Careers - JobScore HTML board (https://www.jobscore.com/careers/iac); list HTML + detail JSON-LD. CC hit ~14."
+    },
+    {
+      "code": "lighthousemi_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 45,
+      "max_env": "LIGHTHOUSEMI_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "Lighthousemi Careers - JobScore HTML board (https://www.jobscore.com/careers/lighthousemi); list HTML + detail JSON-LD. CC hit ~14."
+    },
+    {
+      "code": "maqsoftware_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 45,
+      "max_env": "MAQSOFTWARE_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "Maqsoftware Careers - JobScore HTML board (https://www.jobscore.com/careers/maqsoftware); list HTML + detail JSON-LD. CC hit ~14."
+    },
+    {
+      "code": "transitionscounselingandconsulting_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 45,
+      "max_env": "TRANSITIONSCOUNSELINGANDCONSULTING_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "Transitionscounselingandconsulting Careers - JobScore HTML board (https://www.jobscore.com/careers/transitionscounselingandconsulting); list HTML + detail JSON-LD. CC hit ~14."
+    },
+    {
+      "code": "infanthearingscreeningspecialists_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 45,
+      "max_env": "INFANTHEARINGSCREENINGSPECIALISTS_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "Infanthearingscreeningspecialists Careers - JobScore HTML board (https://www.jobscore.com/careers/infanthearingscreeningspecialists); list HTML + detail JSON-LD. CC hit ~12."
+    },
+    {
+      "code": "lumencor_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 45,
+      "max_env": "LUMENCOR_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "Lumencor Careers - JobScore HTML board (https://www.jobscore.com/careers/lumencor); list HTML + detail JSON-LD. CC hit ~12."
+    },
+    {
+      "code": "magnoliawealthstrategies_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 45,
+      "max_env": "MAGNOLIAWEALTHSTRATEGIES_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "Magnoliawealthstrategies Careers - JobScore HTML board (https://www.jobscore.com/careers/magnoliawealthstrategies); list HTML + detail JSON-LD. CC hit ~12."
+    },
+    {
+      "code": "tocaroblue_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 45,
+      "max_env": "TOCAROBLUE_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "Tocaroblue Careers - JobScore HTML board (https://www.jobscore.com/careers/tocaroblue); list HTML + detail JSON-LD. CC hit ~12."
+    },
+    {
+      "code": "agapepediatrictherapy1_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 45,
+      "max_env": "AGAPEPEDIATRICTHERAPY1_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "Agapepediatrictherapy1 Careers - JobScore HTML board (https://www.jobscore.com/careers/agapepediatrictherapy1); list HTML + detail JSON-LD. CC hit ~10."
+    },
+    {
+      "code": "amayzingkids_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 45,
+      "max_env": "AMAYZINGKIDS_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "Amayzingkids Careers - JobScore HTML board (https://www.jobscore.com/careers/amayzingkids); list HTML + detail JSON-LD. CC hit ~10."
+    },
+    {
+      "code": "cendyn_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 45,
+      "max_env": "CENDYN_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "Cendyn Careers - JobScore HTML board (https://www.jobscore.com/careers/cendyn); list HTML + detail JSON-LD. CC hit ~10."
+    },
+    {
+      "code": "hotworxfranchisingllc_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 45,
+      "max_env": "HOTWORXFRANCHISINGLLC_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "Hotworxfranchisingllc Careers - JobScore HTML board (https://www.jobscore.com/careers/hotworxfranchisingllc); list HTML + detail JSON-LD. CC hit ~10."
+    },
+    {
+      "code": "intelligencefederal_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 45,
+      "max_env": "INTELLIGENCEFEDERAL_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "Intelligencefederal Careers - JobScore HTML board (https://www.jobscore.com/careers/intelligencefederal); list HTML + detail JSON-LD. CC hit ~10."
+    },
+    {
+      "code": "lioher_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 45,
+      "max_env": "LIOHER_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "Lioher Careers - JobScore HTML board (https://www.jobscore.com/careers/lioher); list HTML + detail JSON-LD. CC hit ~10."
+    },
+    {
+      "code": "massmutualgreatlakes_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 45,
+      "max_env": "MASSMUTUALGREATLAKES_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "Massmutualgreatlakes Careers - JobScore HTML board (https://www.jobscore.com/careers/massmutualgreatlakes); list HTML + detail JSON-LD. CC hit ~10."
+    },
+    {
+      "code": "medsidehealthcare_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 45,
+      "max_env": "MEDSIDEHEALTHCARE_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "Medsidehealthcare Careers - JobScore HTML board (https://www.jobscore.com/careers/medsidehealthcare); list HTML + detail JSON-LD. CC hit ~10."
+    },
+    {
+      "code": "predactiv_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 45,
+      "max_env": "PREDACTIV_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "Predactiv Careers - JobScore HTML board (https://www.jobscore.com/careers/predactiv); list HTML + detail JSON-LD. CC hit ~10."
+    },
+    {
+      "code": "shelterassociationofwashtenawcounty_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 45,
+      "max_env": "SHELTERASSOCIATIONOFWASHTENAWCOUNTY_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "Shelterassociationofwashtenawcounty Careers - JobScore HTML board (https://www.jobscore.com/careers/shelterassociationofwashtenawcounty); list HTML + detail JSON-LD. CC hit ~10."
+    },
+    {
+      "code": "team4kids_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 45,
+      "max_env": "TEAM4KIDS_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "Team4kids Careers - JobScore HTML board (https://www.jobscore.com/careers/team4kids); list HTML + detail JSON-LD. CC hit ~10."
     }
   ]
 }
