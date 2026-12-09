@@ -57639,7 +57639,7 @@
       "timeout": 45,
       "max_env": "WOLF_GEISENFELD_CAREERS_MAX_JOBS_PER_RUN",
       "enabled": true,
-      "notes": "Wolf Geisenfeld Careers - Personio keyless search JSON (https://wolf-geisenfeld.jobs.personio.de/search.json). CC hit ~17."
+      "notes": "Wolf Geisenfeld Careers - Personio keyless search JSON (https://wolf-geisenfeld.jobs.personio.de/search.json). CC hit ~17. CI run 48423565219: 16 rows exported (HF 429 tolerated where shown). Enabled."
     },
     {
       "code": "klk_kolb_careers",
@@ -57648,7 +57648,7 @@
       "timeout": 45,
       "max_env": "KLK_KOLB_CAREERS_MAX_JOBS_PER_RUN",
       "enabled": true,
-      "notes": "Klk Kolb Careers - Personio keyless search JSON (https://klk-kolb.jobs.personio.de/search.json). CC hit ~14."
+      "notes": "Klk Kolb Careers - Personio keyless search JSON (https://klk-kolb.jobs.personio.de/search.json). CC hit ~14. CI run 48423398708: 14 rows exported (HF 429 tolerated where shown). Enabled."
     },
     {
       "code": "morten_group_careers",
@@ -57657,7 +57657,7 @@
       "timeout": 45,
       "max_env": "MORTEN_GROUP_CAREERS_MAX_JOBS_PER_RUN",
       "enabled": true,
-      "notes": "Morten Group Careers - Personio keyless search JSON (https://morten-group.jobs.personio.de/search.json). CC hit ~11."
+      "notes": "Morten Group Careers - Personio keyless search JSON (https://morten-group.jobs.personio.de/search.json). CC hit ~11. CI run 48423521183: 11 rows exported (HF 429 tolerated where shown). Enabled."
     },
     {
       "code": "legartis_careers",
@@ -57666,7 +57666,7 @@
       "timeout": 45,
       "max_env": "LEGARTIS_CAREERS_MAX_JOBS_PER_RUN",
       "enabled": true,
-      "notes": "Legartis Careers - Personio keyless search JSON (https://legartis.jobs.personio.de/search.json). CC hit ~10."
+      "notes": "Legartis Careers - Personio keyless search JSON (https://legartis.jobs.personio.de/search.json). CC hit ~10. CI run 48423439685: 10 rows exported (HF 429 tolerated where shown). Enabled."
     },
     {
       "code": "mbs_logistics_careers",
@@ -57675,7 +57675,7 @@
       "timeout": 45,
       "max_env": "MBS_LOGISTICS_CAREERS_MAX_JOBS_PER_RUN",
       "enabled": true,
-      "notes": "Mbs Logistics Careers - Personio keyless search JSON (https://mbs-logistics.jobs.personio.de/search.json). CC hit ~10."
+      "notes": "Mbs Logistics Careers - Personio keyless search JSON (https://mbs-logistics.jobs.personio.de/search.json). CC hit ~10. CI run 48423478224: 10 rows exported (HF 429 tolerated where shown). Enabled."
     }
   ]
 }
