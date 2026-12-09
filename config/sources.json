@@ -51888,7 +51888,7 @@
       "timeout": 45,
       "max_env": "PARRAINC_CAREERS_MAX_JOBS_PER_RUN",
       "enabled": true,
-      "notes": "Parrainc Careers - BambooHR keyless careers JSON (https://parrainc.bamboohr.com/careers/list). CC hit ~35."
+      "notes": "Parrainc Careers - BambooHR keyless careers JSON (https://parrainc.bamboohr.com/careers/list). CC hit ~35. CI run 48237542368: 35 rows exported (HF 429 tolerated where shown). Enabled."
     },
     {
       "code": "peoplescience_careers",
@@ -51897,7 +51897,7 @@
       "timeout": 45,
       "max_env": "PEOPLESCIENCE_CAREERS_MAX_JOBS_PER_RUN",
       "enabled": true,
-      "notes": "Peoplescience Careers - BambooHR keyless careers JSON (https://peoplescience.bamboohr.com/careers/list). CC hit ~33."
+      "notes": "Peoplescience Careers - BambooHR keyless careers JSON (https://peoplescience.bamboohr.com/careers/list). CC hit ~33. CI run 48237571997: 33 rows exported (HF 429 tolerated where shown). Enabled."
     },
     {
       "code": "no1collision_careers",
@@ -51906,7 +51906,7 @@
       "timeout": 45,
       "max_env": "NO1COLLISION_CAREERS_MAX_JOBS_PER_RUN",
       "enabled": true,
-      "notes": "No1collision Careers - BambooHR keyless careers JSON (https://no1collision.bamboohr.com/careers/list). CC hit ~25."
+      "notes": "No1collision Careers - BambooHR keyless careers JSON (https://no1collision.bamboohr.com/careers/list). CC hit ~25. CI run 48237017990: 25 rows exported (HF 429 tolerated where shown). Enabled."
     },
     {
       "code": "pictonmahoney_careers",
@@ -51915,7 +51915,7 @@
       "timeout": 45,
       "max_env": "PICTONMAHONEY_CAREERS_MAX_JOBS_PER_RUN",
       "enabled": true,
-      "notes": "Pictonmahoney Careers - BambooHR keyless careers JSON (https://pictonmahoney.bamboohr.com/careers/list). CC hit ~22."
+      "notes": "Pictonmahoney Careers - BambooHR keyless careers JSON (https://pictonmahoney.bamboohr.com/careers/list). CC hit ~22. CI run 48237658188: 22 rows exported (HF 429 tolerated where shown). Enabled."
     },
     {
       "code": "otcflow_careers",
@@ -51924,7 +51924,7 @@
       "timeout": 45,
       "max_env": "OTCFLOW_CAREERS_MAX_JOBS_PER_RUN",
       "enabled": true,
-      "notes": "Otcflow Careers - BambooHR keyless careers JSON (https://otcflow.bamboohr.com/careers/list). CC hit ~21."
+      "notes": "Otcflow Careers - BambooHR keyless careers JSON (https://otcflow.bamboohr.com/careers/list). CC hit ~21. CI run 48237425472: 21 rows exported (HF 429 tolerated where shown). Enabled."
     },
     {
       "code": "pinnaclemtgcorp_careers",
@@ -51933,7 +51933,7 @@
       "timeout": 45,
       "max_env": "PINNACLEMTGCORP_CAREERS_MAX_JOBS_PER_RUN",
       "enabled": true,
-      "notes": "Pinnaclemtgcorp Careers - BambooHR keyless careers JSON (https://pinnaclemtgcorp.bamboohr.com/careers/list). CC hit ~21."
+      "notes": "Pinnaclemtgcorp Careers - BambooHR keyless careers JSON (https://pinnaclemtgcorp.bamboohr.com/careers/list). CC hit ~21. CI run 48237691356: 21 rows exported (HF 429 tolerated where shown). Enabled."
     },
     {
       "code": "nti_careers",
@@ -51942,7 +51942,7 @@
       "timeout": 45,
       "max_env": "NTI_CAREERS_MAX_JOBS_PER_RUN",
       "enabled": true,
-      "notes": "Nti Careers - BambooHR keyless careers JSON (https://nti.bamboohr.com/careers/list). CC hit ~20."
+      "notes": "Nti Careers - BambooHR keyless careers JSON (https://nti.bamboohr.com/careers/list). CC hit ~20. CI run 48237177515: 20 rows exported (HF 429 tolerated where shown). Enabled."
     },
     {
       "code": "oakmi_careers",
@@ -51951,7 +51951,7 @@
       "timeout": 45,
       "max_env": "OAKMI_CAREERS_MAX_JOBS_PER_RUN",
       "enabled": true,
-      "notes": "Oakmi Careers - BambooHR keyless careers JSON (https://oakmi.bamboohr.com/careers/list). CC hit ~20."
+      "notes": "Oakmi Careers - BambooHR keyless careers JSON (https://oakmi.bamboohr.com/careers/list). CC hit ~20. CI run 48237272884: 20 rows exported (HF 429 tolerated where shown). Enabled."
     },
     {
       "code": "peoplevisor_careers",
@@ -51960,7 +51960,7 @@
       "timeout": 45,
       "max_env": "PEOPLEVISOR_CAREERS_MAX_JOBS_PER_RUN",
       "enabled": true,
-      "notes": "Peoplevisor Careers - BambooHR keyless careers JSON (https://peoplevisor.bamboohr.com/careers/list). CC hit ~17."
+      "notes": "Peoplevisor Careers - BambooHR keyless careers JSON (https://peoplevisor.bamboohr.com/careers/list). CC hit ~17. CI run 48237598570: 17 rows exported (HF 429 tolerated where shown). Enabled."
     },
     {
       "code": "pfspam_careers",
@@ -51969,7 +51969,7 @@
       "timeout": 45,
       "max_env": "PFSPAM_CAREERS_MAX_JOBS_PER_RUN",
       "enabled": true,
-      "notes": "Pfspam Careers - BambooHR keyless careers JSON (https://pfspam.bamboohr.com/careers/list). CC hit ~17."
+      "notes": "Pfspam Careers - BambooHR keyless careers JSON (https://pfspam.bamboohr.com/careers/list). CC hit ~17. CI run 48237629722: 17 rows exported (HF 429 tolerated where shown). Enabled."
     },
     {
       "code": "oasishealthpartners_careers",
@@ -51978,7 +51978,7 @@
       "timeout": 45,
       "max_env": "OASISHEALTHPARTNERS_CAREERS_MAX_JOBS_PER_RUN",
       "enabled": true,
-      "notes": "Oasishealthpartners Careers - BambooHR keyless careers JSON (https://oasishealthpartners.bamboohr.com/careers/list). CC hit ~15."
+      "notes": "Oasishealthpartners Careers - BambooHR keyless careers JSON (https://oasishealthpartners.bamboohr.com/careers/list). CC hit ~15. CI run 48237306373: 15 rows exported (HF 429 tolerated where shown). Enabled."
     },
     {
       "code": "niyamit_careers",
@@ -51987,7 +51987,7 @@
       "timeout": 45,
       "max_env": "NIYAMIT_CAREERS_MAX_JOBS_PER_RUN",
       "enabled": true,
-      "notes": "Niyamit Careers - BambooHR keyless careers JSON (https://niyamit.bamboohr.com/careers/list). CC hit ~14."
+      "notes": "Niyamit Careers - BambooHR keyless careers JSON (https://niyamit.bamboohr.com/careers/list). CC hit ~14. CI run 48236988138: 14 rows exported (HF 429 tolerated where shown). Enabled."
     },
     {
       "code": "optimum7_careers",
@@ -51996,7 +51996,7 @@
       "timeout": 45,
       "max_env": "OPTIMUM7_CAREERS_MAX_JOBS_PER_RUN",
       "enabled": true,
-      "notes": "Optimum7 Careers - BambooHR keyless careers JSON (https://optimum7.bamboohr.com/careers/list). CC hit ~14."
+      "notes": "Optimum7 Careers - BambooHR keyless careers JSON (https://optimum7.bamboohr.com/careers/list). CC hit ~14. CI run 48237395597: 14 rows exported (HF 429 tolerated where shown). Enabled."
     },
     {
       "code": "nourish_careers",
@@ -52005,7 +52005,7 @@
       "timeout": 45,
       "max_env": "NOURISH_CAREERS_MAX_JOBS_PER_RUN",
       "enabled": true,
-      "notes": "Nourish Careers - BambooHR keyless careers JSON (https://nourish.bamboohr.com/careers/list). CC hit ~13."
+      "notes": "Nourish Careers - BambooHR keyless careers JSON (https://nourish.bamboohr.com/careers/list). CC hit ~13. CI run 48237107645: 13 rows exported (HF 429 tolerated where shown). Enabled."
     },
     {
       "code": "nwcc_careers",
@@ -52014,7 +52014,7 @@
       "timeout": 45,
       "max_env": "NWCC_CAREERS_MAX_JOBS_PER_RUN",
       "enabled": true,
-      "notes": "Nwcc Careers - BambooHR keyless careers JSON (https://nwcc.bamboohr.com/careers/list). CC hit ~13."
+      "notes": "Nwcc Careers - BambooHR keyless careers JSON (https://nwcc.bamboohr.com/careers/list). CC hit ~13. CI run 48237211387: 13 rows exported (HF 429 tolerated where shown). Enabled."
     },
     {
       "code": "podhealth_careers",
@@ -52023,7 +52023,7 @@
       "timeout": 45,
       "max_env": "PODHEALTH_CAREERS_MAX_JOBS_PER_RUN",
       "enabled": true,
-      "notes": "Podhealth Careers - BambooHR keyless careers JSON (https://podhealth.bamboohr.com/careers/list). CC hit ~13."
+      "notes": "Podhealth Careers - BambooHR keyless careers JSON (https://podhealth.bamboohr.com/careers/list). CC hit ~13. CI run 48237726397: 13 rows exported (HF 429 tolerated where shown). Enabled."
     },
     {
       "code": "northstarpreschools_careers",
@@ -52032,7 +52032,7 @@
       "timeout": 45,
       "max_env": "NORTHSTARPRESCHOOLS_CAREERS_MAX_JOBS_PER_RUN",
       "enabled": true,
-      "notes": "Northstarpreschools Careers - BambooHR keyless careers JSON (https://northstarpreschools.bamboohr.com/careers/list). CC hit ~12."
+      "notes": "Northstarpreschools Careers - BambooHR keyless careers JSON (https://northstarpreschools.bamboohr.com/careers/list). CC hit ~12. CI run 48237078804: 12 rows exported (HF 429 tolerated where shown). Enabled."
     },
     {
       "code": "elmhurstpark_careers",
@@ -52041,7 +52041,7 @@
       "timeout": 45,
       "max_env": "ELMHURSTPARK_CAREERS_MAX_JOBS_PER_RUN",
       "enabled": true,
-      "notes": "Elmhurstpark Careers - BambooHR keyless careers JSON (https://elmhurstpark.bamboohr.com/careers/list). CC hit ~11."
+      "notes": "Elmhurstpark Careers - BambooHR keyless careers JSON (https://elmhurstpark.bamboohr.com/careers/list). CC hit ~11. CI run 48236932088: 11 rows exported (HF 429 tolerated where shown). Enabled."
     },
     {
       "code": "nzcr_careers",
@@ -52050,7 +52050,7 @@
       "timeout": 45,
       "max_env": "NZCR_CAREERS_MAX_JOBS_PER_RUN",
       "enabled": true,
-      "notes": "Nzcr Careers - BambooHR keyless careers JSON (https://nzcr.bamboohr.com/careers/list). CC hit ~11."
+      "notes": "Nzcr Careers - BambooHR keyless careers JSON (https://nzcr.bamboohr.com/careers/list). CC hit ~11. CI run 48237239893: 11 rows exported (HF 429 tolerated where shown). Enabled."
     },
     {
       "code": "ove_careers",
@@ -52059,7 +52059,7 @@
       "timeout": 45,
       "max_env": "OVE_CAREERS_MAX_JOBS_PER_RUN",
       "enabled": true,
-      "notes": "Ove Careers - BambooHR keyless careers JSON (https://ove.bamboohr.com/careers/list). CC hit ~11."
+      "notes": "Ove Careers - BambooHR keyless careers JSON (https://ove.bamboohr.com/careers/list). CC hit ~11. CI run 48237455752: 11 rows exported (HF 429 tolerated where shown). Enabled."
     },
     {
       "code": "palmettopropane_careers",
@@ -52068,7 +52068,7 @@
       "timeout": 45,
       "max_env": "PALMETTOPROPANE_CAREERS_MAX_JOBS_PER_RUN",
       "enabled": true,
-      "notes": "Palmettopropane Careers - BambooHR keyless careers JSON (https://palmettopropane.bamboohr.com/careers/list). CC hit ~11."
+      "notes": "Palmettopropane Careers - BambooHR keyless careers JSON (https://palmettopropane.bamboohr.com/careers/list). CC hit ~11. CI run 48237484234: 11 rows exported (HF 429 tolerated where shown). Enabled."
     },
     {
       "code": "palsworks_careers",
@@ -52077,7 +52077,7 @@
       "timeout": 45,
       "max_env": "PALSWORKS_CAREERS_MAX_JOBS_PER_RUN",
       "enabled": true,
-      "notes": "Palsworks Careers - BambooHR keyless careers JSON (https://palsworks.bamboohr.com/careers/list). CC hit ~11."
+      "notes": "Palsworks Careers - BambooHR keyless careers JSON (https://palsworks.bamboohr.com/careers/list). CC hit ~11. CI run 48237514586: 11 rows exported (HF 429 tolerated where shown). Enabled."
     },
     {
       "code": "agua_careers",
@@ -52086,7 +52086,7 @@
       "timeout": 45,
       "max_env": "AGUA_CAREERS_MAX_JOBS_PER_RUN",
       "enabled": true,
-      "notes": "Agua Careers - BambooHR keyless careers JSON (https://agua.bamboohr.com/careers/list). CC hit ~10."
+      "notes": "Agua Careers - BambooHR keyless careers JSON (https://agua.bamboohr.com/careers/list). CC hit ~10. CI run 48236872843: 10 rows exported (HF 429 tolerated where shown). Enabled."
     },
     {
       "code": "doctorshospital_careers",
@@ -52095,7 +52095,7 @@
       "timeout": 45,
       "max_env": "DOCTORSHOSPITAL_CAREERS_MAX_JOBS_PER_RUN",
       "enabled": true,
-      "notes": "Doctorshospital Careers - BambooHR keyless careers JSON (https://doctorshospital.bamboohr.com/careers/list). CC hit ~10."
+      "notes": "Doctorshospital Careers - BambooHR keyless careers JSON (https://doctorshospital.bamboohr.com/careers/list). CC hit ~10. CI run 48236904107: 10 rows exported (HF 429 tolerated where shown). Enabled."
     },
     {
       "code": "niricson_careers",
@@ -52104,7 +52104,7 @@
       "timeout": 45,
       "max_env": "NIRICSON_CAREERS_MAX_JOBS_PER_RUN",
       "enabled": true,
-      "notes": "Niricson Careers - BambooHR keyless careers JSON (https://niricson.bamboohr.com/careers/list). CC hit ~10."
+      "notes": "Niricson Careers - BambooHR keyless careers JSON (https://niricson.bamboohr.com/careers/list). CC hit ~10. CI run 48236960451: 10 rows exported (HF 429 tolerated where shown). Enabled."
     },
     {
       "code": "norson_careers",
@@ -52113,7 +52113,7 @@
       "timeout": 45,
       "max_env": "NORSON_CAREERS_MAX_JOBS_PER_RUN",
       "enabled": true,
-      "notes": "Norson Careers - BambooHR keyless careers JSON (https://norson.bamboohr.com/careers/list). CC hit ~10."
+      "notes": "Norson Careers - BambooHR keyless careers JSON (https://norson.bamboohr.com/careers/list). CC hit ~10. CI run 48237047462: 10 rows exported (HF 429 tolerated where shown). Enabled."
     },
     {
       "code": "nprc_careers",
@@ -52122,7 +52122,7 @@
       "timeout": 45,
       "max_env": "NPRC_CAREERS_MAX_JOBS_PER_RUN",
       "enabled": true,
-      "notes": "Nprc Careers - BambooHR keyless careers JSON (https://nprc.bamboohr.com/careers/list). CC hit ~10."
+      "notes": "Nprc Careers - BambooHR keyless careers JSON (https://nprc.bamboohr.com/careers/list). CC hit ~10. CI run 48237139910: 8 rows exported (HF 429 tolerated where shown). Enabled."
     },
     {
       "code": "ofntsc_careers",
@@ -52131,7 +52131,7 @@
       "timeout": 45,
       "max_env": "OFNTSC_CAREERS_MAX_JOBS_PER_RUN",
       "enabled": true,
-      "notes": "Ofntsc Careers - BambooHR keyless careers JSON (https://ofntsc.bamboohr.com/careers/list). CC hit ~10."
+      "notes": "Ofntsc Careers - BambooHR keyless careers JSON (https://ofntsc.bamboohr.com/careers/list). CC hit ~10. CI run 48237335493: 10 rows exported (HF 429 tolerated where shown). Enabled."
     },
     {
       "code": "onsiteconstructionllc_careers",
@@ -52140,7 +52140,7 @@
       "timeout": 45,
       "max_env": "ONSITECONSTRUCTIONLLC_CAREERS_MAX_JOBS_PER_RUN",
       "enabled": true,
-      "notes": "Onsiteconstructionllc Careers - BambooHR keyless careers JSON (https://onsiteconstructionllc.bamboohr.com/careers/list). CC hit ~10."
+      "notes": "Onsiteconstructionllc Careers - BambooHR keyless careers JSON (https://onsiteconstructionllc.bamboohr.com/careers/list). CC hit ~10. CI run 48237362617: 10 rows exported (HF 429 tolerated where shown). Enabled."
     }
   ]
 }
