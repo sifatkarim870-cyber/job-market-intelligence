@@ -1,0 +1,49 @@
+{
+  "source_code": "constructor_careers",
+  "source_name": "Constructor Careers (Ashby)",
+  "country": "",
+  "base_url": "https://jobs.ashbyhq.com",
+  "listing_path": "/",
+  "listing_json_url": "https://api.ashbyhq.com/posting-api/job-board/constructor",
+  "listing_json_path": "jobs",
+  "listing_json_id_field": "id",
+  "listing_json_url_field": "jobUrl",
+  "listing_json_url_template": "https://jobs.ashbyhq.com/constructor/{id}",
+  "detail_json_from_listing": true,
+  "detail_company_constant": "Constructor",
+  "detail_json_map": {
+    "title": "title",
+    "location": [
+      "location",
+      "address.postalAddress.addressCountry"
+    ],
+    "description": "descriptionPlain",
+    "posted_date": "publishedAt",
+    "employment_type": "employmentType"
+  },
+  "max_pages": 1,
+  "max_jobs_per_run": 60,
+  "min_expected_jobs": 1,
+  "title_priority": "h1,selector,og:title",
+  "detail_url_pattern": "/constructor/",
+  "selectors": {
+    "job_card": "",
+    "job_link": "",
+    "job_title": "h1",
+    "company": "#company",
+    "location": "#location",
+    "description": "#description",
+    "posted_date": "#posted_date",
+    "salary": "#salary",
+    "employment_type": "#employment_type",
+    "skills": ""
+  },
+  "impersonate": "chrome",
+  "user_agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/124.0.0.0 Safari/537.36",
+  "request_timeout_seconds": 30,
+  "inter_request_delay_seconds": 0.5,
+  "currency_iso_code": "USD",
+  "pay_period": "yearly",
+  "country_fallback": "",
+  "min_description_chars": 80
+}
