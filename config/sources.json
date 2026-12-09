@@ -57036,7 +57036,7 @@
       "timeout": 45,
       "max_env": "WORKIDENTITY_CAREERS_MAX_JOBS_PER_RUN",
       "enabled": true,
-      "notes": "Workidentity Careers - Personio keyless search JSON (https://workidentity.jobs.personio.de/search.json). CC hit ~88."
+      "notes": "Workidentity Careers - Personio keyless search JSON (https://workidentity.jobs.personio.de/search.json). CC hit ~88. CI run 48401014100: 60 rows exported (HF 429 tolerated where shown). Enabled."
     },
     {
       "code": "zollsoft_careers",
@@ -57045,7 +57045,7 @@
       "timeout": 45,
       "max_env": "ZOLLSOFT_CAREERS_MAX_JOBS_PER_RUN",
       "enabled": true,
-      "notes": "Zollsoft Careers - Personio keyless search JSON (https://zollsoft.jobs.personio.de/search.json). CC hit ~66."
+      "notes": "Zollsoft Careers - Personio keyless search JSON (https://zollsoft.jobs.personio.de/search.json). CC hit ~66. CI run 48401148504: 60 rows exported (HF 429 tolerated where shown). Enabled."
     },
     {
       "code": "vsg_careers",
@@ -57054,7 +57054,7 @@
       "timeout": 45,
       "max_env": "VSG_CAREERS_MAX_JOBS_PER_RUN",
       "enabled": true,
-      "notes": "Vsg Careers - Personio keyless search JSON (https://vsg.jobs.personio.de/search.json). CC hit ~57."
+      "notes": "Vsg Careers - Personio keyless search JSON (https://vsg.jobs.personio.de/search.json). CC hit ~57. CI run 48400641814: 57 rows exported (HF 429 tolerated where shown). Enabled."
     },
     {
       "code": "watr_careers",
@@ -57063,7 +57063,7 @@
       "timeout": 45,
       "max_env": "WATR_CAREERS_MAX_JOBS_PER_RUN",
       "enabled": true,
-      "notes": "Watr Careers - Personio keyless search JSON (https://watr.jobs.personio.de/search.json). CC hit ~56."
+      "notes": "Watr Careers - Personio keyless search JSON (https://watr.jobs.personio.de/search.json). CC hit ~56. CI run 48400778140: 55 rows exported (HF 429 tolerated where shown). Enabled."
     },
     {
       "code": "wilken_careers",
@@ -57072,7 +57072,7 @@
       "timeout": 45,
       "max_env": "WILKEN_CAREERS_MAX_JOBS_PER_RUN",
       "enabled": true,
-      "notes": "Wilken Careers - Personio keyless search JSON (https://wilken.jobs.personio.de/search.json). CC hit ~33."
+      "notes": "Wilken Careers - Personio keyless search JSON (https://wilken.jobs.personio.de/search.json). CC hit ~33. CI run 48400962431: 33 rows exported (HF 429 tolerated where shown). Enabled."
     },
     {
       "code": "filu_gmbh_careers",
@@ -57081,7 +57081,7 @@
       "timeout": 45,
       "max_env": "FILU_GMBH_CAREERS_MAX_JOBS_PER_RUN",
       "enabled": true,
-      "notes": "Filu Gmbh Careers - Personio keyless search JSON (https://filu-gmbh.jobs.personio.de/search.json). CC hit ~30."
+      "notes": "Filu Gmbh Careers - Personio keyless search JSON (https://filu-gmbh.jobs.personio.de/search.json). CC hit ~30. CI run 48400129348: 30 rows exported (HF 429 tolerated where shown). Enabled."
     },
     {
       "code": "grupoenhol_careers",
@@ -57090,7 +57090,7 @@
       "timeout": 45,
       "max_env": "GRUPOENHOL_CAREERS_MAX_JOBS_PER_RUN",
       "enabled": true,
-      "notes": "Grupoenhol Careers - Personio keyless search JSON (https://grupoenhol.jobs.personio.de/search.json). CC hit ~29."
+      "notes": "Grupoenhol Careers - Personio keyless search JSON (https://grupoenhol.jobs.personio.de/search.json). CC hit ~29. CI run 48400312749: 29 rows exported (HF 429 tolerated where shown). Enabled."
     },
     {
       "code": "goingbeyond_careers",
@@ -57099,7 +57099,7 @@
       "timeout": 45,
       "max_env": "GOINGBEYOND_CAREERS_MAX_JOBS_PER_RUN",
       "enabled": true,
-      "notes": "Goingbeyond Careers - Personio keyless search JSON (https://goingbeyond.jobs.personio.de/search.json). CC hit ~26."
+      "notes": "Goingbeyond Careers - Personio keyless search JSON (https://goingbeyond.jobs.personio.de/search.json). CC hit ~26. CI run 48400265039: 21 rows exported (HF 429 tolerated where shown). Enabled."
     },
     {
       "code": "fmi_careers",
@@ -57108,7 +57108,7 @@
       "timeout": 45,
       "max_env": "FMI_CAREERS_MAX_JOBS_PER_RUN",
       "enabled": true,
-      "notes": "Fmi Careers - Personio keyless search JSON (https://fmi.jobs.personio.de/search.json). CC hit ~25."
+      "notes": "Fmi Careers - Personio keyless search JSON (https://fmi.jobs.personio.de/search.json). CC hit ~25. CI run 48400175821: 25 rows exported (HF 429 tolerated where shown). Enabled."
     },
     {
       "code": "zbf_careers",
@@ -57117,7 +57117,7 @@
       "timeout": 45,
       "max_env": "ZBF_CAREERS_MAX_JOBS_PER_RUN",
       "enabled": true,
-      "notes": "Zbf Careers - Personio keyless search JSON (https://zbf.jobs.personio.de/search.json). CC hit ~24."
+      "notes": "Zbf Careers - Personio keyless search JSON (https://zbf.jobs.personio.de/search.json). CC hit ~24. CI run 48401102142: 24 rows exported (HF 429 tolerated where shown). Enabled."
     },
     {
       "code": "hotel_seeklause_careers",
@@ -57126,7 +57126,7 @@
       "timeout": 45,
       "max_env": "HOTEL_SEEKLAUSE_CAREERS_MAX_JOBS_PER_RUN",
       "enabled": true,
-      "notes": "Hotel Seeklause Careers - Personio keyless search JSON (https://hotel-seeklause.jobs.personio.de/search.json). CC hit ~23."
+      "notes": "Hotel Seeklause Careers - Personio keyless search JSON (https://hotel-seeklause.jobs.personio.de/search.json). CC hit ~23. CI run 48400551640: 23 rows exported (HF 429 tolerated where shown). Enabled."
     },
     {
       "code": "war_child_alliance_careers",
@@ -57135,7 +57135,7 @@
       "timeout": 45,
       "max_env": "WAR_CHILD_ALLIANCE_CAREERS_MAX_JOBS_PER_RUN",
       "enabled": true,
-      "notes": "War Child Alliance Careers - Personio keyless search JSON (https://war-child-alliance.jobs.personio.de/search.json). CC hit ~20."
+      "notes": "War Child Alliance Careers - Personio keyless search JSON (https://war-child-alliance.jobs.personio.de/search.json). CC hit ~20. CI run 48400731422: 16 rows exported (HF 429 tolerated where shown). Enabled."
     },
     {
       "code": "harren_group_careers",
@@ -57144,7 +57144,7 @@
       "timeout": 45,
       "max_env": "HARREN_GROUP_CAREERS_MAX_JOBS_PER_RUN",
       "enabled": true,
-      "notes": "Harren Group Careers - Personio keyless search JSON (https://harren-group.jobs.personio.de/search.json). CC hit ~18."
+      "notes": "Harren Group Careers - Personio keyless search JSON (https://harren-group.jobs.personio.de/search.json). CC hit ~18. CI run 48400410521: 6 rows exported (HF 429 tolerated where shown). Enabled."
     },
     {
       "code": "hairoboticseurope_careers",
@@ -57153,7 +57153,7 @@
       "timeout": 45,
       "max_env": "HAIROBOTICSEUROPE_CAREERS_MAX_JOBS_PER_RUN",
       "enabled": true,
-      "notes": "Hairoboticseurope Careers - Personio keyless search JSON (https://hairoboticseurope.jobs.personio.de/search.json). CC hit ~17."
+      "notes": "Hairoboticseurope Careers - Personio keyless search JSON (https://hairoboticseurope.jobs.personio.de/search.json). CC hit ~17. CI run 48400362018: 17 rows exported (HF 429 tolerated where shown). Enabled."
     },
     {
       "code": "vt_falkenried_careers",
@@ -57162,7 +57162,7 @@
       "timeout": 45,
       "max_env": "VT_FALKENRIED_CAREERS_MAX_JOBS_PER_RUN",
       "enabled": true,
-      "notes": "Vt Falkenried Careers - Personio keyless search JSON (https://vt-falkenried.jobs.personio.de/search.json). CC hit ~15."
+      "notes": "Vt Falkenried Careers - Personio keyless search JSON (https://vt-falkenried.jobs.personio.de/search.json). CC hit ~15. CI run 48400686578: 14 rows exported (HF 429 tolerated where shown). Enabled."
     },
     {
       "code": "weareact3_careers",
@@ -57171,7 +57171,7 @@
       "timeout": 45,
       "max_env": "WEAREACT3_CAREERS_MAX_JOBS_PER_RUN",
       "enabled": true,
-      "notes": "Weareact3 Careers - Personio keyless search JSON (https://weareact3.jobs.personio.de/search.json). CC hit ~15."
+      "notes": "Weareact3 Careers - Personio keyless search JSON (https://weareact3.jobs.personio.de/search.json). CC hit ~15. CI run 48400871107: 3 rows exported (HF 429 tolerated where shown). Enabled."
     },
     {
       "code": "yfoodlabs_careers",
@@ -57180,7 +57180,7 @@
       "timeout": 45,
       "max_env": "YFOODLABS_CAREERS_MAX_JOBS_PER_RUN",
       "enabled": true,
-      "notes": "Yfoodlabs Careers - Personio keyless search JSON (https://yfoodlabs.jobs.personio.de/search.json). CC hit ~15."
+      "notes": "Yfoodlabs Careers - Personio keyless search JSON (https://yfoodlabs.jobs.personio.de/search.json). CC hit ~15. CI run 48401059318: 13 rows exported (HF 429 tolerated where shown). Enabled."
     },
     {
       "code": "watson_farley_williams_llp_careers",
@@ -57189,7 +57189,7 @@
       "timeout": 45,
       "max_env": "WATSON_FARLEY_WILLIAMS_LLP_CAREERS_MAX_JOBS_PER_RUN",
       "enabled": true,
-      "notes": "Watson Farley Williams Llp Careers - Personio keyless search JSON (https://watson-farley-williams-llp.jobs.personio.de/search.json). CC hit ~14."
+      "notes": "Watson Farley Williams Llp Careers - Personio keyless search JSON (https://watson-farley-williams-llp.jobs.personio.de/search.json). CC hit ~14. CI run 48400825426: 13 rows exported (HF 429 tolerated where shown). Enabled."
     },
     {
       "code": "hongfa_europe_gmbh_careers",
@@ -57198,7 +57198,7 @@
       "timeout": 45,
       "max_env": "HONGFA_EUROPE_GMBH_CAREERS_MAX_JOBS_PER_RUN",
       "enabled": true,
-      "notes": "Hongfa Europe Gmbh Careers - Personio keyless search JSON (https://hongfa-europe-gmbh.jobs.personio.de/search.json). CC hit ~12."
+      "notes": "Hongfa Europe Gmbh Careers - Personio keyless search JSON (https://hongfa-europe-gmbh.jobs.personio.de/search.json). CC hit ~12. CI run 48400507366: 8 rows exported (HF 429 tolerated where shown). Enabled."
     },
     {
       "code": "gauss_careers",
@@ -57207,7 +57207,7 @@
       "timeout": 45,
       "max_env": "GAUSS_CAREERS_MAX_JOBS_PER_RUN",
       "enabled": true,
-      "notes": "Gauss Careers - Personio keyless search JSON (https://gauss.jobs.personio.de/search.json). CC hit ~11."
+      "notes": "Gauss Careers - Personio keyless search JSON (https://gauss.jobs.personio.de/search.json). CC hit ~11. CI run 48400220058: 10 rows exported (HF 429 tolerated where shown). Enabled."
     },
     {
       "code": "zpuegmbh_careers",
@@ -57216,7 +57216,7 @@
       "timeout": 45,
       "max_env": "ZPUEGMBH_CAREERS_MAX_JOBS_PER_RUN",
       "enabled": true,
-      "notes": "Zpuegmbh Careers - Personio keyless search JSON (https://zpuegmbh.jobs.personio.de/search.json). CC hit ~11."
+      "notes": "Zpuegmbh Careers - Personio keyless search JSON (https://zpuegmbh.jobs.personio.de/search.json). CC hit ~11. CI run 48401198275: 11 rows exported (HF 429 tolerated where shown). Enabled."
     },
     {
       "code": "hfmi_careers",
@@ -57225,7 +57225,7 @@
       "timeout": 45,
       "max_env": "HFMI_CAREERS_MAX_JOBS_PER_RUN",
       "enabled": true,
-      "notes": "Hfmi Careers - Personio keyless search JSON (https://hfmi.jobs.personio.de/search.json). CC hit ~10."
+      "notes": "Hfmi Careers - Personio keyless search JSON (https://hfmi.jobs.personio.de/search.json). CC hit ~10. CI run 48400455165: 10 rows exported (HF 429 tolerated where shown). Enabled."
     },
     {
       "code": "htr_careers",
@@ -57234,7 +57234,7 @@
       "timeout": 45,
       "max_env": "HTR_CAREERS_MAX_JOBS_PER_RUN",
       "enabled": true,
-      "notes": "Htr Careers - Personio keyless search JSON (https://htr.jobs.personio.de/search.json). CC hit ~10."
+      "notes": "Htr Careers - Personio keyless search JSON (https://htr.jobs.personio.de/search.json). CC hit ~10. CI run 48400597521: 10 rows exported (HF 429 tolerated where shown). Enabled."
     },
     {
       "code": "wellcosan_gmbh_careers",
@@ -57243,7 +57243,7 @@
       "timeout": 45,
       "max_env": "WELLCOSAN_GMBH_CAREERS_MAX_JOBS_PER_RUN",
       "enabled": true,
-      "notes": "Wellcosan Gmbh Careers - Personio keyless search JSON (https://wellcosan-gmbh.jobs.personio.de/search.json). CC hit ~10."
+      "notes": "Wellcosan Gmbh Careers - Personio keyless search JSON (https://wellcosan-gmbh.jobs.personio.de/search.json). CC hit ~10. CI run 48400917878: 10 rows exported (HF 429 tolerated where shown). Enabled."
     }
   ]
 }
