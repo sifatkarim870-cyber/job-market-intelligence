@@ -55992,7 +55992,7 @@
       "timeout": 45,
       "max_env": "IERUSTECHNOLOGIESINC_CAREERS_MAX_JOBS_PER_RUN",
       "enabled": true,
-      "notes": "Ierustechnologiesinc Careers - JobScore HTML board (https://www.jobscore.com/careers/ierustechnologiesinc); list HTML + detail JSON-LD. CC hit ~124."
+      "notes": "Ierustechnologiesinc Careers - JobScore HTML board (https://www.jobscore.com/careers/ierustechnologiesinc); list HTML + detail JSON-LD. CC hit ~124. CI run 48327388675: 60 rows exported (HF 429 tolerated where shown). Enabled."
     },
     {
       "code": "blossom_careers",
@@ -56001,7 +56001,7 @@
       "timeout": 45,
       "max_env": "BLOSSOM_CAREERS_MAX_JOBS_PER_RUN",
       "enabled": true,
-      "notes": "Blossom Careers - JobScore HTML board (https://www.jobscore.com/careers/blossom); list HTML + detail JSON-LD. CC hit ~20."
+      "notes": "Blossom Careers - JobScore HTML board (https://www.jobscore.com/careers/blossom); list HTML + detail JSON-LD. CC hit ~20. CI run 48327185627: 10 rows exported (HF 429 tolerated where shown). Enabled."
     },
     {
       "code": "ariasystems_careers",
@@ -56010,7 +56010,7 @@
       "timeout": 45,
       "max_env": "ARIASYSTEMS_CAREERS_MAX_JOBS_PER_RUN",
       "enabled": true,
-      "notes": "Ariasystems Careers - JobScore HTML board (https://www.jobscore.com/careers/ariasystems); list HTML + detail JSON-LD. CC hit ~18."
+      "notes": "Ariasystems Careers - JobScore HTML board (https://www.jobscore.com/careers/ariasystems); list HTML + detail JSON-LD. CC hit ~18. CI run 48327137325: 9 rows exported (HF 429 tolerated where shown). Enabled."
     },
     {
       "code": "imagetrend_careers",
@@ -56019,7 +56019,7 @@
       "timeout": 45,
       "max_env": "IMAGETREND_CAREERS_MAX_JOBS_PER_RUN",
       "enabled": true,
-      "notes": "Imagetrend Careers - JobScore HTML board (https://www.jobscore.com/careers/imagetrend); list HTML + detail JSON-LD. CC hit ~18."
+      "notes": "Imagetrend Careers - JobScore HTML board (https://www.jobscore.com/careers/imagetrend); list HTML + detail JSON-LD. CC hit ~18. CI run 48327438532: 9 rows exported (HF 429 tolerated where shown). Enabled."
     },
     {
       "code": "pkf_careers",
@@ -56028,7 +56028,7 @@
       "timeout": 45,
       "max_env": "PKF_CAREERS_MAX_JOBS_PER_RUN",
       "enabled": true,
-      "notes": "Pkf Careers - JobScore HTML board (https://www.jobscore.com/careers/pkf); list HTML + detail JSON-LD. CC hit ~18."
+      "notes": "Pkf Careers - JobScore HTML board (https://www.jobscore.com/careers/pkf); list HTML + detail JSON-LD. CC hit ~18. CI run 48328027891: 9 rows exported (HF 429 tolerated where shown). Enabled."
     },
     {
       "code": "lighthousecharter_careers",
@@ -56037,7 +56037,7 @@
       "timeout": 45,
       "max_env": "LIGHTHOUSECHARTER_CAREERS_MAX_JOBS_PER_RUN",
       "enabled": true,
-      "notes": "Lighthousecharter Careers - JobScore HTML board (https://www.jobscore.com/careers/lighthousecharter); list HTML + detail JSON-LD. CC hit ~16."
+      "notes": "Lighthousecharter Careers - JobScore HTML board (https://www.jobscore.com/careers/lighthousecharter); list HTML + detail JSON-LD. CC hit ~16. CI run 48327582124: 8 rows exported (HF 429 tolerated where shown). Enabled."
     },
     {
       "code": "matrixspace_careers",
@@ -56046,7 +56046,7 @@
       "timeout": 45,
       "max_env": "MATRIXSPACE_CAREERS_MAX_JOBS_PER_RUN",
       "enabled": true,
-      "notes": "Matrixspace Careers - JobScore HTML board (https://www.jobscore.com/careers/matrixspace); list HTML + detail JSON-LD. CC hit ~16."
+      "notes": "Matrixspace Careers - JobScore HTML board (https://www.jobscore.com/careers/matrixspace); list HTML + detail JSON-LD. CC hit ~16. CI run 48327934303: 8 rows exported (HF 429 tolerated where shown). Enabled."
     },
     {
       "code": "allogene_careers",
@@ -56055,7 +56055,7 @@
       "timeout": 45,
       "max_env": "ALLOGENE_CAREERS_MAX_JOBS_PER_RUN",
       "enabled": true,
-      "notes": "Allogene Careers - JobScore HTML board (https://www.jobscore.com/careers/allogene); list HTML + detail JSON-LD. CC hit ~14."
+      "notes": "Allogene Careers - JobScore HTML board (https://www.jobscore.com/careers/allogene); list HTML + detail JSON-LD. CC hit ~14. CI run 48327036571: 7 rows exported (HF 429 tolerated where shown). Enabled."
     },
     {
       "code": "iac_careers",
@@ -56064,7 +56064,7 @@
       "timeout": 45,
       "max_env": "IAC_CAREERS_MAX_JOBS_PER_RUN",
       "enabled": true,
-      "notes": "Iac Careers - JobScore HTML board (https://www.jobscore.com/careers/iac); list HTML + detail JSON-LD. CC hit ~14."
+      "notes": "Iac Careers - JobScore HTML board (https://www.jobscore.com/careers/iac); list HTML + detail JSON-LD. CC hit ~14. CI run 48327335836: 7 rows exported (HF 429 tolerated where shown). Enabled."
     },
     {
       "code": "lighthousemi_careers",
@@ -56073,7 +56073,7 @@
       "timeout": 45,
       "max_env": "LIGHTHOUSEMI_CAREERS_MAX_JOBS_PER_RUN",
       "enabled": true,
-      "notes": "Lighthousemi Careers - JobScore HTML board (https://www.jobscore.com/careers/lighthousemi); list HTML + detail JSON-LD. CC hit ~14."
+      "notes": "Lighthousemi Careers - JobScore HTML board (https://www.jobscore.com/careers/lighthousemi); list HTML + detail JSON-LD. CC hit ~14. CI run 48327633121: 7 rows exported (HF 429 tolerated where shown). Enabled."
     },
     {
       "code": "maqsoftware_careers",
@@ -56082,7 +56082,7 @@
       "timeout": 45,
       "max_env": "MAQSOFTWARE_CAREERS_MAX_JOBS_PER_RUN",
       "enabled": true,
-      "notes": "Maqsoftware Careers - JobScore HTML board (https://www.jobscore.com/careers/maqsoftware); list HTML + detail JSON-LD. CC hit ~14."
+      "notes": "Maqsoftware Careers - JobScore HTML board (https://www.jobscore.com/careers/maqsoftware); list HTML + detail JSON-LD. CC hit ~14. CI run 48327835588: 7 rows exported (HF 429 tolerated where shown). Enabled."
     },
     {
       "code": "transitionscounselingandconsulting_careers",
@@ -56091,7 +56091,7 @@
       "timeout": 45,
       "max_env": "TRANSITIONSCOUNSELINGANDCONSULTING_CAREERS_MAX_JOBS_PER_RUN",
       "enabled": true,
-      "notes": "Transitionscounselingandconsulting Careers - JobScore HTML board (https://www.jobscore.com/careers/transitionscounselingandconsulting); list HTML + detail JSON-LD. CC hit ~14."
+      "notes": "Transitionscounselingandconsulting Careers - JobScore HTML board (https://www.jobscore.com/careers/transitionscounselingandconsulting); list HTML + detail JSON-LD. CC hit ~14. CI run 48328272268: 7 rows exported (HF 429 tolerated where shown). Enabled."
     },
     {
       "code": "infanthearingscreeningspecialists_careers",
@@ -56100,7 +56100,7 @@
       "timeout": 45,
       "max_env": "INFANTHEARINGSCREENINGSPECIALISTS_CAREERS_MAX_JOBS_PER_RUN",
       "enabled": true,
-      "notes": "Infanthearingscreeningspecialists Careers - JobScore HTML board (https://www.jobscore.com/careers/infanthearingscreeningspecialists); list HTML + detail JSON-LD. CC hit ~12."
+      "notes": "Infanthearingscreeningspecialists Careers - JobScore HTML board (https://www.jobscore.com/careers/infanthearingscreeningspecialists); list HTML + detail JSON-LD. CC hit ~12. CI run 48327488280: 6 rows exported (HF 429 tolerated where shown). Enabled."
     },
     {
       "code": "lumencor_careers",
@@ -56109,7 +56109,7 @@
       "timeout": 45,
       "max_env": "LUMENCOR_CAREERS_MAX_JOBS_PER_RUN",
       "enabled": true,
-      "notes": "Lumencor Careers - JobScore HTML board (https://www.jobscore.com/careers/lumencor); list HTML + detail JSON-LD. CC hit ~12."
+      "notes": "Lumencor Careers - JobScore HTML board (https://www.jobscore.com/careers/lumencor); list HTML + detail JSON-LD. CC hit ~12. CI run 48327735545: 6 rows exported (HF 429 tolerated where shown). Enabled."
     },
     {
       "code": "magnoliawealthstrategies_careers",
@@ -56118,7 +56118,7 @@
       "timeout": 45,
       "max_env": "MAGNOLIAWEALTHSTRATEGIES_CAREERS_MAX_JOBS_PER_RUN",
       "enabled": true,
-      "notes": "Magnoliawealthstrategies Careers - JobScore HTML board (https://www.jobscore.com/careers/magnoliawealthstrategies); list HTML + detail JSON-LD. CC hit ~12."
+      "notes": "Magnoliawealthstrategies Careers - JobScore HTML board (https://www.jobscore.com/careers/magnoliawealthstrategies); list HTML + detail JSON-LD. CC hit ~12. CI run 48327783897: 6 rows exported (HF 429 tolerated where shown). Enabled."
     },
     {
       "code": "tocaroblue_careers",
@@ -56127,7 +56127,7 @@
       "timeout": 45,
       "max_env": "TOCAROBLUE_CAREERS_MAX_JOBS_PER_RUN",
       "enabled": true,
-      "notes": "Tocaroblue Careers - JobScore HTML board (https://www.jobscore.com/careers/tocaroblue); list HTML + detail JSON-LD. CC hit ~12."
+      "notes": "Tocaroblue Careers - JobScore HTML board (https://www.jobscore.com/careers/tocaroblue); list HTML + detail JSON-LD. CC hit ~12. CI run 48328226083: 6 rows exported (HF 429 tolerated where shown). Enabled."
     },
     {
       "code": "agapepediatrictherapy1_careers",
@@ -56136,7 +56136,7 @@
       "timeout": 45,
       "max_env": "AGAPEPEDIATRICTHERAPY1_CAREERS_MAX_JOBS_PER_RUN",
       "enabled": true,
-      "notes": "Agapepediatrictherapy1 Careers - JobScore HTML board (https://www.jobscore.com/careers/agapepediatrictherapy1); list HTML + detail JSON-LD. CC hit ~10."
+      "notes": "Agapepediatrictherapy1 Careers - JobScore HTML board (https://www.jobscore.com/careers/agapepediatrictherapy1); list HTML + detail JSON-LD. CC hit ~10. CI run 48326986623: 5 rows exported (HF 429 tolerated where shown). Enabled."
     },
     {
       "code": "amayzingkids_careers",
@@ -56145,7 +56145,7 @@
       "timeout": 45,
       "max_env": "AMAYZINGKIDS_CAREERS_MAX_JOBS_PER_RUN",
       "enabled": true,
-      "notes": "Amayzingkids Careers - JobScore HTML board (https://www.jobscore.com/careers/amayzingkids); list HTML + detail JSON-LD. CC hit ~10."
+      "notes": "Amayzingkids Careers - JobScore HTML board (https://www.jobscore.com/careers/amayzingkids); list HTML + detail JSON-LD. CC hit ~10. CI run 48327085772: 5 rows exported (HF 429 tolerated where shown). Enabled."
     },
     {
       "code": "cendyn_careers",
@@ -56154,7 +56154,7 @@
       "timeout": 45,
       "max_env": "CENDYN_CAREERS_MAX_JOBS_PER_RUN",
       "enabled": true,
-      "notes": "Cendyn Careers - JobScore HTML board (https://www.jobscore.com/careers/cendyn); list HTML + detail JSON-LD. CC hit ~10."
+      "notes": "Cendyn Careers - JobScore HTML board (https://www.jobscore.com/careers/cendyn); list HTML + detail JSON-LD. CC hit ~10. CI run 48327235284: 5 rows exported (HF 429 tolerated where shown). Enabled."
     },
     {
       "code": "hotworxfranchisingllc_careers",
@@ -56163,7 +56163,7 @@
       "timeout": 45,
       "max_env": "HOTWORXFRANCHISINGLLC_CAREERS_MAX_JOBS_PER_RUN",
       "enabled": true,
-      "notes": "Hotworxfranchisingllc Careers - JobScore HTML board (https://www.jobscore.com/careers/hotworxfranchisingllc); list HTML + detail JSON-LD. CC hit ~10."
+      "notes": "Hotworxfranchisingllc Careers - JobScore HTML board (https://www.jobscore.com/careers/hotworxfranchisingllc); list HTML + detail JSON-LD. CC hit ~10. CI run 48327285979: 5 rows exported (HF 429 tolerated where shown). Enabled."
     },
     {
       "code": "intelligencefederal_careers",
@@ -56172,7 +56172,7 @@
       "timeout": 45,
       "max_env": "INTELLIGENCEFEDERAL_CAREERS_MAX_JOBS_PER_RUN",
       "enabled": true,
-      "notes": "Intelligencefederal Careers - JobScore HTML board (https://www.jobscore.com/careers/intelligencefederal); list HTML + detail JSON-LD. CC hit ~10."
+      "notes": "Intelligencefederal Careers - JobScore HTML board (https://www.jobscore.com/careers/intelligencefederal); list HTML + detail JSON-LD. CC hit ~10. CI run 48327533410: 5 rows exported (HF 429 tolerated where shown). Enabled."
     },
     {
       "code": "lioher_careers",
@@ -56181,7 +56181,7 @@
       "timeout": 45,
       "max_env": "LIOHER_CAREERS_MAX_JOBS_PER_RUN",
       "enabled": true,
-      "notes": "Lioher Careers - JobScore HTML board (https://www.jobscore.com/careers/lioher); list HTML + detail JSON-LD. CC hit ~10."
+      "notes": "Lioher Careers - JobScore HTML board (https://www.jobscore.com/careers/lioher); list HTML + detail JSON-LD. CC hit ~10. CI run 48327684218: 5 rows exported (HF 429 tolerated where shown). Enabled."
     },
     {
       "code": "massmutualgreatlakes_careers",
@@ -56190,7 +56190,7 @@
       "timeout": 45,
       "max_env": "MASSMUTUALGREATLAKES_CAREERS_MAX_JOBS_PER_RUN",
       "enabled": true,
-      "notes": "Massmutualgreatlakes Careers - JobScore HTML board (https://www.jobscore.com/careers/massmutualgreatlakes); list HTML + detail JSON-LD. CC hit ~10."
+      "notes": "Massmutualgreatlakes Careers - JobScore HTML board (https://www.jobscore.com/careers/massmutualgreatlakes); list HTML + detail JSON-LD. CC hit ~10. CI run 48327885168: 5 rows exported (HF 429 tolerated where shown). Enabled."
     },
     {
       "code": "medsidehealthcare_careers",
@@ -56199,7 +56199,7 @@
       "timeout": 45,
       "max_env": "MEDSIDEHEALTHCARE_CAREERS_MAX_JOBS_PER_RUN",
       "enabled": true,
-      "notes": "Medsidehealthcare Careers - JobScore HTML board (https://www.jobscore.com/careers/medsidehealthcare); list HTML + detail JSON-LD. CC hit ~10."
+      "notes": "Medsidehealthcare Careers - JobScore HTML board (https://www.jobscore.com/careers/medsidehealthcare); list HTML + detail JSON-LD. CC hit ~10. CI run 48327981319: 4 rows exported (HF 429 tolerated where shown). Enabled."
     },
     {
       "code": "predactiv_careers",
@@ -56208,7 +56208,7 @@
       "timeout": 45,
       "max_env": "PREDACTIV_CAREERS_MAX_JOBS_PER_RUN",
       "enabled": true,
-      "notes": "Predactiv Careers - JobScore HTML board (https://www.jobscore.com/careers/predactiv); list HTML + detail JSON-LD. CC hit ~10."
+      "notes": "Predactiv Careers - JobScore HTML board (https://www.jobscore.com/careers/predactiv); list HTML + detail JSON-LD. CC hit ~10. CI run 48328077359: 5 rows exported (HF 429 tolerated where shown). Enabled."
     },
     {
       "code": "shelterassociationofwashtenawcounty_careers",
@@ -56217,7 +56217,7 @@
       "timeout": 45,
       "max_env": "SHELTERASSOCIATIONOFWASHTENAWCOUNTY_CAREERS_MAX_JOBS_PER_RUN",
       "enabled": true,
-      "notes": "Shelterassociationofwashtenawcounty Careers - JobScore HTML board (https://www.jobscore.com/careers/shelterassociationofwashtenawcounty); list HTML + detail JSON-LD. CC hit ~10."
+      "notes": "Shelterassociationofwashtenawcounty Careers - JobScore HTML board (https://www.jobscore.com/careers/shelterassociationofwashtenawcounty); list HTML + detail JSON-LD. CC hit ~10. CI run 48328128598: 5 rows exported (HF 429 tolerated where shown). Enabled."
     },
     {
       "code": "team4kids_careers",
@@ -56226,7 +56226,7 @@
       "timeout": 45,
       "max_env": "TEAM4KIDS_CAREERS_MAX_JOBS_PER_RUN",
       "enabled": true,
-      "notes": "Team4kids Careers - JobScore HTML board (https://www.jobscore.com/careers/team4kids); list HTML + detail JSON-LD. CC hit ~10."
+      "notes": "Team4kids Careers - JobScore HTML board (https://www.jobscore.com/careers/team4kids); list HTML + detail JSON-LD. CC hit ~10. CI run 48328176789: 4 rows exported (HF 429 tolerated where shown). Enabled."
     }
   ]
 }
