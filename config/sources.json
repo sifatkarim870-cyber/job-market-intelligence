@@ -56811,7 +56811,7 @@
       "timeout": 45,
       "max_env": "MARITIMEFINANCIAL_CAREERS_MAX_JOBS_PER_RUN",
       "enabled": true,
-      "notes": "Maritimefinancial Careers - BambooHR keyless careers JSON (https://maritimefinancial.bamboohr.com/careers/list). CC hit ~10."
+      "notes": "Maritimefinancial Careers - BambooHR keyless careers JSON (https://maritimefinancial.bamboohr.com/careers/list). CC hit ~10. CI run 48372892267: 10 rows exported (HF 429 tolerated where shown). Enabled."
     }
   ]
 }
