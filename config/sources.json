@@ -56785,6 +56785,24 @@
       "max_env": "KLINIKHOCHRIED_CAREERS_MAX_JOBS_PER_RUN",
       "enabled": true,
       "notes": "Klinikhochried Careers - softgarden HTML board (https://klinikhochried.softgarden.io); list HTML + detail JSON-LD. probe hit ~10. CI run 48348885931: 10 rows exported (HF 429 tolerated where shown). Enabled."
+    },
+    {
+      "code": "activesurfaces_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 45,
+      "max_env": "ACTIVESURFACES_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "Activesurfaces Careers - JobScore HTML board (https://www.jobscore.com/careers/activesurfaces); list HTML + detail JSON-LD. CC hit ~14."
+    },
+    {
+      "code": "ampersandpeople_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 45,
+      "max_env": "AMPERSANDPEOPLE_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "Ampersandpeople Careers - JobScore HTML board (https://www.jobscore.com/careers/ampersandpeople); list HTML + detail JSON-LD. CC hit ~10."
     }
   ]
 }
