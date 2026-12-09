@@ -52149,7 +52149,7 @@
       "timeout": 45,
       "max_env": "ATUAUTO_TEILE_UNGER_CAREERS_MAX_JOBS_PER_RUN",
       "enabled": true,
-      "notes": "Atuauto Teile Unger Careers - SmartRecruiters keyless postings API (api.smartrecruiters.com/v1/companies/atuauto-teile-unger/postings); list+detail JSON. CC hit ~569."
+      "notes": "Atuauto Teile Unger Careers - SmartRecruiters keyless postings API (api.smartrecruiters.com/v1/companies/atuauto-teile-unger/postings); list+detail JSON. CC hit ~569. CI run 48242641775: 60 rows exported (HF 429 tolerated where shown). Enabled."
     },
     {
       "code": "frasersgroup_careers",
@@ -52158,7 +52158,7 @@
       "timeout": 45,
       "max_env": "FRASERSGROUP_CAREERS_MAX_JOBS_PER_RUN",
       "enabled": true,
-      "notes": "Frasersgroup Careers - SmartRecruiters keyless postings API (api.smartrecruiters.com/v1/companies/frasersgroup/postings); list+detail JSON. CC hit ~376."
+      "notes": "Frasersgroup Careers - SmartRecruiters keyless postings API (api.smartrecruiters.com/v1/companies/frasersgroup/postings); list+detail JSON. CC hit ~376. CI run 48242984965: 60 rows exported (HF 429 tolerated where shown). Enabled."
     },
     {
       "code": "apmgroup_careers",
@@ -52167,7 +52167,7 @@
       "timeout": 45,
       "max_env": "APMGROUP_CAREERS_MAX_JOBS_PER_RUN",
       "enabled": true,
-      "notes": "Apmgroup Careers - SmartRecruiters keyless postings API (api.smartrecruiters.com/v1/companies/apmgroup/postings); list+detail JSON. CC hit ~348."
+      "notes": "Apmgroup Careers - SmartRecruiters keyless postings API (api.smartrecruiters.com/v1/companies/apmgroup/postings); list+detail JSON. CC hit ~348. CI run 48242520630: 59 rows exported (HF 429 tolerated where shown). Enabled."
     },
     {
       "code": "aldistores_careers",
@@ -52176,7 +52176,7 @@
       "timeout": 45,
       "max_env": "ALDISTORES_CAREERS_MAX_JOBS_PER_RUN",
       "enabled": true,
-      "notes": "Aldistores Careers - SmartRecruiters keyless postings API (api.smartrecruiters.com/v1/companies/aldistores/postings); list+detail JSON. CC hit ~292."
+      "notes": "Aldistores Careers - SmartRecruiters keyless postings API (api.smartrecruiters.com/v1/companies/aldistores/postings); list+detail JSON. CC hit ~292. CI run 48242368514: 60 rows exported (HF 429 tolerated where shown). Enabled."
     },
     {
       "code": "apf_entreprises_careers",
@@ -52185,7 +52185,7 @@
       "timeout": 45,
       "max_env": "APF_ENTREPRISES_CAREERS_MAX_JOBS_PER_RUN",
       "enabled": true,
-      "notes": "Apf Entreprises Careers - SmartRecruiters keyless postings API (api.smartrecruiters.com/v1/companies/apf-entreprises/postings); list+detail JSON. CC hit ~217."
+      "notes": "Apf Entreprises Careers - SmartRecruiters keyless postings API (api.smartrecruiters.com/v1/companies/apf-entreprises/postings); list+detail JSON. CC hit ~217. CI run 48242490974: 60 rows exported (HF 429 tolerated where shown). Enabled."
     },
     {
       "code": "accorcorpo_careers",
@@ -52194,7 +52194,7 @@
       "timeout": 45,
       "max_env": "ACCORCORPO_CAREERS_MAX_JOBS_PER_RUN",
       "enabled": true,
-      "notes": "Accorcorpo Careers - SmartRecruiters keyless postings API (api.smartrecruiters.com/v1/companies/accorcorpo/postings); list+detail JSON. CC hit ~199."
+      "notes": "Accorcorpo Careers - SmartRecruiters keyless postings API (api.smartrecruiters.com/v1/companies/accorcorpo/postings); list+detail JSON. CC hit ~199. CI run 48242033070: 60 rows exported (HF 429 tolerated where shown). Enabled."
     },
     {
       "code": "aboutyougmbh_careers",
@@ -52203,7 +52203,7 @@
       "timeout": 45,
       "max_env": "ABOUTYOUGMBH_CAREERS_MAX_JOBS_PER_RUN",
       "enabled": true,
-      "notes": "Aboutyougmbh Careers - SmartRecruiters keyless postings API (api.smartrecruiters.com/v1/companies/aboutyougmbh/postings); list+detail JSON. CC hit ~165."
+      "notes": "Aboutyougmbh Careers - SmartRecruiters keyless postings API (api.smartrecruiters.com/v1/companies/aboutyougmbh/postings); list+detail JSON. CC hit ~165. CI run 48241975270: 60 rows exported (HF 429 tolerated where shown). Enabled."
     },
     {
       "code": "agtechnologies1_careers",
@@ -52212,7 +52212,7 @@
       "timeout": 45,
       "max_env": "AGTECHNOLOGIES1_CAREERS_MAX_JOBS_PER_RUN",
       "enabled": true,
-      "notes": "Agtechnologies1 Careers - SmartRecruiters keyless postings API (api.smartrecruiters.com/v1/companies/agtechnologies1/postings); list+detail JSON. CC hit ~163."
+      "notes": "Agtechnologies1 Careers - SmartRecruiters keyless postings API (api.smartrecruiters.com/v1/companies/agtechnologies1/postings); list+detail JSON. CC hit ~163. CI run 48242305494: 58 rows exported (HF 429 tolerated where shown). Enabled."
     },
     {
       "code": "abanohealthcare_careers",
@@ -52221,7 +52221,7 @@
       "timeout": 45,
       "max_env": "ABANOHEALTHCARE_CAREERS_MAX_JOBS_PER_RUN",
       "enabled": true,
-      "notes": "Abanohealthcare Careers - SmartRecruiters keyless postings API (api.smartrecruiters.com/v1/companies/abanohealthcare/postings); list+detail JSON. CC hit ~150."
+      "notes": "Abanohealthcare Careers - SmartRecruiters keyless postings API (api.smartrecruiters.com/v1/companies/abanohealthcare/postings); list+detail JSON. CC hit ~150. CI run 48241916334: 60 rows exported (HF 429 tolerated where shown). Enabled."
     },
     {
       "code": "awpsafety_careers",
@@ -52230,7 +52230,7 @@
       "timeout": 45,
       "max_env": "AWPSAFETY_CAREERS_MAX_JOBS_PER_RUN",
       "enabled": true,
-      "notes": "Awpsafety Careers - SmartRecruiters keyless postings API (api.smartrecruiters.com/v1/companies/awpsafety/postings); list+detail JSON. CC hit ~141."
+      "notes": "Awpsafety Careers - SmartRecruiters keyless postings API (api.smartrecruiters.com/v1/companies/awpsafety/postings); list+detail JSON. CC hit ~141. CI run 48242701670: 60 rows exported (HF 429 tolerated where shown). Enabled."
     },
     {
       "code": "flink3_careers",
@@ -52239,7 +52239,7 @@
       "timeout": 45,
       "max_env": "FLINK3_CAREERS_MAX_JOBS_PER_RUN",
       "enabled": true,
-      "notes": "Flink3 Careers - SmartRecruiters keyless postings API (api.smartrecruiters.com/v1/companies/flink3/postings); list+detail JSON. CC hit ~103."
+      "notes": "Flink3 Careers - SmartRecruiters keyless postings API (api.smartrecruiters.com/v1/companies/flink3/postings); list+detail JSON. CC hit ~103. CI run 48242947821: 60 rows exported (HF 429 tolerated where shown). Enabled."
     },
     {
       "code": "californiaclosets_careers",
@@ -52248,7 +52248,7 @@
       "timeout": 45,
       "max_env": "CALIFORNIACLOSETS_CAREERS_MAX_JOBS_PER_RUN",
       "enabled": true,
-      "notes": "Californiaclosets Careers - SmartRecruiters keyless postings API (api.smartrecruiters.com/v1/companies/californiaclosets/postings); list+detail JSON. CC hit ~97."
+      "notes": "Californiaclosets Careers - SmartRecruiters keyless postings API (api.smartrecruiters.com/v1/companies/californiaclosets/postings); list+detail JSON. CC hit ~97. CI run 48242793303: 60 rows exported (HF 429 tolerated where shown). Enabled."
     },
     {
       "code": "epsa_careers",
@@ -52257,7 +52257,7 @@
       "timeout": 45,
       "max_env": "EPSA_CAREERS_MAX_JOBS_PER_RUN",
       "enabled": true,
-      "notes": "Epsa Careers - SmartRecruiters keyless postings API (api.smartrecruiters.com/v1/companies/epsa/postings); list+detail JSON. CC hit ~94."
+      "notes": "Epsa Careers - SmartRecruiters keyless postings API (api.smartrecruiters.com/v1/companies/epsa/postings); list+detail JSON. CC hit ~94. CI run 48242879718: 60 rows exported (HF 429 tolerated where shown). Enabled."
     },
     {
       "code": "atparchitekteningenieure_careers",
@@ -52266,7 +52266,7 @@
       "timeout": 45,
       "max_env": "ATPARCHITEKTENINGENIEURE_CAREERS_MAX_JOBS_PER_RUN",
       "enabled": true,
-      "notes": "Atparchitekteningenieure Careers - SmartRecruiters keyless postings API (api.smartrecruiters.com/v1/companies/atparchitekteningenieure/postings); list+detail JSON. CC hit ~85."
+      "notes": "Atparchitekteningenieure Careers - SmartRecruiters keyless postings API (api.smartrecruiters.com/v1/companies/atparchitekteningenieure/postings); list+detail JSON. CC hit ~85. CI run 48242612141: 60 rows exported (HF 429 tolerated where shown). Enabled."
     },
     {
       "code": "ahrcnyc1_careers",
@@ -52275,7 +52275,7 @@
       "timeout": 45,
       "max_env": "AHRCNYC1_CAREERS_MAX_JOBS_PER_RUN",
       "enabled": true,
-      "notes": "Ahrcnyc1 Careers - SmartRecruiters keyless postings API (api.smartrecruiters.com/v1/companies/ahrcnyc1/postings); list+detail JSON. CC hit ~74."
+      "notes": "Ahrcnyc1 Careers - SmartRecruiters keyless postings API (api.smartrecruiters.com/v1/companies/ahrcnyc1/postings); list+detail JSON. CC hit ~74. CI run 48242338301: 60 rows exported (HF 429 tolerated where shown). Enabled."
     },
     {
       "code": "bsinternational_careers",
@@ -52284,7 +52284,7 @@
       "timeout": 45,
       "max_env": "BSINTERNATIONAL_CAREERS_MAX_JOBS_PER_RUN",
       "enabled": true,
-      "notes": "Bsinternational Careers - SmartRecruiters keyless postings API (api.smartrecruiters.com/v1/companies/bsinternational/postings); list+detail JSON. CC hit ~72."
+      "notes": "Bsinternational Careers - SmartRecruiters keyless postings API (api.smartrecruiters.com/v1/companies/bsinternational/postings); list+detail JSON. CC hit ~72. CI run 48242764550: 60 rows exported (HF 429 tolerated where shown). Enabled."
     },
     {
       "code": "alterea_careers",
@@ -52293,7 +52293,7 @@
       "timeout": 45,
       "max_env": "ALTEREA_CAREERS_MAX_JOBS_PER_RUN",
       "enabled": true,
-      "notes": "Alterea Careers - SmartRecruiters keyless postings API (api.smartrecruiters.com/v1/companies/alterea/postings); list+detail JSON. CC hit ~64."
+      "notes": "Alterea Careers - SmartRecruiters keyless postings API (api.smartrecruiters.com/v1/companies/alterea/postings); list+detail JSON. CC hit ~64. CI run 48242431276: 60 rows exported (HF 429 tolerated where shown). Enabled."
     },
     {
       "code": "asifr_careers",
@@ -52302,7 +52302,7 @@
       "timeout": 45,
       "max_env": "ASIFR_CAREERS_MAX_JOBS_PER_RUN",
       "enabled": true,
-      "notes": "Asifr Careers - SmartRecruiters keyless postings API (api.smartrecruiters.com/v1/companies/asifr/postings); list+detail JSON. CC hit ~49."
+      "notes": "Asifr Careers - SmartRecruiters keyless postings API (api.smartrecruiters.com/v1/companies/asifr/postings); list+detail JSON. CC hit ~49. CI run 48242551940: 49 rows exported (HF 429 tolerated where shown). Enabled."
     },
     {
       "code": "altarea_careers",
@@ -52311,7 +52311,7 @@
       "timeout": 45,
       "max_env": "ALTAREA_CAREERS_MAX_JOBS_PER_RUN",
       "enabled": true,
-      "notes": "Altarea Careers - SmartRecruiters keyless postings API (api.smartrecruiters.com/v1/companies/altarea/postings); list+detail JSON. CC hit ~42."
+      "notes": "Altarea Careers - SmartRecruiters keyless postings API (api.smartrecruiters.com/v1/companies/altarea/postings); list+detail JSON. CC hit ~42. CI run 48242398804: 42 rows exported (HF 429 tolerated where shown). Enabled."
     },
     {
       "code": "advens_careers",
@@ -52320,7 +52320,7 @@
       "timeout": 45,
       "max_env": "ADVENS_CAREERS_MAX_JOBS_PER_RUN",
       "enabled": true,
-      "notes": "Advens Careers - SmartRecruiters keyless postings API (api.smartrecruiters.com/v1/companies/advens/postings); list+detail JSON. CC hit ~39."
+      "notes": "Advens Careers - SmartRecruiters keyless postings API (api.smartrecruiters.com/v1/companies/advens/postings); list+detail JSON. CC hit ~39. CI run 48242238814: 39 rows exported (HF 429 tolerated where shown). Enabled."
     },
     {
       "code": "acumensolutions_careers",
@@ -52329,7 +52329,7 @@
       "timeout": 45,
       "max_env": "ACUMENSOLUTIONS_CAREERS_MAX_JOBS_PER_RUN",
       "enabled": true,
-      "notes": "Acumensolutions Careers - SmartRecruiters keyless postings API (api.smartrecruiters.com/v1/companies/acumensolutions/postings); list+detail JSON. CC hit ~38."
+      "notes": "Acumensolutions Careers - SmartRecruiters keyless postings API (api.smartrecruiters.com/v1/companies/acumensolutions/postings); list+detail JSON. CC hit ~38. CI run 48242182030: 38 rows exported (HF 429 tolerated where shown). Enabled."
     },
     {
       "code": "afca_careers",
@@ -52338,7 +52338,7 @@
       "timeout": 45,
       "max_env": "AFCA_CAREERS_MAX_JOBS_PER_RUN",
       "enabled": true,
-      "notes": "Afca Careers - SmartRecruiters keyless postings API (api.smartrecruiters.com/v1/companies/afca/postings); list+detail JSON. CC hit ~35."
+      "notes": "Afca Careers - SmartRecruiters keyless postings API (api.smartrecruiters.com/v1/companies/afca/postings); list+detail JSON. CC hit ~35. CI run 48242272627: 35 rows exported (HF 429 tolerated where shown). Enabled."
     },
     {
       "code": "atlas4_careers",
@@ -52347,7 +52347,7 @@
       "timeout": 45,
       "max_env": "ATLAS4_CAREERS_MAX_JOBS_PER_RUN",
       "enabled": true,
-      "notes": "Atlas4 Careers - SmartRecruiters keyless postings API (api.smartrecruiters.com/v1/companies/atlas4/postings); list+detail JSON. CC hit ~34."
+      "notes": "Atlas4 Careers - SmartRecruiters keyless postings API (api.smartrecruiters.com/v1/companies/atlas4/postings); list+detail JSON. CC hit ~34. CI run 48242582189: 34 rows exported (HF 429 tolerated where shown). Enabled."
     },
     {
       "code": "acetate_careers",
@@ -52356,7 +52356,7 @@
       "timeout": 45,
       "max_env": "ACETATE_CAREERS_MAX_JOBS_PER_RUN",
       "enabled": true,
-      "notes": "Acetate Careers - SmartRecruiters keyless postings API (api.smartrecruiters.com/v1/companies/acetate/postings); list+detail JSON. CC hit ~34."
+      "notes": "Acetate Careers - SmartRecruiters keyless postings API (api.smartrecruiters.com/v1/companies/acetate/postings); list+detail JSON. CC hit ~34. CI run 48242063350: 34 rows exported (HF 429 tolerated where shown). Enabled."
     },
     {
       "code": "act_on_careers",
@@ -52365,7 +52365,7 @@
       "timeout": 45,
       "max_env": "ACT_ON_CAREERS_MAX_JOBS_PER_RUN",
       "enabled": true,
-      "notes": "Act On Careers - SmartRecruiters keyless postings API (api.smartrecruiters.com/v1/companies/act-on/postings); list+detail JSON. CC hit ~32."
+      "notes": "Act On Careers - SmartRecruiters keyless postings API (api.smartrecruiters.com/v1/companies/act-on/postings); list+detail JSON. CC hit ~32. CI run 48242126042: 32 rows exported (HF 429 tolerated where shown). Enabled."
     },
     {
       "code": "christschurchofthevalley_careers",
@@ -52374,7 +52374,7 @@
       "timeout": 45,
       "max_env": "CHRISTSCHURCHOFTHEVALLEY_CAREERS_MAX_JOBS_PER_RUN",
       "enabled": true,
-      "notes": "Christschurchofthevalley Careers - SmartRecruiters keyless postings API (api.smartrecruiters.com/v1/companies/christschurchofthevalley/postings); list+detail JSON. CC hit ~31."
+      "notes": "Christschurchofthevalley Careers - SmartRecruiters keyless postings API (api.smartrecruiters.com/v1/companies/christschurchofthevalley/postings); list+detail JSON. CC hit ~31. CI run 48242821965: 31 rows exported (HF 429 tolerated where shown). Enabled."
     },
     {
       "code": "acumatica_careers",
@@ -52383,7 +52383,7 @@
       "timeout": 45,
       "max_env": "ACUMATICA_CAREERS_MAX_JOBS_PER_RUN",
       "enabled": true,
-      "notes": "Acumatica Careers - SmartRecruiters keyless postings API (api.smartrecruiters.com/v1/companies/acumatica/postings); list+detail JSON. CC hit ~28."
+      "notes": "Acumatica Careers - SmartRecruiters keyless postings API (api.smartrecruiters.com/v1/companies/acumatica/postings); list+detail JSON. CC hit ~28. CI run 48242153813: 28 rows exported (HF 429 tolerated where shown). Enabled."
     },
     {
       "code": "adgagroupconsultantsinc1_careers",
@@ -52392,7 +52392,7 @@
       "timeout": 45,
       "max_env": "ADGAGROUPCONSULTANTSINC1_CAREERS_MAX_JOBS_PER_RUN",
       "enabled": true,
-      "notes": "Adgagroupconsultantsinc1 Careers - SmartRecruiters keyless postings API (api.smartrecruiters.com/v1/companies/adgagroupconsultantsinc1/postings); list+detail JSON. CC hit ~23."
+      "notes": "Adgagroupconsultantsinc1 Careers - SmartRecruiters keyless postings API (api.smartrecruiters.com/v1/companies/adgagroupconsultantsinc1/postings); list+detail JSON. CC hit ~23. CI run 48242210039: 23 rows exported (HF 429 tolerated where shown). Enabled."
     },
     {
       "code": "crowninnovationsinc_careers",
@@ -52401,7 +52401,7 @@
       "timeout": 45,
       "max_env": "CROWNINNOVATIONSINC_CAREERS_MAX_JOBS_PER_RUN",
       "enabled": true,
-      "notes": "Crowninnovationsinc Careers - SmartRecruiters keyless postings API (api.smartrecruiters.com/v1/companies/crowninnovationsinc/postings); list+detail JSON. CC hit ~21."
+      "notes": "Crowninnovationsinc Careers - SmartRecruiters keyless postings API (api.smartrecruiters.com/v1/companies/crowninnovationsinc/postings); list+detail JSON. CC hit ~21. CI run 48242851074: 21 rows exported (HF 429 tolerated where shown). Enabled."
     },
     {
       "code": "altexsa_careers",
@@ -52410,7 +52410,7 @@
       "timeout": 45,
       "max_env": "ALTEXSA_CAREERS_MAX_JOBS_PER_RUN",
       "enabled": true,
-      "notes": "Altexsa Careers - SmartRecruiters keyless postings API (api.smartrecruiters.com/v1/companies/altexsa/postings); list+detail JSON. CC hit ~21."
+      "notes": "Altexsa Careers - SmartRecruiters keyless postings API (api.smartrecruiters.com/v1/companies/altexsa/postings); list+detail JSON. CC hit ~21. CI run 48242461010: 21 rows exported (HF 429 tolerated where shown). Enabled."
     },
     {
       "code": "abinbev1_careers",
@@ -52419,7 +52419,7 @@
       "timeout": 45,
       "max_env": "ABINBEV1_CAREERS_MAX_JOBS_PER_RUN",
       "enabled": true,
-      "notes": "Abinbev1 Careers - SmartRecruiters keyless postings API (api.smartrecruiters.com/v1/companies/abinbev1/postings); list+detail JSON. CC hit ~15."
+      "notes": "Abinbev1 Careers - SmartRecruiters keyless postings API (api.smartrecruiters.com/v1/companies/abinbev1/postings); list+detail JSON. CC hit ~15. CI run 48241945840: 15 rows exported (HF 429 tolerated where shown). Enabled."
     },
     {
       "code": "achieve1_careers",
@@ -52428,7 +52428,7 @@
       "timeout": 45,
       "max_env": "ACHIEVE1_CAREERS_MAX_JOBS_PER_RUN",
       "enabled": true,
-      "notes": "Achieve1 Careers - SmartRecruiters keyless postings API (api.smartrecruiters.com/v1/companies/achieve1/postings); list+detail JSON. CC hit ~15."
+      "notes": "Achieve1 Careers - SmartRecruiters keyless postings API (api.smartrecruiters.com/v1/companies/achieve1/postings); list+detail JSON. CC hit ~15. CI run 48242093592: 15 rows exported (HF 429 tolerated where shown). Enabled."
     },
     {
       "code": "europeanhomecaregmbh_careers",
@@ -52437,7 +52437,7 @@
       "timeout": 45,
       "max_env": "EUROPEANHOMECAREGMBH_CAREERS_MAX_JOBS_PER_RUN",
       "enabled": true,
-      "notes": "Europeanhomecaregmbh Careers - SmartRecruiters keyless postings API (api.smartrecruiters.com/v1/companies/europeanhomecaregmbh/postings); list+detail JSON. CC hit ~14."
+      "notes": "Europeanhomecaregmbh Careers - SmartRecruiters keyless postings API (api.smartrecruiters.com/v1/companies/europeanhomecaregmbh/postings); list+detail JSON. CC hit ~14. CI run 48242911644: 14 rows exported (HF 429 tolerated where shown). Enabled."
     },
     {
       "code": "avancogmbh_careers",
@@ -52446,7 +52446,7 @@
       "timeout": 45,
       "max_env": "AVANCOGMBH_CAREERS_MAX_JOBS_PER_RUN",
       "enabled": true,
-      "notes": "Avancogmbh Careers - SmartRecruiters keyless postings API (api.smartrecruiters.com/v1/companies/avancogmbh/postings); list+detail JSON. CC hit ~11."
+      "notes": "Avancogmbh Careers - SmartRecruiters keyless postings API (api.smartrecruiters.com/v1/companies/avancogmbh/postings); list+detail JSON. CC hit ~11. CI run 48242672728: 11 rows exported (HF 429 tolerated where shown). Enabled."
     },
     {
       "code": "abuserefugeorg_careers",
@@ -52455,7 +52455,7 @@
       "timeout": 45,
       "max_env": "ABUSEREFUGEORG_CAREERS_MAX_JOBS_PER_RUN",
       "enabled": true,
-      "notes": "Abuserefugeorg Careers - SmartRecruiters keyless postings API (api.smartrecruiters.com/v1/companies/abuserefugeorg/postings); list+detail JSON. CC hit ~10."
+      "notes": "Abuserefugeorg Careers - SmartRecruiters keyless postings API (api.smartrecruiters.com/v1/companies/abuserefugeorg/postings); list+detail JSON. CC hit ~10. CI run 48242004963: 10 rows exported (HF 429 tolerated where shown). Enabled."
     },
     {
       "code": "bci2_careers",
@@ -52464,7 +52464,7 @@
       "timeout": 45,
       "max_env": "BCI2_CAREERS_MAX_JOBS_PER_RUN",
       "enabled": true,
-      "notes": "Bci2 Careers - SmartRecruiters keyless postings API (api.smartrecruiters.com/v1/companies/bci2/postings); list+detail JSON. CC hit ~10."
+      "notes": "Bci2 Careers - SmartRecruiters keyless postings API (api.smartrecruiters.com/v1/companies/bci2/postings); list+detail JSON. CC hit ~10. CI run 48242732889: 10 rows exported (HF 429 tolerated where shown). Enabled."
     },
     {
       "code": "kmstechnology1_careers",
@@ -52473,7 +52473,7 @@
       "timeout": 45,
       "max_env": "KMSTECHNOLOGY1_CAREERS_MAX_JOBS_PER_RUN",
       "enabled": true,
-      "notes": "Kmstechnology1 Careers - SmartRecruiters keyless postings API (api.smartrecruiters.com/v1/companies/kmstechnology1/postings); list+detail JSON. CC hit ~10."
+      "notes": "Kmstechnology1 Careers - SmartRecruiters keyless postings API (api.smartrecruiters.com/v1/companies/kmstechnology1/postings); list+detail JSON. CC hit ~10. CI run 48243021122: 10 rows exported (HF 429 tolerated where shown). Enabled."
     },
     {
       "code": "2ntelekomunikaceas_careers",
@@ -52482,7 +52482,7 @@
       "timeout": 45,
       "max_env": "SRC_2NTELEKOMUNIKACEAS_CAREERS_MAX_JOBS_PER_RUN",
       "enabled": true,
-      "notes": "2ntelekomunikaceas Careers - SmartRecruiters keyless postings API (api.smartrecruiters.com/v1/companies/2ntelekomunikaceas/postings); list+detail JSON. CC hit ~10."
+      "notes": "2ntelekomunikaceas Careers - SmartRecruiters keyless postings API (api.smartrecruiters.com/v1/companies/2ntelekomunikaceas/postings); list+detail JSON. CC hit ~10. CI run 48241888038: 10 rows exported (HF 429 tolerated where shown). Enabled."
     },
     {
       "code": "weledabeneluxse_careers",
@@ -52491,7 +52491,7 @@
       "timeout": 45,
       "max_env": "WELEDABENELUXSE_CAREERS_MAX_JOBS_PER_RUN",
       "enabled": true,
-      "notes": "Weledabeneluxse Careers - SmartRecruiters keyless postings API (api.smartrecruiters.com/v1/companies/weledabeneluxse/postings); list+detail JSON. CC hit ~10."
+      "notes": "Weledabeneluxse Careers - SmartRecruiters keyless postings API (api.smartrecruiters.com/v1/companies/weledabeneluxse/postings); list+detail JSON. CC hit ~10. CI run 48243055871: 10 rows exported (HF 429 tolerated where shown). Enabled."
     }
   ]
 }
