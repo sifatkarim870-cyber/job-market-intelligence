@@ -1,0 +1,33 @@
+{
+  "source_code": "americor_careers",
+  "source_name": "Americor Careers (JazzHR)",
+  "country": "",
+  "base_url": "https://americor.applytojob.com",
+  "listing_path": "/apply/jobs",
+  "detail_json_ld": false,
+  "detail_json_ld_fill": true,
+  "max_pages": 1,
+  "max_jobs_per_run": 60,
+  "min_expected_jobs": 1,
+  "title_priority": "h1,selector,og:title",
+  "selectors": {
+    "job_card": "",
+    "job_link": "a[href*=\"/apply/jobs/details/\"]",
+    "job_title": ".job_title",
+    "company": ".job_company",
+    "location": ".job_meta",
+    "description": ".job_description",
+    "posted_date": "",
+    "salary": "",
+    "employment_type": "",
+    "skills": ""
+  },
+  "impersonate": "chrome",
+  "user_agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/124.0.0.0 Safari/537.36",
+  "request_timeout_seconds": 30,
+  "inter_request_delay_seconds": 0.4,
+  "currency_iso_code": "USD",
+  "pay_period": "yearly",
+  "country_fallback": "",
+  "min_description_chars": 80
+}
