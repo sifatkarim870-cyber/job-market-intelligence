@@ -56803,6 +56803,15 @@
       "max_env": "AMPERSANDPEOPLE_CAREERS_MAX_JOBS_PER_RUN",
       "enabled": true,
       "notes": "Ampersandpeople Careers - JobScore HTML board (https://www.jobscore.com/careers/ampersandpeople); list HTML + detail JSON-LD. CC hit ~10. CI run 48354382356: 5 rows exported (HF 429 tolerated where shown). Enabled."
+    },
+    {
+      "code": "maritimefinancial_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 45,
+      "max_env": "MARITIMEFINANCIAL_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "Maritimefinancial Careers - BambooHR keyless careers JSON (https://maritimefinancial.bamboohr.com/careers/list). CC hit ~10."
     }
   ]
 }
