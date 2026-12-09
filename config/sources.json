@@ -53122,6 +53122,24 @@
       "max_env": "PROPERFOOD_CAREERS_MAX_JOBS_PER_RUN",
       "enabled": true,
       "notes": "Properfood Careers - Recruitee keyless offers API (https://properfood.recruitee.com/api/offers/). CC hit ~10. CI run 48253063656: 10 rows exported (HF 429 tolerated where shown). Enabled."
+    },
+    {
+      "code": "dafto_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 45,
+      "max_env": "DAFTO_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "Dafto Careers - Teamtailor keyless jobs.json (dafto.teamtailor.com/jobs.json); JSON Feed. CC hit ~10."
+    },
+    {
+      "code": "klevenpartners_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 45,
+      "max_env": "KLEVENPARTNERS_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "Klevenpartners Careers - Teamtailor keyless jobs.json (klevenpartners.teamtailor.com/jobs.json); JSON Feed. CC hit ~10."
     }
   ]
 }
