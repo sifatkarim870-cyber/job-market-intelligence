@@ -7,7 +7,7 @@
   "listing_json_url": "https://ozeol.recruitee.com/api/offers/",
   "listing_json_path": "offers",
   "listing_json_id_field": "id",
-  "listing_json_url_field": "careers_url",
+  "listing_json_url_field": "",
   "detail_json_from_listing": true,
   "detail_company_constant": "Ozeol",
   "detail_json_map": {
@@ -42,5 +42,6 @@
   "currency_iso_code": "EUR",
   "pay_period": "yearly",
   "country_fallback": "",
-  "min_description_chars": 80
+  "min_description_chars": 80,
+  "listing_json_url_template": "https://ozeol.recruitee.com/o/{slug}"
 }

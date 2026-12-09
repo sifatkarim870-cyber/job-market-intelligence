@@ -45,5 +45,6 @@
   "pay_period": "yearly",
   "country_fallback": "",
   "min_description_chars": 80,
-  "listing_json_url_template": "https://antonivanleeuwenhoek.recruitee.com/o/{id}"
+  "listing_json_url_template": "https://antonivanleeuwenhoek.recruitee.com/o/{slug}",
+  "listing_json_url_field": ""
 }

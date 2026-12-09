@@ -53032,6 +53032,96 @@
       "max_env": "KONINKLIJKENIESTERNSANDER_CAREERS_MAX_JOBS_PER_RUN",
       "enabled": true,
       "notes": "Koninklijkeniesternsander Careers - Recruitee keyless offers API (https://koninklijkeniesternsander.recruitee.com/api/offers/). CC hit ~11. CI run 48249011607: 11 rows exported (HF 429 tolerated where shown). Enabled."
+    },
+    {
+      "code": "neovagroup_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 45,
+      "max_env": "NEOVAGROUP_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "Neovagroup Careers - Recruitee keyless offers API (https://neovagroup.recruitee.com/api/offers/). CC hit ~11."
+    },
+    {
+      "code": "vacaturesvandervalk_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 45,
+      "max_env": "VACATURESVANDERVALK_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "Vacaturesvandervalk Careers - Recruitee keyless offers API (https://vacaturesvandervalk.recruitee.com/api/offers/). CC hit ~11."
+    },
+    {
+      "code": "zadragruppe_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 45,
+      "max_env": "ZADRAGRUPPE_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "Zadragruppe Careers - Recruitee keyless offers API (https://zadragruppe.recruitee.com/api/offers/). CC hit ~11."
+    },
+    {
+      "code": "alaragroup_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 45,
+      "max_env": "ALARAGROUP_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "Alaragroup Careers - Recruitee keyless offers API (https://alaragroup.recruitee.com/api/offers/). CC hit ~10."
+    },
+    {
+      "code": "almavivadebelgique_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 45,
+      "max_env": "ALMAVIVADEBELGIQUE_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "Almavivadebelgique Careers - Recruitee keyless offers API (https://almavivadebelgique.recruitee.com/api/offers/). CC hit ~10."
+    },
+    {
+      "code": "civiltecengineering_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 45,
+      "max_env": "CIVILTECENGINEERING_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "Civiltecengineering Careers - Recruitee keyless offers API (https://civiltecengineering.recruitee.com/api/offers/). CC hit ~10."
+    },
+    {
+      "code": "compliancechamps_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 45,
+      "max_env": "COMPLIANCECHAMPS_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "Compliancechamps Careers - Recruitee keyless offers API (https://compliancechamps.recruitee.com/api/offers/). CC hit ~10."
+    },
+    {
+      "code": "litit_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 45,
+      "max_env": "LITIT_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "Litit Careers - Recruitee keyless offers API (https://litit.recruitee.com/api/offers/). CC hit ~10."
+    },
+    {
+      "code": "nawirigroup_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 45,
+      "max_env": "NAWIRIGROUP_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "Nawirigroup Careers - Recruitee keyless offers API (https://nawirigroup.recruitee.com/api/offers/). CC hit ~10."
+    },
+    {
+      "code": "properfood_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 45,
+      "max_env": "PROPERFOOD_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "Properfood Careers - Recruitee keyless offers API (https://properfood.recruitee.com/api/offers/). CC hit ~10."
     }
   ]
 }
