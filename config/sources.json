@@ -50448,7 +50448,7 @@
       "timeout": 45,
       "max_env": "CLINTONFOUNDATION_CAREERS_MAX_JOBS_PER_RUN",
       "enabled": true,
-      "notes": "Clintonfoundation Careers - Greenhouse keyless board API (boards-api.greenhouse.io/v1/boards/clintonfoundation/jobs). CC hit ~16."
+      "notes": "Clintonfoundation Careers - Greenhouse keyless board API (boards-api.greenhouse.io/v1/boards/clintonfoundation/jobs). CC hit ~16. CI run 48210207964: 16 rows exported (HF 429 tolerated where shown). Enabled."
     },
     {
       "code": "cloudsek_careers",
@@ -50457,7 +50457,7 @@
       "timeout": 45,
       "max_env": "CLOUDSEK_CAREERS_MAX_JOBS_PER_RUN",
       "enabled": true,
-      "notes": "Cloudsek Careers - Greenhouse keyless board API (boards-api.greenhouse.io/v1/boards/cloudsek/jobs). CC hit ~16."
+      "notes": "Cloudsek Careers - Greenhouse keyless board API (boards-api.greenhouse.io/v1/boards/cloudsek/jobs). CC hit ~16. CI run 48210278010: 16 rows exported (HF 429 tolerated where shown). Enabled."
     },
     {
       "code": "commerceiq_careers",
@@ -50466,7 +50466,7 @@
       "timeout": 45,
       "max_env": "COMMERCEIQ_CAREERS_MAX_JOBS_PER_RUN",
       "enabled": true,
-      "notes": "Commerceiq Careers - Greenhouse keyless board API (boards-api.greenhouse.io/v1/boards/commerceiq/jobs). CC hit ~16."
+      "notes": "Commerceiq Careers - Greenhouse keyless board API (boards-api.greenhouse.io/v1/boards/commerceiq/jobs). CC hit ~16. CI run 48210344492: 16 rows exported (HF 429 tolerated where shown). Enabled."
     },
     {
       "code": "eve_careers",
@@ -50475,7 +50475,7 @@
       "timeout": 45,
       "max_env": "EVE_CAREERS_MAX_JOBS_PER_RUN",
       "enabled": true,
-      "notes": "Eve Careers - Greenhouse keyless board API (boards-api.greenhouse.io/v1/boards/eve/jobs). CC hit ~16."
+      "notes": "Eve Careers - Greenhouse keyless board API (boards-api.greenhouse.io/v1/boards/eve/jobs). CC hit ~16. CI run 48210409767: 16 rows exported (HF 429 tolerated where shown). Enabled."
     },
     {
       "code": "getbuilt_careers",
@@ -50484,7 +50484,7 @@
       "timeout": 45,
       "max_env": "GETBUILT_CAREERS_MAX_JOBS_PER_RUN",
       "enabled": true,
-      "notes": "Getbuilt Careers - Greenhouse keyless board API (boards-api.greenhouse.io/v1/boards/getbuilt/jobs). CC hit ~16."
+      "notes": "Getbuilt Careers - Greenhouse keyless board API (boards-api.greenhouse.io/v1/boards/getbuilt/jobs). CC hit ~16. CI run 48210535370: 16 rows exported (HF 429 tolerated where shown). Enabled."
     },
     {
       "code": "goodfire_careers",
@@ -50493,7 +50493,7 @@
       "timeout": 45,
       "max_env": "GOODFIRE_CAREERS_MAX_JOBS_PER_RUN",
       "enabled": true,
-      "notes": "Goodfire Careers - Greenhouse keyless board API (boards-api.greenhouse.io/v1/boards/goodfire/jobs). CC hit ~16."
+      "notes": "Goodfire Careers - Greenhouse keyless board API (boards-api.greenhouse.io/v1/boards/goodfire/jobs). CC hit ~16. CI run 48210628648: 17 rows exported (HF 429 tolerated where shown). Enabled."
     },
     {
       "code": "harrys_careers",
@@ -50502,7 +50502,7 @@
       "timeout": 45,
       "max_env": "HARRYS_CAREERS_MAX_JOBS_PER_RUN",
       "enabled": true,
-      "notes": "Harrys Careers - Greenhouse keyless board API (boards-api.greenhouse.io/v1/boards/harrys/jobs). CC hit ~16."
+      "notes": "Harrys Careers - Greenhouse keyless board API (boards-api.greenhouse.io/v1/boards/harrys/jobs). CC hit ~16. CI run 48210689266: 16 rows exported (HF 429 tolerated where shown). Enabled."
     },
     {
       "code": "healthverity_careers",
@@ -50511,7 +50511,7 @@
       "timeout": 45,
       "max_env": "HEALTHVERITY_CAREERS_MAX_JOBS_PER_RUN",
       "enabled": true,
-      "notes": "Healthverity Careers - Greenhouse keyless board API (boards-api.greenhouse.io/v1/boards/healthverity/jobs). CC hit ~16."
+      "notes": "Healthverity Careers - Greenhouse keyless board API (boards-api.greenhouse.io/v1/boards/healthverity/jobs). CC hit ~16. CI run 48210749840: 16 rows exported (HF 429 tolerated where shown). Enabled."
     },
     {
       "code": "honor_careers",
@@ -50520,7 +50520,7 @@
       "timeout": 45,
       "max_env": "HONOR_CAREERS_MAX_JOBS_PER_RUN",
       "enabled": true,
-      "notes": "Honor Careers - Greenhouse keyless board API (boards-api.greenhouse.io/v1/boards/honor/jobs). CC hit ~16."
+      "notes": "Honor Careers - Greenhouse keyless board API (boards-api.greenhouse.io/v1/boards/honor/jobs). CC hit ~16. CI run 48210807304: 15 rows exported (HF 429 tolerated where shown). Enabled."
     },
     {
       "code": "3dayblindsmanagementandsupport_careers",
@@ -50529,7 +50529,7 @@
       "timeout": 45,
       "max_env": "SRC_3DAYBLINDSMANAGEMENTANDSUPPORT_CAREERS_MAX_JOBS_PER_RUN",
       "enabled": true,
-      "notes": "3dayblindsmanagementandsupport Careers - Greenhouse keyless board API (boards-api.greenhouse.io/v1/boards/3dayblindsmanagementandsupport/jobs). CC hit ~15."
+      "notes": "3dayblindsmanagementandsupport Careers - Greenhouse keyless board API (boards-api.greenhouse.io/v1/boards/3dayblindsmanagementandsupport/jobs). CC hit ~15. CI run 48209042120: 15 rows exported (HF 429 tolerated where shown). Enabled."
     },
     {
       "code": "4dmoleculartherapeutics_careers",
@@ -50538,7 +50538,7 @@
       "timeout": 45,
       "max_env": "SRC_4DMOLECULARTHERAPEUTICS_CAREERS_MAX_JOBS_PER_RUN",
       "enabled": true,
-      "notes": "4dmoleculartherapeutics Careers - Greenhouse keyless board API (boards-api.greenhouse.io/v1/boards/4dmoleculartherapeutics/jobs). CC hit ~15."
+      "notes": "4dmoleculartherapeutics Careers - Greenhouse keyless board API (boards-api.greenhouse.io/v1/boards/4dmoleculartherapeutics/jobs). CC hit ~15. CI run 48209072962: 13 rows exported (HF 429 tolerated where shown). Enabled."
     },
     {
       "code": "amperity_careers",
@@ -50547,7 +50547,7 @@
       "timeout": 45,
       "max_env": "AMPERITY_CAREERS_MAX_JOBS_PER_RUN",
       "enabled": true,
-      "notes": "Amperity Careers - Greenhouse keyless board API (boards-api.greenhouse.io/v1/boards/amperity/jobs). CC hit ~15."
+      "notes": "Amperity Careers - Greenhouse keyless board API (boards-api.greenhouse.io/v1/boards/amperity/jobs). CC hit ~15. CI run 48209427060: 15 rows exported (HF 429 tolerated where shown). Enabled."
     },
     {
       "code": "amplemarket_careers",
@@ -50556,7 +50556,7 @@
       "timeout": 45,
       "max_env": "AMPLEMARKET_CAREERS_MAX_JOBS_PER_RUN",
       "enabled": true,
-      "notes": "Amplemarket Careers - Greenhouse keyless board API (boards-api.greenhouse.io/v1/boards/amplemarket/jobs). CC hit ~15."
+      "notes": "Amplemarket Careers - Greenhouse keyless board API (boards-api.greenhouse.io/v1/boards/amplemarket/jobs). CC hit ~15. CI run 48209465372: 15 rows exported (HF 429 tolerated where shown). Enabled."
     },
     {
       "code": "array_careers",
@@ -50565,7 +50565,7 @@
       "timeout": 45,
       "max_env": "ARRAY_CAREERS_MAX_JOBS_PER_RUN",
       "enabled": true,
-      "notes": "Array Careers - Greenhouse keyless board API (boards-api.greenhouse.io/v1/boards/array/jobs). CC hit ~15."
+      "notes": "Array Careers - Greenhouse keyless board API (boards-api.greenhouse.io/v1/boards/array/jobs). CC hit ~15. CI run 48209565960: 15 rows exported (HF 429 tolerated where shown). Enabled."
     },
     {
       "code": "blenheimchalcot_careers",
@@ -50574,7 +50574,7 @@
       "timeout": 45,
       "max_env": "BLENHEIMCHALCOT_CAREERS_MAX_JOBS_PER_RUN",
       "enabled": true,
-      "notes": "Blenheimchalcot Careers - Greenhouse keyless board API (boards-api.greenhouse.io/v1/boards/blenheimchalcot/jobs). CC hit ~15."
+      "notes": "Blenheimchalcot Careers - Greenhouse keyless board API (boards-api.greenhouse.io/v1/boards/blenheimchalcot/jobs). CC hit ~15. CI run 48209792419: 15 rows exported (HF 429 tolerated where shown). Enabled."
     },
     {
       "code": "bluehole_careers",
@@ -50583,7 +50583,7 @@
       "timeout": 45,
       "max_env": "BLUEHOLE_CAREERS_MAX_JOBS_PER_RUN",
       "enabled": true,
-      "notes": "Bluehole Careers - Greenhouse keyless board API (boards-api.greenhouse.io/v1/boards/bluehole/jobs). CC hit ~15."
+      "notes": "Bluehole Careers - Greenhouse keyless board API (boards-api.greenhouse.io/v1/boards/bluehole/jobs). CC hit ~15. CI run 48209821470: 15 rows exported (HF 429 tolerated where shown). Enabled."
     },
     {
       "code": "circleci_careers",
@@ -50592,7 +50592,7 @@
       "timeout": 45,
       "max_env": "CIRCLECI_CAREERS_MAX_JOBS_PER_RUN",
       "enabled": true,
-      "notes": "Circleci Careers - Greenhouse keyless board API (boards-api.greenhouse.io/v1/boards/circleci/jobs). CC hit ~15."
+      "notes": "Circleci Careers - Greenhouse keyless board API (boards-api.greenhouse.io/v1/boards/circleci/jobs). CC hit ~15. CI run 48210134160: 15 rows exported (HF 429 tolerated where shown). Enabled."
     },
     {
       "code": "cloudchamberen_careers",
@@ -50601,7 +50601,7 @@
       "timeout": 45,
       "max_env": "CLOUDCHAMBEREN_CAREERS_MAX_JOBS_PER_RUN",
       "enabled": true,
-      "notes": "Cloudchamberen Careers - Greenhouse keyless board API (boards-api.greenhouse.io/v1/boards/cloudchamberen/jobs). CC hit ~15."
+      "notes": "Cloudchamberen Careers - Greenhouse keyless board API (boards-api.greenhouse.io/v1/boards/cloudchamberen/jobs). CC hit ~15. CI run 48210241651: 15 rows exported (HF 429 tolerated where shown). Enabled."
     },
     {
       "code": "formhealth_careers",
@@ -50610,7 +50610,7 @@
       "timeout": 45,
       "max_env": "FORMHEALTH_CAREERS_MAX_JOBS_PER_RUN",
       "enabled": true,
-      "notes": "Formhealth Careers - Greenhouse keyless board API (boards-api.greenhouse.io/v1/boards/formhealth/jobs). CC hit ~15."
+      "notes": "Formhealth Careers - Greenhouse keyless board API (boards-api.greenhouse.io/v1/boards/formhealth/jobs). CC hit ~15. CI run 48210441918: 15 rows exported (HF 429 tolerated where shown). Enabled."
     },
     {
       "code": "galileo_careers",
@@ -50619,7 +50619,7 @@
       "timeout": 45,
       "max_env": "GALILEO_CAREERS_MAX_JOBS_PER_RUN",
       "enabled": true,
-      "notes": "Galileo Careers - Greenhouse keyless board API (boards-api.greenhouse.io/v1/boards/galileo/jobs). CC hit ~15."
+      "notes": "Galileo Careers - Greenhouse keyless board API (boards-api.greenhouse.io/v1/boards/galileo/jobs). CC hit ~15. CI run 48210474313: 15 rows exported (HF 429 tolerated where shown). Enabled."
     },
     {
       "code": "goatgroup_careers",
@@ -50628,7 +50628,7 @@
       "timeout": 45,
       "max_env": "GOATGROUP_CAREERS_MAX_JOBS_PER_RUN",
       "enabled": true,
-      "notes": "Goatgroup Careers - Greenhouse keyless board API (boards-api.greenhouse.io/v1/boards/goatgroup/jobs). CC hit ~15."
+      "notes": "Goatgroup Careers - Greenhouse keyless board API (boards-api.greenhouse.io/v1/boards/goatgroup/jobs). CC hit ~15. CI run 48210598928: 13 rows exported (HF 429 tolerated where shown). Enabled."
     },
     {
       "code": "a3c41b8b71eff8c4_careers",
@@ -50637,7 +50637,7 @@
       "timeout": 45,
       "max_env": "A3C41B8B71EFF8C4_CAREERS_MAX_JOBS_PER_RUN",
       "enabled": true,
-      "notes": "A3c41b8b71eff8c4 Careers - Greenhouse keyless board API (boards-api.greenhouse.io/v1/boards/a3c41b8b71eff8c4/jobs). CC hit ~14."
+      "notes": "A3c41b8b71eff8c4 Careers - Greenhouse keyless board API (boards-api.greenhouse.io/v1/boards/a3c41b8b71eff8c4/jobs). CC hit ~14. CI run 48209104148: 14 rows exported (HF 429 tolerated where shown). Enabled."
     },
     {
       "code": "ahrefsjobs_careers",
@@ -50646,7 +50646,7 @@
       "timeout": 45,
       "max_env": "AHREFSJOBS_CAREERS_MAX_JOBS_PER_RUN",
       "enabled": true,
-      "notes": "Ahrefsjobs Careers - Greenhouse keyless board API (boards-api.greenhouse.io/v1/boards/ahrefsjobs/jobs). CC hit ~14."
+      "notes": "Ahrefsjobs Careers - Greenhouse keyless board API (boards-api.greenhouse.io/v1/boards/ahrefsjobs/jobs). CC hit ~14. CI run 48209310248: 14 rows exported (HF 429 tolerated where shown). Enabled."
     },
     {
       "code": "allego_careers",
@@ -50655,7 +50655,7 @@
       "timeout": 45,
       "max_env": "ALLEGO_CAREERS_MAX_JOBS_PER_RUN",
       "enabled": true,
-      "notes": "Allego Careers - Greenhouse keyless board API (boards-api.greenhouse.io/v1/boards/allego/jobs). CC hit ~14."
+      "notes": "Allego Careers - Greenhouse keyless board API (boards-api.greenhouse.io/v1/boards/allego/jobs). CC hit ~14. CI run 48209369792: 14 rows exported (HF 429 tolerated where shown). Enabled."
     },
     {
       "code": "alphagrepsecurities_careers",
@@ -50664,7 +50664,7 @@
       "timeout": 45,
       "max_env": "ALPHAGREPSECURITIES_CAREERS_MAX_JOBS_PER_RUN",
       "enabled": true,
-      "notes": "Alphagrepsecurities Careers - Greenhouse keyless board API (boards-api.greenhouse.io/v1/boards/alphagrepsecurities/jobs). CC hit ~14."
+      "notes": "Alphagrepsecurities Careers - Greenhouse keyless board API (boards-api.greenhouse.io/v1/boards/alphagrepsecurities/jobs). CC hit ~14. CI run 48209399659: 13 rows exported (HF 429 tolerated where shown). Enabled."
     },
     {
       "code": "aoti_careers",
@@ -50673,7 +50673,7 @@
       "timeout": 45,
       "max_env": "AOTI_CAREERS_MAX_JOBS_PER_RUN",
       "enabled": true,
-      "notes": "Aoti Careers - Greenhouse keyless board API (boards-api.greenhouse.io/v1/boards/aoti/jobs). CC hit ~14."
+      "notes": "Aoti Careers - Greenhouse keyless board API (boards-api.greenhouse.io/v1/boards/aoti/jobs). CC hit ~14. CI run 48209499214: 13 rows exported (HF 429 tolerated where shown). Enabled."
     },
     {
       "code": "attain_careers",
@@ -50682,7 +50682,7 @@
       "timeout": 45,
       "max_env": "ATTAIN_CAREERS_MAX_JOBS_PER_RUN",
       "enabled": true,
-      "notes": "Attain Careers - Greenhouse keyless board API (boards-api.greenhouse.io/v1/boards/attain/jobs). CC hit ~14."
+      "notes": "Attain Careers - Greenhouse keyless board API (boards-api.greenhouse.io/v1/boards/attain/jobs). CC hit ~14. CI run 48209600682: 14 rows exported (HF 429 tolerated where shown). Enabled."
     },
     {
       "code": "bigid_careers",
@@ -50691,7 +50691,7 @@
       "timeout": 45,
       "max_env": "BIGID_CAREERS_MAX_JOBS_PER_RUN",
       "enabled": true,
-      "notes": "Bigid Careers - Greenhouse keyless board API (boards-api.greenhouse.io/v1/boards/bigid/jobs). CC hit ~14."
+      "notes": "Bigid Careers - Greenhouse keyless board API (boards-api.greenhouse.io/v1/boards/bigid/jobs). CC hit ~14. CI run 48209731224: 14 rows exported (HF 429 tolerated where shown). Enabled."
     },
     {
       "code": "britive_careers",
@@ -50700,7 +50700,7 @@
       "timeout": 45,
       "max_env": "BRITIVE_CAREERS_MAX_JOBS_PER_RUN",
       "enabled": true,
-      "notes": "Britive Careers - Greenhouse keyless board API (boards-api.greenhouse.io/v1/boards/britive/jobs). CC hit ~14."
+      "notes": "Britive Careers - Greenhouse keyless board API (boards-api.greenhouse.io/v1/boards/britive/jobs). CC hit ~14. CI run 48209912633: 14 rows exported (HF 429 tolerated where shown). Enabled."
     },
     {
       "code": "bstocksolutions_careers",
@@ -50709,7 +50709,7 @@
       "timeout": 45,
       "max_env": "BSTOCKSOLUTIONS_CAREERS_MAX_JOBS_PER_RUN",
       "enabled": true,
-      "notes": "Bstocksolutions Careers - Greenhouse keyless board API (boards-api.greenhouse.io/v1/boards/bstocksolutions/jobs). CC hit ~14."
+      "notes": "Bstocksolutions Careers - Greenhouse keyless board API (boards-api.greenhouse.io/v1/boards/bstocksolutions/jobs). CC hit ~14. CI run 48209944931: 14 rows exported (HF 429 tolerated where shown). Enabled."
     },
     {
       "code": "calyxo_careers",
@@ -50718,7 +50718,7 @@
       "timeout": 45,
       "max_env": "CALYXO_CAREERS_MAX_JOBS_PER_RUN",
       "enabled": true,
-      "notes": "Calyxo Careers - Greenhouse keyless board API (boards-api.greenhouse.io/v1/boards/calyxo/jobs). CC hit ~14."
+      "notes": "Calyxo Careers - Greenhouse keyless board API (boards-api.greenhouse.io/v1/boards/calyxo/jobs). CC hit ~14. CI run 48209977604: 14 rows exported (HF 429 tolerated where shown). Enabled."
     },
     {
       "code": "capitaltg_careers",
@@ -50727,7 +50727,7 @@
       "timeout": 45,
       "max_env": "CAPITALTG_CAREERS_MAX_JOBS_PER_RUN",
       "enabled": true,
-      "notes": "Capitaltg Careers - Greenhouse keyless board API (boards-api.greenhouse.io/v1/boards/capitaltg/jobs). CC hit ~14."
+      "notes": "Capitaltg Careers - Greenhouse keyless board API (boards-api.greenhouse.io/v1/boards/capitaltg/jobs). CC hit ~14. CI run 48210009030: 14 rows exported (HF 429 tolerated where shown). Enabled."
     },
     {
       "code": "carrotfertility_careers",
@@ -50736,7 +50736,7 @@
       "timeout": 45,
       "max_env": "CARROTFERTILITY_CAREERS_MAX_JOBS_PER_RUN",
       "enabled": true,
-      "notes": "Carrotfertility Careers - Greenhouse keyless board API (boards-api.greenhouse.io/v1/boards/carrotfertility/jobs). CC hit ~14."
+      "notes": "Carrotfertility Careers - Greenhouse keyless board API (boards-api.greenhouse.io/v1/boards/carrotfertility/jobs). CC hit ~14. CI run 48210040712: 14 rows exported (HF 429 tolerated where shown). Enabled."
     },
     {
       "code": "cartahealthcare_careers",
@@ -50745,7 +50745,7 @@
       "timeout": 45,
       "max_env": "CARTAHEALTHCARE_CAREERS_MAX_JOBS_PER_RUN",
       "enabled": true,
-      "notes": "Cartahealthcare Careers - Greenhouse keyless board API (boards-api.greenhouse.io/v1/boards/cartahealthcare/jobs). CC hit ~14."
+      "notes": "Cartahealthcare Careers - Greenhouse keyless board API (boards-api.greenhouse.io/v1/boards/cartahealthcare/jobs). CC hit ~14. CI run 48210071676: 14 rows exported (HF 429 tolerated where shown). Enabled."
     },
     {
       "code": "chronograph_careers",
@@ -50754,7 +50754,7 @@
       "timeout": 45,
       "max_env": "CHRONOGRAPH_CAREERS_MAX_JOBS_PER_RUN",
       "enabled": true,
-      "notes": "Chronograph Careers - Greenhouse keyless board API (boards-api.greenhouse.io/v1/boards/chronograph/jobs). CC hit ~14."
+      "notes": "Chronograph Careers - Greenhouse keyless board API (boards-api.greenhouse.io/v1/boards/chronograph/jobs). CC hit ~14. CI run 48210103439: 14 rows exported (HF 429 tolerated where shown). Enabled."
     },
     {
       "code": "clariticloudinc_careers",
@@ -50763,7 +50763,7 @@
       "timeout": 45,
       "max_env": "CLARITICLOUDINC_CAREERS_MAX_JOBS_PER_RUN",
       "enabled": true,
-      "notes": "Clariticloudinc Careers - Greenhouse keyless board API (boards-api.greenhouse.io/v1/boards/clariticloudinc/jobs). CC hit ~14."
+      "notes": "Clariticloudinc Careers - Greenhouse keyless board API (boards-api.greenhouse.io/v1/boards/clariticloudinc/jobs). CC hit ~14. CI run 48210167462: 14 rows exported (HF 429 tolerated where shown). Enabled."
     },
     {
       "code": "gelbergroup_careers",
@@ -50772,7 +50772,7 @@
       "timeout": 45,
       "max_env": "GELBERGROUP_CAREERS_MAX_JOBS_PER_RUN",
       "enabled": true,
-      "notes": "Gelbergroup Careers - Greenhouse keyless board API (boards-api.greenhouse.io/v1/boards/gelbergroup/jobs). CC hit ~14."
+      "notes": "Gelbergroup Careers - Greenhouse keyless board API (boards-api.greenhouse.io/v1/boards/gelbergroup/jobs). CC hit ~14. CI run 48210504881: 14 rows exported (HF 429 tolerated where shown). Enabled."
     },
     {
       "code": "greenhouse_careers",
@@ -50781,7 +50781,7 @@
       "timeout": 45,
       "max_env": "GREENHOUSE_CAREERS_MAX_JOBS_PER_RUN",
       "enabled": true,
-      "notes": "Greenhouse Careers - Greenhouse keyless board API (boards-api.greenhouse.io/v1/boards/greenhouse/jobs). CC hit ~14."
+      "notes": "Greenhouse Careers - Greenhouse keyless board API (boards-api.greenhouse.io/v1/boards/greenhouse/jobs). CC hit ~14. CI run 48210658458: 14 rows exported (HF 429 tolerated where shown). Enabled."
     },
     {
       "code": "himarley_careers",
@@ -50790,7 +50790,7 @@
       "timeout": 45,
       "max_env": "HIMARLEY_CAREERS_MAX_JOBS_PER_RUN",
       "enabled": true,
-      "notes": "Himarley Careers - Greenhouse keyless board API (boards-api.greenhouse.io/v1/boards/himarley/jobs). CC hit ~14."
+      "notes": "Himarley Careers - Greenhouse keyless board API (boards-api.greenhouse.io/v1/boards/himarley/jobs). CC hit ~14. CI run 48210778357: 14 rows exported (HF 429 tolerated where shown). Enabled."
     },
     {
       "code": "labelbox_careers",
@@ -50799,7 +50799,7 @@
       "timeout": 45,
       "max_env": "LABELBOX_CAREERS_MAX_JOBS_PER_RUN",
       "enabled": true,
-      "notes": "Labelbox Careers - Greenhouse keyless board API (boards-api.greenhouse.io/v1/boards/labelbox/jobs). CC hit ~14."
+      "notes": "Labelbox Careers - Greenhouse keyless board API (boards-api.greenhouse.io/v1/boards/labelbox/jobs). CC hit ~14. CI run 48210872984: 14 rows exported (HF 429 tolerated where shown). Enabled."
     },
     {
       "code": "31stunion_careers",
@@ -50808,7 +50808,7 @@
       "timeout": 45,
       "max_env": "SRC_31STUNION_CAREERS_MAX_JOBS_PER_RUN",
       "enabled": true,
-      "notes": "31stunion Careers - Greenhouse keyless board API (boards-api.greenhouse.io/v1/boards/31stunion/jobs). CC hit ~13."
+      "notes": "31stunion Careers - Greenhouse keyless board API (boards-api.greenhouse.io/v1/boards/31stunion/jobs). CC hit ~13. CI run 48209013223: 13 rows exported (HF 429 tolerated where shown). Enabled."
     },
     {
       "code": "abacusinsights_careers",
@@ -50817,7 +50817,7 @@
       "timeout": 45,
       "max_env": "ABACUSINSIGHTS_CAREERS_MAX_JOBS_PER_RUN",
       "enabled": true,
-      "notes": "Abacusinsights Careers - Greenhouse keyless board API (boards-api.greenhouse.io/v1/boards/abacusinsights/jobs). CC hit ~13."
+      "notes": "Abacusinsights Careers - Greenhouse keyless board API (boards-api.greenhouse.io/v1/boards/abacusinsights/jobs). CC hit ~13. CI run 48209133840: 13 rows exported (HF 429 tolerated where shown). Enabled."
     },
     {
       "code": "absurdventures_careers",
@@ -50826,7 +50826,7 @@
       "timeout": 45,
       "max_env": "ABSURDVENTURES_CAREERS_MAX_JOBS_PER_RUN",
       "enabled": true,
-      "notes": "Absurdventures Careers - Greenhouse keyless board API (boards-api.greenhouse.io/v1/boards/absurdventures/jobs). CC hit ~13."
+      "notes": "Absurdventures Careers - Greenhouse keyless board API (boards-api.greenhouse.io/v1/boards/absurdventures/jobs). CC hit ~13. CI run 48209222867: 7 rows exported (HF 429 tolerated where shown). Enabled."
     },
     {
       "code": "acumen_careers",
@@ -50835,7 +50835,7 @@
       "timeout": 45,
       "max_env": "ACUMEN_CAREERS_MAX_JOBS_PER_RUN",
       "enabled": true,
-      "notes": "Acumen Careers - Greenhouse keyless board API (boards-api.greenhouse.io/v1/boards/acumen/jobs). CC hit ~13."
+      "notes": "Acumen Careers - Greenhouse keyless board API (boards-api.greenhouse.io/v1/boards/acumen/jobs). CC hit ~13. CI run 48209250789: 13 rows exported (HF 429 tolerated where shown). Enabled."
     },
     {
       "code": "aegisventures_careers",
@@ -50844,7 +50844,7 @@
       "timeout": 45,
       "max_env": "AEGISVENTURES_CAREERS_MAX_JOBS_PER_RUN",
       "enabled": true,
-      "notes": "Aegisventures Careers - Greenhouse keyless board API (boards-api.greenhouse.io/v1/boards/aegisventures/jobs). CC hit ~13."
+      "notes": "Aegisventures Careers - Greenhouse keyless board API (boards-api.greenhouse.io/v1/boards/aegisventures/jobs). CC hit ~13. CI run 48209279812: 13 rows exported (HF 429 tolerated where shown). Enabled."
     },
     {
       "code": "alku_careers",
@@ -50853,7 +50853,7 @@
       "timeout": 45,
       "max_env": "ALKU_CAREERS_MAX_JOBS_PER_RUN",
       "enabled": true,
-      "notes": "Alku Careers - Greenhouse keyless board API (boards-api.greenhouse.io/v1/boards/alku/jobs). CC hit ~13."
+      "notes": "Alku Careers - Greenhouse keyless board API (boards-api.greenhouse.io/v1/boards/alku/jobs). CC hit ~13. CI run 48209340084: 13 rows exported (HF 429 tolerated where shown). Enabled."
     },
     {
       "code": "avantus_careers",
@@ -50862,7 +50862,7 @@
       "timeout": 45,
       "max_env": "AVANTUS_CAREERS_MAX_JOBS_PER_RUN",
       "enabled": true,
-      "notes": "Avantus Careers - Greenhouse keyless board API (boards-api.greenhouse.io/v1/boards/avantus/jobs). CC hit ~13."
+      "notes": "Avantus Careers - Greenhouse keyless board API (boards-api.greenhouse.io/v1/boards/avantus/jobs). CC hit ~13. CI run 48209635307: 13 rows exported (HF 429 tolerated where shown). Enabled."
     },
     {
       "code": "bettinghero_careers",
@@ -50871,7 +50871,7 @@
       "timeout": 45,
       "max_env": "BETTINGHERO_CAREERS_MAX_JOBS_PER_RUN",
       "enabled": true,
-      "notes": "Bettinghero Careers - Greenhouse keyless board API (boards-api.greenhouse.io/v1/boards/bettinghero/jobs). CC hit ~13."
+      "notes": "Bettinghero Careers - Greenhouse keyless board API (boards-api.greenhouse.io/v1/boards/bettinghero/jobs). CC hit ~13. CI run 48209699116: 13 rows exported (HF 429 tolerated where shown). Enabled."
     },
     {
       "code": "bobbie_careers",
@@ -50880,7 +50880,7 @@
       "timeout": 45,
       "max_env": "BOBBIE_CAREERS_MAX_JOBS_PER_RUN",
       "enabled": true,
-      "notes": "Bobbie Careers - Greenhouse keyless board API (boards-api.greenhouse.io/v1/boards/bobbie/jobs). CC hit ~13."
+      "notes": "Bobbie Careers - Greenhouse keyless board API (boards-api.greenhouse.io/v1/boards/bobbie/jobs). CC hit ~13. CI run 48209881419: 13 rows exported (HF 429 tolerated where shown). Enabled."
     },
     {
       "code": "codepath_careers",
@@ -50889,7 +50889,7 @@
       "timeout": 45,
       "max_env": "CODEPATH_CAREERS_MAX_JOBS_PER_RUN",
       "enabled": true,
-      "notes": "Codepath Careers - Greenhouse keyless board API (boards-api.greenhouse.io/v1/boards/codepath/jobs). CC hit ~13."
+      "notes": "Codepath Careers - Greenhouse keyless board API (boards-api.greenhouse.io/v1/boards/codepath/jobs). CC hit ~13. CI run 48210311234: 13 rows exported (HF 429 tolerated where shown). Enabled."
     },
     {
       "code": "epicgamesfrench_careers",
@@ -50898,7 +50898,7 @@
       "timeout": 45,
       "max_env": "EPICGAMESFRENCH_CAREERS_MAX_JOBS_PER_RUN",
       "enabled": true,
-      "notes": "Epicgamesfrench Careers - Greenhouse keyless board API (boards-api.greenhouse.io/v1/boards/epicgamesfrench/jobs). CC hit ~13."
+      "notes": "Epicgamesfrench Careers - Greenhouse keyless board API (boards-api.greenhouse.io/v1/boards/epicgamesfrench/jobs). CC hit ~13. CI run 48210378556: 13 rows exported (HF 429 tolerated where shown). Enabled."
     },
     {
       "code": "givecampus_careers",
@@ -50907,7 +50907,7 @@
       "timeout": 45,
       "max_env": "GIVECAMPUS_CAREERS_MAX_JOBS_PER_RUN",
       "enabled": true,
-      "notes": "Givecampus Careers - Greenhouse keyless board API (boards-api.greenhouse.io/v1/boards/givecampus/jobs). CC hit ~13."
+      "notes": "Givecampus Careers - Greenhouse keyless board API (boards-api.greenhouse.io/v1/boards/givecampus/jobs). CC hit ~13. CI run 48210565857: 14 rows exported (HF 429 tolerated where shown). Enabled."
     },
     {
       "code": "healthie_careers",
@@ -50916,7 +50916,7 @@
       "timeout": 45,
       "max_env": "HEALTHIE_CAREERS_MAX_JOBS_PER_RUN",
       "enabled": true,
-      "notes": "Healthie Careers - Greenhouse keyless board API (boards-api.greenhouse.io/v1/boards/healthie/jobs). CC hit ~13."
+      "notes": "Healthie Careers - Greenhouse keyless board API (boards-api.greenhouse.io/v1/boards/healthie/jobs). CC hit ~13. CI run 48210719731: 13 rows exported (HF 429 tolerated where shown). Enabled."
     },
     {
       "code": "hspgroup_careers",
@@ -50925,7 +50925,7 @@
       "timeout": 45,
       "max_env": "HSPGROUP_CAREERS_MAX_JOBS_PER_RUN",
       "enabled": true,
-      "notes": "Hspgroup Careers - Greenhouse keyless board API (boards-api.greenhouse.io/v1/boards/hspgroup/jobs). CC hit ~13."
+      "notes": "Hspgroup Careers - Greenhouse keyless board API (boards-api.greenhouse.io/v1/boards/hspgroup/jobs). CC hit ~13. CI run 48210839060: 13 rows exported (HF 429 tolerated where shown). Enabled."
     },
     {
       "code": "abilitypath_careers",
@@ -50934,7 +50934,7 @@
       "timeout": 45,
       "max_env": "ABILITYPATH_CAREERS_MAX_JOBS_PER_RUN",
       "enabled": true,
-      "notes": "Abilitypath Careers - Greenhouse keyless board API (boards-api.greenhouse.io/v1/boards/abilitypath/jobs). CC hit ~12."
+      "notes": "Abilitypath Careers - Greenhouse keyless board API (boards-api.greenhouse.io/v1/boards/abilitypath/jobs). CC hit ~12. CI run 48209164931: 12 rows exported (HF 429 tolerated where shown). Enabled."
     },
     {
       "code": "absolicsinc_careers",
@@ -50943,7 +50943,7 @@
       "timeout": 45,
       "max_env": "ABSOLICSINC_CAREERS_MAX_JOBS_PER_RUN",
       "enabled": true,
-      "notes": "Absolicsinc Careers - Greenhouse keyless board API (boards-api.greenhouse.io/v1/boards/absolicsinc/jobs). CC hit ~12."
+      "notes": "Absolicsinc Careers - Greenhouse keyless board API (boards-api.greenhouse.io/v1/boards/absolicsinc/jobs). CC hit ~12. CI run 48209193005: 12 rows exported (HF 429 tolerated where shown). Enabled."
     },
     {
       "code": "armorcode_careers",
@@ -50952,7 +50952,7 @@
       "timeout": 45,
       "max_env": "ARMORCODE_CAREERS_MAX_JOBS_PER_RUN",
       "enabled": true,
-      "notes": "Armorcode Careers - Greenhouse keyless board API (boards-api.greenhouse.io/v1/boards/armorcode/jobs). CC hit ~12."
+      "notes": "Armorcode Careers - Greenhouse keyless board API (boards-api.greenhouse.io/v1/boards/armorcode/jobs). CC hit ~12. CI run 48209532636: 12 rows exported (HF 429 tolerated where shown). Enabled."
     },
     {
       "code": "baublebar_careers",
@@ -50961,7 +50961,7 @@
       "timeout": 45,
       "max_env": "BAUBLEBAR_CAREERS_MAX_JOBS_PER_RUN",
       "enabled": true,
-      "notes": "Baublebar Careers - Greenhouse keyless board API (boards-api.greenhouse.io/v1/boards/baublebar/jobs). CC hit ~12."
+      "notes": "Baublebar Careers - Greenhouse keyless board API (boards-api.greenhouse.io/v1/boards/baublebar/jobs). CC hit ~12. CI run 48209666691: 13 rows exported (HF 429 tolerated where shown). Enabled."
     },
     {
       "code": "blend_careers",
@@ -50970,7 +50970,7 @@
       "timeout": 45,
       "max_env": "BLEND_CAREERS_MAX_JOBS_PER_RUN",
       "enabled": true,
-      "notes": "Blend Careers - Greenhouse keyless board API (boards-api.greenhouse.io/v1/boards/blend/jobs). CC hit ~12."
+      "notes": "Blend Careers - Greenhouse keyless board API (boards-api.greenhouse.io/v1/boards/blend/jobs). CC hit ~12. CI run 48209763444: 12 rows exported (HF 429 tolerated where shown). Enabled."
     },
     {
       "code": "bluerivertech_careers",
@@ -50979,7 +50979,7 @@
       "timeout": 45,
       "max_env": "BLUERIVERTECH_CAREERS_MAX_JOBS_PER_RUN",
       "enabled": true,
-      "notes": "Bluerivertech Careers - Greenhouse keyless board API (boards-api.greenhouse.io/v1/boards/bluerivertech/jobs). CC hit ~12."
+      "notes": "Bluerivertech Careers - Greenhouse keyless board API (boards-api.greenhouse.io/v1/boards/bluerivertech/jobs). CC hit ~12. CI run 48209851205: 12 rows exported (HF 429 tolerated where shown). Enabled."
     }
   ]
 }
