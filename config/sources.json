@@ -57244,6 +57244,312 @@
       "max_env": "WELLCOSAN_GMBH_CAREERS_MAX_JOBS_PER_RUN",
       "enabled": true,
       "notes": "Wellcosan Gmbh Careers - Personio keyless search JSON (https://wellcosan-gmbh.jobs.personio.de/search.json). CC hit ~10. CI run 48400917878: 10 rows exported (HF 429 tolerated where shown). Enabled."
+    },
+    {
+      "code": "zahneinsgmbh_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 45,
+      "max_env": "ZAHNEINSGMBH_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "Zahneinsgmbh Careers - Personio keyless search JSON (https://zahneinsgmbh.jobs.personio.de/search.json). CC hit ~166."
+    },
+    {
+      "code": "personio_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 45,
+      "max_env": "PERSONIO_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "Personio Careers - Personio keyless search JSON (https://personio.jobs.personio.de/search.json). CC hit ~56."
+    },
+    {
+      "code": "pasiona_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 45,
+      "max_env": "PASIONA_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "Pasiona Careers - Personio keyless search JSON (https://pasiona.jobs.personio.de/search.json). CC hit ~32."
+    },
+    {
+      "code": "zfb_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 45,
+      "max_env": "ZFB_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "Zfb Careers - Personio keyless search JSON (https://zfb.jobs.personio.de/search.json). CC hit ~29."
+    },
+    {
+      "code": "zvoove_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 45,
+      "max_env": "ZVOOVE_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "Zvoove Careers - Personio keyless search JSON (https://zvoove.jobs.personio.de/search.json). CC hit ~28."
+    },
+    {
+      "code": "otto_group_solution_provider_spain_sl_1_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 45,
+      "max_env": "OTTO_GROUP_SOLUTION_PROVIDER_SPAIN_SL_1_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "Otto Group Solution Provider Spain Sl 1 Careers - Personio keyless search JSON (https://otto-group-solution-provider-spain-sl-1.jobs.personio.de/search.json). CC hit ~27."
+    },
+    {
+      "code": "qplix_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 45,
+      "max_env": "QPLIX_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "Qplix Careers - Personio keyless search JSON (https://qplix.jobs.personio.de/search.json). CC hit ~27."
+    },
+    {
+      "code": "revel8_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 45,
+      "max_env": "REVEL8_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "Revel8 Careers - Personio keyless search JSON (https://revel8.jobs.personio.de/search.json). CC hit ~25."
+    },
+    {
+      "code": "zahnentechnik_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 45,
+      "max_env": "ZAHNENTECHNIK_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "Zahnentechnik Careers - Personio keyless search JSON (https://zahnentechnik.jobs.personio.de/search.json). CC hit ~25."
+    },
+    {
+      "code": "niemerszein_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 45,
+      "max_env": "NIEMERSZEIN_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "Niemerszein Careers - Personio keyless search JSON (https://niemerszein.jobs.personio.de/search.json). CC hit ~24."
+    },
+    {
+      "code": "oms_retail_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 45,
+      "max_env": "OMS_RETAIL_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "Oms Retail Careers - Personio keyless search JSON (https://oms-retail.jobs.personio.de/search.json). CC hit ~23."
+    },
+    {
+      "code": "nuuenergy_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 45,
+      "max_env": "NUUENERGY_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "Nuuenergy Careers - Personio keyless search JSON (https://nuuenergy.jobs.personio.de/search.json). CC hit ~22."
+    },
+    {
+      "code": "painitsteelgroup_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 45,
+      "max_env": "PAINITSTEELGROUP_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "Painitsteelgroup Careers - Personio keyless search JSON (https://painitsteelgroup.jobs.personio.de/search.json). CC hit ~21."
+    },
+    {
+      "code": "profi_engineering_systems_ag_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 45,
+      "max_env": "PROFI_ENGINEERING_SYSTEMS_AG_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "Profi Engineering Systems Ag Careers - Personio keyless search JSON (https://profi-engineering-systems-ag.jobs.personio.de/search.json). CC hit ~20."
+    },
+    {
+      "code": "quantummotion_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 45,
+      "max_env": "QUANTUMMOTION_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "Quantummotion Careers - Personio keyless search JSON (https://quantummotion.jobs.personio.de/search.json). CC hit ~20."
+    },
+    {
+      "code": "reiser_immo_projekt_gmbh_1_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 45,
+      "max_env": "REISER_IMMO_PROJEKT_GMBH_1_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "Reiser Immo Projekt Gmbh 1 Careers - Personio keyless search JSON (https://reiser-immo-projekt-gmbh-1.jobs.personio.de/search.json). CC hit ~20."
+    },
+    {
+      "code": "wiki_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 45,
+      "max_env": "WIKI_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "Wiki Careers - Personio keyless search JSON (https://wiki.jobs.personio.de/search.json). CC hit ~18."
+    },
+    {
+      "code": "oesterreichisches_rotes_kreuz_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 45,
+      "max_env": "OESTERREICHISCHES_ROTES_KREUZ_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "Oesterreichisches Rotes Kreuz Careers - Personio keyless search JSON (https://oesterreichisches-rotes-kreuz.jobs.personio.de/search.json). CC hit ~17."
+    },
+    {
+      "code": "ypog_law_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 45,
+      "max_env": "YPOG_LAW_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "Ypog Law Careers - Personio keyless search JSON (https://ypog-law.jobs.personio.de/search.json). CC hit ~17."
+    },
+    {
+      "code": "willybognergmbh_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 45,
+      "max_env": "WILLYBOGNERGMBH_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "Willybognergmbh Careers - Personio keyless search JSON (https://willybognergmbh.jobs.personio.de/search.json). CC hit ~16."
+    },
+    {
+      "code": "xtremepush_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 45,
+      "max_env": "XTREMEPUSH_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "Xtremepush Careers - Personio keyless search JSON (https://xtremepush.jobs.personio.de/search.json). CC hit ~16."
+    },
+    {
+      "code": "ohpen_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 45,
+      "max_env": "OHPEN_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "Ohpen Careers - Personio keyless search JSON (https://ohpen.jobs.personio.de/search.json). CC hit ~15."
+    },
+    {
+      "code": "packners_gmbh_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 45,
+      "max_env": "PACKNERS_GMBH_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "Packners Gmbh Careers - Personio keyless search JSON (https://packners-gmbh.jobs.personio.de/search.json). CC hit ~15."
+    },
+    {
+      "code": "proliance_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 45,
+      "max_env": "PROLIANCE_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "Proliance Careers - Personio keyless search JSON (https://proliance.jobs.personio.de/search.json). CC hit ~15."
+    },
+    {
+      "code": "pvs_kunststofftechnik_gmbh_co_kg_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 45,
+      "max_env": "PVS_KUNSTSTOFFTECHNIK_GMBH_CO_KG_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "Pvs Kunststofftechnik Gmbh Co Kg Careers - Personio keyless search JSON (https://pvs-kunststofftechnik-gmbh-co-kg.jobs.personio.de/search.json). CC hit ~15."
+    },
+    {
+      "code": "provita_arndt_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 45,
+      "max_env": "PROVITA_ARNDT_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "Provita Arndt Careers - Personio keyless search JSON (https://provita-arndt.jobs.personio.de/search.json). CC hit ~14."
+    },
+    {
+      "code": "relu_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 45,
+      "max_env": "RELU_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "Relu Careers - Personio keyless search JSON (https://relu.jobs.personio.de/search.json). CC hit ~12."
+    },
+    {
+      "code": "zdf_digital_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 45,
+      "max_env": "ZDF_DIGITAL_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "Zdf Digital Careers - Personio keyless search JSON (https://zdf-digital.jobs.personio.de/search.json). CC hit ~12."
+    },
+    {
+      "code": "pagestreet_legal_solutions_gmbh_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 45,
+      "max_env": "PAGESTREET_LEGAL_SOLUTIONS_GMBH_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "Pagestreet Legal Solutions Gmbh Careers - Personio keyless search JSON (https://pagestreet-legal-solutions-gmbh.jobs.personio.de/search.json). CC hit ~11."
+    },
+    {
+      "code": "rema_gruppe_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 45,
+      "max_env": "REMA_GRUPPE_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "Rema Gruppe Careers - Personio keyless search JSON (https://rema-gruppe.jobs.personio.de/search.json). CC hit ~11."
+    },
+    {
+      "code": "oberer_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 45,
+      "max_env": "OBERER_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "Oberer Careers - Personio keyless search JSON (https://oberer.jobs.personio.de/search.json). CC hit ~10."
+    },
+    {
+      "code": "pno_group_europe_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 45,
+      "max_env": "PNO_GROUP_EUROPE_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "Pno Group Europe Careers - Personio keyless search JSON (https://pno-group-europe.jobs.personio.de/search.json). CC hit ~10."
+    },
+    {
+      "code": "publiccloudgroup_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 45,
+      "max_env": "PUBLICCLOUDGROUP_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "Publiccloudgroup Careers - Personio keyless search JSON (https://publiccloudgroup.jobs.personio.de/search.json). CC hit ~10."
+    },
+    {
+      "code": "remotecontrol_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 45,
+      "max_env": "REMOTECONTROL_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "Remotecontrol Careers - Personio keyless search JSON (https://remotecontrol.jobs.personio.de/search.json). CC hit ~10."
     }
   ]
 }
