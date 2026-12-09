@@ -52492,6 +52492,546 @@
       "max_env": "WELEDABENELUXSE_CAREERS_MAX_JOBS_PER_RUN",
       "enabled": true,
       "notes": "Weledabeneluxse Careers - SmartRecruiters keyless postings API (api.smartrecruiters.com/v1/companies/weledabeneluxse/postings); list+detail JSON. CC hit ~10. CI run 48243055871: 10 rows exported (HF 429 tolerated where shown). Enabled."
+    },
+    {
+      "code": "arsipa_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 45,
+      "max_env": "ARSIPA_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "Arsipa Careers - Recruitee keyless offers API (https://arsipa.recruitee.com/api/offers/). CC hit ~136."
+    },
+    {
+      "code": "piagroupnetherlands_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 45,
+      "max_env": "PIAGROUPNETHERLANDS_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "Piagroupnetherlands Careers - Recruitee keyless offers API (https://piagroupnetherlands.recruitee.com/api/offers/). CC hit ~134."
+    },
+    {
+      "code": "encontecgmbh_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 45,
+      "max_env": "ENCONTECGMBH_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "Encontecgmbh Careers - Recruitee keyless offers API (https://encontecgmbh.recruitee.com/api/offers/). CC hit ~120."
+    },
+    {
+      "code": "werkenbijvigogroep_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 45,
+      "max_env": "WERKENBIJVIGOGROEP_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "Werkenbijvigogroep Careers - Recruitee keyless offers API (https://werkenbijvigogroep.recruitee.com/api/offers/). CC hit ~102."
+    },
+    {
+      "code": "lenskartcareers_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 45,
+      "max_env": "LENSKARTCAREERS_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "Lenskartcareers Careers - Recruitee keyless offers API (https://lenskartcareers.recruitee.com/api/offers/). CC hit ~87."
+    },
+    {
+      "code": "kodland_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 45,
+      "max_env": "KODLAND_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "Kodland Careers - Recruitee keyless offers API (https://kodland.recruitee.com/api/offers/). CC hit ~79."
+    },
+    {
+      "code": "rosebelgoldmines_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 45,
+      "max_env": "ROSEBELGOLDMINES_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "Rosebelgoldmines Careers - Recruitee keyless offers API (https://rosebelgoldmines.recruitee.com/api/offers/). CC hit ~74."
+    },
+    {
+      "code": "jpweltersgorgensgmbhcobekleidungskg_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 45,
+      "max_env": "JPWELTERSGORGENSGMBHCOBEKLEIDUNGSKG_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "Jpweltersgorgensgmbhcobekleidungskg Careers - Recruitee keyless offers API (https://jpweltersgorgensgmbhcobekleidungskg.recruitee.com/api/offers/). CC hit ~66."
+    },
+    {
+      "code": "kultolymphades_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 45,
+      "max_env": "KULTOLYMPHADES_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "Kultolymphades Careers - Recruitee keyless offers API (https://kultolymphades.recruitee.com/api/offers/). CC hit ~66."
+    },
+    {
+      "code": "neways1_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 45,
+      "max_env": "NEWAYS1_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "Neways1 Careers - Recruitee keyless offers API (https://neways1.recruitee.com/api/offers/). CC hit ~61."
+    },
+    {
+      "code": "mumc_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 45,
+      "max_env": "MUMC_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "Mumc Careers - Recruitee keyless offers API (https://mumc.recruitee.com/api/offers/). CC hit ~60."
+    },
+    {
+      "code": "planethomegroupgmbh_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 45,
+      "max_env": "PLANETHOMEGROUPGMBH_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "Planethomegroupgmbh Careers - Recruitee keyless offers API (https://planethomegroupgmbh.recruitee.com/api/offers/). CC hit ~60."
+    },
+    {
+      "code": "lammhr_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 45,
+      "max_env": "LAMMHR_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "Lammhr Careers - Recruitee keyless offers API (https://lammhr.recruitee.com/api/offers/). CC hit ~53."
+    },
+    {
+      "code": "neokanzlei_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 45,
+      "max_env": "NEOKANZLEI_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "Neokanzlei Careers - Recruitee keyless offers API (https://neokanzlei.recruitee.com/api/offers/). CC hit ~53."
+    },
+    {
+      "code": "myjewellery_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 45,
+      "max_env": "MYJEWELLERY_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "Myjewellery Careers - Recruitee keyless offers API (https://myjewellery.recruitee.com/api/offers/). CC hit ~48."
+    },
+    {
+      "code": "kiesertrainingag_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 45,
+      "max_env": "KIESERTRAININGAG_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "Kiesertrainingag Careers - Recruitee keyless offers API (https://kiesertrainingag.recruitee.com/api/offers/). CC hit ~44."
+    },
+    {
+      "code": "saffier_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 45,
+      "max_env": "SAFFIER_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "Saffier Careers - Recruitee keyless offers API (https://saffier.recruitee.com/api/offers/). CC hit ~40."
+    },
+    {
+      "code": "juliusbergerinternationalgmbh_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 45,
+      "max_env": "JULIUSBERGERINTERNATIONALGMBH_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "Juliusbergerinternationalgmbh Careers - Recruitee keyless offers API (https://juliusbergerinternationalgmbh.recruitee.com/api/offers/). CC hit ~39."
+    },
+    {
+      "code": "yellowtail_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 45,
+      "max_env": "YELLOWTAIL_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "Yellowtail Careers - Recruitee keyless offers API (https://yellowtail.recruitee.com/api/offers/). CC hit ~39."
+    },
+    {
+      "code": "vbtgroep_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 45,
+      "max_env": "VBTGROEP_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "Vbtgroep Careers - Recruitee keyless offers API (https://vbtgroep.recruitee.com/api/offers/). CC hit ~38."
+    },
+    {
+      "code": "hardrockdigital_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 45,
+      "max_env": "HARDROCKDIGITAL_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "Hardrockdigital Careers - Recruitee keyless offers API (https://hardrockdigital.recruitee.com/api/offers/). CC hit ~35."
+    },
+    {
+      "code": "recrutementmondialtissus_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 45,
+      "max_env": "RECRUTEMENTMONDIALTISSUS_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "Recrutementmondialtissus Careers - Recruitee keyless offers API (https://recrutementmondialtissus.recruitee.com/api/offers/). CC hit ~33."
+    },
+    {
+      "code": "rupfindustries_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 45,
+      "max_env": "RUPFINDUSTRIES_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "Rupfindustries Careers - Recruitee keyless offers API (https://rupfindustries.recruitee.com/api/offers/). CC hit ~32."
+    },
+    {
+      "code": "hemeriagroup_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 45,
+      "max_env": "HEMERIAGROUP_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "Hemeriagroup Careers - Recruitee keyless offers API (https://hemeriagroup.recruitee.com/api/offers/). CC hit ~30."
+    },
+    {
+      "code": "netconomy_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 45,
+      "max_env": "NETCONOMY_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "Netconomy Careers - Recruitee keyless offers API (https://netconomy.recruitee.com/api/offers/). CC hit ~29."
+    },
+    {
+      "code": "clanx_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 45,
+      "max_env": "CLANX_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "Clanx Careers - Recruitee keyless offers API (https://clanx.recruitee.com/api/offers/). CC hit ~27."
+    },
+    {
+      "code": "peterson_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 45,
+      "max_env": "PETERSON_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "Peterson Careers - Recruitee keyless offers API (https://peterson.recruitee.com/api/offers/). CC hit ~25."
+    },
+    {
+      "code": "lefebvresdu_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 45,
+      "max_env": "LEFEBVRESDU_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "Lefebvresdu Careers - Recruitee keyless offers API (https://lefebvresdu.recruitee.com/api/offers/). CC hit ~24."
+    },
+    {
+      "code": "prijsvrijvakanties_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 45,
+      "max_env": "PRIJSVRIJVAKANTIES_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "Prijsvrijvakanties Careers - Recruitee keyless offers API (https://prijsvrijvakanties.recruitee.com/api/offers/). CC hit ~24."
+    },
+    {
+      "code": "armatisfrance_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 45,
+      "max_env": "ARMATISFRANCE_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "Armatisfrance Careers - Recruitee keyless offers API (https://armatisfrance.recruitee.com/api/offers/). CC hit ~23."
+    },
+    {
+      "code": "prinsenstichting_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 45,
+      "max_env": "PRINSENSTICHTING_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "Prinsenstichting Careers - Recruitee keyless offers API (https://prinsenstichting.recruitee.com/api/offers/). CC hit ~22."
+    },
+    {
+      "code": "vbkvacatures_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 45,
+      "max_env": "VBKVACATURES_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "Vbkvacatures Careers - Recruitee keyless offers API (https://vbkvacatures.recruitee.com/api/offers/). CC hit ~21."
+    },
+    {
+      "code": "partejobs_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 45,
+      "max_env": "PARTEJOBS_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "Partejobs Careers - Recruitee keyless offers API (https://partejobs.recruitee.com/api/offers/). CC hit ~20."
+    },
+    {
+      "code": "reploidgroupag_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 45,
+      "max_env": "REPLOIDGROUPAG_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "Reploidgroupag Careers - Recruitee keyless offers API (https://reploidgroupag.recruitee.com/api/offers/). CC hit ~20."
+    },
+    {
+      "code": "koklinikgmbh_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 45,
+      "max_env": "KOKLINIKGMBH_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "Koklinikgmbh Careers - Recruitee keyless offers API (https://koklinikgmbh.recruitee.com/api/offers/). CC hit ~19."
+    },
+    {
+      "code": "kcoverseaseducation_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 45,
+      "max_env": "KCOVERSEASEDUCATION_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "Kcoverseaseducation Careers - Recruitee keyless offers API (https://kcoverseaseducation.recruitee.com/api/offers/). CC hit ~18."
+    },
+    {
+      "code": "enomyc_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 45,
+      "max_env": "ENOMYC_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "Enomyc Careers - Recruitee keyless offers API (https://enomyc.recruitee.com/api/offers/). CC hit ~17."
+    },
+    {
+      "code": "leitnerleitner_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 45,
+      "max_env": "LEITNERLEITNER_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "Leitnerleitner Careers - Recruitee keyless offers API (https://leitnerleitner.recruitee.com/api/offers/). CC hit ~17."
+    },
+    {
+      "code": "redsky_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 45,
+      "max_env": "REDSKY_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "Redsky Careers - Recruitee keyless offers API (https://redsky.recruitee.com/api/offers/). CC hit ~16."
+    },
+    {
+      "code": "riveseteaux_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 45,
+      "max_env": "RIVESETEAUX_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "Riveseteaux Careers - Recruitee keyless offers API (https://riveseteaux.recruitee.com/api/offers/). CC hit ~16."
+    },
+    {
+      "code": "eleqtron_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 45,
+      "max_env": "ELEQTRON_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "Eleqtron Careers - Recruitee keyless offers API (https://eleqtron.recruitee.com/api/offers/). CC hit ~15."
+    },
+    {
+      "code": "keunecareers_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 45,
+      "max_env": "KEUNECAREERS_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "Keunecareers Careers - Recruitee keyless offers API (https://keunecareers.recruitee.com/api/offers/). CC hit ~15."
+    },
+    {
+      "code": "lekremlinbicetre_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 45,
+      "max_env": "LEKREMLINBICETRE_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "Lekremlinbicetre Careers - Recruitee keyless offers API (https://lekremlinbicetre.recruitee.com/api/offers/). CC hit ~15."
+    },
+    {
+      "code": "mprintgroupeu_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 45,
+      "max_env": "MPRINTGROUPEU_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "Mprintgroupeu Careers - Recruitee keyless offers API (https://mprintgroupeu.recruitee.com/api/offers/). CC hit ~15."
+    },
+    {
+      "code": "ember_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 45,
+      "max_env": "EMBER_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "Ember Careers - Recruitee keyless offers API (https://ember.recruitee.com/api/offers/). CC hit ~14."
+    },
+    {
+      "code": "ennatuurlijkbv_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 45,
+      "max_env": "ENNATUURLIJKBV_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "Ennatuurlijkbv Careers - Recruitee keyless offers API (https://ennatuurlijkbv.recruitee.com/api/offers/). CC hit ~14."
+    },
+    {
+      "code": "kravet_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 45,
+      "max_env": "KRAVET_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "Kravet Careers - Recruitee keyless offers API (https://kravet.recruitee.com/api/offers/). CC hit ~14."
+    },
+    {
+      "code": "aquablu_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 45,
+      "max_env": "AQUABLU_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "Aquablu Careers - Recruitee keyless offers API (https://aquablu.recruitee.com/api/offers/). CC hit ~13."
+    },
+    {
+      "code": "clay_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 45,
+      "max_env": "CLAY_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "Clay Careers - Recruitee keyless offers API (https://clay.recruitee.com/api/offers/). CC hit ~13."
+    },
+    {
+      "code": "ecocert_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 45,
+      "max_env": "ECOCERT_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "Ecocert Careers - Recruitee keyless offers API (https://ecocert.recruitee.com/api/offers/). CC hit ~13."
+    },
+    {
+      "code": "ecolecentraledelyon_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 45,
+      "max_env": "ECOLECENTRALEDELYON_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "Ecolecentraledelyon Careers - Recruitee keyless offers API (https://ecolecentraledelyon.recruitee.com/api/offers/). CC hit ~13."
+    },
+    {
+      "code": "qualifyzegmbh_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 45,
+      "max_env": "QUALIFYZEGMBH_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "Qualifyzegmbh Careers - Recruitee keyless offers API (https://qualifyzegmbh.recruitee.com/api/offers/). CC hit ~13."
+    },
+    {
+      "code": "ebro_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 45,
+      "max_env": "EBRO_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "Ebro Careers - Recruitee keyless offers API (https://ebro.recruitee.com/api/offers/). CC hit ~12."
+    },
+    {
+      "code": "elockers_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 45,
+      "max_env": "ELOCKERS_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "Elockers Careers - Recruitee keyless offers API (https://elockers.recruitee.com/api/offers/). CC hit ~12."
+    },
+    {
+      "code": "halbersbacherhospitalitygroup_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 45,
+      "max_env": "HALBERSBACHERHOSPITALITYGROUP_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "Halbersbacherhospitalitygroup Careers - Recruitee keyless offers API (https://halbersbacherhospitalitygroup.recruitee.com/api/offers/). CC hit ~12."
+    },
+    {
+      "code": "n2jsoft_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 45,
+      "max_env": "N2JSOFT_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "N2jsoft Careers - Recruitee keyless offers API (https://n2jsoft.recruitee.com/api/offers/). CC hit ~12."
+    },
+    {
+      "code": "protectdemocracy_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 45,
+      "max_env": "PROTECTDEMOCRACY_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "Protectdemocracy Careers - Recruitee keyless offers API (https://protectdemocracy.recruitee.com/api/offers/). CC hit ~12."
+    },
+    {
+      "code": "recruitingfabrik_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 45,
+      "max_env": "RECRUITINGFABRIK_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "Recruitingfabrik Careers - Recruitee keyless offers API (https://recruitingfabrik.recruitee.com/api/offers/). CC hit ~12."
+    },
+    {
+      "code": "aptitudesoftware1_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 45,
+      "max_env": "APTITUDESOFTWARE1_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "Aptitudesoftware1 Careers - Recruitee keyless offers API (https://aptitudesoftware1.recruitee.com/api/offers/). CC hit ~11."
+    },
+    {
+      "code": "koninklijkeniesternsander_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 45,
+      "max_env": "KONINKLIJKENIESTERNSANDER_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "Koninklijkeniesternsander Careers - Recruitee keyless offers API (https://koninklijkeniesternsander.recruitee.com/api/offers/). CC hit ~11."
     }
   ]
 }
