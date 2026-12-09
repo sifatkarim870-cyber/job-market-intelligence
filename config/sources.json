@@ -54353,8 +54353,8 @@
       "script": "scripts/run_html_scraper.py",
       "timeout": 45,
       "max_env": "ECIJA_CAREERS_MAX_JOBS_PER_RUN",
-      "enabled": true,
-      "notes": "Ecija Careers - Personio keyless search JSON (https://ecija.jobs.personio.de/search.json). CC hit ~20."
+      "enabled": false,
+      "notes": "Ecija Careers - Personio keyless search JSON (https://ecija.jobs.personio.de/search.json). CC hit ~20. Disabled 2026-12-09: Personio search.json returns an empty description body in all languages (no scrapable ad text)."
     },
     {
       "code": "igtp_careers",
