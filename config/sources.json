@@ -56775,7 +56775,7 @@
       "timeout": 45,
       "max_env": "BDTJOBS_CAREERS_MAX_JOBS_PER_RUN",
       "enabled": true,
-      "notes": "Bdtjobs Careers - softgarden HTML board (https://bdtjobs.softgarden.io); list HTML + detail JSON-LD. probe hit ~10."
+      "notes": "Bdtjobs Careers - softgarden HTML board (https://bdtjobs.softgarden.io); list HTML + detail JSON-LD. probe hit ~10. CI run 48348836251: 10 rows exported (HF 429 tolerated where shown). Enabled."
     },
     {
       "code": "klinikhochried_careers",
@@ -56784,7 +56784,7 @@
       "timeout": 45,
       "max_env": "KLINIKHOCHRIED_CAREERS_MAX_JOBS_PER_RUN",
       "enabled": true,
-      "notes": "Klinikhochried Careers - softgarden HTML board (https://klinikhochried.softgarden.io); list HTML + detail JSON-LD. probe hit ~10."
+      "notes": "Klinikhochried Careers - softgarden HTML board (https://klinikhochried.softgarden.io); list HTML + detail JSON-LD. probe hit ~10. CI run 48348885931: 10 rows exported (HF 429 tolerated where shown). Enabled."
     }
   ]
 }
