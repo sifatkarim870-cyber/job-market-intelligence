@@ -66523,6 +66523,15 @@
       "max_env": "THEVITACOCOCOMPANY_CAREERS_MAX_JOBS_PER_RUN",
       "enabled": true,
       "notes": "Thevitacococompany Careers - Greenhouse keyless board API (boards-api.greenhouse.io/v1/boards/thevitacococompany/jobs). CC hit ~13. CI run 48631114036: 13 rows exported (HF 429 tolerated where shown). Enabled."
+    },
+    {
+      "code": "myneva_group_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 45,
+      "max_env": "MYNEVA_GROUP_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "Myneva Group Careers - Personio keyless search JSON (https://myneva-group.jobs.personio.de/search.json). CC hit ~10."
     }
   ]
 }
