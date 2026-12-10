@@ -66531,7 +66531,7 @@
       "timeout": 45,
       "max_env": "MYNEVA_GROUP_CAREERS_MAX_JOBS_PER_RUN",
       "enabled": true,
-      "notes": "Myneva Group Careers - Personio keyless search JSON (https://myneva-group.jobs.personio.de/search.json). CC hit ~10."
+      "notes": "Myneva Group Careers - Personio keyless search JSON (https://myneva-group.jobs.personio.de/search.json). CC hit ~10. CI run 48636800447: 6 rows exported (HF 429 tolerated where shown). Enabled."
     }
   ]
 }
