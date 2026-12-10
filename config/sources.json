@@ -62005,6 +62005,177 @@
       "max_env": "VERACODE_CAREERS_MAX_JOBS_PER_RUN",
       "enabled": true,
       "notes": "Veracode Careers - Greenhouse keyless board API (boards-api.greenhouse.io/v1/boards/veracode/jobs). CC hit ~10. CI run 48509336418: 10 rows exported (HF 429 tolerated where shown). Enabled."
+    },
+    {
+      "code": "weber_ingenieure_gmbh_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 45,
+      "max_env": "WEBER_INGENIEURE_GMBH_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "Weber Ingenieure Gmbh Careers - Personio keyless search JSON (https://weber-ingenieure-gmbh.jobs.personio.de/search.json). CC hit ~68."
+    },
+    {
+      "code": "ounda_gmbh_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 45,
+      "max_env": "OUNDA_GMBH_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "Ounda Gmbh Careers - Personio keyless search JSON (https://ounda-gmbh.jobs.personio.de/search.json). CC hit ~61."
+    },
+    {
+      "code": "vulcan_energie_ressourcen_gmbh_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 45,
+      "max_env": "VULCAN_ENERGIE_RESSOURCEN_GMBH_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "Vulcan Energie Ressourcen Gmbh Careers - Personio keyless search JSON (https://vulcan-energie-ressourcen-gmbh.jobs.personio.de/search.json). CC hit ~34."
+    },
+    {
+      "code": "welectron_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 45,
+      "max_env": "WELECTRON_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "Welectron Careers - Personio keyless search JSON (https://welectron.jobs.personio.de/search.json). CC hit ~30."
+    },
+    {
+      "code": "waldemar_link_gmbh_co_kg_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 45,
+      "max_env": "WALDEMAR_LINK_GMBH_CO_KG_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "Waldemar Link Gmbh Co Kg Careers - Personio keyless search JSON (https://waldemar-link-gmbh-co-kg.jobs.personio.de/search.json). CC hit ~23."
+    },
+    {
+      "code": "wentzel_dr_gmbh_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 45,
+      "max_env": "WENTZEL_DR_GMBH_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "Wentzel Dr Gmbh Careers - Personio keyless search JSON (https://wentzel-dr-gmbh.jobs.personio.de/search.json). CC hit ~16."
+    },
+    {
+      "code": "caely_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 45,
+      "max_env": "CAELY_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "Caely Careers - Personio keyless search JSON (https://caely.jobs.personio.de/search.json). CC hit ~15."
+    },
+    {
+      "code": "orca_group_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 45,
+      "max_env": "ORCA_GROUP_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "Orca Group Careers - Personio keyless search JSON (https://orca-group.jobs.personio.de/search.json). CC hit ~15."
+    },
+    {
+      "code": "r_schmitt_enertec_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 45,
+      "max_env": "R_SCHMITT_ENERTEC_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "R Schmitt Enertec Careers - Personio keyless search JSON (https://r-schmitt-enertec.jobs.personio.de/search.json). CC hit ~15."
+    },
+    {
+      "code": "wbh_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 45,
+      "max_env": "WBH_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "Wbh Careers - Personio keyless search JSON (https://wbh.jobs.personio.de/search.json). CC hit ~15."
+    },
+    {
+      "code": "powerfulmedical_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 45,
+      "max_env": "POWERFULMEDICAL_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "Powerfulmedical Careers - Personio keyless search JSON (https://powerfulmedical.jobs.personio.de/search.json). CC hit ~13."
+    },
+    {
+      "code": "raible_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 45,
+      "max_env": "RAIBLE_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "Raible Careers - Personio keyless search JSON (https://raible.jobs.personio.de/search.json). CC hit ~13."
+    },
+    {
+      "code": "arvana_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 45,
+      "max_env": "ARVANA_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "Arvana Careers - Personio keyless search JSON (https://arvana.jobs.personio.de/search.json). CC hit ~12."
+    },
+    {
+      "code": "rausch_international_group_gmbh_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 45,
+      "max_env": "RAUSCH_INTERNATIONAL_GROUP_GMBH_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "Rausch International Group Gmbh Careers - Personio keyless search JSON (https://rausch-international-group-gmbh.jobs.personio.de/search.json). CC hit ~12."
+    },
+    {
+      "code": "westhouse_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 45,
+      "max_env": "WESTHOUSE_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "Westhouse Careers - Personio keyless search JSON (https://westhouse.jobs.personio.de/search.json). CC hit ~12."
+    },
+    {
+      "code": "brale_bau_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 45,
+      "max_env": "BRALE_BAU_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "Brale Bau Careers - Personio keyless search JSON (https://brale-bau.jobs.personio.de/search.json). CC hit ~11."
+    },
+    {
+      "code": "promik_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 45,
+      "max_env": "PROMIK_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "Promik Careers - Personio keyless search JSON (https://promik.jobs.personio.de/search.json). CC hit ~11."
+    },
+    {
+      "code": "voltfang_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 45,
+      "max_env": "VOLTFANG_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "Voltfang Careers - Personio keyless search JSON (https://voltfang.jobs.personio.de/search.json). CC hit ~11."
+    },
+    {
+      "code": "qlar_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 45,
+      "max_env": "QLAR_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "Qlar Careers - Personio keyless search JSON (https://qlar.jobs.personio.de/search.json). CC hit ~10."
     }
   ]
 }
