@@ -1,0 +1,49 @@
+{
+  "source_code": "biotage_1708019070_careers",
+  "source_name": "Biotage 1708019070 Careers (Teamtailor)",
+  "country": "",
+  "base_url": "https://biotage-1708019070.teamtailor.com",
+  "listing_path": "/",
+  "listing_json_url": "https://biotage-1708019070.teamtailor.com/jobs.json",
+  "listing_json_path": "items",
+  "listing_json_id_field": "id",
+  "listing_json_url_field": "url",
+  "detail_json_from_listing": true,
+  "detail_json_map": {
+    "title": "title",
+    "company": "_jobposting.hiringOrganization.name",
+    "location": [
+      "_jobposting.jobLocation[].address.addressLocality",
+      "_jobposting.jobLocation[].address.addressCountry"
+    ],
+    "description": "content_html",
+    "posted_date": "date_published",
+    "employment_type": "_jobposting.employmentType",
+    "closing_date": "_jobposting.validThrough"
+  },
+  "max_pages": 1,
+  "max_jobs_per_run": 60,
+  "min_expected_jobs": 1,
+  "title_priority": "h1,selector,og:title",
+  "detail_url_pattern": "/jobs/",
+  "selectors": {
+    "job_card": "",
+    "job_link": "",
+    "job_title": "h1",
+    "company": "#company",
+    "location": "#location",
+    "description": "#description",
+    "posted_date": "#posted_date",
+    "salary": "#salary",
+    "employment_type": "#employment_type",
+    "skills": ""
+  },
+  "impersonate": "chrome",
+  "user_agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/124.0.0.0 Safari/537.36",
+  "request_timeout_seconds": 30,
+  "inter_request_delay_seconds": 0.4,
+  "currency_iso_code": "USD",
+  "pay_period": "yearly",
+  "country_fallback": "",
+  "min_description_chars": 80
+}
