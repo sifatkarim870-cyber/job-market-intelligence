@@ -58323,7 +58323,7 @@
       "timeout": 45,
       "max_env": "INIT_AG_CAREERS_MAX_JOBS_PER_RUN",
       "enabled": true,
-      "notes": "Init Ag Careers - Personio keyless search JSON (https://init-ag.jobs.personio.de/search.json). CC hit ~276."
+      "notes": "Init Ag Careers - Personio keyless search JSON (https://init-ag.jobs.personio.de/search.json). CC hit ~276. CI run 48447251712: 51 rows exported (HF 429 tolerated where shown). Enabled."
     },
     {
       "code": "kb1_careers",
@@ -58332,7 +58332,7 @@
       "timeout": 45,
       "max_env": "KB1_CAREERS_MAX_JOBS_PER_RUN",
       "enabled": true,
-      "notes": "Kb1 Careers - Personio keyless search JSON (https://kb1.jobs.personio.de/search.json). CC hit ~108."
+      "notes": "Kb1 Careers - Personio keyless search JSON (https://kb1.jobs.personio.de/search.json). CC hit ~108. CI run 48447313934: 60 rows exported (HF 429 tolerated where shown). Enabled."
     },
     {
       "code": "isolutions_careers",
@@ -58341,7 +58341,7 @@
       "timeout": 45,
       "max_env": "ISOLUTIONS_CAREERS_MAX_JOBS_PER_RUN",
       "enabled": true,
-      "notes": "Isolutions Careers - Personio keyless search JSON (https://isolutions.jobs.personio.de/search.json). CC hit ~21."
+      "notes": "Isolutions Careers - Personio keyless search JSON (https://isolutions.jobs.personio.de/search.json). CC hit ~21. CI run 48447283214: 16 rows exported (HF 429 tolerated where shown). Enabled."
     },
     {
       "code": "ilias_solutions_careers",
@@ -58350,7 +58350,7 @@
       "timeout": 45,
       "max_env": "ILIAS_SOLUTIONS_CAREERS_MAX_JOBS_PER_RUN",
       "enabled": true,
-      "notes": "Ilias Solutions Careers - Personio keyless search JSON (https://ilias-solutions.jobs.personio.de/search.json). CC hit ~11."
+      "notes": "Ilias Solutions Careers - Personio keyless search JSON (https://ilias-solutions.jobs.personio.de/search.json). CC hit ~11. CI run 48447218291: 11 rows exported (HF 429 tolerated where shown). Enabled."
     },
     {
       "code": "lalive_law_careers",
@@ -58359,7 +58359,7 @@
       "timeout": 45,
       "max_env": "LALIVE_LAW_CAREERS_MAX_JOBS_PER_RUN",
       "enabled": true,
-      "notes": "Lalive Law Careers - Personio keyless search JSON (https://lalive-law.jobs.personio.de/search.json). CC hit ~10."
+      "notes": "Lalive Law Careers - Personio keyless search JSON (https://lalive-law.jobs.personio.de/search.json). CC hit ~10. CI run 48447344278: 1 rows exported (HF 429 tolerated where shown). Enabled."
     }
   ]
 }
