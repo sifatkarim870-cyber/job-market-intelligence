@@ -66532,6 +66532,546 @@
       "max_env": "MYNEVA_GROUP_CAREERS_MAX_JOBS_PER_RUN",
       "enabled": true,
       "notes": "Myneva Group Careers - Personio keyless search JSON (https://myneva-group.jobs.personio.de/search.json). CC hit ~10. CI run 48636800447: 6 rows exported (HF 429 tolerated where shown). Enabled."
+    },
+    {
+      "code": "preply_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 45,
+      "max_env": "PREPLY_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "Preply Careers - Ashby keyless posting API (api.ashbyhq.com/posting-api/job-board/preply). CC hit ~129."
+    },
+    {
+      "code": "neko_health_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 45,
+      "max_env": "NEKO_HEALTH_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "Neko Health Careers - Ashby keyless posting API (api.ashbyhq.com/posting-api/job-board/neko-health). CC hit ~110."
+    },
+    {
+      "code": "nord_security_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 45,
+      "max_env": "NORD_SECURITY_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "Nord Security Careers - Ashby keyless posting API (api.ashbyhq.com/posting-api/job-board/nord-security). CC hit ~89."
+    },
+    {
+      "code": "polene_paris_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 45,
+      "max_env": "POLENE_PARIS_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "Polene Paris Careers - Ashby keyless posting API (api.ashbyhq.com/posting-api/job-board/polene-paris). CC hit ~82."
+    },
+    {
+      "code": "zuru_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 45,
+      "max_env": "ZURU_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "Zuru Careers - Ashby keyless posting API (api.ashbyhq.com/posting-api/job-board/zuru). CC hit ~82."
+    },
+    {
+      "code": "nabihealth_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 45,
+      "max_env": "NABIHEALTH_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "Nabihealth Careers - Ashby keyless posting API (api.ashbyhq.com/posting-api/job-board/nabihealth). CC hit ~76."
+    },
+    {
+      "code": "pragmatike_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 45,
+      "max_env": "PRAGMATIKE_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "Pragmatike Careers - Ashby keyless posting API (api.ashbyhq.com/posting-api/job-board/pragmatike). CC hit ~70."
+    },
+    {
+      "code": "northwoodspace_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 45,
+      "max_env": "NORTHWOODSPACE_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "Northwoodspace Careers - Ashby keyless posting API (api.ashbyhq.com/posting-api/job-board/northwoodspace). CC hit ~68."
+    },
+    {
+      "code": "nooks_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 45,
+      "max_env": "NOOKS_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "Nooks Careers - Ashby keyless posting API (api.ashbyhq.com/posting-api/job-board/nooks). CC hit ~66."
+    },
+    {
+      "code": "meter_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 45,
+      "max_env": "METER_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "Meter Careers - Ashby keyless posting API (api.ashbyhq.com/posting-api/job-board/meter). CC hit ~65."
+    },
+    {
+      "code": "neofinancial_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 45,
+      "max_env": "NEOFINANCIAL_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "Neofinancial Careers - Ashby keyless posting API (api.ashbyhq.com/posting-api/job-board/neofinancial). CC hit ~53."
+    },
+    {
+      "code": "solidgate_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 45,
+      "max_env": "SOLIDGATE_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "Solidgate Careers - Ashby keyless posting API (api.ashbyhq.com/posting-api/job-board/solidgate). CC hit ~51."
+    },
+    {
+      "code": "multiplymii_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 45,
+      "max_env": "MULTIPLYMII_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "Multiplymii Careers - Ashby keyless posting API (api.ashbyhq.com/posting-api/job-board/multiplymii). CC hit ~49."
+    },
+    {
+      "code": "neara_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 45,
+      "max_env": "NEARA_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "Neara Careers - Ashby keyless posting API (api.ashbyhq.com/posting-api/job-board/neara). CC hit ~48."
+    },
+    {
+      "code": "netgear_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 45,
+      "max_env": "NETGEAR_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "Netgear Careers - Ashby keyless posting API (api.ashbyhq.com/posting-api/job-board/netgear). CC hit ~46."
+    },
+    {
+      "code": "metaview_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 45,
+      "max_env": "METAVIEW_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "Metaview Careers - Ashby keyless posting API (api.ashbyhq.com/posting-api/job-board/metaview). CC hit ~39."
+    },
+    {
+      "code": "montu_uk_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 45,
+      "max_env": "MONTU_UK_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "Montu Uk Careers - Ashby keyless posting API (api.ashbyhq.com/posting-api/job-board/montu-uk). CC hit ~38."
+    },
+    {
+      "code": "prompt_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 45,
+      "max_env": "PROMPT_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "Prompt Careers - Ashby keyless posting API (api.ashbyhq.com/posting-api/job-board/prompt). CC hit ~38."
+    },
+    {
+      "code": "mindrobotics_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 45,
+      "max_env": "MINDROBOTICS_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "Mindrobotics Careers - Ashby keyless posting API (api.ashbyhq.com/posting-api/job-board/mindrobotics). CC hit ~37."
+    },
+    {
+      "code": "neuralconcept_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 45,
+      "max_env": "NEURALCONCEPT_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "Neuralconcept Careers - Ashby keyless posting API (api.ashbyhq.com/posting-api/job-board/neuralconcept). CC hit ~37."
+    },
+    {
+      "code": "normalcomputing_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 45,
+      "max_env": "NORMALCOMPUTING_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "Normalcomputing Careers - Ashby keyless posting API (api.ashbyhq.com/posting-api/job-board/normalcomputing). CC hit ~36."
+    },
+    {
+      "code": "plane_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 45,
+      "max_env": "PLANE_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "Plane Careers - Ashby keyless posting API (api.ashbyhq.com/posting-api/job-board/plane). CC hit ~36."
+    },
+    {
+      "code": "specter_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 45,
+      "max_env": "SPECTER_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "Specter Careers - Ashby keyless posting API (api.ashbyhq.com/posting-api/job-board/specter). CC hit ~36."
+    },
+    {
+      "code": "swarmaero_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 45,
+      "max_env": "SWARMAERO_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "Swarmaero Careers - Ashby keyless posting API (api.ashbyhq.com/posting-api/job-board/swarmaero). CC hit ~35."
+    },
+    {
+      "code": "nexxen_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 45,
+      "max_env": "NEXXEN_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "Nexxen Careers - Ashby keyless posting API (api.ashbyhq.com/posting-api/job-board/nexxen). CC hit ~34."
+    },
+    {
+      "code": "sunday_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 45,
+      "max_env": "SUNDAY_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "Sunday Careers - Ashby keyless posting API (api.ashbyhq.com/posting-api/job-board/sunday). CC hit ~34."
+    },
+    {
+      "code": "noda_ai_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 45,
+      "max_env": "NODA_AI_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "Noda Ai Careers - Ashby keyless posting API (api.ashbyhq.com/posting-api/job-board/noda-ai). CC hit ~33."
+    },
+    {
+      "code": "niural_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 45,
+      "max_env": "NIURAL_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "Niural Careers - Ashby keyless posting API (api.ashbyhq.com/posting-api/job-board/niural). CC hit ~32."
+    },
+    {
+      "code": "nen_creative_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 45,
+      "max_env": "NEN_CREATIVE_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "Nen Creative Careers - Ashby keyless posting API (api.ashbyhq.com/posting-api/job-board/nen-creative). CC hit ~31."
+    },
+    {
+      "code": "primeintellect_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 45,
+      "max_env": "PRIMEINTELLECT_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "Primeintellect Careers - Ashby keyless posting API (api.ashbyhq.com/posting-api/job-board/primeintellect). CC hit ~31."
+    },
+    {
+      "code": "skydropx_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 45,
+      "max_env": "SKYDROPX_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "Skydropx Careers - Ashby keyless posting API (api.ashbyhq.com/posting-api/job-board/skydropx). CC hit ~31."
+    },
+    {
+      "code": "sosafe_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 45,
+      "max_env": "SOSAFE_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "Sosafe Careers - Ashby keyless posting API (api.ashbyhq.com/posting-api/job-board/sosafe). CC hit ~30."
+    },
+    {
+      "code": "stedi_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 45,
+      "max_env": "STEDI_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "Stedi Careers - Ashby keyless posting API (api.ashbyhq.com/posting-api/job-board/stedi). CC hit ~30."
+    },
+    {
+      "code": "nivoda_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 45,
+      "max_env": "NIVODA_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "Nivoda Careers - Ashby keyless posting API (api.ashbyhq.com/posting-api/job-board/nivoda). CC hit ~28."
+    },
+    {
+      "code": "prior_labs_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 45,
+      "max_env": "PRIOR_LABS_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "Prior Labs Careers - Ashby keyless posting API (api.ashbyhq.com/posting-api/job-board/prior-labs). CC hit ~28."
+    },
+    {
+      "code": "pylon_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 45,
+      "max_env": "PYLON_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "Pylon Careers - Ashby keyless posting API (api.ashbyhq.com/posting-api/job-board/pylon). CC hit ~28."
+    },
+    {
+      "code": "stackfuel_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 45,
+      "max_env": "STACKFUEL_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "Stackfuel Careers - Ashby keyless posting API (api.ashbyhq.com/posting-api/job-board/stackfuel). CC hit ~28."
+    },
+    {
+      "code": "steadily_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 45,
+      "max_env": "STEADILY_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "Steadily Careers - Ashby keyless posting API (api.ashbyhq.com/posting-api/job-board/steadily). CC hit ~28."
+    },
+    {
+      "code": "nerdwallet_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 45,
+      "max_env": "NERDWALLET_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "Nerdwallet Careers - Ashby keyless posting API (api.ashbyhq.com/posting-api/job-board/nerdwallet). CC hit ~27."
+    },
+    {
+      "code": "netic_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 45,
+      "max_env": "NETIC_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "Netic Careers - Ashby keyless posting API (api.ashbyhq.com/posting-api/job-board/netic). CC hit ~27."
+    },
+    {
+      "code": "solcoa_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 45,
+      "max_env": "SOLCOA_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "Solcoa Careers - Ashby keyless posting API (api.ashbyhq.com/posting-api/job-board/solcoa). CC hit ~27."
+    },
+    {
+      "code": "strava_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 45,
+      "max_env": "STRAVA_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "Strava Careers - Ashby keyless posting API (api.ashbyhq.com/posting-api/job-board/strava). CC hit ~26."
+    },
+    {
+      "code": "superpower_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 45,
+      "max_env": "SUPERPOWER_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "Superpower Careers - Ashby keyless posting API (api.ashbyhq.com/posting-api/job-board/superpower). CC hit ~26."
+    },
+    {
+      "code": "miodottore_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 45,
+      "max_env": "MIODOTTORE_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "Miodottore Careers - Ashby keyless posting API (api.ashbyhq.com/posting-api/job-board/miodottore). CC hit ~25."
+    },
+    {
+      "code": "mudflap_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 45,
+      "max_env": "MUDFLAP_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "Mudflap Careers - Ashby keyless posting API (api.ashbyhq.com/posting-api/job-board/mudflap). CC hit ~25."
+    },
+    {
+      "code": "nory_co_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 45,
+      "max_env": "NORY_CO_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "Nory Co Careers - Ashby keyless posting API (api.ashbyhq.com/posting-api/job-board/nory-co). CC hit ~24."
+    },
+    {
+      "code": "nash_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 45,
+      "max_env": "NASH_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "Nash Careers - Ashby keyless posting API (api.ashbyhq.com/posting-api/job-board/nash). CC hit ~23."
+    },
+    {
+      "code": "nevis_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 45,
+      "max_env": "NEVIS_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "Nevis Careers - Ashby keyless posting API (api.ashbyhq.com/posting-api/job-board/nevis). CC hit ~23."
+    },
+    {
+      "code": "sparta_commodities_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 45,
+      "max_env": "SPARTA_COMMODITIES_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "Sparta Commodities Careers - Ashby keyless posting API (api.ashbyhq.com/posting-api/job-board/sparta-commodities). CC hit ~23."
+    },
+    {
+      "code": "miramace_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 45,
+      "max_env": "MIRAMACE_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "Miramace Careers - Ashby keyless posting API (api.ashbyhq.com/posting-api/job-board/miramace). CC hit ~22."
+    },
+    {
+      "code": "motorway_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 45,
+      "max_env": "MOTORWAY_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "Motorway Careers - Ashby keyless posting API (api.ashbyhq.com/posting-api/job-board/motorway). CC hit ~22."
+    },
+    {
+      "code": "pplwise_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 45,
+      "max_env": "PPLWISE_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "Pplwise Careers - Ashby keyless posting API (api.ashbyhq.com/posting-api/job-board/pplwise). CC hit ~22."
+    },
+    {
+      "code": "socket_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 45,
+      "max_env": "SOCKET_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "Socket Careers - Ashby keyless posting API (api.ashbyhq.com/posting-api/job-board/socket). CC hit ~22."
+    },
+    {
+      "code": "niramedical_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 45,
+      "max_env": "NIRAMEDICAL_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "Niramedical Careers - Ashby keyless posting API (api.ashbyhq.com/posting-api/job-board/niramedical). CC hit ~21."
+    },
+    {
+      "code": "substack_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 45,
+      "max_env": "SUBSTACK_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "Substack Careers - Ashby keyless posting API (api.ashbyhq.com/posting-api/job-board/substack). CC hit ~21."
+    },
+    {
+      "code": "monaco_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 45,
+      "max_env": "MONACO_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "Monaco Careers - Ashby keyless posting API (api.ashbyhq.com/posting-api/job-board/monaco). CC hit ~20."
+    },
+    {
+      "code": "nightfall_ai_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 45,
+      "max_env": "NIGHTFALL_AI_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "Nightfall Ai Careers - Ashby keyless posting API (api.ashbyhq.com/posting-api/job-board/nightfall-ai). CC hit ~20."
+    },
+    {
+      "code": "solink_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 45,
+      "max_env": "SOLINK_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "Solink Careers - Ashby keyless posting API (api.ashbyhq.com/posting-api/job-board/solink). CC hit ~20."
+    },
+    {
+      "code": "stellar_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 45,
+      "max_env": "STELLAR_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "Stellar Careers - Ashby keyless posting API (api.ashbyhq.com/posting-api/job-board/stellar). CC hit ~20."
+    },
+    {
+      "code": "minerva_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 45,
+      "max_env": "MINERVA_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "Minerva Careers - Ashby keyless posting API (api.ashbyhq.com/posting-api/job-board/minerva). CC hit ~19."
     }
   ]
 }
