@@ -60835,6 +60835,150 @@
       "max_env": "KELLERGRUNDBAU_CAREERS_MAX_JOBS_PER_RUN",
       "enabled": true,
       "notes": "Kellergrundbau Careers - softgarden HTML board (https://kellergrundbau.softgarden.io); list HTML + detail JSON-LD. probe hit ~10. CI run 48492376160: 10 rows exported (HF 429 tolerated where shown). Enabled."
+    },
+    {
+      "code": "fischbach_gruppe_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 45,
+      "max_env": "FISCHBACH_GRUPPE_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "Fischbach Gruppe Careers - Personio keyless search JSON (https://fischbach-gruppe.jobs.personio.de/search.json). CC hit ~77."
+    },
+    {
+      "code": "entroservice_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 45,
+      "max_env": "ENTROSERVICE_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "Entroservice Careers - Personio keyless search JSON (https://entroservice.jobs.personio.de/search.json). CC hit ~37."
+    },
+    {
+      "code": "peter_park_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 45,
+      "max_env": "PETER_PARK_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "Peter Park Careers - Personio keyless search JSON (https://peter-park.jobs.personio.de/search.json). CC hit ~23."
+    },
+    {
+      "code": "esa_grimma_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 45,
+      "max_env": "ESA_GRIMMA_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "Esa Grimma Careers - Personio keyless search JSON (https://esa-grimma.jobs.personio.de/search.json). CC hit ~22."
+    },
+    {
+      "code": "pbvi_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 45,
+      "max_env": "PBVI_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "Pbvi Careers - Personio keyless search JSON (https://pbvi.jobs.personio.de/search.json). CC hit ~22."
+    },
+    {
+      "code": "edekajens_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 45,
+      "max_env": "EDEKAJENS_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "Edekajens Careers - Personio keyless search JSON (https://edekajens.jobs.personio.de/search.json). CC hit ~17."
+    },
+    {
+      "code": "prematch_sports_gmbh_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 45,
+      "max_env": "PREMATCH_SPORTS_GMBH_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "Prematch Sports Gmbh Careers - Personio keyless search JSON (https://prematch-sports-gmbh.jobs.personio.de/search.json). CC hit ~17."
+    },
+    {
+      "code": "dr_emi_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 45,
+      "max_env": "DR_EMI_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "Dr Emi Careers - Personio keyless search JSON (https://dr-emi.jobs.personio.de/search.json). CC hit ~15."
+    },
+    {
+      "code": "dh_mechatronic_ag_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 45,
+      "max_env": "DH_MECHATRONIC_AG_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "Dh Mechatronic Ag Careers - Personio keyless search JSON (https://dh-mechatronic-ag.jobs.personio.de/search.json). CC hit ~14."
+    },
+    {
+      "code": "dieter_kaltenbach_stiftung_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 45,
+      "max_env": "DIETER_KALTENBACH_STIFTUNG_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "Dieter Kaltenbach Stiftung Careers - Personio keyless search JSON (https://dieter-kaltenbach-stiftung.jobs.personio.de/search.json). CC hit ~14."
+    },
+    {
+      "code": "ev_diakonieverein_berlin_zehlendorf_e_v_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 45,
+      "max_env": "EV_DIAKONIEVEREIN_BERLIN_ZEHLENDORF_E_V_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "Ev Diakonieverein Berlin Zehlendorf E V Careers - Personio keyless search JSON (https://ev-diakonieverein-berlin-zehlendorf-e-v.jobs.personio.de/search.json). CC hit ~13."
+    },
+    {
+      "code": "proteindistillery_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 45,
+      "max_env": "PROTEINDISTILLERY_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "Proteindistillery Careers - Personio keyless search JSON (https://proteindistillery.jobs.personio.de/search.json). CC hit ~13."
+    },
+    {
+      "code": "f_c_hansa_rostock_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 45,
+      "max_env": "F_C_HANSA_ROSTOCK_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "F C Hansa Rostock Careers - Personio keyless search JSON (https://f-c-hansa-rostock.jobs.personio.de/search.json). CC hit ~11."
+    },
+    {
+      "code": "exolaunch_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 45,
+      "max_env": "EXOLAUNCH_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "Exolaunch Careers - Personio keyless search JSON (https://exolaunch.jobs.personio.de/search.json). CC hit ~10."
+    },
+    {
+      "code": "prenode_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 45,
+      "max_env": "PRENODE_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "Prenode Careers - Personio keyless search JSON (https://prenode.jobs.personio.de/search.json). CC hit ~10."
+    },
+    {
+      "code": "scoutastic_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 45,
+      "max_env": "SCOUTASTIC_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "Scoutastic Careers - Personio keyless search JSON (https://scoutastic.jobs.personio.de/search.json). CC hit ~10."
     }
   ]
 }
