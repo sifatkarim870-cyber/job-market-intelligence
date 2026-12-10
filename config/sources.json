@@ -63021,7 +63021,7 @@
       "timeout": 45,
       "max_env": "GAMBIT_CAREERS_MAX_JOBS_PER_RUN",
       "enabled": true,
-      "notes": "Gambit Careers - Personio keyless search JSON (https://gambit.jobs.personio.de/search.json). CC hit ~90."
+      "notes": "Gambit Careers - Personio keyless search JSON (https://gambit.jobs.personio.de/search.json). CC hit ~90. CI run 48550279322: 60 rows exported (HF 429 tolerated where shown). Enabled."
     },
     {
       "code": "herbrand_gruppe_careers",
@@ -63030,7 +63030,7 @@
       "timeout": 45,
       "max_env": "HERBRAND_GRUPPE_CAREERS_MAX_JOBS_PER_RUN",
       "enabled": true,
-      "notes": "Herbrand Gruppe Careers - Personio keyless search JSON (https://herbrand-gruppe.jobs.personio.de/search.json). CC hit ~79."
+      "notes": "Herbrand Gruppe Careers - Personio keyless search JSON (https://herbrand-gruppe.jobs.personio.de/search.json). CC hit ~79. CI run 48550439084: 6 rows exported (HF 429 tolerated where shown). Enabled."
     },
     {
       "code": "ferronordic_holding_gmbh_careers",
@@ -63039,7 +63039,7 @@
       "timeout": 45,
       "max_env": "FERRONORDIC_HOLDING_GMBH_CAREERS_MAX_JOBS_PER_RUN",
       "enabled": true,
-      "notes": "Ferronordic Holding Gmbh Careers - Personio keyless search JSON (https://ferronordic-holding-gmbh.jobs.personio.de/search.json). CC hit ~65."
+      "notes": "Ferronordic Holding Gmbh Careers - Personio keyless search JSON (https://ferronordic-holding-gmbh.jobs.personio.de/search.json). CC hit ~65. CI run 48550240648: 60 rows exported (HF 429 tolerated where shown). Enabled."
     },
     {
       "code": "faceland_careers",
@@ -63048,7 +63048,7 @@
       "timeout": 45,
       "max_env": "FACELAND_CAREERS_MAX_JOBS_PER_RUN",
       "enabled": true,
-      "notes": "Faceland Careers - Personio keyless search JSON (https://faceland.jobs.personio.de/search.json). CC hit ~49."
+      "notes": "Faceland Careers - Personio keyless search JSON (https://faceland.jobs.personio.de/search.json). CC hit ~49. CI run 48550113458: 49 rows exported (HF 429 tolerated where shown). Enabled."
     },
     {
       "code": "exmox_gmbh_careers",
@@ -63057,7 +63057,7 @@
       "timeout": 45,
       "max_env": "EXMOX_GMBH_CAREERS_MAX_JOBS_PER_RUN",
       "enabled": true,
-      "notes": "Exmox Gmbh Careers - Personio keyless search JSON (https://exmox-gmbh.jobs.personio.de/search.json). CC hit ~17."
+      "notes": "Exmox Gmbh Careers - Personio keyless search JSON (https://exmox-gmbh.jobs.personio.de/search.json). CC hit ~17. CI run 48550071981: 17 rows exported (HF 429 tolerated where shown). Enabled."
     },
     {
       "code": "gbtec_careers",
@@ -63066,7 +63066,7 @@
       "timeout": 45,
       "max_env": "GBTEC_CAREERS_MAX_JOBS_PER_RUN",
       "enabled": true,
-      "notes": "Gbtec Careers - Personio keyless search JSON (https://gbtec.jobs.personio.de/search.json). CC hit ~17."
+      "notes": "Gbtec Careers - Personio keyless search JSON (https://gbtec.jobs.personio.de/search.json). CC hit ~17. CI run 48550319137: 17 rows exported (HF 429 tolerated where shown). Enabled."
     },
     {
       "code": "evorait_de_careers",
@@ -63075,7 +63075,7 @@
       "timeout": 45,
       "max_env": "EVORAIT_DE_CAREERS_MAX_JOBS_PER_RUN",
       "enabled": true,
-      "notes": "Evorait De Careers - Personio keyless search JSON (https://evorait-de.jobs.personio.de/search.json). CC hit ~11."
+      "notes": "Evorait De Careers - Personio keyless search JSON (https://evorait-de.jobs.personio.de/search.json). CC hit ~11. CI run 48549989479: 11 rows exported (HF 429 tolerated where shown). Enabled."
     },
     {
       "code": "evorait_in_careers",
@@ -63084,7 +63084,7 @@
       "timeout": 45,
       "max_env": "EVORAIT_IN_CAREERS_MAX_JOBS_PER_RUN",
       "enabled": true,
-      "notes": "Evorait In Careers - Personio keyless search JSON (https://evorait-in.jobs.personio.de/search.json). CC hit ~11."
+      "notes": "Evorait In Careers - Personio keyless search JSON (https://evorait-in.jobs.personio.de/search.json). CC hit ~11. CI run 48550030950: 11 rows exported (HF 429 tolerated where shown). Enabled."
     },
     {
       "code": "gicom_ag_careers",
@@ -63093,7 +63093,7 @@
       "timeout": 45,
       "max_env": "GICOM_AG_CAREERS_MAX_JOBS_PER_RUN",
       "enabled": true,
-      "notes": "Gicom Ag Careers - Personio keyless search JSON (https://gicom-ag.jobs.personio.de/search.json). CC hit ~11."
+      "notes": "Gicom Ag Careers - Personio keyless search JSON (https://gicom-ag.jobs.personio.de/search.json). CC hit ~11. CI run 48550360884: 11 rows exported (HF 429 tolerated where shown). Enabled."
     },
     {
       "code": "fain_careers",
@@ -63102,7 +63102,7 @@
       "timeout": 45,
       "max_env": "FAIN_CAREERS_MAX_JOBS_PER_RUN",
       "enabled": true,
-      "notes": "Fain Careers - Personio keyless search JSON (https://fain.jobs.personio.de/search.json). CC hit ~10."
+      "notes": "Fain Careers - Personio keyless search JSON (https://fain.jobs.personio.de/search.json). CC hit ~10. CI run 48550153247: 10 rows exported (HF 429 tolerated where shown). Enabled."
     },
     {
       "code": "fairphone_careers",
@@ -63111,7 +63111,7 @@
       "timeout": 45,
       "max_env": "FAIRPHONE_CAREERS_MAX_JOBS_PER_RUN",
       "enabled": true,
-      "notes": "Fairphone Careers - Personio keyless search JSON (https://fairphone.jobs.personio.de/search.json). CC hit ~10."
+      "notes": "Fairphone Careers - Personio keyless search JSON (https://fairphone.jobs.personio.de/search.json). CC hit ~10. CI run 48550196126: 10 rows exported (HF 429 tolerated where shown). Enabled."
     },
     {
       "code": "hanse_psychotherapie_careers",
@@ -63120,7 +63120,7 @@
       "timeout": 45,
       "max_env": "HANSE_PSYCHOTHERAPIE_CAREERS_MAX_JOBS_PER_RUN",
       "enabled": true,
-      "notes": "Hanse Psychotherapie Careers - Personio keyless search JSON (https://hanse-psychotherapie.jobs.personio.de/search.json). CC hit ~10."
+      "notes": "Hanse Psychotherapie Careers - Personio keyless search JSON (https://hanse-psychotherapie.jobs.personio.de/search.json). CC hit ~10. CI run 48550401098: 10 rows exported (HF 429 tolerated where shown). Enabled."
     }
   ]
 }
