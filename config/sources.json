@@ -66450,7 +66450,7 @@
       "timeout": 45,
       "max_env": "THESCIONGROUPLLC_CAREERS_MAX_JOBS_PER_RUN",
       "enabled": true,
-      "notes": "Thesciongroupllc Careers - Greenhouse keyless board API (boards-api.greenhouse.io/v1/boards/thesciongroupllc/jobs). CC hit ~234."
+      "notes": "Thesciongroupllc Careers - Greenhouse keyless board API (boards-api.greenhouse.io/v1/boards/thesciongroupllc/jobs). CC hit ~234. CI run 48631058616: 60 rows exported (HF 429 tolerated where shown). Enabled."
     },
     {
       "code": "vetevolve_careers",
@@ -66459,7 +66459,7 @@
       "timeout": 45,
       "max_env": "VETEVOLVE_CAREERS_MAX_JOBS_PER_RUN",
       "enabled": true,
-      "notes": "Vetevolve Careers - Greenhouse keyless board API (boards-api.greenhouse.io/v1/boards/vetevolve/jobs). CC hit ~156."
+      "notes": "Vetevolve Careers - Greenhouse keyless board API (boards-api.greenhouse.io/v1/boards/vetevolve/jobs). CC hit ~156. CI run 48631437164: 60 rows exported (HF 429 tolerated where shown). Enabled."
     },
     {
       "code": "veritasvetpartners_careers",
@@ -66468,7 +66468,7 @@
       "timeout": 45,
       "max_env": "VERITASVETPARTNERS_CAREERS_MAX_JOBS_PER_RUN",
       "enabled": true,
-      "notes": "Veritasvetpartners Careers - Greenhouse keyless board API (boards-api.greenhouse.io/v1/boards/veritasvetpartners/jobs). CC hit ~95."
+      "notes": "Veritasvetpartners Careers - Greenhouse keyless board API (boards-api.greenhouse.io/v1/boards/veritasvetpartners/jobs). CC hit ~95. CI run 48631349936: 60 rows exported (HF 429 tolerated where shown). Enabled."
     },
     {
       "code": "veristainc_careers",
@@ -66477,7 +66477,7 @@
       "timeout": 45,
       "max_env": "VERISTAINC_CAREERS_MAX_JOBS_PER_RUN",
       "enabled": true,
-      "notes": "Veristainc Careers - Greenhouse keyless board API (boards-api.greenhouse.io/v1/boards/veristainc/jobs). CC hit ~48."
+      "notes": "Veristainc Careers - Greenhouse keyless board API (boards-api.greenhouse.io/v1/boards/veristainc/jobs). CC hit ~48. CI run 48631301748: 48 rows exported (HF 429 tolerated where shown). Enabled."
     },
     {
       "code": "verve_careers",
@@ -66486,7 +66486,7 @@
       "timeout": 45,
       "max_env": "VERVE_CAREERS_MAX_JOBS_PER_RUN",
       "enabled": true,
-      "notes": "Verve Careers - Greenhouse keyless board API (boards-api.greenhouse.io/v1/boards/verve/jobs). CC hit ~34."
+      "notes": "Verve Careers - Greenhouse keyless board API (boards-api.greenhouse.io/v1/boards/verve/jobs). CC hit ~34. CI run 48631394312: 34 rows exported (HF 429 tolerated where shown). Enabled."
     },
     {
       "code": "transmarketgroup_careers",
@@ -66495,7 +66495,7 @@
       "timeout": 45,
       "max_env": "TRANSMARKETGROUP_CAREERS_MAX_JOBS_PER_RUN",
       "enabled": true,
-      "notes": "Transmarketgroup Careers - Greenhouse keyless board API (boards-api.greenhouse.io/v1/boards/transmarketgroup/jobs). CC hit ~17."
+      "notes": "Transmarketgroup Careers - Greenhouse keyless board API (boards-api.greenhouse.io/v1/boards/transmarketgroup/jobs). CC hit ~17. CI run 48631208166: 17 rows exported (HF 429 tolerated where shown). Enabled."
     },
     {
       "code": "tribalscale_careers",
@@ -66504,7 +66504,7 @@
       "timeout": 45,
       "max_env": "TRIBALSCALE_CAREERS_MAX_JOBS_PER_RUN",
       "enabled": true,
-      "notes": "Tribalscale Careers - Greenhouse keyless board API (boards-api.greenhouse.io/v1/boards/tribalscale/jobs). CC hit ~15."
+      "notes": "Tribalscale Careers - Greenhouse keyless board API (boards-api.greenhouse.io/v1/boards/tribalscale/jobs). CC hit ~15. CI run 48631254295: 15 rows exported (HF 429 tolerated where shown). Enabled."
     },
     {
       "code": "traegergrills_careers",
@@ -66513,7 +66513,7 @@
       "timeout": 45,
       "max_env": "TRAEGERGRILLS_CAREERS_MAX_JOBS_PER_RUN",
       "enabled": true,
-      "notes": "Traegergrills Careers - Greenhouse keyless board API (boards-api.greenhouse.io/v1/boards/traegergrills/jobs). CC hit ~14."
+      "notes": "Traegergrills Careers - Greenhouse keyless board API (boards-api.greenhouse.io/v1/boards/traegergrills/jobs). CC hit ~14. CI run 48631161832: 14 rows exported (HF 429 tolerated where shown). Enabled."
     },
     {
       "code": "thevitacococompany_careers",
@@ -66522,7 +66522,7 @@
       "timeout": 45,
       "max_env": "THEVITACOCOCOMPANY_CAREERS_MAX_JOBS_PER_RUN",
       "enabled": true,
-      "notes": "Thevitacococompany Careers - Greenhouse keyless board API (boards-api.greenhouse.io/v1/boards/thevitacococompany/jobs). CC hit ~13."
+      "notes": "Thevitacococompany Careers - Greenhouse keyless board API (boards-api.greenhouse.io/v1/boards/thevitacococompany/jobs). CC hit ~13. CI run 48631114036: 13 rows exported (HF 429 tolerated where shown). Enabled."
     }
   ]
 }
