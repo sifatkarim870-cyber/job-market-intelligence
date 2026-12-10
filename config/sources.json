@@ -60780,7 +60780,7 @@
       "timeout": 45,
       "max_env": "HANSIMGLUECK_VERWALTUNG_CAREERS_MAX_JOBS_PER_RUN",
       "enabled": true,
-      "notes": "Hansimglueck Verwaltung Careers - softgarden HTML board (https://hansimglueck-verwaltung.softgarden.io); list HTML + detail JSON-LD. probe hit ~181."
+      "notes": "Hansimglueck Verwaltung Careers - softgarden HTML board (https://hansimglueck-verwaltung.softgarden.io); list HTML + detail JSON-LD. probe hit ~181. CI run 48492311265: 60 rows exported (HF 429 tolerated where shown). Enabled."
     },
     {
       "code": "kuijpers_careers",
@@ -60789,7 +60789,7 @@
       "timeout": 45,
       "max_env": "KUIJPERS_CAREERS_MAX_JOBS_PER_RUN",
       "enabled": true,
-      "notes": "Kuijpers Careers - softgarden HTML board (https://kuijpers.softgarden.io); list HTML + detail JSON-LD. probe hit ~56."
+      "notes": "Kuijpers Careers - softgarden HTML board (https://kuijpers.softgarden.io); list HTML + detail JSON-LD. probe hit ~56. CI run 48492407680: 56 rows exported (HF 429 tolerated where shown). Enabled."
     },
     {
       "code": "lebenshilfe_viersen_careers",
@@ -60798,7 +60798,7 @@
       "timeout": 45,
       "max_env": "LEBENSHILFE_VIERSEN_CAREERS_MAX_JOBS_PER_RUN",
       "enabled": true,
-      "notes": "Lebenshilfe Viersen Careers - softgarden HTML board (https://lebenshilfe-viersen.softgarden.io); list HTML + detail JSON-LD. probe hit ~31."
+      "notes": "Lebenshilfe Viersen Careers - softgarden HTML board (https://lebenshilfe-viersen.softgarden.io); list HTML + detail JSON-LD. probe hit ~31. CI run 48492440327: 31 rows exported (HF 429 tolerated where shown). Enabled."
     },
     {
       "code": "hoermann_kommunikation_careers",
@@ -60807,7 +60807,7 @@
       "timeout": 45,
       "max_env": "HOERMANN_KOMMUNIKATION_CAREERS_MAX_JOBS_PER_RUN",
       "enabled": true,
-      "notes": "Hoermann Kommunikation Careers - softgarden HTML board (https://hoermann-kommunikation.softgarden.io); list HTML + detail JSON-LD. probe hit ~27."
+      "notes": "Hoermann Kommunikation Careers - softgarden HTML board (https://hoermann-kommunikation.softgarden.io); list HTML + detail JSON-LD. probe hit ~27. CI run 48492343191: 27 rows exported (HF 429 tolerated where shown). Enabled."
     },
     {
       "code": "paracelsus_klinik_bad_essen_careers",
@@ -60816,7 +60816,7 @@
       "timeout": 45,
       "max_env": "PARACELSUS_KLINIK_BAD_ESSEN_CAREERS_MAX_JOBS_PER_RUN",
       "enabled": true,
-      "notes": "Paracelsus Klinik Bad Essen Careers - softgarden HTML board (https://paracelsus-klinik-bad-essen.softgarden.io); list HTML + detail JSON-LD. probe hit ~18."
+      "notes": "Paracelsus Klinik Bad Essen Careers - softgarden HTML board (https://paracelsus-klinik-bad-essen.softgarden.io); list HTML + detail JSON-LD. probe hit ~18. CI run 48492503839: 18 rows exported (HF 429 tolerated where shown). Enabled."
     },
     {
       "code": "paracelsus_klinik_bad_elster_careers",
@@ -60825,7 +60825,7 @@
       "timeout": 45,
       "max_env": "PARACELSUS_KLINIK_BAD_ELSTER_CAREERS_MAX_JOBS_PER_RUN",
       "enabled": true,
-      "notes": "Paracelsus Klinik Bad Elster Careers - softgarden HTML board (https://paracelsus-klinik-bad-elster.softgarden.io); list HTML + detail JSON-LD. probe hit ~11."
+      "notes": "Paracelsus Klinik Bad Elster Careers - softgarden HTML board (https://paracelsus-klinik-bad-elster.softgarden.io); list HTML + detail JSON-LD. probe hit ~11. CI run 48492470083: 11 rows exported (HF 429 tolerated where shown). Enabled."
     },
     {
       "code": "kellergrundbau_careers",
@@ -60834,7 +60834,7 @@
       "timeout": 45,
       "max_env": "KELLERGRUNDBAU_CAREERS_MAX_JOBS_PER_RUN",
       "enabled": true,
-      "notes": "Kellergrundbau Careers - softgarden HTML board (https://kellergrundbau.softgarden.io); list HTML + detail JSON-LD. probe hit ~10."
+      "notes": "Kellergrundbau Careers - softgarden HTML board (https://kellergrundbau.softgarden.io); list HTML + detail JSON-LD. probe hit ~10. CI run 48492376160: 10 rows exported (HF 429 tolerated where shown). Enabled."
     }
   ]
 }
