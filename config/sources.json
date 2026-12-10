@@ -60772,6 +60772,69 @@
       "max_env": "TURBOTENANT_CAREERS_MAX_JOBS_PER_RUN",
       "enabled": true,
       "notes": "Turbotenant Careers - Greenhouse keyless board API (boards-api.greenhouse.io/v1/boards/turbotenant/jobs). CC hit ~10. CI run 48489761069: 10 rows exported (HF 429 tolerated where shown). Enabled."
+    },
+    {
+      "code": "hansimglueck_verwaltung_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 45,
+      "max_env": "HANSIMGLUECK_VERWALTUNG_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "Hansimglueck Verwaltung Careers - softgarden HTML board (https://hansimglueck-verwaltung.softgarden.io); list HTML + detail JSON-LD. probe hit ~181."
+    },
+    {
+      "code": "kuijpers_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 45,
+      "max_env": "KUIJPERS_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "Kuijpers Careers - softgarden HTML board (https://kuijpers.softgarden.io); list HTML + detail JSON-LD. probe hit ~56."
+    },
+    {
+      "code": "lebenshilfe_viersen_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 45,
+      "max_env": "LEBENSHILFE_VIERSEN_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "Lebenshilfe Viersen Careers - softgarden HTML board (https://lebenshilfe-viersen.softgarden.io); list HTML + detail JSON-LD. probe hit ~31."
+    },
+    {
+      "code": "hoermann_kommunikation_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 45,
+      "max_env": "HOERMANN_KOMMUNIKATION_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "Hoermann Kommunikation Careers - softgarden HTML board (https://hoermann-kommunikation.softgarden.io); list HTML + detail JSON-LD. probe hit ~27."
+    },
+    {
+      "code": "paracelsus_klinik_bad_essen_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 45,
+      "max_env": "PARACELSUS_KLINIK_BAD_ESSEN_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "Paracelsus Klinik Bad Essen Careers - softgarden HTML board (https://paracelsus-klinik-bad-essen.softgarden.io); list HTML + detail JSON-LD. probe hit ~18."
+    },
+    {
+      "code": "paracelsus_klinik_bad_elster_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 45,
+      "max_env": "PARACELSUS_KLINIK_BAD_ELSTER_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "Paracelsus Klinik Bad Elster Careers - softgarden HTML board (https://paracelsus-klinik-bad-elster.softgarden.io); list HTML + detail JSON-LD. probe hit ~11."
+    },
+    {
+      "code": "kellergrundbau_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 45,
+      "max_env": "KELLERGRUNDBAU_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "Kellergrundbau Careers - softgarden HTML board (https://kellergrundbau.softgarden.io); list HTML + detail JSON-LD. probe hit ~10."
     }
   ]
 }

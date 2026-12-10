@@ -1,0 +1,46 @@
+{
+  "source_code": "kellergrundbau_careers",
+  "source_name": "Kellergrundbau Careers (softgarden)",
+  "country": "Germany",
+  "base_url": "https://kellergrundbau.softgarden.io",
+  "listing_path": "/",
+  "max_pages": 1,
+  "max_jobs_per_run": 60,
+  "min_expected_jobs": 1,
+  "selectors": {
+    "job_card": "",
+    "job_link": "a[href*='/job/']",
+    "job_title": "h1",
+    "company": "#company",
+    "location": "#location",
+    "description": "#description",
+    "posted_date": "#posted_date",
+    "salary": "#salary",
+    "employment_type": "#employment_type",
+    "skills": ""
+  },
+  "detail_url_pattern": "/job/",
+  "detail_json_ld": true,
+  "detail_json_map": {
+    "title": "title",
+    "company": "hiringOrganization.name",
+    "location": [
+      "jobLocation.address.addressLocality",
+      "jobLocation.address.addressRegion",
+      "jobLocation.address.addressCountry"
+    ],
+    "description": "description",
+    "posted_date": "datePosted",
+    "closing_date": "validThrough",
+    "employment_type": "employmentType"
+  },
+  "detail_company_constant": "Kellergrundbau",
+  "impersonate": "chrome",
+  "user_agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/124.0.0.0 Safari/537.36",
+  "request_timeout_seconds": 30,
+  "inter_request_delay_seconds": 0.3,
+  "currency_iso_code": "EUR",
+  "pay_period": "yearly",
+  "country_fallback": "Germany",
+  "min_description_chars": 80
+}
