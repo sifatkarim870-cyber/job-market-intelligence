@@ -68503,6 +68503,15 @@
       "max_env": "TRENER_ROBOTICS_CAREERS_MAX_JOBS_PER_RUN",
       "enabled": true,
       "notes": "Trener Robotics Careers - Ashby keyless posting API (api.ashbyhq.com/posting-api/job-board/trener-robotics). CC hit ~10."
+    },
+    {
+      "code": "ava_labs_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 45,
+      "max_env": "AVA_LABS_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "Ava Labs Careers - Ashby keyless posting API (api.ashbyhq.com/posting-api/job-board/ava-labs). CC hit ~10."
     }
   ]
 }
