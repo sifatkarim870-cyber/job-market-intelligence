@@ -66442,6 +66442,87 @@
       "max_env": "TIREE_CAREERS_MAX_JOBS_PER_RUN",
       "enabled": true,
       "notes": "Tiree Careers - Greenhouse keyless board API (boards-api.greenhouse.io/v1/boards/tiree/jobs). CC hit ~10. CI run 48619983214: 10 rows exported (HF 429 tolerated where shown). Enabled."
+    },
+    {
+      "code": "thesciongroupllc_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 45,
+      "max_env": "THESCIONGROUPLLC_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "Thesciongroupllc Careers - Greenhouse keyless board API (boards-api.greenhouse.io/v1/boards/thesciongroupllc/jobs). CC hit ~234."
+    },
+    {
+      "code": "vetevolve_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 45,
+      "max_env": "VETEVOLVE_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "Vetevolve Careers - Greenhouse keyless board API (boards-api.greenhouse.io/v1/boards/vetevolve/jobs). CC hit ~156."
+    },
+    {
+      "code": "veritasvetpartners_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 45,
+      "max_env": "VERITASVETPARTNERS_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "Veritasvetpartners Careers - Greenhouse keyless board API (boards-api.greenhouse.io/v1/boards/veritasvetpartners/jobs). CC hit ~95."
+    },
+    {
+      "code": "veristainc_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 45,
+      "max_env": "VERISTAINC_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "Veristainc Careers - Greenhouse keyless board API (boards-api.greenhouse.io/v1/boards/veristainc/jobs). CC hit ~48."
+    },
+    {
+      "code": "verve_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 45,
+      "max_env": "VERVE_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "Verve Careers - Greenhouse keyless board API (boards-api.greenhouse.io/v1/boards/verve/jobs). CC hit ~34."
+    },
+    {
+      "code": "transmarketgroup_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 45,
+      "max_env": "TRANSMARKETGROUP_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "Transmarketgroup Careers - Greenhouse keyless board API (boards-api.greenhouse.io/v1/boards/transmarketgroup/jobs). CC hit ~17."
+    },
+    {
+      "code": "tribalscale_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 45,
+      "max_env": "TRIBALSCALE_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "Tribalscale Careers - Greenhouse keyless board API (boards-api.greenhouse.io/v1/boards/tribalscale/jobs). CC hit ~15."
+    },
+    {
+      "code": "traegergrills_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 45,
+      "max_env": "TRAEGERGRILLS_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "Traegergrills Careers - Greenhouse keyless board API (boards-api.greenhouse.io/v1/boards/traegergrills/jobs). CC hit ~14."
+    },
+    {
+      "code": "thevitacococompany_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 45,
+      "max_env": "THEVITACOCOCOMPANY_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "Thevitacococompany Careers - Greenhouse keyless board API (boards-api.greenhouse.io/v1/boards/thevitacococompany/jobs). CC hit ~13."
     }
   ]
 }
