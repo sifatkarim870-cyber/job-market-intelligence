@@ -58315,6 +58315,51 @@
       "max_env": "TUERLINCKX_TAX_LAWYERS_CAREERS_MAX_JOBS_PER_RUN",
       "enabled": true,
       "notes": "Tuerlinckx Tax Lawyers Careers - Personio keyless search JSON (https://tuerlinckx-tax-lawyers.jobs.personio.de/search.json). CC hit ~10. CI run 48435479554: 10 rows exported (HF 429 tolerated where shown). Enabled."
+    },
+    {
+      "code": "init_ag_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 45,
+      "max_env": "INIT_AG_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "Init Ag Careers - Personio keyless search JSON (https://init-ag.jobs.personio.de/search.json). CC hit ~276."
+    },
+    {
+      "code": "kb1_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 45,
+      "max_env": "KB1_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "Kb1 Careers - Personio keyless search JSON (https://kb1.jobs.personio.de/search.json). CC hit ~108."
+    },
+    {
+      "code": "isolutions_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 45,
+      "max_env": "ISOLUTIONS_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "Isolutions Careers - Personio keyless search JSON (https://isolutions.jobs.personio.de/search.json). CC hit ~21."
+    },
+    {
+      "code": "ilias_solutions_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 45,
+      "max_env": "ILIAS_SOLUTIONS_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "Ilias Solutions Careers - Personio keyless search JSON (https://ilias-solutions.jobs.personio.de/search.json). CC hit ~11."
+    },
+    {
+      "code": "lalive_law_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 45,
+      "max_env": "LALIVE_LAW_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "Lalive Law Careers - Personio keyless search JSON (https://lalive-law.jobs.personio.de/search.json). CC hit ~10."
     }
   ]
 }
