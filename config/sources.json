@@ -59980,6 +59980,546 @@
       "max_env": "PUSHPAY_CAREERS_MAX_JOBS_PER_RUN",
       "enabled": true,
       "notes": "Pushpay Careers - Greenhouse keyless board API (boards-api.greenhouse.io/v1/boards/pushpay/jobs). CC hit ~18. CI run 48477095515: 18 rows exported (HF 429 tolerated where shown). Enabled."
+    },
+    {
+      "code": "rangeviewinc_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 45,
+      "max_env": "RANGEVIEWINC_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "Rangeviewinc Careers - Greenhouse keyless board API (boards-api.greenhouse.io/v1/boards/rangeviewinc/jobs). CC hit ~18."
+    },
+    {
+      "code": "audibenehearcom_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 45,
+      "max_env": "AUDIBENEHEARCOM_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "Audibenehearcom Careers - Greenhouse keyless board API (boards-api.greenhouse.io/v1/boards/audibenehearcom/jobs). CC hit ~17."
+    },
+    {
+      "code": "citytherapeutics_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 45,
+      "max_env": "CITYTHERAPEUTICS_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "Citytherapeutics Careers - Greenhouse keyless board API (boards-api.greenhouse.io/v1/boards/citytherapeutics/jobs). CC hit ~17."
+    },
+    {
+      "code": "fleetio_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 45,
+      "max_env": "FLEETIO_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "Fleetio Careers - Greenhouse keyless board API (boards-api.greenhouse.io/v1/boards/fleetio/jobs). CC hit ~17."
+    },
+    {
+      "code": "operationscareers_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 45,
+      "max_env": "OPERATIONSCAREERS_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "Operationscareers Careers - Greenhouse keyless board API (boards-api.greenhouse.io/v1/boards/operationscareers/jobs). CC hit ~17."
+    },
+    {
+      "code": "ophelia_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 45,
+      "max_env": "OPHELIA_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "Ophelia Careers - Greenhouse keyless board API (boards-api.greenhouse.io/v1/boards/ophelia/jobs). CC hit ~17."
+    },
+    {
+      "code": "ownwell_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 45,
+      "max_env": "OWNWELL_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "Ownwell Careers - Greenhouse keyless board API (boards-api.greenhouse.io/v1/boards/ownwell/jobs). CC hit ~17."
+    },
+    {
+      "code": "razorpaysoftwareprivatelimited_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 45,
+      "max_env": "RAZORPAYSOFTWAREPRIVATELIMITED_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "Razorpaysoftwareprivatelimited Careers - Greenhouse keyless board API (boards-api.greenhouse.io/v1/boards/razorpaysoftwareprivatelimited/jobs). CC hit ~17."
+    },
+    {
+      "code": "rebag_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 45,
+      "max_env": "REBAG_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "Rebag Careers - Greenhouse keyless board API (boards-api.greenhouse.io/v1/boards/rebag/jobs). CC hit ~17."
+    },
+    {
+      "code": "truebill_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 45,
+      "max_env": "TRUEBILL_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "Truebill Careers - Greenhouse keyless board API (boards-api.greenhouse.io/v1/boards/truebill/jobs). CC hit ~17."
+    },
+    {
+      "code": "via99_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 45,
+      "max_env": "VIA99_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "Via99 Careers - Greenhouse keyless board API (boards-api.greenhouse.io/v1/boards/via99/jobs). CC hit ~17."
+    },
+    {
+      "code": "customerio_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 45,
+      "max_env": "CUSTOMERIO_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "Customerio Careers - Greenhouse keyless board API (boards-api.greenhouse.io/v1/boards/customerio/jobs). CC hit ~16."
+    },
+    {
+      "code": "dashlane_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 45,
+      "max_env": "DASHLANE_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "Dashlane Careers - Greenhouse keyless board API (boards-api.greenhouse.io/v1/boards/dashlane/jobs). CC hit ~16."
+    },
+    {
+      "code": "databento_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 45,
+      "max_env": "DATABENTO_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "Databento Careers - Greenhouse keyless board API (boards-api.greenhouse.io/v1/boards/databento/jobs). CC hit ~16."
+    },
+    {
+      "code": "enterpret_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 45,
+      "max_env": "ENTERPRET_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "Enterpret Careers - Greenhouse keyless board API (boards-api.greenhouse.io/v1/boards/enterpret/jobs). CC hit ~16."
+    },
+    {
+      "code": "envisionconsulting_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 45,
+      "max_env": "ENVISIONCONSULTING_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "Envisionconsulting Careers - Greenhouse keyless board API (boards-api.greenhouse.io/v1/boards/envisionconsulting/jobs). CC hit ~16."
+    },
+    {
+      "code": "orcasecurity_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 45,
+      "max_env": "ORCASECURITY_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "Orcasecurity Careers - Greenhouse keyless board API (boards-api.greenhouse.io/v1/boards/orcasecurity/jobs). CC hit ~16."
+    },
+    {
+      "code": "tomorrow_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 45,
+      "max_env": "TOMORROW_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "Tomorrow Careers - Greenhouse keyless board API (boards-api.greenhouse.io/v1/boards/tomorrow/jobs). CC hit ~16."
+    },
+    {
+      "code": "chefman_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 45,
+      "max_env": "CHEFMAN_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "Chefman Careers - Greenhouse keyless board API (boards-api.greenhouse.io/v1/boards/chefman/jobs). CC hit ~15."
+    },
+    {
+      "code": "emotainizioengage_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 45,
+      "max_env": "EMOTAINIZIOENGAGE_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "Emotainizioengage Careers - Greenhouse keyless board API (boards-api.greenhouse.io/v1/boards/emotainizioengage/jobs). CC hit ~15."
+    },
+    {
+      "code": "gitai_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 45,
+      "max_env": "GITAI_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "Gitai Careers - Greenhouse keyless board API (boards-api.greenhouse.io/v1/boards/gitai/jobs). CC hit ~15."
+    },
+    {
+      "code": "honeycombinsurance_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 45,
+      "max_env": "HONEYCOMBINSURANCE_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "Honeycombinsurance Careers - Greenhouse keyless board API (boards-api.greenhouse.io/v1/boards/honeycombinsurance/jobs). CC hit ~15."
+    },
+    {
+      "code": "ounceofcare_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 45,
+      "max_env": "OUNCEOFCARE_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "Ounceofcare Careers - Greenhouse keyless board API (boards-api.greenhouse.io/v1/boards/ounceofcare/jobs). CC hit ~15."
+    },
+    {
+      "code": "paveakatroveinformationtechnologies_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 45,
+      "max_env": "PAVEAKATROVEINFORMATIONTECHNOLOGIES_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "Paveakatroveinformationtechnologies Careers - Greenhouse keyless board API (boards-api.greenhouse.io/v1/boards/paveakatroveinformationtechnologies/jobs). CC hit ~15."
+    },
+    {
+      "code": "pdtpartners_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 45,
+      "max_env": "PDTPARTNERS_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "Pdtpartners Careers - Greenhouse keyless board API (boards-api.greenhouse.io/v1/boards/pdtpartners/jobs). CC hit ~15."
+    },
+    {
+      "code": "placerlabs_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 45,
+      "max_env": "PLACERLABS_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "Placerlabs Careers - Greenhouse keyless board API (boards-api.greenhouse.io/v1/boards/placerlabs/jobs). CC hit ~15."
+    },
+    {
+      "code": "autoproff_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 45,
+      "max_env": "AUTOPROFF_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "Autoproff Careers - Greenhouse keyless board API (boards-api.greenhouse.io/v1/boards/autoproff/jobs). CC hit ~14."
+    },
+    {
+      "code": "boku_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 45,
+      "max_env": "BOKU_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "Boku Careers - Greenhouse keyless board API (boards-api.greenhouse.io/v1/boards/boku/jobs). CC hit ~14."
+    },
+    {
+      "code": "eh2_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 45,
+      "max_env": "EH2_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "Eh2 Careers - Greenhouse keyless board API (boards-api.greenhouse.io/v1/boards/eh2/jobs). CC hit ~14."
+    },
+    {
+      "code": "eleoshealth_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 45,
+      "max_env": "ELEOSHEALTH_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "Eleoshealth Careers - Greenhouse keyless board API (boards-api.greenhouse.io/v1/boards/eleoshealth/jobs). CC hit ~14."
+    },
+    {
+      "code": "enforce_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 45,
+      "max_env": "ENFORCE_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "Enforce Careers - Greenhouse keyless board API (boards-api.greenhouse.io/v1/boards/enforce/jobs). CC hit ~14."
+    },
+    {
+      "code": "firststepsforkids_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 45,
+      "max_env": "FIRSTSTEPSFORKIDS_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "Firststepsforkids Careers - Greenhouse keyless board API (boards-api.greenhouse.io/v1/boards/firststepsforkids/jobs). CC hit ~14."
+    },
+    {
+      "code": "flip_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 45,
+      "max_env": "FLIP_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "Flip Careers - Greenhouse keyless board API (boards-api.greenhouse.io/v1/boards/flip/jobs). CC hit ~14."
+    },
+    {
+      "code": "otterai_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 45,
+      "max_env": "OTTERAI_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "Otterai Careers - Greenhouse keyless board API (boards-api.greenhouse.io/v1/boards/otterai/jobs). CC hit ~14."
+    },
+    {
+      "code": "outrider_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 45,
+      "max_env": "OUTRIDER_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "Outrider Careers - Greenhouse keyless board API (boards-api.greenhouse.io/v1/boards/outrider/jobs). CC hit ~14."
+    },
+    {
+      "code": "pandadoc_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 45,
+      "max_env": "PANDADOC_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "Pandadoc Careers - Greenhouse keyless board API (boards-api.greenhouse.io/v1/boards/pandadoc/jobs). CC hit ~14."
+    },
+    {
+      "code": "togetherwork_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 45,
+      "max_env": "TOGETHERWORK_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "Togetherwork Careers - Greenhouse keyless board API (boards-api.greenhouse.io/v1/boards/togetherwork/jobs). CC hit ~14."
+    },
+    {
+      "code": "atlasxhm_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 45,
+      "max_env": "ATLASXHM_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "Atlasxhm Careers - Greenhouse keyless board API (boards-api.greenhouse.io/v1/boards/atlasxhm/jobs). CC hit ~13."
+    },
+    {
+      "code": "attaintalent_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 45,
+      "max_env": "ATTAINTALENT_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "Attaintalent Careers - Greenhouse keyless board API (boards-api.greenhouse.io/v1/boards/attaintalent/jobs). CC hit ~13."
+    },
+    {
+      "code": "brillapubliccharterschools_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 45,
+      "max_env": "BRILLAPUBLICCHARTERSCHOOLS_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "Brillapubliccharterschools Careers - Greenhouse keyless board API (boards-api.greenhouse.io/v1/boards/brillapubliccharterschools/jobs). CC hit ~13."
+    },
+    {
+      "code": "capellaspace_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 45,
+      "max_env": "CAPELLASPACE_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "Capellaspace Careers - Greenhouse keyless board API (boards-api.greenhouse.io/v1/boards/capellaspace/jobs). CC hit ~13."
+    },
+    {
+      "code": "chile_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 45,
+      "max_env": "CHILE_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "Chile Careers - Greenhouse keyless board API (boards-api.greenhouse.io/v1/boards/chile/jobs). CC hit ~13."
+    },
+    {
+      "code": "energyhub_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 45,
+      "max_env": "ENERGYHUB_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "Energyhub Careers - Greenhouse keyless board API (boards-api.greenhouse.io/v1/boards/energyhub/jobs). CC hit ~13."
+    },
+    {
+      "code": "fluxon_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 45,
+      "max_env": "FLUXON_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "Fluxon Careers - Greenhouse keyless board API (boards-api.greenhouse.io/v1/boards/fluxon/jobs). CC hit ~13."
+    },
+    {
+      "code": "focusfinancialpartners_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 45,
+      "max_env": "FOCUSFINANCIALPARTNERS_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "Focusfinancialpartners Careers - Greenhouse keyless board API (boards-api.greenhouse.io/v1/boards/focusfinancialpartners/jobs). CC hit ~13."
+    },
+    {
+      "code": "goremutualinsurance_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 45,
+      "max_env": "GOREMUTUALINSURANCE_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "Goremutualinsurance Careers - Greenhouse keyless board API (boards-api.greenhouse.io/v1/boards/goremutualinsurance/jobs). CC hit ~13."
+    },
+    {
+      "code": "halcyon_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 45,
+      "max_env": "HALCYON_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "Halcyon Careers - Greenhouse keyless board API (boards-api.greenhouse.io/v1/boards/halcyon/jobs). CC hit ~13."
+    },
+    {
+      "code": "openspace_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 45,
+      "max_env": "OPENSPACE_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "Openspace Careers - Greenhouse keyless board API (boards-api.greenhouse.io/v1/boards/openspace/jobs). CC hit ~13."
+    },
+    {
+      "code": "udacity_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 45,
+      "max_env": "UDACITY_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "Udacity Careers - Greenhouse keyless board API (boards-api.greenhouse.io/v1/boards/udacity/jobs). CC hit ~13."
+    },
+    {
+      "code": "airtable_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 45,
+      "max_env": "AIRTABLE_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "Airtable Careers - Greenhouse keyless board API (boards-api.greenhouse.io/v1/boards/airtable/jobs). CC hit ~12."
+    },
+    {
+      "code": "athleticsbusinessops_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 45,
+      "max_env": "ATHLETICSBUSINESSOPS_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "Athleticsbusinessops Careers - Greenhouse keyless board API (boards-api.greenhouse.io/v1/boards/athleticsbusinessops/jobs). CC hit ~12."
+    },
+    {
+      "code": "braeburn_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 45,
+      "max_env": "BRAEBURN_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "Braeburn Careers - Greenhouse keyless board API (boards-api.greenhouse.io/v1/boards/braeburn/jobs). CC hit ~12."
+    },
+    {
+      "code": "eikontherapeutics_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 45,
+      "max_env": "EIKONTHERAPEUTICS_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "Eikontherapeutics Careers - Greenhouse keyless board API (boards-api.greenhouse.io/v1/boards/eikontherapeutics/jobs). CC hit ~12."
+    },
+    {
+      "code": "elevatebio_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 45,
+      "max_env": "ELEVATEBIO_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "Elevatebio Careers - Greenhouse keyless board API (boards-api.greenhouse.io/v1/boards/elevatebio/jobs). CC hit ~12."
+    },
+    {
+      "code": "grahamcapitalmanagement_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 45,
+      "max_env": "GRAHAMCAPITALMANAGEMENT_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "Grahamcapitalmanagement Careers - Greenhouse keyless board API (boards-api.greenhouse.io/v1/boards/grahamcapitalmanagement/jobs). CC hit ~12."
+    },
+    {
+      "code": "osano_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 45,
+      "max_env": "OSANO_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "Osano Careers - Greenhouse keyless board API (boards-api.greenhouse.io/v1/boards/osano/jobs). CC hit ~12."
+    },
+    {
+      "code": "parachutehealth_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 45,
+      "max_env": "PARACHUTEHEALTH_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "Parachutehealth Careers - Greenhouse keyless board API (boards-api.greenhouse.io/v1/boards/parachutehealth/jobs). CC hit ~12."
+    },
+    {
+      "code": "place_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 45,
+      "max_env": "PLACE_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "Place Careers - Greenhouse keyless board API (boards-api.greenhouse.io/v1/boards/place/jobs). CC hit ~12."
+    },
+    {
+      "code": "project44_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 45,
+      "max_env": "PROJECT44_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "Project44 Careers - Greenhouse keyless board API (boards-api.greenhouse.io/v1/boards/project44/jobs). CC hit ~12."
+    },
+    {
+      "code": "pulsebiosciences_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 45,
+      "max_env": "PULSEBIOSCIENCES_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "Pulsebiosciences Careers - Greenhouse keyless board API (boards-api.greenhouse.io/v1/boards/pulsebiosciences/jobs). CC hit ~12."
     }
   ]
 }
