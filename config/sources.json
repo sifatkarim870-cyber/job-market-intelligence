@@ -68241,7 +68241,7 @@
       "timeout": 45,
       "max_env": "REFLECT_ORBITAL_CAREERS_MAX_JOBS_PER_RUN",
       "enabled": true,
-      "notes": "Reflect Orbital Careers - Ashby keyless posting API (api.ashbyhq.com/posting-api/job-board/reflect-orbital). CC hit ~16."
+      "notes": "Reflect Orbital Careers - Ashby keyless posting API (api.ashbyhq.com/posting-api/job-board/reflect-orbital). CC hit ~16. CI run 48674449601: 16 rows exported (HF 429 tolerated where shown). Enabled."
     },
     {
       "code": "tin_can_careers",
@@ -68250,7 +68250,7 @@
       "timeout": 45,
       "max_env": "TIN_CAN_CAREERS_MAX_JOBS_PER_RUN",
       "enabled": true,
-      "notes": "Tin Can Careers - Ashby keyless posting API (api.ashbyhq.com/posting-api/job-board/tin-can). CC hit ~16."
+      "notes": "Tin Can Careers - Ashby keyless posting API (api.ashbyhq.com/posting-api/job-board/tin-can). CC hit ~16. CI run 48674841446: 16 rows exported (HF 429 tolerated where shown). Enabled."
     },
     {
       "code": "go_augment_careers",
@@ -68259,7 +68259,7 @@
       "timeout": 45,
       "max_env": "GO_AUGMENT_CAREERS_MAX_JOBS_PER_RUN",
       "enabled": true,
-      "notes": "Go Augment Careers - Ashby keyless posting API (api.ashbyhq.com/posting-api/job-board/go-augment). CC hit ~15."
+      "notes": "Go Augment Careers - Ashby keyless posting API (api.ashbyhq.com/posting-api/job-board/go-augment). CC hit ~15. CI run 48673981592: 15 rows exported (HF 429 tolerated where shown). Enabled."
     },
     {
       "code": "lgads_careers",
@@ -68268,7 +68268,7 @@
       "timeout": 45,
       "max_env": "LGADS_CAREERS_MAX_JOBS_PER_RUN",
       "enabled": true,
-      "notes": "Lgads Careers - Ashby keyless posting API (api.ashbyhq.com/posting-api/job-board/lgads). CC hit ~15."
+      "notes": "Lgads Careers - Ashby keyless posting API (api.ashbyhq.com/posting-api/job-board/lgads). CC hit ~15. CI run 48674021006: 15 rows exported (HF 429 tolerated where shown). Enabled."
     },
     {
       "code": "luminai_careers",
@@ -68277,7 +68277,7 @@
       "timeout": 45,
       "max_env": "LUMINAI_CAREERS_MAX_JOBS_PER_RUN",
       "enabled": true,
-      "notes": "Luminai Careers - Ashby keyless posting API (api.ashbyhq.com/posting-api/job-board/luminai). CC hit ~15."
+      "notes": "Luminai Careers - Ashby keyless posting API (api.ashbyhq.com/posting-api/job-board/luminai). CC hit ~15. CI run 48674171301: 15 rows exported (HF 429 tolerated where shown). Enabled."
     },
     {
       "code": "reindeer_ai_careers",
@@ -68286,7 +68286,7 @@
       "timeout": 45,
       "max_env": "REINDEER_AI_CAREERS_MAX_JOBS_PER_RUN",
       "enabled": true,
-      "notes": "Reindeer Ai Careers - Ashby keyless posting API (api.ashbyhq.com/posting-api/job-board/reindeer-ai). CC hit ~15."
+      "notes": "Reindeer Ai Careers - Ashby keyless posting API (api.ashbyhq.com/posting-api/job-board/reindeer-ai). CC hit ~15. CI run 48674482673: 15 rows exported (HF 429 tolerated where shown). Enabled."
     },
     {
       "code": "safe_careers",
@@ -68295,7 +68295,7 @@
       "timeout": 45,
       "max_env": "SAFE_CAREERS_MAX_JOBS_PER_RUN",
       "enabled": true,
-      "notes": "Safe Careers - Ashby keyless posting API (api.ashbyhq.com/posting-api/job-board/safe). CC hit ~15."
+      "notes": "Safe Careers - Ashby keyless posting API (api.ashbyhq.com/posting-api/job-board/safe). CC hit ~15. CI run 48674664860: 15 rows exported (HF 429 tolerated where shown). Enabled."
     },
     {
       "code": "linkup_careers",
@@ -68304,7 +68304,7 @@
       "timeout": 45,
       "max_env": "LINKUP_CAREERS_MAX_JOBS_PER_RUN",
       "enabled": true,
-      "notes": "Linkup Careers - Ashby keyless posting API (api.ashbyhq.com/posting-api/job-board/linkup). CC hit ~14."
+      "notes": "Linkup Careers - Ashby keyless posting API (api.ashbyhq.com/posting-api/job-board/linkup). CC hit ~14. CI run 48674059435: 14 rows exported (HF 429 tolerated where shown). Enabled."
     },
     {
       "code": "lorikeet_careers",
@@ -68313,7 +68313,7 @@
       "timeout": 45,
       "max_env": "LORIKEET_CAREERS_MAX_JOBS_PER_RUN",
       "enabled": true,
-      "notes": "Lorikeet Careers - Ashby keyless posting API (api.ashbyhq.com/posting-api/job-board/lorikeet). CC hit ~14."
+      "notes": "Lorikeet Careers - Ashby keyless posting API (api.ashbyhq.com/posting-api/job-board/lorikeet). CC hit ~14. CI run 48674098220: 14 rows exported (HF 429 tolerated where shown). Enabled."
     },
     {
       "code": "read_ai_careers",
@@ -68322,7 +68322,7 @@
       "timeout": 45,
       "max_env": "READ_AI_CAREERS_MAX_JOBS_PER_RUN",
       "enabled": true,
-      "notes": "Read Ai Careers - Ashby keyless posting API (api.ashbyhq.com/posting-api/job-board/read-ai). CC hit ~14."
+      "notes": "Read Ai Careers - Ashby keyless posting API (api.ashbyhq.com/posting-api/job-board/read-ai). CC hit ~14. CI run 48674307464: 14 rows exported (HF 429 tolerated where shown). Enabled."
     },
     {
       "code": "lucis_careers",
@@ -68331,7 +68331,7 @@
       "timeout": 45,
       "max_env": "LUCIS_CAREERS_MAX_JOBS_PER_RUN",
       "enabled": true,
-      "notes": "Lucis Careers - Ashby keyless posting API (api.ashbyhq.com/posting-api/job-board/lucis). CC hit ~13."
+      "notes": "Lucis Careers - Ashby keyless posting API (api.ashbyhq.com/posting-api/job-board/lucis). CC hit ~13. CI run 48674136142: 13 rows exported (HF 429 tolerated where shown). Enabled."
     },
     {
       "code": "relationrx_careers",
@@ -68340,7 +68340,7 @@
       "timeout": 45,
       "max_env": "RELATIONRX_CAREERS_MAX_JOBS_PER_RUN",
       "enabled": true,
-      "notes": "Relationrx Careers - Ashby keyless posting API (api.ashbyhq.com/posting-api/job-board/relationrx). CC hit ~13."
+      "notes": "Relationrx Careers - Ashby keyless posting API (api.ashbyhq.com/posting-api/job-board/relationrx). CC hit ~13. CI run 48674515728: 13 rows exported (HF 429 tolerated where shown). Enabled."
     },
     {
       "code": "roompricegenie_careers",
@@ -68349,7 +68349,7 @@
       "timeout": 45,
       "max_env": "ROOMPRICEGENIE_CAREERS_MAX_JOBS_PER_RUN",
       "enabled": true,
-      "notes": "Roompricegenie Careers - Ashby keyless posting API (api.ashbyhq.com/posting-api/job-board/roompricegenie). CC hit ~13."
+      "notes": "Roompricegenie Careers - Ashby keyless posting API (api.ashbyhq.com/posting-api/job-board/roompricegenie). CC hit ~13. CI run 48674594520: 13 rows exported (HF 429 tolerated where shown). Enabled."
     },
     {
       "code": "rebar_careers",
@@ -68358,7 +68358,7 @@
       "timeout": 45,
       "max_env": "REBAR_CAREERS_MAX_JOBS_PER_RUN",
       "enabled": true,
-      "notes": "Rebar Careers - Ashby keyless posting API (api.ashbyhq.com/posting-api/job-board/rebar). CC hit ~12."
+      "notes": "Rebar Careers - Ashby keyless posting API (api.ashbyhq.com/posting-api/job-board/rebar). CC hit ~12. CI run 48674342778: 12 rows exported (HF 429 tolerated where shown). Enabled."
     },
     {
       "code": "sandbar_careers",
@@ -68367,7 +68367,7 @@
       "timeout": 45,
       "max_env": "SANDBAR_CAREERS_MAX_JOBS_PER_RUN",
       "enabled": true,
-      "notes": "Sandbar Careers - Ashby keyless posting API (api.ashbyhq.com/posting-api/job-board/sandbar). CC hit ~12."
+      "notes": "Sandbar Careers - Ashby keyless posting API (api.ashbyhq.com/posting-api/job-board/sandbar). CC hit ~12. CI run 48674699380: 12 rows exported (HF 429 tolerated where shown). Enabled."
     },
     {
       "code": "tempo_io_careers",
@@ -68376,7 +68376,7 @@
       "timeout": 45,
       "max_env": "TEMPO_IO_CAREERS_MAX_JOBS_PER_RUN",
       "enabled": true,
-      "notes": "Tempo Io Careers - Ashby keyless posting API (api.ashbyhq.com/posting-api/job-board/tempo-io). CC hit ~12."
+      "notes": "Tempo Io Careers - Ashby keyless posting API (api.ashbyhq.com/posting-api/job-board/tempo-io). CC hit ~12. CI run 48674806943: 12 rows exported (HF 429 tolerated where shown). Enabled."
     },
     {
       "code": "titan_ai_careers",
@@ -68385,7 +68385,7 @@
       "timeout": 45,
       "max_env": "TITAN_AI_CAREERS_MAX_JOBS_PER_RUN",
       "enabled": true,
-      "notes": "Titan Ai Careers - Ashby keyless posting API (api.ashbyhq.com/posting-api/job-board/titan-ai). CC hit ~12."
+      "notes": "Titan Ai Careers - Ashby keyless posting API (api.ashbyhq.com/posting-api/job-board/titan-ai). CC hit ~12. CI run 48674878583: 12 rows exported (HF 429 tolerated where shown). Enabled."
     },
     {
       "code": "tomo_careers",
@@ -68394,7 +68394,7 @@
       "timeout": 45,
       "max_env": "TOMO_CAREERS_MAX_JOBS_PER_RUN",
       "enabled": true,
-      "notes": "Tomo Careers - Ashby keyless posting API (api.ashbyhq.com/posting-api/job-board/tomo). CC hit ~12."
+      "notes": "Tomo Careers - Ashby keyless posting API (api.ashbyhq.com/posting-api/job-board/tomo). CC hit ~12. CI run 48674953788: 12 rows exported (HF 429 tolerated where shown). Enabled."
     },
     {
       "code": "red6_careers",
@@ -68403,7 +68403,7 @@
       "timeout": 45,
       "max_env": "RED6_CAREERS_MAX_JOBS_PER_RUN",
       "enabled": true,
-      "notes": "Red6 Careers - Ashby keyless posting API (api.ashbyhq.com/posting-api/job-board/red6). CC hit ~11."
+      "notes": "Red6 Careers - Ashby keyless posting API (api.ashbyhq.com/posting-api/job-board/red6). CC hit ~11. CI run 48674416028: 11 rows exported (HF 429 tolerated where shown). Enabled."
     },
     {
       "code": "taekus_careers",
@@ -68412,7 +68412,7 @@
       "timeout": 45,
       "max_env": "TAEKUS_CAREERS_MAX_JOBS_PER_RUN",
       "enabled": true,
-      "notes": "Taekus Careers - Ashby keyless posting API (api.ashbyhq.com/posting-api/job-board/taekus). CC hit ~11."
+      "notes": "Taekus Careers - Ashby keyless posting API (api.ashbyhq.com/posting-api/job-board/taekus). CC hit ~11. CI run 48674738722: 11 rows exported (HF 429 tolerated where shown). Enabled."
     },
     {
       "code": "maincode_careers",
@@ -68421,7 +68421,7 @@
       "timeout": 45,
       "max_env": "MAINCODE_CAREERS_MAX_JOBS_PER_RUN",
       "enabled": true,
-      "notes": "Maincode Careers - Ashby keyless posting API (api.ashbyhq.com/posting-api/job-board/maincode). CC hit ~10."
+      "notes": "Maincode Careers - Ashby keyless posting API (api.ashbyhq.com/posting-api/job-board/maincode). CC hit ~10. CI run 48674204835: 10 rows exported (HF 429 tolerated where shown). Enabled."
     },
     {
       "code": "mainstay_careers",
@@ -68430,7 +68430,7 @@
       "timeout": 45,
       "max_env": "MAINSTAY_CAREERS_MAX_JOBS_PER_RUN",
       "enabled": true,
-      "notes": "Mainstay Careers - Ashby keyless posting API (api.ashbyhq.com/posting-api/job-board/mainstay). CC hit ~10."
+      "notes": "Mainstay Careers - Ashby keyless posting API (api.ashbyhq.com/posting-api/job-board/mainstay). CC hit ~10. CI run 48674237602: 10 rows exported (HF 429 tolerated where shown). Enabled."
     },
     {
       "code": "maneuver_marketing_careers",
@@ -68439,7 +68439,7 @@
       "timeout": 45,
       "max_env": "MANEUVER_MARKETING_CAREERS_MAX_JOBS_PER_RUN",
       "enabled": true,
-      "notes": "Maneuver Marketing Careers - Ashby keyless posting API (api.ashbyhq.com/posting-api/job-board/maneuver-marketing). CC hit ~10."
+      "notes": "Maneuver Marketing Careers - Ashby keyless posting API (api.ashbyhq.com/posting-api/job-board/maneuver-marketing). CC hit ~10. CI run 48674272481: 10 rows exported (HF 429 tolerated where shown). Enabled."
     },
     {
       "code": "rec_careers",
@@ -68448,7 +68448,7 @@
       "timeout": 45,
       "max_env": "REC_CAREERS_MAX_JOBS_PER_RUN",
       "enabled": true,
-      "notes": "Rec Careers - Ashby keyless posting API (api.ashbyhq.com/posting-api/job-board/rec). CC hit ~10."
+      "notes": "Rec Careers - Ashby keyless posting API (api.ashbyhq.com/posting-api/job-board/rec). CC hit ~10. CI run 48674378579: 10 rows exported (HF 429 tolerated where shown). Enabled."
     },
     {
       "code": "rogerhealthcare_careers",
@@ -68457,7 +68457,7 @@
       "timeout": 45,
       "max_env": "ROGERHEALTHCARE_CAREERS_MAX_JOBS_PER_RUN",
       "enabled": true,
-      "notes": "Rogerhealthcare Careers - Ashby keyless posting API (api.ashbyhq.com/posting-api/job-board/rogerhealthcare). CC hit ~10."
+      "notes": "Rogerhealthcare Careers - Ashby keyless posting API (api.ashbyhq.com/posting-api/job-board/rogerhealthcare). CC hit ~10. CI run 48674555987: 10 rows exported (HF 429 tolerated where shown). Enabled."
     },
     {
       "code": "runna_careers",
@@ -68466,7 +68466,7 @@
       "timeout": 45,
       "max_env": "RUNNA_CAREERS_MAX_JOBS_PER_RUN",
       "enabled": true,
-      "notes": "Runna Careers - Ashby keyless posting API (api.ashbyhq.com/posting-api/job-board/runna). CC hit ~10."
+      "notes": "Runna Careers - Ashby keyless posting API (api.ashbyhq.com/posting-api/job-board/runna). CC hit ~10. CI run 48674631314: 10 rows exported (HF 429 tolerated where shown). Enabled."
     },
     {
       "code": "taxforce_careers",
@@ -68475,7 +68475,7 @@
       "timeout": 45,
       "max_env": "TAXFORCE_CAREERS_MAX_JOBS_PER_RUN",
       "enabled": true,
-      "notes": "Taxforce Careers - Ashby keyless posting API (api.ashbyhq.com/posting-api/job-board/taxforce). CC hit ~10."
+      "notes": "Taxforce Careers - Ashby keyless posting API (api.ashbyhq.com/posting-api/job-board/taxforce). CC hit ~10. CI run 48674772206: 10 rows exported (HF 429 tolerated where shown). Enabled."
     },
     {
       "code": "titan_msp_careers",
@@ -68484,7 +68484,7 @@
       "timeout": 45,
       "max_env": "TITAN_MSP_CAREERS_MAX_JOBS_PER_RUN",
       "enabled": true,
-      "notes": "Titan Msp Careers - Ashby keyless posting API (api.ashbyhq.com/posting-api/job-board/titan-msp). CC hit ~10."
+      "notes": "Titan Msp Careers - Ashby keyless posting API (api.ashbyhq.com/posting-api/job-board/titan-msp). CC hit ~10. CI run 48674917573: 10 rows exported (HF 429 tolerated where shown). Enabled."
     },
     {
       "code": "top_hat_careers",
@@ -68493,7 +68493,7 @@
       "timeout": 45,
       "max_env": "TOP_HAT_CAREERS_MAX_JOBS_PER_RUN",
       "enabled": true,
-      "notes": "Top Hat Careers - Ashby keyless posting API (api.ashbyhq.com/posting-api/job-board/top-hat). CC hit ~10."
+      "notes": "Top Hat Careers - Ashby keyless posting API (api.ashbyhq.com/posting-api/job-board/top-hat). CC hit ~10. CI run 48674988155: 10 rows exported (HF 429 tolerated where shown). Enabled."
     },
     {
       "code": "trener_robotics_careers",
@@ -68502,7 +68502,7 @@
       "timeout": 45,
       "max_env": "TRENER_ROBOTICS_CAREERS_MAX_JOBS_PER_RUN",
       "enabled": true,
-      "notes": "Trener Robotics Careers - Ashby keyless posting API (api.ashbyhq.com/posting-api/job-board/trener-robotics). CC hit ~10."
+      "notes": "Trener Robotics Careers - Ashby keyless posting API (api.ashbyhq.com/posting-api/job-board/trener-robotics). CC hit ~10. CI run 48675023799: 10 rows exported (HF 429 tolerated where shown). Enabled."
     },
     {
       "code": "ava_labs_careers",
@@ -68511,7 +68511,7 @@
       "timeout": 45,
       "max_env": "AVA_LABS_CAREERS_MAX_JOBS_PER_RUN",
       "enabled": true,
-      "notes": "Ava Labs Careers - Ashby keyless posting API (api.ashbyhq.com/posting-api/job-board/ava-labs). CC hit ~10."
+      "notes": "Ava Labs Careers - Ashby keyless posting API (api.ashbyhq.com/posting-api/job-board/ava-labs). CC hit ~10. CI run 48675059866: 10 rows exported (HF 429 tolerated where shown). Enabled."
     }
   ]
 }
