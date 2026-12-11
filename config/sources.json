@@ -75919,6 +75919,249 @@
       "max_env": "BAISCH_ENGINEERING_CAREERS_MAX_JOBS_PER_RUN",
       "enabled": true,
       "notes": "Baisch Engineering Careers - Breezy HR keyless JSON feed (https://baisch-engineering.breezy.hr/json); list JSON + detail JSON-LD. CC hit ~10."
+    },
+    {
+      "code": "transperfect_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 45,
+      "max_env": "TRANSPERFECT_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "Transperfect Careers - Recruitee keyless offers API (https://transperfect.recruitee.com/api/offers/). CC hit ~798."
+    },
+    {
+      "code": "conclusion_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 45,
+      "max_env": "CONCLUSION_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "Conclusion Careers - Recruitee keyless offers API (https://conclusion.recruitee.com/api/offers/). CC hit ~133."
+    },
+    {
+      "code": "tabelgruppe_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 45,
+      "max_env": "TABELGRUPPE_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "Tabelgruppe Careers - Recruitee keyless offers API (https://tabelgruppe.recruitee.com/api/offers/). CC hit ~88."
+    },
+    {
+      "code": "anciapersonnelinc_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 45,
+      "max_env": "ANCIAPERSONNELINC_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "Anciapersonnelinc Careers - Recruitee keyless offers API (https://anciapersonnelinc.recruitee.com/api/offers/). CC hit ~56."
+    },
+    {
+      "code": "triangulargroup_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 45,
+      "max_env": "TRIANGULARGROUP_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "Triangulargroup Careers - Recruitee keyless offers API (https://triangulargroup.recruitee.com/api/offers/). CC hit ~42."
+    },
+    {
+      "code": "coloriet_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 45,
+      "max_env": "COLORIET_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "Coloriet Careers - Recruitee keyless offers API (https://coloriet.recruitee.com/api/offers/). CC hit ~40."
+    },
+    {
+      "code": "trafilea_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 45,
+      "max_env": "TRAFILEA_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "Trafilea Careers - Recruitee keyless offers API (https://trafilea.recruitee.com/api/offers/). CC hit ~40."
+    },
+    {
+      "code": "intralot_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 45,
+      "max_env": "INTRALOT_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "Intralot Careers - Recruitee keyless offers API (https://intralot.recruitee.com/api/offers/). CC hit ~38."
+    },
+    {
+      "code": "testerwork_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 45,
+      "max_env": "TESTERWORK_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "Testerwork Careers - Recruitee keyless offers API (https://testerwork.recruitee.com/api/offers/). CC hit ~35."
+    },
+    {
+      "code": "interstellargroup_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 45,
+      "max_env": "INTERSTELLARGROUP_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "Interstellargroup Careers - Recruitee keyless offers API (https://interstellargroup.recruitee.com/api/offers/). CC hit ~34."
+    },
+    {
+      "code": "consultdss_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 45,
+      "max_env": "CONSULTDSS_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "Consultdss Careers - Recruitee keyless offers API (https://consultdss.recruitee.com/api/offers/). CC hit ~32."
+    },
+    {
+      "code": "athora_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 45,
+      "max_env": "ATHORA_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "Athora Careers - Recruitee keyless offers API (https://athora.recruitee.com/api/offers/). CC hit ~29."
+    },
+    {
+      "code": "interbrandsorbico_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 45,
+      "max_env": "INTERBRANDSORBICO_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "Interbrandsorbico Careers - Recruitee keyless offers API (https://interbrandsorbico.recruitee.com/api/offers/). CC hit ~24."
+    },
+    {
+      "code": "connectpeople_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 45,
+      "max_env": "CONNECTPEOPLE_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "Connectpeople Careers - Recruitee keyless offers API (https://connectpeople.recruitee.com/api/offers/). CC hit ~21."
+    },
+    {
+      "code": "tacobellnederland_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 45,
+      "max_env": "TACOBELLNEDERLAND_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "Tacobellnederland Careers - Recruitee keyless offers API (https://tacobellnederland.recruitee.com/api/offers/). CC hit ~21."
+    },
+    {
+      "code": "thollembeek_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 45,
+      "max_env": "THOLLEMBEEK_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "Thollembeek Careers - Recruitee keyless offers API (https://thollembeek.recruitee.com/api/offers/). CC hit ~20."
+    },
+    {
+      "code": "accilium_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 45,
+      "max_env": "ACCILIUM_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "Accilium Careers - Recruitee keyless offers API (https://accilium.recruitee.com/api/offers/). CC hit ~19."
+    },
+    {
+      "code": "tes_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 45,
+      "max_env": "TES_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "Tes Careers - Recruitee keyless offers API (https://tes.recruitee.com/api/offers/). CC hit ~16."
+    },
+    {
+      "code": "tierklinikoberhaching_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 45,
+      "max_env": "TIERKLINIKOBERHACHING_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "Tierklinikoberhaching Careers - Recruitee keyless offers API (https://tierklinikoberhaching.recruitee.com/api/offers/). CC hit ~15."
+    },
+    {
+      "code": "trustedshops_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 45,
+      "max_env": "TRUSTEDSHOPS_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "Trustedshops Careers - Recruitee keyless offers API (https://trustedshops.recruitee.com/api/offers/). CC hit ~14."
+    },
+    {
+      "code": "achmeainnovationhub_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 45,
+      "max_env": "ACHMEAINNOVATIONHUB_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "Achmeainnovationhub Careers - Recruitee keyless offers API (https://achmeainnovationhub.recruitee.com/api/offers/). CC hit ~12."
+    },
+    {
+      "code": "ajwalter_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 45,
+      "max_env": "AJWALTER_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "Ajwalter Careers - Recruitee keyless offers API (https://ajwalter.recruitee.com/api/offers/). CC hit ~12."
+    },
+    {
+      "code": "tradinorganic_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 45,
+      "max_env": "TRADINORGANIC_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "Tradinorganic Careers - Recruitee keyless offers API (https://tradinorganic.recruitee.com/api/offers/). CC hit ~11."
+    },
+    {
+      "code": "utc_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 45,
+      "max_env": "UTC_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "Utc Careers - Recruitee keyless offers API (https://utc.recruitee.com/api/offers/). CC hit ~11."
+    },
+    {
+      "code": "12build_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 45,
+      "max_env": "SRC_12BUILD_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "12build Careers - Recruitee keyless offers API (https://12build.recruitee.com/api/offers/). CC hit ~10."
+    },
+    {
+      "code": "3h18_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 45,
+      "max_env": "SRC_3H18_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "3h18 Careers - Recruitee keyless offers API (https://3h18.recruitee.com/api/offers/). CC hit ~10."
+    },
+    {
+      "code": "airborne_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 45,
+      "max_env": "AIRBORNE_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "Airborne Careers - Recruitee keyless offers API (https://airborne.recruitee.com/api/offers/). CC hit ~10."
     }
   ]
 }
