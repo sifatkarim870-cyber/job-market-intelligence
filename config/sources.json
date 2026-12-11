@@ -74650,6 +74650,123 @@
       "max_env": "QODEA_CAREERS_MAX_JOBS_PER_RUN",
       "enabled": true,
       "notes": "Qodea Careers - Workable keyless widget API (apply.workable.com/api/v1/widget/accounts/qodea). CC hit ~10."
+    },
+    {
+      "code": "eutalents_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 45,
+      "max_env": "EUTALENTS_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "Eutalents Careers - Teamtailor keyless jobs.json (eutalents.teamtailor.com/jobs.json); JSON Feed. CC hit ~100."
+    },
+    {
+      "code": "grupoclave_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 45,
+      "max_env": "GRUPOCLAVE_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "Grupoclave Careers - Teamtailor keyless jobs.json (grupoclave.teamtailor.com/jobs.json); JSON Feed. CC hit ~100."
+    },
+    {
+      "code": "eleda_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 45,
+      "max_env": "ELEDA_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "Eleda Careers - Teamtailor keyless jobs.json (eleda.teamtailor.com/jobs.json); JSON Feed. CC hit ~53."
+    },
+    {
+      "code": "groupevallee_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 45,
+      "max_env": "GROUPEVALLEE_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "Groupevallee Careers - Teamtailor keyless jobs.json (groupevallee.teamtailor.com/jobs.json); JSON Feed. CC hit ~53."
+    },
+    {
+      "code": "gmlhr_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 45,
+      "max_env": "GMLHR_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "Gmlhr Careers - Teamtailor keyless jobs.json (gmlhr.teamtailor.com/jobs.json); JSON Feed. CC hit ~45."
+    },
+    {
+      "code": "ethos_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 45,
+      "max_env": "ETHOS_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "Ethos Careers - Teamtailor keyless jobs.json (ethos.teamtailor.com/jobs.json); JSON Feed. CC hit ~44."
+    },
+    {
+      "code": "edzagroup_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 45,
+      "max_env": "EDZAGROUP_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "Edzagroup Careers - Teamtailor keyless jobs.json (edzagroup.teamtailor.com/jobs.json); JSON Feed. CC hit ~42."
+    },
+    {
+      "code": "zanders_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 45,
+      "max_env": "ZANDERS_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "Zanders Careers - Teamtailor keyless jobs.json (zanders.teamtailor.com/jobs.json); JSON Feed. CC hit ~32."
+    },
+    {
+      "code": "cruitas_1740141690_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 45,
+      "max_env": "CRUITAS_1740141690_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "Cruitas 1740141690 Careers - Teamtailor keyless jobs.json (cruitas-1740141690.teamtailor.com/jobs.json); JSON Feed. CC hit ~28."
+    },
+    {
+      "code": "empet_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 45,
+      "max_env": "EMPET_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "Empet Careers - Teamtailor keyless jobs.json (empet.teamtailor.com/jobs.json); JSON Feed. CC hit ~21."
+    },
+    {
+      "code": "piscerab_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 45,
+      "max_env": "PISCERAB_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "Piscerab Careers - Teamtailor keyless jobs.json (piscerab.teamtailor.com/jobs.json); JSON Feed. CC hit ~14."
+    },
+    {
+      "code": "xshore_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 45,
+      "max_env": "XSHORE_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "Xshore Careers - Teamtailor keyless jobs.json (xshore.teamtailor.com/jobs.json); JSON Feed. CC hit ~14."
+    },
+    {
+      "code": "zinkworks_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 45,
+      "max_env": "ZINKWORKS_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "Zinkworks Careers - Teamtailor keyless jobs.json (zinkworks.teamtailor.com/jobs.json); JSON Feed. CC hit ~12."
     }
   ]
 }
