@@ -73696,6 +73696,51 @@
       "max_env": "SEMIOS_CAREERS_MAX_JOBS_PER_RUN",
       "enabled": true,
       "notes": "Semios Careers - Workable keyless widget API (apply.workable.com/api/v1/widget/accounts/semios). CC hit ~10."
+    },
+    {
+      "code": "zealot_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 45,
+      "max_env": "ZEALOT_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "Zealot Careers - JazzHR HTML board (https://zealot.applytojob.com/apply/jobs). CC hit ~22."
+    },
+    {
+      "code": "zoicstudios_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 45,
+      "max_env": "ZOICSTUDIOS_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "Zoicstudios Careers - JazzHR HTML board (https://zoicstudios.applytojob.com/apply/jobs). CC hit ~18."
+    },
+    {
+      "code": "zarephathcommunityservices_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 45,
+      "max_env": "ZAREPHATHCOMMUNITYSERVICES_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "Zarephathcommunityservices Careers - JazzHR HTML board (https://zarephathcommunityservices.applytojob.com/apply/jobs). CC hit ~16."
+    },
+    {
+      "code": "xprize_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 45,
+      "max_env": "XPRIZE_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "Xprize Careers - JazzHR HTML board (https://xprize.applytojob.com/apply/jobs). CC hit ~12."
+    },
+    {
+      "code": "zymochem_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 45,
+      "max_env": "ZYMOCHEM_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "Zymochem Careers - JazzHR HTML board (https://zymochem.applytojob.com/apply/jobs). CC hit ~10."
     }
   ]
 }
