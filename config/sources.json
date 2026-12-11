@@ -69934,6 +69934,231 @@
       "max_env": "THECROWNESTATE_CAREERS_MAX_JOBS_PER_RUN",
       "enabled": true,
       "notes": "Thecrownestate Careers - Teamtailor keyless jobs.json (thecrownestate.teamtailor.com/jobs.json); JSON Feed. CC hit ~10."
+    },
+    {
+      "code": "national_assemblers_inc_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 45,
+      "max_env": "NATIONAL_ASSEMBLERS_INC_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "National Assemblers Inc Careers - Breezy HR keyless JSON feed (https://national-assemblers-inc.breezy.hr/json); list JSON + detail JSON-LD. CC hit ~237."
+    },
+    {
+      "code": "next_generation_inc_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 45,
+      "max_env": "NEXT_GENERATION_INC_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "Next Generation Inc Careers - Breezy HR keyless JSON feed (https://next-generation-inc.breezy.hr/json); list JSON + detail JSON-LD. CC hit ~110."
+    },
+    {
+      "code": "storage_scholars_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 45,
+      "max_env": "STORAGE_SCHOLARS_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "Storage Scholars Careers - Breezy HR keyless JSON feed (https://storage-scholars.breezy.hr/json); list JSON + detail JSON-LD. CC hit ~75."
+    },
+    {
+      "code": "north_wind_group_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 45,
+      "max_env": "NORTH_WIND_GROUP_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "North Wind Group Careers - Breezy HR keyless JSON feed (https://north-wind-group.breezy.hr/json); list JSON + detail JSON-LD. CC hit ~70."
+    },
+    {
+      "code": "thoroughbred_express_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 45,
+      "max_env": "THOROUGHBRED_EXPRESS_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "Thoroughbred Express Careers - Breezy HR keyless JSON feed (https://thoroughbred-express.breezy.hr/json); list JSON + detail JSON-LD. CC hit ~62."
+    },
+    {
+      "code": "sunenergy1_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 45,
+      "max_env": "SUNENERGY1_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "Sunenergy1 Careers - Breezy HR keyless JSON feed (https://sunenergy1.breezy.hr/json); list JSON + detail JSON-LD. CC hit ~46."
+    },
+    {
+      "code": "themis_insight_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 45,
+      "max_env": "THEMIS_INSIGHT_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "Themis Insight Careers - Breezy HR keyless JSON feed (https://themis-insight.breezy.hr/json); list JSON + detail JSON-LD. CC hit ~40."
+    },
+    {
+      "code": "sunrise_landscape_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 45,
+      "max_env": "SUNRISE_LANDSCAPE_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "Sunrise Landscape Careers - Breezy HR keyless JSON feed (https://sunrise-landscape.breezy.hr/json); list JSON + detail JSON-LD. CC hit ~38."
+    },
+    {
+      "code": "thrasher_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 45,
+      "max_env": "THRASHER_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "Thrasher Careers - Breezy HR keyless JSON feed (https://thrasher.breezy.hr/json); list JSON + detail JSON-LD. CC hit ~36."
+    },
+    {
+      "code": "pinelake_church_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 45,
+      "max_env": "PINELAKE_CHURCH_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "Pinelake Church Careers - Breezy HR keyless JSON feed (https://pinelake-church.breezy.hr/json); list JSON + detail JSON-LD. CC hit ~31."
+    },
+    {
+      "code": "people_solutions_center_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 45,
+      "max_env": "PEOPLE_SOLUTIONS_CENTER_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "People Solutions Center Careers - Breezy HR keyless JSON feed (https://people-solutions-center.breezy.hr/json); list JSON + detail JSON-LD. CC hit ~29."
+    },
+    {
+      "code": "the_pros_weddings_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 45,
+      "max_env": "THE_PROS_WEDDINGS_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "The Pros Weddings Careers - Breezy HR keyless JSON feed (https://the-pros-weddings.breezy.hr/json); list JSON + detail JSON-LD. CC hit ~25."
+    },
+    {
+      "code": "nexu_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 45,
+      "max_env": "NEXU_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "Nexu Careers - Breezy HR keyless JSON feed (https://nexu.breezy.hr/json); list JSON + detail JSON-LD. CC hit ~23."
+    },
+    {
+      "code": "thecrossing_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 45,
+      "max_env": "THECROSSING_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "Thecrossing Careers - Breezy HR keyless JSON feed (https://thecrossing.breezy.hr/json); list JSON + detail JSON-LD. CC hit ~20."
+    },
+    {
+      "code": "tpaction_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 45,
+      "max_env": "TPACTION_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "Tpaction Careers - Breezy HR keyless JSON feed (https://tpaction.breezy.hr/json); list JSON + detail JSON-LD. CC hit ~18."
+    },
+    {
+      "code": "tsu_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 45,
+      "max_env": "TSU_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "Tsu Careers - Breezy HR keyless JSON feed (https://tsu.breezy.hr/json); list JSON + detail JSON-LD. CC hit ~17."
+    },
+    {
+      "code": "natures_herbs_and_wellness_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 45,
+      "max_env": "NATURES_HERBS_AND_WELLNESS_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "Natures Herbs And Wellness Careers - Breezy HR keyless JSON feed (https://natures-herbs-and-wellness.breezy.hr/json); list JSON + detail JSON-LD. CC hit ~16."
+    },
+    {
+      "code": "thronelabs_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 45,
+      "max_env": "THRONELABS_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "Thronelabs Careers - Breezy HR keyless JSON feed (https://thronelabs.breezy.hr/json); list JSON + detail JSON-LD. CC hit ~16."
+    },
+    {
+      "code": "strategic_systems_international_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 45,
+      "max_env": "STRATEGIC_SYSTEMS_INTERNATIONAL_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "Strategic Systems International Careers - Breezy HR keyless JSON feed (https://strategic-systems-international.breezy.hr/json); list JSON + detail JSON-LD. CC hit ~15."
+    },
+    {
+      "code": "therapy_associates_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 45,
+      "max_env": "THERAPY_ASSOCIATES_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "Therapy Associates Careers - Breezy HR keyless JSON feed (https://therapy-associates.breezy.hr/json); list JSON + detail JSON-LD. CC hit ~15."
+    },
+    {
+      "code": "neuro_wellness_spa_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 45,
+      "max_env": "NEURO_WELLNESS_SPA_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "Neuro Wellness Spa Careers - Breezy HR keyless JSON feed (https://neuro-wellness-spa.breezy.hr/json); list JSON + detail JSON-LD. CC hit ~14."
+    },
+    {
+      "code": "netsea_technologies_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 45,
+      "max_env": "NETSEA_TECHNOLOGIES_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "Netsea Technologies Careers - Breezy HR keyless JSON feed (https://netsea-technologies.breezy.hr/json); list JSON + detail JSON-LD. CC hit ~12."
+    },
+    {
+      "code": "thementoringalliance_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 45,
+      "max_env": "THEMENTORINGALLIANCE_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "Thementoringalliance Careers - Breezy HR keyless JSON feed (https://thementoringalliance.breezy.hr/json); list JSON + detail JSON-LD. CC hit ~12."
+    },
+    {
+      "code": "netsync_network_solutions_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 45,
+      "max_env": "NETSYNC_NETWORK_SOLUTIONS_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "Netsync Network Solutions Careers - Breezy HR keyless JSON feed (https://netsync-network-solutions.breezy.hr/json); list JSON + detail JSON-LD. CC hit ~11."
+    },
+    {
+      "code": "truepoint_communications_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 45,
+      "max_env": "TRUEPOINT_COMMUNICATIONS_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "Truepoint Communications Careers - Breezy HR keyless JSON feed (https://truepoint-communications.breezy.hr/json); list JSON + detail JSON-LD. CC hit ~10."
     }
   ]
 }
