@@ -69781,6 +69781,159 @@
       "max_env": "FIVEGUYS_1661932456_CAREERS_MAX_JOBS_PER_RUN",
       "enabled": true,
       "notes": "Fiveguys 1661932456 Careers - Teamtailor keyless jobs.json (fiveguys-1661932456.teamtailor.com/jobs.json); JSON Feed. CC hit ~10."
+    },
+    {
+      "code": "multitempo_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 45,
+      "max_env": "MULTITEMPO_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "Multitempo Careers - Teamtailor keyless jobs.json (multitempo.teamtailor.com/jobs.json); JSON Feed. CC hit ~100."
+    },
+    {
+      "code": "etam_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 45,
+      "max_env": "ETAM_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "Etam Careers - Teamtailor keyless jobs.json (etam.teamtailor.com/jobs.json); JSON Feed. CC hit ~89."
+    },
+    {
+      "code": "morrissouth_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 45,
+      "max_env": "MORRISSOUTH_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "Morrissouth Careers - Teamtailor keyless jobs.json (morrissouth.teamtailor.com/jobs.json); JSON Feed. CC hit ~60."
+    },
+    {
+      "code": "fantasiasmiguel_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 45,
+      "max_env": "FANTASIASMIGUEL_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "Fantasiasmiguel Careers - Teamtailor keyless jobs.json (fantasiasmiguel.teamtailor.com/jobs.json); JSON Feed. CC hit ~51."
+    },
+    {
+      "code": "experimental_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 45,
+      "max_env": "EXPERIMENTAL_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "Experimental Careers - Teamtailor keyless jobs.json (experimental.teamtailor.com/jobs.json); JSON Feed. CC hit ~40."
+    },
+    {
+      "code": "morrismidwest_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 45,
+      "max_env": "MORRISMIDWEST_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "Morrismidwest Careers - Teamtailor keyless jobs.json (morrismidwest.teamtailor.com/jobs.json); JSON Feed. CC hit ~38."
+    },
+    {
+      "code": "thyssenkruppromania_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 45,
+      "max_env": "THYSSENKRUPPROMANIA_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "Thyssenkruppromania Careers - Teamtailor keyless jobs.json (thyssenkruppromania.teamtailor.com/jobs.json); JSON Feed. CC hit ~28."
+    },
+    {
+      "code": "fondationoeuvredelacroixsaintsimon_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 45,
+      "max_env": "FONDATIONOEUVREDELACROIXSAINTSIMON_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "Fondationoeuvredelacroixsaintsimon Careers - Teamtailor keyless jobs.json (fondationoeuvredelacroixsaintsimon.teamtailor.com/jobs.json); JSON Feed. CC hit ~27."
+    },
+    {
+      "code": "fonrochelighting_1741108097_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 45,
+      "max_env": "FONROCHELIGHTING_1741108097_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "Fonrochelighting 1741108097 Careers - Teamtailor keyless jobs.json (fonrochelighting-1741108097.teamtailor.com/jobs.json); JSON Feed. CC hit ~25."
+    },
+    {
+      "code": "therobertemorris_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 45,
+      "max_env": "THEROBERTEMORRIS_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "Therobertemorris Careers - Teamtailor keyless jobs.json (therobertemorris.teamtailor.com/jobs.json); JSON Feed. CC hit ~22."
+    },
+    {
+      "code": "nudeproject_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 45,
+      "max_env": "NUDEPROJECT_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "Nudeproject Careers - Teamtailor keyless jobs.json (nudeproject.teamtailor.com/jobs.json); JSON Feed. CC hit ~15."
+    },
+    {
+      "code": "estatementgroup_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 45,
+      "max_env": "ESTATEMENTGROUP_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "Estatementgroup Careers - Teamtailor keyless jobs.json (estatementgroup.teamtailor.com/jobs.json); JSON Feed. CC hit ~14."
+    },
+    {
+      "code": "bohebon_1736946265_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 45,
+      "max_env": "BOHEBON_1736946265_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "Bohebon 1736946265 Careers - Teamtailor keyless jobs.json (bohebon-1736946265.teamtailor.com/jobs.json); JSON Feed. CC hit ~13."
+    },
+    {
+      "code": "tenpo_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 45,
+      "max_env": "TENPO_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "Tenpo Careers - Teamtailor keyless jobs.json (tenpo.teamtailor.com/jobs.json); JSON Feed. CC hit ~11."
+    },
+    {
+      "code": "aswo_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 45,
+      "max_env": "ASWO_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "Aswo Careers - Teamtailor keyless jobs.json (aswo.teamtailor.com/jobs.json); JSON Feed. CC hit ~10."
+    },
+    {
+      "code": "firesafeas_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 45,
+      "max_env": "FIRESAFEAS_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "Firesafeas Careers - Teamtailor keyless jobs.json (firesafeas.teamtailor.com/jobs.json); JSON Feed. CC hit ~10."
+    },
+    {
+      "code": "thecrownestate_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 45,
+      "max_env": "THECROWNESTATE_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "Thecrownestate Careers - Teamtailor keyless jobs.json (thecrownestate.teamtailor.com/jobs.json); JSON Feed. CC hit ~10."
     }
   ]
 }
