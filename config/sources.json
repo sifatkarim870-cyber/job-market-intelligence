@@ -69637,6 +69637,15 @@
       "max_env": "XCI_CAREERS_MAX_JOBS_PER_RUN",
       "enabled": true,
       "notes": "Xci Careers - Teamtailor keyless jobs.json (xci.teamtailor.com/jobs.json); JSON Feed. CC hit ~10."
+    },
+    {
+      "code": "utec_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 45,
+      "max_env": "UTEC_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "Utec Careers - Teamtailor keyless jobs.json (utec.teamtailor.com/jobs.json); JSON Feed. CC hit ~44."
     }
   ]
 }
