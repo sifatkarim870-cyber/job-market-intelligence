@@ -76162,6 +76162,96 @@
       "max_env": "AIRBORNE_CAREERS_MAX_JOBS_PER_RUN",
       "enabled": true,
       "notes": "Airborne Careers - Recruitee keyless offers API (https://airborne.recruitee.com/api/offers/). CC hit ~10."
+    },
+    {
+      "code": "hascoinvest_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 45,
+      "max_env": "HASCOINVEST_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "Hascoinvest Careers - Recruitee keyless offers API (https://hascoinvest.recruitee.com/api/offers/). CC hit ~47."
+    },
+    {
+      "code": "zelh_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 45,
+      "max_env": "ZELH_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "Zelh Careers - Recruitee keyless offers API (https://zelh.recruitee.com/api/offers/). CC hit ~32."
+    },
+    {
+      "code": "apoint_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 45,
+      "max_env": "APOINT_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "Apoint Careers - Recruitee keyless offers API (https://apoint.recruitee.com/api/offers/). CC hit ~28."
+    },
+    {
+      "code": "arcus_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 45,
+      "max_env": "ARCUS_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "Arcus Careers - Recruitee keyless offers API (https://arcus.recruitee.com/api/offers/). CC hit ~21."
+    },
+    {
+      "code": "wilcoxflegel_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 45,
+      "max_env": "WILCOXFLEGEL_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "Wilcoxflegel Careers - Recruitee keyless offers API (https://wilcoxflegel.recruitee.com/api/offers/). CC hit ~18."
+    },
+    {
+      "code": "wilhelmmayerbaugmbh_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 45,
+      "max_env": "WILHELMMAYERBAUGMBH_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "Wilhelmmayerbaugmbh Careers - Recruitee keyless offers API (https://wilhelmmayerbaugmbh.recruitee.com/api/offers/). CC hit ~16."
+    },
+    {
+      "code": "ambaflex_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 45,
+      "max_env": "AMBAFLEX_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "Ambaflex Careers - Recruitee keyless offers API (https://ambaflex.recruitee.com/api/offers/). CC hit ~15."
+    },
+    {
+      "code": "werkenbijpsyned_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 45,
+      "max_env": "WERKENBIJPSYNED_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "Werkenbijpsyned Careers - Recruitee keyless offers API (https://werkenbijpsyned.recruitee.com/api/offers/). CC hit ~15."
+    },
+    {
+      "code": "whitevision_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 45,
+      "max_env": "WHITEVISION_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "Whitevision Careers - Recruitee keyless offers API (https://whitevision.recruitee.com/api/offers/). CC hit ~15."
+    },
+    {
+      "code": "greenchoice_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 45,
+      "max_env": "GREENCHOICE_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "Greenchoice Careers - Recruitee keyless offers API (https://greenchoice.recruitee.com/api/offers/). CC hit ~11."
     }
   ]
 }
