@@ -69565,6 +69565,78 @@
       "max_env": "VOTE_ONLINE_CAREERS_MAX_JOBS_PER_RUN",
       "enabled": true,
       "notes": "Vote Online Careers - Breezy HR keyless JSON feed (https://vote-online.breezy.hr/json); list JSON + detail JSON-LD. CC hit ~10."
+    },
+    {
+      "code": "waterdrop_1732181682_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 45,
+      "max_env": "WATERDROP_1732181682_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "Waterdrop 1732181682 Careers - Teamtailor keyless jobs.json (waterdrop-1732181682.teamtailor.com/jobs.json); JSON Feed. CC hit ~57."
+    },
+    {
+      "code": "wilvo_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 45,
+      "max_env": "WILVO_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "Wilvo Careers - Teamtailor keyless jobs.json (wilvo.teamtailor.com/jobs.json); JSON Feed. CC hit ~51."
+    },
+    {
+      "code": "werkstasweden_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 45,
+      "max_env": "WERKSTASWEDEN_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "Werkstasweden Careers - Teamtailor keyless jobs.json (werkstasweden.teamtailor.com/jobs.json); JSON Feed. CC hit ~38."
+    },
+    {
+      "code": "vdh_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 45,
+      "max_env": "VDH_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "Vdh Careers - Teamtailor keyless jobs.json (vdh.teamtailor.com/jobs.json); JSON Feed. CC hit ~26."
+    },
+    {
+      "code": "yousign_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 45,
+      "max_env": "YOUSIGN_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "Yousign Careers - Teamtailor keyless jobs.json (yousign.teamtailor.com/jobs.json); JSON Feed. CC hit ~17."
+    },
+    {
+      "code": "veloxelectronordics_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 45,
+      "max_env": "VELOXELECTRONORDICS_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "Veloxelectronordics Careers - Teamtailor keyless jobs.json (veloxelectronordics.teamtailor.com/jobs.json); JSON Feed. CC hit ~13."
+    },
+    {
+      "code": "neilsonfinancialserviceslive_1734523671_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 45,
+      "max_env": "NEILSONFINANCIALSERVICESLIVE_1734523671_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "Neilsonfinancialserviceslive 1734523671 Careers - Teamtailor keyless jobs.json (neilsonfinancialserviceslive-1734523671.teamtailor.com/jobs.json); JSON Feed. CC hit ~10."
+    },
+    {
+      "code": "xci_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 45,
+      "max_env": "XCI_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "Xci Careers - Teamtailor keyless jobs.json (xci.teamtailor.com/jobs.json); JSON Feed. CC hit ~10."
     }
   ]
 }
