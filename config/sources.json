@@ -76288,6 +76288,465 @@
       "max_env": "CHURCHDESK_CAREERS_MAX_JOBS_PER_RUN",
       "enabled": true,
       "notes": "Churchdesk Careers - Recruitee keyless offers API (https://churchdesk.recruitee.com/api/offers/). CC hit ~10."
+    },
+    {
+      "code": "harmonyunitedhc_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 45,
+      "max_env": "HARMONYUNITEDHC_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "Harmonyunitedhc Careers - JazzHR HTML board (https://harmonyunitedhc.applytojob.com/apply/jobs). CC hit ~766."
+    },
+    {
+      "code": "idsinternational_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 45,
+      "max_env": "IDSINTERNATIONAL_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "Idsinternational Careers - JazzHR HTML board (https://idsinternational.applytojob.com/apply/jobs). CC hit ~210."
+    },
+    {
+      "code": "heytutor_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 45,
+      "max_env": "HEYTUTOR_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "Heytutor Careers - JazzHR HTML board (https://heytutor.applytojob.com/apply/jobs). CC hit ~204."
+    },
+    {
+      "code": "joinus_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 45,
+      "max_env": "JOINUS_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "Joinus Careers - JazzHR HTML board (https://joinus.applytojob.com/apply/jobs). CC hit ~146."
+    },
+    {
+      "code": "harder_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 45,
+      "max_env": "HARDER_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "Harder Careers - JazzHR HTML board (https://harder.applytojob.com/apply/jobs). CC hit ~122."
+    },
+    {
+      "code": "innovatingjustice_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 45,
+      "max_env": "INNOVATINGJUSTICE_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "Innovatingjustice Careers - JazzHR HTML board (https://innovatingjustice.applytojob.com/apply/jobs). CC hit ~122."
+    },
+    {
+      "code": "b2bcfo_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 45,
+      "max_env": "B2BCFO_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "B2bcfo Careers - JazzHR HTML board (https://b2bcfo.applytojob.com/apply/jobs). CC hit ~108."
+    },
+    {
+      "code": "burnmanufacturing_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 45,
+      "max_env": "BURNMANUFACTURING_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "Burnmanufacturing Careers - JazzHR HTML board (https://burnmanufacturing.applytojob.com/apply/jobs). CC hit ~78."
+    },
+    {
+      "code": "abeamindonesia_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 45,
+      "max_env": "ABEAMINDONESIA_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "Abeamindonesia Careers - JazzHR HTML board (https://abeamindonesia.applytojob.com/apply/jobs). CC hit ~76."
+    },
+    {
+      "code": "imanagecom_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 45,
+      "max_env": "IMANAGECOM_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "Imanagecom Careers - JazzHR HTML board (https://imanagecom.applytojob.com/apply/jobs). CC hit ~62."
+    },
+    {
+      "code": "cambridgeinternationalsystems_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 45,
+      "max_env": "CAMBRIDGEINTERNATIONALSYSTEMS_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "Cambridgeinternationalsystems Careers - JazzHR HTML board (https://cambridgeinternationalsystems.applytojob.com/apply/jobs). CC hit ~56."
+    },
+    {
+      "code": "buffalogroveparkdistrict_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 45,
+      "max_env": "BUFFALOGROVEPARKDISTRICT_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "Buffalogroveparkdistrict Careers - JazzHR HTML board (https://buffalogroveparkdistrict.applytojob.com/apply/jobs). CC hit ~50."
+    },
+    {
+      "code": "haddadplumbingheating_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 45,
+      "max_env": "HADDADPLUMBINGHEATING_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "Haddadplumbingheating Careers - JazzHR HTML board (https://haddadplumbingheating.applytojob.com/apply/jobs). CC hit ~50."
+    },
+    {
+      "code": "bernssteakhouse_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 45,
+      "max_env": "BERNSSTEAKHOUSE_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "Bernssteakhouse Careers - JazzHR HTML board (https://bernssteakhouse.applytojob.com/apply/jobs). CC hit ~46."
+    },
+    {
+      "code": "analuisa_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 45,
+      "max_env": "ANALUISA_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "Analuisa Careers - JazzHR HTML board (https://analuisa.applytojob.com/apply/jobs). CC hit ~40."
+    },
+    {
+      "code": "cambridgerealestateservices_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 45,
+      "max_env": "CAMBRIDGEREALESTATESERVICES_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "Cambridgerealestateservices Careers - JazzHR HTML board (https://cambridgerealestateservices.applytojob.com/apply/jobs). CC hit ~40."
+    },
+    {
+      "code": "ceceliahealth_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 45,
+      "max_env": "CECELIAHEALTH_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "Ceceliahealth Careers - JazzHR HTML board (https://ceceliahealth.applytojob.com/apply/jobs). CC hit ~38."
+    },
+    {
+      "code": "hungrylion_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 45,
+      "max_env": "HUNGRYLION_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "Hungrylion Careers - JazzHR HTML board (https://hungrylion.applytojob.com/apply/jobs). CC hit ~32."
+    },
+    {
+      "code": "aramcoservices_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 45,
+      "max_env": "ARAMCOSERVICES_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "Aramcoservices Careers - JazzHR HTML board (https://aramcoservices.applytojob.com/apply/jobs). CC hit ~28."
+    },
+    {
+      "code": "arangodb_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 45,
+      "max_env": "ARANGODB_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "Arangodb Careers - JazzHR HTML board (https://arangodb.applytojob.com/apply/jobs). CC hit ~26."
+    },
+    {
+      "code": "bulldoggroupinc_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 45,
+      "max_env": "BULLDOGGROUPINC_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "Bulldoggroupinc Careers - JazzHR HTML board (https://bulldoggroupinc.applytojob.com/apply/jobs). CC hit ~26."
+    },
+    {
+      "code": "instituteforjustice_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 45,
+      "max_env": "INSTITUTEFORJUSTICE_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "Instituteforjustice Careers - JazzHR HTML board (https://instituteforjustice.applytojob.com/apply/jobs). CC hit ~26."
+    },
+    {
+      "code": "amtechnologies_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 45,
+      "max_env": "AMTECHNOLOGIES_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "Amtechnologies Careers - JazzHR HTML board (https://amtechnologies.applytojob.com/apply/jobs). CC hit ~24."
+    },
+    {
+      "code": "asianamericansforequality_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 45,
+      "max_env": "ASIANAMERICANSFOREQUALITY_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "Asianamericansforequality Careers - JazzHR HTML board (https://asianamericansforequality.applytojob.com/apply/jobs). CC hit ~24."
+    },
+    {
+      "code": "cbr_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 45,
+      "max_env": "CBR_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "Cbr Careers - JazzHR HTML board (https://cbr.applytojob.com/apply/jobs). CC hit ~24."
+    },
+    {
+      "code": "jobpathnyc_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 45,
+      "max_env": "JOBPATHNYC_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "Jobpathnyc Careers - JazzHR HTML board (https://jobpathnyc.applytojob.com/apply/jobs). CC hit ~24."
+    },
+    {
+      "code": "broetjeautomation_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 45,
+      "max_env": "BROETJEAUTOMATION_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "Broetjeautomation Careers - JazzHR HTML board (https://broetjeautomation.applytojob.com/apply/jobs). CC hit ~22."
+    },
+    {
+      "code": "cambridgeschoolofculinaryarts_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 45,
+      "max_env": "CAMBRIDGESCHOOLOFCULINARYARTS_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "Cambridgeschoolofculinaryarts Careers - JazzHR HTML board (https://cambridgeschoolofculinaryarts.applytojob.com/apply/jobs). CC hit ~22."
+    },
+    {
+      "code": "hostpapa_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 45,
+      "max_env": "HOSTPAPA_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "Hostpapa Careers - JazzHR HTML board (https://hostpapa.applytojob.com/apply/jobs). CC hit ~22."
+    },
+    {
+      "code": "bookofthemonth_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 45,
+      "max_env": "BOOKOFTHEMONTH_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "Bookofthemonth Careers - JazzHR HTML board (https://bookofthemonth.applytojob.com/apply/jobs). CC hit ~20."
+    },
+    {
+      "code": "ccaglobalpartners_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 45,
+      "max_env": "CCAGLOBALPARTNERS_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "Ccaglobalpartners Careers - JazzHR HTML board (https://ccaglobalpartners.applytojob.com/apply/jobs). CC hit ~20."
+    },
+    {
+      "code": "idera_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 45,
+      "max_env": "IDERA_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "Idera Careers - JazzHR HTML board (https://idera.applytojob.com/apply/jobs). CC hit ~20."
+    },
+    {
+      "code": "inlandmechanicalservices_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 45,
+      "max_env": "INLANDMECHANICALSERVICES_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "Inlandmechanicalservices Careers - JazzHR HTML board (https://inlandmechanicalservices.applytojob.com/apply/jobs). CC hit ~20."
+    },
+    {
+      "code": "jfeshojipowercanada_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 45,
+      "max_env": "JFESHOJIPOWERCANADA_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "Jfeshojipowercanada Careers - JazzHR HTML board (https://jfeshojipowercanada.applytojob.com/apply/jobs). CC hit ~20."
+    },
+    {
+      "code": "acresecurity_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 45,
+      "max_env": "ACRESECURITY_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "Acresecurity Careers - JazzHR HTML board (https://acresecurity.applytojob.com/apply/jobs). CC hit ~18."
+    },
+    {
+      "code": "aermor_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 45,
+      "max_env": "AERMOR_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "Aermor Careers - JazzHR HTML board (https://aermor.applytojob.com/apply/jobs). CC hit ~18."
+    },
+    {
+      "code": "illesfoods_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 45,
+      "max_env": "ILLESFOODS_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "Illesfoods Careers - JazzHR HTML board (https://illesfoods.applytojob.com/apply/jobs). CC hit ~18."
+    },
+    {
+      "code": "accesseducationaladvisor_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 45,
+      "max_env": "ACCESSEDUCATIONALADVISOR_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "Accesseducationaladvisor Careers - JazzHR HTML board (https://accesseducationaladvisor.applytojob.com/apply/jobs). CC hit ~16."
+    },
+    {
+      "code": "belvederehomecare_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 45,
+      "max_env": "BELVEDEREHOMECARE_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "Belvederehomecare Careers - JazzHR HTML board (https://belvederehomecare.applytojob.com/apply/jobs). CC hit ~16."
+    },
+    {
+      "code": "innovationworks_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 45,
+      "max_env": "INNOVATIONWORKS_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "Innovationworks Careers - JazzHR HTML board (https://innovationworks.applytojob.com/apply/jobs). CC hit ~16."
+    },
+    {
+      "code": "joltaction_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 45,
+      "max_env": "JOLTACTION_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "Joltaction Careers - JazzHR HTML board (https://joltaction.applytojob.com/apply/jobs). CC hit ~16."
+    },
+    {
+      "code": "k1im_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 45,
+      "max_env": "K1IM_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "K1im Careers - JazzHR HTML board (https://k1im.applytojob.com/apply/jobs). CC hit ~14."
+    },
+    {
+      "code": "billhighway_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 45,
+      "max_env": "BILLHIGHWAY_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "Billhighway Careers - JazzHR HTML board (https://billhighway.applytojob.com/apply/jobs). CC hit ~12."
+    },
+    {
+      "code": "gtmtax_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 45,
+      "max_env": "GTMTAX_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "Gtmtax Careers - JazzHR HTML board (https://gtmtax.applytojob.com/apply/jobs). CC hit ~12."
+    },
+    {
+      "code": "huronclintonmetroparks_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 45,
+      "max_env": "HURONCLINTONMETROPARKS_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "Huronclintonmetroparks Careers - JazzHR HTML board (https://huronclintonmetroparks.applytojob.com/apply/jobs). CC hit ~12."
+    },
+    {
+      "code": "360careers_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 45,
+      "max_env": "SRC_360CAREERS_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "360careers Careers - JazzHR HTML board (https://360careers.applytojob.com/apply/jobs). CC hit ~10."
+    },
+    {
+      "code": "appalachianregionalcommission_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 45,
+      "max_env": "APPALACHIANREGIONALCOMMISSION_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "Appalachianregionalcommission Careers - JazzHR HTML board (https://appalachianregionalcommission.applytojob.com/apply/jobs). CC hit ~10."
+    },
+    {
+      "code": "autismbehaviorconsultants_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 45,
+      "max_env": "AUTISMBEHAVIORCONSULTANTS_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "Autismbehaviorconsultants Careers - JazzHR HTML board (https://autismbehaviorconsultants.applytojob.com/apply/jobs). CC hit ~10."
+    },
+    {
+      "code": "behindthedesign_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 45,
+      "max_env": "BEHINDTHEDESIGN_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "Behindthedesign Careers - JazzHR HTML board (https://behindthedesign.applytojob.com/apply/jobs). CC hit ~10."
+    },
+    {
+      "code": "happymammoth_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 45,
+      "max_env": "HAPPYMAMMOTH_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "Happymammoth Careers - JazzHR HTML board (https://happymammoth.applytojob.com/apply/jobs). CC hit ~10."
+    },
+    {
+      "code": "ivyprepacademy_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 45,
+      "max_env": "IVYPREPACADEMY_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "Ivyprepacademy Careers - JazzHR HTML board (https://ivyprepacademy.applytojob.com/apply/jobs). CC hit ~10."
     }
   ]
 }
