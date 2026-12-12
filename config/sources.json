@@ -76252,6 +76252,42 @@
       "max_env": "GREENCHOICE_CAREERS_MAX_JOBS_PER_RUN",
       "enabled": true,
       "notes": "Greenchoice Careers - Recruitee keyless offers API (https://greenchoice.recruitee.com/api/offers/). CC hit ~11."
+    },
+    {
+      "code": "duravermeer_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 45,
+      "max_env": "DURAVERMEER_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "Duravermeer Careers - Recruitee keyless offers API (https://duravermeer.recruitee.com/api/offers/). CC hit ~378."
+    },
+    {
+      "code": "nextenergy_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 45,
+      "max_env": "NEXTENERGY_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "Nextenergy Careers - Recruitee keyless offers API (https://nextenergy.recruitee.com/api/offers/). CC hit ~12."
+    },
+    {
+      "code": "cefetragroup_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 45,
+      "max_env": "CEFETRAGROUP_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "Cefetragroup Careers - Recruitee keyless offers API (https://cefetragroup.recruitee.com/api/offers/). CC hit ~10."
+    },
+    {
+      "code": "churchdesk_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 45,
+      "max_env": "CHURCHDESK_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "Churchdesk Careers - Recruitee keyless offers API (https://churchdesk.recruitee.com/api/offers/). CC hit ~10."
     }
   ]
 }
