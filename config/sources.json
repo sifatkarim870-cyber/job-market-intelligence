@@ -82147,6 +82147,87 @@
       "max_env": "SEEKATECHNOLOGY_CAREERS_MAX_JOBS_PER_RUN",
       "enabled": true,
       "notes": "Seekatechnology Careers - SmartRecruiters keyless postings API (api.smartrecruiters.com/v1/companies/seekatechnology/postings); list+detail JSON. CC hit ~10. CI run 49122009465: 8 rows exported (HF 429 tolerated where shown). Enabled."
+    },
+    {
+      "code": "frosundapersonligassistans_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 45,
+      "max_env": "FROSUNDAPERSONLIGASSISTANS_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "Frosundapersonligassistans Careers - Teamtailor keyless jobs.json (frosundapersonligassistans.teamtailor.com/jobs.json); JSON Feed. CC hit ~100."
+    },
+    {
+      "code": "ocaglobal_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 45,
+      "max_env": "OCAGLOBAL_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "Ocaglobal Careers - Teamtailor keyless jobs.json (ocaglobal.teamtailor.com/jobs.json); JSON Feed. CC hit ~100."
+    },
+    {
+      "code": "murfy_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 45,
+      "max_env": "MURFY_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "Murfy Careers - Teamtailor keyless jobs.json (murfy.teamtailor.com/jobs.json); JSON Feed. CC hit ~59."
+    },
+    {
+      "code": "frosundaomsorg_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 45,
+      "max_env": "FROSUNDAOMSORG_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "Frosundaomsorg Careers - Teamtailor keyless jobs.json (frosundaomsorg.teamtailor.com/jobs.json); JSON Feed. CC hit ~37."
+    },
+    {
+      "code": "goldjungegmbh_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 45,
+      "max_env": "GOLDJUNGEGMBH_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "Goldjungegmbh Careers - Teamtailor keyless jobs.json (goldjungegmbh.teamtailor.com/jobs.json); JSON Feed. CC hit ~32."
+    },
+    {
+      "code": "nhc_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 45,
+      "max_env": "NHC_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "Nhc Careers - Teamtailor keyless jobs.json (nhc.teamtailor.com/jobs.json); JSON Feed. CC hit ~21."
+    },
+    {
+      "code": "oddwork_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 45,
+      "max_env": "ODDWORK_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "Oddwork Careers - Teamtailor keyless jobs.json (oddwork.teamtailor.com/jobs.json); JSON Feed. CC hit ~18."
+    },
+    {
+      "code": "nent_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 45,
+      "max_env": "NENT_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "Nent Careers - Teamtailor keyless jobs.json (nent.teamtailor.com/jobs.json); JSON Feed. CC hit ~16."
+    },
+    {
+      "code": "mynt_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 45,
+      "max_env": "MYNT_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "Mynt Careers - Teamtailor keyless jobs.json (mynt.teamtailor.com/jobs.json); JSON Feed. CC hit ~10."
     }
   ]
 }
