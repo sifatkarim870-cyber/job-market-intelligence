@@ -80571,7 +80571,7 @@
       "timeout": 45,
       "max_env": "ODORZX_CAREERS_MAX_JOBS_PER_RUN",
       "enabled": true,
-      "notes": "Odorzx Careers - Workable keyless widget API (apply.workable.com/api/v1/widget/accounts/odorzx). CC hit ~207."
+      "notes": "Odorzx Careers - Workable keyless widget API (apply.workable.com/api/v1/widget/accounts/odorzx). CC hit ~207. CI run 49104451388: 60 rows exported (HF 429 tolerated where shown). Enabled."
     },
     {
       "code": "nowverticalgroup_careers",
@@ -80580,7 +80580,7 @@
       "timeout": 45,
       "max_env": "NOWVERTICALGROUP_CAREERS_MAX_JOBS_PER_RUN",
       "enabled": true,
-      "notes": "Nowverticalgroup Careers - Workable keyless widget API (apply.workable.com/api/v1/widget/accounts/nowverticalgroup). CC hit ~12."
+      "notes": "Nowverticalgroup Careers - Workable keyless widget API (apply.workable.com/api/v1/widget/accounts/nowverticalgroup). CC hit ~12. CI run 49104431988: 11 rows exported (HF 429 tolerated where shown). Enabled."
     },
     {
       "code": "novemberfive_careers",
@@ -80589,7 +80589,7 @@
       "timeout": 45,
       "max_env": "NOVEMBERFIVE_CAREERS_MAX_JOBS_PER_RUN",
       "enabled": true,
-      "notes": "Novemberfive Careers - Workable keyless widget API (apply.workable.com/api/v1/widget/accounts/novemberfive). CC hit ~10."
+      "notes": "Novemberfive Careers - Workable keyless widget API (apply.workable.com/api/v1/widget/accounts/novemberfive). CC hit ~10. CI run 49104412301: 10 rows exported (HF 429 tolerated where shown). Enabled."
     },
     {
       "code": "quantumsystemsgmbh_careers",
@@ -80597,8 +80597,8 @@
       "script": "scripts/run_html_scraper.py",
       "timeout": 45,
       "max_env": "QUANTUMSYSTEMSGMBH_CAREERS_MAX_JOBS_PER_RUN",
-      "enabled": true,
-      "notes": "Quantumsystemsgmbh Careers - Recruitee keyless offers API (https://quantumsystemsgmbh.recruitee.com/api/offers/). CC hit ~214."
+      "enabled": false,
+      "notes": "Quantumsystemsgmbh Careers - Recruitee keyless offers API (https://quantumsystemsgmbh.recruitee.com/api/offers/). CC hit ~214. Disabled 2026-12-13: CI run 49104662966 persisted 0 rows (empty/degraded board)."
     },
     {
       "code": "diegrenze_careers",
@@ -80607,7 +80607,7 @@
       "timeout": 45,
       "max_env": "DIEGRENZE_CAREERS_MAX_JOBS_PER_RUN",
       "enabled": true,
-      "notes": "Diegrenze Careers - Recruitee keyless offers API (https://diegrenze.recruitee.com/api/offers/). CC hit ~156."
+      "notes": "Diegrenze Careers - Recruitee keyless offers API (https://diegrenze.recruitee.com/api/offers/). CC hit ~156. CI run 49104472723: 60 rows exported (HF 429 tolerated where shown). Enabled."
     },
     {
       "code": "emploisepicura_careers",
@@ -80616,7 +80616,7 @@
       "timeout": 45,
       "max_env": "EMPLOISEPICURA_CAREERS_MAX_JOBS_PER_RUN",
       "enabled": true,
-      "notes": "Emploisepicura Careers - Recruitee keyless offers API (https://emploisepicura.recruitee.com/api/offers/). CC hit ~33."
+      "notes": "Emploisepicura Careers - Recruitee keyless offers API (https://emploisepicura.recruitee.com/api/offers/). CC hit ~33. CI run 49104597564: 33 rows exported (HF 429 tolerated where shown). Enabled."
     },
     {
       "code": "dreizen_careers",
@@ -80625,7 +80625,7 @@
       "timeout": 45,
       "max_env": "DREIZEN_CAREERS_MAX_JOBS_PER_RUN",
       "enabled": true,
-      "notes": "Dreizen Careers - Recruitee keyless offers API (https://dreizen.recruitee.com/api/offers/). CC hit ~32."
+      "notes": "Dreizen Careers - Recruitee keyless offers API (https://dreizen.recruitee.com/api/offers/). CC hit ~32. CI run 49104530975: 32 rows exported (HF 429 tolerated where shown). Enabled."
     },
     {
       "code": "envipco_careers",
@@ -80634,7 +80634,7 @@
       "timeout": 45,
       "max_env": "ENVIPCO_CAREERS_MAX_JOBS_PER_RUN",
       "enabled": true,
-      "notes": "Envipco Careers - Recruitee keyless offers API (https://envipco.recruitee.com/api/offers/). CC hit ~26."
+      "notes": "Envipco Careers - Recruitee keyless offers API (https://envipco.recruitee.com/api/offers/). CC hit ~26. CI run 49104641389: 26 rows exported (HF 429 tolerated where shown). Enabled."
     },
     {
       "code": "energyking_careers",
@@ -80643,7 +80643,7 @@
       "timeout": 45,
       "max_env": "ENERGYKING_CAREERS_MAX_JOBS_PER_RUN",
       "enabled": true,
-      "notes": "Energyking Careers - Recruitee keyless offers API (https://energyking.recruitee.com/api/offers/). CC hit ~23."
+      "notes": "Energyking Careers - Recruitee keyless offers API (https://energyking.recruitee.com/api/offers/). CC hit ~23. CI run 49104619450: 23 rows exported (HF 429 tolerated where shown). Enabled."
     },
     {
       "code": "dommelvallei_careers",
@@ -80652,7 +80652,7 @@
       "timeout": 45,
       "max_env": "DOMMELVALLEI_CAREERS_MAX_JOBS_PER_RUN",
       "enabled": true,
-      "notes": "Dommelvallei Careers - Recruitee keyless offers API (https://dommelvallei.recruitee.com/api/offers/). CC hit ~22."
+      "notes": "Dommelvallei Careers - Recruitee keyless offers API (https://dommelvallei.recruitee.com/api/offers/). CC hit ~22. CI run 49104511314: 22 rows exported (HF 429 tolerated where shown). Enabled."
     },
     {
       "code": "resourcefultalentgroup_careers",
@@ -80661,7 +80661,7 @@
       "timeout": 45,
       "max_env": "RESOURCEFULTALENTGROUP_CAREERS_MAX_JOBS_PER_RUN",
       "enabled": true,
-      "notes": "Resourcefultalentgroup Careers - Recruitee keyless offers API (https://resourcefultalentgroup.recruitee.com/api/offers/). CC hit ~21."
+      "notes": "Resourcefultalentgroup Careers - Recruitee keyless offers API (https://resourcefultalentgroup.recruitee.com/api/offers/). CC hit ~21. CI run 49104705093: 21 rows exported (HF 429 tolerated where shown). Enabled."
     },
     {
       "code": "radiologischeallianz_careers",
@@ -80670,7 +80670,7 @@
       "timeout": 45,
       "max_env": "RADIOLOGISCHEALLIANZ_CAREERS_MAX_JOBS_PER_RUN",
       "enabled": true,
-      "notes": "Radiologischeallianz Careers - Recruitee keyless offers API (https://radiologischeallianz.recruitee.com/api/offers/). CC hit ~18."
+      "notes": "Radiologischeallianz Careers - Recruitee keyless offers API (https://radiologischeallianz.recruitee.com/api/offers/). CC hit ~18. CI run 49104683495: 18 rows exported (HF 429 tolerated where shown). Enabled."
     },
     {
       "code": "salesup_careers",
@@ -80679,7 +80679,7 @@
       "timeout": 45,
       "max_env": "SALESUP_CAREERS_MAX_JOBS_PER_RUN",
       "enabled": true,
-      "notes": "Salesup Careers - Recruitee keyless offers API (https://salesup.recruitee.com/api/offers/). CC hit ~16."
+      "notes": "Salesup Careers - Recruitee keyless offers API (https://salesup.recruitee.com/api/offers/). CC hit ~16. CI run 49104747046: 16 rows exported (HF 429 tolerated where shown). Enabled."
     },
     {
       "code": "rocketsourcers_careers",
@@ -80688,7 +80688,7 @@
       "timeout": 45,
       "max_env": "ROCKETSOURCERS_CAREERS_MAX_JOBS_PER_RUN",
       "enabled": true,
-      "notes": "Rocketsourcers Careers - Recruitee keyless offers API (https://rocketsourcers.recruitee.com/api/offers/). CC hit ~15."
+      "notes": "Rocketsourcers Careers - Recruitee keyless offers API (https://rocketsourcers.recruitee.com/api/offers/). CC hit ~15. CI run 49104725430: 15 rows exported (HF 429 tolerated where shown). Enabled."
     },
     {
       "code": "drrichard_careers",
@@ -80696,8 +80696,8 @@
       "script": "scripts/run_html_scraper.py",
       "timeout": 45,
       "max_env": "DRRICHARD_CAREERS_MAX_JOBS_PER_RUN",
-      "enabled": true,
-      "notes": "Drrichard Careers - Recruitee keyless offers API (https://drrichard.recruitee.com/api/offers/). CC hit ~14."
+      "enabled": false,
+      "notes": "Drrichard Careers - Recruitee keyless offers API (https://drrichard.recruitee.com/api/offers/). CC hit ~14. Disabled 2026-12-13: CI run 49104550875 persisted 0 rows (empty/degraded board)."
     },
     {
       "code": "dteconsultgmbh_careers",
@@ -80706,7 +80706,7 @@
       "timeout": 45,
       "max_env": "DTECONSULTGMBH_CAREERS_MAX_JOBS_PER_RUN",
       "enabled": true,
-      "notes": "Dteconsultgmbh Careers - Recruitee keyless offers API (https://dteconsultgmbh.recruitee.com/api/offers/). CC hit ~12."
+      "notes": "Dteconsultgmbh Careers - Recruitee keyless offers API (https://dteconsultgmbh.recruitee.com/api/offers/). CC hit ~12. CI run 49104574776: 12 rows exported (HF 429 tolerated where shown). Enabled."
     },
     {
       "code": "doccheckgroup_careers",
@@ -80714,8 +80714,8 @@
       "script": "scripts/run_html_scraper.py",
       "timeout": 45,
       "max_env": "DOCCHECKGROUP_CAREERS_MAX_JOBS_PER_RUN",
-      "enabled": true,
-      "notes": "Doccheckgroup Careers - Recruitee keyless offers API (https://doccheckgroup.recruitee.com/api/offers/). CC hit ~10."
+      "enabled": false,
+      "notes": "Doccheckgroup Careers - Recruitee keyless offers API (https://doccheckgroup.recruitee.com/api/offers/). CC hit ~10. Disabled 2026-12-13: CI run 49104491780 persisted 0 rows (empty/degraded board)."
     },
     {
       "code": "homeinsteadcare_careers",
@@ -80724,7 +80724,7 @@
       "timeout": 45,
       "max_env": "HOMEINSTEADCARE_CAREERS_MAX_JOBS_PER_RUN",
       "enabled": true,
-      "notes": "Homeinsteadcare Careers - SmartRecruiters keyless postings API (api.smartrecruiters.com/v1/companies/homeinsteadcare/postings); list+detail JSON. CC hit ~2617."
+      "notes": "Homeinsteadcare Careers - SmartRecruiters keyless postings API (api.smartrecruiters.com/v1/companies/homeinsteadcare/postings); list+detail JSON. CC hit ~2617. CI run 49104908165: 60 rows exported (HF 429 tolerated where shown). Enabled."
     },
     {
       "code": "deloittenetherlands_careers",
@@ -80733,7 +80733,7 @@
       "timeout": 45,
       "max_env": "DELOITTENETHERLANDS_CAREERS_MAX_JOBS_PER_RUN",
       "enabled": true,
-      "notes": "Deloittenetherlands Careers - SmartRecruiters keyless postings API (api.smartrecruiters.com/v1/companies/deloittenetherlands/postings); list+detail JSON. CC hit ~701."
+      "notes": "Deloittenetherlands Careers - SmartRecruiters keyless postings API (api.smartrecruiters.com/v1/companies/deloittenetherlands/postings); list+detail JSON. CC hit ~701. CI run 49104788866: 59 rows exported (HF 429 tolerated where shown). Enabled."
     },
     {
       "code": "groupehospitalierparissaintjoseph_careers",
@@ -80742,7 +80742,7 @@
       "timeout": 45,
       "max_env": "GROUPEHOSPITALIERPARISSAINTJOSEPH_CAREERS_MAX_JOBS_PER_RUN",
       "enabled": true,
-      "notes": "Groupehospitalierparissaintjoseph Careers - SmartRecruiters keyless postings API (api.smartrecruiters.com/v1/companies/groupehospitalierparissaintjoseph/postings); list+detail JSON. CC hit ~122."
+      "notes": "Groupehospitalierparissaintjoseph Careers - SmartRecruiters keyless postings API (api.smartrecruiters.com/v1/companies/groupehospitalierparissaintjoseph/postings); list+detail JSON. CC hit ~122. CI run 49104868858: 60 rows exported (HF 429 tolerated where shown). Enabled."
     },
     {
       "code": "groupecanam_careers",
@@ -80751,7 +80751,7 @@
       "timeout": 45,
       "max_env": "GROUPECANAM_CAREERS_MAX_JOBS_PER_RUN",
       "enabled": true,
-      "notes": "Groupecanam Careers - SmartRecruiters keyless postings API (api.smartrecruiters.com/v1/companies/groupecanam/postings); list+detail JSON. CC hit ~94."
+      "notes": "Groupecanam Careers - SmartRecruiters keyless postings API (api.smartrecruiters.com/v1/companies/groupecanam/postings); list+detail JSON. CC hit ~94. CI run 49104849228: 60 rows exported (HF 429 tolerated where shown). Enabled."
     },
     {
       "code": "hug_careers",
@@ -80760,7 +80760,7 @@
       "timeout": 45,
       "max_env": "HUG_CAREERS_MAX_JOBS_PER_RUN",
       "enabled": true,
-      "notes": "Hug Careers - SmartRecruiters keyless postings API (api.smartrecruiters.com/v1/companies/hug/postings); list+detail JSON. CC hit ~78."
+      "notes": "Hug Careers - SmartRecruiters keyless postings API (api.smartrecruiters.com/v1/companies/hug/postings); list+detail JSON. CC hit ~78. CI run 49104929203: 60 rows exported (HF 429 tolerated where shown). Enabled."
     },
     {
       "code": "gdmsi_careers",
@@ -80769,7 +80769,7 @@
       "timeout": 45,
       "max_env": "GDMSI_CAREERS_MAX_JOBS_PER_RUN",
       "enabled": true,
-      "notes": "Gdmsi Careers - SmartRecruiters keyless postings API (api.smartrecruiters.com/v1/companies/gdmsi/postings); list+detail JSON. CC hit ~70."
+      "notes": "Gdmsi Careers - SmartRecruiters keyless postings API (api.smartrecruiters.com/v1/companies/gdmsi/postings); list+detail JSON. CC hit ~70. CI run 49104827764: 60 rows exported (HF 429 tolerated where shown). Enabled."
     },
     {
       "code": "haltonhealthcare1_careers",
@@ -80778,7 +80778,7 @@
       "timeout": 45,
       "max_env": "HALTONHEALTHCARE1_CAREERS_MAX_JOBS_PER_RUN",
       "enabled": true,
-      "notes": "Haltonhealthcare1 Careers - SmartRecruiters keyless postings API (api.smartrecruiters.com/v1/companies/haltonhealthcare1/postings); list+detail JSON. CC hit ~48."
+      "notes": "Haltonhealthcare1 Careers - SmartRecruiters keyless postings API (api.smartrecruiters.com/v1/companies/haltonhealthcare1/postings); list+detail JSON. CC hit ~48. CI run 49104889035: 48 rows exported (HF 429 tolerated where shown). Enabled."
     },
     {
       "code": "crenno_careers",
@@ -80787,7 +80787,7 @@
       "timeout": 45,
       "max_env": "CRENNO_CAREERS_MAX_JOBS_PER_RUN",
       "enabled": true,
-      "notes": "Crenno Careers - SmartRecruiters keyless postings API (api.smartrecruiters.com/v1/companies/crenno/postings); list+detail JSON. CC hit ~10."
+      "notes": "Crenno Careers - SmartRecruiters keyless postings API (api.smartrecruiters.com/v1/companies/crenno/postings); list+detail JSON. CC hit ~10. CI run 49104767715: 10 rows exported (HF 429 tolerated where shown). Enabled."
     },
     {
       "code": "eeconsulting_careers",
@@ -80796,7 +80796,7 @@
       "timeout": 45,
       "max_env": "EECONSULTING_CAREERS_MAX_JOBS_PER_RUN",
       "enabled": true,
-      "notes": "Eeconsulting Careers - SmartRecruiters keyless postings API (api.smartrecruiters.com/v1/companies/eeconsulting/postings); list+detail JSON. CC hit ~10."
+      "notes": "Eeconsulting Careers - SmartRecruiters keyless postings API (api.smartrecruiters.com/v1/companies/eeconsulting/postings); list+detail JSON. CC hit ~10. CI run 49104808875: 10 rows exported (HF 429 tolerated where shown). Enabled."
     },
     {
       "code": "vroutes_careers",
@@ -80805,7 +80805,7 @@
       "timeout": 45,
       "max_env": "VROUTES_CAREERS_MAX_JOBS_PER_RUN",
       "enabled": true,
-      "notes": "Vroutes Careers - SmartRecruiters keyless postings API (api.smartrecruiters.com/v1/companies/vroutes/postings); list+detail JSON. CC hit ~10."
+      "notes": "Vroutes Careers - SmartRecruiters keyless postings API (api.smartrecruiters.com/v1/companies/vroutes/postings); list+detail JSON. CC hit ~10. CI run 49104949493: 10 rows exported (HF 429 tolerated where shown). Enabled."
     },
     {
       "code": "wirelessxfactor_careers",
@@ -80814,7 +80814,7 @@
       "timeout": 45,
       "max_env": "WIRELESSXFACTOR_CAREERS_MAX_JOBS_PER_RUN",
       "enabled": true,
-      "notes": "Wirelessxfactor Careers - SmartRecruiters keyless postings API (api.smartrecruiters.com/v1/companies/wirelessxfactor/postings); list+detail JSON. CC hit ~10."
+      "notes": "Wirelessxfactor Careers - SmartRecruiters keyless postings API (api.smartrecruiters.com/v1/companies/wirelessxfactor/postings); list+detail JSON. CC hit ~10. CI run 49104969027: 10 rows exported (HF 429 tolerated where shown). Enabled."
     },
     {
       "code": "undiz_careers",
@@ -80823,7 +80823,7 @@
       "timeout": 45,
       "max_env": "UNDIZ_CAREERS_MAX_JOBS_PER_RUN",
       "enabled": true,
-      "notes": "Undiz Careers - Teamtailor keyless jobs.json (undiz.teamtailor.com/jobs.json); JSON Feed. CC hit ~23."
+      "notes": "Undiz Careers - Teamtailor keyless jobs.json (undiz.teamtailor.com/jobs.json); JSON Feed. CC hit ~23. CI run 49105007201: 23 rows exported (HF 429 tolerated where shown). Enabled."
     },
     {
       "code": "interfacefinancial_careers",
@@ -80832,7 +80832,178 @@
       "timeout": 45,
       "max_env": "INTERFACEFINANCIAL_CAREERS_MAX_JOBS_PER_RUN",
       "enabled": true,
-      "notes": "Interfacefinancial Careers - Teamtailor keyless jobs.json (interfacefinancial.teamtailor.com/jobs.json); JSON Feed. CC hit ~21."
+      "notes": "Interfacefinancial Careers - Teamtailor keyless jobs.json (interfacefinancial.teamtailor.com/jobs.json); JSON Feed. CC hit ~21. CI run 49104987966: 21 rows exported (HF 429 tolerated where shown). Enabled."
+    },
+    {
+      "code": "macecareers_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 45,
+      "max_env": "MACECAREERS_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "Macecareers Careers - Recruitee keyless offers API (https://macecareers.recruitee.com/api/offers/). CC hit ~41."
+    },
+    {
+      "code": "lumc_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 45,
+      "max_env": "LUMC_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "Lumc Careers - Recruitee keyless offers API (https://lumc.recruitee.com/api/offers/). CC hit ~27."
+    },
+    {
+      "code": "lippepersonal_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 45,
+      "max_env": "LIPPEPERSONAL_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "Lippepersonal Careers - Recruitee keyless offers API (https://lippepersonal.recruitee.com/api/offers/). CC hit ~18."
+    },
+    {
+      "code": "microampsolutions_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 45,
+      "max_env": "MICROAMPSOLUTIONS_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "Microampsolutions Careers - Recruitee keyless offers API (https://microampsolutions.recruitee.com/api/offers/). CC hit ~10."
+    },
+    {
+      "code": "fioneer_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 45,
+      "max_env": "FIONEER_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "Fioneer Careers - Workable keyless widget API (apply.workable.com/api/v1/widget/accounts/fioneer). CC hit ~148."
+    },
+    {
+      "code": "fetch_veterinary_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 45,
+      "max_env": "FETCH_VETERINARY_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "Fetch Veterinary Careers - Workable keyless widget API (apply.workable.com/api/v1/widget/accounts/fetch-veterinary). CC hit ~33."
+    },
+    {
+      "code": "fidus_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 45,
+      "max_env": "FIDUS_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "Fidus Careers - Workable keyless widget API (apply.workable.com/api/v1/widget/accounts/fidus). CC hit ~28."
+    },
+    {
+      "code": "fenergocareers_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 45,
+      "max_env": "FENERGOCAREERS_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "Fenergocareers Careers - Workable keyless widget API (apply.workable.com/api/v1/widget/accounts/fenergocareers). CC hit ~26."
+    },
+    {
+      "code": "fe_fundinfo_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 45,
+      "max_env": "FE_FUNDINFO_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "Fe Fundinfo Careers - Workable keyless widget API (apply.workable.com/api/v1/widget/accounts/fe-fundinfo). CC hit ~18."
+    },
+    {
+      "code": "flo_addenergie_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 45,
+      "max_env": "FLO_ADDENERGIE_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "Flo Addenergie Careers - Workable keyless widget API (apply.workable.com/api/v1/widget/accounts/flo-addenergie). CC hit ~18."
+    },
+    {
+      "code": "knaufdeutschland_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 45,
+      "max_env": "KNAUFDEUTSCHLAND_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "Knaufdeutschland Careers - Teamtailor keyless jobs.json (knaufdeutschland.teamtailor.com/jobs.json); JSON Feed. CC hit ~90."
+    },
+    {
+      "code": "keyruscolombia_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 45,
+      "max_env": "KEYRUSCOLOMBIA_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "Keyruscolombia Careers - Teamtailor keyless jobs.json (keyruscolombia.teamtailor.com/jobs.json); JSON Feed. CC hit ~28."
+    },
+    {
+      "code": "knaufgypsumeastsouthwest_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 45,
+      "max_env": "KNAUFGYPSUMEASTSOUTHWEST_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "Knaufgypsumeastsouthwest Careers - Teamtailor keyless jobs.json (knaufgypsumeastsouthwest.teamtailor.com/jobs.json); JSON Feed. CC hit ~26."
+    },
+    {
+      "code": "mag45_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 45,
+      "max_env": "MAG45_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "Mag45 Careers - Teamtailor keyless jobs.json (mag45.teamtailor.com/jobs.json); JSON Feed. CC hit ~17."
+    },
+    {
+      "code": "keskosenukaidigital_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 45,
+      "max_env": "KESKOSENUKAIDIGITAL_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "Keskosenukaidigital Careers - Teamtailor keyless jobs.json (keskosenukaidigital.teamtailor.com/jobs.json); JSON Feed. CC hit ~12."
+    },
+    {
+      "code": "lne_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 45,
+      "max_env": "LNE_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "Lne Careers - Teamtailor keyless jobs.json (lne.teamtailor.com/jobs.json); JSON Feed. CC hit ~12."
+    },
+    {
+      "code": "jeffjill_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 45,
+      "max_env": "JEFFJILL_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "Jeffjill Careers - Recruitee keyless offers API (https://jeffjill.recruitee.com/api/offers/). CC hit ~24."
+    },
+    {
+      "code": "karriereboeckelsbestede_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 45,
+      "max_env": "KARRIEREBOECKELSBESTEDE_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "Karriereboeckelsbestede Careers - Recruitee keyless offers API (https://karriereboeckelsbestede.recruitee.com/api/offers/). CC hit ~16."
+    },
+    {
+      "code": "mathrix_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 45,
+      "max_env": "MATHRIX_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "Mathrix Careers - Recruitee keyless offers API (https://mathrix.recruitee.com/api/offers/). CC hit ~10."
     }
   ]
 }
