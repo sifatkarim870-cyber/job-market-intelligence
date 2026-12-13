@@ -79788,7 +79788,7 @@
       "timeout": 45,
       "max_env": "PINCHOS_CAREERS_MAX_JOBS_PER_RUN",
       "enabled": true,
-      "notes": "Pinchos Careers - Teamtailor keyless jobs.json (pinchos.teamtailor.com/jobs.json); JSON Feed. CC hit ~78."
+      "notes": "Pinchos Careers - Teamtailor keyless jobs.json (pinchos.teamtailor.com/jobs.json); JSON Feed. CC hit ~78. CI run 49072711767: 60 rows exported (HF 429 tolerated where shown). Enabled."
     },
     {
       "code": "pasqal_careers",
@@ -79797,7 +79797,7 @@
       "timeout": 45,
       "max_env": "PASQAL_CAREERS_MAX_JOBS_PER_RUN",
       "enabled": true,
-      "notes": "Pasqal Careers - Teamtailor keyless jobs.json (pasqal.teamtailor.com/jobs.json); JSON Feed. CC hit ~31."
+      "notes": "Pasqal Careers - Teamtailor keyless jobs.json (pasqal.teamtailor.com/jobs.json); JSON Feed. CC hit ~31. CI run 49072679106: 31 rows exported (HF 429 tolerated where shown). Enabled."
     },
     {
       "code": "onhiresnew_careers",
@@ -79806,7 +79806,7 @@
       "timeout": 45,
       "max_env": "ONHIRESNEW_CAREERS_MAX_JOBS_PER_RUN",
       "enabled": true,
-      "notes": "Onhiresnew Careers - Teamtailor keyless jobs.json (onhiresnew.teamtailor.com/jobs.json); JSON Feed. CC hit ~22."
+      "notes": "Onhiresnew Careers - Teamtailor keyless jobs.json (onhiresnew.teamtailor.com/jobs.json); JSON Feed. CC hit ~22. CI run 49072659867: 22 rows exported (HF 429 tolerated where shown). Enabled."
     },
     {
       "code": "pearlgroup_1648036920_careers",
@@ -79815,7 +79815,7 @@
       "timeout": 45,
       "max_env": "PEARLGROUP_1648036920_CAREERS_MAX_JOBS_PER_RUN",
       "enabled": true,
-      "notes": "Pearlgroup 1648036920 Careers - Teamtailor keyless jobs.json (pearlgroup-1648036920.teamtailor.com/jobs.json); JSON Feed. CC hit ~15."
+      "notes": "Pearlgroup 1648036920 Careers - Teamtailor keyless jobs.json (pearlgroup-1648036920.teamtailor.com/jobs.json); JSON Feed. CC hit ~15. CI run 49072695605: 15 rows exported (HF 429 tolerated where shown). Enabled."
     },
     {
       "code": "polypeptidestrasbourg_careers",
@@ -79824,7 +79824,7 @@
       "timeout": 45,
       "max_env": "POLYPEPTIDESTRASBOURG_CAREERS_MAX_JOBS_PER_RUN",
       "enabled": true,
-      "notes": "Polypeptidestrasbourg Careers - Teamtailor keyless jobs.json (polypeptidestrasbourg.teamtailor.com/jobs.json); JSON Feed. CC hit ~13."
+      "notes": "Polypeptidestrasbourg Careers - Teamtailor keyless jobs.json (polypeptidestrasbourg.teamtailor.com/jobs.json); JSON Feed. CC hit ~13. CI run 49072728610: 13 rows exported (HF 429 tolerated where shown). Enabled."
     },
     {
       "code": "klaravikdk_careers",
@@ -79833,7 +79833,7 @@
       "timeout": 45,
       "max_env": "KLARAVIKDK_CAREERS_MAX_JOBS_PER_RUN",
       "enabled": true,
-      "notes": "Klaravikdk Careers - Teamtailor keyless jobs.json (klaravikdk.teamtailor.com/jobs.json); JSON Feed. CC hit ~12."
+      "notes": "Klaravikdk Careers - Teamtailor keyless jobs.json (klaravikdk.teamtailor.com/jobs.json); JSON Feed. CC hit ~12. CI run 49072624843: 12 rows exported (HF 429 tolerated where shown). Enabled."
     },
     {
       "code": "linck_careers",
@@ -79842,7 +79842,7 @@
       "timeout": 45,
       "max_env": "LINCK_CAREERS_MAX_JOBS_PER_RUN",
       "enabled": true,
-      "notes": "Linck Careers - Teamtailor keyless jobs.json (linck.teamtailor.com/jobs.json); JSON Feed. CC hit ~10."
+      "notes": "Linck Careers - Teamtailor keyless jobs.json (linck.teamtailor.com/jobs.json); JSON Feed. CC hit ~10. CI run 49072642637: 10 rows exported (HF 429 tolerated where shown). Enabled."
     },
     {
       "code": "associatedhomecare_careers",
@@ -79851,7 +79851,7 @@
       "timeout": 45,
       "max_env": "ASSOCIATEDHOMECARE_CAREERS_MAX_JOBS_PER_RUN",
       "enabled": true,
-      "notes": "Associatedhomecare Careers - JazzHR HTML board (https://associatedhomecare.applytojob.com/apply/jobs). CC hit ~258."
+      "notes": "Associatedhomecare Careers - JazzHR HTML board (https://associatedhomecare.applytojob.com/apply/jobs). CC hit ~258. CI run 49072189746: 60 rows exported (HF 429 tolerated where shown). Enabled."
     },
     {
       "code": "tait_careers",
@@ -79860,7 +79860,7 @@
       "timeout": 45,
       "max_env": "TAIT_CAREERS_MAX_JOBS_PER_RUN",
       "enabled": true,
-      "notes": "Tait Careers - JazzHR HTML board (https://tait.applytojob.com/apply/jobs). CC hit ~134."
+      "notes": "Tait Careers - JazzHR HTML board (https://tait.applytojob.com/apply/jobs). CC hit ~134. CI run 49072504167: 60 rows exported (HF 429 tolerated where shown). Enabled."
     },
     {
       "code": "solveimg_careers",
@@ -79869,7 +79869,7 @@
       "timeout": 45,
       "max_env": "SOLVEIMG_CAREERS_MAX_JOBS_PER_RUN",
       "enabled": true,
-      "notes": "Solveimg Careers - JazzHR HTML board (https://solveimg.applytojob.com/apply/jobs). CC hit ~66."
+      "notes": "Solveimg Careers - JazzHR HTML board (https://solveimg.applytojob.com/apply/jobs). CC hit ~66. CI run 49072450019: 33 rows exported (HF 429 tolerated where shown). Enabled."
     },
     {
       "code": "kippcolorado_careers",
@@ -79878,7 +79878,7 @@
       "timeout": 45,
       "max_env": "KIPPCOLORADO_CAREERS_MAX_JOBS_PER_RUN",
       "enabled": true,
-      "notes": "Kippcolorado Careers - JazzHR HTML board (https://kippcolorado.applytojob.com/apply/jobs). CC hit ~56."
+      "notes": "Kippcolorado Careers - JazzHR HTML board (https://kippcolorado.applytojob.com/apply/jobs). CC hit ~56. CI run 49072430866: 28 rows exported (HF 429 tolerated where shown). Enabled."
     },
     {
       "code": "systemstechnologyforum_careers",
@@ -79887,7 +79887,7 @@
       "timeout": 45,
       "max_env": "SYSTEMSTECHNOLOGYFORUM_CAREERS_MAX_JOBS_PER_RUN",
       "enabled": true,
-      "notes": "Systemstechnologyforum Careers - JazzHR HTML board (https://systemstechnologyforum.applytojob.com/apply/jobs). CC hit ~50."
+      "notes": "Systemstechnologyforum Careers - JazzHR HTML board (https://systemstechnologyforum.applytojob.com/apply/jobs). CC hit ~50. CI run 49072486362: 25 rows exported (HF 429 tolerated where shown). Enabled."
     },
     {
       "code": "jeoconsultinggroup_careers",
@@ -79896,7 +79896,7 @@
       "timeout": 45,
       "max_env": "JEOCONSULTINGGROUP_CAREERS_MAX_JOBS_PER_RUN",
       "enabled": true,
-      "notes": "Jeoconsultinggroup Careers - JazzHR HTML board (https://jeoconsultinggroup.applytojob.com/apply/jobs). CC hit ~42."
+      "notes": "Jeoconsultinggroup Careers - JazzHR HTML board (https://jeoconsultinggroup.applytojob.com/apply/jobs). CC hit ~42. CI run 49072411618: 21 rows exported (HF 429 tolerated where shown). Enabled."
     },
     {
       "code": "tcservices_careers",
@@ -79905,7 +79905,7 @@
       "timeout": 45,
       "max_env": "TCSERVICES_CAREERS_MAX_JOBS_PER_RUN",
       "enabled": true,
-      "notes": "Tcservices Careers - JazzHR HTML board (https://tcservices.applytojob.com/apply/jobs). CC hit ~42."
+      "notes": "Tcservices Careers - JazzHR HTML board (https://tcservices.applytojob.com/apply/jobs). CC hit ~42. CI run 49072522155: 21 rows exported (HF 429 tolerated where shown). Enabled."
     },
     {
       "code": "varelenergysolutions_careers",
@@ -79914,7 +79914,7 @@
       "timeout": 45,
       "max_env": "VARELENERGYSOLUTIONS_CAREERS_MAX_JOBS_PER_RUN",
       "enabled": true,
-      "notes": "Varelenergysolutions Careers - JazzHR HTML board (https://varelenergysolutions.applytojob.com/apply/jobs). CC hit ~36."
+      "notes": "Varelenergysolutions Careers - JazzHR HTML board (https://varelenergysolutions.applytojob.com/apply/jobs). CC hit ~36. CI run 49072589979: 18 rows exported (HF 429 tolerated where shown). Enabled."
     },
     {
       "code": "caprion_careers",
@@ -79923,7 +79923,7 @@
       "timeout": 45,
       "max_env": "CAPRION_CAREERS_MAX_JOBS_PER_RUN",
       "enabled": true,
-      "notes": "Caprion Careers - JazzHR HTML board (https://caprion.applytojob.com/apply/jobs). CC hit ~34."
+      "notes": "Caprion Careers - JazzHR HTML board (https://caprion.applytojob.com/apply/jobs). CC hit ~34. CI run 49072278348: 17 rows exported (HF 429 tolerated where shown). Enabled."
     },
     {
       "code": "janottaherner_careers",
@@ -79932,7 +79932,7 @@
       "timeout": 45,
       "max_env": "JANOTTAHERNER_CAREERS_MAX_JOBS_PER_RUN",
       "enabled": true,
-      "notes": "Janottaherner Careers - JazzHR HTML board (https://janottaherner.applytojob.com/apply/jobs). CC hit ~34."
+      "notes": "Janottaherner Careers - JazzHR HTML board (https://janottaherner.applytojob.com/apply/jobs). CC hit ~34. CI run 49072392856: 17 rows exported (HF 429 tolerated where shown). Enabled."
     },
     {
       "code": "themorningstarcompany_careers",
@@ -79941,7 +79941,7 @@
       "timeout": 45,
       "max_env": "THEMORNINGSTARCOMPANY_CAREERS_MAX_JOBS_PER_RUN",
       "enabled": true,
-      "notes": "Themorningstarcompany Careers - JazzHR HTML board (https://themorningstarcompany.applytojob.com/apply/jobs). CC hit ~30."
+      "notes": "Themorningstarcompany Careers - JazzHR HTML board (https://themorningstarcompany.applytojob.com/apply/jobs). CC hit ~30. CI run 49072554887: 15 rows exported (HF 429 tolerated where shown). Enabled."
     },
     {
       "code": "bcmcllc_careers",
@@ -79950,7 +79950,7 @@
       "timeout": 45,
       "max_env": "BCMCLLC_CAREERS_MAX_JOBS_PER_RUN",
       "enabled": true,
-      "notes": "Bcmcllc Careers - JazzHR HTML board (https://bcmcllc.applytojob.com/apply/jobs). CC hit ~28."
+      "notes": "Bcmcllc Careers - JazzHR HTML board (https://bcmcllc.applytojob.com/apply/jobs). CC hit ~28. CI run 49072241124: 14 rows exported (HF 429 tolerated where shown). Enabled."
     },
     {
       "code": "axxonconsulting_careers",
@@ -79959,7 +79959,7 @@
       "timeout": 45,
       "max_env": "AXXONCONSULTING_CAREERS_MAX_JOBS_PER_RUN",
       "enabled": true,
-      "notes": "Axxonconsulting Careers - JazzHR HTML board (https://axxonconsulting.applytojob.com/apply/jobs). CC hit ~26."
+      "notes": "Axxonconsulting Careers - JazzHR HTML board (https://axxonconsulting.applytojob.com/apply/jobs). CC hit ~26. CI run 49072207037: 13 rows exported (HF 429 tolerated where shown). Enabled."
     },
     {
       "code": "visitingangelseldersbergmaryland_careers",
@@ -79968,7 +79968,7 @@
       "timeout": 45,
       "max_env": "VISITINGANGELSELDERSBERGMARYLAND_CAREERS_MAX_JOBS_PER_RUN",
       "enabled": true,
-      "notes": "Visitingangelseldersbergmaryland Careers - JazzHR HTML board (https://visitingangelseldersbergmaryland.applytojob.com/apply/jobs). CC hit ~26."
+      "notes": "Visitingangelseldersbergmaryland Careers - JazzHR HTML board (https://visitingangelseldersbergmaryland.applytojob.com/apply/jobs). CC hit ~26. CI run 49072607408: 13 rows exported (HF 429 tolerated where shown). Enabled."
     },
     {
       "code": "itcdefense_careers",
@@ -79977,7 +79977,7 @@
       "timeout": 45,
       "max_env": "ITCDEFENSE_CAREERS_MAX_JOBS_PER_RUN",
       "enabled": true,
-      "notes": "Itcdefense Careers - JazzHR HTML board (https://itcdefense.applytojob.com/apply/jobs). CC hit ~24."
+      "notes": "Itcdefense Careers - JazzHR HTML board (https://itcdefense.applytojob.com/apply/jobs). CC hit ~24. CI run 49072374068: 12 rows exported (HF 429 tolerated where shown). Enabled."
     },
     {
       "code": "childandfamily_careers",
@@ -79986,7 +79986,7 @@
       "timeout": 45,
       "max_env": "CHILDANDFAMILY_CAREERS_MAX_JOBS_PER_RUN",
       "enabled": true,
-      "notes": "Childandfamily Careers - JazzHR HTML board (https://childandfamily.applytojob.com/apply/jobs). CC hit ~22."
+      "notes": "Childandfamily Careers - JazzHR HTML board (https://childandfamily.applytojob.com/apply/jobs). CC hit ~22. CI run 49072296245: 11 rows exported (HF 429 tolerated where shown). Enabled."
     },
     {
       "code": "ioccompany_careers",
@@ -79995,7 +79995,7 @@
       "timeout": 45,
       "max_env": "IOCCOMPANY_CAREERS_MAX_JOBS_PER_RUN",
       "enabled": true,
-      "notes": "Ioccompany Careers - JazzHR HTML board (https://ioccompany.applytojob.com/apply/jobs). CC hit ~22."
+      "notes": "Ioccompany Careers - JazzHR HTML board (https://ioccompany.applytojob.com/apply/jobs). CC hit ~22. CI run 49072351840: 11 rows exported (HF 429 tolerated where shown). Enabled."
     },
     {
       "code": "alliedoutdoorsolutions_careers",
@@ -80004,7 +80004,7 @@
       "timeout": 45,
       "max_env": "ALLIEDOUTDOORSOLUTIONS_CAREERS_MAX_JOBS_PER_RUN",
       "enabled": true,
-      "notes": "Alliedoutdoorsolutions Careers - JazzHR HTML board (https://alliedoutdoorsolutions.applytojob.com/apply/jobs). CC hit ~18."
+      "notes": "Alliedoutdoorsolutions Careers - JazzHR HTML board (https://alliedoutdoorsolutions.applytojob.com/apply/jobs). CC hit ~18. CI run 49072137553: 9 rows exported (HF 429 tolerated where shown). Enabled."
     },
     {
       "code": "teachers_careers",
@@ -80013,7 +80013,7 @@
       "timeout": 45,
       "max_env": "TEACHERS_CAREERS_MAX_JOBS_PER_RUN",
       "enabled": true,
-      "notes": "Teachers Careers - JazzHR HTML board (https://teachers.applytojob.com/apply/jobs). CC hit ~18."
+      "notes": "Teachers Careers - JazzHR HTML board (https://teachers.applytojob.com/apply/jobs). CC hit ~18. CI run 49072538226: 9 rows exported (HF 429 tolerated where shown). Enabled."
     },
     {
       "code": "cablestrongenterprisesllc_careers",
@@ -80022,7 +80022,7 @@
       "timeout": 45,
       "max_env": "CABLESTRONGENTERPRISESLLC_CAREERS_MAX_JOBS_PER_RUN",
       "enabled": true,
-      "notes": "Cablestrongenterprisesllc Careers - JazzHR HTML board (https://cablestrongenterprisesllc.applytojob.com/apply/jobs). CC hit ~16."
+      "notes": "Cablestrongenterprisesllc Careers - JazzHR HTML board (https://cablestrongenterprisesllc.applytojob.com/apply/jobs). CC hit ~16. CI run 49072259721: 8 rows exported (HF 429 tolerated where shown). Enabled."
     },
     {
       "code": "americanhumane_careers",
@@ -80031,7 +80031,7 @@
       "timeout": 45,
       "max_env": "AMERICANHUMANE_CAREERS_MAX_JOBS_PER_RUN",
       "enabled": true,
-      "notes": "Americanhumane Careers - JazzHR HTML board (https://americanhumane.applytojob.com/apply/jobs). CC hit ~14."
+      "notes": "Americanhumane Careers - JazzHR HTML board (https://americanhumane.applytojob.com/apply/jobs). CC hit ~14. CI run 49072172313: 7 rows exported (HF 429 tolerated where shown). Enabled."
     },
     {
       "code": "allthingshrllc_careers",
@@ -80040,7 +80040,7 @@
       "timeout": 45,
       "max_env": "ALLTHINGSHRLLC_CAREERS_MAX_JOBS_PER_RUN",
       "enabled": true,
-      "notes": "Allthingshrllc Careers - JazzHR HTML board (https://allthingshrllc.applytojob.com/apply/jobs). CC hit ~12."
+      "notes": "Allthingshrllc Careers - JazzHR HTML board (https://allthingshrllc.applytojob.com/apply/jobs). CC hit ~12. CI run 49072155322: 6 rows exported (HF 429 tolerated where shown). Enabled."
     },
     {
       "code": "upfluence_careers",
@@ -80049,7 +80049,7 @@
       "timeout": 45,
       "max_env": "UPFLUENCE_CAREERS_MAX_JOBS_PER_RUN",
       "enabled": true,
-      "notes": "Upfluence Careers - JazzHR HTML board (https://upfluence.applytojob.com/apply/jobs). CC hit ~12."
+      "notes": "Upfluence Careers - JazzHR HTML board (https://upfluence.applytojob.com/apply/jobs). CC hit ~12. CI run 49072571808: 6 rows exported (HF 429 tolerated where shown). Enabled."
     },
     {
       "code": "baxterplanning_careers",
@@ -80058,7 +80058,7 @@
       "timeout": 45,
       "max_env": "BAXTERPLANNING_CAREERS_MAX_JOBS_PER_RUN",
       "enabled": true,
-      "notes": "Baxterplanning Careers - JazzHR HTML board (https://baxterplanning.applytojob.com/apply/jobs). CC hit ~10."
+      "notes": "Baxterplanning Careers - JazzHR HTML board (https://baxterplanning.applytojob.com/apply/jobs). CC hit ~10. CI run 49072223962: 5 rows exported (HF 429 tolerated where shown). Enabled."
     },
     {
       "code": "integralmemory_careers",
@@ -80067,7 +80067,7 @@
       "timeout": 45,
       "max_env": "INTEGRALMEMORY_CAREERS_MAX_JOBS_PER_RUN",
       "enabled": true,
-      "notes": "Integralmemory Careers - JazzHR HTML board (https://integralmemory.applytojob.com/apply/jobs). CC hit ~10."
+      "notes": "Integralmemory Careers - JazzHR HTML board (https://integralmemory.applytojob.com/apply/jobs). CC hit ~10. CI run 49072314706: 5 rows exported (HF 429 tolerated where shown). Enabled."
     },
     {
       "code": "integrapartners_careers",
@@ -80076,7 +80076,7 @@
       "timeout": 45,
       "max_env": "INTEGRAPARTNERS_CAREERS_MAX_JOBS_PER_RUN",
       "enabled": true,
-      "notes": "Integrapartners Careers - JazzHR HTML board (https://integrapartners.applytojob.com/apply/jobs). CC hit ~10."
+      "notes": "Integrapartners Careers - JazzHR HTML board (https://integrapartners.applytojob.com/apply/jobs). CC hit ~10. CI run 49072332254: 5 rows exported (HF 429 tolerated where shown). Enabled."
     },
     {
       "code": "symplelendingllc_careers",
@@ -80085,7 +80085,7 @@
       "timeout": 45,
       "max_env": "SYMPLELENDINGLLC_CAREERS_MAX_JOBS_PER_RUN",
       "enabled": true,
-      "notes": "Symplelendingllc Careers - JazzHR HTML board (https://symplelendingllc.applytojob.com/apply/jobs). CC hit ~10."
+      "notes": "Symplelendingllc Careers - JazzHR HTML board (https://symplelendingllc.applytojob.com/apply/jobs). CC hit ~10. CI run 49072468342: 5 rows exported (HF 429 tolerated where shown). Enabled."
     }
   ]
 }
