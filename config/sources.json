@@ -78538,6 +78538,51 @@
       "max_env": "ERNSTROMGRUPPEN_CAREERS_MAX_JOBS_PER_RUN",
       "enabled": true,
       "notes": "Ernstromgruppen Careers - Teamtailor keyless jobs.json (ernstromgruppen.teamtailor.com/jobs.json); JSON Feed. CC hit ~10."
+    },
+    {
+      "code": "huaweicanada_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 45,
+      "max_env": "HUAWEICANADA_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "Huaweicanada Careers - Recruitee keyless offers API (https://huaweicanada.recruitee.com/api/offers/). CC hit ~189."
+    },
+    {
+      "code": "rivierduinen_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 45,
+      "max_env": "RIVIERDUINEN_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "Rivierduinen Careers - Recruitee keyless offers API (https://rivierduinen.recruitee.com/api/offers/). CC hit ~179."
+    },
+    {
+      "code": "baeckereisipl_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 45,
+      "max_env": "BAECKEREISIPL_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "Baeckereisipl Careers - Recruitee keyless offers API (https://baeckereisipl.recruitee.com/api/offers/). CC hit ~28."
+    },
+    {
+      "code": "intersnacknederlandbv_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 45,
+      "max_env": "INTERSNACKNEDERLANDBV_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "Intersnacknederlandbv Careers - Recruitee keyless offers API (https://intersnacknederlandbv.recruitee.com/api/offers/). CC hit ~14."
+    },
+    {
+      "code": "anantaragroup_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 45,
+      "max_env": "ANANTARAGROUP_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "Anantaragroup Careers - Recruitee keyless offers API (https://anantaragroup.recruitee.com/api/offers/). CC hit ~12."
     }
   ]
 }
