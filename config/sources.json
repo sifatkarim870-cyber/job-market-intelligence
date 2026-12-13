@@ -79599,7 +79599,7 @@
       "timeout": 45,
       "max_env": "GPFS_CAREERS_MAX_JOBS_PER_RUN",
       "enabled": true,
-      "notes": "Gpfs Careers - Breezy HR keyless JSON feed (https://gpfs.breezy.hr/json); list JSON + detail JSON-LD. CC hit ~38."
+      "notes": "Gpfs Careers - Breezy HR keyless JSON feed (https://gpfs.breezy.hr/json); list JSON + detail JSON-LD. CC hit ~38. CI run 49069521711: 35 rows exported (HF 429 tolerated where shown). Enabled."
     },
     {
       "code": "wavetronix_careers",
@@ -79608,7 +79608,7 @@
       "timeout": 45,
       "max_env": "WAVETRONIX_CAREERS_MAX_JOBS_PER_RUN",
       "enabled": true,
-      "notes": "Wavetronix Careers - Breezy HR keyless JSON feed (https://wavetronix.breezy.hr/json); list JSON + detail JSON-LD. CC hit ~14."
+      "notes": "Wavetronix Careers - Breezy HR keyless JSON feed (https://wavetronix.breezy.hr/json); list JSON + detail JSON-LD. CC hit ~14. CI run 49069540706: 13 rows exported (HF 429 tolerated where shown). Enabled."
     }
   ]
 }
