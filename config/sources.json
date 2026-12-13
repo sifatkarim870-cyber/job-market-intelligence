@@ -79663,6 +79663,123 @@
       "max_env": "ATTENDODANMARK_CAREERS_MAX_JOBS_PER_RUN",
       "enabled": true,
       "notes": "Attendodanmark Careers - Teamtailor keyless jobs.json (attendodanmark.teamtailor.com/jobs.json); JSON Feed. CC hit ~13."
+    },
+    {
+      "code": "ramboll3_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 45,
+      "max_env": "RAMBOLL3_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "Ramboll3 Careers - SmartRecruiters keyless postings API (api.smartrecruiters.com/v1/companies/ramboll3/postings); list+detail JSON. CC hit ~1040."
+    },
+    {
+      "code": "relaischateaux_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 45,
+      "max_env": "RELAISCHATEAUX_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "Relaischateaux Careers - SmartRecruiters keyless postings API (api.smartrecruiters.com/v1/companies/relaischateaux/postings); list+detail JSON. CC hit ~595."
+    },
+    {
+      "code": "publicstorage_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 45,
+      "max_env": "PUBLICSTORAGE_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "Publicstorage Careers - SmartRecruiters keyless postings API (api.smartrecruiters.com/v1/companies/publicstorage/postings); list+detail JSON. CC hit ~498."
+    },
+    {
+      "code": "reitmanscanadalteltd_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 45,
+      "max_env": "REITMANSCANADALTELTD_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "Reitmanscanadalteltd Careers - SmartRecruiters keyless postings API (api.smartrecruiters.com/v1/companies/reitmanscanadalteltd/postings); list+detail JSON. CC hit ~306."
+    },
+    {
+      "code": "provalliance_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 45,
+      "max_env": "PROVALLIANCE_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "Provalliance Careers - SmartRecruiters keyless postings API (api.smartrecruiters.com/v1/companies/provalliance/postings); list+detail JSON. CC hit ~280."
+    },
+    {
+      "code": "psicro_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 45,
+      "max_env": "PSICRO_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "Psicro Careers - SmartRecruiters keyless postings API (api.smartrecruiters.com/v1/companies/psicro/postings); list+detail JSON. CC hit ~182."
+    },
+    {
+      "code": "rituals1_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 45,
+      "max_env": "RITUALS1_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "Rituals1 Careers - SmartRecruiters keyless postings API (api.smartrecruiters.com/v1/companies/rituals1/postings); list+detail JSON. CC hit ~164."
+    },
+    {
+      "code": "robertboschkrankenhausgmbh_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 45,
+      "max_env": "ROBERTBOSCHKRANKENHAUSGMBH_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "Robertboschkrankenhausgmbh Careers - SmartRecruiters keyless postings API (api.smartrecruiters.com/v1/companies/robertboschkrankenhausgmbh/postings); list+detail JSON. CC hit ~135."
+    },
+    {
+      "code": "renaud_bray_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 45,
+      "max_env": "RENAUD_BRAY_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "Renaud Bray Careers - SmartRecruiters keyless postings API (api.smartrecruiters.com/v1/companies/renaud-bray/postings); list+detail JSON. CC hit ~66."
+    },
+    {
+      "code": "pilmicofoodscorporation_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 45,
+      "max_env": "PILMICOFOODSCORPORATION_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "Pilmicofoodscorporation Careers - SmartRecruiters keyless postings API (api.smartrecruiters.com/v1/companies/pilmicofoodscorporation/postings); list+detail JSON. CC hit ~65."
+    },
+    {
+      "code": "picanolgroup_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 45,
+      "max_env": "PICANOLGROUP_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "Picanolgroup Careers - SmartRecruiters keyless postings API (api.smartrecruiters.com/v1/companies/picanolgroup/postings); list+detail JSON. CC hit ~30."
+    },
+    {
+      "code": "reachplc_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 45,
+      "max_env": "REACHPLC_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "Reachplc Careers - SmartRecruiters keyless postings API (api.smartrecruiters.com/v1/companies/reachplc/postings); list+detail JSON. CC hit ~13."
+    },
+    {
+      "code": "resultant_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 45,
+      "max_env": "RESULTANT_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "Resultant Careers - SmartRecruiters keyless postings API (api.smartrecruiters.com/v1/companies/resultant/postings); list+detail JSON. CC hit ~13."
     }
   ]
 }
