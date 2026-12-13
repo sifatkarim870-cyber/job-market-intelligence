@@ -79456,6 +79456,15 @@
       "max_env": "RIVERDELTAUNIFIEDSCHOOLDISTRICT_CAREERS_MAX_JOBS_PER_RUN",
       "enabled": true,
       "notes": "Riverdeltaunifiedschooldistrict Careers - Teamtailor keyless jobs.json (riverdeltaunifiedschooldistrict.teamtailor.com/jobs.json); JSON Feed. CC hit ~10."
+    },
+    {
+      "code": "kwadraad_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 45,
+      "max_env": "KWADRAAD_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "Kwadraad Careers - Recruitee keyless offers API (https://kwadraad.recruitee.com/api/offers/). CC hit ~31."
     }
   ]
 }
