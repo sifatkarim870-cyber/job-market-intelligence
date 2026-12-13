@@ -79617,7 +79617,7 @@
       "timeout": 45,
       "max_env": "BETC_CAREERS_MAX_JOBS_PER_RUN",
       "enabled": true,
-      "notes": "Betc Careers - Teamtailor keyless jobs.json (betc.teamtailor.com/jobs.json); JSON Feed. CC hit ~21."
+      "notes": "Betc Careers - Teamtailor keyless jobs.json (betc.teamtailor.com/jobs.json); JSON Feed. CC hit ~21. CI run 49070722132: 21 rows exported (HF 429 tolerated where shown). Enabled."
     },
     {
       "code": "hent_careers",
@@ -79626,7 +79626,7 @@
       "timeout": 45,
       "max_env": "HENT_CAREERS_MAX_JOBS_PER_RUN",
       "enabled": true,
-      "notes": "Hent Careers - Teamtailor keyless jobs.json (hent.teamtailor.com/jobs.json); JSON Feed. CC hit ~21."
+      "notes": "Hent Careers - Teamtailor keyless jobs.json (hent.teamtailor.com/jobs.json); JSON Feed. CC hit ~21. CI run 49070778542: 21 rows exported (HF 429 tolerated where shown). Enabled."
     },
     {
       "code": "ateme_careers",
@@ -79635,7 +79635,7 @@
       "timeout": 45,
       "max_env": "ATEME_CAREERS_MAX_JOBS_PER_RUN",
       "enabled": true,
-      "notes": "Ateme Careers - Teamtailor keyless jobs.json (ateme.teamtailor.com/jobs.json); JSON Feed. CC hit ~20."
+      "notes": "Ateme Careers - Teamtailor keyless jobs.json (ateme.teamtailor.com/jobs.json); JSON Feed. CC hit ~20. CI run 49070678078: 20 rows exported (HF 429 tolerated where shown). Enabled."
     },
     {
       "code": "eathappygroup_careers",
@@ -79644,7 +79644,7 @@
       "timeout": 45,
       "max_env": "EATHAPPYGROUP_CAREERS_MAX_JOBS_PER_RUN",
       "enabled": true,
-      "notes": "Eathappygroup Careers - Teamtailor keyless jobs.json (eathappygroup.teamtailor.com/jobs.json); JSON Feed. CC hit ~18."
+      "notes": "Eathappygroup Careers - Teamtailor keyless jobs.json (eathappygroup.teamtailor.com/jobs.json); JSON Feed. CC hit ~18. CI run 49070741932: 18 rows exported (HF 429 tolerated where shown). Enabled."
     },
     {
       "code": "grupobinternational_careers",
@@ -79653,7 +79653,7 @@
       "timeout": 45,
       "max_env": "GRUPOBINTERNATIONAL_CAREERS_MAX_JOBS_PER_RUN",
       "enabled": true,
-      "notes": "Grupobinternational Careers - Teamtailor keyless jobs.json (grupobinternational.teamtailor.com/jobs.json); JSON Feed. CC hit ~15."
+      "notes": "Grupobinternational Careers - Teamtailor keyless jobs.json (grupobinternational.teamtailor.com/jobs.json); JSON Feed. CC hit ~15. CI run 49070760503: 10 rows exported (HF 429 tolerated where shown). Enabled."
     },
     {
       "code": "attendodanmark_careers",
@@ -79662,7 +79662,7 @@
       "timeout": 45,
       "max_env": "ATTENDODANMARK_CAREERS_MAX_JOBS_PER_RUN",
       "enabled": true,
-      "notes": "Attendodanmark Careers - Teamtailor keyless jobs.json (attendodanmark.teamtailor.com/jobs.json); JSON Feed. CC hit ~13."
+      "notes": "Attendodanmark Careers - Teamtailor keyless jobs.json (attendodanmark.teamtailor.com/jobs.json); JSON Feed. CC hit ~13. CI run 49070701681: 13 rows exported (HF 429 tolerated where shown). Enabled."
     },
     {
       "code": "ramboll3_careers",
@@ -79671,7 +79671,7 @@
       "timeout": 45,
       "max_env": "RAMBOLL3_CAREERS_MAX_JOBS_PER_RUN",
       "enabled": true,
-      "notes": "Ramboll3 Careers - SmartRecruiters keyless postings API (api.smartrecruiters.com/v1/companies/ramboll3/postings); list+detail JSON. CC hit ~1040."
+      "notes": "Ramboll3 Careers - SmartRecruiters keyless postings API (api.smartrecruiters.com/v1/companies/ramboll3/postings); list+detail JSON. CC hit ~1040. CI run 49070885858: 60 rows exported (HF 429 tolerated where shown). Enabled."
     },
     {
       "code": "relaischateaux_careers",
@@ -79680,7 +79680,7 @@
       "timeout": 45,
       "max_env": "RELAISCHATEAUX_CAREERS_MAX_JOBS_PER_RUN",
       "enabled": true,
-      "notes": "Relaischateaux Careers - SmartRecruiters keyless postings API (api.smartrecruiters.com/v1/companies/relaischateaux/postings); list+detail JSON. CC hit ~595."
+      "notes": "Relaischateaux Careers - SmartRecruiters keyless postings API (api.smartrecruiters.com/v1/companies/relaischateaux/postings); list+detail JSON. CC hit ~595. CI run 49070939864: 60 rows exported (HF 429 tolerated where shown). Enabled."
     },
     {
       "code": "publicstorage_careers",
@@ -79689,7 +79689,7 @@
       "timeout": 45,
       "max_env": "PUBLICSTORAGE_CAREERS_MAX_JOBS_PER_RUN",
       "enabled": true,
-      "notes": "Publicstorage Careers - SmartRecruiters keyless postings API (api.smartrecruiters.com/v1/companies/publicstorage/postings); list+detail JSON. CC hit ~498."
+      "notes": "Publicstorage Careers - SmartRecruiters keyless postings API (api.smartrecruiters.com/v1/companies/publicstorage/postings); list+detail JSON. CC hit ~498. CI run 49070869085: 60 rows exported (HF 429 tolerated where shown). Enabled."
     },
     {
       "code": "reitmanscanadalteltd_careers",
@@ -79698,7 +79698,7 @@
       "timeout": 45,
       "max_env": "REITMANSCANADALTELTD_CAREERS_MAX_JOBS_PER_RUN",
       "enabled": true,
-      "notes": "Reitmanscanadalteltd Careers - SmartRecruiters keyless postings API (api.smartrecruiters.com/v1/companies/reitmanscanadalteltd/postings); list+detail JSON. CC hit ~306."
+      "notes": "Reitmanscanadalteltd Careers - SmartRecruiters keyless postings API (api.smartrecruiters.com/v1/companies/reitmanscanadalteltd/postings); list+detail JSON. CC hit ~306. CI run 49070921614: 60 rows exported (HF 429 tolerated where shown). Enabled."
     },
     {
       "code": "provalliance_careers",
@@ -79707,7 +79707,7 @@
       "timeout": 45,
       "max_env": "PROVALLIANCE_CAREERS_MAX_JOBS_PER_RUN",
       "enabled": true,
-      "notes": "Provalliance Careers - SmartRecruiters keyless postings API (api.smartrecruiters.com/v1/companies/provalliance/postings); list+detail JSON. CC hit ~280."
+      "notes": "Provalliance Careers - SmartRecruiters keyless postings API (api.smartrecruiters.com/v1/companies/provalliance/postings); list+detail JSON. CC hit ~280. CI run 49070832417: 60 rows exported (HF 429 tolerated where shown). Enabled."
     },
     {
       "code": "psicro_careers",
@@ -79716,7 +79716,7 @@
       "timeout": 45,
       "max_env": "PSICRO_CAREERS_MAX_JOBS_PER_RUN",
       "enabled": true,
-      "notes": "Psicro Careers - SmartRecruiters keyless postings API (api.smartrecruiters.com/v1/companies/psicro/postings); list+detail JSON. CC hit ~182."
+      "notes": "Psicro Careers - SmartRecruiters keyless postings API (api.smartrecruiters.com/v1/companies/psicro/postings); list+detail JSON. CC hit ~182. CI run 49070850814: 60 rows exported (HF 429 tolerated where shown). Enabled."
     },
     {
       "code": "rituals1_careers",
@@ -79725,7 +79725,7 @@
       "timeout": 45,
       "max_env": "RITUALS1_CAREERS_MAX_JOBS_PER_RUN",
       "enabled": true,
-      "notes": "Rituals1 Careers - SmartRecruiters keyless postings API (api.smartrecruiters.com/v1/companies/rituals1/postings); list+detail JSON. CC hit ~164."
+      "notes": "Rituals1 Careers - SmartRecruiters keyless postings API (api.smartrecruiters.com/v1/companies/rituals1/postings); list+detail JSON. CC hit ~164. CI run 49070992744: 60 rows exported (HF 429 tolerated where shown). Enabled."
     },
     {
       "code": "robertboschkrankenhausgmbh_careers",
@@ -79734,7 +79734,7 @@
       "timeout": 45,
       "max_env": "ROBERTBOSCHKRANKENHAUSGMBH_CAREERS_MAX_JOBS_PER_RUN",
       "enabled": true,
-      "notes": "Robertboschkrankenhausgmbh Careers - SmartRecruiters keyless postings API (api.smartrecruiters.com/v1/companies/robertboschkrankenhausgmbh/postings); list+detail JSON. CC hit ~135."
+      "notes": "Robertboschkrankenhausgmbh Careers - SmartRecruiters keyless postings API (api.smartrecruiters.com/v1/companies/robertboschkrankenhausgmbh/postings); list+detail JSON. CC hit ~135. CI run 49071009807: 60 rows exported (HF 429 tolerated where shown). Enabled."
     },
     {
       "code": "renaud_bray_careers",
@@ -79743,7 +79743,7 @@
       "timeout": 45,
       "max_env": "RENAUD_BRAY_CAREERS_MAX_JOBS_PER_RUN",
       "enabled": true,
-      "notes": "Renaud Bray Careers - SmartRecruiters keyless postings API (api.smartrecruiters.com/v1/companies/renaud-bray/postings); list+detail JSON. CC hit ~66."
+      "notes": "Renaud Bray Careers - SmartRecruiters keyless postings API (api.smartrecruiters.com/v1/companies/renaud-bray/postings); list+detail JSON. CC hit ~66. CI run 49070957980: 60 rows exported (HF 429 tolerated where shown). Enabled."
     },
     {
       "code": "pilmicofoodscorporation_careers",
@@ -79752,7 +79752,7 @@
       "timeout": 45,
       "max_env": "PILMICOFOODSCORPORATION_CAREERS_MAX_JOBS_PER_RUN",
       "enabled": true,
-      "notes": "Pilmicofoodscorporation Careers - SmartRecruiters keyless postings API (api.smartrecruiters.com/v1/companies/pilmicofoodscorporation/postings); list+detail JSON. CC hit ~65."
+      "notes": "Pilmicofoodscorporation Careers - SmartRecruiters keyless postings API (api.smartrecruiters.com/v1/companies/pilmicofoodscorporation/postings); list+detail JSON. CC hit ~65. CI run 49070813957: 60 rows exported (HF 429 tolerated where shown). Enabled."
     },
     {
       "code": "picanolgroup_careers",
@@ -79761,7 +79761,7 @@
       "timeout": 45,
       "max_env": "PICANOLGROUP_CAREERS_MAX_JOBS_PER_RUN",
       "enabled": true,
-      "notes": "Picanolgroup Careers - SmartRecruiters keyless postings API (api.smartrecruiters.com/v1/companies/picanolgroup/postings); list+detail JSON. CC hit ~30."
+      "notes": "Picanolgroup Careers - SmartRecruiters keyless postings API (api.smartrecruiters.com/v1/companies/picanolgroup/postings); list+detail JSON. CC hit ~30. CI run 49070796134: 30 rows exported (HF 429 tolerated where shown). Enabled."
     },
     {
       "code": "reachplc_careers",
@@ -79770,7 +79770,7 @@
       "timeout": 45,
       "max_env": "REACHPLC_CAREERS_MAX_JOBS_PER_RUN",
       "enabled": true,
-      "notes": "Reachplc Careers - SmartRecruiters keyless postings API (api.smartrecruiters.com/v1/companies/reachplc/postings); list+detail JSON. CC hit ~13."
+      "notes": "Reachplc Careers - SmartRecruiters keyless postings API (api.smartrecruiters.com/v1/companies/reachplc/postings); list+detail JSON. CC hit ~13. CI run 49070903348: 13 rows exported (HF 429 tolerated where shown). Enabled."
     },
     {
       "code": "resultant_careers",
@@ -79779,7 +79779,7 @@
       "timeout": 45,
       "max_env": "RESULTANT_CAREERS_MAX_JOBS_PER_RUN",
       "enabled": true,
-      "notes": "Resultant Careers - SmartRecruiters keyless postings API (api.smartrecruiters.com/v1/companies/resultant/postings); list+detail JSON. CC hit ~13."
+      "notes": "Resultant Careers - SmartRecruiters keyless postings API (api.smartrecruiters.com/v1/companies/resultant/postings); list+detail JSON. CC hit ~13. CI run 49070975786: 13 rows exported (HF 429 tolerated where shown). Enabled."
     },
     {
       "code": "pinchos_careers",
