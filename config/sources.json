@@ -81526,6 +81526,195 @@
       "max_env": "BLOKCHAINTALENTLLC_CAREERS_MAX_JOBS_PER_RUN",
       "enabled": true,
       "notes": "Blokchaintalentllc Careers - SmartRecruiters keyless postings API (api.smartrecruiters.com/v1/companies/blokchaintalentllc/postings); list+detail JSON. CC hit ~10."
+    },
+    {
+      "code": "grecotel_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 45,
+      "max_env": "GRECOTEL_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "Grecotel Careers - Workable keyless widget API (apply.workable.com/api/v1/widget/accounts/grecotel). CC hit ~95."
+    },
+    {
+      "code": "healthcorpsorg_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 45,
+      "max_env": "HEALTHCORPSORG_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "Healthcorpsorg Careers - Workable keyless widget API (apply.workable.com/api/v1/widget/accounts/healthcorpsorg). CC hit ~48."
+    },
+    {
+      "code": "hindmanagement_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 45,
+      "max_env": "HINDMANAGEMENT_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "Hindmanagement Careers - Workable keyless widget API (apply.workable.com/api/v1/widget/accounts/hindmanagement). CC hit ~26."
+    },
+    {
+      "code": "gep_4_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 45,
+      "max_env": "GEP_4_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "Gep 4 Careers - Workable keyless widget API (apply.workable.com/api/v1/widget/accounts/gep-4). CC hit ~20."
+    },
+    {
+      "code": "leading_path_consulting_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 45,
+      "max_env": "LEADING_PATH_CONSULTING_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "Leading Path Consulting Careers - Workable keyless widget API (apply.workable.com/api/v1/widget/accounts/leading-path-consulting). CC hit ~17."
+    },
+    {
+      "code": "hirotec_america_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 45,
+      "max_env": "HIROTEC_AMERICA_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "Hirotec America Careers - Workable keyless widget API (apply.workable.com/api/v1/widget/accounts/hirotec-america). CC hit ~15."
+    },
+    {
+      "code": "usgnorthamerica_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 45,
+      "max_env": "USGNORTHAMERICA_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "Usgnorthamerica Careers - Teamtailor keyless jobs.json (usgnorthamerica.teamtailor.com/jobs.json); JSON Feed. CC hit ~61."
+    },
+    {
+      "code": "softhouse_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 45,
+      "max_env": "SOFTHOUSE_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "Softhouse Careers - Teamtailor keyless jobs.json (softhouse.teamtailor.com/jobs.json); JSON Feed. CC hit ~10."
+    },
+    {
+      "code": "telespazio_be_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 45,
+      "max_env": "TELESPAZIO_BE_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "Telespazio Be Careers - Breezy HR keyless JSON feed (https://telespazio-be.breezy.hr/json); list JSON + detail JSON-LD. CC hit ~22."
+    },
+    {
+      "code": "andolini_s_llc_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 45,
+      "max_env": "ANDOLINI_S_LLC_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "Andolini S Llc Careers - Breezy HR keyless JSON feed (https://andolini-s-llc.breezy.hr/json); list JSON + detail JSON-LD. CC hit ~15."
+    },
+    {
+      "code": "smart_city_locating_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 45,
+      "max_env": "SMART_CITY_LOCATING_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "Smart City Locating Careers - Breezy HR keyless JSON feed (https://smart-city-locating.breezy.hr/json); list JSON + detail JSON-LD. CC hit ~12."
+    },
+    {
+      "code": "southland_therapy_services_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 45,
+      "max_env": "SOUTHLAND_THERAPY_SERVICES_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "Southland Therapy Services Careers - Breezy HR keyless JSON feed (https://southland-therapy-services.breezy.hr/json); list JSON + detail JSON-LD. CC hit ~10."
+    },
+    {
+      "code": "boldteam_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 45,
+      "max_env": "BOLDTEAM_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "Boldteam Careers - Recruitee keyless offers API (https://boldteam.recruitee.com/api/offers/). CC hit ~72."
+    },
+    {
+      "code": "boldergroup_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 45,
+      "max_env": "BOLDERGROUP_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "Boldergroup Careers - Recruitee keyless offers API (https://boldergroup.recruitee.com/api/offers/). CC hit ~14."
+    },
+    {
+      "code": "lhigroup_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 45,
+      "max_env": "LHIGROUP_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "Lhigroup Careers - Teamtailor keyless jobs.json (lhigroup.teamtailor.com/jobs.json); JSON Feed. CC hit ~27."
+    },
+    {
+      "code": "cosermo_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 45,
+      "max_env": "COSERMO_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "Cosermo Careers - Teamtailor keyless jobs.json (cosermo.teamtailor.com/jobs.json); JSON Feed. CC hit ~11."
+    },
+    {
+      "code": "taxijobb_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 45,
+      "max_env": "TAXIJOBB_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "Taxijobb Careers - Teamtailor keyless jobs.json (taxijobb.teamtailor.com/jobs.json); JSON Feed. CC hit ~10."
+    },
+    {
+      "code": "mobilizejobs_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 45,
+      "max_env": "MOBILIZEJOBS_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "Mobilizejobs Careers - Breezy HR keyless JSON feed (https://mobilizejobs.breezy.hr/json); list JSON + detail JSON-LD. CC hit ~64."
+    },
+    {
+      "code": "missionovo_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 45,
+      "max_env": "MISSIONOVO_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "Missionovo Careers - Breezy HR keyless JSON feed (https://missionovo.breezy.hr/json); list JSON + detail JSON-LD. CC hit ~19."
+    },
+    {
+      "code": "shinelight_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 45,
+      "max_env": "SHINELIGHT_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "Shinelight Careers - Breezy HR keyless JSON feed (https://shinelight.breezy.hr/json); list JSON + detail JSON-LD. CC hit ~11."
+    },
+    {
+      "code": "engage_squared_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 45,
+      "max_env": "ENGAGE_SQUARED_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "Engage Squared Careers - Breezy HR keyless JSON feed (https://engage-squared.breezy.hr/json); list JSON + detail JSON-LD. CC hit ~10."
     }
   ]
 }
