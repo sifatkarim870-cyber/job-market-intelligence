@@ -82281,7 +82281,7 @@
       "timeout": 45,
       "max_env": "ACUTE_NURSING_CARE_CAREERS_MAX_JOBS_PER_RUN",
       "enabled": true,
-      "notes": "Acute Nursing Care Careers - Breezy HR keyless JSON feed (https://acute-nursing-care.breezy.hr/json); list JSON + detail JSON-LD. CC hit ~21."
+      "notes": "Acute Nursing Care Careers - Breezy HR keyless JSON feed (https://acute-nursing-care.breezy.hr/json); list JSON + detail JSON-LD. CC hit ~21. CI run 49129113780: 21 rows exported (HF 429 tolerated where shown). Enabled."
     }
   ]
 }
