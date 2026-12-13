@@ -82381,6 +82381,69 @@
       "max_env": "ACCELERATIONPARTNERS_CAREERS_MAX_JOBS_PER_RUN",
       "enabled": true,
       "notes": "Accelerationpartners Careers - Greenhouse keyless board API (boards-api.greenhouse.io/v1/boards/accelerationpartners/jobs). CC hit ~10. CI run 49143221585: 10 rows exported (HF 429 tolerated where shown). Enabled."
+    },
+    {
+      "code": "icapitalnetwork_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 45,
+      "max_env": "ICAPITALNETWORK_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "Icapitalnetwork Careers - Greenhouse keyless board API (boards-api.greenhouse.io/v1/boards/icapitalnetwork/jobs). CC hit ~227."
+    },
+    {
+      "code": "ifoodcarreiras_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 45,
+      "max_env": "IFOODCARREIRAS_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "Ifoodcarreiras Careers - Greenhouse keyless board API (boards-api.greenhouse.io/v1/boards/ifoodcarreiras/jobs). CC hit ~82."
+    },
+    {
+      "code": "monzo_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 45,
+      "max_env": "MONZO_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "Monzo Careers - Greenhouse keyless board API (boards-api.greenhouse.io/v1/boards/monzo/jobs). CC hit ~65."
+    },
+    {
+      "code": "inversionspace_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 45,
+      "max_env": "INVERSIONSPACE_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "Inversionspace Careers - Greenhouse keyless board API (boards-api.greenhouse.io/v1/boards/inversionspace/jobs). CC hit ~52."
+    },
+    {
+      "code": "inthepocket_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 45,
+      "max_env": "INTHEPOCKET_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "Inthepocket Careers - Greenhouse keyless board API (boards-api.greenhouse.io/v1/boards/inthepocket/jobs). CC hit ~29."
+    },
+    {
+      "code": "inspire11_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 45,
+      "max_env": "INSPIRE11_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "Inspire11 Careers - Greenhouse keyless board API (boards-api.greenhouse.io/v1/boards/inspire11/jobs). CC hit ~22."
+    },
+    {
+      "code": "insurify_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 45,
+      "max_env": "INSURIFY_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "Insurify Careers - Greenhouse keyless board API (boards-api.greenhouse.io/v1/boards/insurify/jobs). CC hit ~18."
     }
   ]
 }
