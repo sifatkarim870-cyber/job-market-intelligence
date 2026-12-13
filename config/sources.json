@@ -75926,8 +75926,8 @@
       "script": "scripts/run_html_scraper.py",
       "timeout": 45,
       "max_env": "TRANSPERFECT_CAREERS_MAX_JOBS_PER_RUN",
-      "enabled": true,
-      "notes": "Transperfect Careers - Recruitee keyless offers API (https://transperfect.recruitee.com/api/offers/). CC hit ~798."
+      "enabled": false,
+      "notes": "Transperfect Careers - Recruitee keyless offers API (https://transperfect.recruitee.com/api/offers/). CC hit ~798. Disabled 2026-12-13: CI run 49044684785 persisted 0 rows (empty/degraded board)."
     },
     {
       "code": "conclusion_careers",
@@ -75936,7 +75936,7 @@
       "timeout": 45,
       "max_env": "CONCLUSION_CAREERS_MAX_JOBS_PER_RUN",
       "enabled": true,
-      "notes": "Conclusion Careers - Recruitee keyless offers API (https://conclusion.recruitee.com/api/offers/). CC hit ~133."
+      "notes": "Conclusion Careers - Recruitee keyless offers API (https://conclusion.recruitee.com/api/offers/). CC hit ~133. CI run 49044399093: 60 rows exported (HF 429 tolerated where shown). Enabled."
     },
     {
       "code": "tabelgruppe_careers",
@@ -75945,7 +75945,7 @@
       "timeout": 45,
       "max_env": "TABELGRUPPE_CAREERS_MAX_JOBS_PER_RUN",
       "enabled": true,
-      "notes": "Tabelgruppe Careers - Recruitee keyless offers API (https://tabelgruppe.recruitee.com/api/offers/). CC hit ~88."
+      "notes": "Tabelgruppe Careers - Recruitee keyless offers API (https://tabelgruppe.recruitee.com/api/offers/). CC hit ~88. CI run 49044518837: 60 rows exported (HF 429 tolerated where shown). Enabled."
     },
     {
       "code": "anciapersonnelinc_careers",
@@ -75953,8 +75953,8 @@
       "script": "scripts/run_html_scraper.py",
       "timeout": 45,
       "max_env": "ANCIAPERSONNELINC_CAREERS_MAX_JOBS_PER_RUN",
-      "enabled": true,
-      "notes": "Anciapersonnelinc Careers - Recruitee keyless offers API (https://anciapersonnelinc.recruitee.com/api/offers/). CC hit ~56."
+      "enabled": false,
+      "notes": "Anciapersonnelinc Careers - Recruitee keyless offers API (https://anciapersonnelinc.recruitee.com/api/offers/). CC hit ~56. Disabled 2026-12-13: CI run 49044342291 persisted 0 rows (empty/degraded board)."
     },
     {
       "code": "triangulargroup_careers",
@@ -75963,7 +75963,7 @@
       "timeout": 45,
       "max_env": "TRIANGULARGROUP_CAREERS_MAX_JOBS_PER_RUN",
       "enabled": true,
-      "notes": "Triangulargroup Careers - Recruitee keyless offers API (https://triangulargroup.recruitee.com/api/offers/). CC hit ~42."
+      "notes": "Triangulargroup Careers - Recruitee keyless offers API (https://triangulargroup.recruitee.com/api/offers/). CC hit ~42. CI run 49044705838: 43 rows exported (HF 429 tolerated where shown). Enabled."
     },
     {
       "code": "coloriet_careers",
@@ -75971,8 +75971,8 @@
       "script": "scripts/run_html_scraper.py",
       "timeout": 45,
       "max_env": "COLORIET_CAREERS_MAX_JOBS_PER_RUN",
-      "enabled": true,
-      "notes": "Coloriet Careers - Recruitee keyless offers API (https://coloriet.recruitee.com/api/offers/). CC hit ~40."
+      "enabled": false,
+      "notes": "Coloriet Careers - Recruitee keyless offers API (https://coloriet.recruitee.com/api/offers/). CC hit ~40. Disabled 2026-12-13: CI run 49044380767 persisted 0 rows (empty/degraded board)."
     },
     {
       "code": "trafilea_careers",
@@ -75981,7 +75981,7 @@
       "timeout": 45,
       "max_env": "TRAFILEA_CAREERS_MAX_JOBS_PER_RUN",
       "enabled": true,
-      "notes": "Trafilea Careers - Recruitee keyless offers API (https://trafilea.recruitee.com/api/offers/). CC hit ~40."
+      "notes": "Trafilea Careers - Recruitee keyless offers API (https://trafilea.recruitee.com/api/offers/). CC hit ~40. CI run 49044664272: 40 rows exported (HF 429 tolerated where shown). Enabled."
     },
     {
       "code": "intralot_careers",
@@ -75989,8 +75989,8 @@
       "script": "scripts/run_html_scraper.py",
       "timeout": 45,
       "max_env": "INTRALOT_CAREERS_MAX_JOBS_PER_RUN",
-      "enabled": true,
-      "notes": "Intralot Careers - Recruitee keyless offers API (https://intralot.recruitee.com/api/offers/). CC hit ~38."
+      "enabled": false,
+      "notes": "Intralot Careers - Recruitee keyless offers API (https://intralot.recruitee.com/api/offers/). CC hit ~38. Disabled 2026-12-13: CI run 49044499845 persisted 0 rows (empty/degraded board)."
     },
     {
       "code": "testerwork_careers",
@@ -75999,7 +75999,7 @@
       "timeout": 45,
       "max_env": "TESTERWORK_CAREERS_MAX_JOBS_PER_RUN",
       "enabled": true,
-      "notes": "Testerwork Careers - Recruitee keyless offers API (https://testerwork.recruitee.com/api/offers/). CC hit ~35."
+      "notes": "Testerwork Careers - Recruitee keyless offers API (https://testerwork.recruitee.com/api/offers/). CC hit ~35. CI run 49044577237: 35 rows exported (HF 429 tolerated where shown). Enabled."
     },
     {
       "code": "interstellargroup_careers",
@@ -76007,8 +76007,8 @@
       "script": "scripts/run_html_scraper.py",
       "timeout": 45,
       "max_env": "INTERSTELLARGROUP_CAREERS_MAX_JOBS_PER_RUN",
-      "enabled": true,
-      "notes": "Interstellargroup Careers - Recruitee keyless offers API (https://interstellargroup.recruitee.com/api/offers/). CC hit ~34."
+      "enabled": false,
+      "notes": "Interstellargroup Careers - Recruitee keyless offers API (https://interstellargroup.recruitee.com/api/offers/). CC hit ~34. Disabled 2026-12-13: CI run 49044480883 persisted 0 rows (empty/degraded board)."
     },
     {
       "code": "consultdss_careers",
@@ -76017,7 +76017,7 @@
       "timeout": 45,
       "max_env": "CONSULTDSS_CAREERS_MAX_JOBS_PER_RUN",
       "enabled": true,
-      "notes": "Consultdss Careers - Recruitee keyless offers API (https://consultdss.recruitee.com/api/offers/). CC hit ~32."
+      "notes": "Consultdss Careers - Recruitee keyless offers API (https://consultdss.recruitee.com/api/offers/). CC hit ~32. CI run 49044442895: 32 rows exported (HF 429 tolerated where shown). Enabled."
     },
     {
       "code": "athora_careers",
@@ -76026,7 +76026,7 @@
       "timeout": 45,
       "max_env": "ATHORA_CAREERS_MAX_JOBS_PER_RUN",
       "enabled": true,
-      "notes": "Athora Careers - Recruitee keyless offers API (https://athora.recruitee.com/api/offers/). CC hit ~29."
+      "notes": "Athora Careers - Recruitee keyless offers API (https://athora.recruitee.com/api/offers/). CC hit ~29. CI run 49044361532: 29 rows exported (HF 429 tolerated where shown). Enabled."
     },
     {
       "code": "interbrandsorbico_careers",
@@ -76034,8 +76034,8 @@
       "script": "scripts/run_html_scraper.py",
       "timeout": 45,
       "max_env": "INTERBRANDSORBICO_CAREERS_MAX_JOBS_PER_RUN",
-      "enabled": true,
-      "notes": "Interbrandsorbico Careers - Recruitee keyless offers API (https://interbrandsorbico.recruitee.com/api/offers/). CC hit ~24."
+      "enabled": false,
+      "notes": "Interbrandsorbico Careers - Recruitee keyless offers API (https://interbrandsorbico.recruitee.com/api/offers/). CC hit ~24. Disabled 2026-12-13: CI run 49044461831 persisted 0 rows (empty/degraded board)."
     },
     {
       "code": "connectpeople_careers",
@@ -76044,7 +76044,7 @@
       "timeout": 45,
       "max_env": "CONNECTPEOPLE_CAREERS_MAX_JOBS_PER_RUN",
       "enabled": true,
-      "notes": "Connectpeople Careers - Recruitee keyless offers API (https://connectpeople.recruitee.com/api/offers/). CC hit ~21."
+      "notes": "Connectpeople Careers - Recruitee keyless offers API (https://connectpeople.recruitee.com/api/offers/). CC hit ~21. CI run 49044423254: 21 rows exported (HF 429 tolerated where shown). Enabled."
     },
     {
       "code": "tacobellnederland_careers",
@@ -76052,8 +76052,8 @@
       "script": "scripts/run_html_scraper.py",
       "timeout": 45,
       "max_env": "TACOBELLNEDERLAND_CAREERS_MAX_JOBS_PER_RUN",
-      "enabled": true,
-      "notes": "Tacobellnederland Careers - Recruitee keyless offers API (https://tacobellnederland.recruitee.com/api/offers/). CC hit ~21."
+      "enabled": false,
+      "notes": "Tacobellnederland Careers - Recruitee keyless offers API (https://tacobellnederland.recruitee.com/api/offers/). CC hit ~21. Disabled 2026-12-13: CI run 49044538591 persisted 0 rows (empty/degraded board)."
     },
     {
       "code": "thollembeek_careers",
@@ -76062,7 +76062,7 @@
       "timeout": 45,
       "max_env": "THOLLEMBEEK_CAREERS_MAX_JOBS_PER_RUN",
       "enabled": true,
-      "notes": "Thollembeek Careers - Recruitee keyless offers API (https://thollembeek.recruitee.com/api/offers/). CC hit ~20."
+      "notes": "Thollembeek Careers - Recruitee keyless offers API (https://thollembeek.recruitee.com/api/offers/). CC hit ~20. CI run 49044597986: 20 rows exported (HF 429 tolerated where shown). Enabled."
     },
     {
       "code": "accilium_careers",
@@ -76070,8 +76070,8 @@
       "script": "scripts/run_html_scraper.py",
       "timeout": 45,
       "max_env": "ACCILIUM_CAREERS_MAX_JOBS_PER_RUN",
-      "enabled": true,
-      "notes": "Accilium Careers - Recruitee keyless offers API (https://accilium.recruitee.com/api/offers/). CC hit ~19."
+      "enabled": false,
+      "notes": "Accilium Careers - Recruitee keyless offers API (https://accilium.recruitee.com/api/offers/). CC hit ~19. Disabled 2026-12-13: CI run 49044262687 persisted 0 rows (empty/degraded board)."
     },
     {
       "code": "tes_careers",
@@ -76079,8 +76079,8 @@
       "script": "scripts/run_html_scraper.py",
       "timeout": 45,
       "max_env": "TES_CAREERS_MAX_JOBS_PER_RUN",
-      "enabled": true,
-      "notes": "Tes Careers - Recruitee keyless offers API (https://tes.recruitee.com/api/offers/). CC hit ~16."
+      "enabled": false,
+      "notes": "Tes Careers - Recruitee keyless offers API (https://tes.recruitee.com/api/offers/). CC hit ~16. Disabled 2026-12-13: CI run 49044557646 persisted 0 rows (empty/degraded board)."
     },
     {
       "code": "tierklinikoberhaching_careers",
@@ -76089,7 +76089,7 @@
       "timeout": 45,
       "max_env": "TIERKLINIKOBERHACHING_CAREERS_MAX_JOBS_PER_RUN",
       "enabled": true,
-      "notes": "Tierklinikoberhaching Careers - Recruitee keyless offers API (https://tierklinikoberhaching.recruitee.com/api/offers/). CC hit ~15."
+      "notes": "Tierklinikoberhaching Careers - Recruitee keyless offers API (https://tierklinikoberhaching.recruitee.com/api/offers/). CC hit ~15. CI run 49044620381: 15 rows exported (HF 429 tolerated where shown). Enabled."
     },
     {
       "code": "trustedshops_careers",
@@ -76098,7 +76098,7 @@
       "timeout": 45,
       "max_env": "TRUSTEDSHOPS_CAREERS_MAX_JOBS_PER_RUN",
       "enabled": true,
-      "notes": "Trustedshops Careers - Recruitee keyless offers API (https://trustedshops.recruitee.com/api/offers/). CC hit ~14."
+      "notes": "Trustedshops Careers - Recruitee keyless offers API (https://trustedshops.recruitee.com/api/offers/). CC hit ~14. CI run 49044725625: 14 rows exported (HF 429 tolerated where shown). Enabled."
     },
     {
       "code": "achmeainnovationhub_careers",
@@ -76107,7 +76107,7 @@
       "timeout": 45,
       "max_env": "ACHMEAINNOVATIONHUB_CAREERS_MAX_JOBS_PER_RUN",
       "enabled": true,
-      "notes": "Achmeainnovationhub Careers - Recruitee keyless offers API (https://achmeainnovationhub.recruitee.com/api/offers/). CC hit ~12."
+      "notes": "Achmeainnovationhub Careers - Recruitee keyless offers API (https://achmeainnovationhub.recruitee.com/api/offers/). CC hit ~12. CI run 49044282780: 12 rows exported (HF 429 tolerated where shown). Enabled."
     },
     {
       "code": "ajwalter_careers",
@@ -76116,7 +76116,7 @@
       "timeout": 45,
       "max_env": "AJWALTER_CAREERS_MAX_JOBS_PER_RUN",
       "enabled": true,
-      "notes": "Ajwalter Careers - Recruitee keyless offers API (https://ajwalter.recruitee.com/api/offers/). CC hit ~12."
+      "notes": "Ajwalter Careers - Recruitee keyless offers API (https://ajwalter.recruitee.com/api/offers/). CC hit ~12. CI run 49044321867: 13 rows exported (HF 429 tolerated where shown). Enabled."
     },
     {
       "code": "tradinorganic_careers",
@@ -76125,7 +76125,7 @@
       "timeout": 45,
       "max_env": "TRADINORGANIC_CAREERS_MAX_JOBS_PER_RUN",
       "enabled": true,
-      "notes": "Tradinorganic Careers - Recruitee keyless offers API (https://tradinorganic.recruitee.com/api/offers/). CC hit ~11."
+      "notes": "Tradinorganic Careers - Recruitee keyless offers API (https://tradinorganic.recruitee.com/api/offers/). CC hit ~11. CI run 49044642442: 11 rows exported (HF 429 tolerated where shown). Enabled."
     },
     {
       "code": "utc_careers",
@@ -76134,7 +76134,7 @@
       "timeout": 45,
       "max_env": "UTC_CAREERS_MAX_JOBS_PER_RUN",
       "enabled": true,
-      "notes": "Utc Careers - Recruitee keyless offers API (https://utc.recruitee.com/api/offers/). CC hit ~11."
+      "notes": "Utc Careers - Recruitee keyless offers API (https://utc.recruitee.com/api/offers/). CC hit ~11. CI run 49044746153: 13 rows exported (HF 429 tolerated where shown). Enabled."
     },
     {
       "code": "12build_careers",
@@ -76143,7 +76143,7 @@
       "timeout": 45,
       "max_env": "SRC_12BUILD_CAREERS_MAX_JOBS_PER_RUN",
       "enabled": true,
-      "notes": "12build Careers - Recruitee keyless offers API (https://12build.recruitee.com/api/offers/). CC hit ~10."
+      "notes": "12build Careers - Recruitee keyless offers API (https://12build.recruitee.com/api/offers/). CC hit ~10. CI run 49044222384: 10 rows exported (HF 429 tolerated where shown). Enabled."
     },
     {
       "code": "3h18_careers",
@@ -76151,8 +76151,8 @@
       "script": "scripts/run_html_scraper.py",
       "timeout": 45,
       "max_env": "SRC_3H18_CAREERS_MAX_JOBS_PER_RUN",
-      "enabled": true,
-      "notes": "3h18 Careers - Recruitee keyless offers API (https://3h18.recruitee.com/api/offers/). CC hit ~10."
+      "enabled": false,
+      "notes": "3h18 Careers - Recruitee keyless offers API (https://3h18.recruitee.com/api/offers/). CC hit ~10. Disabled 2026-12-13: CI run 49044242783 persisted 0 rows (empty/degraded board)."
     },
     {
       "code": "airborne_careers",
@@ -76160,8 +76160,8 @@
       "script": "scripts/run_html_scraper.py",
       "timeout": 45,
       "max_env": "AIRBORNE_CAREERS_MAX_JOBS_PER_RUN",
-      "enabled": true,
-      "notes": "Airborne Careers - Recruitee keyless offers API (https://airborne.recruitee.com/api/offers/). CC hit ~10."
+      "enabled": false,
+      "notes": "Airborne Careers - Recruitee keyless offers API (https://airborne.recruitee.com/api/offers/). CC hit ~10. Disabled 2026-12-13: CI run 49044301633 persisted 0 rows (empty/degraded board)."
     },
     {
       "code": "hascoinvest_careers",
