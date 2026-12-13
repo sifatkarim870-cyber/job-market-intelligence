@@ -81715,6 +81715,204 @@
       "max_env": "ENGAGE_SQUARED_CAREERS_MAX_JOBS_PER_RUN",
       "enabled": true,
       "notes": "Engage Squared Careers - Breezy HR keyless JSON feed (https://engage-squared.breezy.hr/json); list JSON + detail JSON-LD. CC hit ~10."
+    },
+    {
+      "code": "stadtverwaltungdorsten_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 45,
+      "max_env": "STADTVERWALTUNGDORSTEN_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "Stadtverwaltungdorsten Careers - Recruitee keyless offers API (https://stadtverwaltungdorsten.recruitee.com/api/offers/). CC hit ~12."
+    },
+    {
+      "code": "talenco_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 45,
+      "max_env": "TALENCO_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "Talenco Careers - Recruitee keyless offers API (https://talenco.recruitee.com/api/offers/). CC hit ~11."
+    },
+    {
+      "code": "solvinity_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 45,
+      "max_env": "SOLVINITY_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "Solvinity Careers - Recruitee keyless offers API (https://solvinity.recruitee.com/api/offers/). CC hit ~10."
+    },
+    {
+      "code": "jobsforlebanon_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 45,
+      "max_env": "JOBSFORLEBANON_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "Jobsforlebanon Careers - SmartRecruiters keyless postings API (api.smartrecruiters.com/v1/companies/jobsforlebanon/postings); list+detail JSON. CC hit ~1396."
+    },
+    {
+      "code": "hanagroup_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 45,
+      "max_env": "HANAGROUP_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "Hanagroup Careers - SmartRecruiters keyless postings API (api.smartrecruiters.com/v1/companies/hanagroup/postings); list+detail JSON. CC hit ~474."
+    },
+    {
+      "code": "mcdonaldsoesterreich_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 45,
+      "max_env": "MCDONALDSOESTERREICH_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "Mcdonaldsoesterreich Careers - SmartRecruiters keyless postings API (api.smartrecruiters.com/v1/companies/mcdonaldsoesterreich/postings); list+detail JSON. CC hit ~385."
+    },
+    {
+      "code": "monarchcommunities_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 45,
+      "max_env": "MONARCHCOMMUNITIES_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "Monarchcommunities Careers - SmartRecruiters keyless postings API (api.smartrecruiters.com/v1/companies/monarchcommunities/postings); list+detail JSON. CC hit ~165."
+    },
+    {
+      "code": "gerresheimer_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 45,
+      "max_env": "GERRESHEIMER_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "Gerresheimer Careers - SmartRecruiters keyless postings API (api.smartrecruiters.com/v1/companies/gerresheimer/postings); list+detail JSON. CC hit ~144."
+    },
+    {
+      "code": "linktag_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 45,
+      "max_env": "LINKTAG_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "Linktag Careers - SmartRecruiters keyless postings API (api.smartrecruiters.com/v1/companies/linktag/postings); list+detail JSON. CC hit ~134."
+    },
+    {
+      "code": "iqeq_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 45,
+      "max_env": "IQEQ_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "Iqeq Careers - SmartRecruiters keyless postings API (api.smartrecruiters.com/v1/companies/iqeq/postings); list+detail JSON. CC hit ~100."
+    },
+    {
+      "code": "lakeshore_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 45,
+      "max_env": "LAKESHORE_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "Lakeshore Careers - SmartRecruiters keyless postings API (api.smartrecruiters.com/v1/companies/lakeshore/postings); list+detail JSON. CC hit ~69."
+    },
+    {
+      "code": "implementconsultinggroup_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 45,
+      "max_env": "IMPLEMENTCONSULTINGGROUP_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "Implementconsultinggroup Careers - SmartRecruiters keyless postings API (api.smartrecruiters.com/v1/companies/implementconsultinggroup/postings); list+detail JSON. CC hit ~62."
+    },
+    {
+      "code": "granteksystemsintegration_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 45,
+      "max_env": "GRANTEKSYSTEMSINTEGRATION_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "Granteksystemsintegration Careers - SmartRecruiters keyless postings API (api.smartrecruiters.com/v1/companies/granteksystemsintegration/postings); list+detail JSON. CC hit ~31."
+    },
+    {
+      "code": "iqarus_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 45,
+      "max_env": "IQARUS_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "Iqarus Careers - SmartRecruiters keyless postings API (api.smartrecruiters.com/v1/companies/iqarus/postings); list+detail JSON. CC hit ~26."
+    },
+    {
+      "code": "morguard_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 45,
+      "max_env": "MORGUARD_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "Morguard Careers - SmartRecruiters keyless postings API (api.smartrecruiters.com/v1/companies/morguard/postings); list+detail JSON. CC hit ~18."
+    },
+    {
+      "code": "ikea_alhomaizilimited_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 45,
+      "max_env": "IKEA_ALHOMAIZILIMITED_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "Ikea Alhomaizilimited Careers - SmartRecruiters keyless postings API (api.smartrecruiters.com/v1/companies/ikea-alhomaizilimited/postings); list+detail JSON. CC hit ~17."
+    },
+    {
+      "code": "johnsnowlabs_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 45,
+      "max_env": "JOHNSNOWLABS_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "Johnsnowlabs Careers - SmartRecruiters keyless postings API (api.smartrecruiters.com/v1/companies/johnsnowlabs/postings); list+detail JSON. CC hit ~11."
+    },
+    {
+      "code": "ogegmbh1_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 45,
+      "max_env": "OGEGMBH1_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "Ogegmbh1 Careers - SmartRecruiters keyless postings API (api.smartrecruiters.com/v1/companies/ogegmbh1/postings); list+detail JSON. CC hit ~11."
+    },
+    {
+      "code": "interlogement93_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 45,
+      "max_env": "INTERLOGEMENT93_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "Interlogement93 Careers - SmartRecruiters keyless postings API (api.smartrecruiters.com/v1/companies/interlogement93/postings); list+detail JSON. CC hit ~10."
+    },
+    {
+      "code": "k_group1_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 45,
+      "max_env": "K_GROUP1_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "K Group1 Careers - SmartRecruiters keyless postings API (api.smartrecruiters.com/v1/companies/k-group1/postings); list+detail JSON. CC hit ~10."
+    },
+    {
+      "code": "lavanyasolusihumanika_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 45,
+      "max_env": "LAVANYASOLUSIHUMANIKA_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "Lavanyasolusihumanika Careers - SmartRecruiters keyless postings API (api.smartrecruiters.com/v1/companies/lavanyasolusihumanika/postings); list+detail JSON. CC hit ~10."
+    },
+    {
+      "code": "matchpointsolutions2_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 45,
+      "max_env": "MATCHPOINTSOLUTIONS2_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "Matchpointsolutions2 Careers - SmartRecruiters keyless postings API (api.smartrecruiters.com/v1/companies/matchpointsolutions2/postings); list+detail JSON. CC hit ~10."
     }
   ]
 }
