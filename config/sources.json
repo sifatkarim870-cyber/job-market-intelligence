@@ -79375,6 +79375,87 @@
       "max_env": "TRYZENSGLOBAL_CAREERS_MAX_JOBS_PER_RUN",
       "enabled": true,
       "notes": "Tryzensglobal Careers - Workable keyless widget API (apply.workable.com/api/v1/widget/accounts/tryzensglobal). CC hit ~10. CI run 49065256092: 8 rows exported (HF 429 tolerated where shown). Enabled."
+    },
+    {
+      "code": "nordicwellness_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 45,
+      "max_env": "NORDICWELLNESS_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "Nordicwellness Careers - Teamtailor keyless jobs.json (nordicwellness.teamtailor.com/jobs.json); JSON Feed. CC hit ~100."
+    },
+    {
+      "code": "varomtanke_1636017729_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 45,
+      "max_env": "VAROMTANKE_1636017729_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "Varomtanke 1636017729 Careers - Teamtailor keyless jobs.json (varomtanke-1636017729.teamtailor.com/jobs.json); JSON Feed. CC hit ~41."
+    },
+    {
+      "code": "kuraomsorg_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 45,
+      "max_env": "KURAOMSORG_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "Kuraomsorg Careers - Teamtailor keyless jobs.json (kuraomsorg.teamtailor.com/jobs.json); JSON Feed. CC hit ~37."
+    },
+    {
+      "code": "vitamin_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 45,
+      "max_env": "VITAMIN_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "Vitamin Careers - Teamtailor keyless jobs.json (vitamin.teamtailor.com/jobs.json); JSON Feed. CC hit ~31."
+    },
+    {
+      "code": "workweb_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 45,
+      "max_env": "WORKWEB_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "Workweb Careers - Teamtailor keyless jobs.json (workweb.teamtailor.com/jobs.json); JSON Feed. CC hit ~21."
+    },
+    {
+      "code": "legalplace_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 45,
+      "max_env": "LEGALPLACE_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "Legalplace Careers - Teamtailor keyless jobs.json (legalplace.teamtailor.com/jobs.json); JSON Feed. CC hit ~15."
+    },
+    {
+      "code": "addpeople_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 45,
+      "max_env": "ADDPEOPLE_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "Addpeople Careers - Teamtailor keyless jobs.json (addpeople.teamtailor.com/jobs.json); JSON Feed. CC hit ~14."
+    },
+    {
+      "code": "urbasolar_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 45,
+      "max_env": "URBASOLAR_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "Urbasolar Careers - Teamtailor keyless jobs.json (urbasolar.teamtailor.com/jobs.json); JSON Feed. CC hit ~11."
+    },
+    {
+      "code": "riverdeltaunifiedschooldistrict_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 45,
+      "max_env": "RIVERDELTAUNIFIEDSCHOOLDISTRICT_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "Riverdeltaunifiedschooldistrict Careers - Teamtailor keyless jobs.json (riverdeltaunifiedschooldistrict.teamtailor.com/jobs.json); JSON Feed. CC hit ~10."
     }
   ]
 }
