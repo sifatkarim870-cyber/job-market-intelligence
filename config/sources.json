@@ -77863,6 +77863,195 @@
       "max_env": "TREATSPACE_CAREERS_MAX_JOBS_PER_RUN",
       "enabled": true,
       "notes": "Treatspace Careers - JazzHR HTML board (https://treatspace.applytojob.com/apply/jobs). CC hit ~10."
+    },
+    {
+      "code": "cardiovascularassociatesofamerica_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 45,
+      "max_env": "CARDIOVASCULARASSOCIATESOFAMERICA_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "Cardiovascularassociatesofamerica Careers - JazzHR HTML board (https://cardiovascularassociatesofamerica.applytojob.com/apply/jobs). CC hit ~214."
+    },
+    {
+      "code": "cennox_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 45,
+      "max_env": "CENNOX_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "Cennox Careers - JazzHR HTML board (https://cennox.applytojob.com/apply/jobs). CC hit ~126."
+    },
+    {
+      "code": "bestservicepros_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 45,
+      "max_env": "BESTSERVICEPROS_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "Bestservicepros Careers - JazzHR HTML board (https://bestservicepros.applytojob.com/apply/jobs). CC hit ~74."
+    },
+    {
+      "code": "cfcs_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 45,
+      "max_env": "CFCS_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "Cfcs Careers - JazzHR HTML board (https://cfcs.applytojob.com/apply/jobs). CC hit ~58."
+    },
+    {
+      "code": "abhmaryland_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 45,
+      "max_env": "ABHMARYLAND_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "Abhmaryland Careers - JazzHR HTML board (https://abhmaryland.applytojob.com/apply/jobs). CC hit ~48."
+    },
+    {
+      "code": "capiogroup_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 45,
+      "max_env": "CAPIOGROUP_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "Capiogroup Careers - JazzHR HTML board (https://capiogroup.applytojob.com/apply/jobs). CC hit ~44."
+    },
+    {
+      "code": "agelessmenshealth_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 45,
+      "max_env": "AGELESSMENSHEALTH_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "Agelessmenshealth Careers - JazzHR HTML board (https://agelessmenshealth.applytojob.com/apply/jobs). CC hit ~36."
+    },
+    {
+      "code": "accordcare_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 45,
+      "max_env": "ACCORDCARE_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "Accordcare Careers - JazzHR HTML board (https://accordcare.applytojob.com/apply/jobs). CC hit ~32."
+    },
+    {
+      "code": "affinitygroup_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 45,
+      "max_env": "AFFINITYGROUP_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "Affinitygroup Careers - JazzHR HTML board (https://affinitygroup.applytojob.com/apply/jobs). CC hit ~30."
+    },
+    {
+      "code": "centralmaintenanceservice_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 45,
+      "max_env": "CENTRALMAINTENANCESERVICE_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "Centralmaintenanceservice Careers - JazzHR HTML board (https://centralmaintenanceservice.applytojob.com/apply/jobs). CC hit ~30."
+    },
+    {
+      "code": "alliedprinting_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 45,
+      "max_env": "ALLIEDPRINTING_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "Alliedprinting Careers - JazzHR HTML board (https://alliedprinting.applytojob.com/apply/jobs). CC hit ~26."
+    },
+    {
+      "code": "carematewellnesssolutionsllc_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 45,
+      "max_env": "CAREMATEWELLNESSSOLUTIONSLLC_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "Carematewellnesssolutionsllc Careers - JazzHR HTML board (https://carematewellnesssolutionsllc.applytojob.com/apply/jobs). CC hit ~26."
+    },
+    {
+      "code": "centralkentuckycommunityactioncouncilinc_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 45,
+      "max_env": "CENTRALKENTUCKYCOMMUNITYACTIONCOUNCILINC_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "Centralkentuckycommunityactioncouncilinc Careers - JazzHR HTML board (https://centralkentuckycommunityactioncouncilinc.applytojob.com/apply/jobs). CC hit ~24."
+    },
+    {
+      "code": "chalicebrands_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 45,
+      "max_env": "CHALICEBRANDS_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "Chalicebrands Careers - JazzHR HTML board (https://chalicebrands.applytojob.com/apply/jobs). CC hit ~22."
+    },
+    {
+      "code": "brightonhealthplansolutions_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 45,
+      "max_env": "BRIGHTONHEALTHPLANSOLUTIONS_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "Brightonhealthplansolutions Careers - JazzHR HTML board (https://brightonhealthplansolutions.applytojob.com/apply/jobs). CC hit ~20."
+    },
+    {
+      "code": "bpi_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 45,
+      "max_env": "BPI_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "Bpi Careers - JazzHR HTML board (https://bpi.applytojob.com/apply/jobs). CC hit ~16."
+    },
+    {
+      "code": "buildability_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 45,
+      "max_env": "BUILDABILITY_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "Buildability Careers - JazzHR HTML board (https://buildability.applytojob.com/apply/jobs). CC hit ~16."
+    },
+    {
+      "code": "adpma_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 45,
+      "max_env": "ADPMA_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "Adpma Careers - JazzHR HTML board (https://adpma.applytojob.com/apply/jobs). CC hit ~14."
+    },
+    {
+      "code": "cityofprovidence_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 45,
+      "max_env": "CITYOFPROVIDENCE_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "Cityofprovidence Careers - JazzHR HTML board (https://cityofprovidence.applytojob.com/apply/jobs). CC hit ~14."
+    },
+    {
+      "code": "civicsciencecareers_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 45,
+      "max_env": "CIVICSCIENCECAREERS_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "Civicsciencecareers Careers - JazzHR HTML board (https://civicsciencecareers.applytojob.com/apply/jobs). CC hit ~12."
+    },
+    {
+      "code": "cityofbeaumont_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 45,
+      "max_env": "CITYOFBEAUMONT_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "Cityofbeaumont Careers - JazzHR HTML board (https://cityofbeaumont.applytojob.com/apply/jobs). CC hit ~10."
     }
   ]
 }
