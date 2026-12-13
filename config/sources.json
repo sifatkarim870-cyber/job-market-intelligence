@@ -79780,6 +79780,69 @@
       "max_env": "RESULTANT_CAREERS_MAX_JOBS_PER_RUN",
       "enabled": true,
       "notes": "Resultant Careers - SmartRecruiters keyless postings API (api.smartrecruiters.com/v1/companies/resultant/postings); list+detail JSON. CC hit ~13."
+    },
+    {
+      "code": "pinchos_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 45,
+      "max_env": "PINCHOS_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "Pinchos Careers - Teamtailor keyless jobs.json (pinchos.teamtailor.com/jobs.json); JSON Feed. CC hit ~78."
+    },
+    {
+      "code": "pasqal_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 45,
+      "max_env": "PASQAL_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "Pasqal Careers - Teamtailor keyless jobs.json (pasqal.teamtailor.com/jobs.json); JSON Feed. CC hit ~31."
+    },
+    {
+      "code": "onhiresnew_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 45,
+      "max_env": "ONHIRESNEW_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "Onhiresnew Careers - Teamtailor keyless jobs.json (onhiresnew.teamtailor.com/jobs.json); JSON Feed. CC hit ~22."
+    },
+    {
+      "code": "pearlgroup_1648036920_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 45,
+      "max_env": "PEARLGROUP_1648036920_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "Pearlgroup 1648036920 Careers - Teamtailor keyless jobs.json (pearlgroup-1648036920.teamtailor.com/jobs.json); JSON Feed. CC hit ~15."
+    },
+    {
+      "code": "polypeptidestrasbourg_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 45,
+      "max_env": "POLYPEPTIDESTRASBOURG_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "Polypeptidestrasbourg Careers - Teamtailor keyless jobs.json (polypeptidestrasbourg.teamtailor.com/jobs.json); JSON Feed. CC hit ~13."
+    },
+    {
+      "code": "klaravikdk_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 45,
+      "max_env": "KLARAVIKDK_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "Klaravikdk Careers - Teamtailor keyless jobs.json (klaravikdk.teamtailor.com/jobs.json); JSON Feed. CC hit ~12."
+    },
+    {
+      "code": "linck_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 45,
+      "max_env": "LINCK_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "Linck Careers - Teamtailor keyless jobs.json (linck.teamtailor.com/jobs.json); JSON Feed. CC hit ~10."
     }
   ]
 }
