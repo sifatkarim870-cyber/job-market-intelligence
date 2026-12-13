@@ -78898,6 +78898,123 @@
       "max_env": "LCS_FINANCIAL_SERVICES_CORPORATION_CAREERS_MAX_JOBS_PER_RUN",
       "enabled": true,
       "notes": "Lcs Financial Services Corporation Careers - Breezy HR keyless JSON feed (https://lcs-financial-services-corporation.breezy.hr/json); list JSON + detail JSON-LD. CC hit ~10. CI run 49062444201: 10 rows exported (HF 429 tolerated where shown). Enabled."
+    },
+    {
+      "code": "aroundtheclockservices_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 45,
+      "max_env": "AROUNDTHECLOCKSERVICES_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "Aroundtheclockservices Careers - JazzHR HTML board (https://aroundtheclockservices.applytojob.com/apply/jobs). CC hit ~234."
+    },
+    {
+      "code": "launchtech_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 45,
+      "max_env": "LAUNCHTECH_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "Launchtech Careers - JazzHR HTML board (https://launchtech.applytojob.com/apply/jobs). CC hit ~110."
+    },
+    {
+      "code": "academyofscholars_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 45,
+      "max_env": "ACADEMYOFSCHOLARS_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "Academyofscholars Careers - JazzHR HTML board (https://academyofscholars.applytojob.com/apply/jobs). CC hit ~58."
+    },
+    {
+      "code": "augustschell_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 45,
+      "max_env": "AUGUSTSCHELL_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "Augustschell Careers - JazzHR HTML board (https://augustschell.applytojob.com/apply/jobs). CC hit ~50."
+    },
+    {
+      "code": "jamesperse_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 45,
+      "max_env": "JAMESPERSE_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "Jamesperse Careers - JazzHR HTML board (https://jamesperse.applytojob.com/apply/jobs). CC hit ~38."
+    },
+    {
+      "code": "alternativehrllc_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 45,
+      "max_env": "ALTERNATIVEHRLLC_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "Alternativehrllc Careers - JazzHR HTML board (https://alternativehrllc.applytojob.com/apply/jobs). CC hit ~34."
+    },
+    {
+      "code": "aiciresumes_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 45,
+      "max_env": "AICIRESUMES_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "Aiciresumes Careers - JazzHR HTML board (https://aiciresumes.applytojob.com/apply/jobs). CC hit ~30."
+    },
+    {
+      "code": "microhealthllc_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 45,
+      "max_env": "MICROHEALTHLLC_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "Microhealthllc Careers - JazzHR HTML board (https://microhealthllc.applytojob.com/apply/jobs). CC hit ~28."
+    },
+    {
+      "code": "zigzag_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 45,
+      "max_env": "ZIGZAG_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "Zigzag Careers - JazzHR HTML board (https://zigzag.applytojob.com/apply/jobs). CC hit ~20."
+    },
+    {
+      "code": "677tablesinc_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 45,
+      "max_env": "SRC_677TABLESINC_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "677tablesinc Careers - JazzHR HTML board (https://677tablesinc.applytojob.com/apply/jobs). CC hit ~14."
+    },
+    {
+      "code": "j5holdingscorporation_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 45,
+      "max_env": "J5HOLDINGSCORPORATION_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "J5holdingscorporation Careers - JazzHR HTML board (https://j5holdingscorporation.applytojob.com/apply/jobs). CC hit ~10."
+    },
+    {
+      "code": "boxtro_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 45,
+      "max_env": "BOXTRO_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "Boxtro Careers - Breezy HR keyless JSON feed (https://boxtro.breezy.hr/json); list JSON + detail JSON-LD. CC hit ~48."
+    },
+    {
+      "code": "destination_auto_group_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 45,
+      "max_env": "DESTINATION_AUTO_GROUP_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "Destination Auto Group Careers - Breezy HR keyless JSON feed (https://destination-auto-group.breezy.hr/json); list JSON + detail JSON-LD. CC hit ~18."
     }
   ]
 }
