@@ -79609,6 +79609,60 @@
       "max_env": "WAVETRONIX_CAREERS_MAX_JOBS_PER_RUN",
       "enabled": true,
       "notes": "Wavetronix Careers - Breezy HR keyless JSON feed (https://wavetronix.breezy.hr/json); list JSON + detail JSON-LD. CC hit ~14. CI run 49069540706: 13 rows exported (HF 429 tolerated where shown). Enabled."
+    },
+    {
+      "code": "betc_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 45,
+      "max_env": "BETC_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "Betc Careers - Teamtailor keyless jobs.json (betc.teamtailor.com/jobs.json); JSON Feed. CC hit ~21."
+    },
+    {
+      "code": "hent_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 45,
+      "max_env": "HENT_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "Hent Careers - Teamtailor keyless jobs.json (hent.teamtailor.com/jobs.json); JSON Feed. CC hit ~21."
+    },
+    {
+      "code": "ateme_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 45,
+      "max_env": "ATEME_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "Ateme Careers - Teamtailor keyless jobs.json (ateme.teamtailor.com/jobs.json); JSON Feed. CC hit ~20."
+    },
+    {
+      "code": "eathappygroup_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 45,
+      "max_env": "EATHAPPYGROUP_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "Eathappygroup Careers - Teamtailor keyless jobs.json (eathappygroup.teamtailor.com/jobs.json); JSON Feed. CC hit ~18."
+    },
+    {
+      "code": "grupobinternational_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 45,
+      "max_env": "GRUPOBINTERNATIONAL_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "Grupobinternational Careers - Teamtailor keyless jobs.json (grupobinternational.teamtailor.com/jobs.json); JSON Feed. CC hit ~15."
+    },
+    {
+      "code": "attendodanmark_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 45,
+      "max_env": "ATTENDODANMARK_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "Attendodanmark Careers - Teamtailor keyless jobs.json (attendodanmark.teamtailor.com/jobs.json); JSON Feed. CC hit ~13."
     }
   ]
 }
