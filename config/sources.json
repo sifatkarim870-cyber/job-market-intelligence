@@ -79843,6 +79843,249 @@
       "max_env": "LINCK_CAREERS_MAX_JOBS_PER_RUN",
       "enabled": true,
       "notes": "Linck Careers - Teamtailor keyless jobs.json (linck.teamtailor.com/jobs.json); JSON Feed. CC hit ~10."
+    },
+    {
+      "code": "associatedhomecare_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 45,
+      "max_env": "ASSOCIATEDHOMECARE_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "Associatedhomecare Careers - JazzHR HTML board (https://associatedhomecare.applytojob.com/apply/jobs). CC hit ~258."
+    },
+    {
+      "code": "tait_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 45,
+      "max_env": "TAIT_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "Tait Careers - JazzHR HTML board (https://tait.applytojob.com/apply/jobs). CC hit ~134."
+    },
+    {
+      "code": "solveimg_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 45,
+      "max_env": "SOLVEIMG_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "Solveimg Careers - JazzHR HTML board (https://solveimg.applytojob.com/apply/jobs). CC hit ~66."
+    },
+    {
+      "code": "kippcolorado_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 45,
+      "max_env": "KIPPCOLORADO_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "Kippcolorado Careers - JazzHR HTML board (https://kippcolorado.applytojob.com/apply/jobs). CC hit ~56."
+    },
+    {
+      "code": "systemstechnologyforum_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 45,
+      "max_env": "SYSTEMSTECHNOLOGYFORUM_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "Systemstechnologyforum Careers - JazzHR HTML board (https://systemstechnologyforum.applytojob.com/apply/jobs). CC hit ~50."
+    },
+    {
+      "code": "jeoconsultinggroup_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 45,
+      "max_env": "JEOCONSULTINGGROUP_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "Jeoconsultinggroup Careers - JazzHR HTML board (https://jeoconsultinggroup.applytojob.com/apply/jobs). CC hit ~42."
+    },
+    {
+      "code": "tcservices_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 45,
+      "max_env": "TCSERVICES_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "Tcservices Careers - JazzHR HTML board (https://tcservices.applytojob.com/apply/jobs). CC hit ~42."
+    },
+    {
+      "code": "varelenergysolutions_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 45,
+      "max_env": "VARELENERGYSOLUTIONS_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "Varelenergysolutions Careers - JazzHR HTML board (https://varelenergysolutions.applytojob.com/apply/jobs). CC hit ~36."
+    },
+    {
+      "code": "caprion_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 45,
+      "max_env": "CAPRION_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "Caprion Careers - JazzHR HTML board (https://caprion.applytojob.com/apply/jobs). CC hit ~34."
+    },
+    {
+      "code": "janottaherner_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 45,
+      "max_env": "JANOTTAHERNER_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "Janottaherner Careers - JazzHR HTML board (https://janottaherner.applytojob.com/apply/jobs). CC hit ~34."
+    },
+    {
+      "code": "themorningstarcompany_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 45,
+      "max_env": "THEMORNINGSTARCOMPANY_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "Themorningstarcompany Careers - JazzHR HTML board (https://themorningstarcompany.applytojob.com/apply/jobs). CC hit ~30."
+    },
+    {
+      "code": "bcmcllc_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 45,
+      "max_env": "BCMCLLC_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "Bcmcllc Careers - JazzHR HTML board (https://bcmcllc.applytojob.com/apply/jobs). CC hit ~28."
+    },
+    {
+      "code": "axxonconsulting_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 45,
+      "max_env": "AXXONCONSULTING_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "Axxonconsulting Careers - JazzHR HTML board (https://axxonconsulting.applytojob.com/apply/jobs). CC hit ~26."
+    },
+    {
+      "code": "visitingangelseldersbergmaryland_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 45,
+      "max_env": "VISITINGANGELSELDERSBERGMARYLAND_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "Visitingangelseldersbergmaryland Careers - JazzHR HTML board (https://visitingangelseldersbergmaryland.applytojob.com/apply/jobs). CC hit ~26."
+    },
+    {
+      "code": "itcdefense_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 45,
+      "max_env": "ITCDEFENSE_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "Itcdefense Careers - JazzHR HTML board (https://itcdefense.applytojob.com/apply/jobs). CC hit ~24."
+    },
+    {
+      "code": "childandfamily_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 45,
+      "max_env": "CHILDANDFAMILY_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "Childandfamily Careers - JazzHR HTML board (https://childandfamily.applytojob.com/apply/jobs). CC hit ~22."
+    },
+    {
+      "code": "ioccompany_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 45,
+      "max_env": "IOCCOMPANY_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "Ioccompany Careers - JazzHR HTML board (https://ioccompany.applytojob.com/apply/jobs). CC hit ~22."
+    },
+    {
+      "code": "alliedoutdoorsolutions_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 45,
+      "max_env": "ALLIEDOUTDOORSOLUTIONS_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "Alliedoutdoorsolutions Careers - JazzHR HTML board (https://alliedoutdoorsolutions.applytojob.com/apply/jobs). CC hit ~18."
+    },
+    {
+      "code": "teachers_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 45,
+      "max_env": "TEACHERS_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "Teachers Careers - JazzHR HTML board (https://teachers.applytojob.com/apply/jobs). CC hit ~18."
+    },
+    {
+      "code": "cablestrongenterprisesllc_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 45,
+      "max_env": "CABLESTRONGENTERPRISESLLC_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "Cablestrongenterprisesllc Careers - JazzHR HTML board (https://cablestrongenterprisesllc.applytojob.com/apply/jobs). CC hit ~16."
+    },
+    {
+      "code": "americanhumane_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 45,
+      "max_env": "AMERICANHUMANE_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "Americanhumane Careers - JazzHR HTML board (https://americanhumane.applytojob.com/apply/jobs). CC hit ~14."
+    },
+    {
+      "code": "allthingshrllc_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 45,
+      "max_env": "ALLTHINGSHRLLC_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "Allthingshrllc Careers - JazzHR HTML board (https://allthingshrllc.applytojob.com/apply/jobs). CC hit ~12."
+    },
+    {
+      "code": "upfluence_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 45,
+      "max_env": "UPFLUENCE_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "Upfluence Careers - JazzHR HTML board (https://upfluence.applytojob.com/apply/jobs). CC hit ~12."
+    },
+    {
+      "code": "baxterplanning_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 45,
+      "max_env": "BAXTERPLANNING_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "Baxterplanning Careers - JazzHR HTML board (https://baxterplanning.applytojob.com/apply/jobs). CC hit ~10."
+    },
+    {
+      "code": "integralmemory_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 45,
+      "max_env": "INTEGRALMEMORY_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "Integralmemory Careers - JazzHR HTML board (https://integralmemory.applytojob.com/apply/jobs). CC hit ~10."
+    },
+    {
+      "code": "integrapartners_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 45,
+      "max_env": "INTEGRAPARTNERS_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "Integrapartners Careers - JazzHR HTML board (https://integrapartners.applytojob.com/apply/jobs). CC hit ~10."
+    },
+    {
+      "code": "symplelendingllc_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 45,
+      "max_env": "SYMPLELENDINGLLC_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "Symplelendingllc Careers - JazzHR HTML board (https://symplelendingllc.applytojob.com/apply/jobs). CC hit ~10."
     }
   ]
 }
