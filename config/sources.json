@@ -82236,7 +82236,7 @@
       "timeout": 45,
       "max_env": "LELY1_CAREERS_MAX_JOBS_PER_RUN",
       "enabled": true,
-      "notes": "Lely1 Careers - SmartRecruiters keyless postings API (api.smartrecruiters.com/v1/companies/lely1/postings); list+detail JSON. CC hit ~117."
+      "notes": "Lely1 Careers - SmartRecruiters keyless postings API (api.smartrecruiters.com/v1/companies/lely1/postings); list+detail JSON. CC hit ~117. CI run 49128092636: 60 rows exported (HF 429 tolerated where shown). Enabled."
     },
     {
       "code": "mascmedicalrecruitmentfirm_careers",
@@ -82245,7 +82245,7 @@
       "timeout": 45,
       "max_env": "MASCMEDICALRECRUITMENTFIRM_CAREERS_MAX_JOBS_PER_RUN",
       "enabled": true,
-      "notes": "Mascmedicalrecruitmentfirm Careers - SmartRecruiters keyless postings API (api.smartrecruiters.com/v1/companies/mascmedicalrecruitmentfirm/postings); list+detail JSON. CC hit ~82."
+      "notes": "Mascmedicalrecruitmentfirm Careers - SmartRecruiters keyless postings API (api.smartrecruiters.com/v1/companies/mascmedicalrecruitmentfirm/postings); list+detail JSON. CC hit ~82. CI run 49128142742: 60 rows exported (HF 429 tolerated where shown). Enabled."
     },
     {
       "code": "jyskcanada_careers",
@@ -82254,7 +82254,7 @@
       "timeout": 45,
       "max_env": "JYSKCANADA_CAREERS_MAX_JOBS_PER_RUN",
       "enabled": true,
-      "notes": "Jyskcanada Careers - SmartRecruiters keyless postings API (api.smartrecruiters.com/v1/companies/jyskcanada/postings); list+detail JSON. CC hit ~35."
+      "notes": "Jyskcanada Careers - SmartRecruiters keyless postings API (api.smartrecruiters.com/v1/companies/jyskcanada/postings); list+detail JSON. CC hit ~35. CI run 49128041506: 35 rows exported (HF 429 tolerated where shown). Enabled."
     },
     {
       "code": "kabs_careers",
@@ -82263,7 +82263,7 @@
       "timeout": 45,
       "max_env": "KABS_CAREERS_MAX_JOBS_PER_RUN",
       "enabled": true,
-      "notes": "Kabs Careers - SmartRecruiters keyless postings API (api.smartrecruiters.com/v1/companies/kabs/postings); list+detail JSON. CC hit ~35."
+      "notes": "Kabs Careers - SmartRecruiters keyless postings API (api.smartrecruiters.com/v1/companies/kabs/postings); list+detail JSON. CC hit ~35. CI run 49128066572: 35 rows exported (HF 429 tolerated where shown). Enabled."
     },
     {
       "code": "liechtensteinischelandesverwaltung_careers",
@@ -82272,7 +82272,16 @@
       "timeout": 45,
       "max_env": "LIECHTENSTEINISCHELANDESVERWALTUNG_CAREERS_MAX_JOBS_PER_RUN",
       "enabled": true,
-      "notes": "Liechtensteinischelandesverwaltung Careers - SmartRecruiters keyless postings API (api.smartrecruiters.com/v1/companies/liechtensteinischelandesverwaltung/postings); list+detail JSON. CC hit ~12."
+      "notes": "Liechtensteinischelandesverwaltung Careers - SmartRecruiters keyless postings API (api.smartrecruiters.com/v1/companies/liechtensteinischelandesverwaltung/postings); list+detail JSON. CC hit ~12. CI run 49128117773: 12 rows exported (HF 429 tolerated where shown). Enabled."
+    },
+    {
+      "code": "acute_nursing_care_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 45,
+      "max_env": "ACUTE_NURSING_CARE_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "Acute Nursing Care Careers - Breezy HR keyless JSON feed (https://acute-nursing-care.breezy.hr/json); list JSON + detail JSON-LD. CC hit ~21."
     }
   ]
 }
