@@ -81722,8 +81722,8 @@
       "script": "scripts/run_html_scraper.py",
       "timeout": 45,
       "max_env": "STADTVERWALTUNGDORSTEN_CAREERS_MAX_JOBS_PER_RUN",
-      "enabled": true,
-      "notes": "Stadtverwaltungdorsten Careers - Recruitee keyless offers API (https://stadtverwaltungdorsten.recruitee.com/api/offers/). CC hit ~12."
+      "enabled": false,
+      "notes": "Stadtverwaltungdorsten Careers - Recruitee keyless offers API (https://stadtverwaltungdorsten.recruitee.com/api/offers/). CC hit ~12. Disabled 2026-12-13: CI run 49116988103 persisted 0 rows (empty/degraded board)."
     },
     {
       "code": "talenco_careers",
@@ -81731,8 +81731,8 @@
       "script": "scripts/run_html_scraper.py",
       "timeout": 45,
       "max_env": "TALENCO_CAREERS_MAX_JOBS_PER_RUN",
-      "enabled": true,
-      "notes": "Talenco Careers - Recruitee keyless offers API (https://talenco.recruitee.com/api/offers/). CC hit ~11."
+      "enabled": false,
+      "notes": "Talenco Careers - Recruitee keyless offers API (https://talenco.recruitee.com/api/offers/). CC hit ~11. Disabled 2026-12-13: CI run 49117008820 persisted 0 rows (empty/degraded board)."
     },
     {
       "code": "solvinity_careers",
@@ -81741,7 +81741,7 @@
       "timeout": 45,
       "max_env": "SOLVINITY_CAREERS_MAX_JOBS_PER_RUN",
       "enabled": true,
-      "notes": "Solvinity Careers - Recruitee keyless offers API (https://solvinity.recruitee.com/api/offers/). CC hit ~10."
+      "notes": "Solvinity Careers - Recruitee keyless offers API (https://solvinity.recruitee.com/api/offers/). CC hit ~10. CI run 49116965874: 10 rows exported (HF 429 tolerated where shown). Enabled."
     },
     {
       "code": "jobsforlebanon_careers",
@@ -81750,7 +81750,7 @@
       "timeout": 45,
       "max_env": "JOBSFORLEBANON_CAREERS_MAX_JOBS_PER_RUN",
       "enabled": true,
-      "notes": "Jobsforlebanon Careers - SmartRecruiters keyless postings API (api.smartrecruiters.com/v1/companies/jobsforlebanon/postings); list+detail JSON. CC hit ~1396."
+      "notes": "Jobsforlebanon Careers - SmartRecruiters keyless postings API (api.smartrecruiters.com/v1/companies/jobsforlebanon/postings); list+detail JSON. CC hit ~1396. CI run 49116720684: 60 rows exported (HF 429 tolerated where shown). Enabled."
     },
     {
       "code": "hanagroup_careers",
@@ -81759,7 +81759,7 @@
       "timeout": 45,
       "max_env": "HANAGROUP_CAREERS_MAX_JOBS_PER_RUN",
       "enabled": true,
-      "notes": "Hanagroup Careers - SmartRecruiters keyless postings API (api.smartrecruiters.com/v1/companies/hanagroup/postings); list+detail JSON. CC hit ~474."
+      "notes": "Hanagroup Careers - SmartRecruiters keyless postings API (api.smartrecruiters.com/v1/companies/hanagroup/postings); list+detail JSON. CC hit ~474. CI run 49116582603: 60 rows exported (HF 429 tolerated where shown). Enabled."
     },
     {
       "code": "mcdonaldsoesterreich_careers",
@@ -81768,7 +81768,7 @@
       "timeout": 45,
       "max_env": "MCDONALDSOESTERREICH_CAREERS_MAX_JOBS_PER_RUN",
       "enabled": true,
-      "notes": "Mcdonaldsoesterreich Careers - SmartRecruiters keyless postings API (api.smartrecruiters.com/v1/companies/mcdonaldsoesterreich/postings); list+detail JSON. CC hit ~385."
+      "notes": "Mcdonaldsoesterreich Careers - SmartRecruiters keyless postings API (api.smartrecruiters.com/v1/companies/mcdonaldsoesterreich/postings); list+detail JSON. CC hit ~385. CI run 49116876810: 60 rows exported (HF 429 tolerated where shown). Enabled."
     },
     {
       "code": "monarchcommunities_careers",
@@ -81777,7 +81777,7 @@
       "timeout": 45,
       "max_env": "MONARCHCOMMUNITIES_CAREERS_MAX_JOBS_PER_RUN",
       "enabled": true,
-      "notes": "Monarchcommunities Careers - SmartRecruiters keyless postings API (api.smartrecruiters.com/v1/companies/monarchcommunities/postings); list+detail JSON. CC hit ~165."
+      "notes": "Monarchcommunities Careers - SmartRecruiters keyless postings API (api.smartrecruiters.com/v1/companies/monarchcommunities/postings); list+detail JSON. CC hit ~165. CI run 49116898617: 60 rows exported (HF 429 tolerated where shown). Enabled."
     },
     {
       "code": "gerresheimer_careers",
@@ -81786,7 +81786,7 @@
       "timeout": 45,
       "max_env": "GERRESHEIMER_CAREERS_MAX_JOBS_PER_RUN",
       "enabled": true,
-      "notes": "Gerresheimer Careers - SmartRecruiters keyless postings API (api.smartrecruiters.com/v1/companies/gerresheimer/postings); list+detail JSON. CC hit ~144."
+      "notes": "Gerresheimer Careers - SmartRecruiters keyless postings API (api.smartrecruiters.com/v1/companies/gerresheimer/postings); list+detail JSON. CC hit ~144. CI run 49116540017: 60 rows exported (HF 429 tolerated where shown). Enabled."
     },
     {
       "code": "linktag_careers",
@@ -81795,7 +81795,7 @@
       "timeout": 45,
       "max_env": "LINKTAG_CAREERS_MAX_JOBS_PER_RUN",
       "enabled": true,
-      "notes": "Linktag Careers - SmartRecruiters keyless postings API (api.smartrecruiters.com/v1/companies/linktag/postings); list+detail JSON. CC hit ~134."
+      "notes": "Linktag Careers - SmartRecruiters keyless postings API (api.smartrecruiters.com/v1/companies/linktag/postings); list+detail JSON. CC hit ~134. CI run 49116832050: 60 rows exported (HF 429 tolerated where shown). Enabled."
     },
     {
       "code": "iqeq_careers",
@@ -81804,7 +81804,7 @@
       "timeout": 45,
       "max_env": "IQEQ_CAREERS_MAX_JOBS_PER_RUN",
       "enabled": true,
-      "notes": "Iqeq Careers - SmartRecruiters keyless postings API (api.smartrecruiters.com/v1/companies/iqeq/postings); list+detail JSON. CC hit ~100."
+      "notes": "Iqeq Careers - SmartRecruiters keyless postings API (api.smartrecruiters.com/v1/companies/iqeq/postings); list+detail JSON. CC hit ~100. CI run 49116697316: 60 rows exported (HF 429 tolerated where shown). Enabled."
     },
     {
       "code": "lakeshore_careers",
@@ -81813,7 +81813,7 @@
       "timeout": 45,
       "max_env": "LAKESHORE_CAREERS_MAX_JOBS_PER_RUN",
       "enabled": true,
-      "notes": "Lakeshore Careers - SmartRecruiters keyless postings API (api.smartrecruiters.com/v1/companies/lakeshore/postings); list+detail JSON. CC hit ~69."
+      "notes": "Lakeshore Careers - SmartRecruiters keyless postings API (api.smartrecruiters.com/v1/companies/lakeshore/postings); list+detail JSON. CC hit ~69. CI run 49116788712: 60 rows exported (HF 429 tolerated where shown). Enabled."
     },
     {
       "code": "implementconsultinggroup_careers",
@@ -81822,7 +81822,7 @@
       "timeout": 45,
       "max_env": "IMPLEMENTCONSULTINGGROUP_CAREERS_MAX_JOBS_PER_RUN",
       "enabled": true,
-      "notes": "Implementconsultinggroup Careers - SmartRecruiters keyless postings API (api.smartrecruiters.com/v1/companies/implementconsultinggroup/postings); list+detail JSON. CC hit ~62."
+      "notes": "Implementconsultinggroup Careers - SmartRecruiters keyless postings API (api.smartrecruiters.com/v1/companies/implementconsultinggroup/postings); list+detail JSON. CC hit ~62. CI run 49116624718: 54 rows exported (HF 429 tolerated where shown). Enabled."
     },
     {
       "code": "granteksystemsintegration_careers",
@@ -81831,7 +81831,7 @@
       "timeout": 45,
       "max_env": "GRANTEKSYSTEMSINTEGRATION_CAREERS_MAX_JOBS_PER_RUN",
       "enabled": true,
-      "notes": "Granteksystemsintegration Careers - SmartRecruiters keyless postings API (api.smartrecruiters.com/v1/companies/granteksystemsintegration/postings); list+detail JSON. CC hit ~31."
+      "notes": "Granteksystemsintegration Careers - SmartRecruiters keyless postings API (api.smartrecruiters.com/v1/companies/granteksystemsintegration/postings); list+detail JSON. CC hit ~31. CI run 49116560722: 31 rows exported (HF 429 tolerated where shown). Enabled."
     },
     {
       "code": "iqarus_careers",
@@ -81840,7 +81840,7 @@
       "timeout": 45,
       "max_env": "IQARUS_CAREERS_MAX_JOBS_PER_RUN",
       "enabled": true,
-      "notes": "Iqarus Careers - SmartRecruiters keyless postings API (api.smartrecruiters.com/v1/companies/iqarus/postings); list+detail JSON. CC hit ~26."
+      "notes": "Iqarus Careers - SmartRecruiters keyless postings API (api.smartrecruiters.com/v1/companies/iqarus/postings); list+detail JSON. CC hit ~26. CI run 49116673141: 26 rows exported (HF 429 tolerated where shown). Enabled."
     },
     {
       "code": "morguard_careers",
@@ -81849,7 +81849,7 @@
       "timeout": 45,
       "max_env": "MORGUARD_CAREERS_MAX_JOBS_PER_RUN",
       "enabled": true,
-      "notes": "Morguard Careers - SmartRecruiters keyless postings API (api.smartrecruiters.com/v1/companies/morguard/postings); list+detail JSON. CC hit ~18."
+      "notes": "Morguard Careers - SmartRecruiters keyless postings API (api.smartrecruiters.com/v1/companies/morguard/postings); list+detail JSON. CC hit ~18. CI run 49116922006: 18 rows exported (HF 429 tolerated where shown). Enabled."
     },
     {
       "code": "ikea_alhomaizilimited_careers",
@@ -81857,8 +81857,8 @@
       "script": "scripts/run_html_scraper.py",
       "timeout": 45,
       "max_env": "IKEA_ALHOMAIZILIMITED_CAREERS_MAX_JOBS_PER_RUN",
-      "enabled": true,
-      "notes": "Ikea Alhomaizilimited Careers - SmartRecruiters keyless postings API (api.smartrecruiters.com/v1/companies/ikea-alhomaizilimited/postings); list+detail JSON. CC hit ~17."
+      "enabled": false,
+      "notes": "Ikea Alhomaizilimited Careers - SmartRecruiters keyless postings API (api.smartrecruiters.com/v1/companies/ikea-alhomaizilimited/postings); list+detail JSON. CC hit ~17. Disabled 2026-12-13: CI run 49116602932 persisted 0 rows (empty/degraded board)."
     },
     {
       "code": "johnsnowlabs_careers",
@@ -81867,7 +81867,7 @@
       "timeout": 45,
       "max_env": "JOHNSNOWLABS_CAREERS_MAX_JOBS_PER_RUN",
       "enabled": true,
-      "notes": "Johnsnowlabs Careers - SmartRecruiters keyless postings API (api.smartrecruiters.com/v1/companies/johnsnowlabs/postings); list+detail JSON. CC hit ~11."
+      "notes": "Johnsnowlabs Careers - SmartRecruiters keyless postings API (api.smartrecruiters.com/v1/companies/johnsnowlabs/postings); list+detail JSON. CC hit ~11. CI run 49116742758: 11 rows exported (HF 429 tolerated where shown). Enabled."
     },
     {
       "code": "ogegmbh1_careers",
@@ -81876,7 +81876,7 @@
       "timeout": 45,
       "max_env": "OGEGMBH1_CAREERS_MAX_JOBS_PER_RUN",
       "enabled": true,
-      "notes": "Ogegmbh1 Careers - SmartRecruiters keyless postings API (api.smartrecruiters.com/v1/companies/ogegmbh1/postings); list+detail JSON. CC hit ~11."
+      "notes": "Ogegmbh1 Careers - SmartRecruiters keyless postings API (api.smartrecruiters.com/v1/companies/ogegmbh1/postings); list+detail JSON. CC hit ~11. CI run 49116944764: 11 rows exported (HF 429 tolerated where shown). Enabled."
     },
     {
       "code": "interlogement93_careers",
@@ -81885,7 +81885,7 @@
       "timeout": 45,
       "max_env": "INTERLOGEMENT93_CAREERS_MAX_JOBS_PER_RUN",
       "enabled": true,
-      "notes": "Interlogement93 Careers - SmartRecruiters keyless postings API (api.smartrecruiters.com/v1/companies/interlogement93/postings); list+detail JSON. CC hit ~10."
+      "notes": "Interlogement93 Careers - SmartRecruiters keyless postings API (api.smartrecruiters.com/v1/companies/interlogement93/postings); list+detail JSON. CC hit ~10. CI run 49116645737: 10 rows exported (HF 429 tolerated where shown). Enabled."
     },
     {
       "code": "k_group1_careers",
@@ -81894,7 +81894,7 @@
       "timeout": 45,
       "max_env": "K_GROUP1_CAREERS_MAX_JOBS_PER_RUN",
       "enabled": true,
-      "notes": "K Group1 Careers - SmartRecruiters keyless postings API (api.smartrecruiters.com/v1/companies/k-group1/postings); list+detail JSON. CC hit ~10."
+      "notes": "K Group1 Careers - SmartRecruiters keyless postings API (api.smartrecruiters.com/v1/companies/k-group1/postings); list+detail JSON. CC hit ~10. CI run 49116765955: 10 rows exported (HF 429 tolerated where shown). Enabled."
     },
     {
       "code": "lavanyasolusihumanika_careers",
@@ -81903,7 +81903,7 @@
       "timeout": 45,
       "max_env": "LAVANYASOLUSIHUMANIKA_CAREERS_MAX_JOBS_PER_RUN",
       "enabled": true,
-      "notes": "Lavanyasolusihumanika Careers - SmartRecruiters keyless postings API (api.smartrecruiters.com/v1/companies/lavanyasolusihumanika/postings); list+detail JSON. CC hit ~10."
+      "notes": "Lavanyasolusihumanika Careers - SmartRecruiters keyless postings API (api.smartrecruiters.com/v1/companies/lavanyasolusihumanika/postings); list+detail JSON. CC hit ~10. CI run 49116810850: 10 rows exported (HF 429 tolerated where shown). Enabled."
     },
     {
       "code": "matchpointsolutions2_careers",
@@ -81912,7 +81912,7 @@
       "timeout": 45,
       "max_env": "MATCHPOINTSOLUTIONS2_CAREERS_MAX_JOBS_PER_RUN",
       "enabled": true,
-      "notes": "Matchpointsolutions2 Careers - SmartRecruiters keyless postings API (api.smartrecruiters.com/v1/companies/matchpointsolutions2/postings); list+detail JSON. CC hit ~10."
+      "notes": "Matchpointsolutions2 Careers - SmartRecruiters keyless postings API (api.smartrecruiters.com/v1/companies/matchpointsolutions2/postings); list+detail JSON. CC hit ~10. CI run 49116853871: 10 rows exported (HF 429 tolerated where shown). Enabled."
     },
     {
       "code": "alispa_careers",
@@ -81921,7 +81921,7 @@
       "timeout": 45,
       "max_env": "ALISPA_CAREERS_MAX_JOBS_PER_RUN",
       "enabled": true,
-      "notes": "Alispa Careers - Workable keyless widget API (apply.workable.com/api/v1/widget/accounts/alispa). CC hit ~57."
+      "notes": "Alispa Careers - Workable keyless widget API (apply.workable.com/api/v1/widget/accounts/alispa). CC hit ~57. CI run 49117030329: 32 rows exported (HF 429 tolerated where shown). Enabled."
     },
     {
       "code": "angkas_careers",
@@ -81930,7 +81930,7 @@
       "timeout": 45,
       "max_env": "ANGKAS_CAREERS_MAX_JOBS_PER_RUN",
       "enabled": true,
-      "notes": "Angkas Careers - Workable keyless widget API (apply.workable.com/api/v1/widget/accounts/angkas). CC hit ~50."
+      "notes": "Angkas Careers - Workable keyless widget API (apply.workable.com/api/v1/widget/accounts/angkas). CC hit ~50. CI run 49117052375: 50 rows exported (HF 429 tolerated where shown). Enabled."
     },
     {
       "code": "smart_codes_eae513730598_careers",
@@ -81939,7 +81939,7 @@
       "timeout": 45,
       "max_env": "SMART_CODES_EAE513730598_CAREERS_MAX_JOBS_PER_RUN",
       "enabled": true,
-      "notes": "Smart Codes Eae513730598 Careers - Breezy HR keyless JSON feed (https://smart-codes-eae513730598.breezy.hr/json); list JSON + detail JSON-LD. CC hit ~28."
+      "notes": "Smart Codes Eae513730598 Careers - Breezy HR keyless JSON feed (https://smart-codes-eae513730598.breezy.hr/json); list JSON + detail JSON-LD. CC hit ~28. CI run 49117074984: 26 rows exported (HF 429 tolerated where shown). Enabled."
     },
     {
       "code": "ssg_philippines_careers",
@@ -81948,7 +81948,7 @@
       "timeout": 45,
       "max_env": "SSG_PHILIPPINES_CAREERS_MAX_JOBS_PER_RUN",
       "enabled": true,
-      "notes": "Ssg Philippines Careers - Breezy HR keyless JSON feed (https://ssg-philippines.breezy.hr/json); list JSON + detail JSON-LD. CC hit ~25."
+      "notes": "Ssg Philippines Careers - Breezy HR keyless JSON feed (https://ssg-philippines.breezy.hr/json); list JSON + detail JSON-LD. CC hit ~25. CI run 49117095623: 23 rows exported (HF 429 tolerated where shown). Enabled."
     },
     {
       "code": "qlose_careers",
@@ -81957,7 +81957,7 @@
       "timeout": 45,
       "max_env": "QLOSE_CAREERS_MAX_JOBS_PER_RUN",
       "enabled": true,
-      "notes": "Qlose Careers - Teamtailor keyless jobs.json (qlose.teamtailor.com/jobs.json); JSON Feed. CC hit ~12."
+      "notes": "Qlose Careers - Teamtailor keyless jobs.json (qlose.teamtailor.com/jobs.json); JSON Feed. CC hit ~12. CI run 49117117333: 12 rows exported (HF 429 tolerated where shown). Enabled."
     },
     {
       "code": "seventh_dimension_careers",
@@ -81966,7 +81966,7 @@
       "timeout": 45,
       "max_env": "SEVENTH_DIMENSION_CAREERS_MAX_JOBS_PER_RUN",
       "enabled": true,
-      "notes": "Seventh Dimension Careers - Breezy HR keyless JSON feed (https://seventh-dimension.breezy.hr/json); list JSON + detail JSON-LD. CC hit ~43."
+      "notes": "Seventh Dimension Careers - Breezy HR keyless JSON feed (https://seventh-dimension.breezy.hr/json); list JSON + detail JSON-LD. CC hit ~43. CI run 49117164678: 43 rows exported (HF 429 tolerated where shown). Enabled."
     },
     {
       "code": "johnson_security_bureau_inc_careers",
@@ -81975,7 +81975,7 @@
       "timeout": 45,
       "max_env": "JOHNSON_SECURITY_BUREAU_INC_CAREERS_MAX_JOBS_PER_RUN",
       "enabled": true,
-      "notes": "Johnson Security Bureau Inc Careers - Breezy HR keyless JSON feed (https://johnson-security-bureau-inc.breezy.hr/json); list JSON + detail JSON-LD. CC hit ~16."
+      "notes": "Johnson Security Bureau Inc Careers - Breezy HR keyless JSON feed (https://johnson-security-bureau-inc.breezy.hr/json); list JSON + detail JSON-LD. CC hit ~16. CI run 49117138367: 16 rows exported (HF 429 tolerated where shown). Enabled."
     },
     {
       "code": "egalazorg_careers",
@@ -81984,7 +81984,7 @@
       "timeout": 45,
       "max_env": "EGALAZORG_CAREERS_MAX_JOBS_PER_RUN",
       "enabled": true,
-      "notes": "Egalazorg Careers - Recruitee keyless offers API (https://egalazorg.recruitee.com/api/offers/). CC hit ~16."
+      "notes": "Egalazorg Careers - Recruitee keyless offers API (https://egalazorg.recruitee.com/api/offers/). CC hit ~16. CI run 49117190615: 16 rows exported (HF 429 tolerated where shown). Enabled."
     },
     {
       "code": "myflexboxgmbh_careers",
@@ -81992,8 +81992,8 @@
       "script": "scripts/run_html_scraper.py",
       "timeout": 45,
       "max_env": "MYFLEXBOXGMBH_CAREERS_MAX_JOBS_PER_RUN",
-      "enabled": true,
-      "notes": "Myflexboxgmbh Careers - Recruitee keyless offers API (https://myflexboxgmbh.recruitee.com/api/offers/). CC hit ~16."
+      "enabled": false,
+      "notes": "Myflexboxgmbh Careers - Recruitee keyless offers API (https://myflexboxgmbh.recruitee.com/api/offers/). CC hit ~16. Disabled 2026-12-13: CI run 49117213279 persisted 0 rows (empty/degraded board)."
     },
     {
       "code": "octiva_careers",
@@ -82002,7 +82002,7 @@
       "timeout": 45,
       "max_env": "OCTIVA_CAREERS_MAX_JOBS_PER_RUN",
       "enabled": true,
-      "notes": "Octiva Careers - Recruitee keyless offers API (https://octiva.recruitee.com/api/offers/). CC hit ~14."
+      "notes": "Octiva Careers - Recruitee keyless offers API (https://octiva.recruitee.com/api/offers/). CC hit ~14. CI run 49117235935: 14 rows exported (HF 429 tolerated where shown). Enabled."
     },
     {
       "code": "riozorg_careers",
@@ -82011,7 +82011,7 @@
       "timeout": 45,
       "max_env": "RIOZORG_CAREERS_MAX_JOBS_PER_RUN",
       "enabled": true,
-      "notes": "Riozorg Careers - Recruitee keyless offers API (https://riozorg.recruitee.com/api/offers/). CC hit ~14."
+      "notes": "Riozorg Careers - Recruitee keyless offers API (https://riozorg.recruitee.com/api/offers/). CC hit ~14. CI run 49117259179: 14 rows exported (HF 429 tolerated where shown). Enabled."
     },
     {
       "code": "routesin1_careers",
@@ -82020,7 +82020,7 @@
       "timeout": 45,
       "max_env": "ROUTESIN1_CAREERS_MAX_JOBS_PER_RUN",
       "enabled": true,
-      "notes": "Routesin1 Careers - Recruitee keyless offers API (https://routesin1.recruitee.com/api/offers/). CC hit ~14."
+      "notes": "Routesin1 Careers - Recruitee keyless offers API (https://routesin1.recruitee.com/api/offers/). CC hit ~14. CI run 49117281674: 14 rows exported (HF 429 tolerated where shown). Enabled."
     }
   ]
 }
