@@ -82021,6 +82021,132 @@
       "max_env": "ROUTESIN1_CAREERS_MAX_JOBS_PER_RUN",
       "enabled": true,
       "notes": "Routesin1 Careers - Recruitee keyless offers API (https://routesin1.recruitee.com/api/offers/). CC hit ~14. CI run 49117281674: 14 rows exported (HF 429 tolerated where shown). Enabled."
+    },
+    {
+      "code": "compass_datacenters_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 45,
+      "max_env": "COMPASS_DATACENTERS_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "Compass Datacenters Careers - Breezy HR keyless JSON feed (https://compass-datacenters.breezy.hr/json); list JSON + detail JSON-LD. CC hit ~11."
+    },
+    {
+      "code": "carefound_home_care_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 45,
+      "max_env": "CAREFOUND_HOME_CARE_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "Carefound Home Care Careers - Workable keyless widget API (apply.workable.com/api/v1/widget/accounts/carefound-home-care). CC hit ~43."
+    },
+    {
+      "code": "comoto_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 45,
+      "max_env": "COMOTO_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "Comoto Careers - SmartRecruiters keyless postings API (api.smartrecruiters.com/v1/companies/comoto/postings); list+detail JSON. CC hit ~534."
+    },
+    {
+      "code": "manitoulingroupofcompanies_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 45,
+      "max_env": "MANITOULINGROUPOFCOMPANIES_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "Manitoulingroupofcompanies Careers - SmartRecruiters keyless postings API (api.smartrecruiters.com/v1/companies/manitoulingroupofcompanies/postings); list+detail JSON. CC hit ~153."
+    },
+    {
+      "code": "seniorresourcegroupllc_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 45,
+      "max_env": "SENIORRESOURCEGROUPLLC_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "Seniorresourcegroupllc Careers - SmartRecruiters keyless postings API (api.smartrecruiters.com/v1/companies/seniorresourcegroupllc/postings); list+detail JSON. CC hit ~123."
+    },
+    {
+      "code": "matholdings_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 45,
+      "max_env": "MATHOLDINGS_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "Matholdings Careers - SmartRecruiters keyless postings API (api.smartrecruiters.com/v1/companies/matholdings/postings); list+detail JSON. CC hit ~51."
+    },
+    {
+      "code": "medfar_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 45,
+      "max_env": "MEDFAR_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "Medfar Careers - SmartRecruiters keyless postings API (api.smartrecruiters.com/v1/companies/medfar/postings); list+detail JSON. CC hit ~30."
+    },
+    {
+      "code": "sierra_cedar1_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 45,
+      "max_env": "SIERRA_CEDAR1_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "Sierra Cedar1 Careers - SmartRecruiters keyless postings API (api.smartrecruiters.com/v1/companies/sierra-cedar1/postings); list+detail JSON. CC hit ~18."
+    },
+    {
+      "code": "logic2020inc_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 45,
+      "max_env": "LOGIC2020INC_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "Logic2020inc Careers - SmartRecruiters keyless postings API (api.smartrecruiters.com/v1/companies/logic2020inc/postings); list+detail JSON. CC hit ~13."
+    },
+    {
+      "code": "sewan_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 45,
+      "max_env": "SEWAN_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "Sewan Careers - SmartRecruiters keyless postings API (api.smartrecruiters.com/v1/companies/sewan/postings); list+detail JSON. CC hit ~13."
+    },
+    {
+      "code": "lemay_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 45,
+      "max_env": "LEMAY_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "Lemay Careers - SmartRecruiters keyless postings API (api.smartrecruiters.com/v1/companies/lemay/postings); list+detail JSON. CC hit ~12."
+    },
+    {
+      "code": "entertainmentbenefitsgroup_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 45,
+      "max_env": "ENTERTAINMENTBENEFITSGROUP_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "Entertainmentbenefitsgroup Careers - SmartRecruiters keyless postings API (api.smartrecruiters.com/v1/companies/entertainmentbenefitsgroup/postings); list+detail JSON. CC hit ~10."
+    },
+    {
+      "code": "lokal_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 45,
+      "max_env": "LOKAL_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "Lokal Careers - SmartRecruiters keyless postings API (api.smartrecruiters.com/v1/companies/lokal/postings); list+detail JSON. CC hit ~10."
+    },
+    {
+      "code": "seekatechnology_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 45,
+      "max_env": "SEEKATECHNOLOGY_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "Seekatechnology Careers - SmartRecruiters keyless postings API (api.smartrecruiters.com/v1/companies/seekatechnology/postings); list+detail JSON. CC hit ~10."
     }
   ]
 }
