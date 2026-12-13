@@ -81004,6 +81004,528 @@
       "max_env": "MATHRIX_CAREERS_MAX_JOBS_PER_RUN",
       "enabled": true,
       "notes": "Mathrix Careers - Recruitee keyless offers API (https://mathrix.recruitee.com/api/offers/). CC hit ~10."
+    },
+    {
+      "code": "open_252_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 45,
+      "max_env": "OPEN_252_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "Open 252 Careers - Workable keyless widget API (apply.workable.com/api/v1/widget/accounts/open-252). CC hit ~40."
+    },
+    {
+      "code": "one_of_us_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 45,
+      "max_env": "ONE_OF_US_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "One Of Us Careers - Workable keyless widget API (apply.workable.com/api/v1/widget/accounts/one-of-us). CC hit ~22."
+    },
+    {
+      "code": "nuovophotography_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 45,
+      "max_env": "NUOVOPHOTOGRAPHY_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "Nuovophotography Careers - Workable keyless widget API (apply.workable.com/api/v1/widget/accounts/nuovophotography). CC hit ~21."
+    },
+    {
+      "code": "optisigns_inc_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 45,
+      "max_env": "OPTISIGNS_INC_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "Optisigns Inc Careers - Workable keyless widget API (apply.workable.com/api/v1/widget/accounts/optisigns-inc). CC hit ~15."
+    },
+    {
+      "code": "proxima_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 45,
+      "max_env": "PROXIMA_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "Proxima Careers - Teamtailor keyless jobs.json (proxima.teamtailor.com/jobs.json); JSON Feed. CC hit ~45."
+    },
+    {
+      "code": "vivant_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 45,
+      "max_env": "VIVANT_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "Vivant Careers - Teamtailor keyless jobs.json (vivant.teamtailor.com/jobs.json); JSON Feed. CC hit ~43."
+    },
+    {
+      "code": "aire_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 45,
+      "max_env": "AIRE_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "Aire Careers - Teamtailor keyless jobs.json (aire.teamtailor.com/jobs.json); JSON Feed. CC hit ~22."
+    },
+    {
+      "code": "anicurabelgium_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 45,
+      "max_env": "ANICURABELGIUM_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "Anicurabelgium Careers - Teamtailor keyless jobs.json (anicurabelgium.teamtailor.com/jobs.json); JSON Feed. CC hit ~21."
+    },
+    {
+      "code": "donordevelopmentstrategies_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 45,
+      "max_env": "DONORDEVELOPMENTSTRATEGIES_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "Donordevelopmentstrategies Careers - Teamtailor keyless jobs.json (donordevelopmentstrategies.teamtailor.com/jobs.json); JSON Feed. CC hit ~20."
+    },
+    {
+      "code": "acticsverige_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 45,
+      "max_env": "ACTICSVERIGE_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "Acticsverige Careers - Teamtailor keyless jobs.json (acticsverige.teamtailor.com/jobs.json); JSON Feed. CC hit ~19."
+    },
+    {
+      "code": "volue_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 45,
+      "max_env": "VOLUE_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "Volue Careers - Teamtailor keyless jobs.json (volue.teamtailor.com/jobs.json); JSON Feed. CC hit ~19."
+    },
+    {
+      "code": "almbrandgroup_1679662358_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 45,
+      "max_env": "ALMBRANDGROUP_1679662358_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "Almbrandgroup 1679662358 Careers - Teamtailor keyless jobs.json (almbrandgroup-1679662358.teamtailor.com/jobs.json); JSON Feed. CC hit ~16."
+    },
+    {
+      "code": "vueling_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 45,
+      "max_env": "VUELING_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "Vueling Careers - Teamtailor keyless jobs.json (vueling.teamtailor.com/jobs.json); JSON Feed. CC hit ~14."
+    },
+    {
+      "code": "draftea_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 45,
+      "max_env": "DRAFTEA_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "Draftea Careers - Teamtailor keyless jobs.json (draftea.teamtailor.com/jobs.json); JSON Feed. CC hit ~11."
+    },
+    {
+      "code": "xenit_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 45,
+      "max_env": "XENIT_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "Xenit Careers - Teamtailor keyless jobs.json (xenit.teamtailor.com/jobs.json); JSON Feed. CC hit ~11."
+    },
+    {
+      "code": "embv_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 45,
+      "max_env": "EMBV_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "Embv Careers - Teamtailor keyless jobs.json (embv.teamtailor.com/jobs.json); JSON Feed. CC hit ~10."
+    },
+    {
+      "code": "williams_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 45,
+      "max_env": "WILLIAMS_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "Williams Careers - Teamtailor keyless jobs.json (williams.teamtailor.com/jobs.json); JSON Feed. CC hit ~10."
+    },
+    {
+      "code": "equipment_sales_service_limited_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 45,
+      "max_env": "EQUIPMENT_SALES_SERVICE_LIMITED_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "Equipment Sales Service Limited Careers - Breezy HR keyless JSON feed (https://equipment-sales-service-limited.breezy.hr/json); list JSON + detail JSON-LD. CC hit ~10."
+    },
+    {
+      "code": "trackman_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 45,
+      "max_env": "TRACKMAN_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "Trackman Careers - Recruitee keyless offers API (https://trackman.recruitee.com/api/offers/). CC hit ~41."
+    },
+    {
+      "code": "vandervalkdeutschland_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 45,
+      "max_env": "VANDERVALKDEUTSCHLAND_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "Vandervalkdeutschland Careers - Recruitee keyless offers API (https://vandervalkdeutschland.recruitee.com/api/offers/). CC hit ~38."
+    },
+    {
+      "code": "werkenbijhebo_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 45,
+      "max_env": "WERKENBIJHEBO_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "Werkenbijhebo Careers - Recruitee keyless offers API (https://werkenbijhebo.recruitee.com/api/offers/). CC hit ~28."
+    },
+    {
+      "code": "voltaira_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 45,
+      "max_env": "VOLTAIRA_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "Voltaira Careers - Recruitee keyless offers API (https://voltaira.recruitee.com/api/offers/). CC hit ~27."
+    },
+    {
+      "code": "vandervalkhoteleindhoven_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 45,
+      "max_env": "VANDERVALKHOTELEINDHOVEN_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "Vandervalkhoteleindhoven Careers - Recruitee keyless offers API (https://vandervalkhoteleindhoven.recruitee.com/api/offers/). CC hit ~24."
+    },
+    {
+      "code": "werkenbijexcluton_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 45,
+      "max_env": "WERKENBIJEXCLUTON_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "Werkenbijexcluton Careers - Recruitee keyless offers API (https://werkenbijexcluton.recruitee.com/api/offers/). CC hit ~15."
+    },
+    {
+      "code": "anicuraglobal_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 45,
+      "max_env": "ANICURAGLOBAL_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "Anicuraglobal Careers - Teamtailor keyless jobs.json (anicuraglobal.teamtailor.com/jobs.json); JSON Feed. CC hit ~100."
+    },
+    {
+      "code": "chalhoubgroup_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 45,
+      "max_env": "CHALHOUBGROUP_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "Chalhoubgroup Careers - Teamtailor keyless jobs.json (chalhoubgroup.teamtailor.com/jobs.json); JSON Feed. CC hit ~100."
+    },
+    {
+      "code": "jobandtalent_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 45,
+      "max_env": "JOBANDTALENT_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "Jobandtalent Careers - Teamtailor keyless jobs.json (jobandtalent.teamtailor.com/jobs.json); JSON Feed. CC hit ~100."
+    },
+    {
+      "code": "knaufgroup_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 45,
+      "max_env": "KNAUFGROUP_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "Knaufgroup Careers - Teamtailor keyless jobs.json (knaufgroup.teamtailor.com/jobs.json); JSON Feed. CC hit ~100."
+    },
+    {
+      "code": "sarawakfrance_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 45,
+      "max_env": "SARAWAKFRANCE_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "Sarawakfrance Careers - Teamtailor keyless jobs.json (sarawakfrance.teamtailor.com/jobs.json); JSON Feed. CC hit ~100."
+    },
+    {
+      "code": "sdworxgroup_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 45,
+      "max_env": "SDWORXGROUP_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "Sdworxgroup Careers - Teamtailor keyless jobs.json (sdworxgroup.teamtailor.com/jobs.json); JSON Feed. CC hit ~100."
+    },
+    {
+      "code": "rejlerssweden_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 45,
+      "max_env": "REJLERSSWEDEN_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "Rejlerssweden Careers - Teamtailor keyless jobs.json (rejlerssweden.teamtailor.com/jobs.json); JSON Feed. CC hit ~66."
+    },
+    {
+      "code": "adapei45_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 45,
+      "max_env": "ADAPEI45_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "Adapei45 Careers - Teamtailor keyless jobs.json (adapei45.teamtailor.com/jobs.json); JSON Feed. CC hit ~56."
+    },
+    {
+      "code": "anicuraportugal_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 45,
+      "max_env": "ANICURAPORTUGAL_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "Anicuraportugal Careers - Teamtailor keyless jobs.json (anicuraportugal.teamtailor.com/jobs.json); JSON Feed. CC hit ~45."
+    },
+    {
+      "code": "instabee_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 45,
+      "max_env": "INSTABEE_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "Instabee Careers - Teamtailor keyless jobs.json (instabee.teamtailor.com/jobs.json); JSON Feed. CC hit ~35."
+    },
+    {
+      "code": "polypeptide_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 45,
+      "max_env": "POLYPEPTIDE_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "Polypeptide Careers - Teamtailor keyless jobs.json (polypeptide.teamtailor.com/jobs.json); JSON Feed. CC hit ~34."
+    },
+    {
+      "code": "athleticwork_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 45,
+      "max_env": "ATHLETICWORK_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "Athleticwork Careers - Teamtailor keyless jobs.json (athleticwork.teamtailor.com/jobs.json); JSON Feed. CC hit ~33."
+    },
+    {
+      "code": "clasfixare_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 45,
+      "max_env": "CLASFIXARE_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "Clasfixare Careers - Teamtailor keyless jobs.json (clasfixare.teamtailor.com/jobs.json); JSON Feed. CC hit ~30."
+    },
+    {
+      "code": "wellnest_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 45,
+      "max_env": "WELLNEST_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "Wellnest Careers - Teamtailor keyless jobs.json (wellnest.teamtailor.com/jobs.json); JSON Feed. CC hit ~26."
+    },
+    {
+      "code": "comatec_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 45,
+      "max_env": "COMATEC_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "Comatec Careers - Teamtailor keyless jobs.json (comatec.teamtailor.com/jobs.json); JSON Feed. CC hit ~14."
+    },
+    {
+      "code": "rixo_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 45,
+      "max_env": "RIXO_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "Rixo Careers - Teamtailor keyless jobs.json (rixo.teamtailor.com/jobs.json); JSON Feed. CC hit ~14."
+    },
+    {
+      "code": "keyrusbelgium_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 45,
+      "max_env": "KEYRUSBELGIUM_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "Keyrusbelgium Careers - Teamtailor keyless jobs.json (keyrusbelgium.teamtailor.com/jobs.json); JSON Feed. CC hit ~11."
+    },
+    {
+      "code": "centigo_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 45,
+      "max_env": "CENTIGO_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "Centigo Careers - Teamtailor keyless jobs.json (centigo.teamtailor.com/jobs.json); JSON Feed. CC hit ~10."
+    },
+    {
+      "code": "365domain_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 45,
+      "max_env": "SRC_365DOMAIN_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "365domain Careers - Workable keyless widget API (apply.workable.com/api/v1/widget/accounts/365domain). CC hit ~23."
+    },
+    {
+      "code": "yalla_fel_sekka_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 45,
+      "max_env": "YALLA_FEL_SEKKA_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "Yalla Fel Sekka Careers - Breezy HR keyless JSON feed (https://yalla-fel-sekka.breezy.hr/json); list JSON + detail JSON-LD. CC hit ~16."
+    },
+    {
+      "code": "nozrecrute_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 45,
+      "max_env": "NOZRECRUTE_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "Nozrecrute Careers - Recruitee keyless offers API (https://nozrecrute.recruitee.com/api/offers/). CC hit ~152."
+    },
+    {
+      "code": "baeckergoertz_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 45,
+      "max_env": "BAECKERGOERTZ_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "Baeckergoertz Careers - Recruitee keyless offers API (https://baeckergoertz.recruitee.com/api/offers/). CC hit ~98."
+    },
+    {
+      "code": "siteckarriere_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 45,
+      "max_env": "SITECKARRIERE_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "Siteckarriere Careers - Recruitee keyless offers API (https://siteckarriere.recruitee.com/api/offers/). CC hit ~66."
+    },
+    {
+      "code": "nwsgmbh_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 45,
+      "max_env": "NWSGMBH_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "Nwsgmbh Careers - Recruitee keyless offers API (https://nwsgmbh.recruitee.com/api/offers/). CC hit ~57."
+    },
+    {
+      "code": "bestpeople_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 45,
+      "max_env": "BESTPEOPLE_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "Bestpeople Careers - Recruitee keyless offers API (https://bestpeople.recruitee.com/api/offers/). CC hit ~38."
+    },
+    {
+      "code": "bartimeus_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 45,
+      "max_env": "BARTIMEUS_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "Bartimeus Careers - Recruitee keyless offers API (https://bartimeus.recruitee.com/api/offers/). CC hit ~37."
+    },
+    {
+      "code": "sioux_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 45,
+      "max_env": "SIOUX_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "Sioux Careers - Recruitee keyless offers API (https://sioux.recruitee.com/api/offers/). CC hit ~22."
+    },
+    {
+      "code": "baeckereimoss_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 45,
+      "max_env": "BAECKEREIMOSS_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "Baeckereimoss Careers - Recruitee keyless offers API (https://baeckereimoss.recruitee.com/api/offers/). CC hit ~15."
+    },
+    {
+      "code": "novavitaseniorenresidenzen_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 45,
+      "max_env": "NOVAVITASENIORENRESIDENZEN_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "Novavitaseniorenresidenzen Careers - Recruitee keyless offers API (https://novavitaseniorenresidenzen.recruitee.com/api/offers/). CC hit ~12."
+    },
+    {
+      "code": "affideaspain_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 45,
+      "max_env": "AFFIDEASPAIN_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "Affideaspain Careers - Recruitee keyless offers API (https://affideaspain.recruitee.com/api/offers/). CC hit ~10."
+    },
+    {
+      "code": "amgen3_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 45,
+      "max_env": "AMGEN3_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "Amgen3 Careers - SmartRecruiters keyless postings API (api.smartrecruiters.com/v1/companies/amgen3/postings); list+detail JSON. CC hit ~151."
+    },
+    {
+      "code": "arhs_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 45,
+      "max_env": "ARHS_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "Arhs Careers - SmartRecruiters keyless postings API (api.smartrecruiters.com/v1/companies/arhs/postings); list+detail JSON. CC hit ~74."
+    },
+    {
+      "code": "bantrelco1_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 45,
+      "max_env": "BANTRELCO1_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "Bantrelco1 Careers - SmartRecruiters keyless postings API (api.smartrecruiters.com/v1/companies/bantrelco1/postings); list+detail JSON. CC hit ~19."
+    },
+    {
+      "code": "blokchaintalentllc_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 45,
+      "max_env": "BLOKCHAINTALENTLLC_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "Blokchaintalentllc Careers - SmartRecruiters keyless postings API (api.smartrecruiters.com/v1/companies/blokchaintalentllc/postings); list+detail JSON. CC hit ~10."
     }
   ]
 }
