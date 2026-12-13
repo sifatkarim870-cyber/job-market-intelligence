@@ -78843,7 +78843,7 @@
       "timeout": 45,
       "max_env": "SOLIDUM_SVERIGE_AB_CAREERS_MAX_JOBS_PER_RUN",
       "enabled": true,
-      "notes": "Solidum Sverige Ab Careers - Breezy HR keyless JSON feed (https://solidum-sverige-ab.breezy.hr/json); list JSON + detail JSON-LD. CC hit ~67."
+      "notes": "Solidum Sverige Ab Careers - Breezy HR keyless JSON feed (https://solidum-sverige-ab.breezy.hr/json); list JSON + detail JSON-LD. CC hit ~67. CI run 49062498591: 59 rows exported (HF 429 tolerated where shown). Enabled."
     },
     {
       "code": "forge_nano_careers",
@@ -78852,7 +78852,7 @@
       "timeout": 45,
       "max_env": "FORGE_NANO_CAREERS_MAX_JOBS_PER_RUN",
       "enabled": true,
-      "notes": "Forge Nano Careers - Breezy HR keyless JSON feed (https://forge-nano.breezy.hr/json); list JSON + detail JSON-LD. CC hit ~18."
+      "notes": "Forge Nano Careers - Breezy HR keyless JSON feed (https://forge-nano.breezy.hr/json); list JSON + detail JSON-LD. CC hit ~18. CI run 49062425227: 18 rows exported (HF 429 tolerated where shown). Enabled."
     },
     {
       "code": "murphy_s_pharmacies_careers",
@@ -78861,7 +78861,7 @@
       "timeout": 45,
       "max_env": "MURPHY_S_PHARMACIES_CAREERS_MAX_JOBS_PER_RUN",
       "enabled": true,
-      "notes": "Murphy S Pharmacies Careers - Breezy HR keyless JSON feed (https://murphy-s-pharmacies.breezy.hr/json); list JSON + detail JSON-LD. CC hit ~17."
+      "notes": "Murphy S Pharmacies Careers - Breezy HR keyless JSON feed (https://murphy-s-pharmacies.breezy.hr/json); list JSON + detail JSON-LD. CC hit ~17. CI run 49062480737: 16 rows exported (HF 429 tolerated where shown). Enabled."
     },
     {
       "code": "mohawk_ambulance_service_careers",
@@ -78870,7 +78870,7 @@
       "timeout": 45,
       "max_env": "MOHAWK_AMBULANCE_SERVICE_CAREERS_MAX_JOBS_PER_RUN",
       "enabled": true,
-      "notes": "Mohawk Ambulance Service Careers - Breezy HR keyless JSON feed (https://mohawk-ambulance-service.breezy.hr/json); list JSON + detail JSON-LD. CC hit ~14."
+      "notes": "Mohawk Ambulance Service Careers - Breezy HR keyless JSON feed (https://mohawk-ambulance-service.breezy.hr/json); list JSON + detail JSON-LD. CC hit ~14. CI run 49062463080: 14 rows exported (HF 429 tolerated where shown). Enabled."
     },
     {
       "code": "spacewell_careers",
@@ -78879,7 +78879,7 @@
       "timeout": 45,
       "max_env": "SPACEWELL_CAREERS_MAX_JOBS_PER_RUN",
       "enabled": true,
-      "notes": "Spacewell Careers - Breezy HR keyless JSON feed (https://spacewell.breezy.hr/json); list JSON + detail JSON-LD. CC hit ~12."
+      "notes": "Spacewell Careers - Breezy HR keyless JSON feed (https://spacewell.breezy.hr/json); list JSON + detail JSON-LD. CC hit ~12. CI run 49062516492: 12 rows exported (HF 429 tolerated where shown). Enabled."
     },
     {
       "code": "encon_equipment_careers",
@@ -78888,7 +78888,7 @@
       "timeout": 45,
       "max_env": "ENCON_EQUIPMENT_CAREERS_MAX_JOBS_PER_RUN",
       "enabled": true,
-      "notes": "Encon Equipment Careers - Breezy HR keyless JSON feed (https://encon-equipment.breezy.hr/json); list JSON + detail JSON-LD. CC hit ~11."
+      "notes": "Encon Equipment Careers - Breezy HR keyless JSON feed (https://encon-equipment.breezy.hr/json); list JSON + detail JSON-LD. CC hit ~11. CI run 49062406697: 11 rows exported (HF 429 tolerated where shown). Enabled."
     },
     {
       "code": "lcs_financial_services_corporation_careers",
@@ -78897,7 +78897,7 @@
       "timeout": 45,
       "max_env": "LCS_FINANCIAL_SERVICES_CORPORATION_CAREERS_MAX_JOBS_PER_RUN",
       "enabled": true,
-      "notes": "Lcs Financial Services Corporation Careers - Breezy HR keyless JSON feed (https://lcs-financial-services-corporation.breezy.hr/json); list JSON + detail JSON-LD. CC hit ~10."
+      "notes": "Lcs Financial Services Corporation Careers - Breezy HR keyless JSON feed (https://lcs-financial-services-corporation.breezy.hr/json); list JSON + detail JSON-LD. CC hit ~10. CI run 49062444201: 10 rows exported (HF 429 tolerated where shown). Enabled."
     }
   ]
 }
