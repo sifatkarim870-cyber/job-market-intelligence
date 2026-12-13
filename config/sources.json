@@ -78835,6 +78835,69 @@
       "max_env": "WOLVERINEFREIGHT_CAREERS_MAX_JOBS_PER_RUN",
       "enabled": true,
       "notes": "Wolverinefreight Careers - JazzHR HTML board (https://wolverinefreight.applytojob.com/apply/jobs). CC hit ~10."
+    },
+    {
+      "code": "solidum_sverige_ab_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 45,
+      "max_env": "SOLIDUM_SVERIGE_AB_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "Solidum Sverige Ab Careers - Breezy HR keyless JSON feed (https://solidum-sverige-ab.breezy.hr/json); list JSON + detail JSON-LD. CC hit ~67."
+    },
+    {
+      "code": "forge_nano_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 45,
+      "max_env": "FORGE_NANO_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "Forge Nano Careers - Breezy HR keyless JSON feed (https://forge-nano.breezy.hr/json); list JSON + detail JSON-LD. CC hit ~18."
+    },
+    {
+      "code": "murphy_s_pharmacies_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 45,
+      "max_env": "MURPHY_S_PHARMACIES_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "Murphy S Pharmacies Careers - Breezy HR keyless JSON feed (https://murphy-s-pharmacies.breezy.hr/json); list JSON + detail JSON-LD. CC hit ~17."
+    },
+    {
+      "code": "mohawk_ambulance_service_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 45,
+      "max_env": "MOHAWK_AMBULANCE_SERVICE_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "Mohawk Ambulance Service Careers - Breezy HR keyless JSON feed (https://mohawk-ambulance-service.breezy.hr/json); list JSON + detail JSON-LD. CC hit ~14."
+    },
+    {
+      "code": "spacewell_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 45,
+      "max_env": "SPACEWELL_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "Spacewell Careers - Breezy HR keyless JSON feed (https://spacewell.breezy.hr/json); list JSON + detail JSON-LD. CC hit ~12."
+    },
+    {
+      "code": "encon_equipment_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 45,
+      "max_env": "ENCON_EQUIPMENT_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "Encon Equipment Careers - Breezy HR keyless JSON feed (https://encon-equipment.breezy.hr/json); list JSON + detail JSON-LD. CC hit ~11."
+    },
+    {
+      "code": "lcs_financial_services_corporation_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 45,
+      "max_env": "LCS_FINANCIAL_SERVICES_CORPORATION_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "Lcs Financial Services Corporation Careers - Breezy HR keyless JSON feed (https://lcs-financial-services-corporation.breezy.hr/json); list JSON + detail JSON-LD. CC hit ~10."
     }
   ]
 }
