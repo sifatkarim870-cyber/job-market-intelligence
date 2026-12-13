@@ -82029,7 +82029,7 @@
       "timeout": 45,
       "max_env": "COMPASS_DATACENTERS_CAREERS_MAX_JOBS_PER_RUN",
       "enabled": true,
-      "notes": "Compass Datacenters Careers - Breezy HR keyless JSON feed (https://compass-datacenters.breezy.hr/json); list JSON + detail JSON-LD. CC hit ~11."
+      "notes": "Compass Datacenters Careers - Breezy HR keyless JSON feed (https://compass-datacenters.breezy.hr/json); list JSON + detail JSON-LD. CC hit ~11. CI run 49122123172: 10 rows exported (HF 429 tolerated where shown). Enabled."
     },
     {
       "code": "carefound_home_care_careers",
@@ -82038,7 +82038,7 @@
       "timeout": 45,
       "max_env": "CAREFOUND_HOME_CARE_CAREERS_MAX_JOBS_PER_RUN",
       "enabled": true,
-      "notes": "Carefound Home Care Careers - Workable keyless widget API (apply.workable.com/api/v1/widget/accounts/carefound-home-care). CC hit ~43."
+      "notes": "Carefound Home Care Careers - Workable keyless widget API (apply.workable.com/api/v1/widget/accounts/carefound-home-care). CC hit ~43. CI run 49122100522: 8 rows exported (HF 429 tolerated where shown). Enabled."
     },
     {
       "code": "comoto_careers",
@@ -82047,7 +82047,7 @@
       "timeout": 45,
       "max_env": "COMOTO_CAREERS_MAX_JOBS_PER_RUN",
       "enabled": true,
-      "notes": "Comoto Careers - SmartRecruiters keyless postings API (api.smartrecruiters.com/v1/companies/comoto/postings); list+detail JSON. CC hit ~534."
+      "notes": "Comoto Careers - SmartRecruiters keyless postings API (api.smartrecruiters.com/v1/companies/comoto/postings); list+detail JSON. CC hit ~534. CI run 49121809649: 60 rows exported (HF 429 tolerated where shown). Enabled."
     },
     {
       "code": "manitoulingroupofcompanies_careers",
@@ -82056,7 +82056,7 @@
       "timeout": 45,
       "max_env": "MANITOULINGROUPOFCOMPANIES_CAREERS_MAX_JOBS_PER_RUN",
       "enabled": true,
-      "notes": "Manitoulingroupofcompanies Careers - SmartRecruiters keyless postings API (api.smartrecruiters.com/v1/companies/manitoulingroupofcompanies/postings); list+detail JSON. CC hit ~153."
+      "notes": "Manitoulingroupofcompanies Careers - SmartRecruiters keyless postings API (api.smartrecruiters.com/v1/companies/manitoulingroupofcompanies/postings); list+detail JSON. CC hit ~153. CI run 49121937619: 60 rows exported (HF 429 tolerated where shown). Enabled."
     },
     {
       "code": "seniorresourcegroupllc_careers",
@@ -82065,7 +82065,7 @@
       "timeout": 45,
       "max_env": "SENIORRESOURCEGROUPLLC_CAREERS_MAX_JOBS_PER_RUN",
       "enabled": true,
-      "notes": "Seniorresourcegroupllc Careers - SmartRecruiters keyless postings API (api.smartrecruiters.com/v1/companies/seniorresourcegroupllc/postings); list+detail JSON. CC hit ~123."
+      "notes": "Seniorresourcegroupllc Careers - SmartRecruiters keyless postings API (api.smartrecruiters.com/v1/companies/seniorresourcegroupllc/postings); list+detail JSON. CC hit ~123. CI run 49122034892: 60 rows exported (HF 429 tolerated where shown). Enabled."
     },
     {
       "code": "matholdings_careers",
@@ -82074,7 +82074,7 @@
       "timeout": 45,
       "max_env": "MATHOLDINGS_CAREERS_MAX_JOBS_PER_RUN",
       "enabled": true,
-      "notes": "Matholdings Careers - SmartRecruiters keyless postings API (api.smartrecruiters.com/v1/companies/matholdings/postings); list+detail JSON. CC hit ~51."
+      "notes": "Matholdings Careers - SmartRecruiters keyless postings API (api.smartrecruiters.com/v1/companies/matholdings/postings); list+detail JSON. CC hit ~51. CI run 49121962728: 51 rows exported (HF 429 tolerated where shown). Enabled."
     },
     {
       "code": "medfar_careers",
@@ -82083,7 +82083,7 @@
       "timeout": 45,
       "max_env": "MEDFAR_CAREERS_MAX_JOBS_PER_RUN",
       "enabled": true,
-      "notes": "Medfar Careers - SmartRecruiters keyless postings API (api.smartrecruiters.com/v1/companies/medfar/postings); list+detail JSON. CC hit ~30."
+      "notes": "Medfar Careers - SmartRecruiters keyless postings API (api.smartrecruiters.com/v1/companies/medfar/postings); list+detail JSON. CC hit ~30. CI run 49121985695: 30 rows exported (HF 429 tolerated where shown). Enabled."
     },
     {
       "code": "sierra_cedar1_careers",
@@ -82092,7 +82092,7 @@
       "timeout": 45,
       "max_env": "SIERRA_CEDAR1_CAREERS_MAX_JOBS_PER_RUN",
       "enabled": true,
-      "notes": "Sierra Cedar1 Careers - SmartRecruiters keyless postings API (api.smartrecruiters.com/v1/companies/sierra-cedar1/postings); list+detail JSON. CC hit ~18."
+      "notes": "Sierra Cedar1 Careers - SmartRecruiters keyless postings API (api.smartrecruiters.com/v1/companies/sierra-cedar1/postings); list+detail JSON. CC hit ~18. CI run 49122079334: 18 rows exported (HF 429 tolerated where shown). Enabled."
     },
     {
       "code": "logic2020inc_careers",
@@ -82101,7 +82101,7 @@
       "timeout": 45,
       "max_env": "LOGIC2020INC_CAREERS_MAX_JOBS_PER_RUN",
       "enabled": true,
-      "notes": "Logic2020inc Careers - SmartRecruiters keyless postings API (api.smartrecruiters.com/v1/companies/logic2020inc/postings); list+detail JSON. CC hit ~13."
+      "notes": "Logic2020inc Careers - SmartRecruiters keyless postings API (api.smartrecruiters.com/v1/companies/logic2020inc/postings); list+detail JSON. CC hit ~13. CI run 49121887947: 13 rows exported (HF 429 tolerated where shown). Enabled."
     },
     {
       "code": "sewan_careers",
@@ -82110,7 +82110,7 @@
       "timeout": 45,
       "max_env": "SEWAN_CAREERS_MAX_JOBS_PER_RUN",
       "enabled": true,
-      "notes": "Sewan Careers - SmartRecruiters keyless postings API (api.smartrecruiters.com/v1/companies/sewan/postings); list+detail JSON. CC hit ~13."
+      "notes": "Sewan Careers - SmartRecruiters keyless postings API (api.smartrecruiters.com/v1/companies/sewan/postings); list+detail JSON. CC hit ~13. CI run 49122057184: 13 rows exported (HF 429 tolerated where shown). Enabled."
     },
     {
       "code": "lemay_careers",
@@ -82119,7 +82119,7 @@
       "timeout": 45,
       "max_env": "LEMAY_CAREERS_MAX_JOBS_PER_RUN",
       "enabled": true,
-      "notes": "Lemay Careers - SmartRecruiters keyless postings API (api.smartrecruiters.com/v1/companies/lemay/postings); list+detail JSON. CC hit ~12."
+      "notes": "Lemay Careers - SmartRecruiters keyless postings API (api.smartrecruiters.com/v1/companies/lemay/postings); list+detail JSON. CC hit ~12. CI run 49121863271: 12 rows exported (HF 429 tolerated where shown). Enabled."
     },
     {
       "code": "entertainmentbenefitsgroup_careers",
@@ -82128,7 +82128,7 @@
       "timeout": 45,
       "max_env": "ENTERTAINMENTBENEFITSGROUP_CAREERS_MAX_JOBS_PER_RUN",
       "enabled": true,
-      "notes": "Entertainmentbenefitsgroup Careers - SmartRecruiters keyless postings API (api.smartrecruiters.com/v1/companies/entertainmentbenefitsgroup/postings); list+detail JSON. CC hit ~10."
+      "notes": "Entertainmentbenefitsgroup Careers - SmartRecruiters keyless postings API (api.smartrecruiters.com/v1/companies/entertainmentbenefitsgroup/postings); list+detail JSON. CC hit ~10. CI run 49121837183: 10 rows exported (HF 429 tolerated where shown). Enabled."
     },
     {
       "code": "lokal_careers",
@@ -82137,7 +82137,7 @@
       "timeout": 45,
       "max_env": "LOKAL_CAREERS_MAX_JOBS_PER_RUN",
       "enabled": true,
-      "notes": "Lokal Careers - SmartRecruiters keyless postings API (api.smartrecruiters.com/v1/companies/lokal/postings); list+detail JSON. CC hit ~10."
+      "notes": "Lokal Careers - SmartRecruiters keyless postings API (api.smartrecruiters.com/v1/companies/lokal/postings); list+detail JSON. CC hit ~10. CI run 49121913101: 10 rows exported (HF 429 tolerated where shown). Enabled."
     },
     {
       "code": "seekatechnology_careers",
@@ -82146,7 +82146,7 @@
       "timeout": 45,
       "max_env": "SEEKATECHNOLOGY_CAREERS_MAX_JOBS_PER_RUN",
       "enabled": true,
-      "notes": "Seekatechnology Careers - SmartRecruiters keyless postings API (api.smartrecruiters.com/v1/companies/seekatechnology/postings); list+detail JSON. CC hit ~10."
+      "notes": "Seekatechnology Careers - SmartRecruiters keyless postings API (api.smartrecruiters.com/v1/companies/seekatechnology/postings); list+detail JSON. CC hit ~10. CI run 49122009465: 8 rows exported (HF 429 tolerated where shown). Enabled."
     }
   ]
 }
