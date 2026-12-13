@@ -78196,6 +78196,24 @@
       "max_env": "TALENTANYWHERE1_CAREERS_MAX_JOBS_PER_RUN",
       "enabled": true,
       "notes": "Talentanywhere1 Careers - SmartRecruiters keyless postings API (api.smartrecruiters.com/v1/companies/talentanywhere1/postings); list+detail JSON. CC hit ~10."
+    },
+    {
+      "code": "enviricorporation_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 45,
+      "max_env": "ENVIRICORPORATION_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "Enviricorporation Careers - SmartRecruiters keyless postings API (api.smartrecruiters.com/v1/companies/enviricorporation/postings); list+detail JSON. CC hit ~202."
+    },
+    {
+      "code": "etablissementspublicspourlintegration_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 45,
+      "max_env": "ETABLISSEMENTSPUBLICSPOURLINTEGRATION_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "Etablissementspublicspourlintegration Careers - SmartRecruiters keyless postings API (api.smartrecruiters.com/v1/companies/etablissementspublicspourlintegration/postings); list+detail JSON. CC hit ~10."
     }
   ]
 }
