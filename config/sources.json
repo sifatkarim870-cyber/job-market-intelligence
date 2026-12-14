@@ -95016,7 +95016,7 @@
       "timeout": 45,
       "max_env": "FALCON_CAREERS_MAX_JOBS_PER_RUN",
       "enabled": true,
-      "notes": "Falcon Careers - JazzHR HTML board (https://falcon.applytojob.com/apply/jobs). CC hit ~18."
+      "notes": "Falcon Careers - JazzHR HTML board (https://falcon.applytojob.com/apply/jobs). CC hit ~18. CI run 49401248916: 9 rows exported (HF 429 tolerated where shown). Enabled."
     },
     {
       "code": "forensicriskalliance_careers",
@@ -95025,7 +95025,7 @@
       "timeout": 45,
       "max_env": "FORENSICRISKALLIANCE_CAREERS_MAX_JOBS_PER_RUN",
       "enabled": true,
-      "notes": "Forensicriskalliance Careers - JazzHR HTML board (https://forensicriskalliance.applytojob.com/apply/jobs). CC hit ~12."
+      "notes": "Forensicriskalliance Careers - JazzHR HTML board (https://forensicriskalliance.applytojob.com/apply/jobs). CC hit ~12. CI run 49401292730: 6 rows exported (HF 429 tolerated where shown). Enabled."
     },
     {
       "code": "hbspecialtyfoodscareers_careers",
@@ -95034,7 +95034,7 @@
       "timeout": 45,
       "max_env": "HBSPECIALTYFOODSCAREERS_CAREERS_MAX_JOBS_PER_RUN",
       "enabled": true,
-      "notes": "Hbspecialtyfoodscareers Careers - JazzHR HTML board (https://hbspecialtyfoodscareers.applytojob.com/apply/jobs). CC hit ~12."
+      "notes": "Hbspecialtyfoodscareers Careers - JazzHR HTML board (https://hbspecialtyfoodscareers.applytojob.com/apply/jobs). CC hit ~12. CI run 49401335108: 6 rows exported (HF 429 tolerated where shown). Enabled."
     }
   ]
 }
