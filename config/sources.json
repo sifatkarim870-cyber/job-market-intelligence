@@ -90229,6 +90229,42 @@
       "max_env": "POLICYEXPERT_CAREERS_MAX_JOBS_PER_RUN",
       "enabled": true,
       "notes": "Policyexpert Careers - Greenhouse keyless board API (boards-api.greenhouse.io/v1/boards/policyexpert/jobs). CC hit ~10."
+    },
+    {
+      "code": "netlight_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 45,
+      "max_env": "NETLIGHT_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "Netlight Careers - Lever keyless postings API (api.lever.co/v0/postings/netlight?mode=json). CC hit ~44."
+    },
+    {
+      "code": "equitasacademy_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 45,
+      "max_env": "EQUITASACADEMY_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "Equitasacademy Careers - Lever keyless postings API (api.lever.co/v0/postings/equitasacademy?mode=json). CC hit ~23."
+    },
+    {
+      "code": "roofstacks_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 45,
+      "max_env": "ROOFSTACKS_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "Roofstacks Careers - Lever keyless postings API (api.lever.co/v0/postings/roofstacks?mode=json). CC hit ~23."
+    },
+    {
+      "code": "modeln_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 45,
+      "max_env": "MODELN_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "Modeln Careers - Lever keyless postings API (api.lever.co/v0/postings/modeln?mode=json). CC hit ~14."
     }
   ]
 }
