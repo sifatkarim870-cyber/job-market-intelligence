@@ -87024,7 +87024,7 @@
       "timeout": 45,
       "max_env": "FLYNNCOMPANIES_CAREERS_MAX_JOBS_PER_RUN",
       "enabled": true,
-      "notes": "Flynncompanies Careers - Lever keyless postings API (api.lever.co/v0/postings/flynncompanies?mode=json). CC hit ~133."
+      "notes": "Flynncompanies Careers - Lever keyless postings API (api.lever.co/v0/postings/flynncompanies?mode=json). CC hit ~133. CI run 49197847111: 56 rows exported (HF 429 tolerated where shown). Enabled."
     },
     {
       "code": "feldinc_careers",
@@ -87033,7 +87033,7 @@
       "timeout": 45,
       "max_env": "FELDINC_CAREERS_MAX_JOBS_PER_RUN",
       "enabled": true,
-      "notes": "Feldinc Careers - Lever keyless postings API (api.lever.co/v0/postings/feldinc?mode=json). CC hit ~88."
+      "notes": "Feldinc Careers - Lever keyless postings API (api.lever.co/v0/postings/feldinc?mode=json). CC hit ~88. CI run 49197703318: 39 rows exported (HF 429 tolerated where shown). Enabled."
     },
     {
       "code": "loftorbital_careers",
@@ -87042,7 +87042,7 @@
       "timeout": 45,
       "max_env": "LOFTORBITAL_CAREERS_MAX_JOBS_PER_RUN",
       "enabled": true,
-      "notes": "Loftorbital Careers - Lever keyless postings API (api.lever.co/v0/postings/loftorbital?mode=json). CC hit ~79."
+      "notes": "Loftorbital Careers - Lever keyless postings API (api.lever.co/v0/postings/loftorbital?mode=json). CC hit ~79. CI run 49198181644: 59 rows exported (HF 429 tolerated where shown). Enabled."
     },
     {
       "code": "matchgroup_careers",
@@ -87051,7 +87051,7 @@
       "timeout": 45,
       "max_env": "MATCHGROUP_CAREERS_MAX_JOBS_PER_RUN",
       "enabled": true,
-      "notes": "Matchgroup Careers - Lever keyless postings API (api.lever.co/v0/postings/matchgroup?mode=json). CC hit ~73."
+      "notes": "Matchgroup Careers - Lever keyless postings API (api.lever.co/v0/postings/matchgroup?mode=json). CC hit ~73. CI run 49198415432: 56 rows exported (HF 429 tolerated where shown). Enabled."
     },
     {
       "code": "larian_careers",
@@ -87060,7 +87060,7 @@
       "timeout": 45,
       "max_env": "LARIAN_CAREERS_MAX_JOBS_PER_RUN",
       "enabled": true,
-      "notes": "Larian Careers - Lever keyless postings API (api.lever.co/v0/postings/larian?mode=json). CC hit ~70."
+      "notes": "Larian Careers - Lever keyless postings API (api.lever.co/v0/postings/larian?mode=json). CC hit ~70. CI run 49197998920: 60 rows exported (HF 429 tolerated where shown). Enabled."
     },
     {
       "code": "foth_careers",
@@ -87069,7 +87069,7 @@
       "timeout": 45,
       "max_env": "FOTH_CAREERS_MAX_JOBS_PER_RUN",
       "enabled": true,
-      "notes": "Foth Careers - Lever keyless postings API (api.lever.co/v0/postings/foth?mode=json). CC hit ~60."
+      "notes": "Foth Careers - Lever keyless postings API (api.lever.co/v0/postings/foth?mode=json). CC hit ~60. CI run 49197898187: 60 rows exported (HF 429 tolerated where shown). Enabled."
     },
     {
       "code": "lendbuzz_careers",
@@ -87078,7 +87078,7 @@
       "timeout": 45,
       "max_env": "LENDBUZZ_CAREERS_MAX_JOBS_PER_RUN",
       "enabled": true,
-      "notes": "Lendbuzz Careers - Lever keyless postings API (api.lever.co/v0/postings/lendbuzz?mode=json). CC hit ~53."
+      "notes": "Lendbuzz Careers - Lever keyless postings API (api.lever.co/v0/postings/lendbuzz?mode=json). CC hit ~53. CI run 49198051433: 53 rows exported (HF 429 tolerated where shown). Enabled."
     },
     {
       "code": "margo_group_careers",
@@ -87087,7 +87087,7 @@
       "timeout": 45,
       "max_env": "MARGO_GROUP_CAREERS_MAX_JOBS_PER_RUN",
       "enabled": true,
-      "notes": "Margo Group Careers - Lever keyless postings API (api.lever.co/v0/postings/margo-group?mode=json). CC hit ~53."
+      "notes": "Margo Group Careers - Lever keyless postings API (api.lever.co/v0/postings/margo-group?mode=json). CC hit ~53. CI run 49198364500: 48 rows exported (HF 429 tolerated where shown). Enabled."
     },
     {
       "code": "floqast_careers",
@@ -87096,7 +87096,7 @@
       "timeout": 45,
       "max_env": "FLOQAST_CAREERS_MAX_JOBS_PER_RUN",
       "enabled": true,
-      "notes": "Floqast Careers - Lever keyless postings API (api.lever.co/v0/postings/floqast?mode=json). CC hit ~38."
+      "notes": "Floqast Careers - Lever keyless postings API (api.lever.co/v0/postings/floqast?mode=json). CC hit ~38. CI run 49197762796: 38 rows exported (HF 429 tolerated where shown). Enabled."
     },
     {
       "code": "lochgroup_careers",
@@ -87105,7 +87105,7 @@
       "timeout": 45,
       "max_env": "LOCHGROUP_CAREERS_MAX_JOBS_PER_RUN",
       "enabled": true,
-      "notes": "Lochgroup Careers - Lever keyless postings API (api.lever.co/v0/postings/lochgroup?mode=json). CC hit ~36."
+      "notes": "Lochgroup Careers - Lever keyless postings API (api.lever.co/v0/postings/lochgroup?mode=json). CC hit ~36. CI run 49198129168: 34 rows exported (HF 429 tolerated where shown). Enabled."
     },
     {
       "code": "brightonjones_careers",
@@ -87114,7 +87114,7 @@
       "timeout": 45,
       "max_env": "BRIGHTONJONES_CAREERS_MAX_JOBS_PER_RUN",
       "enabled": true,
-      "notes": "Brightonjones Careers - Lever keyless postings API (api.lever.co/v0/postings/brightonjones?mode=json). CC hit ~35."
+      "notes": "Brightonjones Careers - Lever keyless postings API (api.lever.co/v0/postings/brightonjones?mode=json). CC hit ~35. CI run 49197675947: 35 rows exported (HF 429 tolerated where shown). Enabled."
     },
     {
       "code": "magnetforensics_careers",
@@ -87123,7 +87123,7 @@
       "timeout": 45,
       "max_env": "MAGNETFORENSICS_CAREERS_MAX_JOBS_PER_RUN",
       "enabled": true,
-      "notes": "Magnetforensics Careers - Lever keyless postings API (api.lever.co/v0/postings/magnetforensics?mode=json). CC hit ~31."
+      "notes": "Magnetforensics Careers - Lever keyless postings API (api.lever.co/v0/postings/magnetforensics?mode=json). CC hit ~31. CI run 49198338038: 31 rows exported (HF 429 tolerated where shown). Enabled."
     },
     {
       "code": "provectus_careers",
@@ -87132,7 +87132,7 @@
       "timeout": 45,
       "max_env": "PROVECTUS_CAREERS_MAX_JOBS_PER_RUN",
       "enabled": true,
-      "notes": "Provectus Careers - Lever keyless postings API (api.lever.co/v0/postings/provectus?mode=json). CC hit ~31."
+      "notes": "Provectus Careers - Lever keyless postings API (api.lever.co/v0/postings/provectus?mode=json). CC hit ~31. CI run 49198567314: 8 rows exported (HF 429 tolerated where shown). Enabled."
     },
     {
       "code": "lindblad_expeditions_careers",
@@ -87141,7 +87141,7 @@
       "timeout": 45,
       "max_env": "LINDBLAD_EXPEDITIONS_CAREERS_MAX_JOBS_PER_RUN",
       "enabled": true,
-      "notes": "Lindblad Expeditions Careers - Lever keyless postings API (api.lever.co/v0/postings/lindblad-expeditions?mode=json). CC hit ~26."
+      "notes": "Lindblad Expeditions Careers - Lever keyless postings API (api.lever.co/v0/postings/lindblad-expeditions?mode=json). CC hit ~26. CI run 49198076893: 26 rows exported (HF 429 tolerated where shown). Enabled."
     },
     {
       "code": "alertus_careers",
@@ -87150,7 +87150,7 @@
       "timeout": 45,
       "max_env": "ALERTUS_CAREERS_MAX_JOBS_PER_RUN",
       "enabled": true,
-      "notes": "Alertus Careers - Lever keyless postings API (api.lever.co/v0/postings/alertus?mode=json). CC hit ~25."
+      "notes": "Alertus Careers - Lever keyless postings API (api.lever.co/v0/postings/alertus?mode=json). CC hit ~25. CI run 49197553705: 25 rows exported (HF 429 tolerated where shown). Enabled."
     },
     {
       "code": "lumafield_careers",
@@ -87159,7 +87159,7 @@
       "timeout": 45,
       "max_env": "LUMAFIELD_CAREERS_MAX_JOBS_PER_RUN",
       "enabled": true,
-      "notes": "Lumafield Careers - Lever keyless postings API (api.lever.co/v0/postings/lumafield?mode=json). CC hit ~25."
+      "notes": "Lumafield Careers - Lever keyless postings API (api.lever.co/v0/postings/lumafield?mode=json). CC hit ~25. CI run 49198232079: 25 rows exported (HF 429 tolerated where shown). Enabled."
     },
     {
       "code": "ppgny_careers",
@@ -87168,7 +87168,7 @@
       "timeout": 45,
       "max_env": "PPGNY_CAREERS_MAX_JOBS_PER_RUN",
       "enabled": true,
-      "notes": "Ppgny Careers - Lever keyless postings API (api.lever.co/v0/postings/ppgny?mode=json). CC hit ~24."
+      "notes": "Ppgny Careers - Lever keyless postings API (api.lever.co/v0/postings/ppgny?mode=json). CC hit ~24. CI run 49198441360: 24 rows exported (HF 429 tolerated where shown). Enabled."
     },
     {
       "code": "madhappy_careers",
@@ -87177,7 +87177,7 @@
       "timeout": 45,
       "max_env": "MADHAPPY_CAREERS_MAX_JOBS_PER_RUN",
       "enabled": true,
-      "notes": "Madhappy Careers - Lever keyless postings API (api.lever.co/v0/postings/madhappy?mode=json). CC hit ~23."
+      "notes": "Madhappy Careers - Lever keyless postings API (api.lever.co/v0/postings/madhappy?mode=json). CC hit ~23. CI run 49198313297: 23 rows exported (HF 429 tolerated where shown). Enabled."
     },
     {
       "code": "analyticpartners_careers",
@@ -87186,7 +87186,7 @@
       "timeout": 45,
       "max_env": "ANALYTICPARTNERS_CAREERS_MAX_JOBS_PER_RUN",
       "enabled": true,
-      "notes": "Analyticpartners Careers - Lever keyless postings API (api.lever.co/v0/postings/analyticpartners?mode=json). CC hit ~22."
+      "notes": "Analyticpartners Careers - Lever keyless postings API (api.lever.co/v0/postings/analyticpartners?mode=json). CC hit ~22. CI run 49197628838: 22 rows exported (HF 429 tolerated where shown). Enabled."
     },
     {
       "code": "pphp_careers",
@@ -87195,7 +87195,7 @@
       "timeout": 45,
       "max_env": "PPHP_CAREERS_MAX_JOBS_PER_RUN",
       "enabled": true,
-      "notes": "Pphp Careers - Lever keyless postings API (api.lever.co/v0/postings/pphp?mode=json). CC hit ~22."
+      "notes": "Pphp Careers - Lever keyless postings API (api.lever.co/v0/postings/pphp?mode=json). CC hit ~22. CI run 49198467247: 22 rows exported (HF 429 tolerated where shown). Enabled."
     },
     {
       "code": "ppse_careers",
@@ -87204,7 +87204,7 @@
       "timeout": 45,
       "max_env": "PPSE_CAREERS_MAX_JOBS_PER_RUN",
       "enabled": true,
-      "notes": "Ppse Careers - Lever keyless postings API (api.lever.co/v0/postings/ppse?mode=json). CC hit ~21."
+      "notes": "Ppse Careers - Lever keyless postings API (api.lever.co/v0/postings/ppse?mode=json). CC hit ~21. CI run 49198543349: 13 rows exported (HF 429 tolerated where shown). Enabled."
     },
     {
       "code": "fieldnation_careers",
@@ -87213,7 +87213,7 @@
       "timeout": 45,
       "max_env": "FIELDNATION_CAREERS_MAX_JOBS_PER_RUN",
       "enabled": true,
-      "notes": "Fieldnation Careers - Lever keyless postings API (api.lever.co/v0/postings/fieldnation?mode=json). CC hit ~20."
+      "notes": "Fieldnation Careers - Lever keyless postings API (api.lever.co/v0/postings/fieldnation?mode=json). CC hit ~20. CI run 49197735962: 18 rows exported (HF 429 tolerated where shown). Enabled."
     },
     {
       "code": "flowlife_careers",
@@ -87222,7 +87222,7 @@
       "timeout": 45,
       "max_env": "FLOWLIFE_CAREERS_MAX_JOBS_PER_RUN",
       "enabled": true,
-      "notes": "Flowlife Careers - Lever keyless postings API (api.lever.co/v0/postings/flowlife?mode=json). CC hit ~20."
+      "notes": "Flowlife Careers - Lever keyless postings API (api.lever.co/v0/postings/flowlife?mode=json). CC hit ~20. CI run 49197819566: 20 rows exported (HF 429 tolerated where shown). Enabled."
     },
     {
       "code": "foodsmart_careers",
@@ -87231,7 +87231,7 @@
       "timeout": 45,
       "max_env": "FOODSMART_CAREERS_MAX_JOBS_PER_RUN",
       "enabled": true,
-      "notes": "Foodsmart Careers - Lever keyless postings API (api.lever.co/v0/postings/foodsmart?mode=json). CC hit ~20."
+      "notes": "Foodsmart Careers - Lever keyless postings API (api.lever.co/v0/postings/foodsmart?mode=json). CC hit ~20. CI run 49197872175: 19 rows exported (HF 429 tolerated where shown). Enabled."
     },
     {
       "code": "florence_careers",
@@ -87240,7 +87240,7 @@
       "timeout": 45,
       "max_env": "FLORENCE_CAREERS_MAX_JOBS_PER_RUN",
       "enabled": true,
-      "notes": "Florence Careers - Lever keyless postings API (api.lever.co/v0/postings/florence?mode=json). CC hit ~19."
+      "notes": "Florence Careers - Lever keyless postings API (api.lever.co/v0/postings/florence?mode=json). CC hit ~19. CI run 49197791814: 17 rows exported (HF 429 tolerated where shown). Enabled."
     },
     {
       "code": "loadsmart_careers",
@@ -87249,7 +87249,7 @@
       "timeout": 45,
       "max_env": "LOADSMART_CAREERS_MAX_JOBS_PER_RUN",
       "enabled": true,
-      "notes": "Loadsmart Careers - Lever keyless postings API (api.lever.co/v0/postings/loadsmart?mode=json). CC hit ~19."
+      "notes": "Loadsmart Careers - Lever keyless postings API (api.lever.co/v0/postings/loadsmart?mode=json). CC hit ~19. CI run 49198102979: 19 rows exported (HF 429 tolerated where shown). Enabled."
     },
     {
       "code": "gausslabs_careers",
@@ -87258,7 +87258,7 @@
       "timeout": 45,
       "max_env": "GAUSSLABS_CAREERS_MAX_JOBS_PER_RUN",
       "enabled": true,
-      "notes": "Gausslabs Careers - Lever keyless postings API (api.lever.co/v0/postings/gausslabs?mode=json). CC hit ~17."
+      "notes": "Gausslabs Careers - Lever keyless postings API (api.lever.co/v0/postings/gausslabs?mode=json). CC hit ~17. CI run 49197973404: 15 rows exported (HF 429 tolerated where shown). Enabled."
     },
     {
       "code": "bloom_careers",
@@ -87267,7 +87267,7 @@
       "timeout": 45,
       "max_env": "BLOOM_CAREERS_MAX_JOBS_PER_RUN",
       "enabled": true,
-      "notes": "Bloom Careers - Lever keyless postings API (api.lever.co/v0/postings/bloom?mode=json). CC hit ~16."
+      "notes": "Bloom Careers - Lever keyless postings API (api.lever.co/v0/postings/bloom?mode=json). CC hit ~16. CI run 49197652291: 15 rows exported (HF 429 tolerated where shown). Enabled."
     },
     {
       "code": "mable_careers",
@@ -87276,7 +87276,7 @@
       "timeout": 45,
       "max_env": "MABLE_CAREERS_MAX_JOBS_PER_RUN",
       "enabled": true,
-      "notes": "Mable Careers - Lever keyless postings API (api.lever.co/v0/postings/mable?mode=json). CC hit ~16."
+      "notes": "Mable Careers - Lever keyless postings API (api.lever.co/v0/postings/mable?mode=json). CC hit ~16. CI run 49198256683: 16 rows exported (HF 429 tolerated where shown). Enabled."
     },
     {
       "code": "freedomsolarpower_careers",
@@ -87285,7 +87285,7 @@
       "timeout": 45,
       "max_env": "FREEDOMSOLARPOWER_CAREERS_MAX_JOBS_PER_RUN",
       "enabled": true,
-      "notes": "Freedomsolarpower Careers - Lever keyless postings API (api.lever.co/v0/postings/freedomsolarpower?mode=json). CC hit ~15."
+      "notes": "Freedomsolarpower Careers - Lever keyless postings API (api.lever.co/v0/postings/freedomsolarpower?mode=json). CC hit ~15. CI run 49197923141: 14 rows exported (HF 429 tolerated where shown). Enabled."
     },
     {
       "code": "americaatwork_careers",
@@ -87294,7 +87294,7 @@
       "timeout": 45,
       "max_env": "AMERICAATWORK_CAREERS_MAX_JOBS_PER_RUN",
       "enabled": true,
-      "notes": "Americaatwork Careers - Lever keyless postings API (api.lever.co/v0/postings/americaatwork?mode=json). CC hit ~13."
+      "notes": "Americaatwork Careers - Lever keyless postings API (api.lever.co/v0/postings/americaatwork?mode=json). CC hit ~13. CI run 49197604645: 11 rows exported (HF 429 tolerated where shown). Enabled."
     },
     {
       "code": "macquarietechnologygroup_careers",
@@ -87303,7 +87303,7 @@
       "timeout": 45,
       "max_env": "MACQUARIETECHNOLOGYGROUP_CAREERS_MAX_JOBS_PER_RUN",
       "enabled": true,
-      "notes": "Macquarietechnologygroup Careers - Lever keyless postings API (api.lever.co/v0/postings/macquarietechnologygroup?mode=json). CC hit ~13."
+      "notes": "Macquarietechnologygroup Careers - Lever keyless postings API (api.lever.co/v0/postings/macquarietechnologygroup?mode=json). CC hit ~13. CI run 49198286204: 13 rows exported (HF 429 tolerated where shown). Enabled."
     },
     {
       "code": "lodgify_careers",
@@ -87312,7 +87312,7 @@
       "timeout": 45,
       "max_env": "LODGIFY_CAREERS_MAX_JOBS_PER_RUN",
       "enabled": true,
-      "notes": "Lodgify Careers - Lever keyless postings API (api.lever.co/v0/postings/lodgify?mode=json). CC hit ~12."
+      "notes": "Lodgify Careers - Lever keyless postings API (api.lever.co/v0/postings/lodgify?mode=json). CC hit ~12. CI run 49198155537: 12 rows exported (HF 429 tolerated where shown). Enabled."
     },
     {
       "code": "ltaresearch_careers",
@@ -87321,7 +87321,7 @@
       "timeout": 45,
       "max_env": "LTARESEARCH_CAREERS_MAX_JOBS_PER_RUN",
       "enabled": true,
-      "notes": "Ltaresearch Careers - Lever keyless postings API (api.lever.co/v0/postings/ltaresearch?mode=json). CC hit ~12."
+      "notes": "Ltaresearch Careers - Lever keyless postings API (api.lever.co/v0/postings/ltaresearch?mode=json). CC hit ~12. CI run 49198207006: 11 rows exported (HF 429 tolerated where shown). Enabled."
     },
     {
       "code": "galepartners_careers",
@@ -87330,7 +87330,7 @@
       "timeout": 45,
       "max_env": "GALEPARTNERS_CAREERS_MAX_JOBS_PER_RUN",
       "enabled": true,
-      "notes": "Galepartners Careers - Lever keyless postings API (api.lever.co/v0/postings/galepartners?mode=json). CC hit ~11."
+      "notes": "Galepartners Careers - Lever keyless postings API (api.lever.co/v0/postings/galepartners?mode=json). CC hit ~11. CI run 49197948638: 11 rows exported (HF 429 tolerated where shown). Enabled."
     },
     {
       "code": "launchhousing_careers",
@@ -87339,7 +87339,7 @@
       "timeout": 45,
       "max_env": "LAUNCHHOUSING_CAREERS_MAX_JOBS_PER_RUN",
       "enabled": true,
-      "notes": "Launchhousing Careers - Lever keyless postings API (api.lever.co/v0/postings/launchhousing?mode=json). CC hit ~11."
+      "notes": "Launchhousing Careers - Lever keyless postings API (api.lever.co/v0/postings/launchhousing?mode=json). CC hit ~11. CI run 49198024635: 11 rows exported (HF 429 tolerated where shown). Enabled."
     },
     {
       "code": "pplm_careers",
@@ -87348,7 +87348,7 @@
       "timeout": 45,
       "max_env": "PPLM_CAREERS_MAX_JOBS_PER_RUN",
       "enabled": true,
-      "notes": "Pplm Careers - Lever keyless postings API (api.lever.co/v0/postings/pplm?mode=json). CC hit ~11."
+      "notes": "Pplm Careers - Lever keyless postings API (api.lever.co/v0/postings/pplm?mode=json). CC hit ~11. CI run 49198492150: 10 rows exported (HF 429 tolerated where shown). Enabled."
     },
     {
       "code": "amanotes_careers",
@@ -87356,8 +87356,8 @@
       "script": "scripts/run_html_scraper.py",
       "timeout": 45,
       "max_env": "AMANOTES_CAREERS_MAX_JOBS_PER_RUN",
-      "enabled": true,
-      "notes": "Amanotes Careers - Lever keyless postings API (api.lever.co/v0/postings/amanotes?mode=json). CC hit ~10."
+      "enabled": false,
+      "notes": "Amanotes Careers - Lever keyless postings API (api.lever.co/v0/postings/amanotes?mode=json). CC hit ~10. Disabled 2026-12-14: CI run 49197579646 persisted 0 rows (empty/degraded board)."
     },
     {
       "code": "masterborn_2_careers",
@@ -87366,7 +87366,7 @@
       "timeout": 45,
       "max_env": "MASTERBORN_2_CAREERS_MAX_JOBS_PER_RUN",
       "enabled": true,
-      "notes": "Masterborn 2 Careers - Lever keyless postings API (api.lever.co/v0/postings/masterborn-2?mode=json). CC hit ~10."
+      "notes": "Masterborn 2 Careers - Lever keyless postings API (api.lever.co/v0/postings/masterborn-2?mode=json). CC hit ~10. CI run 49198389191: 10 rows exported (HF 429 tolerated where shown). Enabled."
     },
     {
       "code": "ppmd_careers",
@@ -87375,7 +87375,7 @@
       "timeout": 45,
       "max_env": "PPMD_CAREERS_MAX_JOBS_PER_RUN",
       "enabled": true,
-      "notes": "Ppmd Careers - Lever keyless postings API (api.lever.co/v0/postings/ppmd?mode=json). CC hit ~10."
+      "notes": "Ppmd Careers - Lever keyless postings API (api.lever.co/v0/postings/ppmd?mode=json). CC hit ~10. CI run 49198518426: 10 rows exported (HF 429 tolerated where shown). Enabled."
     },
     {
       "code": "solidcore_careers",
@@ -87383,8 +87383,8 @@
       "script": "scripts/run_html_scraper.py",
       "timeout": 45,
       "max_env": "SOLIDCORE_CAREERS_MAX_JOBS_PER_RUN",
-      "enabled": true,
-      "notes": "Solidcore Careers - Lever keyless postings API (api.lever.co/v0/postings/solidcore?mode=json). CC hit ~283."
+      "enabled": false,
+      "notes": "Solidcore Careers - Lever keyless postings API (api.lever.co/v0/postings/solidcore?mode=json). CC hit ~283. Disabled 2026-12-14: CI run 49200008361 persisted 0 rows (empty/degraded board)."
     },
     {
       "code": "sila_careers",
@@ -87393,7 +87393,7 @@
       "timeout": 45,
       "max_env": "SILA_CAREERS_MAX_JOBS_PER_RUN",
       "enabled": true,
-      "notes": "Sila Careers - Lever keyless postings API (api.lever.co/v0/postings/sila?mode=json). CC hit ~214."
+      "notes": "Sila Careers - Lever keyless postings API (api.lever.co/v0/postings/sila?mode=json). CC hit ~214. CI run 49199785466: 56 rows exported (HF 429 tolerated where shown). Enabled."
     },
     {
       "code": "amityfdn_careers",
@@ -87402,7 +87402,7 @@
       "timeout": 45,
       "max_env": "AMITYFDN_CAREERS_MAX_JOBS_PER_RUN",
       "enabled": true,
-      "notes": "Amityfdn Careers - Lever keyless postings API (api.lever.co/v0/postings/amityfdn?mode=json). CC hit ~105."
+      "notes": "Amityfdn Careers - Lever keyless postings API (api.lever.co/v0/postings/amityfdn?mode=json). CC hit ~105. CI run 49198687303: 59 rows exported (HF 429 tolerated where shown). Enabled."
     },
     {
       "code": "jushico_careers",
@@ -87410,8 +87410,8 @@
       "script": "scripts/run_html_scraper.py",
       "timeout": 45,
       "max_env": "JUSHICO_CAREERS_MAX_JOBS_PER_RUN",
-      "enabled": true,
-      "notes": "Jushico Careers - Lever keyless postings API (api.lever.co/v0/postings/jushico?mode=json). CC hit ~87."
+      "enabled": false,
+      "notes": "Jushico Careers - Lever keyless postings API (api.lever.co/v0/postings/jushico?mode=json). CC hit ~87. Disabled 2026-12-14: CI run 49199310285 persisted 0 rows (empty/degraded board)."
     },
     {
       "code": "extremenetworks_careers",
@@ -87420,7 +87420,7 @@
       "timeout": 45,
       "max_env": "EXTREMENETWORKS_CAREERS_MAX_JOBS_PER_RUN",
       "enabled": true,
-      "notes": "Extremenetworks Careers - Lever keyless postings API (api.lever.co/v0/postings/extremenetworks?mode=json). CC hit ~69."
+      "notes": "Extremenetworks Careers - Lever keyless postings API (api.lever.co/v0/postings/extremenetworks?mode=json). CC hit ~69. CI run 49199134093: 51 rows exported (HF 429 tolerated where shown). Enabled."
     },
     {
       "code": "nitra_careers",
@@ -87429,7 +87429,7 @@
       "timeout": 45,
       "max_env": "NITRA_CAREERS_MAX_JOBS_PER_RUN",
       "enabled": true,
-      "notes": "Nitra Careers - Lever keyless postings API (api.lever.co/v0/postings/nitra?mode=json). CC hit ~65."
+      "notes": "Nitra Careers - Lever keyless postings API (api.lever.co/v0/postings/nitra?mode=json). CC hit ~65. CI run 49199533901: 57 rows exported (HF 429 tolerated where shown). Enabled."
     },
     {
       "code": "anavationllc_careers",
@@ -87438,7 +87438,7 @@
       "timeout": 45,
       "max_env": "ANAVATIONLLC_CAREERS_MAX_JOBS_PER_RUN",
       "enabled": true,
-      "notes": "Anavationllc Careers - Lever keyless postings API (api.lever.co/v0/postings/anavationllc?mode=json). CC hit ~59."
+      "notes": "Anavationllc Careers - Lever keyless postings API (api.lever.co/v0/postings/anavationllc?mode=json). CC hit ~59. CI run 49198712025: 59 rows exported (HF 429 tolerated where shown). Enabled."
     },
     {
       "code": "shopback_2_careers",
@@ -87447,7 +87447,7 @@
       "timeout": 45,
       "max_env": "SHOPBACK_2_CAREERS_MAX_JOBS_PER_RUN",
       "enabled": true,
-      "notes": "Shopback 2 Careers - Lever keyless postings API (api.lever.co/v0/postings/shopback-2?mode=json). CC hit ~59."
+      "notes": "Shopback 2 Careers - Lever keyless postings API (api.lever.co/v0/postings/shopback-2?mode=json). CC hit ~59. CI run 49199711352: 59 rows exported (HF 429 tolerated where shown). Enabled."
     },
     {
       "code": "erg_careers",
@@ -87456,7 +87456,7 @@
       "timeout": 45,
       "max_env": "ERG_CAREERS_MAX_JOBS_PER_RUN",
       "enabled": true,
-      "notes": "Erg Careers - Lever keyless postings API (api.lever.co/v0/postings/erg?mode=json). CC hit ~55."
+      "notes": "Erg Careers - Lever keyless postings API (api.lever.co/v0/postings/erg?mode=json). CC hit ~55. CI run 49199060801: 55 rows exported (HF 429 tolerated where shown). Enabled."
     },
     {
       "code": "elfbeauty_careers",
@@ -87464,8 +87464,8 @@
       "script": "scripts/run_html_scraper.py",
       "timeout": 45,
       "max_env": "ELFBEAUTY_CAREERS_MAX_JOBS_PER_RUN",
-      "enabled": true,
-      "notes": "Elfbeauty Careers - Lever keyless postings API (api.lever.co/v0/postings/elfbeauty?mode=json). CC hit ~54."
+      "enabled": false,
+      "notes": "Elfbeauty Careers - Lever keyless postings API (api.lever.co/v0/postings/elfbeauty?mode=json). CC hit ~54. Disabled 2026-12-14: CI run 49198893844 persisted 0 rows (empty/degraded board)."
     },
     {
       "code": "dreamgolf_careers",
@@ -87474,7 +87474,7 @@
       "timeout": 45,
       "max_env": "DREAMGOLF_CAREERS_MAX_JOBS_PER_RUN",
       "enabled": true,
-      "notes": "Dreamgolf Careers - Lever keyless postings API (api.lever.co/v0/postings/dreamgolf?mode=json). CC hit ~48."
+      "notes": "Dreamgolf Careers - Lever keyless postings API (api.lever.co/v0/postings/dreamgolf?mode=json). CC hit ~48. CI run 49198762465: 40 rows exported (HF 429 tolerated where shown). Enabled."
     },
     {
       "code": "alimentiv_2_careers",
@@ -87483,7 +87483,7 @@
       "timeout": 45,
       "max_env": "ALIMENTIV_2_CAREERS_MAX_JOBS_PER_RUN",
       "enabled": true,
-      "notes": "Alimentiv 2 Careers - Lever keyless postings API (api.lever.co/v0/postings/alimentiv-2?mode=json). CC hit ~45."
+      "notes": "Alimentiv 2 Careers - Lever keyless postings API (api.lever.co/v0/postings/alimentiv-2?mode=json). CC hit ~45. CI run 49198638054: 45 rows exported (HF 429 tolerated where shown). Enabled."
     },
     {
       "code": "aldar_careers",
@@ -87492,7 +87492,7 @@
       "timeout": 45,
       "max_env": "ALDAR_CAREERS_MAX_JOBS_PER_RUN",
       "enabled": true,
-      "notes": "Aldar Careers - Lever keyless postings API (api.lever.co/v0/postings/aldar?mode=json). CC hit ~44."
+      "notes": "Aldar Careers - Lever keyless postings API (api.lever.co/v0/postings/aldar?mode=json). CC hit ~44. CI run 49198613552: 36 rows exported (HF 429 tolerated where shown). Enabled."
     },
     {
       "code": "significanceinc_careers",
@@ -87501,7 +87501,7 @@
       "timeout": 45,
       "max_env": "SIGNIFICANCEINC_CAREERS_MAX_JOBS_PER_RUN",
       "enabled": true,
-      "notes": "Significanceinc Careers - Lever keyless postings API (api.lever.co/v0/postings/significanceinc?mode=json). CC hit ~42."
+      "notes": "Significanceinc Careers - Lever keyless postings API (api.lever.co/v0/postings/significanceinc?mode=json). CC hit ~42. CI run 49199761785: 42 rows exported (HF 429 tolerated where shown). Enabled."
     },
     {
       "code": "nahc_careers",
@@ -87510,7 +87510,7 @@
       "timeout": 45,
       "max_env": "NAHC_CAREERS_MAX_JOBS_PER_RUN",
       "enabled": true,
-      "notes": "Nahc Careers - Lever keyless postings API (api.lever.co/v0/postings/nahc?mode=json). CC hit ~39."
+      "notes": "Nahc Careers - Lever keyless postings API (api.lever.co/v0/postings/nahc?mode=json). CC hit ~39. CI run 49199361300: 26 rows exported (HF 429 tolerated where shown). Enabled."
     },
     {
       "code": "fehrandpeers_careers",
@@ -87519,7 +87519,7 @@
       "timeout": 45,
       "max_env": "FEHRANDPEERS_CAREERS_MAX_JOBS_PER_RUN",
       "enabled": true,
-      "notes": "Fehrandpeers Careers - Lever keyless postings API (api.lever.co/v0/postings/fehrandpeers?mode=json). CC hit ~38."
+      "notes": "Fehrandpeers Careers - Lever keyless postings API (api.lever.co/v0/postings/fehrandpeers?mode=json). CC hit ~38. CI run 49199158720: 38 rows exported (HF 429 tolerated where shown). Enabled."
     },
     {
       "code": "drivetrain_careers",
@@ -87528,7 +87528,7 @@
       "timeout": 45,
       "max_env": "DRIVETRAIN_CAREERS_MAX_JOBS_PER_RUN",
       "enabled": true,
-      "notes": "Drivetrain Careers - Lever keyless postings API (api.lever.co/v0/postings/drivetrain?mode=json). CC hit ~37."
+      "notes": "Drivetrain Careers - Lever keyless postings API (api.lever.co/v0/postings/drivetrain?mode=json). CC hit ~37. CI run 49198786389: 36 rows exported (HF 429 tolerated where shown). Enabled."
     },
     {
       "code": "sandboxvr_careers",
@@ -87537,7 +87537,7 @@
       "timeout": 45,
       "max_env": "SANDBOXVR_CAREERS_MAX_JOBS_PER_RUN",
       "enabled": true,
-      "notes": "Sandboxvr Careers - Lever keyless postings API (api.lever.co/v0/postings/sandboxvr?mode=json). CC hit ~36."
+      "notes": "Sandboxvr Careers - Lever keyless postings API (api.lever.co/v0/postings/sandboxvr?mode=json). CC hit ~36. CI run 49199661756: 36 rows exported (HF 429 tolerated where shown). Enabled."
     },
     {
       "code": "fixinssoulkitchen_careers",
@@ -87546,7 +87546,7 @@
       "timeout": 45,
       "max_env": "FIXINSSOULKITCHEN_CAREERS_MAX_JOBS_PER_RUN",
       "enabled": true,
-      "notes": "Fixinssoulkitchen Careers - Lever keyless postings API (api.lever.co/v0/postings/fixinssoulkitchen?mode=json). CC hit ~35."
+      "notes": "Fixinssoulkitchen Careers - Lever keyless postings API (api.lever.co/v0/postings/fixinssoulkitchen?mode=json). CC hit ~35. CI run 49199236507: 34 rows exported (HF 429 tolerated where shown). Enabled."
     },
     {
       "code": "entrata_careers",
@@ -87555,7 +87555,7 @@
       "timeout": 45,
       "max_env": "ENTRATA_CAREERS_MAX_JOBS_PER_RUN",
       "enabled": true,
-      "notes": "Entrata Careers - Lever keyless postings API (api.lever.co/v0/postings/entrata?mode=json). CC hit ~32."
+      "notes": "Entrata Careers - Lever keyless postings API (api.lever.co/v0/postings/entrata?mode=json). CC hit ~32. CI run 49198984101: 31 rows exported (HF 429 tolerated where shown). Enabled."
     },
     {
       "code": "er_meds_careers",
@@ -87564,7 +87564,7 @@
       "timeout": 45,
       "max_env": "ER_MEDS_CAREERS_MAX_JOBS_PER_RUN",
       "enabled": true,
-      "notes": "Er Meds Careers - Lever keyless postings API (api.lever.co/v0/postings/er-meds?mode=json). CC hit ~29."
+      "notes": "Er Meds Careers - Lever keyless postings API (api.lever.co/v0/postings/er-meds?mode=json). CC hit ~29. CI run 49199034373: 27 rows exported (HF 429 tolerated where shown). Enabled."
     },
     {
       "code": "newwestern_careers",
@@ -87572,8 +87572,8 @@
       "script": "scripts/run_html_scraper.py",
       "timeout": 45,
       "max_env": "NEWWESTERN_CAREERS_MAX_JOBS_PER_RUN",
-      "enabled": true,
-      "notes": "Newwestern Careers - Lever keyless postings API (api.lever.co/v0/postings/newwestern?mode=json). CC hit ~29."
+      "enabled": false,
+      "notes": "Newwestern Careers - Lever keyless postings API (api.lever.co/v0/postings/newwestern?mode=json). CC hit ~29. Disabled 2026-12-14: CI run 49199446147 persisted 0 rows (empty/degraded board)."
     },
     {
       "code": "oddin_careers",
@@ -87582,7 +87582,7 @@
       "timeout": 45,
       "max_env": "ODDIN_CAREERS_MAX_JOBS_PER_RUN",
       "enabled": true,
-      "notes": "Oddin Careers - Lever keyless postings API (api.lever.co/v0/postings/oddin?mode=json). CC hit ~29."
+      "notes": "Oddin Careers - Lever keyless postings API (api.lever.co/v0/postings/oddin?mode=json). CC hit ~29. CI run 49199584666: 29 rows exported (HF 429 tolerated where shown). Enabled."
     },
     {
       "code": "nexuse_group_careers",
@@ -87590,8 +87590,8 @@
       "script": "scripts/run_html_scraper.py",
       "timeout": 45,
       "max_env": "NEXUSE_GROUP_CAREERS_MAX_JOBS_PER_RUN",
-      "enabled": true,
-      "notes": "Nexuse Group Careers - Lever keyless postings API (api.lever.co/v0/postings/nexuse-group?mode=json). CC hit ~27."
+      "enabled": false,
+      "notes": "Nexuse Group Careers - Lever keyless postings API (api.lever.co/v0/postings/nexuse-group?mode=json). CC hit ~27. Disabled 2026-12-14: CI run 49199504240 persisted 0 rows (empty/degraded board)."
     },
     {
       "code": "vacancies_careers",
@@ -87599,8 +87599,8 @@
       "script": "scripts/run_html_scraper.py",
       "timeout": 45,
       "max_env": "VACANCIES_CAREERS_MAX_JOBS_PER_RUN",
-      "enabled": true,
-      "notes": "Vacancies Careers - Lever keyless postings API (api.lever.co/v0/postings/vacancies?mode=json). CC hit ~27."
+      "enabled": false,
+      "notes": "Vacancies Careers - Lever keyless postings API (api.lever.co/v0/postings/vacancies?mode=json). CC hit ~27. Disabled 2026-12-14: CI run 49200085128 persisted 0 rows (empty/degraded board)."
     },
     {
       "code": "fireworkhq_careers",
@@ -87609,7 +87609,7 @@
       "timeout": 45,
       "max_env": "FIREWORKHQ_CAREERS_MAX_JOBS_PER_RUN",
       "enabled": true,
-      "notes": "Fireworkhq Careers - Lever keyless postings API (api.lever.co/v0/postings/fireworkhq?mode=json). CC hit ~25."
+      "notes": "Fireworkhq Careers - Lever keyless postings API (api.lever.co/v0/postings/fireworkhq?mode=json). CC hit ~25. CI run 49199210510: 16 rows exported (HF 429 tolerated where shown). Enabled."
     },
     {
       "code": "edgeofs_careers",
@@ -87618,7 +87618,7 @@
       "timeout": 45,
       "max_env": "EDGEOFS_CAREERS_MAX_JOBS_PER_RUN",
       "enabled": true,
-      "notes": "Edgeofs Careers - Lever keyless postings API (api.lever.co/v0/postings/edgeofs?mode=json). CC hit ~24."
+      "notes": "Edgeofs Careers - Lever keyless postings API (api.lever.co/v0/postings/edgeofs?mode=json). CC hit ~24. CI run 49198836452: 24 rows exported (HF 429 tolerated where shown). Enabled."
     },
     {
       "code": "skylineconstruction_careers",
@@ -87627,7 +87627,7 @@
       "timeout": 45,
       "max_env": "SKYLINECONSTRUCTION_CAREERS_MAX_JOBS_PER_RUN",
       "enabled": true,
-      "notes": "Skylineconstruction Careers - Lever keyless postings API (api.lever.co/v0/postings/skylineconstruction?mode=json). CC hit ~24."
+      "notes": "Skylineconstruction Careers - Lever keyless postings API (api.lever.co/v0/postings/skylineconstruction?mode=json). CC hit ~24. CI run 49199833022: 24 rows exported (HF 429 tolerated where shown). Enabled."
     },
     {
       "code": "dreamgames_careers",
@@ -87636,7 +87636,7 @@
       "timeout": 45,
       "max_env": "DREAMGAMES_CAREERS_MAX_JOBS_PER_RUN",
       "enabled": true,
-      "notes": "Dreamgames Careers - Lever keyless postings API (api.lever.co/v0/postings/dreamgames?mode=json). CC hit ~22."
+      "notes": "Dreamgames Careers - Lever keyless postings API (api.lever.co/v0/postings/dreamgames?mode=json). CC hit ~22. CI run 49198737138: 22 rows exported (HF 429 tolerated where shown). Enabled."
     },
     {
       "code": "eliyan_careers",
@@ -87644,8 +87644,8 @@
       "script": "scripts/run_html_scraper.py",
       "timeout": 45,
       "max_env": "ELIYAN_CAREERS_MAX_JOBS_PER_RUN",
-      "enabled": true,
-      "notes": "Eliyan Careers - Lever keyless postings API (api.lever.co/v0/postings/eliyan?mode=json). CC hit ~22."
+      "enabled": false,
+      "notes": "Eliyan Careers - Lever keyless postings API (api.lever.co/v0/postings/eliyan?mode=json). CC hit ~22. Disabled 2026-12-14: CI run 49198926397 persisted 0 rows (empty/degraded board)."
     },
     {
       "code": "endpointclinical_careers",
@@ -87653,8 +87653,8 @@
       "script": "scripts/run_html_scraper.py",
       "timeout": 45,
       "max_env": "ENDPOINTCLINICAL_CAREERS_MAX_JOBS_PER_RUN",
-      "enabled": true,
-      "notes": "Endpointclinical Careers - Lever keyless postings API (api.lever.co/v0/postings/endpointclinical?mode=json). CC hit ~22."
+      "enabled": false,
+      "notes": "Endpointclinical Careers - Lever keyless postings API (api.lever.co/v0/postings/endpointclinical?mode=json). CC hit ~22. Disabled 2026-12-14: CI run 49198956535 persisted 0 rows (empty/degraded board)."
     },
     {
       "code": "shyftlabs_careers",
@@ -87663,7 +87663,7 @@
       "timeout": 45,
       "max_env": "SHYFTLABS_CAREERS_MAX_JOBS_PER_RUN",
       "enabled": true,
-      "notes": "Shyftlabs Careers - Lever keyless postings API (api.lever.co/v0/postings/shyftlabs?mode=json). CC hit ~22."
+      "notes": "Shyftlabs Careers - Lever keyless postings API (api.lever.co/v0/postings/shyftlabs?mode=json). CC hit ~22. CI run 49199736974: 15 rows exported (HF 429 tolerated where shown). Enabled."
     },
     {
       "code": "salesdemo_jr_careers",
@@ -87672,7 +87672,7 @@
       "timeout": 45,
       "max_env": "SALESDEMO_JR_CAREERS_MAX_JOBS_PER_RUN",
       "enabled": true,
-      "notes": "Salesdemo Jr Careers - Lever keyless postings API (api.lever.co/v0/postings/salesdemo-jr?mode=json). CC hit ~21."
+      "notes": "Salesdemo Jr Careers - Lever keyless postings API (api.lever.co/v0/postings/salesdemo-jr?mode=json). CC hit ~21. CI run 49199636037: 21 rows exported (HF 429 tolerated where shown). Enabled."
     },
     {
       "code": "smartenergy_careers",
@@ -87681,7 +87681,7 @@
       "timeout": 45,
       "max_env": "SMARTENERGY_CAREERS_MAX_JOBS_PER_RUN",
       "enabled": true,
-      "notes": "Smartenergy Careers - Lever keyless postings API (api.lever.co/v0/postings/smartenergy?mode=json). CC hit ~21."
+      "notes": "Smartenergy Careers - Lever keyless postings API (api.lever.co/v0/postings/smartenergy?mode=json). CC hit ~21. CI run 49199905733: 21 rows exported (HF 429 tolerated where shown). Enabled."
     },
     {
       "code": "economicmodeling_careers",
@@ -87690,7 +87690,7 @@
       "timeout": 45,
       "max_env": "ECONOMICMODELING_CAREERS_MAX_JOBS_PER_RUN",
       "enabled": true,
-      "notes": "Economicmodeling Careers - Lever keyless postings API (api.lever.co/v0/postings/economicmodeling?mode=json). CC hit ~20."
+      "notes": "Economicmodeling Careers - Lever keyless postings API (api.lever.co/v0/postings/economicmodeling?mode=json). CC hit ~20. CI run 49198809848: 17 rows exported (HF 429 tolerated where shown). Enabled."
     },
     {
       "code": "equativ_careers",
@@ -87699,7 +87699,7 @@
       "timeout": 45,
       "max_env": "EQUATIV_CAREERS_MAX_JOBS_PER_RUN",
       "enabled": true,
-      "notes": "Equativ Careers - Lever keyless postings API (api.lever.co/v0/postings/equativ?mode=json). CC hit ~20."
+      "notes": "Equativ Careers - Lever keyless postings API (api.lever.co/v0/postings/equativ?mode=json). CC hit ~20. CI run 49199009796: 19 rows exported (HF 429 tolerated where shown). Enabled."
     },
     {
       "code": "jetsupport_careers",
@@ -87708,7 +87708,7 @@
       "timeout": 45,
       "max_env": "JETSUPPORT_CAREERS_MAX_JOBS_PER_RUN",
       "enabled": true,
-      "notes": "Jetsupport Careers - Lever keyless postings API (api.lever.co/v0/postings/jetsupport?mode=json). CC hit ~18."
+      "notes": "Jetsupport Careers - Lever keyless postings API (api.lever.co/v0/postings/jetsupport?mode=json). CC hit ~18. CI run 49199285644: 18 rows exported (HF 429 tolerated where shown). Enabled."
     },
     {
       "code": "netomi_careers",
@@ -87717,7 +87717,7 @@
       "timeout": 45,
       "max_env": "NETOMI_CAREERS_MAX_JOBS_PER_RUN",
       "enabled": true,
-      "notes": "Netomi Careers - Lever keyless postings API (api.lever.co/v0/postings/netomi?mode=json). CC hit ~18."
+      "notes": "Netomi Careers - Lever keyless postings API (api.lever.co/v0/postings/netomi?mode=json). CC hit ~18. CI run 49199413496: 18 rows exported (HF 429 tolerated where shown). Enabled."
     },
     {
       "code": "next_health_careers",
@@ -87725,8 +87725,8 @@
       "script": "scripts/run_html_scraper.py",
       "timeout": 45,
       "max_env": "NEXT_HEALTH_CAREERS_MAX_JOBS_PER_RUN",
-      "enabled": true,
-      "notes": "Next Health Careers - Lever keyless postings API (api.lever.co/v0/postings/next-health?mode=json). CC hit ~18."
+      "enabled": false,
+      "notes": "Next Health Careers - Lever keyless postings API (api.lever.co/v0/postings/next-health?mode=json). CC hit ~18. Disabled 2026-12-14: CI run 49199476216 persisted 0 rows (empty/degraded board)."
     },
     {
       "code": "sar_careers",
@@ -87735,7 +87735,7 @@
       "timeout": 45,
       "max_env": "SAR_CAREERS_MAX_JOBS_PER_RUN",
       "enabled": true,
-      "notes": "Sar Careers - Lever keyless postings API (api.lever.co/v0/postings/sar?mode=json). CC hit ~18."
+      "notes": "Sar Careers - Lever keyless postings API (api.lever.co/v0/postings/sar?mode=json). CC hit ~18. CI run 49199686589: 18 rows exported (HF 429 tolerated where shown). Enabled."
     },
     {
       "code": "skyways_careers",
@@ -87744,7 +87744,7 @@
       "timeout": 45,
       "max_env": "SKYWAYS_CAREERS_MAX_JOBS_PER_RUN",
       "enabled": true,
-      "notes": "Skyways Careers - Lever keyless postings API (api.lever.co/v0/postings/skyways?mode=json). CC hit ~18."
+      "notes": "Skyways Careers - Lever keyless postings API (api.lever.co/v0/postings/skyways?mode=json). CC hit ~18. CI run 49199856860: 18 rows exported (HF 429 tolerated where shown). Enabled."
     },
     {
       "code": "uvcyber_careers",
@@ -87752,8 +87752,8 @@
       "script": "scripts/run_html_scraper.py",
       "timeout": 45,
       "max_env": "UVCYBER_CAREERS_MAX_JOBS_PER_RUN",
-      "enabled": true,
-      "notes": "Uvcyber Careers - Lever keyless postings API (api.lever.co/v0/postings/uvcyber?mode=json). CC hit ~18."
+      "enabled": false,
+      "notes": "Uvcyber Careers - Lever keyless postings API (api.lever.co/v0/postings/uvcyber?mode=json). CC hit ~18. Disabled 2026-12-14: CI run 49200060024 persisted 0 rows (empty/degraded board)."
     },
     {
       "code": "eleks_careers",
@@ -87761,8 +87761,8 @@
       "script": "scripts/run_html_scraper.py",
       "timeout": 45,
       "max_env": "ELEKS_CAREERS_MAX_JOBS_PER_RUN",
-      "enabled": true,
-      "notes": "Eleks Careers - Lever keyless postings API (api.lever.co/v0/postings/eleks?mode=json). CC hit ~17."
+      "enabled": false,
+      "notes": "Eleks Careers - Lever keyless postings API (api.lever.co/v0/postings/eleks?mode=json). CC hit ~17. Disabled 2026-12-14: CI run 49198864890 persisted 0 rows (empty/degraded board)."
     },
     {
       "code": "esrtreit_careers",
@@ -87771,7 +87771,7 @@
       "timeout": 45,
       "max_env": "ESRTREIT_CAREERS_MAX_JOBS_PER_RUN",
       "enabled": true,
-      "notes": "Esrtreit Careers - Lever keyless postings API (api.lever.co/v0/postings/esrtreit?mode=json). CC hit ~17."
+      "notes": "Esrtreit Careers - Lever keyless postings API (api.lever.co/v0/postings/esrtreit?mode=json). CC hit ~17. CI run 49199084903: 17 rows exported (HF 429 tolerated where shown). Enabled."
     },
     {
       "code": "insify_careers",
@@ -87780,7 +87780,7 @@
       "timeout": 45,
       "max_env": "INSIFY_CAREERS_MAX_JOBS_PER_RUN",
       "enabled": true,
-      "notes": "Insify Careers - Lever keyless postings API (api.lever.co/v0/postings/insify?mode=json). CC hit ~17."
+      "notes": "Insify Careers - Lever keyless postings API (api.lever.co/v0/postings/insify?mode=json). CC hit ~17. CI run 49199260770: 15 rows exported (HF 429 tolerated where shown). Enabled."
     },
     {
       "code": "nainnorcal_careers",
@@ -87789,7 +87789,7 @@
       "timeout": 45,
       "max_env": "NAINNORCAL_CAREERS_MAX_JOBS_PER_RUN",
       "enabled": true,
-      "notes": "Nainnorcal Careers - Lever keyless postings API (api.lever.co/v0/postings/nainnorcal?mode=json). CC hit ~17."
+      "notes": "Nainnorcal Careers - Lever keyless postings API (api.lever.co/v0/postings/nainnorcal?mode=json). CC hit ~17. CI run 49199387479: 17 rows exported (HF 429 tolerated where shown). Enabled."
     },
     {
       "code": "nolapublicschools_careers",
@@ -87797,8 +87797,8 @@
       "script": "scripts/run_html_scraper.py",
       "timeout": 45,
       "max_env": "NOLAPUBLICSCHOOLS_CAREERS_MAX_JOBS_PER_RUN",
-      "enabled": true,
-      "notes": "Nolapublicschools Careers - Lever keyless postings API (api.lever.co/v0/postings/nolapublicschools?mode=json). CC hit ~17."
+      "enabled": false,
+      "notes": "Nolapublicschools Careers - Lever keyless postings API (api.lever.co/v0/postings/nolapublicschools?mode=json). CC hit ~17. Disabled 2026-12-14: CI run 49199559191 persisted 0 rows (empty/degraded board)."
     },
     {
       "code": "snappr_careers",
@@ -87807,7 +87807,7 @@
       "timeout": 45,
       "max_env": "SNAPPR_CAREERS_MAX_JOBS_PER_RUN",
       "enabled": true,
-      "notes": "Snappr Careers - Lever keyless postings API (api.lever.co/v0/postings/snappr?mode=json). CC hit ~17."
+      "notes": "Snappr Careers - Lever keyless postings API (api.lever.co/v0/postings/snappr?mode=json). CC hit ~17. CI run 49199954711: 17 rows exported (HF 429 tolerated where shown). Enabled."
     },
     {
       "code": "solarlandscape_careers",
@@ -87815,8 +87815,8 @@
       "script": "scripts/run_html_scraper.py",
       "timeout": 45,
       "max_env": "SOLARLANDSCAPE_CAREERS_MAX_JOBS_PER_RUN",
-      "enabled": true,
-      "notes": "Solarlandscape Careers - Lever keyless postings API (api.lever.co/v0/postings/solarlandscape?mode=json). CC hit ~17."
+      "enabled": false,
+      "notes": "Solarlandscape Careers - Lever keyless postings API (api.lever.co/v0/postings/solarlandscape?mode=json). CC hit ~17. Disabled 2026-12-14: CI run 49199981013 persisted 0 rows (empty/degraded board)."
     },
     {
       "code": "valdera_careers",
@@ -87825,7 +87825,7 @@
       "timeout": 45,
       "max_env": "VALDERA_CAREERS_MAX_JOBS_PER_RUN",
       "enabled": true,
-      "notes": "Valdera Careers - Lever keyless postings API (api.lever.co/v0/postings/valdera?mode=json). CC hit ~17."
+      "notes": "Valdera Careers - Lever keyless postings API (api.lever.co/v0/postings/valdera?mode=json). CC hit ~17. CI run 49200110496: 13 rows exported (HF 429 tolerated where shown). Enabled."
     },
     {
       "code": "safran_ai_careers",
@@ -87834,7 +87834,7 @@
       "timeout": 45,
       "max_env": "SAFRAN_AI_CAREERS_MAX_JOBS_PER_RUN",
       "enabled": true,
-      "notes": "Safran Ai Careers - Lever keyless postings API (api.lever.co/v0/postings/safran-ai?mode=json). CC hit ~16."
+      "notes": "Safran Ai Careers - Lever keyless postings API (api.lever.co/v0/postings/safran-ai?mode=json). CC hit ~16. CI run 49199611357: 16 rows exported (HF 429 tolerated where shown). Enabled."
     },
     {
       "code": "sonatype_careers",
@@ -87842,8 +87842,8 @@
       "script": "scripts/run_html_scraper.py",
       "timeout": 45,
       "max_env": "SONATYPE_CAREERS_MAX_JOBS_PER_RUN",
-      "enabled": true,
-      "notes": "Sonatype Careers - Lever keyless postings API (api.lever.co/v0/postings/sonatype?mode=json). CC hit ~16."
+      "enabled": false,
+      "notes": "Sonatype Careers - Lever keyless postings API (api.lever.co/v0/postings/sonatype?mode=json). CC hit ~16. Disabled 2026-12-14: CI run 49200035895 persisted 0 rows (empty/degraded board)."
     },
     {
       "code": "aipconnect_careers",
@@ -87852,7 +87852,7 @@
       "timeout": 45,
       "max_env": "AIPCONNECT_CAREERS_MAX_JOBS_PER_RUN",
       "enabled": true,
-      "notes": "Aipconnect Careers - Lever keyless postings API (api.lever.co/v0/postings/aipconnect?mode=json). CC hit ~15."
+      "notes": "Aipconnect Careers - Lever keyless postings API (api.lever.co/v0/postings/aipconnect?mode=json). CC hit ~15. CI run 49198590288: 11 rows exported (HF 429 tolerated where shown). Enabled."
     },
     {
       "code": "everlywell_careers",
@@ -87861,7 +87861,7 @@
       "timeout": 45,
       "max_env": "EVERLYWELL_CAREERS_MAX_JOBS_PER_RUN",
       "enabled": true,
-      "notes": "Everlywell Careers - Lever keyless postings API (api.lever.co/v0/postings/everlywell?mode=json). CC hit ~15."
+      "notes": "Everlywell Careers - Lever keyless postings API (api.lever.co/v0/postings/everlywell?mode=json). CC hit ~15. CI run 49199109488: 15 rows exported (HF 429 tolerated where shown). Enabled."
     },
     {
       "code": "firemon_careers",
@@ -87870,7 +87870,7 @@
       "timeout": 45,
       "max_env": "FIREMON_CAREERS_MAX_JOBS_PER_RUN",
       "enabled": true,
-      "notes": "Firemon Careers - Lever keyless postings API (api.lever.co/v0/postings/firemon?mode=json). CC hit ~15."
+      "notes": "Firemon Careers - Lever keyless postings API (api.lever.co/v0/postings/firemon?mode=json). CC hit ~15. CI run 49199183545: 10 rows exported (HF 429 tolerated where shown). Enabled."
     },
     {
       "code": "sitetracker_careers",
@@ -87879,7 +87879,7 @@
       "timeout": 45,
       "max_env": "SITETRACKER_CAREERS_MAX_JOBS_PER_RUN",
       "enabled": true,
-      "notes": "Sitetracker Careers - Lever keyless postings API (api.lever.co/v0/postings/sitetracker?mode=json). CC hit ~15."
+      "notes": "Sitetracker Careers - Lever keyless postings API (api.lever.co/v0/postings/sitetracker?mode=json). CC hit ~15. CI run 49199808687: 13 rows exported (HF 429 tolerated where shown). Enabled."
     },
     {
       "code": "mytos_careers",
@@ -87888,7 +87888,7 @@
       "timeout": 45,
       "max_env": "MYTOS_CAREERS_MAX_JOBS_PER_RUN",
       "enabled": true,
-      "notes": "Mytos Careers - Lever keyless postings API (api.lever.co/v0/postings/mytos?mode=json). CC hit ~14."
+      "notes": "Mytos Careers - Lever keyless postings API (api.lever.co/v0/postings/mytos?mode=json). CC hit ~14. CI run 49199336244: 14 rows exported (HF 429 tolerated where shown). Enabled."
     },
     {
       "code": "smiledigitalhealth_careers",
@@ -87897,7 +87897,7 @@
       "timeout": 45,
       "max_env": "SMILEDIGITALHEALTH_CAREERS_MAX_JOBS_PER_RUN",
       "enabled": true,
-      "notes": "Smiledigitalhealth Careers - Lever keyless postings API (api.lever.co/v0/postings/smiledigitalhealth?mode=json). CC hit ~14."
+      "notes": "Smiledigitalhealth Careers - Lever keyless postings API (api.lever.co/v0/postings/smiledigitalhealth?mode=json). CC hit ~14. CI run 49199929876: 14 rows exported (HF 429 tolerated where shown). Enabled."
     },
     {
       "code": "smarsh_careers",
@@ -87906,7 +87906,7 @@
       "timeout": 45,
       "max_env": "SMARSH_CAREERS_MAX_JOBS_PER_RUN",
       "enabled": true,
-      "notes": "Smarsh Careers - Lever keyless postings API (api.lever.co/v0/postings/smarsh?mode=json). CC hit ~13."
+      "notes": "Smarsh Careers - Lever keyless postings API (api.lever.co/v0/postings/smarsh?mode=json). CC hit ~13. CI run 49199879983: 13 rows exported (HF 429 tolerated where shown). Enabled."
     },
     {
       "code": "alliedreit_careers",
@@ -87915,7 +87915,7 @@
       "timeout": 45,
       "max_env": "ALLIEDREIT_CAREERS_MAX_JOBS_PER_RUN",
       "enabled": true,
-      "notes": "Alliedreit Careers - Lever keyless postings API (api.lever.co/v0/postings/alliedreit?mode=json). CC hit ~12."
+      "notes": "Alliedreit Careers - Lever keyless postings API (api.lever.co/v0/postings/alliedreit?mode=json). CC hit ~12. CI run 49198662853: 12 rows exported (HF 429 tolerated where shown). Enabled."
     },
     {
       "code": "alluxio_careers",
@@ -87924,7 +87924,7 @@
       "timeout": 45,
       "max_env": "ALLUXIO_CAREERS_MAX_JOBS_PER_RUN",
       "enabled": true,
-      "notes": "Alluxio Careers - Lever keyless postings API (api.lever.co/v0/postings/alluxio?mode=json). CC hit ~12."
+      "notes": "Alluxio Careers - Lever keyless postings API (api.lever.co/v0/postings/alluxio?mode=json). CC hit ~12. CI run 49200136156: 3 rows exported (HF 429 tolerated where shown). Enabled."
     },
     {
       "code": "drivemode_careers",
@@ -87933,7 +87933,7 @@
       "timeout": 45,
       "max_env": "DRIVEMODE_CAREERS_MAX_JOBS_PER_RUN",
       "enabled": true,
-      "notes": "Drivemode Careers - Lever keyless postings API (api.lever.co/v0/postings/drivemode?mode=json). CC hit ~12."
+      "notes": "Drivemode Careers - Lever keyless postings API (api.lever.co/v0/postings/drivemode?mode=json). CC hit ~12. CI run 49200209533: 11 rows exported (HF 429 tolerated where shown). Enabled."
     },
     {
       "code": "egenesisbio_careers",
@@ -87942,7 +87942,7 @@
       "timeout": 45,
       "max_env": "EGENESISBIO_CAREERS_MAX_JOBS_PER_RUN",
       "enabled": true,
-      "notes": "Egenesisbio Careers - Lever keyless postings API (api.lever.co/v0/postings/egenesisbio?mode=json). CC hit ~12."
+      "notes": "Egenesisbio Careers - Lever keyless postings API (api.lever.co/v0/postings/egenesisbio?mode=json). CC hit ~12. CI run 49200259248: 12 rows exported (HF 429 tolerated where shown). Enabled."
     },
     {
       "code": "enablecomp_careers",
@@ -87951,7 +87951,7 @@
       "timeout": 45,
       "max_env": "ENABLECOMP_CAREERS_MAX_JOBS_PER_RUN",
       "enabled": true,
-      "notes": "Enablecomp Careers - Lever keyless postings API (api.lever.co/v0/postings/enablecomp?mode=json). CC hit ~12."
+      "notes": "Enablecomp Careers - Lever keyless postings API (api.lever.co/v0/postings/enablecomp?mode=json). CC hit ~12. CI run 49200283953: 11 rows exported (HF 429 tolerated where shown). Enabled."
     },
     {
       "code": "omnisend_careers",
@@ -87960,7 +87960,7 @@
       "timeout": 45,
       "max_env": "OMNISEND_CAREERS_MAX_JOBS_PER_RUN",
       "enabled": true,
-      "notes": "Omnisend Careers - Lever keyless postings API (api.lever.co/v0/postings/omnisend?mode=json). CC hit ~12."
+      "notes": "Omnisend Careers - Lever keyless postings API (api.lever.co/v0/postings/omnisend?mode=json). CC hit ~12. CI run 49200491273: 11 rows exported (HF 429 tolerated where shown). Enabled."
     },
     {
       "code": "doxel_careers",
@@ -87968,8 +87968,8 @@
       "script": "scripts/run_html_scraper.py",
       "timeout": 45,
       "max_env": "DOXEL_CAREERS_MAX_JOBS_PER_RUN",
-      "enabled": true,
-      "notes": "Doxel Careers - Lever keyless postings API (api.lever.co/v0/postings/doxel?mode=json). CC hit ~11."
+      "enabled": false,
+      "notes": "Doxel Careers - Lever keyless postings API (api.lever.co/v0/postings/doxel?mode=json). CC hit ~11. Disabled 2026-12-14: CI run 49200185200 persisted 0 rows (empty/degraded board)."
     },
     {
       "code": "econstruct_careers",
@@ -87978,7 +87978,7 @@
       "timeout": 45,
       "max_env": "ECONSTRUCT_CAREERS_MAX_JOBS_PER_RUN",
       "enabled": true,
-      "notes": "Econstruct Careers - Lever keyless postings API (api.lever.co/v0/postings/econstruct?mode=json). CC hit ~11."
+      "notes": "Econstruct Careers - Lever keyless postings API (api.lever.co/v0/postings/econstruct?mode=json). CC hit ~11. CI run 49200235456: 10 rows exported (HF 429 tolerated where shown). Enabled."
     },
     {
       "code": "esalen_careers",
@@ -87987,7 +87987,7 @@
       "timeout": 45,
       "max_env": "ESALEN_CAREERS_MAX_JOBS_PER_RUN",
       "enabled": true,
-      "notes": "Esalen Careers - Lever keyless postings API (api.lever.co/v0/postings/esalen?mode=json). CC hit ~11."
+      "notes": "Esalen Careers - Lever keyless postings API (api.lever.co/v0/postings/esalen?mode=json). CC hit ~11. CI run 49200308886: 11 rows exported (HF 429 tolerated where shown). Enabled."
     },
     {
       "code": "exowatt_careers",
@@ -87996,7 +87996,7 @@
       "timeout": 45,
       "max_env": "EXOWATT_CAREERS_MAX_JOBS_PER_RUN",
       "enabled": true,
-      "notes": "Exowatt Careers - Lever keyless postings API (api.lever.co/v0/postings/exowatt?mode=json). CC hit ~11."
+      "notes": "Exowatt Careers - Lever keyless postings API (api.lever.co/v0/postings/exowatt?mode=json). CC hit ~11. CI run 49200333668: 11 rows exported (HF 429 tolerated where shown). Enabled."
     },
     {
       "code": "infinit_careers",
@@ -88005,7 +88005,7 @@
       "timeout": 45,
       "max_env": "INFINIT_CAREERS_MAX_JOBS_PER_RUN",
       "enabled": true,
-      "notes": "Infinit Careers - Lever keyless postings API (api.lever.co/v0/postings/infinit?mode=json). CC hit ~11."
+      "notes": "Infinit Careers - Lever keyless postings API (api.lever.co/v0/postings/infinit?mode=json). CC hit ~11. CI run 49200384518: 11 rows exported (HF 429 tolerated where shown). Enabled."
     },
     {
       "code": "justwatch_careers",
@@ -88013,8 +88013,8 @@
       "script": "scripts/run_html_scraper.py",
       "timeout": 45,
       "max_env": "JUSTWATCH_CAREERS_MAX_JOBS_PER_RUN",
-      "enabled": true,
-      "notes": "Justwatch Careers - Lever keyless postings API (api.lever.co/v0/postings/justwatch?mode=json). CC hit ~11."
+      "enabled": false,
+      "notes": "Justwatch Careers - Lever keyless postings API (api.lever.co/v0/postings/justwatch?mode=json). CC hit ~11. Disabled 2026-12-14: CI run 49200410327 persisted 0 rows (empty/degraded board)."
     },
     {
       "code": "o_p_e_n_careers",
@@ -88023,7 +88023,7 @@
       "timeout": 45,
       "max_env": "O_P_E_N_CAREERS_MAX_JOBS_PER_RUN",
       "enabled": true,
-      "notes": "O P E N Careers - Lever keyless postings API (api.lever.co/v0/postings/o-p-e-n?mode=json). CC hit ~11."
+      "notes": "O P E N Careers - Lever keyless postings API (api.lever.co/v0/postings/o-p-e-n?mode=json). CC hit ~11. CI run 49200464302: 11 rows exported (HF 429 tolerated where shown). Enabled."
     },
     {
       "code": "osaro_careers",
@@ -88032,7 +88032,7 @@
       "timeout": 45,
       "max_env": "OSARO_CAREERS_MAX_JOBS_PER_RUN",
       "enabled": true,
-      "notes": "Osaro Careers - Lever keyless postings API (api.lever.co/v0/postings/osaro?mode=json). CC hit ~11."
+      "notes": "Osaro Careers - Lever keyless postings API (api.lever.co/v0/postings/osaro?mode=json). CC hit ~11. CI run 49200518933: 10 rows exported (HF 429 tolerated where shown). Enabled."
     },
     {
       "code": "americantall_careers",
@@ -88041,7 +88041,7 @@
       "timeout": 45,
       "max_env": "AMERICANTALL_CAREERS_MAX_JOBS_PER_RUN",
       "enabled": true,
-      "notes": "Americantall Careers - Lever keyless postings API (api.lever.co/v0/postings/americantall?mode=json). CC hit ~10."
+      "notes": "Americantall Careers - Lever keyless postings API (api.lever.co/v0/postings/americantall?mode=json). CC hit ~10. CI run 49200160797: 10 rows exported (HF 429 tolerated where shown). Enabled."
     },
     {
       "code": "fampay_careers",
@@ -88050,7 +88050,7 @@
       "timeout": 45,
       "max_env": "FAMPAY_CAREERS_MAX_JOBS_PER_RUN",
       "enabled": true,
-      "notes": "Fampay Careers - Lever keyless postings API (api.lever.co/v0/postings/fampay?mode=json). CC hit ~10."
+      "notes": "Fampay Careers - Lever keyless postings API (api.lever.co/v0/postings/fampay?mode=json). CC hit ~10. CI run 49200358982: 10 rows exported (HF 429 tolerated where shown). Enabled."
     },
     {
       "code": "neighbor_careers",
@@ -88058,8 +88058,8 @@
       "script": "scripts/run_html_scraper.py",
       "timeout": 45,
       "max_env": "NEIGHBOR_CAREERS_MAX_JOBS_PER_RUN",
-      "enabled": true,
-      "notes": "Neighbor Careers - Lever keyless postings API (api.lever.co/v0/postings/neighbor?mode=json). CC hit ~10."
+      "enabled": false,
+      "notes": "Neighbor Careers - Lever keyless postings API (api.lever.co/v0/postings/neighbor?mode=json). CC hit ~10. Disabled 2026-12-14: CI run 49200438409 persisted 0 rows (empty/degraded board)."
     },
     {
       "code": "seven_starling_careers",
@@ -88068,7 +88068,7 @@
       "timeout": 45,
       "max_env": "SEVEN_STARLING_CAREERS_MAX_JOBS_PER_RUN",
       "enabled": true,
-      "notes": "Seven Starling Careers - Lever keyless postings API (api.lever.co/v0/postings/seven-starling?mode=json). CC hit ~10."
+      "notes": "Seven Starling Careers - Lever keyless postings API (api.lever.co/v0/postings/seven-starling?mode=json). CC hit ~10. CI run 49200547465: 7 rows exported (HF 429 tolerated where shown). Enabled."
     },
     {
       "code": "snaplogic_careers",
@@ -88077,7 +88077,7 @@
       "timeout": 45,
       "max_env": "SNAPLOGIC_CAREERS_MAX_JOBS_PER_RUN",
       "enabled": true,
-      "notes": "Snaplogic Careers - Lever keyless postings API (api.lever.co/v0/postings/snaplogic?mode=json). CC hit ~10."
+      "notes": "Snaplogic Careers - Lever keyless postings API (api.lever.co/v0/postings/snaplogic?mode=json). CC hit ~10. CI run 49200575673: 10 rows exported (HF 429 tolerated where shown). Enabled."
     },
     {
       "code": "sofarsounds_careers",
@@ -88086,7 +88086,7 @@
       "timeout": 45,
       "max_env": "SOFARSOUNDS_CAREERS_MAX_JOBS_PER_RUN",
       "enabled": true,
-      "notes": "Sofarsounds Careers - Lever keyless postings API (api.lever.co/v0/postings/sofarsounds?mode=json). CC hit ~10."
+      "notes": "Sofarsounds Careers - Lever keyless postings API (api.lever.co/v0/postings/sofarsounds?mode=json). CC hit ~10. CI run 49200604279: 9 rows exported (HF 429 tolerated where shown). Enabled."
     },
     {
       "code": "wyetechllc_careers",
