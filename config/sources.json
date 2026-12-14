@@ -85936,6 +85936,87 @@
       "max_env": "THESALESFACTORY_CAREERS_MAX_JOBS_PER_RUN",
       "enabled": true,
       "notes": "Thesalesfactory Careers - Lever keyless postings API (api.lever.co/v0/postings/thesalesfactory?mode=json). CC hit ~10."
+    },
+    {
+      "code": "wearedream_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 45,
+      "max_env": "WEAREDREAM_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "Wearedream Careers - Lever keyless postings API (api.lever.co/v0/postings/wearedream?mode=json). CC hit ~41."
+    },
+    {
+      "code": "walkme_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 45,
+      "max_env": "WALKME_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "Walkme Careers - Lever keyless postings API (api.lever.co/v0/postings/walkme?mode=json). CC hit ~37."
+    },
+    {
+      "code": "vivenu_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 45,
+      "max_env": "VIVENU_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "Vivenu Careers - Lever keyless postings API (api.lever.co/v0/postings/vivenu?mode=json). CC hit ~30."
+    },
+    {
+      "code": "websummit_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 45,
+      "max_env": "WEBSUMMIT_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "Websummit Careers - Lever keyless postings API (api.lever.co/v0/postings/websummit?mode=json). CC hit ~27."
+    },
+    {
+      "code": "versapay_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 45,
+      "max_env": "VERSAPAY_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "Versapay Careers - Lever keyless postings API (api.lever.co/v0/postings/versapay?mode=json). CC hit ~17."
+    },
+    {
+      "code": "wc_br_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 45,
+      "max_env": "WC_BR_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "Wc Br Careers - Lever keyless postings API (api.lever.co/v0/postings/wc-br?mode=json). CC hit ~17."
+    },
+    {
+      "code": "winamax_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 45,
+      "max_env": "WINAMAX_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "Winamax Careers - Lever keyless postings API (api.lever.co/v0/postings/winamax?mode=json). CC hit ~16."
+    },
+    {
+      "code": "voltus_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 45,
+      "max_env": "VOLTUS_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "Voltus Careers - Lever keyless postings API (api.lever.co/v0/postings/voltus?mode=json). CC hit ~12."
+    },
+    {
+      "code": "waveapps_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 45,
+      "max_env": "WAVEAPPS_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "Waveapps Careers - Lever keyless postings API (api.lever.co/v0/postings/waveapps?mode=json). CC hit ~11."
     }
   ]
 }
