@@ -92514,7 +92514,7 @@
       "timeout": 45,
       "max_env": "OULUNENERGIA_CAREERS_MAX_JOBS_PER_RUN",
       "enabled": true,
-      "notes": "Oulunenergia Careers - Teamtailor keyless jobs.json (oulunenergia.teamtailor.com/jobs.json); JSON Feed. CC hit ~31."
+      "notes": "Oulunenergia Careers - Teamtailor keyless jobs.json (oulunenergia.teamtailor.com/jobs.json); JSON Feed. CC hit ~31. CI run 49281523453: 31 rows exported (HF 429 tolerated where shown). Enabled."
     }
   ]
 }
