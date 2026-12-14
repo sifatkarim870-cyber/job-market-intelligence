@@ -89922,7 +89922,7 @@
       "timeout": 45,
       "max_env": "SRC_21HHS_CAREERS_MAX_JOBS_PER_RUN",
       "enabled": true,
-      "notes": "21hhs Careers - Lever keyless postings API (api.lever.co/v0/postings/21hhs?mode=json). CC hit ~292."
+      "notes": "21hhs Careers - Lever keyless postings API (api.lever.co/v0/postings/21hhs?mode=json). CC hit ~292. CI run 49224991650: 60 rows exported (HF 429 tolerated where shown). Enabled."
     },
     {
       "code": "doctrine_careers",
@@ -89931,7 +89931,7 @@
       "timeout": 45,
       "max_env": "DOCTRINE_CAREERS_MAX_JOBS_PER_RUN",
       "enabled": true,
-      "notes": "Doctrine Careers - Lever keyless postings API (api.lever.co/v0/postings/doctrine?mode=json). CC hit ~46."
+      "notes": "Doctrine Careers - Lever keyless postings API (api.lever.co/v0/postings/doctrine?mode=json). CC hit ~46. CI run 49225081721: 46 rows exported (HF 429 tolerated where shown). Enabled."
     },
     {
       "code": "capitalsolutionsgroup_careers",
@@ -89940,7 +89940,7 @@
       "timeout": 45,
       "max_env": "CAPITALSOLUTIONSGROUP_CAREERS_MAX_JOBS_PER_RUN",
       "enabled": true,
-      "notes": "Capitalsolutionsgroup Careers - Lever keyless postings API (api.lever.co/v0/postings/capitalsolutionsgroup?mode=json). CC hit ~29."
+      "notes": "Capitalsolutionsgroup Careers - Lever keyless postings API (api.lever.co/v0/postings/capitalsolutionsgroup?mode=json). CC hit ~29. CI run 49225021446: 29 rows exported (HF 429 tolerated where shown). Enabled."
     },
     {
       "code": "centuria_careers",
@@ -89949,7 +89949,7 @@
       "timeout": 45,
       "max_env": "CENTURIA_CAREERS_MAX_JOBS_PER_RUN",
       "enabled": true,
-      "notes": "Centuria Careers - Lever keyless postings API (api.lever.co/v0/postings/centuria?mode=json). CC hit ~15."
+      "notes": "Centuria Careers - Lever keyless postings API (api.lever.co/v0/postings/centuria?mode=json). CC hit ~15. CI run 49225051206: 12 rows exported (HF 429 tolerated where shown). Enabled."
     },
     {
       "code": "objective_careers",
@@ -89958,7 +89958,7 @@
       "timeout": 45,
       "max_env": "OBJECTIVE_CAREERS_MAX_JOBS_PER_RUN",
       "enabled": true,
-      "notes": "Objective Careers - Lever keyless postings API (api.lever.co/v0/postings/objective?mode=json). CC hit ~10."
+      "notes": "Objective Careers - Lever keyless postings API (api.lever.co/v0/postings/objective?mode=json). CC hit ~10. CI run 49225110845: 10 rows exported (HF 429 tolerated where shown). Enabled."
     }
   ]
 }
