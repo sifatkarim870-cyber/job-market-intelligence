@@ -92767,6 +92767,60 @@
       "max_env": "MAKPAR_CAREERS_MAX_JOBS_PER_RUN",
       "enabled": true,
       "notes": "Makpar Careers - Lever keyless postings API (api.lever.co/v0/postings/makpar?mode=json). CC hit ~10. CI run 49287652105: 10 rows exported (HF 429 tolerated where shown). Enabled."
+    },
+    {
+      "code": "synoptikgroupnorway_brilleland_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 45,
+      "max_env": "SYNOPTIKGROUPNORWAY_BRILLELAND_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "Synoptikgroupnorway Brilleland Careers - Teamtailor keyless jobs.json (synoptikgroupnorway-brilleland.teamtailor.com/jobs.json); JSON Feed. CC hit ~40."
+    },
+    {
+      "code": "swanio_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 45,
+      "max_env": "SWANIO_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "Swanio Careers - Teamtailor keyless jobs.json (swanio.teamtailor.com/jobs.json); JSON Feed. CC hit ~30."
+    },
+    {
+      "code": "tcitransportation_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 45,
+      "max_env": "TCITRANSPORTATION_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "Tcitransportation Careers - Teamtailor keyless jobs.json (tcitransportation.teamtailor.com/jobs.json); JSON Feed. CC hit ~27."
+    },
+    {
+      "code": "cityzmedia_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 45,
+      "max_env": "CITYZMEDIA_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "Cityzmedia Careers - Teamtailor keyless jobs.json (cityzmedia.teamtailor.com/jobs.json); JSON Feed. CC hit ~11."
+    },
+    {
+      "code": "coinpoker_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 45,
+      "max_env": "COINPOKER_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "Coinpoker Careers - Teamtailor keyless jobs.json (coinpoker.teamtailor.com/jobs.json); JSON Feed. CC hit ~10."
+    },
+    {
+      "code": "tecnicagroup_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 45,
+      "max_env": "TECNICAGROUP_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "Tecnicagroup Careers - Teamtailor keyless jobs.json (tecnicagroup.teamtailor.com/jobs.json); JSON Feed. CC hit ~10."
     }
   ]
 }
