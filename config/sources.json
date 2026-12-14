@@ -92758,6 +92758,15 @@
       "max_env": "SINGULIER_CAREERS_MAX_JOBS_PER_RUN",
       "enabled": true,
       "notes": "Singulier Careers - Workable keyless widget API (apply.workable.com/api/v1/widget/accounts/singulier). CC hit ~10."
+    },
+    {
+      "code": "makpar_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 45,
+      "max_env": "MAKPAR_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "Makpar Careers - Lever keyless postings API (api.lever.co/v0/postings/makpar?mode=json). CC hit ~10."
     }
   ]
 }
