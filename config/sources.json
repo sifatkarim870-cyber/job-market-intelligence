@@ -93469,6 +93469,51 @@
       "max_env": "LOKAINC_CAREERS_MAX_JOBS_PER_RUN",
       "enabled": true,
       "notes": "Lokainc Careers - Greenhouse keyless board API (boards-api.greenhouse.io/v1/boards/lokainc/jobs). CC hit ~10. CI run 49309269522: 10 rows exported (HF 429 tolerated where shown). Enabled."
+    },
+    {
+      "code": "youngtalents_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 45,
+      "max_env": "YOUNGTALENTS_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "Youngtalents Careers - Recruitee keyless offers API (https://youngtalents.recruitee.com/api/offers/). CC hit ~46."
+    },
+    {
+      "code": "xebiacareers_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 45,
+      "max_env": "XEBIACAREERS_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "Xebiacareers Careers - Recruitee keyless offers API (https://xebiacareers.recruitee.com/api/offers/). CC hit ~44."
+    },
+    {
+      "code": "willibrord_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 45,
+      "max_env": "WILLIBRORD_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "Willibrord Careers - Recruitee keyless offers API (https://willibrord.recruitee.com/api/offers/). CC hit ~24."
+    },
+    {
+      "code": "werkenbijxonar_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 45,
+      "max_env": "WERKENBIJXONAR_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "Werkenbijxonar Careers - Recruitee keyless offers API (https://werkenbijxonar.recruitee.com/api/offers/). CC hit ~13."
+    },
+    {
+      "code": "xalution_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 45,
+      "max_env": "XALUTION_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "Xalution Careers - Recruitee keyless offers API (https://xalution.recruitee.com/api/offers/). CC hit ~13."
     }
   ]
 }
