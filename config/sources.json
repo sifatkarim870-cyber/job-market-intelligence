@@ -95035,6 +95035,24 @@
       "max_env": "HBSPECIALTYFOODSCAREERS_CAREERS_MAX_JOBS_PER_RUN",
       "enabled": true,
       "notes": "Hbspecialtyfoodscareers Careers - JazzHR HTML board (https://hbspecialtyfoodscareers.applytojob.com/apply/jobs). CC hit ~12. CI run 49401335108: 6 rows exported (HF 429 tolerated where shown). Enabled."
+    },
+    {
+      "code": "hudsonmanpower_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 45,
+      "max_env": "HUDSONMANPOWER_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "Hudsonmanpower Careers - Recruitee keyless offers API (https://hudsonmanpower.recruitee.com/api/offers/). CC hit ~197."
+    },
+    {
+      "code": "infomedijidoo_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 45,
+      "max_env": "INFOMEDIJIDOO_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "Infomedijidoo Careers - Recruitee keyless offers API (https://infomedijidoo.recruitee.com/api/offers/). CC hit ~28."
     }
   ]
 }
