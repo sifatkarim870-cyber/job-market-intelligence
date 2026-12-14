@@ -93522,7 +93522,7 @@
       "timeout": 45,
       "max_env": "DIGITAL_368_CAREERS_MAX_JOBS_PER_RUN",
       "enabled": true,
-      "notes": "Digital 368 Careers - Workable keyless widget API (apply.workable.com/api/v1/widget/accounts/digital-368). CC hit ~261."
+      "notes": "Digital 368 Careers - Workable keyless widget API (apply.workable.com/api/v1/widget/accounts/digital-368). CC hit ~261. CI run 49347123419: 60 rows exported (HF 429 tolerated where shown). Enabled."
     },
     {
       "code": "teltonika_careers",
@@ -93531,7 +93531,7 @@
       "timeout": 45,
       "max_env": "TELTONIKA_CAREERS_MAX_JOBS_PER_RUN",
       "enabled": true,
-      "notes": "Teltonika Careers - Workable keyless widget API (apply.workable.com/api/v1/widget/accounts/teltonika). CC hit ~213."
+      "notes": "Teltonika Careers - Workable keyless widget API (apply.workable.com/api/v1/widget/accounts/teltonika). CC hit ~213. CI run 49348077260: 60 rows exported (HF 429 tolerated where shown). Enabled."
     },
     {
       "code": "dentons_europe_careers",
@@ -93540,7 +93540,7 @@
       "timeout": 45,
       "max_env": "DENTONS_EUROPE_CAREERS_MAX_JOBS_PER_RUN",
       "enabled": true,
-      "notes": "Dentons Europe Careers - Workable keyless widget API (apply.workable.com/api/v1/widget/accounts/dentons-europe). CC hit ~87."
+      "notes": "Dentons Europe Careers - Workable keyless widget API (apply.workable.com/api/v1/widget/accounts/dentons-europe). CC hit ~87. CI run 49346373686: 58 rows exported (HF 429 tolerated where shown). Enabled."
     },
     {
       "code": "ec_electric_careers",
@@ -93549,7 +93549,7 @@
       "timeout": 45,
       "max_env": "EC_ELECTRIC_CAREERS_MAX_JOBS_PER_RUN",
       "enabled": true,
-      "notes": "Ec Electric Careers - Workable keyless widget API (apply.workable.com/api/v1/widget/accounts/ec-electric). CC hit ~69."
+      "notes": "Ec Electric Careers - Workable keyless widget API (apply.workable.com/api/v1/widget/accounts/ec-electric). CC hit ~69. CI run 49347606551: 44 rows exported (HF 429 tolerated where shown). Enabled."
     },
     {
       "code": "division50_careers",
@@ -93558,7 +93558,7 @@
       "timeout": 45,
       "max_env": "DIVISION50_CAREERS_MAX_JOBS_PER_RUN",
       "enabled": true,
-      "notes": "Division50 Careers - Workable keyless widget API (apply.workable.com/api/v1/widget/accounts/division50). CC hit ~58."
+      "notes": "Division50 Careers - Workable keyless widget API (apply.workable.com/api/v1/widget/accounts/division50). CC hit ~58. CI run 49347267451: 28 rows exported (HF 429 tolerated where shown). Enabled."
     },
     {
       "code": "decentralized_masters_careers",
@@ -93567,7 +93567,7 @@
       "timeout": 45,
       "max_env": "DECENTRALIZED_MASTERS_CAREERS_MAX_JOBS_PER_RUN",
       "enabled": true,
-      "notes": "Decentralized Masters Careers - Workable keyless widget API (apply.workable.com/api/v1/widget/accounts/decentralized-masters). CC hit ~49."
+      "notes": "Decentralized Masters Careers - Workable keyless widget API (apply.workable.com/api/v1/widget/accounts/decentralized-masters). CC hit ~49. CI run 49346322696: 11 rows exported (HF 429 tolerated where shown). Enabled."
     },
     {
       "code": "emerging_travel_group_careers",
@@ -93576,7 +93576,7 @@
       "timeout": 45,
       "max_env": "EMERGING_TRAVEL_GROUP_CAREERS_MAX_JOBS_PER_RUN",
       "enabled": true,
-      "notes": "Emerging Travel Group Careers - Workable keyless widget API (apply.workable.com/api/v1/widget/accounts/emerging-travel-group). CC hit ~49."
+      "notes": "Emerging Travel Group Careers - Workable keyless widget API (apply.workable.com/api/v1/widget/accounts/emerging-travel-group). CC hit ~49. CI run 49347935693: 11 rows exported (HF 429 tolerated where shown). Enabled."
     },
     {
       "code": "dnigov_careers",
@@ -93585,7 +93585,7 @@
       "timeout": 45,
       "max_env": "DNIGOV_CAREERS_MAX_JOBS_PER_RUN",
       "enabled": true,
-      "notes": "Dnigov Careers - Workable keyless widget API (apply.workable.com/api/v1/widget/accounts/dnigov). CC hit ~43."
+      "notes": "Dnigov Careers - Workable keyless widget API (apply.workable.com/api/v1/widget/accounts/dnigov). CC hit ~43. CI run 49347314369: 39 rows exported (HF 429 tolerated where shown). Enabled."
     },
     {
       "code": "eandd_careers",
@@ -93594,7 +93594,7 @@
       "timeout": 45,
       "max_env": "EANDD_CAREERS_MAX_JOBS_PER_RUN",
       "enabled": true,
-      "notes": "Eandd Careers - Workable keyless widget API (apply.workable.com/api/v1/widget/accounts/eandd). CC hit ~43."
+      "notes": "Eandd Careers - Workable keyless widget API (apply.workable.com/api/v1/widget/accounts/eandd). CC hit ~43. CI run 49347512499: 22 rows exported (HF 429 tolerated where shown). Enabled."
     },
     {
       "code": "designer_group_1_careers",
@@ -93603,7 +93603,7 @@
       "timeout": 45,
       "max_env": "DESIGNER_GROUP_1_CAREERS_MAX_JOBS_PER_RUN",
       "enabled": true,
-      "notes": "Designer Group 1 Careers - Workable keyless widget API (apply.workable.com/api/v1/widget/accounts/designer-group-1). CC hit ~42."
+      "notes": "Designer Group 1 Careers - Workable keyless widget API (apply.workable.com/api/v1/widget/accounts/designer-group-1). CC hit ~42. CI run 49347077318: 42 rows exported (HF 429 tolerated where shown). Enabled."
     },
     {
       "code": "deblock_careers",
@@ -93612,7 +93612,7 @@
       "timeout": 45,
       "max_env": "DEBLOCK_CAREERS_MAX_JOBS_PER_RUN",
       "enabled": true,
-      "notes": "Deblock Careers - Workable keyless widget API (apply.workable.com/api/v1/widget/accounts/deblock). CC hit ~38."
+      "notes": "Deblock Careers - Workable keyless widget API (apply.workable.com/api/v1/widget/accounts/deblock). CC hit ~38. CI run 49346275763: 23 rows exported (HF 429 tolerated where shown). Enabled."
     },
     {
       "code": "eatclub_careers",
@@ -93621,7 +93621,7 @@
       "timeout": 45,
       "max_env": "EATCLUB_CAREERS_MAX_JOBS_PER_RUN",
       "enabled": true,
-      "notes": "Eatclub Careers - Workable keyless widget API (apply.workable.com/api/v1/widget/accounts/eatclub). CC hit ~28."
+      "notes": "Eatclub Careers - Workable keyless widget API (apply.workable.com/api/v1/widget/accounts/eatclub). CC hit ~28. CI run 49347559082: 20 rows exported (HF 429 tolerated where shown). Enabled."
     },
     {
       "code": "debenhamsgroup_careers",
@@ -93630,7 +93630,7 @@
       "timeout": 45,
       "max_env": "DEBENHAMSGROUP_CAREERS_MAX_JOBS_PER_RUN",
       "enabled": true,
-      "notes": "Debenhamsgroup Careers - Workable keyless widget API (apply.workable.com/api/v1/widget/accounts/debenhamsgroup). CC hit ~27."
+      "notes": "Debenhamsgroup Careers - Workable keyless widget API (apply.workable.com/api/v1/widget/accounts/debenhamsgroup). CC hit ~27. CI run 49346233215: 27 rows exported (HF 429 tolerated where shown). Enabled."
     },
     {
       "code": "eldoradogold_careers",
@@ -93639,7 +93639,7 @@
       "timeout": 45,
       "max_env": "ELDORADOGOLD_CAREERS_MAX_JOBS_PER_RUN",
       "enabled": true,
-      "notes": "Eldoradogold Careers - Workable keyless widget API (apply.workable.com/api/v1/widget/accounts/eldoradogold). CC hit ~26."
+      "notes": "Eldoradogold Careers - Workable keyless widget API (apply.workable.com/api/v1/widget/accounts/eldoradogold). CC hit ~26. CI run 49347743640: 26 rows exported (HF 429 tolerated where shown). Enabled."
     },
     {
       "code": "dcoh_careers",
@@ -93648,7 +93648,7 @@
       "timeout": 45,
       "max_env": "DCOH_CAREERS_MAX_JOBS_PER_RUN",
       "enabled": true,
-      "notes": "Dcoh Careers - Workable keyless widget API (apply.workable.com/api/v1/widget/accounts/dcoh). CC hit ~23."
+      "notes": "Dcoh Careers - Workable keyless widget API (apply.workable.com/api/v1/widget/accounts/dcoh). CC hit ~23. CI run 49346187770: 22 rows exported (HF 429 tolerated where shown). Enabled."
     },
     {
       "code": "dodge_construction_network_careers",
@@ -93657,7 +93657,7 @@
       "timeout": 45,
       "max_env": "DODGE_CONSTRUCTION_NETWORK_CAREERS_MAX_JOBS_PER_RUN",
       "enabled": true,
-      "notes": "Dodge Construction Network Careers - Workable keyless widget API (apply.workable.com/api/v1/widget/accounts/dodge-construction-network). CC hit ~23."
+      "notes": "Dodge Construction Network Careers - Workable keyless widget API (apply.workable.com/api/v1/widget/accounts/dodge-construction-network). CC hit ~23. CI run 49347413727: 18 rows exported (HF 429 tolerated where shown). Enabled."
     },
     {
       "code": "ejam_careers",
@@ -93666,7 +93666,7 @@
       "timeout": 45,
       "max_env": "EJAM_CAREERS_MAX_JOBS_PER_RUN",
       "enabled": true,
-      "notes": "Ejam Careers - Workable keyless widget API (apply.workable.com/api/v1/widget/accounts/ejam). CC hit ~22."
+      "notes": "Ejam Careers - Workable keyless widget API (apply.workable.com/api/v1/widget/accounts/ejam). CC hit ~22. CI run 49347699400: 9 rows exported (HF 429 tolerated where shown). Enabled."
     },
     {
       "code": "emw_careers",
@@ -93675,7 +93675,7 @@
       "timeout": 45,
       "max_env": "EMW_CAREERS_MAX_JOBS_PER_RUN",
       "enabled": true,
-      "notes": "Emw Careers - Workable keyless widget API (apply.workable.com/api/v1/widget/accounts/emw). CC hit ~22."
+      "notes": "Emw Careers - Workable keyless widget API (apply.workable.com/api/v1/widget/accounts/emw). CC hit ~22. CI run 49347981963: 22 rows exported (HF 429 tolerated where shown). Enabled."
     },
     {
       "code": "elevation_capital_3_careers",
@@ -93684,7 +93684,7 @@
       "timeout": 45,
       "max_env": "ELEVATION_CAPITAL_3_CAREERS_MAX_JOBS_PER_RUN",
       "enabled": true,
-      "notes": "Elevation Capital 3 Careers - Workable keyless widget API (apply.workable.com/api/v1/widget/accounts/elevation-capital-3). CC hit ~21."
+      "notes": "Elevation Capital 3 Careers - Workable keyless widget API (apply.workable.com/api/v1/widget/accounts/elevation-capital-3). CC hit ~21. CI run 49347796379: 21 rows exported (HF 429 tolerated where shown). Enabled."
     },
     {
       "code": "distalmotion_careers",
@@ -93693,7 +93693,7 @@
       "timeout": 45,
       "max_env": "DISTALMOTION_CAREERS_MAX_JOBS_PER_RUN",
       "enabled": true,
-      "notes": "Distalmotion Careers - Workable keyless widget API (apply.workable.com/api/v1/widget/accounts/distalmotion). CC hit ~17."
+      "notes": "Distalmotion Careers - Workable keyless widget API (apply.workable.com/api/v1/widget/accounts/distalmotion). CC hit ~17. CI run 49347217112: 11 rows exported (HF 429 tolerated where shown). Enabled."
     },
     {
       "code": "eight_and_four_careers",
@@ -93702,7 +93702,7 @@
       "timeout": 45,
       "max_env": "EIGHT_AND_FOUR_CAREERS_MAX_JOBS_PER_RUN",
       "enabled": true,
-      "notes": "Eight And Four Careers - Workable keyless widget API (apply.workable.com/api/v1/widget/accounts/eight-and-four). CC hit ~17."
+      "notes": "Eight And Four Careers - Workable keyless widget API (apply.workable.com/api/v1/widget/accounts/eight-and-four). CC hit ~17. CI run 49347655447: 17 rows exported (HF 429 tolerated where shown). Enabled."
     },
     {
       "code": "energysciences_careers",
@@ -93711,7 +93711,7 @@
       "timeout": 45,
       "max_env": "ENERGYSCIENCES_CAREERS_MAX_JOBS_PER_RUN",
       "enabled": true,
-      "notes": "Energysciences Careers - Workable keyless widget API (apply.workable.com/api/v1/widget/accounts/energysciences). CC hit ~16."
+      "notes": "Energysciences Careers - Workable keyless widget API (apply.workable.com/api/v1/widget/accounts/energysciences). CC hit ~16. CI run 49348028952: 13 rows exported (HF 429 tolerated where shown). Enabled."
     },
     {
       "code": "crown_equipment_limited_nz_careers",
@@ -93720,7 +93720,7 @@
       "timeout": 45,
       "max_env": "CROWN_EQUIPMENT_LIMITED_NZ_CAREERS_MAX_JOBS_PER_RUN",
       "enabled": true,
-      "notes": "Crown Equipment Limited Nz Careers - Workable keyless widget API (apply.workable.com/api/v1/widget/accounts/crown-equipment-limited-nz). CC hit ~14."
+      "notes": "Crown Equipment Limited Nz Careers - Workable keyless widget API (apply.workable.com/api/v1/widget/accounts/crown-equipment-limited-nz). CC hit ~14. CI run 49346138009: 14 rows exported (HF 429 tolerated where shown). Enabled."
     },
     {
       "code": "creditorwatch_careers",
@@ -93729,7 +93729,7 @@
       "timeout": 45,
       "max_env": "CREDITORWATCH_CAREERS_MAX_JOBS_PER_RUN",
       "enabled": true,
-      "notes": "Creditorwatch Careers - Workable keyless widget API (apply.workable.com/api/v1/widget/accounts/creditorwatch). CC hit ~13."
+      "notes": "Creditorwatch Careers - Workable keyless widget API (apply.workable.com/api/v1/widget/accounts/creditorwatch). CC hit ~13. CI run 49346091387: 13 rows exported (HF 429 tolerated where shown). Enabled."
     },
     {
       "code": "elmhurst_edu_careers",
@@ -93738,7 +93738,7 @@
       "timeout": 45,
       "max_env": "ELMHURST_EDU_CAREERS_MAX_JOBS_PER_RUN",
       "enabled": true,
-      "notes": "Elmhurst Edu Careers - Workable keyless widget API (apply.workable.com/api/v1/widget/accounts/elmhurst-edu). CC hit ~12."
+      "notes": "Elmhurst Edu Careers - Workable keyless widget API (apply.workable.com/api/v1/widget/accounts/elmhurst-edu). CC hit ~12. CI run 49347843488: 12 rows exported (HF 429 tolerated where shown). Enabled."
     },
     {
       "code": "dentopedia_group_careers",
@@ -93756,7 +93756,7 @@
       "timeout": 45,
       "max_env": "DOTACTIV_CAREERS_MAX_JOBS_PER_RUN",
       "enabled": true,
-      "notes": "Dotactiv Careers - Workable keyless widget API (apply.workable.com/api/v1/widget/accounts/dotactiv). CC hit ~11."
+      "notes": "Dotactiv Careers - Workable keyless widget API (apply.workable.com/api/v1/widget/accounts/dotactiv). CC hit ~11. CI run 49347462212: 5 rows exported (HF 429 tolerated where shown). Enabled."
     },
     {
       "code": "dimeo_careers",
@@ -93765,7 +93765,7 @@
       "timeout": 45,
       "max_env": "DIMEO_CAREERS_MAX_JOBS_PER_RUN",
       "enabled": true,
-      "notes": "Dimeo Careers - Workable keyless widget API (apply.workable.com/api/v1/widget/accounts/dimeo). CC hit ~10."
+      "notes": "Dimeo Careers - Workable keyless widget API (apply.workable.com/api/v1/widget/accounts/dimeo). CC hit ~10. CI run 49347170040: 6 rows exported (HF 429 tolerated where shown). Enabled."
     },
     {
       "code": "docorto_careers",
@@ -93774,7 +93774,7 @@
       "timeout": 45,
       "max_env": "DOCORTO_CAREERS_MAX_JOBS_PER_RUN",
       "enabled": true,
-      "notes": "Docorto Careers - Workable keyless widget API (apply.workable.com/api/v1/widget/accounts/docorto). CC hit ~10."
+      "notes": "Docorto Careers - Workable keyless widget API (apply.workable.com/api/v1/widget/accounts/docorto). CC hit ~10. CI run 49347360535: 10 rows exported (HF 429 tolerated where shown). Enabled."
     },
     {
       "code": "emerchantpay_careers",
@@ -93783,7 +93783,52 @@
       "timeout": 45,
       "max_env": "EMERCHANTPAY_CAREERS_MAX_JOBS_PER_RUN",
       "enabled": true,
-      "notes": "Emerchantpay Careers - Workable keyless widget API (apply.workable.com/api/v1/widget/accounts/emerchantpay). CC hit ~10."
+      "notes": "Emerchantpay Careers - Workable keyless widget API (apply.workable.com/api/v1/widget/accounts/emerchantpay). CC hit ~10. CI run 49347889572: 10 rows exported (HF 429 tolerated where shown). Enabled."
+    },
+    {
+      "code": "arcodb_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 45,
+      "max_env": "ARCODB_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "Arcodb Careers - Greenhouse keyless board API (boards-api.greenhouse.io/v1/boards/arcodb/jobs). CC hit ~146."
+    },
+    {
+      "code": "openup_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 45,
+      "max_env": "OPENUP_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "Openup Careers - Greenhouse keyless board API (boards-api.greenhouse.io/v1/boards/openup/jobs). CC hit ~16."
+    },
+    {
+      "code": "obracapitalinc_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 45,
+      "max_env": "OBRACAPITALINC_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "Obracapitalinc Careers - Greenhouse keyless board API (boards-api.greenhouse.io/v1/boards/obracapitalinc/jobs). CC hit ~15."
+    },
+    {
+      "code": "nextgenventures_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 45,
+      "max_env": "NEXTGENVENTURES_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "Nextgenventures Careers - Greenhouse keyless board API (boards-api.greenhouse.io/v1/boards/nextgenventures/jobs). CC hit ~11."
+    },
+    {
+      "code": "netcraft_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 45,
+      "max_env": "NETCRAFT_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "Netcraft Careers - Greenhouse keyless board API (boards-api.greenhouse.io/v1/boards/netcraft/jobs). CC hit ~10."
     }
   ]
 }
