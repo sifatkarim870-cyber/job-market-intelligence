@@ -89391,7 +89391,7 @@
       "timeout": 45,
       "max_env": "FOCUSED_CAREERS_MAX_JOBS_PER_RUN",
       "enabled": true,
-      "notes": "Focused Careers - Ashby keyless posting API (api.ashbyhq.com/posting-api/job-board/focused). CC hit ~36."
+      "notes": "Focused Careers - Ashby keyless posting API (api.ashbyhq.com/posting-api/job-board/focused). CC hit ~36. CI run 49215564288: 36 rows exported (HF 429 tolerated where shown). Enabled."
     },
     {
       "code": "foundry_for_good_careers",
@@ -89400,7 +89400,7 @@
       "timeout": 45,
       "max_env": "FOUNDRY_FOR_GOOD_CAREERS_MAX_JOBS_PER_RUN",
       "enabled": true,
-      "notes": "Foundry For Good Careers - Ashby keyless posting API (api.ashbyhq.com/posting-api/job-board/foundry-for-good). CC hit ~22."
+      "notes": "Foundry For Good Careers - Ashby keyless posting API (api.ashbyhq.com/posting-api/job-board/foundry-for-good). CC hit ~22. CI run 49215671626: 22 rows exported (HF 429 tolerated where shown). Enabled."
     },
     {
       "code": "haystacknews_careers",
@@ -89409,7 +89409,7 @@
       "timeout": 45,
       "max_env": "HAYSTACKNEWS_CAREERS_MAX_JOBS_PER_RUN",
       "enabled": true,
-      "notes": "Haystacknews Careers - Ashby keyless posting API (api.ashbyhq.com/posting-api/job-board/haystacknews). CC hit ~21."
+      "notes": "Haystacknews Careers - Ashby keyless posting API (api.ashbyhq.com/posting-api/job-board/haystacknews). CC hit ~21. CI run 49215824923: 21 rows exported (HF 429 tolerated where shown). Enabled."
     },
     {
       "code": "forum_ventures_careers",
@@ -89418,7 +89418,7 @@
       "timeout": 45,
       "max_env": "FORUM_VENTURES_CAREERS_MAX_JOBS_PER_RUN",
       "enabled": true,
-      "notes": "Forum Ventures Careers - Ashby keyless posting API (api.ashbyhq.com/posting-api/job-board/forum-ventures). CC hit ~20."
+      "notes": "Forum Ventures Careers - Ashby keyless posting API (api.ashbyhq.com/posting-api/job-board/forum-ventures). CC hit ~20. CI run 49215645553: 20 rows exported (HF 429 tolerated where shown). Enabled."
     },
     {
       "code": "flosports_careers",
@@ -89427,7 +89427,7 @@
       "timeout": 45,
       "max_env": "FLOSPORTS_CAREERS_MAX_JOBS_PER_RUN",
       "enabled": true,
-      "notes": "Flosports Careers - Ashby keyless posting API (api.ashbyhq.com/posting-api/job-board/flosports). CC hit ~17."
+      "notes": "Flosports Careers - Ashby keyless posting API (api.ashbyhq.com/posting-api/job-board/flosports). CC hit ~17. CI run 49215539333: 17 rows exported (HF 429 tolerated where shown). Enabled."
     },
     {
       "code": "hawk_careers",
@@ -89436,7 +89436,7 @@
       "timeout": 45,
       "max_env": "HAWK_CAREERS_MAX_JOBS_PER_RUN",
       "enabled": true,
-      "notes": "Hawk Careers - Ashby keyless posting API (api.ashbyhq.com/posting-api/job-board/hawk). CC hit ~17."
+      "notes": "Hawk Careers - Ashby keyless posting API (api.ashbyhq.com/posting-api/job-board/hawk). CC hit ~17. CI run 49215750702: 17 rows exported (HF 429 tolerated where shown). Enabled."
     },
     {
       "code": "fonoa_careers",
@@ -89445,7 +89445,7 @@
       "timeout": 45,
       "max_env": "FONOA_CAREERS_MAX_JOBS_PER_RUN",
       "enabled": true,
-      "notes": "Fonoa Careers - Ashby keyless posting API (api.ashbyhq.com/posting-api/job-board/fonoa). CC hit ~16."
+      "notes": "Fonoa Careers - Ashby keyless posting API (api.ashbyhq.com/posting-api/job-board/fonoa). CC hit ~16. CI run 49215590849: 16 rows exported (HF 429 tolerated where shown). Enabled."
     },
     {
       "code": "firecrawl_careers",
@@ -89454,7 +89454,7 @@
       "timeout": 45,
       "max_env": "FIRECRAWL_CAREERS_MAX_JOBS_PER_RUN",
       "enabled": true,
-      "notes": "Firecrawl Careers - Ashby keyless posting API (api.ashbyhq.com/posting-api/job-board/firecrawl). CC hit ~13."
+      "notes": "Firecrawl Careers - Ashby keyless posting API (api.ashbyhq.com/posting-api/job-board/firecrawl). CC hit ~13. CI run 49215460944: 13 rows exported (HF 429 tolerated where shown). Enabled."
     },
     {
       "code": "flink_careers",
@@ -89463,7 +89463,7 @@
       "timeout": 45,
       "max_env": "FLINK_CAREERS_MAX_JOBS_PER_RUN",
       "enabled": true,
-      "notes": "Flink Careers - Ashby keyless posting API (api.ashbyhq.com/posting-api/job-board/flink). CC hit ~13."
+      "notes": "Flink Careers - Ashby keyless posting API (api.ashbyhq.com/posting-api/job-board/flink). CC hit ~13. CI run 49215488083: 13 rows exported (HF 429 tolerated where shown). Enabled."
     },
     {
       "code": "hawkeyeinnovations_careers",
@@ -89472,7 +89472,7 @@
       "timeout": 45,
       "max_env": "HAWKEYEINNOVATIONS_CAREERS_MAX_JOBS_PER_RUN",
       "enabled": true,
-      "notes": "Hawkeyeinnovations Careers - Ashby keyless posting API (api.ashbyhq.com/posting-api/job-board/hawkeyeinnovations). CC hit ~13."
+      "notes": "Hawkeyeinnovations Careers - Ashby keyless posting API (api.ashbyhq.com/posting-api/job-board/hawkeyeinnovations). CC hit ~13. CI run 49215775990: 13 rows exported (HF 429 tolerated where shown). Enabled."
     },
     {
       "code": "haydenai_careers",
@@ -89481,7 +89481,7 @@
       "timeout": 45,
       "max_env": "HAYDENAI_CAREERS_MAX_JOBS_PER_RUN",
       "enabled": true,
-      "notes": "Haydenai Careers - Ashby keyless posting API (api.ashbyhq.com/posting-api/job-board/haydenai). CC hit ~12."
+      "notes": "Haydenai Careers - Ashby keyless posting API (api.ashbyhq.com/posting-api/job-board/haydenai). CC hit ~12. CI run 49215800762: 12 rows exported (HF 429 tolerated where shown). Enabled."
     },
     {
       "code": "flock_careers",
@@ -89490,7 +89490,7 @@
       "timeout": 45,
       "max_env": "FLOCK_CAREERS_MAX_JOBS_PER_RUN",
       "enabled": true,
-      "notes": "Flock Careers - Ashby keyless posting API (api.ashbyhq.com/posting-api/job-board/flock). CC hit ~11."
+      "notes": "Flock Careers - Ashby keyless posting API (api.ashbyhq.com/posting-api/job-board/flock). CC hit ~11. CI run 49215513655: 11 rows exported (HF 429 tolerated where shown). Enabled."
     },
     {
       "code": "formal_careers",
@@ -89499,7 +89499,7 @@
       "timeout": 45,
       "max_env": "FORMAL_CAREERS_MAX_JOBS_PER_RUN",
       "enabled": true,
-      "notes": "Formal Careers - Ashby keyless posting API (api.ashbyhq.com/posting-api/job-board/formal). CC hit ~11."
+      "notes": "Formal Careers - Ashby keyless posting API (api.ashbyhq.com/posting-api/job-board/formal). CC hit ~11. CI run 49215618517: 11 rows exported (HF 429 tolerated where shown). Enabled."
     },
     {
       "code": "fulcrum_careers",
@@ -89508,7 +89508,7 @@
       "timeout": 45,
       "max_env": "FULCRUM_CAREERS_MAX_JOBS_PER_RUN",
       "enabled": true,
-      "notes": "Fulcrum Careers - Ashby keyless posting API (api.ashbyhq.com/posting-api/job-board/fulcrum). CC hit ~11."
+      "notes": "Fulcrum Careers - Ashby keyless posting API (api.ashbyhq.com/posting-api/job-board/fulcrum). CC hit ~11. CI run 49215724255: 11 rows exported (HF 429 tolerated where shown). Enabled."
     },
     {
       "code": "fuel_cycle_careers",
@@ -89517,7 +89517,7 @@
       "timeout": 45,
       "max_env": "FUEL_CYCLE_CAREERS_MAX_JOBS_PER_RUN",
       "enabled": true,
-      "notes": "Fuel Cycle Careers - Ashby keyless posting API (api.ashbyhq.com/posting-api/job-board/fuel-cycle). CC hit ~10."
+      "notes": "Fuel Cycle Careers - Ashby keyless posting API (api.ashbyhq.com/posting-api/job-board/fuel-cycle). CC hit ~10. CI run 49215698408: 10 rows exported (HF 429 tolerated where shown). Enabled."
     }
   ]
 }
