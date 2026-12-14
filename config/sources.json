@@ -92775,7 +92775,7 @@
       "timeout": 45,
       "max_env": "SYNOPTIKGROUPNORWAY_BRILLELAND_CAREERS_MAX_JOBS_PER_RUN",
       "enabled": true,
-      "notes": "Synoptikgroupnorway Brilleland Careers - Teamtailor keyless jobs.json (synoptikgroupnorway-brilleland.teamtailor.com/jobs.json); JSON Feed. CC hit ~40."
+      "notes": "Synoptikgroupnorway Brilleland Careers - Teamtailor keyless jobs.json (synoptikgroupnorway-brilleland.teamtailor.com/jobs.json); JSON Feed. CC hit ~40. CI run 49294156927: 40 rows exported (HF 429 tolerated where shown). Enabled."
     },
     {
       "code": "swanio_careers",
@@ -92784,7 +92784,7 @@
       "timeout": 45,
       "max_env": "SWANIO_CAREERS_MAX_JOBS_PER_RUN",
       "enabled": true,
-      "notes": "Swanio Careers - Teamtailor keyless jobs.json (swanio.teamtailor.com/jobs.json); JSON Feed. CC hit ~30."
+      "notes": "Swanio Careers - Teamtailor keyless jobs.json (swanio.teamtailor.com/jobs.json); JSON Feed. CC hit ~30. CI run 49294112730: 30 rows exported (HF 429 tolerated where shown). Enabled."
     },
     {
       "code": "tcitransportation_careers",
@@ -92793,7 +92793,7 @@
       "timeout": 45,
       "max_env": "TCITRANSPORTATION_CAREERS_MAX_JOBS_PER_RUN",
       "enabled": true,
-      "notes": "Tcitransportation Careers - Teamtailor keyless jobs.json (tcitransportation.teamtailor.com/jobs.json); JSON Feed. CC hit ~27."
+      "notes": "Tcitransportation Careers - Teamtailor keyless jobs.json (tcitransportation.teamtailor.com/jobs.json); JSON Feed. CC hit ~27. CI run 49294199410: 27 rows exported (HF 429 tolerated where shown). Enabled."
     },
     {
       "code": "cityzmedia_careers",
@@ -92802,7 +92802,7 @@
       "timeout": 45,
       "max_env": "CITYZMEDIA_CAREERS_MAX_JOBS_PER_RUN",
       "enabled": true,
-      "notes": "Cityzmedia Careers - Teamtailor keyless jobs.json (cityzmedia.teamtailor.com/jobs.json); JSON Feed. CC hit ~11."
+      "notes": "Cityzmedia Careers - Teamtailor keyless jobs.json (cityzmedia.teamtailor.com/jobs.json); JSON Feed. CC hit ~11. CI run 49294026683: 11 rows exported (HF 429 tolerated where shown). Enabled."
     },
     {
       "code": "coinpoker_careers",
@@ -92811,7 +92811,7 @@
       "timeout": 45,
       "max_env": "COINPOKER_CAREERS_MAX_JOBS_PER_RUN",
       "enabled": true,
-      "notes": "Coinpoker Careers - Teamtailor keyless jobs.json (coinpoker.teamtailor.com/jobs.json); JSON Feed. CC hit ~10."
+      "notes": "Coinpoker Careers - Teamtailor keyless jobs.json (coinpoker.teamtailor.com/jobs.json); JSON Feed. CC hit ~10. CI run 49294070302: 10 rows exported (HF 429 tolerated where shown). Enabled."
     },
     {
       "code": "tecnicagroup_careers",
@@ -92820,7 +92820,61 @@
       "timeout": 45,
       "max_env": "TECNICAGROUP_CAREERS_MAX_JOBS_PER_RUN",
       "enabled": true,
-      "notes": "Tecnicagroup Careers - Teamtailor keyless jobs.json (tecnicagroup.teamtailor.com/jobs.json); JSON Feed. CC hit ~10."
+      "notes": "Tecnicagroup Careers - Teamtailor keyless jobs.json (tecnicagroup.teamtailor.com/jobs.json); JSON Feed. CC hit ~10. CI run 49294241956: 10 rows exported (HF 429 tolerated where shown). Enabled."
+    },
+    {
+      "code": "ballastnedam_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 45,
+      "max_env": "BALLASTNEDAM_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "Ballastnedam Careers - Recruitee keyless offers API (https://ballastnedam.recruitee.com/api/offers/). CC hit ~141."
+    },
+    {
+      "code": "ballysintralotsa_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 45,
+      "max_env": "BALLYSINTRALOTSA_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "Ballysintralotsa Careers - Recruitee keyless offers API (https://ballysintralotsa.recruitee.com/api/offers/). CC hit ~39."
+    },
+    {
+      "code": "azmtalent_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 45,
+      "max_env": "AZMTALENT_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "Azmtalent Careers - Recruitee keyless offers API (https://azmtalent.recruitee.com/api/offers/). CC hit ~22."
+    },
+    {
+      "code": "atosborne_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 45,
+      "max_env": "ATOSBORNE_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "Atosborne Careers - Recruitee keyless offers API (https://atosborne.recruitee.com/api/offers/). CC hit ~15."
+    },
+    {
+      "code": "aveniq_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 45,
+      "max_env": "AVENIQ_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "Aveniq Careers - Recruitee keyless offers API (https://aveniq.recruitee.com/api/offers/). CC hit ~14."
+    },
+    {
+      "code": "avantarte_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 45,
+      "max_env": "AVANTARTE_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "Avantarte Careers - Recruitee keyless offers API (https://avantarte.recruitee.com/api/offers/). CC hit ~12."
     }
   ]
 }
