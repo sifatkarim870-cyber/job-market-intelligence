@@ -90273,7 +90273,7 @@
       "timeout": 45,
       "max_env": "INTETICS_2_CAREERS_MAX_JOBS_PER_RUN",
       "enabled": true,
-      "notes": "Intetics 2 Careers - Workable keyless widget API (apply.workable.com/api/v1/widget/accounts/intetics-2). CC hit ~185."
+      "notes": "Intetics 2 Careers - Workable keyless widget API (apply.workable.com/api/v1/widget/accounts/intetics-2). CC hit ~185. CI run 49239928679: 60 rows exported (HF 429 tolerated where shown). Enabled."
     },
     {
       "code": "infosys_consulting_europe_careers",
@@ -90282,7 +90282,7 @@
       "timeout": 45,
       "max_env": "INFOSYS_CONSULTING_EUROPE_CAREERS_MAX_JOBS_PER_RUN",
       "enabled": true,
-      "notes": "Infosys Consulting Europe Careers - Workable keyless widget API (apply.workable.com/api/v1/widget/accounts/infosys-consulting-europe). CC hit ~160."
+      "notes": "Infosys Consulting Europe Careers - Workable keyless widget API (apply.workable.com/api/v1/widget/accounts/infosys-consulting-europe). CC hit ~160. CI run 49239864320: 60 rows exported (HF 429 tolerated where shown). Enabled."
     },
     {
       "code": "inproduction_careers",
@@ -90291,7 +90291,7 @@
       "timeout": 45,
       "max_env": "INPRODUCTION_CAREERS_MAX_JOBS_PER_RUN",
       "enabled": true,
-      "notes": "Inproduction Careers - Workable keyless widget API (apply.workable.com/api/v1/widget/accounts/inproduction). CC hit ~106."
+      "notes": "Inproduction Careers - Workable keyless widget API (apply.workable.com/api/v1/widget/accounts/inproduction). CC hit ~106. CI run 49239896546: 30 rows exported (HF 429 tolerated where shown). Enabled."
     },
     {
       "code": "journey_beyond_careers",
@@ -90300,7 +90300,7 @@
       "timeout": 45,
       "max_env": "JOURNEY_BEYOND_CAREERS_MAX_JOBS_PER_RUN",
       "enabled": true,
-      "notes": "Journey Beyond Careers - Workable keyless widget API (apply.workable.com/api/v1/widget/accounts/journey-beyond). CC hit ~87."
+      "notes": "Journey Beyond Careers - Workable keyless widget API (apply.workable.com/api/v1/widget/accounts/journey-beyond). CC hit ~87. CI run 49239989564: 60 rows exported (HF 429 tolerated where shown). Enabled."
     },
     {
       "code": "cloudfactory_careers",
@@ -90309,7 +90309,7 @@
       "timeout": 45,
       "max_env": "CLOUDFACTORY_CAREERS_MAX_JOBS_PER_RUN",
       "enabled": true,
-      "notes": "Cloudfactory Careers - Workable keyless widget API (apply.workable.com/api/v1/widget/accounts/cloudfactory). CC hit ~77."
+      "notes": "Cloudfactory Careers - Workable keyless widget API (apply.workable.com/api/v1/widget/accounts/cloudfactory). CC hit ~77. CI run 49239612332: 29 rows exported (HF 429 tolerated where shown). Enabled."
     },
     {
       "code": "imachines_careers",
@@ -90318,7 +90318,7 @@
       "timeout": 45,
       "max_env": "IMACHINES_CAREERS_MAX_JOBS_PER_RUN",
       "enabled": true,
-      "notes": "Imachines Careers - Workable keyless widget API (apply.workable.com/api/v1/widget/accounts/imachines). CC hit ~73."
+      "notes": "Imachines Careers - Workable keyless widget API (apply.workable.com/api/v1/widget/accounts/imachines). CC hit ~73. CI run 49239736553: 18 rows exported (HF 429 tolerated where shown). Enabled."
     },
     {
       "code": "iglooinsure_careers",
@@ -90327,7 +90327,7 @@
       "timeout": 45,
       "max_env": "IGLOOINSURE_CAREERS_MAX_JOBS_PER_RUN",
       "enabled": true,
-      "notes": "Iglooinsure Careers - Workable keyless widget API (apply.workable.com/api/v1/widget/accounts/iglooinsure). CC hit ~64."
+      "notes": "Iglooinsure Careers - Workable keyless widget API (apply.workable.com/api/v1/widget/accounts/iglooinsure). CC hit ~64. CI run 49239706724: 48 rows exported (HF 429 tolerated where shown). Enabled."
     },
     {
       "code": "icmp_6_careers",
@@ -90336,7 +90336,7 @@
       "timeout": 45,
       "max_env": "ICMP_6_CAREERS_MAX_JOBS_PER_RUN",
       "enabled": true,
-      "notes": "Icmp 6 Careers - Workable keyless widget API (apply.workable.com/api/v1/widget/accounts/icmp-6). CC hit ~46."
+      "notes": "Icmp 6 Careers - Workable keyless widget API (apply.workable.com/api/v1/widget/accounts/icmp-6). CC hit ~46. CI run 49239642899: 33 rows exported (HF 429 tolerated where shown). Enabled."
     },
     {
       "code": "icorp_careers",
@@ -90345,7 +90345,7 @@
       "timeout": 45,
       "max_env": "ICORP_CAREERS_MAX_JOBS_PER_RUN",
       "enabled": true,
-      "notes": "Icorp Careers - Workable keyless widget API (apply.workable.com/api/v1/widget/accounts/icorp). CC hit ~44."
+      "notes": "Icorp Careers - Workable keyless widget API (apply.workable.com/api/v1/widget/accounts/icorp). CC hit ~44. CI run 49239673644: 40 rows exported (HF 429 tolerated where shown). Enabled."
     },
     {
       "code": "riot_hospitality_group_careers",
@@ -90354,7 +90354,7 @@
       "timeout": 45,
       "max_env": "RIOT_HOSPITALITY_GROUP_CAREERS_MAX_JOBS_PER_RUN",
       "enabled": true,
-      "notes": "Riot Hospitality Group Careers - Workable keyless widget API (apply.workable.com/api/v1/widget/accounts/riot-hospitality-group). CC hit ~38."
+      "notes": "Riot Hospitality Group Careers - Workable keyless widget API (apply.workable.com/api/v1/widget/accounts/riot-hospitality-group). CC hit ~38. CI run 49240129580: 38 rows exported (HF 429 tolerated where shown). Enabled."
     },
     {
       "code": "sdms_careers",
@@ -90363,7 +90363,7 @@
       "timeout": 45,
       "max_env": "SDMS_CAREERS_MAX_JOBS_PER_RUN",
       "enabled": true,
-      "notes": "Sdms Careers - Workable keyless widget API (apply.workable.com/api/v1/widget/accounts/sdms). CC hit ~28."
+      "notes": "Sdms Careers - Workable keyless widget API (apply.workable.com/api/v1/widget/accounts/sdms). CC hit ~28. CI run 49240303376: 28 rows exported (HF 429 tolerated where shown). Enabled."
     },
     {
       "code": "search_careers",
@@ -90372,7 +90372,7 @@
       "timeout": 45,
       "max_env": "SEARCH_CAREERS_MAX_JOBS_PER_RUN",
       "enabled": true,
-      "notes": "Search Careers - Workable keyless widget API (apply.workable.com/api/v1/widget/accounts/search). CC hit ~28."
+      "notes": "Search Careers - Workable keyless widget API (apply.workable.com/api/v1/widget/accounts/search). CC hit ~28. CI run 49240340292: 9 rows exported (HF 429 tolerated where shown). Enabled."
     },
     {
       "code": "reapra_pte_ltd_careers",
@@ -90381,7 +90381,7 @@
       "timeout": 45,
       "max_env": "REAPRA_PTE_LTD_CAREERS_MAX_JOBS_PER_RUN",
       "enabled": true,
-      "notes": "Reapra Pte Ltd Careers - Workable keyless widget API (apply.workable.com/api/v1/widget/accounts/reapra-pte-ltd). CC hit ~25."
+      "notes": "Reapra Pte Ltd Careers - Workable keyless widget API (apply.workable.com/api/v1/widget/accounts/reapra-pte-ltd). CC hit ~25. CI run 49240054598: 19 rows exported (HF 429 tolerated where shown). Enabled."
     },
     {
       "code": "rmf_engineering_inc_careers",
@@ -90390,7 +90390,7 @@
       "timeout": 45,
       "max_env": "RMF_ENGINEERING_INC_CAREERS_MAX_JOBS_PER_RUN",
       "enabled": true,
-      "notes": "Rmf Engineering Inc Careers - Workable keyless widget API (apply.workable.com/api/v1/widget/accounts/rmf-engineering-inc). CC hit ~25."
+      "notes": "Rmf Engineering Inc Careers - Workable keyless widget API (apply.workable.com/api/v1/widget/accounts/rmf-engineering-inc). CC hit ~25. CI run 49240203368: 19 rows exported (HF 429 tolerated where shown). Enabled."
     },
     {
       "code": "itg_careers",
@@ -90399,7 +90399,7 @@
       "timeout": 45,
       "max_env": "ITG_CAREERS_MAX_JOBS_PER_RUN",
       "enabled": true,
-      "notes": "Itg Careers - Workable keyless widget API (apply.workable.com/api/v1/widget/accounts/itg). CC hit ~24."
+      "notes": "Itg Careers - Workable keyless widget API (apply.workable.com/api/v1/widget/accounts/itg). CC hit ~24. CI run 49239959008: 22 rows exported (HF 429 tolerated where shown). Enabled."
     },
     {
       "code": "radias_health_careers",
@@ -90408,7 +90408,7 @@
       "timeout": 45,
       "max_env": "RADIAS_HEALTH_CAREERS_MAX_JOBS_PER_RUN",
       "enabled": true,
-      "notes": "Radias Health Careers - Workable keyless widget API (apply.workable.com/api/v1/widget/accounts/radias-health). CC hit ~24."
+      "notes": "Radias Health Careers - Workable keyless widget API (apply.workable.com/api/v1/widget/accounts/radias-health). CC hit ~24. CI run 49240019270: 18 rows exported (HF 429 tolerated where shown). Enabled."
     },
     {
       "code": "inautalent_careers",
@@ -90417,7 +90417,7 @@
       "timeout": 45,
       "max_env": "INAUTALENT_CAREERS_MAX_JOBS_PER_RUN",
       "enabled": true,
-      "notes": "Inautalent Careers - Workable keyless widget API (apply.workable.com/api/v1/widget/accounts/inautalent). CC hit ~20."
+      "notes": "Inautalent Careers - Workable keyless widget API (apply.workable.com/api/v1/widget/accounts/inautalent). CC hit ~20. CI run 49239799201: 15 rows exported (HF 429 tolerated where shown). Enabled."
     },
     {
       "code": "celestino_careers",
@@ -90426,7 +90426,7 @@
       "timeout": 45,
       "max_env": "CELESTINO_CAREERS_MAX_JOBS_PER_RUN",
       "enabled": true,
-      "notes": "Celestino Careers - Workable keyless widget API (apply.workable.com/api/v1/widget/accounts/celestino). CC hit ~18."
+      "notes": "Celestino Careers - Workable keyless widget API (apply.workable.com/api/v1/widget/accounts/celestino). CC hit ~18. CI run 49239548439: 18 rows exported (HF 429 tolerated where shown). Enabled."
     },
     {
       "code": "careers_sixflags_and_aquarabia_careers",
@@ -90435,7 +90435,7 @@
       "timeout": 45,
       "max_env": "CAREERS_SIXFLAGS_AND_AQUARABIA_CAREERS_MAX_JOBS_PER_RUN",
       "enabled": true,
-      "notes": "Careers Sixflags And Aquarabia Careers - Workable keyless widget API (apply.workable.com/api/v1/widget/accounts/careers-sixflags-and-aquarabia). CC hit ~17."
+      "notes": "Careers Sixflags And Aquarabia Careers - Workable keyless widget API (apply.workable.com/api/v1/widget/accounts/careers-sixflags-and-aquarabia). CC hit ~17. CI run 49239516454: 17 rows exported (HF 429 tolerated where shown). Enabled."
     },
     {
       "code": "ineos_automotive_careers",
@@ -90444,7 +90444,7 @@
       "timeout": 45,
       "max_env": "INEOS_AUTOMOTIVE_CAREERS_MAX_JOBS_PER_RUN",
       "enabled": true,
-      "notes": "Ineos Automotive Careers - Workable keyless widget API (apply.workable.com/api/v1/widget/accounts/ineos-automotive). CC hit ~17."
+      "notes": "Ineos Automotive Careers - Workable keyless widget API (apply.workable.com/api/v1/widget/accounts/ineos-automotive). CC hit ~17. CI run 49239831360: 17 rows exported (HF 429 tolerated where shown). Enabled."
     },
     {
       "code": "centorrino_technologies_careers",
@@ -90453,7 +90453,7 @@
       "timeout": 45,
       "max_env": "CENTORRINO_TECHNOLOGIES_CAREERS_MAX_JOBS_PER_RUN",
       "enabled": true,
-      "notes": "Centorrino Technologies Careers - Workable keyless widget API (apply.workable.com/api/v1/widget/accounts/centorrino-technologies). CC hit ~16."
+      "notes": "Centorrino Technologies Careers - Workable keyless widget API (apply.workable.com/api/v1/widget/accounts/centorrino-technologies). CC hit ~16. CI run 49239579696: 15 rows exported (HF 429 tolerated where shown). Enabled."
     },
     {
       "code": "rezilient_careers",
@@ -90462,7 +90462,7 @@
       "timeout": 45,
       "max_env": "REZILIENT_CAREERS_MAX_JOBS_PER_RUN",
       "enabled": true,
-      "notes": "Rezilient Careers - Workable keyless widget API (apply.workable.com/api/v1/widget/accounts/rezilient). CC hit ~15."
+      "notes": "Rezilient Careers - Workable keyless widget API (apply.workable.com/api/v1/widget/accounts/rezilient). CC hit ~15. CI run 49240094044: 12 rows exported (HF 429 tolerated where shown). Enabled."
     },
     {
       "code": "rtm_business_group_careers",
@@ -90471,7 +90471,7 @@
       "timeout": 45,
       "max_env": "RTM_BUSINESS_GROUP_CAREERS_MAX_JOBS_PER_RUN",
       "enabled": true,
-      "notes": "Rtm Business Group Careers - Workable keyless widget API (apply.workable.com/api/v1/widget/accounts/rtm-business-group). CC hit ~15."
+      "notes": "Rtm Business Group Careers - Workable keyless widget API (apply.workable.com/api/v1/widget/accounts/rtm-business-group). CC hit ~15. CI run 49240240217: 5 rows exported (HF 429 tolerated where shown). Enabled."
     },
     {
       "code": "bionic_services_ltd_careers",
@@ -90480,7 +90480,7 @@
       "timeout": 45,
       "max_env": "BIONIC_SERVICES_LTD_CAREERS_MAX_JOBS_PER_RUN",
       "enabled": true,
-      "notes": "Bionic Services Ltd Careers - Workable keyless widget API (apply.workable.com/api/v1/widget/accounts/bionic-services-ltd). CC hit ~14."
+      "notes": "Bionic Services Ltd Careers - Workable keyless widget API (apply.workable.com/api/v1/widget/accounts/bionic-services-ltd). CC hit ~14. CI run 49239452806: 14 rows exported (HF 429 tolerated where shown). Enabled."
     },
     {
       "code": "imtf_careers",
@@ -90489,7 +90489,7 @@
       "timeout": 45,
       "max_env": "IMTF_CAREERS_MAX_JOBS_PER_RUN",
       "enabled": true,
-      "notes": "Imtf Careers - Workable keyless widget API (apply.workable.com/api/v1/widget/accounts/imtf). CC hit ~13."
+      "notes": "Imtf Careers - Workable keyless widget API (apply.workable.com/api/v1/widget/accounts/imtf). CC hit ~13. CI run 49239767312: 6 rows exported (HF 429 tolerated where shown). Enabled."
     },
     {
       "code": "riverside_insights_careers",
@@ -90498,7 +90498,7 @@
       "timeout": 45,
       "max_env": "RIVERSIDE_INSIGHTS_CAREERS_MAX_JOBS_PER_RUN",
       "enabled": true,
-      "notes": "Riverside Insights Careers - Workable keyless widget API (apply.workable.com/api/v1/widget/accounts/riverside-insights). CC hit ~13."
+      "notes": "Riverside Insights Careers - Workable keyless widget API (apply.workable.com/api/v1/widget/accounts/riverside-insights). CC hit ~13. CI run 49240167060: 9 rows exported (HF 429 tolerated where shown). Enabled."
     },
     {
       "code": "sarmad_careers",
@@ -90507,7 +90507,7 @@
       "timeout": 45,
       "max_env": "SARMAD_CAREERS_MAX_JOBS_PER_RUN",
       "enabled": true,
-      "notes": "Sarmad Careers - Workable keyless widget API (apply.workable.com/api/v1/widget/accounts/sarmad). CC hit ~12."
+      "notes": "Sarmad Careers - Workable keyless widget API (apply.workable.com/api/v1/widget/accounts/sarmad). CC hit ~12. CI run 49240271702: 12 rows exported (HF 429 tolerated where shown). Enabled."
     },
     {
       "code": "bnberry_careers",
@@ -90516,7 +90516,7 @@
       "timeout": 45,
       "max_env": "BNBERRY_CAREERS_MAX_JOBS_PER_RUN",
       "enabled": true,
-      "notes": "Bnberry Careers - Workable keyless widget API (apply.workable.com/api/v1/widget/accounts/bnberry). CC hit ~11."
+      "notes": "Bnberry Careers - Workable keyless widget API (apply.workable.com/api/v1/widget/accounts/bnberry). CC hit ~11. CI run 49239484915: 3 rows exported (HF 429 tolerated where shown). Enabled."
     },
     {
       "code": "otovo_careers",
@@ -90524,8 +90524,8 @@
       "script": "scripts/run_html_scraper.py",
       "timeout": 45,
       "max_env": "OTOVO_CAREERS_MAX_JOBS_PER_RUN",
-      "enabled": true,
-      "notes": "Otovo Careers - Recruitee keyless offers API (https://otovo.recruitee.com/api/offers/). CC hit ~118."
+      "enabled": false,
+      "notes": "Otovo Careers - Recruitee keyless offers API (https://otovo.recruitee.com/api/offers/). CC hit ~118. Disabled 2026-12-14: CI run 49240436732 persisted 0 rows (empty/degraded board)."
     },
     {
       "code": "opus_careers",
@@ -90534,7 +90534,7 @@
       "timeout": 45,
       "max_env": "OPUS_CAREERS_MAX_JOBS_PER_RUN",
       "enabled": true,
-      "notes": "Opus Careers - Recruitee keyless offers API (https://opus.recruitee.com/api/offers/). CC hit ~39."
+      "notes": "Opus Careers - Recruitee keyless offers API (https://opus.recruitee.com/api/offers/). CC hit ~39. CI run 49240406449: 39 rows exported (HF 429 tolerated where shown). Enabled."
     },
     {
       "code": "palazzoversacedubai_careers",
@@ -90543,7 +90543,7 @@
       "timeout": 45,
       "max_env": "PALAZZOVERSACEDUBAI_CAREERS_MAX_JOBS_PER_RUN",
       "enabled": true,
-      "notes": "Palazzoversacedubai Careers - Recruitee keyless offers API (https://palazzoversacedubai.recruitee.com/api/offers/). CC hit ~32."
+      "notes": "Palazzoversacedubai Careers - Recruitee keyless offers API (https://palazzoversacedubai.recruitee.com/api/offers/). CC hit ~32. CI run 49240502859: 32 rows exported (HF 429 tolerated where shown). Enabled."
     },
     {
       "code": "opengovernmentproducts_careers",
@@ -90551,8 +90551,8 @@
       "script": "scripts/run_html_scraper.py",
       "timeout": 45,
       "max_env": "OPENGOVERNMENTPRODUCTS_CAREERS_MAX_JOBS_PER_RUN",
-      "enabled": true,
-      "notes": "Opengovernmentproducts Careers - Recruitee keyless offers API (https://opengovernmentproducts.recruitee.com/api/offers/). CC hit ~30."
+      "enabled": false,
+      "notes": "Opengovernmentproducts Careers - Recruitee keyless offers API (https://opengovernmentproducts.recruitee.com/api/offers/). CC hit ~30. Disabled 2026-12-14: CI run 49240374259 persisted 0 rows (empty/degraded board)."
     },
     {
       "code": "pivotandedge_careers",
@@ -90561,7 +90561,7 @@
       "timeout": 45,
       "max_env": "PIVOTANDEDGE_CAREERS_MAX_JOBS_PER_RUN",
       "enabled": true,
-      "notes": "Pivotandedge Careers - Recruitee keyless offers API (https://pivotandedge.recruitee.com/api/offers/). CC hit ~18."
+      "notes": "Pivotandedge Careers - Recruitee keyless offers API (https://pivotandedge.recruitee.com/api/offers/). CC hit ~18. CI run 49240536719: 18 rows exported (HF 429 tolerated where shown). Enabled."
     },
     {
       "code": "pacificoenergy_careers",
@@ -90570,7 +90570,7 @@
       "timeout": 45,
       "max_env": "PACIFICOENERGY_CAREERS_MAX_JOBS_PER_RUN",
       "enabled": true,
-      "notes": "Pacificoenergy Careers - Recruitee keyless offers API (https://pacificoenergy.recruitee.com/api/offers/). CC hit ~14."
+      "notes": "Pacificoenergy Careers - Recruitee keyless offers API (https://pacificoenergy.recruitee.com/api/offers/). CC hit ~14. CI run 49240468726: 14 rows exported (HF 429 tolerated where shown). Enabled."
     },
     {
       "code": "teamblue_careers",
@@ -90579,7 +90579,7 @@
       "timeout": 45,
       "max_env": "TEAMBLUE_CAREERS_MAX_JOBS_PER_RUN",
       "enabled": true,
-      "notes": "Teamblue Careers - Teamtailor keyless jobs.json (teamblue.teamtailor.com/jobs.json); JSON Feed. CC hit ~68."
+      "notes": "Teamblue Careers - Teamtailor keyless jobs.json (teamblue.teamtailor.com/jobs.json); JSON Feed. CC hit ~68. CI run 49240604387: 60 rows exported (HF 429 tolerated where shown). Enabled."
     },
     {
       "code": "sushiyama_1604907184_careers",
@@ -90588,7 +90588,7 @@
       "timeout": 45,
       "max_env": "SUSHIYAMA_1604907184_CAREERS_MAX_JOBS_PER_RUN",
       "enabled": true,
-      "notes": "Sushiyama 1604907184 Careers - Teamtailor keyless jobs.json (sushiyama-1604907184.teamtailor.com/jobs.json); JSON Feed. CC hit ~47."
+      "notes": "Sushiyama 1604907184 Careers - Teamtailor keyless jobs.json (sushiyama-1604907184.teamtailor.com/jobs.json); JSON Feed. CC hit ~47. CI run 49240570926: 47 rows exported (HF 429 tolerated where shown). Enabled."
     },
     {
       "code": "thalamus_careers",
@@ -90597,7 +90597,7 @@
       "timeout": 45,
       "max_env": "THALAMUS_CAREERS_MAX_JOBS_PER_RUN",
       "enabled": true,
-      "notes": "Thalamus Careers - Teamtailor keyless jobs.json (thalamus.teamtailor.com/jobs.json); JSON Feed. CC hit ~12."
+      "notes": "Thalamus Careers - Teamtailor keyless jobs.json (thalamus.teamtailor.com/jobs.json); JSON Feed. CC hit ~12. CI run 49240636571: 12 rows exported (HF 429 tolerated where shown). Enabled."
     },
     {
       "code": "almond_careers",
@@ -90687,7 +90687,7 @@
       "timeout": 45,
       "max_env": "ARDMAC_CAREERS_MAX_JOBS_PER_RUN",
       "enabled": true,
-      "notes": "Ardmac Careers - BambooHR keyless careers JSON (https://ardmac.bamboohr.com/careers/list). CC hit ~53."
+      "notes": "Ardmac Careers - BambooHR keyless careers JSON (https://ardmac.bamboohr.com/careers/list). CC hit ~53. CI run 49240766943: 53 rows exported (HF 429 tolerated where shown). Enabled."
     },
     {
       "code": "questel_careers",
@@ -90696,7 +90696,7 @@
       "timeout": 45,
       "max_env": "QUESTEL_CAREERS_MAX_JOBS_PER_RUN",
       "enabled": true,
-      "notes": "Questel Careers - BambooHR keyless careers JSON (https://questel.bamboohr.com/careers/list). CC hit ~46."
+      "notes": "Questel Careers - BambooHR keyless careers JSON (https://questel.bamboohr.com/careers/list). CC hit ~46. CI run 49241108099: 46 rows exported (HF 429 tolerated where shown). Enabled."
     },
     {
       "code": "htmniseko_careers",
@@ -90705,7 +90705,7 @@
       "timeout": 45,
       "max_env": "HTMNISEKO_CAREERS_MAX_JOBS_PER_RUN",
       "enabled": true,
-      "notes": "Htmniseko Careers - BambooHR keyless careers JSON (https://htmniseko.bamboohr.com/careers/list). CC hit ~28."
+      "notes": "Htmniseko Careers - BambooHR keyless careers JSON (https://htmniseko.bamboohr.com/careers/list). CC hit ~28. CI run 49241038470: 28 rows exported (HF 429 tolerated where shown). Enabled."
     },
     {
       "code": "alaskamountainguides_careers",
@@ -90714,7 +90714,7 @@
       "timeout": 45,
       "max_env": "ALASKAMOUNTAINGUIDES_CAREERS_MAX_JOBS_PER_RUN",
       "enabled": true,
-      "notes": "Alaskamountainguides Careers - BambooHR keyless careers JSON (https://alaskamountainguides.bamboohr.com/careers/list). CC hit ~22."
+      "notes": "Alaskamountainguides Careers - BambooHR keyless careers JSON (https://alaskamountainguides.bamboohr.com/careers/list). CC hit ~22. CI run 49240702671: 22 rows exported (HF 429 tolerated where shown). Enabled."
     },
     {
       "code": "albertamt_careers",
@@ -90723,7 +90723,7 @@
       "timeout": 45,
       "max_env": "ALBERTAMT_CAREERS_MAX_JOBS_PER_RUN",
       "enabled": true,
-      "notes": "Albertamt Careers - BambooHR keyless careers JSON (https://albertamt.bamboohr.com/careers/list). CC hit ~22."
+      "notes": "Albertamt Careers - BambooHR keyless careers JSON (https://albertamt.bamboohr.com/careers/list). CC hit ~22. CI run 49240734777: 22 rows exported (HF 429 tolerated where shown). Enabled."
     },
     {
       "code": "scopegroup_careers",
@@ -90732,7 +90732,7 @@
       "timeout": 45,
       "max_env": "SCOPEGROUP_CAREERS_MAX_JOBS_PER_RUN",
       "enabled": true,
-      "notes": "Scopegroup Careers - BambooHR keyless careers JSON (https://scopegroup.bamboohr.com/careers/list). CC hit ~21."
+      "notes": "Scopegroup Careers - BambooHR keyless careers JSON (https://scopegroup.bamboohr.com/careers/list). CC hit ~21. CI run 49241277446: 21 rows exported (HF 429 tolerated where shown). Enabled."
     },
     {
       "code": "abdosolutions_careers",
@@ -90741,7 +90741,7 @@
       "timeout": 45,
       "max_env": "ABDOSOLUTIONS_CAREERS_MAX_JOBS_PER_RUN",
       "enabled": true,
-      "notes": "Abdosolutions Careers - BambooHR keyless careers JSON (https://abdosolutions.bamboohr.com/careers/list). CC hit ~17."
+      "notes": "Abdosolutions Careers - BambooHR keyless careers JSON (https://abdosolutions.bamboohr.com/careers/list). CC hit ~17. CI run 49240669523: 17 rows exported (HF 429 tolerated where shown). Enabled."
     },
     {
       "code": "sbr_careers",
@@ -90750,7 +90750,7 @@
       "timeout": 45,
       "max_env": "SBR_CAREERS_MAX_JOBS_PER_RUN",
       "enabled": true,
-      "notes": "Sbr Careers - BambooHR keyless careers JSON (https://sbr.bamboohr.com/careers/list). CC hit ~17."
+      "notes": "Sbr Careers - BambooHR keyless careers JSON (https://sbr.bamboohr.com/careers/list). CC hit ~17. CI run 49241174548: 17 rows exported (HF 429 tolerated where shown). Enabled."
     },
     {
       "code": "russellmcveagh_careers",
@@ -90759,7 +90759,7 @@
       "timeout": 45,
       "max_env": "RUSSELLMCVEAGH_CAREERS_MAX_JOBS_PER_RUN",
       "enabled": true,
-      "notes": "Russellmcveagh Careers - BambooHR keyless careers JSON (https://russellmcveagh.bamboohr.com/careers/list). CC hit ~16."
+      "notes": "Russellmcveagh Careers - BambooHR keyless careers JSON (https://russellmcveagh.bamboohr.com/careers/list). CC hit ~16. CI run 49241141256: 16 rows exported (HF 429 tolerated where shown). Enabled."
     },
     {
       "code": "ascendigo_careers",
@@ -90768,7 +90768,7 @@
       "timeout": 45,
       "max_env": "ASCENDIGO_CAREERS_MAX_JOBS_PER_RUN",
       "enabled": true,
-      "notes": "Ascendigo Careers - BambooHR keyless careers JSON (https://ascendigo.bamboohr.com/careers/list). CC hit ~15."
+      "notes": "Ascendigo Careers - BambooHR keyless careers JSON (https://ascendigo.bamboohr.com/careers/list). CC hit ~15. CI run 49240812960: 15 rows exported (HF 429 tolerated where shown). Enabled."
     },
     {
       "code": "binnie_careers",
@@ -90777,7 +90777,7 @@
       "timeout": 45,
       "max_env": "BINNIE_CAREERS_MAX_JOBS_PER_RUN",
       "enabled": true,
-      "notes": "Binnie Careers - BambooHR keyless careers JSON (https://binnie.bamboohr.com/careers/list). CC hit ~15."
+      "notes": "Binnie Careers - BambooHR keyless careers JSON (https://binnie.bamboohr.com/careers/list). CC hit ~15. CI run 49240924631: 15 rows exported (HF 429 tolerated where shown). Enabled."
     },
     {
       "code": "hotelbethlehem_careers",
@@ -90786,7 +90786,7 @@
       "timeout": 45,
       "max_env": "HOTELBETHLEHEM_CAREERS_MAX_JOBS_PER_RUN",
       "enabled": true,
-      "notes": "Hotelbethlehem Careers - BambooHR keyless careers JSON (https://hotelbethlehem.bamboohr.com/careers/list). CC hit ~14."
+      "notes": "Hotelbethlehem Careers - BambooHR keyless careers JSON (https://hotelbethlehem.bamboohr.com/careers/list). CC hit ~14. CI run 49241000887: 14 rows exported (HF 429 tolerated where shown). Enabled."
     },
     {
       "code": "qualitytempstaffing_careers",
@@ -90795,7 +90795,7 @@
       "timeout": 45,
       "max_env": "QUALITYTEMPSTAFFING_CAREERS_MAX_JOBS_PER_RUN",
       "enabled": true,
-      "notes": "Qualitytempstaffing Careers - BambooHR keyless careers JSON (https://qualitytempstaffing.bamboohr.com/careers/list). CC hit ~13."
+      "notes": "Qualitytempstaffing Careers - BambooHR keyless careers JSON (https://qualitytempstaffing.bamboohr.com/careers/list). CC hit ~13. CI run 49241071755: 13 rows exported (HF 429 tolerated where shown). Enabled."
     },
     {
       "code": "scgreencharter_careers",
@@ -90804,7 +90804,7 @@
       "timeout": 45,
       "max_env": "SCGREENCHARTER_CAREERS_MAX_JOBS_PER_RUN",
       "enabled": true,
-      "notes": "Scgreencharter Careers - BambooHR keyless careers JSON (https://scgreencharter.bamboohr.com/careers/list). CC hit ~13."
+      "notes": "Scgreencharter Careers - BambooHR keyless careers JSON (https://scgreencharter.bamboohr.com/careers/list). CC hit ~13. CI run 49241242307: 13 rows exported (HF 429 tolerated where shown). Enabled."
     },
     {
       "code": "baldwinshell_careers",
@@ -90813,7 +90813,7 @@
       "timeout": 45,
       "max_env": "BALDWINSHELL_CAREERS_MAX_JOBS_PER_RUN",
       "enabled": true,
-      "notes": "Baldwinshell Careers - BambooHR keyless careers JSON (https://baldwinshell.bamboohr.com/careers/list). CC hit ~12."
+      "notes": "Baldwinshell Careers - BambooHR keyless careers JSON (https://baldwinshell.bamboohr.com/careers/list). CC hit ~12. CI run 49240887480: 12 rows exported (HF 429 tolerated where shown). Enabled."
     },
     {
       "code": "scbc_careers",
@@ -90822,7 +90822,7 @@
       "timeout": 45,
       "max_env": "SCBC_CAREERS_MAX_JOBS_PER_RUN",
       "enabled": true,
-      "notes": "Scbc Careers - BambooHR keyless careers JSON (https://scbc.bamboohr.com/careers/list). CC hit ~12."
+      "notes": "Scbc Careers - BambooHR keyless careers JSON (https://scbc.bamboohr.com/careers/list). CC hit ~12. CI run 49241207991: 12 rows exported (HF 429 tolerated where shown). Enabled."
     },
     {
       "code": "sistemaaccount_careers",
@@ -90831,7 +90831,7 @@
       "timeout": 45,
       "max_env": "SISTEMAACCOUNT_CAREERS_MAX_JOBS_PER_RUN",
       "enabled": true,
-      "notes": "Sistemaaccount Careers - BambooHR keyless careers JSON (https://sistemaaccount.bamboohr.com/careers/list). CC hit ~12."
+      "notes": "Sistemaaccount Careers - BambooHR keyless careers JSON (https://sistemaaccount.bamboohr.com/careers/list). CC hit ~12. CI run 49241346964: 12 rows exported (HF 429 tolerated where shown). Enabled."
     },
     {
       "code": "ssvascular_careers",
@@ -90840,7 +90840,7 @@
       "timeout": 45,
       "max_env": "SSVASCULAR_CAREERS_MAX_JOBS_PER_RUN",
       "enabled": true,
-      "notes": "Ssvascular Careers - BambooHR keyless careers JSON (https://ssvascular.bamboohr.com/careers/list). CC hit ~11."
+      "notes": "Ssvascular Careers - BambooHR keyless careers JSON (https://ssvascular.bamboohr.com/careers/list). CC hit ~11. CI run 49241418007: 11 rows exported (HF 429 tolerated where shown). Enabled."
     },
     {
       "code": "bakerave_careers",
@@ -90849,7 +90849,7 @@
       "timeout": 45,
       "max_env": "BAKERAVE_CAREERS_MAX_JOBS_PER_RUN",
       "enabled": true,
-      "notes": "Bakerave Careers - BambooHR keyless careers JSON (https://bakerave.bamboohr.com/careers/list). CC hit ~10."
+      "notes": "Bakerave Careers - BambooHR keyless careers JSON (https://bakerave.bamboohr.com/careers/list). CC hit ~10. CI run 49240852686: 10 rows exported (HF 429 tolerated where shown). Enabled."
     },
     {
       "code": "helmsandsons_careers",
@@ -90858,7 +90858,7 @@
       "timeout": 45,
       "max_env": "HELMSANDSONS_CAREERS_MAX_JOBS_PER_RUN",
       "enabled": true,
-      "notes": "Helmsandsons Careers - BambooHR keyless careers JSON (https://helmsandsons.bamboohr.com/careers/list). CC hit ~10."
+      "notes": "Helmsandsons Careers - BambooHR keyless careers JSON (https://helmsandsons.bamboohr.com/careers/list). CC hit ~10. CI run 49240960923: 10 rows exported (HF 429 tolerated where shown). Enabled."
     },
     {
       "code": "simpligov_careers",
@@ -90867,7 +90867,7 @@
       "timeout": 45,
       "max_env": "SIMPLIGOV_CAREERS_MAX_JOBS_PER_RUN",
       "enabled": true,
-      "notes": "Simpligov Careers - BambooHR keyless careers JSON (https://simpligov.bamboohr.com/careers/list). CC hit ~10."
+      "notes": "Simpligov Careers - BambooHR keyless careers JSON (https://simpligov.bamboohr.com/careers/list). CC hit ~10. CI run 49241311667: 10 rows exported (HF 429 tolerated where shown). Enabled."
     },
     {
       "code": "sohodragon_careers",
@@ -90876,7 +90876,7 @@
       "timeout": 45,
       "max_env": "SOHODRAGON_CAREERS_MAX_JOBS_PER_RUN",
       "enabled": true,
-      "notes": "Sohodragon Careers - BambooHR keyless careers JSON (https://sohodragon.bamboohr.com/careers/list). CC hit ~10."
+      "notes": "Sohodragon Careers - BambooHR keyless careers JSON (https://sohodragon.bamboohr.com/careers/list). CC hit ~10. CI run 49241380557: 10 rows exported (HF 429 tolerated where shown). Enabled."
     },
     {
       "code": "qualitycorrectional_careers",
