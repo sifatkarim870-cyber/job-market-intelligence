@@ -92766,7 +92766,7 @@
       "timeout": 45,
       "max_env": "MAKPAR_CAREERS_MAX_JOBS_PER_RUN",
       "enabled": true,
-      "notes": "Makpar Careers - Lever keyless postings API (api.lever.co/v0/postings/makpar?mode=json). CC hit ~10."
+      "notes": "Makpar Careers - Lever keyless postings API (api.lever.co/v0/postings/makpar?mode=json). CC hit ~10. CI run 49287652105: 10 rows exported (HF 429 tolerated where shown). Enabled."
     }
   ]
 }
