@@ -91398,7 +91398,7 @@
       "timeout": 45,
       "max_env": "UMANE_CAREERS_MAX_JOBS_PER_RUN",
       "enabled": true,
-      "notes": "Umane Careers - Recruitee keyless offers API (https://umane.recruitee.com/api/offers/). CC hit ~78."
+      "notes": "Umane Careers - Recruitee keyless offers API (https://umane.recruitee.com/api/offers/). CC hit ~78. CI run 49256395544: 60 rows exported (HF 429 tolerated where shown). Enabled."
     },
     {
       "code": "unitedalsaqergroup_careers",
@@ -91407,7 +91407,7 @@
       "timeout": 45,
       "max_env": "UNITEDALSAQERGROUP_CAREERS_MAX_JOBS_PER_RUN",
       "enabled": true,
-      "notes": "Unitedalsaqergroup Careers - Recruitee keyless offers API (https://unitedalsaqergroup.recruitee.com/api/offers/). CC hit ~76."
+      "notes": "Unitedalsaqergroup Careers - Recruitee keyless offers API (https://unitedalsaqergroup.recruitee.com/api/offers/). CC hit ~76. CI run 49256434833: 60 rows exported (HF 429 tolerated where shown). Enabled."
     },
     {
       "code": "tytantechnologiesgmbh_careers",
@@ -91416,7 +91416,7 @@
       "timeout": 45,
       "max_env": "TYTANTECHNOLOGIESGMBH_CAREERS_MAX_JOBS_PER_RUN",
       "enabled": true,
-      "notes": "Tytantechnologiesgmbh Careers - Recruitee keyless offers API (https://tytantechnologiesgmbh.recruitee.com/api/offers/). CC hit ~43."
+      "notes": "Tytantechnologiesgmbh Careers - Recruitee keyless offers API (https://tytantechnologiesgmbh.recruitee.com/api/offers/). CC hit ~43. CI run 49256316544: 43 rows exported (HF 429 tolerated where shown). Enabled."
     },
     {
       "code": "heembouw_careers",
@@ -91425,7 +91425,7 @@
       "timeout": 45,
       "max_env": "HEEMBOUW_CAREERS_MAX_JOBS_PER_RUN",
       "enabled": true,
-      "notes": "Heembouw Careers - Recruitee keyless offers API (https://heembouw.recruitee.com/api/offers/). CC hit ~27."
+      "notes": "Heembouw Careers - Recruitee keyless offers API (https://heembouw.recruitee.com/api/offers/). CC hit ~27. CI run 49256113925: 25 rows exported (HF 429 tolerated where shown). Enabled."
     },
     {
       "code": "hotelgilze_careers",
@@ -91433,8 +91433,8 @@
       "script": "scripts/run_html_scraper.py",
       "timeout": 45,
       "max_env": "HOTELGILZE_CAREERS_MAX_JOBS_PER_RUN",
-      "enabled": true,
-      "notes": "Hotelgilze Careers - Recruitee keyless offers API (https://hotelgilze.recruitee.com/api/offers/). CC hit ~21."
+      "enabled": false,
+      "notes": "Hotelgilze Careers - Recruitee keyless offers API (https://hotelgilze.recruitee.com/api/offers/). CC hit ~21. Disabled 2026-12-14: CI run 49256156692 persisted 0 rows (empty/degraded board)."
     },
     {
       "code": "tnp_careers",
@@ -91443,7 +91443,7 @@
       "timeout": 45,
       "max_env": "TNP_CAREERS_MAX_JOBS_PER_RUN",
       "enabled": true,
-      "notes": "Tnp Careers - Recruitee keyless offers API (https://tnp.recruitee.com/api/offers/). CC hit ~15."
+      "notes": "Tnp Careers - Recruitee keyless offers API (https://tnp.recruitee.com/api/offers/). CC hit ~15. CI run 49256278090: 15 rows exported (HF 429 tolerated where shown). Enabled."
     },
     {
       "code": "timeoutstiftungggmbh_careers",
@@ -91451,8 +91451,8 @@
       "script": "scripts/run_html_scraper.py",
       "timeout": 45,
       "max_env": "TIMEOUTSTIFTUNGGGMBH_CAREERS_MAX_JOBS_PER_RUN",
-      "enabled": true,
-      "notes": "Timeoutstiftungggmbh Careers - Recruitee keyless offers API (https://timeoutstiftungggmbh.recruitee.com/api/offers/). CC hit ~14."
+      "enabled": false,
+      "notes": "Timeoutstiftungggmbh Careers - Recruitee keyless offers API (https://timeoutstiftungggmbh.recruitee.com/api/offers/). CC hit ~14. Disabled 2026-12-14: CI run 49256238242 persisted 0 rows (empty/degraded board)."
     },
     {
       "code": "themortgagetalentnetwork_careers",
@@ -91461,7 +91461,7 @@
       "timeout": 45,
       "max_env": "THEMORTGAGETALENTNETWORK_CAREERS_MAX_JOBS_PER_RUN",
       "enabled": true,
-      "notes": "Themortgagetalentnetwork Careers - Recruitee keyless offers API (https://themortgagetalentnetwork.recruitee.com/api/offers/). CC hit ~13."
+      "notes": "Themortgagetalentnetwork Careers - Recruitee keyless offers API (https://themortgagetalentnetwork.recruitee.com/api/offers/). CC hit ~13. CI run 49256198030: 13 rows exported (HF 429 tolerated where shown). Enabled."
     },
     {
       "code": "asksuite_careers",
@@ -91470,7 +91470,7 @@
       "timeout": 45,
       "max_env": "ASKSUITE_CAREERS_MAX_JOBS_PER_RUN",
       "enabled": true,
-      "notes": "Asksuite Careers - Recruitee keyless offers API (https://asksuite.recruitee.com/api/offers/). CC hit ~12."
+      "notes": "Asksuite Careers - Recruitee keyless offers API (https://asksuite.recruitee.com/api/offers/). CC hit ~12. CI run 49256070991: 12 rows exported (HF 429 tolerated where shown). Enabled."
     },
     {
       "code": "uhlenhaus_careers",
@@ -91479,7 +91479,142 @@
       "timeout": 45,
       "max_env": "UHLENHAUS_CAREERS_MAX_JOBS_PER_RUN",
       "enabled": true,
-      "notes": "Uhlenhaus Careers - Recruitee keyless offers API (https://uhlenhaus.recruitee.com/api/offers/). CC hit ~12."
+      "notes": "Uhlenhaus Careers - Recruitee keyless offers API (https://uhlenhaus.recruitee.com/api/offers/). CC hit ~12. CI run 49256357072: 12 rows exported (HF 429 tolerated where shown). Enabled."
+    },
+    {
+      "code": "autismspeaks_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 45,
+      "max_env": "AUTISMSPEAKS_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "Autismspeaks Careers - JazzHR HTML board (https://autismspeaks.applytojob.com/apply/jobs). CC hit ~16."
+    },
+    {
+      "code": "lawelawedefenseinc_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 45,
+      "max_env": "LAWELAWEDEFENSEINC_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "Lawelawedefenseinc Careers - JazzHR HTML board (https://lawelawedefenseinc.applytojob.com/apply/jobs). CC hit ~16."
+    },
+    {
+      "code": "metcaplivingmanagementinc_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 45,
+      "max_env": "METCAPLIVINGMANAGEMENTINC_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "Metcaplivingmanagementinc Careers - JazzHR HTML board (https://metcaplivingmanagementinc.applytojob.com/apply/jobs). CC hit ~16."
+    },
+    {
+      "code": "mikacoralgables_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 45,
+      "max_env": "MIKACORALGABLES_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "Mikacoralgables Careers - JazzHR HTML board (https://mikacoralgables.applytojob.com/apply/jobs). CC hit ~16."
+    },
+    {
+      "code": "mirandaconstruct_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 45,
+      "max_env": "MIRANDACONSTRUCT_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "Mirandaconstruct Careers - JazzHR HTML board (https://mirandaconstruct.applytojob.com/apply/jobs). CC hit ~16."
+    },
+    {
+      "code": "nikecommunicationsinc_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 45,
+      "max_env": "NIKECOMMUNICATIONSINC_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "Nikecommunicationsinc Careers - JazzHR HTML board (https://nikecommunicationsinc.applytojob.com/apply/jobs). CC hit ~16."
+    },
+    {
+      "code": "lakecountygovernment_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 45,
+      "max_env": "LAKECOUNTYGOVERNMENT_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "Lakecountygovernment Careers - JazzHR HTML board (https://lakecountygovernment.applytojob.com/apply/jobs). CC hit ~14."
+    },
+    {
+      "code": "marquettealgerresa_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 45,
+      "max_env": "MARQUETTEALGERRESA_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "Marquettealgerresa Careers - JazzHR HTML board (https://marquettealgerresa.applytojob.com/apply/jobs). CC hit ~14."
+    },
+    {
+      "code": "maverickpayments_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 45,
+      "max_env": "MAVERICKPAYMENTS_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "Maverickpayments Careers - JazzHR HTML board (https://maverickpayments.applytojob.com/apply/jobs). CC hit ~14."
+    },
+    {
+      "code": "levitatebrand_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 45,
+      "max_env": "LEVITATEBRAND_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "Levitatebrand Careers - JazzHR HTML board (https://levitatebrand.applytojob.com/apply/jobs). CC hit ~12."
+    },
+    {
+      "code": "luxaeterna_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 45,
+      "max_env": "LUXAETERNA_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "Luxaeterna Careers - JazzHR HTML board (https://luxaeterna.applytojob.com/apply/jobs). CC hit ~12."
+    },
+    {
+      "code": "maidenhome_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 45,
+      "max_env": "MAIDENHOME_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "Maidenhome Careers - JazzHR HTML board (https://maidenhome.applytojob.com/apply/jobs). CC hit ~12."
+    },
+    {
+      "code": "mocasystems_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 45,
+      "max_env": "MOCASYSTEMS_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "Mocasystems Careers - JazzHR HTML board (https://mocasystems.applytojob.com/apply/jobs). CC hit ~12."
+    },
+    {
+      "code": "mogo_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 45,
+      "max_env": "MOGO_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "Mogo Careers - JazzHR HTML board (https://mogo.applytojob.com/apply/jobs). CC hit ~12."
+    },
+    {
+      "code": "tripaccareers_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 45,
+      "max_env": "TRIPACCAREERS_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "Tripaccareers Careers - JazzHR HTML board (https://tripaccareers.applytojob.com/apply/jobs). CC hit ~10."
     }
   ]
 }
