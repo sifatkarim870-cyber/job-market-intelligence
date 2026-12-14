@@ -88933,6 +88933,24 @@
       "max_env": "SPRUCESTREETCOMP_CAREERS_MAX_JOBS_PER_RUN",
       "enabled": true,
       "notes": "Sprucestreetcomp Careers - Lever keyless postings API (api.lever.co/v0/postings/sprucestreetcomp?mode=json). CC hit ~10."
+    },
+    {
+      "code": "concurrent_technologies_corporation_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 45,
+      "max_env": "CONCURRENT_TECHNOLOGIES_CORPORATION_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "Concurrent Technologies Corporation Careers - Breezy HR keyless JSON feed (https://concurrent-technologies-corporation.breezy.hr/json); list JSON + detail JSON-LD. CC hit ~12."
+    },
+    {
+      "code": "dalcom_llc_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 45,
+      "max_env": "DALCOM_LLC_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "Dalcom Llc Careers - Breezy HR keyless JSON feed (https://dalcom-llc.breezy.hr/json); list JSON + detail JSON-LD. CC hit ~11."
     }
   ]
 }
