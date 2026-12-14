@@ -90606,7 +90606,7 @@
       "timeout": 45,
       "max_env": "ALMOND_CAREERS_MAX_JOBS_PER_RUN",
       "enabled": true,
-      "notes": "Almond Careers - Teamtailor keyless jobs.json (almond.teamtailor.com/jobs.json); JSON Feed. CC hit ~53."
+      "notes": "Almond Careers - Teamtailor keyless jobs.json (almond.teamtailor.com/jobs.json); JSON Feed. CC hit ~53. CI run 49237096197: 53 rows exported (HF 429 tolerated where shown). Enabled."
     },
     {
       "code": "tigermilk_careers",
@@ -90614,8 +90614,8 @@
       "script": "scripts/run_html_scraper.py",
       "timeout": 45,
       "max_env": "TIGERMILK_CAREERS_MAX_JOBS_PER_RUN",
-      "enabled": true,
-      "notes": "Tigermilk Careers - Teamtailor keyless jobs.json (tigermilk.teamtailor.com/jobs.json); JSON Feed. CC hit ~52."
+      "enabled": false,
+      "notes": "Tigermilk Careers - Teamtailor keyless jobs.json (tigermilk.teamtailor.com/jobs.json); JSON Feed. CC hit ~52. Disabled 2026-12-14: CI run 49237363826 persisted 0 rows (empty/degraded board)."
     },
     {
       "code": "eidra_careers",
@@ -90624,7 +90624,7 @@
       "timeout": 45,
       "max_env": "EIDRA_CAREERS_MAX_JOBS_PER_RUN",
       "enabled": true,
-      "notes": "Eidra Careers - Teamtailor keyless jobs.json (eidra.teamtailor.com/jobs.json); JSON Feed. CC hit ~44."
+      "notes": "Eidra Careers - Teamtailor keyless jobs.json (eidra.teamtailor.com/jobs.json); JSON Feed. CC hit ~44. CI run 49237127245: 44 rows exported (HF 429 tolerated where shown). Enabled."
     },
     {
       "code": "rakettitiedeoy_careers",
@@ -90633,7 +90633,7 @@
       "timeout": 45,
       "max_env": "RAKETTITIEDEOY_CAREERS_MAX_JOBS_PER_RUN",
       "enabled": true,
-      "notes": "Rakettitiedeoy Careers - Teamtailor keyless jobs.json (rakettitiedeoy.teamtailor.com/jobs.json); JSON Feed. CC hit ~18."
+      "notes": "Rakettitiedeoy Careers - Teamtailor keyless jobs.json (rakettitiedeoy.teamtailor.com/jobs.json); JSON Feed. CC hit ~18. CI run 49237298596: 18 rows exported (HF 429 tolerated where shown). Enabled."
     },
     {
       "code": "popeyes_careers",
@@ -90642,7 +90642,7 @@
       "timeout": 45,
       "max_env": "POPEYES_CAREERS_MAX_JOBS_PER_RUN",
       "enabled": true,
-      "notes": "Popeyes Careers - Teamtailor keyless jobs.json (popeyes.teamtailor.com/jobs.json); JSON Feed. CC hit ~15."
+      "notes": "Popeyes Careers - Teamtailor keyless jobs.json (popeyes.teamtailor.com/jobs.json); JSON Feed. CC hit ~15. CI run 49237197520: 15 rows exported (HF 429 tolerated where shown). Enabled."
     },
     {
       "code": "providentcz_careers",
@@ -90651,7 +90651,7 @@
       "timeout": 45,
       "max_env": "PROVIDENTCZ_CAREERS_MAX_JOBS_PER_RUN",
       "enabled": true,
-      "notes": "Providentcz Careers - Teamtailor keyless jobs.json (providentcz.teamtailor.com/jobs.json); JSON Feed. CC hit ~14."
+      "notes": "Providentcz Careers - Teamtailor keyless jobs.json (providentcz.teamtailor.com/jobs.json); JSON Feed. CC hit ~14. CI run 49237263691: 14 rows exported (HF 429 tolerated where shown). Enabled."
     },
     {
       "code": "empleosknaufsouthamerica_careers",
@@ -90660,7 +90660,7 @@
       "timeout": 45,
       "max_env": "EMPLEOSKNAUFSOUTHAMERICA_CAREERS_MAX_JOBS_PER_RUN",
       "enabled": true,
-      "notes": "Empleosknaufsouthamerica Careers - Teamtailor keyless jobs.json (empleosknaufsouthamerica.teamtailor.com/jobs.json); JSON Feed. CC hit ~13."
+      "notes": "Empleosknaufsouthamerica Careers - Teamtailor keyless jobs.json (empleosknaufsouthamerica.teamtailor.com/jobs.json); JSON Feed. CC hit ~13. CI run 49237162405: 13 rows exported (HF 429 tolerated where shown). Enabled."
     },
     {
       "code": "slaterconsult_careers",
@@ -90669,7 +90669,7 @@
       "timeout": 45,
       "max_env": "SLATERCONSULT_CAREERS_MAX_JOBS_PER_RUN",
       "enabled": true,
-      "notes": "Slaterconsult Careers - Teamtailor keyless jobs.json (slaterconsult.teamtailor.com/jobs.json); JSON Feed. CC hit ~11."
+      "notes": "Slaterconsult Careers - Teamtailor keyless jobs.json (slaterconsult.teamtailor.com/jobs.json); JSON Feed. CC hit ~11. CI run 49237331664: 11 rows exported (HF 429 tolerated where shown). Enabled."
     },
     {
       "code": "pret_careers",
@@ -90678,7 +90678,7 @@
       "timeout": 45,
       "max_env": "PRET_CAREERS_MAX_JOBS_PER_RUN",
       "enabled": true,
-      "notes": "Pret Careers - Teamtailor keyless jobs.json (pret.teamtailor.com/jobs.json); JSON Feed. CC hit ~10."
+      "notes": "Pret Careers - Teamtailor keyless jobs.json (pret.teamtailor.com/jobs.json); JSON Feed. CC hit ~10. CI run 49237231360: 10 rows exported (HF 429 tolerated where shown). Enabled."
     },
     {
       "code": "ardmac_careers",
