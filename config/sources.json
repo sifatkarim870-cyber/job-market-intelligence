@@ -85315,6 +85315,87 @@
       "max_env": "ORIGISENERGY_CAREERS_MAX_JOBS_PER_RUN",
       "enabled": true,
       "notes": "Origisenergy Careers - Greenhouse keyless board API (boards-api.greenhouse.io/v1/boards/origisenergy/jobs). CC hit ~10. CI run 49177094063: 10 rows exported (HF 429 tolerated where shown). Enabled."
+    },
+    {
+      "code": "zetacharterschools_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 45,
+      "max_env": "ZETACHARTERSCHOOLS_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "Zetacharterschools Careers - Greenhouse keyless board API (boards-api.greenhouse.io/v1/boards/zetacharterschools/jobs). CC hit ~71."
+    },
+    {
+      "code": "yipitdata_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 45,
+      "max_env": "YIPITDATA_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "Yipitdata Careers - Greenhouse keyless board API (boards-api.greenhouse.io/v1/boards/yipitdata/jobs). CC hit ~41."
+    },
+    {
+      "code": "nexamp_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 45,
+      "max_env": "NEXAMP_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "Nexamp Careers - Greenhouse keyless board API (boards-api.greenhouse.io/v1/boards/nexamp/jobs). CC hit ~39."
+    },
+    {
+      "code": "zafinlabsamericasinc_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 45,
+      "max_env": "ZAFINLABSAMERICASINC_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "Zafinlabsamericasinc Careers - Greenhouse keyless board API (boards-api.greenhouse.io/v1/boards/zafinlabsamericasinc/jobs). CC hit ~31."
+    },
+    {
+      "code": "scm_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 45,
+      "max_env": "SCM_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "Scm Careers - Greenhouse keyless board API (boards-api.greenhouse.io/v1/boards/scm/jobs). CC hit ~28."
+    },
+    {
+      "code": "arcoeducacao_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 45,
+      "max_env": "ARCOEDUCACAO_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "Arcoeducacao Careers - Greenhouse keyless board API (boards-api.greenhouse.io/v1/boards/arcoeducacao/jobs). CC hit ~22."
+    },
+    {
+      "code": "testendouble_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 45,
+      "max_env": "TESTENDOUBLE_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "Testendouble Careers - Greenhouse keyless board API (boards-api.greenhouse.io/v1/boards/testendouble/jobs). CC hit ~18."
+    },
+    {
+      "code": "transmitsecurity_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 45,
+      "max_env": "TRANSMITSECURITY_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "Transmitsecurity Careers - Greenhouse keyless board API (boards-api.greenhouse.io/v1/boards/transmitsecurity/jobs). CC hit ~12."
+    },
+    {
+      "code": "trellahealth_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 45,
+      "max_env": "TRELLAHEALTH_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "Trellahealth Careers - Greenhouse keyless board API (boards-api.greenhouse.io/v1/boards/trellahealth/jobs). CC hit ~11."
     }
   ]
 }
