@@ -91390,6 +91390,96 @@
       "max_env": "GUH_BUILDING_SERVICES_CAREERS_MAX_JOBS_PER_RUN",
       "enabled": true,
       "notes": "Guh Building Services Careers - softgarden HTML board (https://guh-building-services.softgarden.io); list HTML + detail JSON-LD. probe hit ~10. CI run 49252982674: 10 rows exported (HF 429 tolerated where shown). Enabled."
+    },
+    {
+      "code": "umane_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 45,
+      "max_env": "UMANE_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "Umane Careers - Recruitee keyless offers API (https://umane.recruitee.com/api/offers/). CC hit ~78."
+    },
+    {
+      "code": "unitedalsaqergroup_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 45,
+      "max_env": "UNITEDALSAQERGROUP_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "Unitedalsaqergroup Careers - Recruitee keyless offers API (https://unitedalsaqergroup.recruitee.com/api/offers/). CC hit ~76."
+    },
+    {
+      "code": "tytantechnologiesgmbh_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 45,
+      "max_env": "TYTANTECHNOLOGIESGMBH_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "Tytantechnologiesgmbh Careers - Recruitee keyless offers API (https://tytantechnologiesgmbh.recruitee.com/api/offers/). CC hit ~43."
+    },
+    {
+      "code": "heembouw_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 45,
+      "max_env": "HEEMBOUW_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "Heembouw Careers - Recruitee keyless offers API (https://heembouw.recruitee.com/api/offers/). CC hit ~27."
+    },
+    {
+      "code": "hotelgilze_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 45,
+      "max_env": "HOTELGILZE_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "Hotelgilze Careers - Recruitee keyless offers API (https://hotelgilze.recruitee.com/api/offers/). CC hit ~21."
+    },
+    {
+      "code": "tnp_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 45,
+      "max_env": "TNP_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "Tnp Careers - Recruitee keyless offers API (https://tnp.recruitee.com/api/offers/). CC hit ~15."
+    },
+    {
+      "code": "timeoutstiftungggmbh_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 45,
+      "max_env": "TIMEOUTSTIFTUNGGGMBH_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "Timeoutstiftungggmbh Careers - Recruitee keyless offers API (https://timeoutstiftungggmbh.recruitee.com/api/offers/). CC hit ~14."
+    },
+    {
+      "code": "themortgagetalentnetwork_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 45,
+      "max_env": "THEMORTGAGETALENTNETWORK_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "Themortgagetalentnetwork Careers - Recruitee keyless offers API (https://themortgagetalentnetwork.recruitee.com/api/offers/). CC hit ~13."
+    },
+    {
+      "code": "asksuite_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 45,
+      "max_env": "ASKSUITE_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "Asksuite Careers - Recruitee keyless offers API (https://asksuite.recruitee.com/api/offers/). CC hit ~12."
+    },
+    {
+      "code": "uhlenhaus_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 45,
+      "max_env": "UHLENHAUS_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "Uhlenhaus Careers - Recruitee keyless offers API (https://uhlenhaus.recruitee.com/api/offers/). CC hit ~12."
     }
   ]
 }
