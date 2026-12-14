@@ -91209,7 +91209,7 @@
       "timeout": 45,
       "max_env": "PLANTIBLEFOODS_CAREERS_MAX_JOBS_PER_RUN",
       "enabled": true,
-      "notes": "Plantiblefoods Careers - Rippling keyless board (api.rippling.com/platform/api/ats/v1/board/plantiblefoods/jobs); board+detail JSON. CC hit ~16."
+      "notes": "Plantiblefoods Careers - Rippling keyless board (api.rippling.com/platform/api/ats/v1/board/plantiblefoods/jobs); board+detail JSON. CC hit ~16. CI run 49251021736: 11 rows exported (HF 429 tolerated where shown). Enabled."
     },
     {
       "code": "vq_career_page_careers",
@@ -91218,7 +91218,7 @@
       "timeout": 45,
       "max_env": "VQ_CAREER_PAGE_CAREERS_MAX_JOBS_PER_RUN",
       "enabled": true,
-      "notes": "Vq Career Page Careers - Rippling keyless board (api.rippling.com/platform/api/ats/v1/board/vq-career-page/jobs); board+detail JSON. CC hit ~15."
+      "notes": "Vq Career Page Careers - Rippling keyless board (api.rippling.com/platform/api/ats/v1/board/vq-career-page/jobs); board+detail JSON. CC hit ~15. CI run 49251095500: 15 rows exported (HF 429 tolerated where shown). Enabled."
     },
     {
       "code": "nihao_careers",
@@ -91227,7 +91227,7 @@
       "timeout": 45,
       "max_env": "NIHAO_CAREERS_MAX_JOBS_PER_RUN",
       "enabled": true,
-      "notes": "Nihao Careers - Rippling keyless board (api.rippling.com/platform/api/ats/v1/board/nihao/jobs); board+detail JSON. CC hit ~11."
+      "notes": "Nihao Careers - Rippling keyless board (api.rippling.com/platform/api/ats/v1/board/nihao/jobs); board+detail JSON. CC hit ~11. CI run 49250978453: 11 rows exported (HF 429 tolerated where shown). Enabled."
     },
     {
       "code": "tmc_hospitality_careers",
@@ -91236,7 +91236,7 @@
       "timeout": 45,
       "max_env": "TMC_HOSPITALITY_CAREERS_MAX_JOBS_PER_RUN",
       "enabled": true,
-      "notes": "Tmc Hospitality Careers - Rippling keyless board (api.rippling.com/platform/api/ats/v1/board/tmc-hospitality/jobs); board+detail JSON. CC hit ~11."
+      "notes": "Tmc Hospitality Careers - Rippling keyless board (api.rippling.com/platform/api/ats/v1/board/tmc-hospitality/jobs); board+detail JSON. CC hit ~11. CI run 49251058402: 11 rows exported (HF 429 tolerated where shown). Enabled."
     },
     {
       "code": "falck_careers",
@@ -91309,6 +91309,87 @@
       "max_env": "ACO_PASSAVANT_CAREERS_MAX_JOBS_PER_RUN",
       "enabled": true,
       "notes": "Aco Passavant Careers - softgarden HTML board (https://aco-passavant.softgarden.io); list HTML + detail JSON-LD. probe hit ~10."
+    },
+    {
+      "code": "d_gl_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 45,
+      "max_env": "D_GL_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "D Gl Careers - softgarden HTML board (https://d-gl.softgarden.io); list HTML + detail JSON-LD. probe hit ~94."
+    },
+    {
+      "code": "emotion_technologies_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 45,
+      "max_env": "EMOTION_TECHNOLOGIES_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "Emotion Technologies Careers - softgarden HTML board (https://emotion-technologies.softgarden.io); list HTML + detail JSON-LD. probe hit ~78."
+    },
+    {
+      "code": "etavis_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 45,
+      "max_env": "ETAVIS_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "Etavis Careers - softgarden HTML board (https://etavis.softgarden.io); list HTML + detail JSON-LD. probe hit ~74."
+    },
+    {
+      "code": "btelligent_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 45,
+      "max_env": "BTELLIGENT_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "Btelligent Careers - softgarden HTML board (https://btelligent.softgarden.io); list HTML + detail JSON-LD. probe hit ~19."
+    },
+    {
+      "code": "bvmw_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 45,
+      "max_env": "BVMW_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "Bvmw Careers - softgarden HTML board (https://bvmw.softgarden.io); list HTML + detail JSON-LD. probe hit ~16."
+    },
+    {
+      "code": "fritz_kulturgueter_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 45,
+      "max_env": "FRITZ_KULTURGUETER_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "Fritz Kulturgueter Careers - softgarden HTML board (https://fritz-kulturgueter.softgarden.io); list HTML + detail JSON-LD. probe hit ~16."
+    },
+    {
+      "code": "flexxicare1_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 45,
+      "max_env": "FLEXXICARE1_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "Flexxicare1 Careers - softgarden HTML board (https://flexxicare1.softgarden.io); list HTML + detail JSON-LD. probe hit ~15."
+    },
+    {
+      "code": "georg_c_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 45,
+      "max_env": "GEORG_C_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "Georg C Careers - softgarden HTML board (https://georg-c.softgarden.io); list HTML + detail JSON-LD. probe hit ~10."
+    },
+    {
+      "code": "guh_building_services_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 45,
+      "max_env": "GUH_BUILDING_SERVICES_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "Guh Building Services Careers - softgarden HTML board (https://guh-building-services.softgarden.io); list HTML + detail JSON-LD. probe hit ~10."
     }
   ]
 }
