@@ -90679,6 +90679,204 @@
       "max_env": "PRET_CAREERS_MAX_JOBS_PER_RUN",
       "enabled": true,
       "notes": "Pret Careers - Teamtailor keyless jobs.json (pret.teamtailor.com/jobs.json); JSON Feed. CC hit ~10."
+    },
+    {
+      "code": "ardmac_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 45,
+      "max_env": "ARDMAC_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "Ardmac Careers - BambooHR keyless careers JSON (https://ardmac.bamboohr.com/careers/list). CC hit ~53."
+    },
+    {
+      "code": "questel_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 45,
+      "max_env": "QUESTEL_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "Questel Careers - BambooHR keyless careers JSON (https://questel.bamboohr.com/careers/list). CC hit ~46."
+    },
+    {
+      "code": "htmniseko_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 45,
+      "max_env": "HTMNISEKO_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "Htmniseko Careers - BambooHR keyless careers JSON (https://htmniseko.bamboohr.com/careers/list). CC hit ~28."
+    },
+    {
+      "code": "alaskamountainguides_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 45,
+      "max_env": "ALASKAMOUNTAINGUIDES_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "Alaskamountainguides Careers - BambooHR keyless careers JSON (https://alaskamountainguides.bamboohr.com/careers/list). CC hit ~22."
+    },
+    {
+      "code": "albertamt_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 45,
+      "max_env": "ALBERTAMT_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "Albertamt Careers - BambooHR keyless careers JSON (https://albertamt.bamboohr.com/careers/list). CC hit ~22."
+    },
+    {
+      "code": "scopegroup_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 45,
+      "max_env": "SCOPEGROUP_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "Scopegroup Careers - BambooHR keyless careers JSON (https://scopegroup.bamboohr.com/careers/list). CC hit ~21."
+    },
+    {
+      "code": "abdosolutions_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 45,
+      "max_env": "ABDOSOLUTIONS_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "Abdosolutions Careers - BambooHR keyless careers JSON (https://abdosolutions.bamboohr.com/careers/list). CC hit ~17."
+    },
+    {
+      "code": "sbr_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 45,
+      "max_env": "SBR_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "Sbr Careers - BambooHR keyless careers JSON (https://sbr.bamboohr.com/careers/list). CC hit ~17."
+    },
+    {
+      "code": "russellmcveagh_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 45,
+      "max_env": "RUSSELLMCVEAGH_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "Russellmcveagh Careers - BambooHR keyless careers JSON (https://russellmcveagh.bamboohr.com/careers/list). CC hit ~16."
+    },
+    {
+      "code": "ascendigo_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 45,
+      "max_env": "ASCENDIGO_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "Ascendigo Careers - BambooHR keyless careers JSON (https://ascendigo.bamboohr.com/careers/list). CC hit ~15."
+    },
+    {
+      "code": "binnie_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 45,
+      "max_env": "BINNIE_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "Binnie Careers - BambooHR keyless careers JSON (https://binnie.bamboohr.com/careers/list). CC hit ~15."
+    },
+    {
+      "code": "hotelbethlehem_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 45,
+      "max_env": "HOTELBETHLEHEM_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "Hotelbethlehem Careers - BambooHR keyless careers JSON (https://hotelbethlehem.bamboohr.com/careers/list). CC hit ~14."
+    },
+    {
+      "code": "qualitytempstaffing_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 45,
+      "max_env": "QUALITYTEMPSTAFFING_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "Qualitytempstaffing Careers - BambooHR keyless careers JSON (https://qualitytempstaffing.bamboohr.com/careers/list). CC hit ~13."
+    },
+    {
+      "code": "scgreencharter_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 45,
+      "max_env": "SCGREENCHARTER_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "Scgreencharter Careers - BambooHR keyless careers JSON (https://scgreencharter.bamboohr.com/careers/list). CC hit ~13."
+    },
+    {
+      "code": "baldwinshell_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 45,
+      "max_env": "BALDWINSHELL_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "Baldwinshell Careers - BambooHR keyless careers JSON (https://baldwinshell.bamboohr.com/careers/list). CC hit ~12."
+    },
+    {
+      "code": "scbc_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 45,
+      "max_env": "SCBC_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "Scbc Careers - BambooHR keyless careers JSON (https://scbc.bamboohr.com/careers/list). CC hit ~12."
+    },
+    {
+      "code": "sistemaaccount_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 45,
+      "max_env": "SISTEMAACCOUNT_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "Sistemaaccount Careers - BambooHR keyless careers JSON (https://sistemaaccount.bamboohr.com/careers/list). CC hit ~12."
+    },
+    {
+      "code": "ssvascular_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 45,
+      "max_env": "SSVASCULAR_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "Ssvascular Careers - BambooHR keyless careers JSON (https://ssvascular.bamboohr.com/careers/list). CC hit ~11."
+    },
+    {
+      "code": "bakerave_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 45,
+      "max_env": "BAKERAVE_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "Bakerave Careers - BambooHR keyless careers JSON (https://bakerave.bamboohr.com/careers/list). CC hit ~10."
+    },
+    {
+      "code": "helmsandsons_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 45,
+      "max_env": "HELMSANDSONS_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "Helmsandsons Careers - BambooHR keyless careers JSON (https://helmsandsons.bamboohr.com/careers/list). CC hit ~10."
+    },
+    {
+      "code": "simpligov_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 45,
+      "max_env": "SIMPLIGOV_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "Simpligov Careers - BambooHR keyless careers JSON (https://simpligov.bamboohr.com/careers/list). CC hit ~10."
+    },
+    {
+      "code": "sohodragon_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 45,
+      "max_env": "SOHODRAGON_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "Sohodragon Careers - BambooHR keyless careers JSON (https://sohodragon.bamboohr.com/careers/list). CC hit ~10."
     }
   ]
 }
