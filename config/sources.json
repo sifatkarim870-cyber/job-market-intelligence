@@ -88951,6 +88951,69 @@
       "max_env": "DALCOM_LLC_CAREERS_MAX_JOBS_PER_RUN",
       "enabled": true,
       "notes": "Dalcom Llc Careers - Breezy HR keyless JSON feed (https://dalcom-llc.breezy.hr/json); list JSON + detail JSON-LD. CC hit ~11. CI run 49208776777: 11 rows exported (HF 429 tolerated where shown). Enabled."
+    },
+    {
+      "code": "air_tek_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 45,
+      "max_env": "AIR_TEK_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "Air Tek Careers - Lever keyless postings API (api.lever.co/v0/postings/air-tek?mode=json). CC hit ~13."
+    },
+    {
+      "code": "konradgroup_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 45,
+      "max_env": "KONRADGROUP_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "Konradgroup Careers - Greenhouse keyless board API (boards-api.greenhouse.io/v1/boards/konradgroup/jobs). CC hit ~110."
+    },
+    {
+      "code": "lifeskillsautismacademy_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 45,
+      "max_env": "LIFESKILLSAUTISMACADEMY_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "Lifeskillsautismacademy Careers - Greenhouse keyless board API (boards-api.greenhouse.io/v1/boards/lifeskillsautismacademy/jobs). CC hit ~58."
+    },
+    {
+      "code": "livecareer_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 45,
+      "max_env": "LIVECAREER_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "Livecareer Careers - Greenhouse keyless board API (boards-api.greenhouse.io/v1/boards/livecareer/jobs). CC hit ~25."
+    },
+    {
+      "code": "legendcareerseu_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 45,
+      "max_env": "LEGENDCAREERSEU_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "Legendcareerseu Careers - Greenhouse keyless board API (boards-api.greenhouse.io/v1/boards/legendcareerseu/jobs). CC hit ~24."
+    },
+    {
+      "code": "greenworkssunriseglobalmarketing_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 45,
+      "max_env": "GREENWORKSSUNRISEGLOBALMARKETING_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "Greenworkssunriseglobalmarketing Careers - Greenhouse keyless board API (boards-api.greenhouse.io/v1/boards/greenworkssunriseglobalmarketing/jobs). CC hit ~20."
+    },
+    {
+      "code": "kymeratherapeutics_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 45,
+      "max_env": "KYMERATHERAPEUTICS_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "Kymeratherapeutics Careers - Greenhouse keyless board API (boards-api.greenhouse.io/v1/boards/kymeratherapeutics/jobs). CC hit ~20."
     }
   ]
 }
