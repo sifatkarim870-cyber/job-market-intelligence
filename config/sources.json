@@ -88959,7 +88959,7 @@
       "timeout": 45,
       "max_env": "AIR_TEK_CAREERS_MAX_JOBS_PER_RUN",
       "enabled": true,
-      "notes": "Air Tek Careers - Lever keyless postings API (api.lever.co/v0/postings/air-tek?mode=json). CC hit ~13."
+      "notes": "Air Tek Careers - Lever keyless postings API (api.lever.co/v0/postings/air-tek?mode=json). CC hit ~13. CI run 49213276049: 13 rows exported (HF 429 tolerated where shown). Enabled."
     },
     {
       "code": "konradgroup_careers",
@@ -89022,7 +89022,7 @@
       "timeout": 45,
       "max_env": "OFFLEASHK9_CAREERS_MAX_JOBS_PER_RUN",
       "enabled": true,
-      "notes": "Offleashk9 Careers - JazzHR HTML board (https://offleashk9.applytojob.com/apply/jobs). CC hit ~146."
+      "notes": "Offleashk9 Careers - JazzHR HTML board (https://offleashk9.applytojob.com/apply/jobs). CC hit ~146. CI run 49213122494: 60 rows exported (HF 429 tolerated where shown). Enabled."
     },
     {
       "code": "americanbaptisthomes_careers",
@@ -89031,7 +89031,7 @@
       "timeout": 45,
       "max_env": "AMERICANBAPTISTHOMES_CAREERS_MAX_JOBS_PER_RUN",
       "enabled": true,
-      "notes": "Americanbaptisthomes Careers - JazzHR HTML board (https://americanbaptisthomes.applytojob.com/apply/jobs). CC hit ~98."
+      "notes": "Americanbaptisthomes Careers - JazzHR HTML board (https://americanbaptisthomes.applytojob.com/apply/jobs). CC hit ~98. CI run 49212776719: 49 rows exported (HF 429 tolerated where shown). Enabled."
     },
     {
       "code": "paschalairplumingelectric_careers",
@@ -89040,7 +89040,7 @@
       "timeout": 45,
       "max_env": "PASCHALAIRPLUMINGELECTRIC_CAREERS_MAX_JOBS_PER_RUN",
       "enabled": true,
-      "notes": "Paschalairplumingelectric Careers - JazzHR HTML board (https://paschalairplumingelectric.applytojob.com/apply/jobs). CC hit ~80."
+      "notes": "Paschalairplumingelectric Careers - JazzHR HTML board (https://paschalairplumingelectric.applytojob.com/apply/jobs). CC hit ~80. CI run 49213146411: 40 rows exported (HF 429 tolerated where shown). Enabled."
     },
     {
       "code": "lifelinescreening_careers",
@@ -89049,7 +89049,7 @@
       "timeout": 45,
       "max_env": "LIFELINESCREENING_CAREERS_MAX_JOBS_PER_RUN",
       "enabled": true,
-      "notes": "Lifelinescreening Careers - JazzHR HTML board (https://lifelinescreening.applytojob.com/apply/jobs). CC hit ~66."
+      "notes": "Lifelinescreening Careers - JazzHR HTML board (https://lifelinescreening.applytojob.com/apply/jobs). CC hit ~66. CI run 49212863493: 33 rows exported (HF 429 tolerated where shown). Enabled."
     },
     {
       "code": "lionakis_careers",
@@ -89058,7 +89058,7 @@
       "timeout": 45,
       "max_env": "LIONAKIS_CAREERS_MAX_JOBS_PER_RUN",
       "enabled": true,
-      "notes": "Lionakis Careers - JazzHR HTML board (https://lionakis.applytojob.com/apply/jobs). CC hit ~60."
+      "notes": "Lionakis Careers - JazzHR HTML board (https://lionakis.applytojob.com/apply/jobs). CC hit ~60. CI run 49212891067: 30 rows exported (HF 429 tolerated where shown). Enabled."
     },
     {
       "code": "nationwideitservices_careers",
@@ -89067,7 +89067,7 @@
       "timeout": 45,
       "max_env": "NATIONWIDEITSERVICES_CAREERS_MAX_JOBS_PER_RUN",
       "enabled": true,
-      "notes": "Nationwideitservices Careers - JazzHR HTML board (https://nationwideitservices.applytojob.com/apply/jobs). CC hit ~56."
+      "notes": "Nationwideitservices Careers - JazzHR HTML board (https://nationwideitservices.applytojob.com/apply/jobs). CC hit ~56. CI run 49213044306: 28 rows exported (HF 429 tolerated where shown). Enabled."
     },
     {
       "code": "nsiindustries_careers",
@@ -89076,7 +89076,7 @@
       "timeout": 45,
       "max_env": "NSIINDUSTRIES_CAREERS_MAX_JOBS_PER_RUN",
       "enabled": true,
-      "notes": "Nsiindustries Careers - JazzHR HTML board (https://nsiindustries.applytojob.com/apply/jobs). CC hit ~42."
+      "notes": "Nsiindustries Careers - JazzHR HTML board (https://nsiindustries.applytojob.com/apply/jobs). CC hit ~42. CI run 49213094768: 21 rows exported (HF 429 tolerated where shown). Enabled."
     },
     {
       "code": "lmcdiabetesendocrinology_careers",
@@ -89085,7 +89085,7 @@
       "timeout": 45,
       "max_env": "LMCDIABETESENDOCRINOLOGY_CAREERS_MAX_JOBS_PER_RUN",
       "enabled": true,
-      "notes": "Lmcdiabetesendocrinology Careers - JazzHR HTML board (https://lmcdiabetesendocrinology.applytojob.com/apply/jobs). CC hit ~36."
+      "notes": "Lmcdiabetesendocrinology Careers - JazzHR HTML board (https://lmcdiabetesendocrinology.applytojob.com/apply/jobs). CC hit ~36. CI run 49212917085: 18 rows exported (HF 429 tolerated where shown). Enabled."
     },
     {
       "code": "mahoneyenvironmentalsolutions_careers",
@@ -89094,7 +89094,7 @@
       "timeout": 45,
       "max_env": "MAHONEYENVIRONMENTALSOLUTIONS_CAREERS_MAX_JOBS_PER_RUN",
       "enabled": true,
-      "notes": "Mahoneyenvironmentalsolutions Careers - JazzHR HTML board (https://mahoneyenvironmentalsolutions.applytojob.com/apply/jobs). CC hit ~34."
+      "notes": "Mahoneyenvironmentalsolutions Careers - JazzHR HTML board (https://mahoneyenvironmentalsolutions.applytojob.com/apply/jobs). CC hit ~34. CI run 49212943079: 17 rows exported (HF 429 tolerated where shown). Enabled."
     },
     {
       "code": "pathwaystocommunity_careers",
@@ -89103,7 +89103,7 @@
       "timeout": 45,
       "max_env": "PATHWAYSTOCOMMUNITY_CAREERS_MAX_JOBS_PER_RUN",
       "enabled": true,
-      "notes": "Pathwaystocommunity Careers - JazzHR HTML board (https://pathwaystocommunity.applytojob.com/apply/jobs). CC hit ~34."
+      "notes": "Pathwaystocommunity Careers - JazzHR HTML board (https://pathwaystocommunity.applytojob.com/apply/jobs). CC hit ~34. CI run 49213172092: 17 rows exported (HF 429 tolerated where shown). Enabled."
     },
     {
       "code": "mtolympus_careers",
@@ -89112,7 +89112,7 @@
       "timeout": 45,
       "max_env": "MTOLYMPUS_CAREERS_MAX_JOBS_PER_RUN",
       "enabled": true,
-      "notes": "Mtolympus Careers - JazzHR HTML board (https://mtolympus.applytojob.com/apply/jobs). CC hit ~26."
+      "notes": "Mtolympus Careers - JazzHR HTML board (https://mtolympus.applytojob.com/apply/jobs). CC hit ~26. CI run 49213019403: 13 rows exported (HF 429 tolerated where shown). Enabled."
     },
     {
       "code": "payjunction_careers",
@@ -89121,7 +89121,7 @@
       "timeout": 45,
       "max_env": "PAYJUNCTION_CAREERS_MAX_JOBS_PER_RUN",
       "enabled": true,
-      "notes": "Payjunction Careers - JazzHR HTML board (https://payjunction.applytojob.com/apply/jobs). CC hit ~18."
+      "notes": "Payjunction Careers - JazzHR HTML board (https://payjunction.applytojob.com/apply/jobs). CC hit ~18. CI run 49213198122: 9 rows exported (HF 429 tolerated where shown). Enabled."
     },
     {
       "code": "monexusa_careers",
@@ -89130,7 +89130,7 @@
       "timeout": 45,
       "max_env": "MONEXUSA_CAREERS_MAX_JOBS_PER_RUN",
       "enabled": true,
-      "notes": "Monexusa Careers - JazzHR HTML board (https://monexusa.applytojob.com/apply/jobs). CC hit ~14."
+      "notes": "Monexusa Careers - JazzHR HTML board (https://monexusa.applytojob.com/apply/jobs). CC hit ~14. CI run 49212968222: 7 rows exported (HF 429 tolerated where shown). Enabled."
     },
     {
       "code": "morganautismcenter_careers",
@@ -89139,7 +89139,7 @@
       "timeout": 45,
       "max_env": "MORGANAUTISMCENTER_CAREERS_MAX_JOBS_PER_RUN",
       "enabled": true,
-      "notes": "Morganautismcenter Careers - JazzHR HTML board (https://morganautismcenter.applytojob.com/apply/jobs). CC hit ~14."
+      "notes": "Morganautismcenter Careers - JazzHR HTML board (https://morganautismcenter.applytojob.com/apply/jobs). CC hit ~14. CI run 49212994762: 7 rows exported (HF 429 tolerated where shown). Enabled."
     },
     {
       "code": "3dblabs_careers",
@@ -89148,7 +89148,7 @@
       "timeout": 45,
       "max_env": "SRC_3DBLABS_CAREERS_MAX_JOBS_PER_RUN",
       "enabled": true,
-      "notes": "3dblabs Careers - JazzHR HTML board (https://3dblabs.applytojob.com/apply/jobs). CC hit ~12."
+      "notes": "3dblabs Careers - JazzHR HTML board (https://3dblabs.applytojob.com/apply/jobs). CC hit ~12. CI run 49212746917: 6 rows exported (HF 429 tolerated where shown). Enabled."
     },
     {
       "code": "axiomcustom_careers",
@@ -89157,7 +89157,7 @@
       "timeout": 45,
       "max_env": "AXIOMCUSTOM_CAREERS_MAX_JOBS_PER_RUN",
       "enabled": true,
-      "notes": "Axiomcustom Careers - JazzHR HTML board (https://axiomcustom.applytojob.com/apply/jobs). CC hit ~12."
+      "notes": "Axiomcustom Careers - JazzHR HTML board (https://axiomcustom.applytojob.com/apply/jobs). CC hit ~12. CI run 49212806738: 6 rows exported (HF 429 tolerated where shown). Enabled."
     },
     {
       "code": "libertysteamcharterschool_careers",
@@ -89166,7 +89166,7 @@
       "timeout": 45,
       "max_env": "LIBERTYSTEAMCHARTERSCHOOL_CAREERS_MAX_JOBS_PER_RUN",
       "enabled": true,
-      "notes": "Libertysteamcharterschool Careers - JazzHR HTML board (https://libertysteamcharterschool.applytojob.com/apply/jobs). CC hit ~12."
+      "notes": "Libertysteamcharterschool Careers - JazzHR HTML board (https://libertysteamcharterschool.applytojob.com/apply/jobs). CC hit ~12. CI run 49212835602: 6 rows exported (HF 429 tolerated where shown). Enabled."
     },
     {
       "code": "pennfleetcorp_careers",
@@ -89175,7 +89175,7 @@
       "timeout": 45,
       "max_env": "PENNFLEETCORP_CAREERS_MAX_JOBS_PER_RUN",
       "enabled": true,
-      "notes": "Pennfleetcorp Careers - JazzHR HTML board (https://pennfleetcorp.applytojob.com/apply/jobs). CC hit ~12."
+      "notes": "Pennfleetcorp Careers - JazzHR HTML board (https://pennfleetcorp.applytojob.com/apply/jobs). CC hit ~12. CI run 49213224053: 6 rows exported (HF 429 tolerated where shown). Enabled."
     },
     {
       "code": "nearearthautonomy_careers",
@@ -89184,7 +89184,7 @@
       "timeout": 45,
       "max_env": "NEAREARTHAUTONOMY_CAREERS_MAX_JOBS_PER_RUN",
       "enabled": true,
-      "notes": "Nearearthautonomy Careers - JazzHR HTML board (https://nearearthautonomy.applytojob.com/apply/jobs). CC hit ~10."
+      "notes": "Nearearthautonomy Careers - JazzHR HTML board (https://nearearthautonomy.applytojob.com/apply/jobs). CC hit ~10. CI run 49213069337: 5 rows exported (HF 429 tolerated where shown). Enabled."
     },
     {
       "code": "younginvincibles_careers",
@@ -89193,7 +89193,196 @@
       "timeout": 45,
       "max_env": "YOUNGINVINCIBLES_CAREERS_MAX_JOBS_PER_RUN",
       "enabled": true,
-      "notes": "Younginvincibles Careers - JazzHR HTML board (https://younginvincibles.applytojob.com/apply/jobs). CC hit ~10."
+      "notes": "Younginvincibles Careers - JazzHR HTML board (https://younginvincibles.applytojob.com/apply/jobs). CC hit ~10. CI run 49213250995: 5 rows exported (HF 429 tolerated where shown). Enabled."
+    },
+    {
+      "code": "omnea_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 45,
+      "max_env": "OMNEA_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "Omnea Careers - Ashby keyless posting API (api.ashbyhq.com/posting-api/job-board/omnea). CC hit ~70."
+    },
+    {
+      "code": "mebe_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 45,
+      "max_env": "MEBE_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "Mebe Careers - Ashby keyless posting API (api.ashbyhq.com/posting-api/job-board/mebe). CC hit ~68."
+    },
+    {
+      "code": "osmo_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 45,
+      "max_env": "OSMO_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "Osmo Careers - Ashby keyless posting API (api.ashbyhq.com/posting-api/job-board/osmo). CC hit ~49."
+    },
+    {
+      "code": "onebrief_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 45,
+      "max_env": "ONEBRIEF_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "Onebrief Careers - Ashby keyless posting API (api.ashbyhq.com/posting-api/job-board/onebrief). CC hit ~42."
+    },
+    {
+      "code": "mapbox_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 45,
+      "max_env": "MAPBOX_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "Mapbox Careers - Ashby keyless posting API (api.ashbyhq.com/posting-api/job-board/mapbox). CC hit ~41."
+    },
+    {
+      "code": "oneapp_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 45,
+      "max_env": "ONEAPP_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "Oneapp Careers - Ashby keyless posting API (api.ashbyhq.com/posting-api/job-board/oneapp). CC hit ~36."
+    },
+    {
+      "code": "picogrid_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 45,
+      "max_env": "PICOGRID_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "Picogrid Careers - Ashby keyless posting API (api.ashbyhq.com/posting-api/job-board/picogrid). CC hit ~28."
+    },
+    {
+      "code": "coder_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 45,
+      "max_env": "CODER_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "Coder Careers - Ashby keyless posting API (api.ashbyhq.com/posting-api/job-board/coder). CC hit ~27."
+    },
+    {
+      "code": "maticrobots_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 45,
+      "max_env": "MATICROBOTS_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "Maticrobots Careers - Ashby keyless posting API (api.ashbyhq.com/posting-api/job-board/maticrobots). CC hit ~27."
+    },
+    {
+      "code": "numeric_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 45,
+      "max_env": "NUMERIC_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "Numeric Careers - Ashby keyless posting API (api.ashbyhq.com/posting-api/job-board/numeric). CC hit ~25."
+    },
+    {
+      "code": "menlosecurity_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 45,
+      "max_env": "MENLOSECURITY_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "Menlosecurity Careers - Ashby keyless posting API (api.ashbyhq.com/posting-api/job-board/menlosecurity). CC hit ~23."
+    },
+    {
+      "code": "masabi_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 45,
+      "max_env": "MASABI_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "Masabi Careers - Ashby keyless posting API (api.ashbyhq.com/posting-api/job-board/masabi). CC hit ~20."
+    },
+    {
+      "code": "oyster_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 45,
+      "max_env": "OYSTER_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "Oyster Careers - Ashby keyless posting API (api.ashbyhq.com/posting-api/job-board/oyster). CC hit ~16."
+    },
+    {
+      "code": "parspec_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 45,
+      "max_env": "PARSPEC_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "Parspec Careers - Ashby keyless posting API (api.ashbyhq.com/posting-api/job-board/parspec). CC hit ~16."
+    },
+    {
+      "code": "patreon_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 45,
+      "max_env": "PATREON_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "Patreon Careers - Ashby keyless posting API (api.ashbyhq.com/posting-api/job-board/patreon). CC hit ~16."
+    },
+    {
+      "code": "percona_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 45,
+      "max_env": "PERCONA_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "Percona Careers - Ashby keyless posting API (api.ashbyhq.com/posting-api/job-board/percona). CC hit ~15."
+    },
+    {
+      "code": "numeral_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 45,
+      "max_env": "NUMERAL_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "Numeral Careers - Ashby keyless posting API (api.ashbyhq.com/posting-api/job-board/numeral). CC hit ~14."
+    },
+    {
+      "code": "optery_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 45,
+      "max_env": "OPTERY_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "Optery Careers - Ashby keyless posting API (api.ashbyhq.com/posting-api/job-board/optery). CC hit ~14."
+    },
+    {
+      "code": "maybern_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 45,
+      "max_env": "MAYBERN_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "Maybern Careers - Ashby keyless posting API (api.ashbyhq.com/posting-api/job-board/maybern). CC hit ~12."
+    },
+    {
+      "code": "meetmarvin_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 45,
+      "max_env": "MEETMARVIN_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "Meetmarvin Careers - Ashby keyless posting API (api.ashbyhq.com/posting-api/job-board/meetmarvin). CC hit ~12."
+    },
+    {
+      "code": "networkright_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 45,
+      "max_env": "NETWORKRIGHT_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "Networkright Careers - Ashby keyless posting API (api.ashbyhq.com/posting-api/job-board/networkright). CC hit ~11."
     }
   ]
 }
