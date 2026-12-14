@@ -91201,6 +91201,42 @@
       "max_env": "ADONIS_CAREERS_MAX_JOBS_PER_RUN",
       "enabled": true,
       "notes": "Adonis Careers - Ashby keyless posting API (api.ashbyhq.com/posting-api/job-board/adonis). CC hit ~10."
+    },
+    {
+      "code": "plantiblefoods_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 45,
+      "max_env": "PLANTIBLEFOODS_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "Plantiblefoods Careers - Rippling keyless board (api.rippling.com/platform/api/ats/v1/board/plantiblefoods/jobs); board+detail JSON. CC hit ~16."
+    },
+    {
+      "code": "vq_career_page_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 45,
+      "max_env": "VQ_CAREER_PAGE_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "Vq Career Page Careers - Rippling keyless board (api.rippling.com/platform/api/ats/v1/board/vq-career-page/jobs); board+detail JSON. CC hit ~15."
+    },
+    {
+      "code": "nihao_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 45,
+      "max_env": "NIHAO_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "Nihao Careers - Rippling keyless board (api.rippling.com/platform/api/ats/v1/board/nihao/jobs); board+detail JSON. CC hit ~11."
+    },
+    {
+      "code": "tmc_hospitality_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 45,
+      "max_env": "TMC_HOSPITALITY_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "Tmc Hospitality Careers - Rippling keyless board (api.rippling.com/platform/api/ats/v1/board/tmc-hospitality/jobs); board+detail JSON. CC hit ~11."
     }
   ]
 }
