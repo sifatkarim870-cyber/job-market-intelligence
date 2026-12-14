@@ -89887,6 +89887,33 @@
       "max_env": "BLUE_CAREERS_MAX_JOBS_PER_RUN",
       "enabled": true,
       "notes": "Blue Careers - Lever keyless postings API (api.lever.co/v0/postings/blue?mode=json). CC hit ~12."
+    },
+    {
+      "code": "crown_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 45,
+      "max_env": "CROWN_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "Crown Careers - softgarden HTML board (https://crown.softgarden.io); list HTML + detail JSON-LD. probe hit ~106."
+    },
+    {
+      "code": "aft_automotive_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 45,
+      "max_env": "AFT_AUTOMOTIVE_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "Aft Automotive Careers - softgarden HTML board (https://aft-automotive.softgarden.io); list HTML + detail JSON-LD. probe hit ~23."
+    },
+    {
+      "code": "gh_building_services_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 45,
+      "max_env": "GH_BUILDING_SERVICES_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "Gh Building Services Careers - softgarden HTML board (https://gh-building-services.softgarden.io); list HTML + detail JSON-LD. probe hit ~19."
     }
   ]
 }
