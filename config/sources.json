@@ -89914,6 +89914,51 @@
       "max_env": "GH_BUILDING_SERVICES_CAREERS_MAX_JOBS_PER_RUN",
       "enabled": true,
       "notes": "Gh Building Services Careers - softgarden HTML board (https://gh-building-services.softgarden.io); list HTML + detail JSON-LD. probe hit ~19. CI run 49222920964: 19 rows exported (HF 429 tolerated where shown). Enabled."
+    },
+    {
+      "code": "21hhs_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 45,
+      "max_env": "SRC_21HHS_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "21hhs Careers - Lever keyless postings API (api.lever.co/v0/postings/21hhs?mode=json). CC hit ~292."
+    },
+    {
+      "code": "doctrine_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 45,
+      "max_env": "DOCTRINE_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "Doctrine Careers - Lever keyless postings API (api.lever.co/v0/postings/doctrine?mode=json). CC hit ~46."
+    },
+    {
+      "code": "capitalsolutionsgroup_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 45,
+      "max_env": "CAPITALSOLUTIONSGROUP_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "Capitalsolutionsgroup Careers - Lever keyless postings API (api.lever.co/v0/postings/capitalsolutionsgroup?mode=json). CC hit ~29."
+    },
+    {
+      "code": "centuria_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 45,
+      "max_env": "CENTURIA_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "Centuria Careers - Lever keyless postings API (api.lever.co/v0/postings/centuria?mode=json). CC hit ~15."
+    },
+    {
+      "code": "objective_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 45,
+      "max_env": "OBJECTIVE_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "Objective Careers - Lever keyless postings API (api.lever.co/v0/postings/objective?mode=json). CC hit ~10."
     }
   ]
 }
