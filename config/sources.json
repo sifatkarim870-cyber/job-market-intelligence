@@ -89895,7 +89895,7 @@
       "timeout": 45,
       "max_env": "CROWN_CAREERS_MAX_JOBS_PER_RUN",
       "enabled": true,
-      "notes": "Crown Careers - softgarden HTML board (https://crown.softgarden.io); list HTML + detail JSON-LD. probe hit ~106."
+      "notes": "Crown Careers - softgarden HTML board (https://crown.softgarden.io); list HTML + detail JSON-LD. probe hit ~106. CI run 49222894395: 60 rows exported (HF 429 tolerated where shown). Enabled."
     },
     {
       "code": "aft_automotive_careers",
@@ -89904,7 +89904,7 @@
       "timeout": 45,
       "max_env": "AFT_AUTOMOTIVE_CAREERS_MAX_JOBS_PER_RUN",
       "enabled": true,
-      "notes": "Aft Automotive Careers - softgarden HTML board (https://aft-automotive.softgarden.io); list HTML + detail JSON-LD. probe hit ~23."
+      "notes": "Aft Automotive Careers - softgarden HTML board (https://aft-automotive.softgarden.io); list HTML + detail JSON-LD. probe hit ~23. CI run 49222868061: 23 rows exported (HF 429 tolerated where shown). Enabled."
     },
     {
       "code": "gh_building_services_careers",
@@ -89913,7 +89913,7 @@
       "timeout": 45,
       "max_env": "GH_BUILDING_SERVICES_CAREERS_MAX_JOBS_PER_RUN",
       "enabled": true,
-      "notes": "Gh Building Services Careers - softgarden HTML board (https://gh-building-services.softgarden.io); list HTML + detail JSON-LD. probe hit ~19."
+      "notes": "Gh Building Services Careers - softgarden HTML board (https://gh-building-services.softgarden.io); list HTML + detail JSON-LD. probe hit ~19. CI run 49222920964: 19 rows exported (HF 429 tolerated where shown). Enabled."
     }
   ]
 }
