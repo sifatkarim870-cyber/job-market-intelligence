@@ -95043,7 +95043,7 @@
       "timeout": 45,
       "max_env": "HUDSONMANPOWER_CAREERS_MAX_JOBS_PER_RUN",
       "enabled": true,
-      "notes": "Hudsonmanpower Careers - Recruitee keyless offers API (https://hudsonmanpower.recruitee.com/api/offers/). CC hit ~197."
+      "notes": "Hudsonmanpower Careers - Recruitee keyless offers API (https://hudsonmanpower.recruitee.com/api/offers/). CC hit ~197. CI run 49413060868: 60 rows exported (HF 429 tolerated where shown). Enabled."
     },
     {
       "code": "infomedijidoo_careers",
@@ -95052,7 +95052,7 @@
       "timeout": 45,
       "max_env": "INFOMEDIJIDOO_CAREERS_MAX_JOBS_PER_RUN",
       "enabled": true,
-      "notes": "Infomedijidoo Careers - Recruitee keyless offers API (https://infomedijidoo.recruitee.com/api/offers/). CC hit ~28."
+      "notes": "Infomedijidoo Careers - Recruitee keyless offers API (https://infomedijidoo.recruitee.com/api/offers/). CC hit ~28. CI run 49413105961: 28 rows exported (HF 429 tolerated where shown). Enabled."
     }
   ]
 }
