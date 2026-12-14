@@ -90237,7 +90237,7 @@
       "timeout": 45,
       "max_env": "NETLIGHT_CAREERS_MAX_JOBS_PER_RUN",
       "enabled": true,
-      "notes": "Netlight Careers - Lever keyless postings API (api.lever.co/v0/postings/netlight?mode=json). CC hit ~44."
+      "notes": "Netlight Careers - Lever keyless postings API (api.lever.co/v0/postings/netlight?mode=json). CC hit ~44. CI run 49230691966: 44 rows exported (HF 429 tolerated where shown). Enabled."
     },
     {
       "code": "equitasacademy_careers",
@@ -90246,7 +90246,7 @@
       "timeout": 45,
       "max_env": "EQUITASACADEMY_CAREERS_MAX_JOBS_PER_RUN",
       "enabled": true,
-      "notes": "Equitasacademy Careers - Lever keyless postings API (api.lever.co/v0/postings/equitasacademy?mode=json). CC hit ~23."
+      "notes": "Equitasacademy Careers - Lever keyless postings API (api.lever.co/v0/postings/equitasacademy?mode=json). CC hit ~23. CI run 49230633156: 23 rows exported (HF 429 tolerated where shown). Enabled."
     },
     {
       "code": "roofstacks_careers",
@@ -90255,7 +90255,7 @@
       "timeout": 45,
       "max_env": "ROOFSTACKS_CAREERS_MAX_JOBS_PER_RUN",
       "enabled": true,
-      "notes": "Roofstacks Careers - Lever keyless postings API (api.lever.co/v0/postings/roofstacks?mode=json). CC hit ~23."
+      "notes": "Roofstacks Careers - Lever keyless postings API (api.lever.co/v0/postings/roofstacks?mode=json). CC hit ~23. CI run 49230721392: 23 rows exported (HF 429 tolerated where shown). Enabled."
     },
     {
       "code": "modeln_careers",
@@ -90264,7 +90264,7 @@
       "timeout": 45,
       "max_env": "MODELN_CAREERS_MAX_JOBS_PER_RUN",
       "enabled": true,
-      "notes": "Modeln Careers - Lever keyless postings API (api.lever.co/v0/postings/modeln?mode=json). CC hit ~14."
+      "notes": "Modeln Careers - Lever keyless postings API (api.lever.co/v0/postings/modeln?mode=json). CC hit ~14. CI run 49230661122: 12 rows exported (HF 429 tolerated where shown). Enabled."
     }
   ]
 }
