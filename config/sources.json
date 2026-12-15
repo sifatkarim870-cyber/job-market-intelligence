@@ -97267,6 +97267,33 @@
       "max_env": "ZEIT_VERLAGSGRUPPE_CAREERS_MAX_JOBS_PER_RUN",
       "enabled": true,
       "notes": "Zeit Verlagsgruppe Careers - softgarden HTML board (https://zeit-verlagsgruppe.softgarden.io); list HTML + detail JSON-LD. probe hit ~11. CI run 49639139125: 11 rows exported (HF 429 tolerated where shown). Enabled."
+    },
+    {
+      "code": "thrive_scholars_jobs_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 45,
+      "max_env": "THRIVE_SCHOLARS_JOBS_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "Thrive Scholars Jobs Careers - Rippling keyless board (api.rippling.com/platform/api/ats/v1/board/thrive-scholars-jobs/jobs); board+detail JSON. CC hit ~32."
+    },
+    {
+      "code": "al_warren_oil_jobs_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 45,
+      "max_env": "AL_WARREN_OIL_JOBS_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "Al Warren Oil Jobs Careers - Rippling keyless board (api.rippling.com/platform/api/ats/v1/board/al-warren-oil-jobs/jobs); board+detail JSON. CC hit ~11."
+    },
+    {
+      "code": "bamboo_health_careers_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 45,
+      "max_env": "BAMBOO_HEALTH_CAREERS_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "Bamboo Health Careers Careers - Rippling keyless board (api.rippling.com/platform/api/ats/v1/board/bamboo-health-careers/jobs); board+detail JSON. CC hit ~10."
     }
   ]
 }
