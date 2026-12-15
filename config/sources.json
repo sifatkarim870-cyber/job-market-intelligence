@@ -95169,7 +95169,7 @@
       "timeout": 45,
       "max_env": "PROOF_CAREERS_MAX_JOBS_PER_RUN",
       "enabled": true,
-      "notes": "Proof Careers - Greenhouse keyless board API (boards-api.greenhouse.io/v1/boards/proof/jobs). CC hit ~120."
+      "notes": "Proof Careers - Greenhouse keyless board API (boards-api.greenhouse.io/v1/boards/proof/jobs). CC hit ~120. CI run 49444003090: 60 rows exported (HF 429 tolerated where shown). Enabled."
     },
     {
       "code": "quantumspacellc_careers",
@@ -95178,7 +95178,7 @@
       "timeout": 45,
       "max_env": "QUANTUMSPACELLC_CAREERS_MAX_JOBS_PER_RUN",
       "enabled": true,
-      "notes": "Quantumspacellc Careers - Greenhouse keyless board API (boards-api.greenhouse.io/v1/boards/quantumspacellc/jobs). CC hit ~61."
+      "notes": "Quantumspacellc Careers - Greenhouse keyless board API (boards-api.greenhouse.io/v1/boards/quantumspacellc/jobs). CC hit ~61. CI run 49444037643: 60 rows exported (HF 429 tolerated where shown). Enabled."
     },
     {
       "code": "rapidfortinc_careers",
@@ -95187,7 +95187,7 @@
       "timeout": 45,
       "max_env": "RAPIDFORTINC_CAREERS_MAX_JOBS_PER_RUN",
       "enabled": true,
-      "notes": "Rapidfortinc Careers - Greenhouse keyless board API (boards-api.greenhouse.io/v1/boards/rapidfortinc/jobs). CC hit ~12."
+      "notes": "Rapidfortinc Careers - Greenhouse keyless board API (boards-api.greenhouse.io/v1/boards/rapidfortinc/jobs). CC hit ~12. CI run 49444096909: 12 rows exported (HF 429 tolerated where shown). Enabled."
     },
     {
       "code": "quixquantumbv_careers",
@@ -95196,7 +95196,16 @@
       "timeout": 45,
       "max_env": "QUIXQUANTUMBV_CAREERS_MAX_JOBS_PER_RUN",
       "enabled": true,
-      "notes": "Quixquantumbv Careers - Greenhouse keyless board API (boards-api.greenhouse.io/v1/boards/quixquantumbv/jobs). CC hit ~10."
+      "notes": "Quixquantumbv Careers - Greenhouse keyless board API (boards-api.greenhouse.io/v1/boards/quixquantumbv/jobs). CC hit ~10. CI run 49444068294: 9 rows exported (HF 429 tolerated where shown). Enabled."
+    },
+    {
+      "code": "elitetechnology_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 45,
+      "max_env": "ELITETECHNOLOGY_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "Elitetechnology Careers - Greenhouse keyless board API (boards-api.greenhouse.io/v1/boards/elitetechnology/jobs). CC hit ~11."
     }
   ]
 }
