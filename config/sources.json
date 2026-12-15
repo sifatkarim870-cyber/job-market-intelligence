@@ -96844,6 +96844,150 @@
       "max_env": "SATELLOGIC_CAREERS_MAX_JOBS_PER_RUN",
       "enabled": true,
       "notes": "Satellogic Careers - BambooHR keyless careers JSON (https://satellogic.bamboohr.com/careers/list). CC hit ~10. CI run 49603007770: 10 rows exported (HF 429 tolerated where shown). Enabled."
+    },
+    {
+      "code": "cialdnb_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 45,
+      "max_env": "CIALDNB_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "Cialdnb Careers - BambooHR keyless careers JSON (https://cialdnb.bamboohr.com/careers/list). CC hit ~27."
+    },
+    {
+      "code": "clearwaygroup_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 45,
+      "max_env": "CLEARWAYGROUP_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "Clearwaygroup Careers - BambooHR keyless careers JSON (https://clearwaygroup.bamboohr.com/careers/list). CC hit ~25."
+    },
+    {
+      "code": "cornerstonedetention_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 45,
+      "max_env": "CORNERSTONEDETENTION_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "Cornerstonedetention Careers - BambooHR keyless careers JSON (https://cornerstonedetention.bamboohr.com/careers/list). CC hit ~24."
+    },
+    {
+      "code": "commonwise_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 45,
+      "max_env": "COMMONWISE_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "Commonwise Careers - BambooHR keyless careers JSON (https://commonwise.bamboohr.com/careers/list). CC hit ~23."
+    },
+    {
+      "code": "brightstarfortwayne_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 45,
+      "max_env": "BRIGHTSTARFORTWAYNE_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "Brightstarfortwayne Careers - BambooHR keyless careers JSON (https://brightstarfortwayne.bamboohr.com/careers/list). CC hit ~18."
+    },
+    {
+      "code": "citherapies_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 45,
+      "max_env": "CITHERAPIES_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "Citherapies Careers - BambooHR keyless careers JSON (https://citherapies.bamboohr.com/careers/list). CC hit ~16."
+    },
+    {
+      "code": "clincloud_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 45,
+      "max_env": "CLINCLOUD_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "Clincloud Careers - BambooHR keyless careers JSON (https://clincloud.bamboohr.com/careers/list). CC hit ~16."
+    },
+    {
+      "code": "claritycx_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 45,
+      "max_env": "CLARITYCX_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "Claritycx Careers - BambooHR keyless careers JSON (https://claritycx.bamboohr.com/careers/list). CC hit ~14."
+    },
+    {
+      "code": "compalusa_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 45,
+      "max_env": "COMPALUSA_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "Compalusa Careers - BambooHR keyless careers JSON (https://compalusa.bamboohr.com/careers/list). CC hit ~14."
+    },
+    {
+      "code": "buckeyecompleteauto_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 45,
+      "max_env": "BUCKEYECOMPLETEAUTO_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "Buckeyecompleteauto Careers - BambooHR keyless careers JSON (https://buckeyecompleteauto.bamboohr.com/careers/list). CC hit ~11."
+    },
+    {
+      "code": "corpcareservices_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 45,
+      "max_env": "CORPCARESERVICES_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "Corpcareservices Careers - BambooHR keyless careers JSON (https://corpcareservices.bamboohr.com/careers/list). CC hit ~11."
+    },
+    {
+      "code": "cdmmedia_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 45,
+      "max_env": "CDMMEDIA_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "Cdmmedia Careers - BambooHR keyless careers JSON (https://cdmmedia.bamboohr.com/careers/list). CC hit ~10."
+    },
+    {
+      "code": "charter_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 45,
+      "max_env": "CHARTER_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "Charter Careers - BambooHR keyless careers JSON (https://charter.bamboohr.com/careers/list). CC hit ~10."
+    },
+    {
+      "code": "chespenn_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 45,
+      "max_env": "CHESPENN_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "Chespenn Careers - BambooHR keyless careers JSON (https://chespenn.bamboohr.com/careers/list). CC hit ~10."
+    },
+    {
+      "code": "chgroup_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 45,
+      "max_env": "CHGROUP_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "Chgroup Careers - BambooHR keyless careers JSON (https://chgroup.bamboohr.com/careers/list). CC hit ~10."
+    },
+    {
+      "code": "conewago_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 45,
+      "max_env": "CONEWAGO_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "Conewago Careers - BambooHR keyless careers JSON (https://conewago.bamboohr.com/careers/list). CC hit ~10."
     }
   ]
 }
