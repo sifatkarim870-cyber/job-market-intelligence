@@ -96825,7 +96825,7 @@
       "timeout": 45,
       "max_env": "ALLEGHENYCOUNTY_CAREERS_MAX_JOBS_PER_RUN",
       "enabled": true,
-      "notes": "Alleghenycounty Careers - BambooHR keyless careers JSON (https://alleghenycounty.bamboohr.com/careers/list). CC hit ~10."
+      "notes": "Alleghenycounty Careers - BambooHR keyless careers JSON (https://alleghenycounty.bamboohr.com/careers/list). CC hit ~10. CI run 49602917204: 10 rows exported (HF 429 tolerated where shown). Enabled."
     },
     {
       "code": "integral_careers",
@@ -96834,7 +96834,7 @@
       "timeout": 45,
       "max_env": "INTEGRAL_CAREERS_MAX_JOBS_PER_RUN",
       "enabled": true,
-      "notes": "Integral Careers - BambooHR keyless careers JSON (https://integral.bamboohr.com/careers/list). CC hit ~10."
+      "notes": "Integral Careers - BambooHR keyless careers JSON (https://integral.bamboohr.com/careers/list). CC hit ~10. CI run 49602959907: 10 rows exported (HF 429 tolerated where shown). Enabled."
     },
     {
       "code": "satellogic_careers",
@@ -96843,7 +96843,7 @@
       "timeout": 45,
       "max_env": "SATELLOGIC_CAREERS_MAX_JOBS_PER_RUN",
       "enabled": true,
-      "notes": "Satellogic Careers - BambooHR keyless careers JSON (https://satellogic.bamboohr.com/careers/list). CC hit ~10."
+      "notes": "Satellogic Careers - BambooHR keyless careers JSON (https://satellogic.bamboohr.com/careers/list). CC hit ~10. CI run 49603007770: 10 rows exported (HF 429 tolerated where shown). Enabled."
     }
   ]
 }
