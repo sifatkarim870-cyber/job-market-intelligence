@@ -97275,7 +97275,7 @@
       "timeout": 45,
       "max_env": "THRIVE_SCHOLARS_JOBS_CAREERS_MAX_JOBS_PER_RUN",
       "enabled": true,
-      "notes": "Thrive Scholars Jobs Careers - Rippling keyless board (api.rippling.com/platform/api/ats/v1/board/thrive-scholars-jobs/jobs); board+detail JSON. CC hit ~32."
+      "notes": "Thrive Scholars Jobs Careers - Rippling keyless board (api.rippling.com/platform/api/ats/v1/board/thrive-scholars-jobs/jobs); board+detail JSON. CC hit ~32. CI run 49655133932: 24 rows exported (HF 429 tolerated where shown). Enabled."
     },
     {
       "code": "al_warren_oil_jobs_careers",
@@ -97284,7 +97284,7 @@
       "timeout": 45,
       "max_env": "AL_WARREN_OIL_JOBS_CAREERS_MAX_JOBS_PER_RUN",
       "enabled": true,
-      "notes": "Al Warren Oil Jobs Careers - Rippling keyless board (api.rippling.com/platform/api/ats/v1/board/al-warren-oil-jobs/jobs); board+detail JSON. CC hit ~11."
+      "notes": "Al Warren Oil Jobs Careers - Rippling keyless board (api.rippling.com/platform/api/ats/v1/board/al-warren-oil-jobs/jobs); board+detail JSON. CC hit ~11. CI run 49655043826: 10 rows exported (HF 429 tolerated where shown). Enabled."
     },
     {
       "code": "bamboo_health_careers_careers",
@@ -97293,7 +97293,34 @@
       "timeout": 45,
       "max_env": "BAMBOO_HEALTH_CAREERS_CAREERS_MAX_JOBS_PER_RUN",
       "enabled": true,
-      "notes": "Bamboo Health Careers Careers - Rippling keyless board (api.rippling.com/platform/api/ats/v1/board/bamboo-health-careers/jobs); board+detail JSON. CC hit ~10."
+      "notes": "Bamboo Health Careers Careers - Rippling keyless board (api.rippling.com/platform/api/ats/v1/board/bamboo-health-careers/jobs); board+detail JSON. CC hit ~10. CI run 49655088691: 10 rows exported (HF 429 tolerated where shown). Enabled."
+    },
+    {
+      "code": "quickhirestaffing_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 45,
+      "max_env": "QUICKHIRESTAFFING_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "Quickhirestaffing Careers - Workable keyless widget API (apply.workable.com/api/v1/widget/accounts/quickhirestaffing). CC hit ~156."
+    },
+    {
+      "code": "reeds_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 45,
+      "max_env": "REEDS_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "Reeds Careers - Workable keyless widget API (apply.workable.com/api/v1/widget/accounts/reeds). CC hit ~50."
+    },
+    {
+      "code": "planet_sa_1_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 45,
+      "max_env": "PLANET_SA_1_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "Planet Sa 1 Careers - Workable keyless widget API (apply.workable.com/api/v1/widget/accounts/planet-sa-1). CC hit ~17."
     }
   ]
 }
