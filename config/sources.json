@@ -96429,7 +96429,7 @@
       "timeout": 45,
       "max_env": "DUNNHUMBY_CAREERS_MAX_JOBS_PER_RUN",
       "enabled": true,
-      "notes": "Dunnhumby Careers - Greenhouse keyless board API (boards-api.greenhouse.io/v1/boards/dunnhumby/jobs). CC hit ~49."
+      "notes": "Dunnhumby Careers - Greenhouse keyless board API (boards-api.greenhouse.io/v1/boards/dunnhumby/jobs). CC hit ~49. CI run 49508323366: 49 rows exported (HF 429 tolerated where shown). Enabled."
     },
     {
       "code": "dynamisinc_careers",
@@ -96438,7 +96438,7 @@
       "timeout": 45,
       "max_env": "DYNAMISINC_CAREERS_MAX_JOBS_PER_RUN",
       "enabled": true,
-      "notes": "Dynamisinc Careers - Greenhouse keyless board API (boards-api.greenhouse.io/v1/boards/dynamisinc/jobs). CC hit ~25."
+      "notes": "Dynamisinc Careers - Greenhouse keyless board API (boards-api.greenhouse.io/v1/boards/dynamisinc/jobs). CC hit ~25. CI run 49508454474: 25 rows exported (HF 429 tolerated where shown). Enabled."
     },
     {
       "code": "dwelly_careers",
@@ -96447,7 +96447,7 @@
       "timeout": 45,
       "max_env": "DWELLY_CAREERS_MAX_JOBS_PER_RUN",
       "enabled": true,
-      "notes": "Dwelly Careers - Greenhouse keyless board API (boards-api.greenhouse.io/v1/boards/dwelly/jobs). CC hit ~23."
+      "notes": "Dwelly Careers - Greenhouse keyless board API (boards-api.greenhouse.io/v1/boards/dwelly/jobs). CC hit ~23. CI run 49508407647: 23 rows exported (HF 429 tolerated where shown). Enabled."
     },
     {
       "code": "dvorakllc_careers",
@@ -96456,7 +96456,7 @@
       "timeout": 45,
       "max_env": "DVORAKLLC_CAREERS_MAX_JOBS_PER_RUN",
       "enabled": true,
-      "notes": "Dvorakllc Careers - Greenhouse keyless board API (boards-api.greenhouse.io/v1/boards/dvorakllc/jobs). CC hit ~15."
+      "notes": "Dvorakllc Careers - Greenhouse keyless board API (boards-api.greenhouse.io/v1/boards/dvorakllc/jobs). CC hit ~15. CI run 49508365232: 15 rows exported (HF 429 tolerated where shown). Enabled."
     },
     {
       "code": "dscout_careers",
@@ -96465,7 +96465,7 @@
       "timeout": 45,
       "max_env": "DSCOUT_CAREERS_MAX_JOBS_PER_RUN",
       "enabled": true,
-      "notes": "Dscout Careers - Greenhouse keyless board API (boards-api.greenhouse.io/v1/boards/dscout/jobs). CC hit ~13."
+      "notes": "Dscout Careers - Greenhouse keyless board API (boards-api.greenhouse.io/v1/boards/dscout/jobs). CC hit ~13. CI run 49508280791: 13 rows exported (HF 429 tolerated where shown). Enabled."
     }
   ]
 }
