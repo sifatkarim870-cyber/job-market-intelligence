@@ -96474,7 +96474,7 @@
       "timeout": 45,
       "max_env": "FEDERALITCONSULTINGFEDITC_CAREERS_MAX_JOBS_PER_RUN",
       "enabled": true,
-      "notes": "Federalitconsultingfeditc Careers - Greenhouse keyless board API (boards-api.greenhouse.io/v1/boards/federalitconsultingfeditc/jobs). CC hit ~55."
+      "notes": "Federalitconsultingfeditc Careers - Greenhouse keyless board API (boards-api.greenhouse.io/v1/boards/federalitconsultingfeditc/jobs). CC hit ~55. CI run 49515078982: 55 rows exported (HF 429 tolerated where shown). Enabled."
     },
     {
       "code": "excel_careers",
@@ -96483,7 +96483,7 @@
       "timeout": 45,
       "max_env": "EXCEL_CAREERS_MAX_JOBS_PER_RUN",
       "enabled": true,
-      "notes": "Excel Careers - Greenhouse keyless board API (boards-api.greenhouse.io/v1/boards/excel/jobs). CC hit ~39."
+      "notes": "Excel Careers - Greenhouse keyless board API (boards-api.greenhouse.io/v1/boards/excel/jobs). CC hit ~39. CI run 49514997335: 39 rows exported (HF 429 tolerated where shown). Enabled."
     },
     {
       "code": "farmersmutualhailinsurancecompany_careers",
@@ -96492,7 +96492,7 @@
       "timeout": 45,
       "max_env": "FARMERSMUTUALHAILINSURANCECOMPANY_CAREERS_MAX_JOBS_PER_RUN",
       "enabled": true,
-      "notes": "Farmersmutualhailinsurancecompany Careers - Greenhouse keyless board API (boards-api.greenhouse.io/v1/boards/farmersmutualhailinsurancecompany/jobs). CC hit ~12."
+      "notes": "Farmersmutualhailinsurancecompany Careers - Greenhouse keyless board API (boards-api.greenhouse.io/v1/boards/farmersmutualhailinsurancecompany/jobs). CC hit ~12. CI run 49515037742: 12 rows exported (HF 429 tolerated where shown). Enabled."
     }
   ]
 }
