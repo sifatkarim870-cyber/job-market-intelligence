@@ -95206,6 +95206,294 @@
       "max_env": "ELITETECHNOLOGY_CAREERS_MAX_JOBS_PER_RUN",
       "enabled": true,
       "notes": "Elitetechnology Careers - Greenhouse keyless board API (boards-api.greenhouse.io/v1/boards/elitetechnology/jobs). CC hit ~11. CI run 49446268593: 11 rows exported (HF 429 tolerated where shown). Enabled."
+    },
+    {
+      "code": "lago_1_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 45,
+      "max_env": "LAGO_1_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "Lago 1 Careers - Workable keyless widget API (apply.workable.com/api/v1/widget/accounts/lago-1). CC hit ~384."
+    },
+    {
+      "code": "qiddiya_investment_company_1_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 45,
+      "max_env": "QIDDIYA_INVESTMENT_COMPANY_1_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "Qiddiya Investment Company 1 Careers - Workable keyless widget API (apply.workable.com/api/v1/widget/accounts/qiddiya-investment-company-1). CC hit ~268."
+    },
+    {
+      "code": "g_mass_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 45,
+      "max_env": "G_MASS_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "G Mass Careers - Workable keyless widget API (apply.workable.com/api/v1/widget/accounts/g-mass). CC hit ~161."
+    },
+    {
+      "code": "gomining_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 45,
+      "max_env": "GOMINING_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "Gomining Careers - Workable keyless widget API (apply.workable.com/api/v1/widget/accounts/gomining). CC hit ~155."
+    },
+    {
+      "code": "gramian_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 45,
+      "max_env": "GRAMIAN_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "Gramian Careers - Workable keyless widget API (apply.workable.com/api/v1/widget/accounts/gramian). CC hit ~125."
+    },
+    {
+      "code": "quality_people_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 45,
+      "max_env": "QUALITY_PEOPLE_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "Quality People Careers - Workable keyless widget API (apply.workable.com/api/v1/widget/accounts/quality-people). CC hit ~104."
+    },
+    {
+      "code": "msr_fsr_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 45,
+      "max_env": "MSR_FSR_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "Msr Fsr Careers - Workable keyless widget API (apply.workable.com/api/v1/widget/accounts/msr-fsr). CC hit ~101."
+    },
+    {
+      "code": "pgtek_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 45,
+      "max_env": "PGTEK_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "Pgtek Careers - Workable keyless widget API (apply.workable.com/api/v1/widget/accounts/pgtek). CC hit ~93."
+    },
+    {
+      "code": "remindermedia_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 45,
+      "max_env": "REMINDERMEDIA_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "Remindermedia Careers - Workable keyless widget API (apply.workable.com/api/v1/widget/accounts/remindermedia). CC hit ~92."
+    },
+    {
+      "code": "racecommunications_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 45,
+      "max_env": "RACECOMMUNICATIONS_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "Racecommunications Careers - Workable keyless widget API (apply.workable.com/api/v1/widget/accounts/racecommunications). CC hit ~69."
+    },
+    {
+      "code": "precoa_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 45,
+      "max_env": "PRECOA_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "Precoa Careers - Workable keyless widget API (apply.workable.com/api/v1/widget/accounts/precoa). CC hit ~67."
+    },
+    {
+      "code": "qualcogroup_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 45,
+      "max_env": "QUALCOGROUP_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "Qualcogroup Careers - Workable keyless widget API (apply.workable.com/api/v1/widget/accounts/qualcogroup). CC hit ~60."
+    },
+    {
+      "code": "prosci_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 45,
+      "max_env": "PROSCI_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "Prosci Careers - Workable keyless widget API (apply.workable.com/api/v1/widget/accounts/prosci). CC hit ~52."
+    },
+    {
+      "code": "qodeworld_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 45,
+      "max_env": "QODEWORLD_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "Qodeworld Careers - Workable keyless widget API (apply.workable.com/api/v1/widget/accounts/qodeworld). CC hit ~44."
+    },
+    {
+      "code": "res_consultant_group_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 45,
+      "max_env": "RES_CONSULTANT_GROUP_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "Res Consultant Group Careers - Workable keyless widget API (apply.workable.com/api/v1/widget/accounts/res-consultant-group). CC hit ~34."
+    },
+    {
+      "code": "pt_link_net_tbk_1_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 45,
+      "max_env": "PT_LINK_NET_TBK_1_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "Pt Link Net Tbk 1 Careers - Workable keyless widget API (apply.workable.com/api/v1/widget/accounts/pt-link-net-tbk-1). CC hit ~29."
+    },
+    {
+      "code": "public_cy_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 45,
+      "max_env": "PUBLIC_CY_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "Public Cy Careers - Workable keyless widget API (apply.workable.com/api/v1/widget/accounts/public-cy). CC hit ~25."
+    },
+    {
+      "code": "parallelemployment_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 45,
+      "max_env": "PARALLELEMPLOYMENT_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "Parallelemployment Careers - Workable keyless widget API (apply.workable.com/api/v1/widget/accounts/parallelemployment). CC hit ~22."
+    },
+    {
+      "code": "propeller_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 45,
+      "max_env": "PROPELLER_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "Propeller Careers - Workable keyless widget API (apply.workable.com/api/v1/widget/accounts/propeller). CC hit ~22."
+    },
+    {
+      "code": "krushlabs_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 45,
+      "max_env": "KRUSHLABS_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "Krushlabs Careers - Workable keyless widget API (apply.workable.com/api/v1/widget/accounts/krushlabs). CC hit ~18."
+    },
+    {
+      "code": "konew_fintech_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 45,
+      "max_env": "KONEW_FINTECH_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "Konew Fintech Careers - Workable keyless widget API (apply.workable.com/api/v1/widget/accounts/konew-fintech). CC hit ~16."
+    },
+    {
+      "code": "kroo_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 45,
+      "max_env": "KROO_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "Kroo Careers - Workable keyless widget API (apply.workable.com/api/v1/widget/accounts/kroo). CC hit ~15."
+    },
+    {
+      "code": "resiliv_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 45,
+      "max_env": "RESILIV_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "Resiliv Careers - Workable keyless widget API (apply.workable.com/api/v1/widget/accounts/resiliv). CC hit ~14."
+    },
+    {
+      "code": "performyard_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 45,
+      "max_env": "PERFORMYARD_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "Performyard Careers - Workable keyless widget API (apply.workable.com/api/v1/widget/accounts/performyard). CC hit ~13."
+    },
+    {
+      "code": "plum_inc_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 45,
+      "max_env": "PLUM_INC_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "Plum Inc Careers - Workable keyless widget API (apply.workable.com/api/v1/widget/accounts/plum-inc). CC hit ~13."
+    },
+    {
+      "code": "quality_care_llc_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 45,
+      "max_env": "QUALITY_CARE_LLC_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "Quality Care Llc Careers - Workable keyless widget API (apply.workable.com/api/v1/widget/accounts/quality-care-llc). CC hit ~13."
+    },
+    {
+      "code": "mangonelawfirm_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 45,
+      "max_env": "MANGONELAWFIRM_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "Mangonelawfirm Careers - Workable keyless widget API (apply.workable.com/api/v1/widget/accounts/mangonelawfirm). CC hit ~12."
+    },
+    {
+      "code": "rafarm_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 45,
+      "max_env": "RAFARM_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "Rafarm Careers - Workable keyless widget API (apply.workable.com/api/v1/widget/accounts/rafarm). CC hit ~12."
+    },
+    {
+      "code": "pulse_labs_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 45,
+      "max_env": "PULSE_LABS_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "Pulse Labs Careers - Workable keyless widget API (apply.workable.com/api/v1/widget/accounts/pulse-labs). CC hit ~11."
+    },
+    {
+      "code": "natilus_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 45,
+      "max_env": "NATILUS_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "Natilus Careers - Workable keyless widget API (apply.workable.com/api/v1/widget/accounts/natilus). CC hit ~10."
+    },
+    {
+      "code": "popmenu_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 45,
+      "max_env": "POPMENU_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "Popmenu Careers - Workable keyless widget API (apply.workable.com/api/v1/widget/accounts/popmenu). CC hit ~10."
+    },
+    {
+      "code": "recite_me_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 45,
+      "max_env": "RECITE_ME_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "Recite Me Careers - Workable keyless widget API (apply.workable.com/api/v1/widget/accounts/recite-me). CC hit ~10."
     }
   ]
 }
