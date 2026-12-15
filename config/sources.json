@@ -97104,7 +97104,7 @@
       "timeout": 45,
       "max_env": "TOTALREHAB1_CAREERS_MAX_JOBS_PER_RUN",
       "enabled": true,
-      "notes": "Totalrehab1 Careers - BambooHR keyless careers JSON (https://totalrehab1.bamboohr.com/careers/list). CC hit ~24."
+      "notes": "Totalrehab1 Careers - BambooHR keyless careers JSON (https://totalrehab1.bamboohr.com/careers/list). CC hit ~24. CI run 49619531779: 24 rows exported (HF 429 tolerated where shown). Enabled."
     },
     {
       "code": "arvore_careers",
@@ -97113,7 +97113,7 @@
       "timeout": 45,
       "max_env": "ARVORE_CAREERS_MAX_JOBS_PER_RUN",
       "enabled": true,
-      "notes": "Arvore Careers - BambooHR keyless careers JSON (https://arvore.bamboohr.com/careers/list). CC hit ~17."
+      "notes": "Arvore Careers - BambooHR keyless careers JSON (https://arvore.bamboohr.com/careers/list). CC hit ~17. CI run 49619249956: 17 rows exported (HF 429 tolerated where shown). Enabled."
     },
     {
       "code": "spectrumhealth_careers",
@@ -97122,7 +97122,7 @@
       "timeout": 45,
       "max_env": "SPECTRUMHEALTH_CAREERS_MAX_JOBS_PER_RUN",
       "enabled": true,
-      "notes": "Spectrumhealth Careers - BambooHR keyless careers JSON (https://spectrumhealth.bamboohr.com/careers/list). CC hit ~16."
+      "notes": "Spectrumhealth Careers - BambooHR keyless careers JSON (https://spectrumhealth.bamboohr.com/careers/list). CC hit ~16. CI run 49619388287: 16 rows exported (HF 429 tolerated where shown). Enabled."
     },
     {
       "code": "artistsreenvisioningtomorrowinc_careers",
@@ -97131,7 +97131,7 @@
       "timeout": 45,
       "max_env": "ARTISTSREENVISIONINGTOMORROWINC_CAREERS_MAX_JOBS_PER_RUN",
       "enabled": true,
-      "notes": "Artistsreenvisioningtomorrowinc Careers - BambooHR keyless careers JSON (https://artistsreenvisioningtomorrowinc.bamboohr.com/careers/list). CC hit ~15."
+      "notes": "Artistsreenvisioningtomorrowinc Careers - BambooHR keyless careers JSON (https://artistsreenvisioningtomorrowinc.bamboohr.com/careers/list). CC hit ~15. CI run 49619198638: 15 rows exported (HF 429 tolerated where shown). Enabled."
     },
     {
       "code": "snicsolutions_careers",
@@ -97140,7 +97140,7 @@
       "timeout": 45,
       "max_env": "SNICSOLUTIONS_CAREERS_MAX_JOBS_PER_RUN",
       "enabled": true,
-      "notes": "Snicsolutions Careers - BambooHR keyless careers JSON (https://snicsolutions.bamboohr.com/careers/list). CC hit ~14."
+      "notes": "Snicsolutions Careers - BambooHR keyless careers JSON (https://snicsolutions.bamboohr.com/careers/list). CC hit ~14. CI run 49619294046: 14 rows exported (HF 429 tolerated where shown). Enabled."
     },
     {
       "code": "aeis_careers",
@@ -97149,7 +97149,7 @@
       "timeout": 45,
       "max_env": "AEIS_CAREERS_MAX_JOBS_PER_RUN",
       "enabled": true,
-      "notes": "Aeis Careers - BambooHR keyless careers JSON (https://aeis.bamboohr.com/careers/list). CC hit ~12."
+      "notes": "Aeis Careers - BambooHR keyless careers JSON (https://aeis.bamboohr.com/careers/list). CC hit ~12. CI run 49619148404: 12 rows exported (HF 429 tolerated where shown). Enabled."
     },
     {
       "code": "thebrandguild_careers",
@@ -97158,7 +97158,7 @@
       "timeout": 45,
       "max_env": "THEBRANDGUILD_CAREERS_MAX_JOBS_PER_RUN",
       "enabled": true,
-      "notes": "Thebrandguild Careers - BambooHR keyless careers JSON (https://thebrandguild.bamboohr.com/careers/list). CC hit ~12."
+      "notes": "Thebrandguild Careers - BambooHR keyless careers JSON (https://thebrandguild.bamboohr.com/careers/list). CC hit ~12. CI run 49619436845: 12 rows exported (HF 429 tolerated where shown). Enabled."
     },
     {
       "code": "solidaridadnetworkeca_careers",
@@ -97167,7 +97167,7 @@
       "timeout": 45,
       "max_env": "SOLIDARIDADNETWORKECA_CAREERS_MAX_JOBS_PER_RUN",
       "enabled": true,
-      "notes": "Solidaridadnetworkeca Careers - BambooHR keyless careers JSON (https://solidaridadnetworkeca.bamboohr.com/careers/list). CC hit ~10."
+      "notes": "Solidaridadnetworkeca Careers - BambooHR keyless careers JSON (https://solidaridadnetworkeca.bamboohr.com/careers/list). CC hit ~10. CI run 49619345584: 10 rows exported (HF 429 tolerated where shown). Enabled."
     },
     {
       "code": "thewaveint_careers",
@@ -97176,7 +97176,7 @@
       "timeout": 45,
       "max_env": "THEWAVEINT_CAREERS_MAX_JOBS_PER_RUN",
       "enabled": true,
-      "notes": "Thewaveint Careers - BambooHR keyless careers JSON (https://thewaveint.bamboohr.com/careers/list). CC hit ~10."
+      "notes": "Thewaveint Careers - BambooHR keyless careers JSON (https://thewaveint.bamboohr.com/careers/list). CC hit ~10. CI run 49619483924: 10 rows exported (HF 429 tolerated where shown). Enabled."
     }
   ]
 }
