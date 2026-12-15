@@ -95053,6 +95053,114 @@
       "max_env": "INFOMEDIJIDOO_CAREERS_MAX_JOBS_PER_RUN",
       "enabled": true,
       "notes": "Infomedijidoo Careers - Recruitee keyless offers API (https://infomedijidoo.recruitee.com/api/offers/). CC hit ~28. CI run 49413105961: 28 rows exported (HF 429 tolerated where shown). Enabled."
+    },
+    {
+      "code": "pinson_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 45,
+      "max_env": "PINSON_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "Pinson Careers - Workable keyless widget API (apply.workable.com/api/v1/widget/accounts/pinson). CC hit ~602."
+    },
+    {
+      "code": "prismplus_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 45,
+      "max_env": "PRISMPLUS_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "Prismplus Careers - Workable keyless widget API (apply.workable.com/api/v1/widget/accounts/prismplus). CC hit ~100."
+    },
+    {
+      "code": "peopleworth_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 45,
+      "max_env": "PEOPLEWORTH_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "Peopleworth Careers - Workable keyless widget API (apply.workable.com/api/v1/widget/accounts/peopleworth). CC hit ~84."
+    },
+    {
+      "code": "oue_restaurants_pte_ltd_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 45,
+      "max_env": "OUE_RESTAURANTS_PTE_LTD_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "Oue Restaurants Pte Ltd Careers - Workable keyless widget API (apply.workable.com/api/v1/widget/accounts/oue-restaurants-pte-ltd). CC hit ~34."
+    },
+    {
+      "code": "premium_merchant_funding_3_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 45,
+      "max_env": "PREMIUM_MERCHANT_FUNDING_3_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "Premium Merchant Funding 3 Careers - Workable keyless widget API (apply.workable.com/api/v1/widget/accounts/premium-merchant-funding-3). CC hit ~28."
+    },
+    {
+      "code": "peasy_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 45,
+      "max_env": "PEASY_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "Peasy Careers - Workable keyless widget API (apply.workable.com/api/v1/widget/accounts/peasy). CC hit ~18."
+    },
+    {
+      "code": "platinum_list_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 45,
+      "max_env": "PLATINUM_LIST_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "Platinum List Careers - Workable keyless widget API (apply.workable.com/api/v1/widget/accounts/platinum-list). CC hit ~17."
+    },
+    {
+      "code": "palona_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 45,
+      "max_env": "PALONA_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "Palona Careers - Workable keyless widget API (apply.workable.com/api/v1/widget/accounts/palona). CC hit ~16."
+    },
+    {
+      "code": "pearlabyss_europe_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 45,
+      "max_env": "PEARLABYSS_EUROPE_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "Pearlabyss Europe Careers - Workable keyless widget API (apply.workable.com/api/v1/widget/accounts/pearlabyss-europe). CC hit ~15."
+    },
+    {
+      "code": "planetart_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 45,
+      "max_env": "PLANETART_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "Planetart Careers - Workable keyless widget API (apply.workable.com/api/v1/widget/accounts/planetart). CC hit ~14."
+    },
+    {
+      "code": "paleovalley_wildpastures_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 45,
+      "max_env": "PALEOVALLEY_WILDPASTURES_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "Paleovalley Wildpastures Careers - Workable keyless widget API (apply.workable.com/api/v1/widget/accounts/paleovalley-wildpastures). CC hit ~12."
+    },
+    {
+      "code": "desert_parkway_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 45,
+      "max_env": "DESERT_PARKWAY_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "Desert Parkway Careers - Workable keyless widget API (apply.workable.com/api/v1/widget/accounts/desert-parkway). CC hit ~10."
     }
   ]
 }
