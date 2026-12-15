@@ -97248,7 +97248,7 @@
       "timeout": 45,
       "max_env": "ZECH_SICHERHEITSTECHNIK_CAREERS_MAX_JOBS_PER_RUN",
       "enabled": true,
-      "notes": "Zech Sicherheitstechnik Careers - softgarden HTML board (https://zech-sicherheitstechnik.softgarden.io); list HTML + detail JSON-LD. probe hit ~15."
+      "notes": "Zech Sicherheitstechnik Careers - softgarden HTML board (https://zech-sicherheitstechnik.softgarden.io); list HTML + detail JSON-LD. probe hit ~15. CI run 49639094580: 15 rows exported (HF 429 tolerated where shown). Enabled."
     },
     {
       "code": "wefers_careers",
@@ -97257,7 +97257,7 @@
       "timeout": 45,
       "max_env": "WEFERS_CAREERS_MAX_JOBS_PER_RUN",
       "enabled": true,
-      "notes": "Wefers Careers - softgarden HTML board (https://wefers.softgarden.io); list HTML + detail JSON-LD. probe hit ~14."
+      "notes": "Wefers Careers - softgarden HTML board (https://wefers.softgarden.io); list HTML + detail JSON-LD. probe hit ~14. CI run 49639051272: 14 rows exported (HF 429 tolerated where shown). Enabled."
     },
     {
       "code": "zeit_verlagsgruppe_careers",
@@ -97266,7 +97266,7 @@
       "timeout": 45,
       "max_env": "ZEIT_VERLAGSGRUPPE_CAREERS_MAX_JOBS_PER_RUN",
       "enabled": true,
-      "notes": "Zeit Verlagsgruppe Careers - softgarden HTML board (https://zeit-verlagsgruppe.softgarden.io); list HTML + detail JSON-LD. probe hit ~11."
+      "notes": "Zeit Verlagsgruppe Careers - softgarden HTML board (https://zeit-verlagsgruppe.softgarden.io); list HTML + detail JSON-LD. probe hit ~11. CI run 49639139125: 11 rows exported (HF 429 tolerated where shown). Enabled."
     }
   ]
 }
