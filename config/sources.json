@@ -95745,7 +95745,7 @@
       "timeout": 45,
       "max_env": "ZONNEHUISGROEPAMSTELLAND_CAREERS_MAX_JOBS_PER_RUN",
       "enabled": true,
-      "notes": "Zonnehuisgroepamstelland Careers - Recruitee keyless offers API (https://zonnehuisgroepamstelland.recruitee.com/api/offers/). CC hit ~57."
+      "notes": "Zonnehuisgroepamstelland Careers - Recruitee keyless offers API (https://zonnehuisgroepamstelland.recruitee.com/api/offers/). CC hit ~57. CI run 49470523675: 57 rows exported (HF 429 tolerated where shown). Enabled."
     }
   ]
 }
