@@ -97329,7 +97329,7 @@
       "timeout": 45,
       "max_env": "KINETIC_CAREERS_MAX_JOBS_PER_RUN",
       "enabled": true,
-      "notes": "Kinetic Careers - Rippling keyless board (api.rippling.com/platform/api/ats/v1/board/kinetic/jobs); board+detail JSON. CC hit ~21."
+      "notes": "Kinetic Careers - Rippling keyless board (api.rippling.com/platform/api/ats/v1/board/kinetic/jobs); board+detail JSON. CC hit ~21. CI run 49663107129: 21 rows exported (HF 429 tolerated where shown). Enabled."
     },
     {
       "code": "power_takeoff_careers_careers",
@@ -97338,7 +97338,7 @@
       "timeout": 45,
       "max_env": "POWER_TAKEOFF_CAREERS_CAREERS_MAX_JOBS_PER_RUN",
       "enabled": true,
-      "notes": "Power Takeoff Careers Careers - Rippling keyless board (api.rippling.com/platform/api/ats/v1/board/power-takeoff-careers/jobs); board+detail JSON. CC hit ~15."
+      "notes": "Power Takeoff Careers Careers - Rippling keyless board (api.rippling.com/platform/api/ats/v1/board/power-takeoff-careers/jobs); board+detail JSON. CC hit ~15. CI run 49663196586: 8 rows exported (HF 429 tolerated where shown). Enabled."
     },
     {
       "code": "luma_financial_technologies_careers",
@@ -97347,7 +97347,7 @@
       "timeout": 45,
       "max_env": "LUMA_FINANCIAL_TECHNOLOGIES_CAREERS_MAX_JOBS_PER_RUN",
       "enabled": true,
-      "notes": "Luma Financial Technologies Careers - Rippling keyless board (api.rippling.com/platform/api/ats/v1/board/luma-financial-technologies/jobs); board+detail JSON. CC hit ~13."
+      "notes": "Luma Financial Technologies Careers - Rippling keyless board (api.rippling.com/platform/api/ats/v1/board/luma-financial-technologies/jobs); board+detail JSON. CC hit ~13. CI run 49663151894: 8 rows exported (HF 429 tolerated where shown). Enabled."
     },
     {
       "code": "jaxen_grey_careers",
@@ -97356,7 +97356,7 @@
       "timeout": 45,
       "max_env": "JAXEN_GREY_CAREERS_MAX_JOBS_PER_RUN",
       "enabled": true,
-      "notes": "Jaxen Grey Careers - Rippling keyless board (api.rippling.com/platform/api/ats/v1/board/jaxen-grey/jobs); board+detail JSON. CC hit ~11."
+      "notes": "Jaxen Grey Careers - Rippling keyless board (api.rippling.com/platform/api/ats/v1/board/jaxen-grey/jobs); board+detail JSON. CC hit ~11. CI run 49663066736: 11 rows exported (HF 429 tolerated where shown). Enabled."
     },
     {
       "code": "curve_dental_careers",
@@ -97365,7 +97365,7 @@
       "timeout": 45,
       "max_env": "CURVE_DENTAL_CAREERS_MAX_JOBS_PER_RUN",
       "enabled": true,
-      "notes": "Curve Dental Careers - Rippling keyless board (api.rippling.com/platform/api/ats/v1/board/curve-dental/jobs); board+detail JSON. CC hit ~10."
+      "notes": "Curve Dental Careers - Rippling keyless board (api.rippling.com/platform/api/ats/v1/board/curve-dental/jobs); board+detail JSON. CC hit ~10. CI run 49662975473: 9 rows exported (HF 429 tolerated where shown). Enabled."
     },
     {
       "code": "dreww_jobs_careers",
@@ -97374,7 +97374,7 @@
       "timeout": 45,
       "max_env": "DREWW_JOBS_CAREERS_MAX_JOBS_PER_RUN",
       "enabled": true,
-      "notes": "Dreww Jobs Careers - Rippling keyless board (api.rippling.com/platform/api/ats/v1/board/dreww-jobs/jobs); board+detail JSON. CC hit ~10."
+      "notes": "Dreww Jobs Careers - Rippling keyless board (api.rippling.com/platform/api/ats/v1/board/dreww-jobs/jobs); board+detail JSON. CC hit ~10. CI run 49663023405: 10 rows exported (HF 429 tolerated where shown). Enabled."
     }
   ]
 }
