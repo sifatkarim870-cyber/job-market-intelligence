@@ -96681,7 +96681,7 @@
       "timeout": 45,
       "max_env": "NORDICHAIRCLINIC_CAREERS_MAX_JOBS_PER_RUN",
       "enabled": true,
-      "notes": "Nordichairclinic Careers - Teamtailor keyless jobs.json (nordichairclinic.teamtailor.com/jobs.json); JSON Feed. CC hit ~10."
+      "notes": "Nordichairclinic Careers - Teamtailor keyless jobs.json (nordichairclinic.teamtailor.com/jobs.json); JSON Feed. CC hit ~10. CI run 49543974867: 10 rows exported (HF 429 tolerated where shown). Enabled."
     }
   ]
 }
