@@ -97177,6 +97177,15 @@
       "max_env": "THEWAVEINT_CAREERS_MAX_JOBS_PER_RUN",
       "enabled": true,
       "notes": "Thewaveint Careers - BambooHR keyless careers JSON (https://thewaveint.bamboohr.com/careers/list). CC hit ~10. CI run 49619483924: 10 rows exported (HF 429 tolerated where shown). Enabled."
+    },
+    {
+      "code": "lincolnksa_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 45,
+      "max_env": "LINCOLNKSA_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "Lincolnksa Careers - Recruitee keyless offers API (https://lincolnksa.recruitee.com/api/offers/). CC hit ~10."
     }
   ]
 }
