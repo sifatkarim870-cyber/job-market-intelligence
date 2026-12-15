@@ -95754,7 +95754,7 @@
       "timeout": 45,
       "max_env": "CAREYN_CAREERS_MAX_JOBS_PER_RUN",
       "enabled": true,
-      "notes": "Careyn Careers - Recruitee keyless offers API (https://careyn.recruitee.com/api/offers/). CC hit ~314."
+      "notes": "Careyn Careers - Recruitee keyless offers API (https://careyn.recruitee.com/api/offers/). CC hit ~314. CI run 49479701430: 60 rows exported (HF 429 tolerated where shown). Enabled."
     },
     {
       "code": "cbsconsulting_careers",
@@ -95763,7 +95763,7 @@
       "timeout": 45,
       "max_env": "CBSCONSULTING_CAREERS_MAX_JOBS_PER_RUN",
       "enabled": true,
-      "notes": "Cbsconsulting Careers - Recruitee keyless offers API (https://cbsconsulting.recruitee.com/api/offers/). CC hit ~202."
+      "notes": "Cbsconsulting Careers - Recruitee keyless offers API (https://cbsconsulting.recruitee.com/api/offers/). CC hit ~202. CI run 49479731710: 60 rows exported (HF 429 tolerated where shown). Enabled."
     },
     {
       "code": "bukoinfrasupport_careers",
@@ -95772,7 +95772,7 @@
       "timeout": 45,
       "max_env": "BUKOINFRASUPPORT_CAREERS_MAX_JOBS_PER_RUN",
       "enabled": true,
-      "notes": "Bukoinfrasupport Careers - Recruitee keyless offers API (https://bukoinfrasupport.recruitee.com/api/offers/). CC hit ~48."
+      "notes": "Bukoinfrasupport Careers - Recruitee keyless offers API (https://bukoinfrasupport.recruitee.com/api/offers/). CC hit ~48. CI run 49479641216: 47 rows exported (HF 429 tolerated where shown). Enabled."
     },
     {
       "code": "careersdeltacapita_careers",
@@ -95781,7 +95781,7 @@
       "timeout": 45,
       "max_env": "CAREERSDELTACAPITA_CAREERS_MAX_JOBS_PER_RUN",
       "enabled": true,
-      "notes": "Careersdeltacapita Careers - Recruitee keyless offers API (https://careersdeltacapita.recruitee.com/api/offers/). CC hit ~48."
+      "notes": "Careersdeltacapita Careers - Recruitee keyless offers API (https://careersdeltacapita.recruitee.com/api/offers/). CC hit ~48. CI run 49479671828: 48 rows exported (HF 429 tolerated where shown). Enabled."
     },
     {
       "code": "novacard_careers",
@@ -95790,7 +95790,7 @@
       "timeout": 45,
       "max_env": "NOVACARD_CAREERS_MAX_JOBS_PER_RUN",
       "enabled": true,
-      "notes": "Novacard Careers - Recruitee keyless offers API (https://novacard.recruitee.com/api/offers/). CC hit ~26."
+      "notes": "Novacard Careers - Recruitee keyless offers API (https://novacard.recruitee.com/api/offers/). CC hit ~26. CI run 49479804860: 26 rows exported (HF 429 tolerated where shown). Enabled."
     },
     {
       "code": "pdkarriere_careers",
@@ -95799,7 +95799,7 @@
       "timeout": 45,
       "max_env": "PDKARRIERE_CAREERS_MAX_JOBS_PER_RUN",
       "enabled": true,
-      "notes": "Pdkarriere Careers - Recruitee keyless offers API (https://pdkarriere.recruitee.com/api/offers/). CC hit ~20."
+      "notes": "Pdkarriere Careers - Recruitee keyless offers API (https://pdkarriere.recruitee.com/api/offers/). CC hit ~20. CI run 49479841438: 20 rows exported (HF 429 tolerated where shown). Enabled."
     },
     {
       "code": "peripass_careers",
@@ -95808,7 +95808,7 @@
       "timeout": 45,
       "max_env": "PERIPASS_CAREERS_MAX_JOBS_PER_RUN",
       "enabled": true,
-      "notes": "Peripass Careers - Recruitee keyless offers API (https://peripass.recruitee.com/api/offers/). CC hit ~19."
+      "notes": "Peripass Careers - Recruitee keyless offers API (https://peripass.recruitee.com/api/offers/). CC hit ~19. CI run 49479877110: 19 rows exported (HF 429 tolerated where shown). Enabled."
     },
     {
       "code": "bruneundcompany_careers",
@@ -95817,7 +95817,7 @@
       "timeout": 45,
       "max_env": "BRUNEUNDCOMPANY_CAREERS_MAX_JOBS_PER_RUN",
       "enabled": true,
-      "notes": "Bruneundcompany Careers - Recruitee keyless offers API (https://bruneundcompany.recruitee.com/api/offers/). CC hit ~14."
+      "notes": "Bruneundcompany Careers - Recruitee keyless offers API (https://bruneundcompany.recruitee.com/api/offers/). CC hit ~14. CI run 49479610809: 14 rows exported (HF 429 tolerated where shown). Enabled."
     },
     {
       "code": "comhard_careers",
@@ -95826,7 +95826,7 @@
       "timeout": 45,
       "max_env": "COMHARD_CAREERS_MAX_JOBS_PER_RUN",
       "enabled": true,
-      "notes": "Comhard Careers - Recruitee keyless offers API (https://comhard.recruitee.com/api/offers/). CC hit ~11."
+      "notes": "Comhard Careers - Recruitee keyless offers API (https://comhard.recruitee.com/api/offers/). CC hit ~11. CI run 49479767611: 11 rows exported (HF 429 tolerated where shown). Enabled."
     },
     {
       "code": "bpsimmotaxgmbhsteuerberatungsgesellschaft_careers",
@@ -95835,7 +95835,214 @@
       "timeout": 45,
       "max_env": "BPSIMMOTAXGMBHSTEUERBERATUNGSGESELLSCHAFT_CAREERS_MAX_JOBS_PER_RUN",
       "enabled": true,
-      "notes": "Bpsimmotaxgmbhsteuerberatungsgesellschaft Careers - Recruitee keyless offers API (https://bpsimmotaxgmbhsteuerberatungsgesellschaft.recruitee.com/api/offers/). CC hit ~10."
+      "notes": "Bpsimmotaxgmbhsteuerberatungsgesellschaft Careers - Recruitee keyless offers API (https://bpsimmotaxgmbhsteuerberatungsgesellschaft.recruitee.com/api/offers/). CC hit ~10. CI run 49479581015: 10 rows exported (HF 429 tolerated where shown). Enabled."
+    },
+    {
+      "code": "joymemories_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 45,
+      "max_env": "JOYMEMORIES_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "Joymemories Careers - Workable keyless widget API (apply.workable.com/api/v1/widget/accounts/joymemories). CC hit ~291."
+    },
+    {
+      "code": "keller_executive_search_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 45,
+      "max_env": "KELLER_EXECUTIVE_SEARCH_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "Keller Executive Search Careers - Workable keyless widget API (apply.workable.com/api/v1/widget/accounts/keller-executive-search). CC hit ~161."
+    },
+    {
+      "code": "kognitive_sales_solutions_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 45,
+      "max_env": "KOGNITIVE_SALES_SOLUTIONS_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "Kognitive Sales Solutions Careers - Workable keyless widget API (apply.workable.com/api/v1/widget/accounts/kognitive-sales-solutions). CC hit ~123."
+    },
+    {
+      "code": "thorlabs_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 45,
+      "max_env": "THORLABS_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "Thorlabs Careers - Workable keyless widget API (apply.workable.com/api/v1/widget/accounts/thorlabs). CC hit ~90."
+    },
+    {
+      "code": "kepak_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 45,
+      "max_env": "KEPAK_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "Kepak Careers - Workable keyless widget API (apply.workable.com/api/v1/widget/accounts/kepak). CC hit ~72."
+    },
+    {
+      "code": "numo_hotelsand_resorts_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 45,
+      "max_env": "NUMO_HOTELSAND_RESORTS_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "Numo Hotelsand Resorts Careers - Workable keyless widget API (apply.workable.com/api/v1/widget/accounts/numo-hotelsand-resorts). CC hit ~60."
+    },
+    {
+      "code": "kody_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 45,
+      "max_env": "KODY_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "Kody Careers - Workable keyless widget API (apply.workable.com/api/v1/widget/accounts/kody). CC hit ~55."
+    },
+    {
+      "code": "kihomac_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 45,
+      "max_env": "KIHOMAC_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "Kihomac Careers - Workable keyless widget API (apply.workable.com/api/v1/widget/accounts/kihomac). CC hit ~54."
+    },
+    {
+      "code": "justone_gr_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 45,
+      "max_env": "JUSTONE_GR_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "Justone Gr Careers - Workable keyless widget API (apply.workable.com/api/v1/widget/accounts/justone-gr). CC hit ~50."
+    },
+    {
+      "code": "decathlon_sg_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 45,
+      "max_env": "DECATHLON_SG_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "Decathlon Sg Careers - Workable keyless widget API (apply.workable.com/api/v1/widget/accounts/decathlon-sg). CC hit ~48."
+    },
+    {
+      "code": "kooku_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 45,
+      "max_env": "KOOKU_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "Kooku Careers - Workable keyless widget API (apply.workable.com/api/v1/widget/accounts/kooku). CC hit ~38."
+    },
+    {
+      "code": "mellongroup_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 45,
+      "max_env": "MELLONGROUP_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "Mellongroup Careers - Workable keyless widget API (apply.workable.com/api/v1/widget/accounts/mellongroup). CC hit ~38."
+    },
+    {
+      "code": "keystonecare_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 45,
+      "max_env": "KEYSTONECARE_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "Keystonecare Careers - Workable keyless widget API (apply.workable.com/api/v1/widget/accounts/keystonecare). CC hit ~33."
+    },
+    {
+      "code": "kaizenams_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 45,
+      "max_env": "KAIZENAMS_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "Kaizenams Careers - Workable keyless widget API (apply.workable.com/api/v1/widget/accounts/kaizenams). CC hit ~27."
+    },
+    {
+      "code": "flatgigs_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 45,
+      "max_env": "FLATGIGS_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "Flatgigs Careers - Workable keyless widget API (apply.workable.com/api/v1/widget/accounts/flatgigs). CC hit ~26."
+    },
+    {
+      "code": "kids_in_the_game_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 45,
+      "max_env": "KIDS_IN_THE_GAME_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "Kids In The Game Careers - Workable keyless widget API (apply.workable.com/api/v1/widget/accounts/kids-in-the-game). CC hit ~21."
+    },
+    {
+      "code": "keycafe_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 45,
+      "max_env": "KEYCAFE_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "Keycafe Careers - Workable keyless widget API (apply.workable.com/api/v1/widget/accounts/keycafe). CC hit ~15."
+    },
+    {
+      "code": "jump450_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 45,
+      "max_env": "JUMP450_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "Jump450 Careers - Workable keyless widget API (apply.workable.com/api/v1/widget/accounts/jump450). CC hit ~14."
+    },
+    {
+      "code": "kahoot_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 45,
+      "max_env": "KAHOOT_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "Kahoot Careers - Workable keyless widget API (apply.workable.com/api/v1/widget/accounts/kahoot). CC hit ~14."
+    },
+    {
+      "code": "keylane_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 45,
+      "max_env": "KEYLANE_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "Keylane Careers - Workable keyless widget API (apply.workable.com/api/v1/widget/accounts/keylane). CC hit ~14."
+    },
+    {
+      "code": "space_forge_ltd_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 45,
+      "max_env": "SPACE_FORGE_LTD_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "Space Forge Ltd Careers - Workable keyless widget API (apply.workable.com/api/v1/widget/accounts/space-forge-ltd). CC hit ~13."
+    },
+    {
+      "code": "kellercareers_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 45,
+      "max_env": "KELLERCAREERS_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "Kellercareers Careers - Workable keyless widget API (apply.workable.com/api/v1/widget/accounts/kellercareers). CC hit ~12."
+    },
+    {
+      "code": "kaynecapital_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 45,
+      "max_env": "KAYNECAPITAL_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "Kaynecapital Careers - Workable keyless widget API (apply.workable.com/api/v1/widget/accounts/kaynecapital). CC hit ~11."
     }
   ]
 }
