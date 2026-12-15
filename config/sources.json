@@ -95746,6 +95746,96 @@
       "max_env": "ZONNEHUISGROEPAMSTELLAND_CAREERS_MAX_JOBS_PER_RUN",
       "enabled": true,
       "notes": "Zonnehuisgroepamstelland Careers - Recruitee keyless offers API (https://zonnehuisgroepamstelland.recruitee.com/api/offers/). CC hit ~57. CI run 49470523675: 57 rows exported (HF 429 tolerated where shown). Enabled."
+    },
+    {
+      "code": "careyn_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 45,
+      "max_env": "CAREYN_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "Careyn Careers - Recruitee keyless offers API (https://careyn.recruitee.com/api/offers/). CC hit ~314."
+    },
+    {
+      "code": "cbsconsulting_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 45,
+      "max_env": "CBSCONSULTING_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "Cbsconsulting Careers - Recruitee keyless offers API (https://cbsconsulting.recruitee.com/api/offers/). CC hit ~202."
+    },
+    {
+      "code": "bukoinfrasupport_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 45,
+      "max_env": "BUKOINFRASUPPORT_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "Bukoinfrasupport Careers - Recruitee keyless offers API (https://bukoinfrasupport.recruitee.com/api/offers/). CC hit ~48."
+    },
+    {
+      "code": "careersdeltacapita_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 45,
+      "max_env": "CAREERSDELTACAPITA_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "Careersdeltacapita Careers - Recruitee keyless offers API (https://careersdeltacapita.recruitee.com/api/offers/). CC hit ~48."
+    },
+    {
+      "code": "novacard_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 45,
+      "max_env": "NOVACARD_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "Novacard Careers - Recruitee keyless offers API (https://novacard.recruitee.com/api/offers/). CC hit ~26."
+    },
+    {
+      "code": "pdkarriere_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 45,
+      "max_env": "PDKARRIERE_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "Pdkarriere Careers - Recruitee keyless offers API (https://pdkarriere.recruitee.com/api/offers/). CC hit ~20."
+    },
+    {
+      "code": "peripass_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 45,
+      "max_env": "PERIPASS_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "Peripass Careers - Recruitee keyless offers API (https://peripass.recruitee.com/api/offers/). CC hit ~19."
+    },
+    {
+      "code": "bruneundcompany_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 45,
+      "max_env": "BRUNEUNDCOMPANY_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "Bruneundcompany Careers - Recruitee keyless offers API (https://bruneundcompany.recruitee.com/api/offers/). CC hit ~14."
+    },
+    {
+      "code": "comhard_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 45,
+      "max_env": "COMHARD_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "Comhard Careers - Recruitee keyless offers API (https://comhard.recruitee.com/api/offers/). CC hit ~11."
+    },
+    {
+      "code": "bpsimmotaxgmbhsteuerberatungsgesellschaft_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 45,
+      "max_env": "BPSIMMOTAXGMBHSTEUERBERATUNGSGESELLSCHAFT_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "Bpsimmotaxgmbhsteuerberatungsgesellschaft Careers - Recruitee keyless offers API (https://bpsimmotaxgmbhsteuerberatungsgesellschaft.recruitee.com/api/offers/). CC hit ~10."
     }
   ]
 }
