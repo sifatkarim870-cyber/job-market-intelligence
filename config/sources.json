@@ -96304,6 +96304,123 @@
       "max_env": "CONKLIN_AUTOMOTIVE_CAREERS_MAX_JOBS_PER_RUN",
       "enabled": true,
       "notes": "Conklin Automotive Careers - Workable keyless widget API (apply.workable.com/api/v1/widget/accounts/conklin-automotive). CC hit ~11. CI run 49500449205: 9 rows exported (HF 429 tolerated where shown). Enabled."
+    },
+    {
+      "code": "intertek_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 45,
+      "max_env": "INTERTEK_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "Intertek Careers - Workable keyless widget API (apply.workable.com/api/v1/widget/accounts/intertek). CC hit ~252."
+    },
+    {
+      "code": "innovationteam_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 45,
+      "max_env": "INNOVATIONTEAM_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "Innovationteam Careers - Workable keyless widget API (apply.workable.com/api/v1/widget/accounts/innovationteam). CC hit ~74."
+    },
+    {
+      "code": "indra_uk_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 45,
+      "max_env": "INDRA_UK_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "Indra Uk Careers - Workable keyless widget API (apply.workable.com/api/v1/widget/accounts/indra-uk). CC hit ~45."
+    },
+    {
+      "code": "intracom_defense_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 45,
+      "max_env": "INTRACOM_DEFENSE_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "Intracom Defense Careers - Workable keyless widget API (apply.workable.com/api/v1/widget/accounts/intracom-defense). CC hit ~30."
+    },
+    {
+      "code": "integrant_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 45,
+      "max_env": "INTEGRANT_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "Integrant Careers - Workable keyless widget API (apply.workable.com/api/v1/widget/accounts/integrant). CC hit ~28."
+    },
+    {
+      "code": "huble_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 45,
+      "max_env": "HUBLE_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "Huble Careers - Workable keyless widget API (apply.workable.com/api/v1/widget/accounts/huble). CC hit ~22."
+    },
+    {
+      "code": "hrm_homecare_services_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 45,
+      "max_env": "HRM_HOMECARE_SERVICES_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "Hrm Homecare Services Careers - Workable keyless widget API (apply.workable.com/api/v1/widget/accounts/hrm-homecare-services). CC hit ~21."
+    },
+    {
+      "code": "is_international_services_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 45,
+      "max_env": "IS_INTERNATIONAL_SERVICES_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "Is International Services Careers - Workable keyless widget API (apply.workable.com/api/v1/widget/accounts/is-international-services). CC hit ~20."
+    },
+    {
+      "code": "gmva_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 45,
+      "max_env": "GMVA_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "Gmva Careers - Workable keyless widget API (apply.workable.com/api/v1/widget/accounts/gmva). CC hit ~16."
+    },
+    {
+      "code": "impec_group_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 45,
+      "max_env": "IMPEC_GROUP_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "Impec Group Careers - Workable keyless widget API (apply.workable.com/api/v1/widget/accounts/impec-group). CC hit ~15."
+    },
+    {
+      "code": "irice_and_company_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 45,
+      "max_env": "IRICE_AND_COMPANY_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "Irice And Company Careers - Workable keyless widget API (apply.workable.com/api/v1/widget/accounts/irice-and-company). CC hit ~12."
+    },
+    {
+      "code": "ipid_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 45,
+      "max_env": "IPID_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "Ipid Careers - Workable keyless widget API (apply.workable.com/api/v1/widget/accounts/ipid). CC hit ~11."
+    },
+    {
+      "code": "i_tech_people_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 45,
+      "max_env": "I_TECH_PEOPLE_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "I Tech People Careers - Workable keyless widget API (apply.workable.com/api/v1/widget/accounts/i-tech-people). CC hit ~10."
     }
   ]
 }
