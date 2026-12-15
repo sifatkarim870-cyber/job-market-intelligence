@@ -97194,7 +97194,52 @@
       "timeout": 45,
       "max_env": "DEVTECHNOLOGY_CAREERS_MAX_JOBS_PER_RUN",
       "enabled": true,
-      "notes": "Devtechnology Careers - Greenhouse keyless board API (boards-api.greenhouse.io/v1/boards/devtechnology/jobs). CC hit ~10."
+      "notes": "Devtechnology Careers - Greenhouse keyless board API (boards-api.greenhouse.io/v1/boards/devtechnology/jobs). CC hit ~10. CI run 49630995750: 10 rows exported (HF 429 tolerated where shown). Enabled."
+    },
+    {
+      "code": "martinconcrete_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 45,
+      "max_env": "MARTINCONCRETE_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "Martinconcrete Careers - BambooHR keyless careers JSON (https://martinconcrete.bamboohr.com/careers/list). CC hit ~24."
+    },
+    {
+      "code": "lifeenhancement_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 45,
+      "max_env": "LIFEENHANCEMENT_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "Lifeenhancement Careers - BambooHR keyless careers JSON (https://lifeenhancement.bamboohr.com/careers/list). CC hit ~19."
+    },
+    {
+      "code": "lethbridgepolice_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 45,
+      "max_env": "LETHBRIDGEPOLICE_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "Lethbridgepolice Careers - BambooHR keyless careers JSON (https://lethbridgepolice.bamboohr.com/careers/list). CC hit ~14."
+    },
+    {
+      "code": "luckyspot_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 45,
+      "max_env": "LUCKYSPOT_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "Luckyspot Careers - BambooHR keyless careers JSON (https://luckyspot.bamboohr.com/careers/list). CC hit ~14."
+    },
+    {
+      "code": "logansimpson_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 45,
+      "max_env": "LOGANSIMPSON_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "Logansimpson Careers - BambooHR keyless careers JSON (https://logansimpson.bamboohr.com/careers/list). CC hit ~10."
     }
   ]
 }
