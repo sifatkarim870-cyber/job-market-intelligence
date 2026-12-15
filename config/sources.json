@@ -95655,7 +95655,7 @@
       "timeout": 45,
       "max_env": "CRESTWOODCAREERS_CAREERS_MAX_JOBS_PER_RUN",
       "enabled": true,
-      "notes": "Crestwoodcareers Careers - Greenhouse keyless board API (boards-api.greenhouse.io/v1/boards/crestwoodcareers/jobs). CC hit ~85."
+      "notes": "Crestwoodcareers Careers - Greenhouse keyless board API (boards-api.greenhouse.io/v1/boards/crestwoodcareers/jobs). CC hit ~85. CI run 49458971517: 60 rows exported (HF 429 tolerated where shown). Enabled."
     },
     {
       "code": "centurycommunitiesinc_careers",
@@ -95664,7 +95664,7 @@
       "timeout": 45,
       "max_env": "CENTURYCOMMUNITIESINC_CAREERS_MAX_JOBS_PER_RUN",
       "enabled": true,
-      "notes": "Centurycommunitiesinc Careers - Greenhouse keyless board API (boards-api.greenhouse.io/v1/boards/centurycommunitiesinc/jobs). CC hit ~37."
+      "notes": "Centurycommunitiesinc Careers - Greenhouse keyless board API (boards-api.greenhouse.io/v1/boards/centurycommunitiesinc/jobs). CC hit ~37. CI run 49458886692: 37 rows exported (HF 429 tolerated where shown). Enabled."
     },
     {
       "code": "cotullaeducation_careers",
@@ -95673,7 +95673,7 @@
       "timeout": 45,
       "max_env": "COTULLAEDUCATION_CAREERS_MAX_JOBS_PER_RUN",
       "enabled": true,
-      "notes": "Cotullaeducation Careers - Greenhouse keyless board API (boards-api.greenhouse.io/v1/boards/cotullaeducation/jobs). CC hit ~32."
+      "notes": "Cotullaeducation Careers - Greenhouse keyless board API (boards-api.greenhouse.io/v1/boards/cotullaeducation/jobs). CC hit ~32. CI run 49458914734: 32 rows exported (HF 429 tolerated where shown). Enabled."
     },
     {
       "code": "crestwoodziprecruiterjobs_careers",
@@ -95682,7 +95682,7 @@
       "timeout": 45,
       "max_env": "CRESTWOODZIPRECRUITERJOBS_CAREERS_MAX_JOBS_PER_RUN",
       "enabled": true,
-      "notes": "Crestwoodziprecruiterjobs Careers - Greenhouse keyless board API (boards-api.greenhouse.io/v1/boards/crestwoodziprecruiterjobs/jobs). CC hit ~18."
+      "notes": "Crestwoodziprecruiterjobs Careers - Greenhouse keyless board API (boards-api.greenhouse.io/v1/boards/crestwoodziprecruiterjobs/jobs). CC hit ~18. CI run 49459000717: 18 rows exported (HF 429 tolerated where shown). Enabled."
     },
     {
       "code": "cpgroup_careers",
@@ -95691,7 +95691,7 @@
       "timeout": 45,
       "max_env": "CPGROUP_CAREERS_MAX_JOBS_PER_RUN",
       "enabled": true,
-      "notes": "Cpgroup Careers - Greenhouse keyless board API (boards-api.greenhouse.io/v1/boards/cpgroup/jobs). CC hit ~10."
+      "notes": "Cpgroup Careers - Greenhouse keyless board API (boards-api.greenhouse.io/v1/boards/cpgroup/jobs). CC hit ~10. CI run 49458943346: 10 rows exported (HF 429 tolerated where shown). Enabled."
     },
     {
       "code": "onboardmeetings_careers",
@@ -95700,7 +95700,7 @@
       "timeout": 45,
       "max_env": "ONBOARDMEETINGS_CAREERS_MAX_JOBS_PER_RUN",
       "enabled": true,
-      "notes": "Onboardmeetings Careers - Greenhouse keyless board API (boards-api.greenhouse.io/v1/boards/onboardmeetings/jobs). CC hit ~10."
+      "notes": "Onboardmeetings Careers - Greenhouse keyless board API (boards-api.greenhouse.io/v1/boards/onboardmeetings/jobs). CC hit ~10. CI run 49459029409: 10 rows exported (HF 429 tolerated where shown). Enabled."
     }
   ]
 }
