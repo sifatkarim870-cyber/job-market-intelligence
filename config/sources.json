@@ -97203,7 +97203,7 @@
       "timeout": 45,
       "max_env": "MARTINCONCRETE_CAREERS_MAX_JOBS_PER_RUN",
       "enabled": true,
-      "notes": "Martinconcrete Careers - BambooHR keyless careers JSON (https://martinconcrete.bamboohr.com/careers/list). CC hit ~24."
+      "notes": "Martinconcrete Careers - BambooHR keyless careers JSON (https://martinconcrete.bamboohr.com/careers/list). CC hit ~24. CI run 49632946193: 24 rows exported (HF 429 tolerated where shown). Enabled."
     },
     {
       "code": "lifeenhancement_careers",
@@ -97212,7 +97212,7 @@
       "timeout": 45,
       "max_env": "LIFEENHANCEMENT_CAREERS_MAX_JOBS_PER_RUN",
       "enabled": true,
-      "notes": "Lifeenhancement Careers - BambooHR keyless careers JSON (https://lifeenhancement.bamboohr.com/careers/list). CC hit ~19."
+      "notes": "Lifeenhancement Careers - BambooHR keyless careers JSON (https://lifeenhancement.bamboohr.com/careers/list). CC hit ~19. CI run 49632815130: 19 rows exported (HF 429 tolerated where shown). Enabled."
     },
     {
       "code": "lethbridgepolice_careers",
@@ -97221,7 +97221,7 @@
       "timeout": 45,
       "max_env": "LETHBRIDGEPOLICE_CAREERS_MAX_JOBS_PER_RUN",
       "enabled": true,
-      "notes": "Lethbridgepolice Careers - BambooHR keyless careers JSON (https://lethbridgepolice.bamboohr.com/careers/list). CC hit ~14."
+      "notes": "Lethbridgepolice Careers - BambooHR keyless careers JSON (https://lethbridgepolice.bamboohr.com/careers/list). CC hit ~14. CI run 49632768544: 5 rows exported (HF 429 tolerated where shown). Enabled."
     },
     {
       "code": "luckyspot_careers",
@@ -97230,7 +97230,7 @@
       "timeout": 45,
       "max_env": "LUCKYSPOT_CAREERS_MAX_JOBS_PER_RUN",
       "enabled": true,
-      "notes": "Luckyspot Careers - BambooHR keyless careers JSON (https://luckyspot.bamboohr.com/careers/list). CC hit ~14."
+      "notes": "Luckyspot Careers - BambooHR keyless careers JSON (https://luckyspot.bamboohr.com/careers/list). CC hit ~14. CI run 49632905041: 14 rows exported (HF 429 tolerated where shown). Enabled."
     },
     {
       "code": "logansimpson_careers",
@@ -97239,7 +97239,7 @@
       "timeout": 45,
       "max_env": "LOGANSIMPSON_CAREERS_MAX_JOBS_PER_RUN",
       "enabled": true,
-      "notes": "Logansimpson Careers - BambooHR keyless careers JSON (https://logansimpson.bamboohr.com/careers/list). CC hit ~10."
+      "notes": "Logansimpson Careers - BambooHR keyless careers JSON (https://logansimpson.bamboohr.com/careers/list). CC hit ~10. CI run 49632860916: 10 rows exported (HF 429 tolerated where shown). Enabled."
     }
   ]
 }
