@@ -96133,6 +96133,177 @@
       "max_env": "EPICOMPANY_CAREERS_MAX_JOBS_PER_RUN",
       "enabled": true,
       "notes": "Epicompany Careers - Teamtailor keyless jobs.json (epicompany.teamtailor.com/jobs.json); JSON Feed. CC hit ~10. CI run 49495118789: 10 rows exported (HF 429 tolerated where shown). Enabled."
+    },
+    {
+      "code": "cxmdirect_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 45,
+      "max_env": "CXMDIRECT_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "Cxmdirect Careers - Workable keyless widget API (apply.workable.com/api/v1/widget/accounts/cxmdirect). CC hit ~54."
+    },
+    {
+      "code": "helprise_1_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 45,
+      "max_env": "HELPRISE_1_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "Helprise 1 Careers - Workable keyless widget API (apply.workable.com/api/v1/widget/accounts/helprise-1). CC hit ~49."
+    },
+    {
+      "code": "crown_homes_real_estate_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 45,
+      "max_env": "CROWN_HOMES_REAL_ESTATE_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "Crown Homes Real Estate Careers - Workable keyless widget API (apply.workable.com/api/v1/widget/accounts/crown-homes-real-estate). CC hit ~42."
+    },
+    {
+      "code": "zhejiang_dingli_machinery_co_dot_ltd_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 45,
+      "max_env": "ZHEJIANG_DINGLI_MACHINERY_CO_DOT_LTD_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "Zhejiang Dingli Machinery Co Dot Ltd Careers - Workable keyless widget API (apply.workable.com/api/v1/widget/accounts/zhejiang-dingli-machinery-co-dot-ltd). CC hit ~40."
+    },
+    {
+      "code": "hoa_talent_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 45,
+      "max_env": "HOA_TALENT_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "Hoa Talent Careers - Workable keyless widget API (apply.workable.com/api/v1/widget/accounts/hoa-talent). CC hit ~27."
+    },
+    {
+      "code": "creed_medical_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 45,
+      "max_env": "CREED_MEDICAL_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "Creed Medical Careers - Workable keyless widget API (apply.workable.com/api/v1/widget/accounts/creed-medical). CC hit ~25."
+    },
+    {
+      "code": "cym_living_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 45,
+      "max_env": "CYM_LIVING_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "Cym Living Careers - Workable keyless widget API (apply.workable.com/api/v1/widget/accounts/cym-living). CC hit ~25."
+    },
+    {
+      "code": "delmar_international_inc_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 45,
+      "max_env": "DELMAR_INTERNATIONAL_INC_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "Delmar International Inc Careers - Workable keyless widget API (apply.workable.com/api/v1/widget/accounts/delmar-international-inc). CC hit ~24."
+    },
+    {
+      "code": "hermeneutic_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 45,
+      "max_env": "HERMENEUTIC_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "Hermeneutic Careers - Workable keyless widget API (apply.workable.com/api/v1/widget/accounts/hermeneutic). CC hit ~22."
+    },
+    {
+      "code": "dbhh_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 45,
+      "max_env": "DBHH_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "Dbhh Careers - Workable keyless widget API (apply.workable.com/api/v1/widget/accounts/dbhh). CC hit ~21."
+    },
+    {
+      "code": "digital_zone_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 45,
+      "max_env": "DIGITAL_ZONE_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "Digital Zone Careers - Workable keyless widget API (apply.workable.com/api/v1/widget/accounts/digital-zone). CC hit ~20."
+    },
+    {
+      "code": "deeplight_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 45,
+      "max_env": "DEEPLIGHT_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "Deeplight Careers - Workable keyless widget API (apply.workable.com/api/v1/widget/accounts/deeplight). CC hit ~19."
+    },
+    {
+      "code": "heritage_healthcare_services_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 45,
+      "max_env": "HERITAGE_HEALTHCARE_SERVICES_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "Heritage Healthcare Services Careers - Workable keyless widget API (apply.workable.com/api/v1/widget/accounts/heritage-healthcare-services). CC hit ~19."
+    },
+    {
+      "code": "ws_development_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 45,
+      "max_env": "WS_DEVELOPMENT_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "Ws Development Careers - Workable keyless widget API (apply.workable.com/api/v1/widget/accounts/ws-development). CC hit ~19."
+    },
+    {
+      "code": "digi2al_limited_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 45,
+      "max_env": "DIGI2AL_LIMITED_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "Digi2al Limited Careers - Workable keyless widget API (apply.workable.com/api/v1/widget/accounts/digi2al-limited). CC hit ~15."
+    },
+    {
+      "code": "coretek_services_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 45,
+      "max_env": "CORETEK_SERVICES_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "Coretek Services Careers - Workable keyless widget API (apply.workable.com/api/v1/widget/accounts/coretek-services). CC hit ~13."
+    },
+    {
+      "code": "helical_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 45,
+      "max_env": "HELICAL_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "Helical Careers - Workable keyless widget API (apply.workable.com/api/v1/widget/accounts/helical). CC hit ~12."
+    },
+    {
+      "code": "williams_parker_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 45,
+      "max_env": "WILLIAMS_PARKER_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "Williams Parker Careers - Workable keyless widget API (apply.workable.com/api/v1/widget/accounts/williams-parker). CC hit ~12."
+    },
+    {
+      "code": "conklin_automotive_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 45,
+      "max_env": "CONKLIN_AUTOMOTIVE_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "Conklin Automotive Careers - Workable keyless widget API (apply.workable.com/api/v1/widget/accounts/conklin-automotive). CC hit ~11."
     }
   ]
 }
