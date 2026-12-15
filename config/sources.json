@@ -96655,6 +96655,24 @@
       "max_env": "CLEARGOV_CAREERS_MAX_JOBS_PER_RUN",
       "enabled": true,
       "notes": "Cleargov Careers - Greenhouse keyless board API (boards-api.greenhouse.io/v1/boards/cleargov/jobs). CC hit ~11. CI run 49523515226: 11 rows exported (HF 429 tolerated where shown). Enabled."
+    },
+    {
+      "code": "erc8585757pathlight53t353_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 45,
+      "max_env": "ERC8585757PATHLIGHT53T353_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "Erc8585757pathlight53t353 Careers - Greenhouse keyless board API (boards-api.greenhouse.io/v1/boards/erc8585757pathlight53t353/jobs). CC hit ~100."
+    },
+    {
+      "code": "definiumtherapeutics_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 45,
+      "max_env": "DEFINIUMTHERAPEUTICS_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "Definiumtherapeutics Careers - Greenhouse keyless board API (boards-api.greenhouse.io/v1/boards/definiumtherapeutics/jobs). CC hit ~12."
     }
   ]
 }
