@@ -95647,6 +95647,60 @@
       "max_env": "DICEFM_CAREERS_CAREERS_MAX_JOBS_PER_RUN",
       "enabled": true,
       "notes": "Dicefm Careers Careers - Greenhouse keyless board API (boards-api.greenhouse.io/v1/boards/dicefm-careers/jobs). CC hit ~10. CI run 49453638219: 10 rows exported (HF 429 tolerated where shown). Enabled."
+    },
+    {
+      "code": "crestwoodcareers_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 45,
+      "max_env": "CRESTWOODCAREERS_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "Crestwoodcareers Careers - Greenhouse keyless board API (boards-api.greenhouse.io/v1/boards/crestwoodcareers/jobs). CC hit ~85."
+    },
+    {
+      "code": "centurycommunitiesinc_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 45,
+      "max_env": "CENTURYCOMMUNITIESINC_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "Centurycommunitiesinc Careers - Greenhouse keyless board API (boards-api.greenhouse.io/v1/boards/centurycommunitiesinc/jobs). CC hit ~37."
+    },
+    {
+      "code": "cotullaeducation_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 45,
+      "max_env": "COTULLAEDUCATION_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "Cotullaeducation Careers - Greenhouse keyless board API (boards-api.greenhouse.io/v1/boards/cotullaeducation/jobs). CC hit ~32."
+    },
+    {
+      "code": "crestwoodziprecruiterjobs_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 45,
+      "max_env": "CRESTWOODZIPRECRUITERJOBS_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "Crestwoodziprecruiterjobs Careers - Greenhouse keyless board API (boards-api.greenhouse.io/v1/boards/crestwoodziprecruiterjobs/jobs). CC hit ~18."
+    },
+    {
+      "code": "cpgroup_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 45,
+      "max_env": "CPGROUP_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "Cpgroup Careers - Greenhouse keyless board API (boards-api.greenhouse.io/v1/boards/cpgroup/jobs). CC hit ~10."
+    },
+    {
+      "code": "onboardmeetings_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 45,
+      "max_env": "ONBOARDMEETINGS_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "Onboardmeetings Careers - Greenhouse keyless board API (boards-api.greenhouse.io/v1/boards/onboardmeetings/jobs). CC hit ~10."
     }
   ]
 }
