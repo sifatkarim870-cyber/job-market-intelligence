@@ -97240,6 +97240,33 @@
       "max_env": "LOGANSIMPSON_CAREERS_MAX_JOBS_PER_RUN",
       "enabled": true,
       "notes": "Logansimpson Careers - BambooHR keyless careers JSON (https://logansimpson.bamboohr.com/careers/list). CC hit ~10. CI run 49632860916: 10 rows exported (HF 429 tolerated where shown). Enabled."
+    },
+    {
+      "code": "zech_sicherheitstechnik_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 45,
+      "max_env": "ZECH_SICHERHEITSTECHNIK_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "Zech Sicherheitstechnik Careers - softgarden HTML board (https://zech-sicherheitstechnik.softgarden.io); list HTML + detail JSON-LD. probe hit ~15."
+    },
+    {
+      "code": "wefers_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 45,
+      "max_env": "WEFERS_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "Wefers Careers - softgarden HTML board (https://wefers.softgarden.io); list HTML + detail JSON-LD. probe hit ~14."
+    },
+    {
+      "code": "zeit_verlagsgruppe_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 45,
+      "max_env": "ZEIT_VERLAGSGRUPPE_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "Zeit Verlagsgruppe Careers - softgarden HTML board (https://zeit-verlagsgruppe.softgarden.io); list HTML + detail JSON-LD. probe hit ~11."
     }
   ]
 }
