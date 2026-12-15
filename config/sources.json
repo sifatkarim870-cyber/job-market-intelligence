@@ -95701,6 +95701,33 @@
       "max_env": "ONBOARDMEETINGS_CAREERS_MAX_JOBS_PER_RUN",
       "enabled": true,
       "notes": "Onboardmeetings Careers - Greenhouse keyless board API (boards-api.greenhouse.io/v1/boards/onboardmeetings/jobs). CC hit ~10. CI run 49459029409: 10 rows exported (HF 429 tolerated where shown). Enabled."
+    },
+    {
+      "code": "colibrix_one_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 45,
+      "max_env": "COLIBRIX_ONE_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "Colibrix One Careers - Workable keyless widget API (apply.workable.com/api/v1/widget/accounts/colibrix-one). CC hit ~41."
+    },
+    {
+      "code": "3degrees_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 45,
+      "max_env": "SRC_3DEGREES_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "3degrees Careers - Workable keyless widget API (apply.workable.com/api/v1/widget/accounts/3degrees). CC hit ~12."
+    },
+    {
+      "code": "49_solutions_1_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 45,
+      "max_env": "SRC_49_SOLUTIONS_1_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "49 Solutions 1 Careers - Workable keyless widget API (apply.workable.com/api/v1/widget/accounts/49-solutions-1). CC hit ~10."
     }
   ]
 }
