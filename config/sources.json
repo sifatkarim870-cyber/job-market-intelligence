@@ -96096,7 +96096,7 @@
       "timeout": 45,
       "max_env": "EWORGMBH_CAREERS_MAX_JOBS_PER_RUN",
       "enabled": true,
-      "notes": "Eworgmbh Careers - Teamtailor keyless jobs.json (eworgmbh.teamtailor.com/jobs.json); JSON Feed. CC hit ~100."
+      "notes": "Eworgmbh Careers - Teamtailor keyless jobs.json (eworgmbh.teamtailor.com/jobs.json); JSON Feed. CC hit ~100. CI run 49495154867: 60 rows exported (HF 429 tolerated where shown). Enabled."
     },
     {
       "code": "giorgiaantonionihr_careers",
@@ -96105,7 +96105,7 @@
       "timeout": 45,
       "max_env": "GIORGIAANTONIONIHR_CAREERS_MAX_JOBS_PER_RUN",
       "enabled": true,
-      "notes": "Giorgiaantonionihr Careers - Teamtailor keyless jobs.json (giorgiaantonionihr.teamtailor.com/jobs.json); JSON Feed. CC hit ~22."
+      "notes": "Giorgiaantonionihr Careers - Teamtailor keyless jobs.json (giorgiaantonionihr.teamtailor.com/jobs.json); JSON Feed. CC hit ~22. CI run 49495190044: 21 rows exported (HF 429 tolerated where shown). Enabled."
     },
     {
       "code": "grouperocca_careers",
@@ -96114,7 +96114,7 @@
       "timeout": 45,
       "max_env": "GROUPEROCCA_CAREERS_MAX_JOBS_PER_RUN",
       "enabled": true,
-      "notes": "Grouperocca Careers - Teamtailor keyless jobs.json (grouperocca.teamtailor.com/jobs.json); JSON Feed. CC hit ~17."
+      "notes": "Grouperocca Careers - Teamtailor keyless jobs.json (grouperocca.teamtailor.com/jobs.json); JSON Feed. CC hit ~17. CI run 49495258405: 17 rows exported (HF 429 tolerated where shown). Enabled."
     },
     {
       "code": "globalswitch_careers",
@@ -96123,7 +96123,7 @@
       "timeout": 45,
       "max_env": "GLOBALSWITCH_CAREERS_MAX_JOBS_PER_RUN",
       "enabled": true,
-      "notes": "Globalswitch Careers - Teamtailor keyless jobs.json (globalswitch-.teamtailor.com/jobs.json); JSON Feed. CC hit ~14."
+      "notes": "Globalswitch Careers - Teamtailor keyless jobs.json (globalswitch-.teamtailor.com/jobs.json); JSON Feed. CC hit ~14. CI run 49495224260: 14 rows exported (HF 429 tolerated where shown). Enabled."
     },
     {
       "code": "epicompany_careers",
@@ -96132,7 +96132,7 @@
       "timeout": 45,
       "max_env": "EPICOMPANY_CAREERS_MAX_JOBS_PER_RUN",
       "enabled": true,
-      "notes": "Epicompany Careers - Teamtailor keyless jobs.json (epicompany.teamtailor.com/jobs.json); JSON Feed. CC hit ~10."
+      "notes": "Epicompany Careers - Teamtailor keyless jobs.json (epicompany.teamtailor.com/jobs.json); JSON Feed. CC hit ~10. CI run 49495118789: 10 rows exported (HF 429 tolerated where shown). Enabled."
     }
   ]
 }
