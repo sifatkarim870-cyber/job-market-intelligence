@@ -96052,6 +96052,42 @@
       "max_env": "GBST_CAREERS_MAX_JOBS_PER_RUN",
       "enabled": true,
       "notes": "Gbst Careers - Teamtailor keyless jobs.json (gbst.teamtailor.com/jobs.json); JSON Feed. CC hit ~10."
+    },
+    {
+      "code": "bgeinc_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 45,
+      "max_env": "BGEINC_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "Bgeinc Careers - Greenhouse keyless board API (boards-api.greenhouse.io/v1/boards/bgeinc/jobs). CC hit ~106."
+    },
+    {
+      "code": "bgeinccampus_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 45,
+      "max_env": "BGEINCCAMPUS_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "Bgeinccampus Careers - Greenhouse keyless board API (boards-api.greenhouse.io/v1/boards/bgeinccampus/jobs). CC hit ~49."
+    },
+    {
+      "code": "bgbx_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 45,
+      "max_env": "BGBX_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "Bgbx Careers - Greenhouse keyless board API (boards-api.greenhouse.io/v1/boards/bgbx/jobs). CC hit ~47."
+    },
+    {
+      "code": "bgbxconsulting_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 45,
+      "max_env": "BGBXCONSULTING_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "Bgbxconsulting Careers - Greenhouse keyless board API (boards-api.greenhouse.io/v1/boards/bgbxconsulting/jobs). CC hit ~26."
     }
   ]
 }
