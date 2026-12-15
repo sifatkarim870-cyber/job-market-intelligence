@@ -96051,7 +96051,7 @@
       "timeout": 45,
       "max_env": "GBST_CAREERS_MAX_JOBS_PER_RUN",
       "enabled": true,
-      "notes": "Gbst Careers - Teamtailor keyless jobs.json (gbst.teamtailor.com/jobs.json); JSON Feed. CC hit ~10."
+      "notes": "Gbst Careers - Teamtailor keyless jobs.json (gbst.teamtailor.com/jobs.json); JSON Feed. CC hit ~10. CI run 49493243225: 10 rows exported (HF 429 tolerated where shown). Enabled."
     },
     {
       "code": "bgeinc_careers",
@@ -96060,7 +96060,7 @@
       "timeout": 45,
       "max_env": "BGEINC_CAREERS_MAX_JOBS_PER_RUN",
       "enabled": true,
-      "notes": "Bgeinc Careers - Greenhouse keyless board API (boards-api.greenhouse.io/v1/boards/bgeinc/jobs). CC hit ~106."
+      "notes": "Bgeinc Careers - Greenhouse keyless board API (boards-api.greenhouse.io/v1/boards/bgeinc/jobs). CC hit ~106. CI run 49493350109: 60 rows exported (HF 429 tolerated where shown). Enabled."
     },
     {
       "code": "bgeinccampus_careers",
@@ -96069,7 +96069,7 @@
       "timeout": 45,
       "max_env": "BGEINCCAMPUS_CAREERS_MAX_JOBS_PER_RUN",
       "enabled": true,
-      "notes": "Bgeinccampus Careers - Greenhouse keyless board API (boards-api.greenhouse.io/v1/boards/bgeinccampus/jobs). CC hit ~49."
+      "notes": "Bgeinccampus Careers - Greenhouse keyless board API (boards-api.greenhouse.io/v1/boards/bgeinccampus/jobs). CC hit ~49. CI run 49493385894: 49 rows exported (HF 429 tolerated where shown). Enabled."
     },
     {
       "code": "bgbx_careers",
@@ -96078,7 +96078,7 @@
       "timeout": 45,
       "max_env": "BGBX_CAREERS_MAX_JOBS_PER_RUN",
       "enabled": true,
-      "notes": "Bgbx Careers - Greenhouse keyless board API (boards-api.greenhouse.io/v1/boards/bgbx/jobs). CC hit ~47."
+      "notes": "Bgbx Careers - Greenhouse keyless board API (boards-api.greenhouse.io/v1/boards/bgbx/jobs). CC hit ~47. CI run 49493280467: 47 rows exported (HF 429 tolerated where shown). Enabled."
     },
     {
       "code": "bgbxconsulting_careers",
@@ -96087,7 +96087,52 @@
       "timeout": 45,
       "max_env": "BGBXCONSULTING_CAREERS_MAX_JOBS_PER_RUN",
       "enabled": true,
-      "notes": "Bgbxconsulting Careers - Greenhouse keyless board API (boards-api.greenhouse.io/v1/boards/bgbxconsulting/jobs). CC hit ~26."
+      "notes": "Bgbxconsulting Careers - Greenhouse keyless board API (boards-api.greenhouse.io/v1/boards/bgbxconsulting/jobs). CC hit ~26. CI run 49493316726: 26 rows exported (HF 429 tolerated where shown). Enabled."
+    },
+    {
+      "code": "eworgmbh_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 45,
+      "max_env": "EWORGMBH_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "Eworgmbh Careers - Teamtailor keyless jobs.json (eworgmbh.teamtailor.com/jobs.json); JSON Feed. CC hit ~100."
+    },
+    {
+      "code": "giorgiaantonionihr_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 45,
+      "max_env": "GIORGIAANTONIONIHR_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "Giorgiaantonionihr Careers - Teamtailor keyless jobs.json (giorgiaantonionihr.teamtailor.com/jobs.json); JSON Feed. CC hit ~22."
+    },
+    {
+      "code": "grouperocca_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 45,
+      "max_env": "GROUPEROCCA_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "Grouperocca Careers - Teamtailor keyless jobs.json (grouperocca.teamtailor.com/jobs.json); JSON Feed. CC hit ~17."
+    },
+    {
+      "code": "globalswitch_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 45,
+      "max_env": "GLOBALSWITCH_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "Globalswitch Careers - Teamtailor keyless jobs.json (globalswitch-.teamtailor.com/jobs.json); JSON Feed. CC hit ~14."
+    },
+    {
+      "code": "epicompany_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 45,
+      "max_env": "EPICOMPANY_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "Epicompany Careers - Teamtailor keyless jobs.json (epicompany.teamtailor.com/jobs.json); JSON Feed. CC hit ~10."
     }
   ]
 }
