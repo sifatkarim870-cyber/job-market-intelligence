@@ -97771,6 +97771,24 @@
       "max_env": "HALBORN_CAREERS_MAX_JOBS_PER_RUN",
       "enabled": true,
       "notes": "Halborn Careers - Rippling keyless board (api.rippling.com/platform/api/ats/v1/board/halborn/jobs); board+detail JSON. CC hit ~10. CI run 49738040260: 7 rows exported (HF 429 tolerated where shown). Enabled."
+    },
+    {
+      "code": "foodji_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 45,
+      "max_env": "FOODJI_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "Foodji Careers - Recruitee keyless offers API (https://foodji.recruitee.com/api/offers/). CC hit ~13."
+    },
+    {
+      "code": "diggmbh_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 45,
+      "max_env": "DIGGMBH_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "Diggmbh Careers - Recruitee keyless offers API (https://diggmbh.recruitee.com/api/offers/). CC hit ~12."
     }
   ]
 }
