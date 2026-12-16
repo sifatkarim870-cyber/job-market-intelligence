@@ -97797,7 +97797,7 @@
       "timeout": 45,
       "max_env": "IGATE_TECHNOLOGIES_CAREERS_MAX_JOBS_PER_RUN",
       "enabled": true,
-      "notes": "Igate Technologies Careers - Workable keyless widget API (apply.workable.com/api/v1/widget/accounts/igate-technologies). CC hit ~14."
+      "notes": "Igate Technologies Careers - Workable keyless widget API (apply.workable.com/api/v1/widget/accounts/igate-technologies). CC hit ~14. CI run 49759870388: 14 rows exported (HF 429 tolerated where shown). Enabled."
     },
     {
       "code": "getolo_careers",
@@ -97806,7 +97806,7 @@
       "timeout": 45,
       "max_env": "GETOLO_CAREERS_MAX_JOBS_PER_RUN",
       "enabled": true,
-      "notes": "Getolo Careers - Workable keyless widget API (apply.workable.com/api/v1/widget/accounts/getolo). CC hit ~10."
+      "notes": "Getolo Careers - Workable keyless widget API (apply.workable.com/api/v1/widget/accounts/getolo). CC hit ~10. CI run 49759749562: 10 rows exported (HF 429 tolerated where shown). Enabled."
     },
     {
       "code": "grant_thornton_new_zealand_careers",
@@ -97815,7 +97815,7 @@
       "timeout": 45,
       "max_env": "GRANT_THORNTON_NEW_ZEALAND_CAREERS_MAX_JOBS_PER_RUN",
       "enabled": true,
-      "notes": "Grant Thornton New Zealand Careers - Workable keyless widget API (apply.workable.com/api/v1/widget/accounts/grant-thornton-new-zealand). CC hit ~10."
+      "notes": "Grant Thornton New Zealand Careers - Workable keyless widget API (apply.workable.com/api/v1/widget/accounts/grant-thornton-new-zealand). CC hit ~10. CI run 49759790801: 9 rows exported (HF 429 tolerated where shown). Enabled."
     },
     {
       "code": "hamiltonian_dynamics_careers",
@@ -97824,7 +97824,7 @@
       "timeout": 45,
       "max_env": "HAMILTONIAN_DYNAMICS_CAREERS_MAX_JOBS_PER_RUN",
       "enabled": true,
-      "notes": "Hamiltonian Dynamics Careers - Workable keyless widget API (apply.workable.com/api/v1/widget/accounts/hamiltonian-dynamics). CC hit ~10."
+      "notes": "Hamiltonian Dynamics Careers - Workable keyless widget API (apply.workable.com/api/v1/widget/accounts/hamiltonian-dynamics). CC hit ~10. CI run 49759831195: 8 rows exported (HF 429 tolerated where shown). Enabled."
     },
     {
       "code": "infotel_uk_careers",
@@ -97833,7 +97833,142 @@
       "timeout": 45,
       "max_env": "INFOTEL_UK_CAREERS_MAX_JOBS_PER_RUN",
       "enabled": true,
-      "notes": "Infotel Uk Careers - Workable keyless widget API (apply.workable.com/api/v1/widget/accounts/infotel-uk). CC hit ~10."
+      "notes": "Infotel Uk Careers - Workable keyless widget API (apply.workable.com/api/v1/widget/accounts/infotel-uk). CC hit ~10. CI run 49759914158: 8 rows exported (HF 429 tolerated where shown). Enabled."
+    },
+    {
+      "code": "rngd_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 45,
+      "max_env": "RNGD_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "Rngd Careers - BambooHR keyless careers JSON (https://rngd.bamboohr.com/careers/list). CC hit ~76."
+    },
+    {
+      "code": "hatalom_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 45,
+      "max_env": "HATALOM_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "Hatalom Careers - BambooHR keyless careers JSON (https://hatalom.bamboohr.com/careers/list). CC hit ~65."
+    },
+    {
+      "code": "healthvisionteam_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 45,
+      "max_env": "HEALTHVISIONTEAM_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "Healthvisionteam Careers - BambooHR keyless careers JSON (https://healthvisionteam.bamboohr.com/careers/list). CC hit ~37."
+    },
+    {
+      "code": "primehomedds_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 45,
+      "max_env": "PRIMEHOMEDDS_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "Primehomedds Careers - BambooHR keyless careers JSON (https://primehomedds.bamboohr.com/careers/list). CC hit ~25."
+    },
+    {
+      "code": "rycon_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 45,
+      "max_env": "RYCON_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "Rycon Careers - BambooHR keyless careers JSON (https://rycon.bamboohr.com/careers/list). CC hit ~24."
+    },
+    {
+      "code": "hdtire_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 45,
+      "max_env": "HDTIRE_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "Hdtire Careers - BambooHR keyless careers JSON (https://hdtire.bamboohr.com/careers/list). CC hit ~23."
+    },
+    {
+      "code": "heritagehealthservices_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 45,
+      "max_env": "HERITAGEHEALTHSERVICES_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "Heritagehealthservices Careers - BambooHR keyless careers JSON (https://heritagehealthservices.bamboohr.com/careers/list). CC hit ~20."
+    },
+    {
+      "code": "sanjel_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 45,
+      "max_env": "SANJEL_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "Sanjel Careers - BambooHR keyless careers JSON (https://sanjel.bamboohr.com/careers/list). CC hit ~20."
+    },
+    {
+      "code": "privatelabelstaff_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 45,
+      "max_env": "PRIVATELABELSTAFF_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "Privatelabelstaff Careers - BambooHR keyless careers JSON (https://privatelabelstaff.bamboohr.com/careers/list). CC hit ~19."
+    },
+    {
+      "code": "pndengineers1_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 45,
+      "max_env": "PNDENGINEERS1_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "Pndengineers1 Careers - BambooHR keyless careers JSON (https://pndengineers1.bamboohr.com/careers/list). CC hit ~18."
+    },
+    {
+      "code": "ilisagvik_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 45,
+      "max_env": "ILISAGVIK_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "Ilisagvik Careers - BambooHR keyless careers JSON (https://ilisagvik.bamboohr.com/careers/list). CC hit ~15."
+    },
+    {
+      "code": "reytec_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 45,
+      "max_env": "REYTEC_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "Reytec Careers - BambooHR keyless careers JSON (https://reytec.bamboohr.com/careers/list). CC hit ~13."
+    },
+    {
+      "code": "gurustudio_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 45,
+      "max_env": "GURUSTUDIO_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "Gurustudio Careers - BambooHR keyless careers JSON (https://gurustudio.bamboohr.com/careers/list). CC hit ~11."
+    },
+    {
+      "code": "helloavahealth_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 45,
+      "max_env": "HELLOAVAHEALTH_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "Helloavahealth Careers - BambooHR keyless careers JSON (https://helloavahealth.bamboohr.com/careers/list). CC hit ~10."
+    },
+    {
+      "code": "iaim_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 45,
+      "max_env": "IAIM_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "Iaim Careers - BambooHR keyless careers JSON (https://iaim.bamboohr.com/careers/list). CC hit ~10."
     }
   ]
 }
