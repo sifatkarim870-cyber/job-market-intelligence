@@ -97977,7 +97977,7 @@
       "timeout": 45,
       "max_env": "AQR_CAREERS_MAX_JOBS_PER_RUN",
       "enabled": true,
-      "notes": "Aqr Careers - Greenhouse keyless board API (boards-api.greenhouse.io/v1/boards/aqr/jobs). CC hit ~49."
+      "notes": "Aqr Careers - Greenhouse keyless board API (boards-api.greenhouse.io/v1/boards/aqr/jobs). CC hit ~49. CI run 49766309857: 49 rows exported (HF 429 tolerated where shown). Enabled."
     },
     {
       "code": "fosphamarketing_careers",
@@ -97986,7 +97986,340 @@
       "timeout": 45,
       "max_env": "FOSPHAMARKETING_CAREERS_MAX_JOBS_PER_RUN",
       "enabled": true,
-      "notes": "Fosphamarketing Careers - Greenhouse keyless board API (boards-api.greenhouse.io/v1/boards/fosphamarketing/jobs). CC hit ~11."
+      "notes": "Fosphamarketing Careers - Greenhouse keyless board API (boards-api.greenhouse.io/v1/boards/fosphamarketing/jobs). CC hit ~11. CI run 49766353008: 11 rows exported (HF 429 tolerated where shown). Enabled."
+    },
+    {
+      "code": "onlystores_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 45,
+      "max_env": "ONLYSTORES_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "Onlystores Careers - softgarden HTML board (https://onlystores.softgarden.io); list HTML + detail JSON-LD. probe hit ~372."
+    },
+    {
+      "code": "berufmitsinn_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 45,
+      "max_env": "BERUFMITSINN_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "Berufmitsinn Careers - softgarden HTML board (https://berufmitsinn.softgarden.io); list HTML + detail JSON-LD. probe hit ~346."
+    },
+    {
+      "code": "campanydiako_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 45,
+      "max_env": "CAMPANYDIAKO_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "Campanydiako Careers - softgarden HTML board (https://campanydiako.softgarden.io); list HTML + detail JSON-LD. probe hit ~89."
+    },
+    {
+      "code": "rosier_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 45,
+      "max_env": "ROSIER_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "Rosier Careers - softgarden HTML board (https://rosier.softgarden.io); list HTML + detail JSON-LD. probe hit ~80."
+    },
+    {
+      "code": "phm_deutschland_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 45,
+      "max_env": "PHM_DEUTSCHLAND_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "Phm Deutschland Careers - softgarden HTML board (https://phm-deutschland.softgarden.io); list HTML + detail JSON-LD. probe hit ~70."
+    },
+    {
+      "code": "stf_gruppe_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 45,
+      "max_env": "STF_GRUPPE_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "Stf Gruppe Careers - softgarden HTML board (https://stf-gruppe.softgarden.io); list HTML + detail JSON-LD. probe hit ~58."
+    },
+    {
+      "code": "sasgrm_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 45,
+      "max_env": "SASGRM_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "Sasgrm Careers - softgarden HTML board (https://sasgrm.softgarden.io); list HTML + detail JSON-LD. probe hit ~55."
+    },
+    {
+      "code": "pm_pro_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 45,
+      "max_env": "PM_PRO_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "Pm Pro Careers - softgarden HTML board (https://pm-pro.softgarden.io); list HTML + detail JSON-LD. probe hit ~44."
+    },
+    {
+      "code": "tristar_hotelgruppe_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 45,
+      "max_env": "TRISTAR_HOTELGRUPPE_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "Tristar Hotelgruppe Careers - softgarden HTML board (https://tristar-hotelgruppe.softgarden.io); list HTML + detail JSON-LD. probe hit ~44."
+    },
+    {
+      "code": "creditplus_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 45,
+      "max_env": "CREDITPLUS_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "Creditplus Careers - softgarden HTML board (https://creditplus.softgarden.io); list HTML + detail JSON-LD. probe hit ~41."
+    },
+    {
+      "code": "pflanzen_koelle_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 45,
+      "max_env": "PFLANZEN_KOELLE_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "Pflanzen Koelle Careers - softgarden HTML board (https://pflanzen-koelle.softgarden.io); list HTML + detail JSON-LD. probe hit ~37."
+    },
+    {
+      "code": "burger_group_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 45,
+      "max_env": "BURGER_GROUP_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "Burger Group Careers - softgarden HTML board (https://burger-group.softgarden.io); list HTML + detail JSON-LD. probe hit ~35."
+    },
+    {
+      "code": "caritas_dortmund_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 45,
+      "max_env": "CARITAS_DORTMUND_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "Caritas Dortmund Careers - softgarden HTML board (https://caritas-dortmund.softgarden.io); list HTML + detail JSON-LD. probe hit ~35."
+    },
+    {
+      "code": "aegps_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 45,
+      "max_env": "AEGPS_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "Aegps Careers - softgarden HTML board (https://aegps.softgarden.io); list HTML + detail JSON-LD. probe hit ~33."
+    },
+    {
+      "code": "scomas_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 45,
+      "max_env": "SCOMAS_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "Scomas Careers - softgarden HTML board (https://scomas.softgarden.io); list HTML + detail JSON-LD. probe hit ~33."
+    },
+    {
+      "code": "bvb_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 45,
+      "max_env": "BVB_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "Bvb Careers - softgarden HTML board (https://bvb.softgarden.io); list HTML + detail JSON-LD. probe hit ~32."
+    },
+    {
+      "code": "diakonie_westsachsen_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 45,
+      "max_env": "DIAKONIE_WESTSACHSEN_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "Diakonie Westsachsen Careers - softgarden HTML board (https://diakonie-westsachsen.softgarden.io); list HTML + detail JSON-LD. probe hit ~30."
+    },
+    {
+      "code": "deutscheumwelttechnik_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 45,
+      "max_env": "DEUTSCHEUMWELTTECHNIK_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "Deutscheumwelttechnik Careers - softgarden HTML board (https://deutscheumwelttechnik.softgarden.io); list HTML + detail JSON-LD. probe hit ~24."
+    },
+    {
+      "code": "fachklinikenradeburg_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 45,
+      "max_env": "FACHKLINIKENRADEBURG_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "Fachklinikenradeburg Careers - softgarden HTML board (https://fachklinikenradeburg.softgarden.io); list HTML + detail JSON-LD. probe hit ~23."
+    },
+    {
+      "code": "ruf_lebensmittel_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 45,
+      "max_env": "RUF_LEBENSMITTEL_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "Ruf Lebensmittel Careers - softgarden HTML board (https://ruf-lebensmittel.softgarden.io); list HTML + detail JSON-LD. probe hit ~22."
+    },
+    {
+      "code": "therme_erding_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 45,
+      "max_env": "THERME_ERDING_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "Therme Erding Careers - softgarden HTML board (https://therme-erding.softgarden.io); list HTML + detail JSON-LD. probe hit ~22."
+    },
+    {
+      "code": "saturn_petcare_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 45,
+      "max_env": "SATURN_PETCARE_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "Saturn Petcare Careers - softgarden HTML board (https://saturn-petcare.softgarden.io); list HTML + detail JSON-LD. probe hit ~21."
+    },
+    {
+      "code": "scheidt_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 45,
+      "max_env": "SCHEIDT_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "Scheidt Careers - softgarden HTML board (https://scheidt.softgarden.io); list HTML + detail JSON-LD. probe hit ~20."
+    },
+    {
+      "code": "aidura_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 45,
+      "max_env": "AIDURA_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "Aidura Careers - softgarden HTML board (https://aidura.softgarden.io); list HTML + detail JSON-LD. probe hit ~18."
+    },
+    {
+      "code": "thgeyer_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 45,
+      "max_env": "THGEYER_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "Thgeyer Careers - softgarden HTML board (https://thgeyer.softgarden.io); list HTML + detail JSON-LD. probe hit ~18."
+    },
+    {
+      "code": "stockmeyer_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 45,
+      "max_env": "STOCKMEYER_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "Stockmeyer Careers - softgarden HTML board (https://stockmeyer.softgarden.io); list HTML + detail JSON-LD. probe hit ~17."
+    },
+    {
+      "code": "qfmjobs_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 45,
+      "max_env": "QFMJOBS_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "Qfmjobs Careers - softgarden HTML board (https://qfmjobs.softgarden.io); list HTML + detail JSON-LD. probe hit ~16."
+    },
+    {
+      "code": "procon_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 45,
+      "max_env": "PROCON_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "Procon Careers - softgarden HTML board (https://procon.softgarden.io); list HTML + detail JSON-LD. probe hit ~14."
+    },
+    {
+      "code": "rawema_engineering_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 45,
+      "max_env": "RAWEMA_ENGINEERING_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "Rawema Engineering Careers - softgarden HTML board (https://rawema-engineering.softgarden.io); list HTML + detail JSON-LD. probe hit ~13."
+    },
+    {
+      "code": "rtojobs_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 45,
+      "max_env": "RTOJOBS_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "Rtojobs Careers - softgarden HTML board (https://rtojobs.softgarden.io); list HTML + detail JSON-LD. probe hit ~13."
+    },
+    {
+      "code": "technidata_it_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 45,
+      "max_env": "TECHNIDATA_IT_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "Technidata It Careers - softgarden HTML board (https://technidata-it.softgarden.io); list HTML + detail JSON-LD. probe hit ~13."
+    },
+    {
+      "code": "comcura_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 45,
+      "max_env": "COMCURA_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "Comcura Careers - softgarden HTML board (https://comcura.softgarden.io); list HTML + detail JSON-LD. probe hit ~12."
+    },
+    {
+      "code": "emil_frey_vogel_automobile_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 45,
+      "max_env": "EMIL_FREY_VOGEL_AUTOMOBILE_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "Emil Frey Vogel Automobile Careers - softgarden HTML board (https://emil-frey-vogel-automobile.softgarden.io); list HTML + detail JSON-LD. probe hit ~11."
+    },
+    {
+      "code": "der_brotmacher_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 45,
+      "max_env": "DER_BROTMACHER_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "Der Brotmacher Careers - softgarden HTML board (https://der-brotmacher.softgarden.io); list HTML + detail JSON-LD. probe hit ~10."
+    },
+    {
+      "code": "pi_usa_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 45,
+      "max_env": "PI_USA_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "Pi Usa Careers - softgarden HTML board (https://pi-usa.softgarden.io); list HTML + detail JSON-LD. probe hit ~10."
+    },
+    {
+      "code": "pkzjobs_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 45,
+      "max_env": "PKZJOBS_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "Pkzjobs Careers - softgarden HTML board (https://pkzjobs.softgarden.io); list HTML + detail JSON-LD. probe hit ~10."
+    },
+    {
+      "code": "thuegaaktiengesellschaft_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 45,
+      "max_env": "THUEGAAKTIENGESELLSCHAFT_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "Thuegaaktiengesellschaft Careers - softgarden HTML board (https://thuegaaktiengesellschaft.softgarden.io); list HTML + detail JSON-LD. probe hit ~10."
     }
   ]
 }
