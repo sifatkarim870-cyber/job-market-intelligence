@@ -98859,7 +98859,7 @@
       "timeout": 45,
       "max_env": "AUTOHAUS_HESSENGARAGE_CAREERS_MAX_JOBS_PER_RUN",
       "enabled": true,
-      "notes": "Autohaus Hessengarage Careers - softgarden HTML board (https://autohaus-hessengarage.softgarden.io); list HTML + detail JSON-LD. probe hit ~17."
+      "notes": "Autohaus Hessengarage Careers - softgarden HTML board (https://autohaus-hessengarage.softgarden.io); list HTML + detail JSON-LD. probe hit ~17. CI run 49884326975: 17 rows exported (HF 429 tolerated where shown). Enabled."
     },
     {
       "code": "avalon_premium_cars_careers",
@@ -98868,7 +98868,7 @@
       "timeout": 45,
       "max_env": "AVALON_PREMIUM_CARS_CAREERS_MAX_JOBS_PER_RUN",
       "enabled": true,
-      "notes": "Avalon Premium Cars Careers - softgarden HTML board (https://avalon-premium-cars.softgarden.io); list HTML + detail JSON-LD. probe hit ~14."
+      "notes": "Avalon Premium Cars Careers - softgarden HTML board (https://avalon-premium-cars.softgarden.io); list HTML + detail JSON-LD. probe hit ~14. CI run 49884373151: 14 rows exported (HF 429 tolerated where shown). Enabled."
     },
     {
       "code": "companyocchio_careers",
@@ -98877,7 +98877,7 @@
       "timeout": 45,
       "max_env": "COMPANYOCCHIO_CAREERS_MAX_JOBS_PER_RUN",
       "enabled": true,
-      "notes": "Companyocchio Careers - softgarden HTML board (https://companyocchio.softgarden.io); list HTML + detail JSON-LD. probe hit ~10."
+      "notes": "Companyocchio Careers - softgarden HTML board (https://companyocchio.softgarden.io); list HTML + detail JSON-LD. probe hit ~10. CI run 49884416142: 10 rows exported (HF 429 tolerated where shown). Enabled."
     }
   ]
 }
