@@ -99075,7 +99075,7 @@
       "timeout": 45,
       "max_env": "NTS_CAREERS_MAX_JOBS_PER_RUN",
       "enabled": true,
-      "notes": "Nts Careers - Recruitee keyless offers API (https://nts.recruitee.com/api/offers/). CC hit ~79."
+      "notes": "Nts Careers - Recruitee keyless offers API (https://nts.recruitee.com/api/offers/). CC hit ~79. CI run 49913487403: 60 rows exported (HF 429 tolerated where shown). Enabled."
     },
     {
       "code": "rhunternehmerwissengmbh_careers",
@@ -99084,7 +99084,7 @@
       "timeout": 45,
       "max_env": "RHUNTERNEHMERWISSENGMBH_CAREERS_MAX_JOBS_PER_RUN",
       "enabled": true,
-      "notes": "Rhunternehmerwissengmbh Careers - Recruitee keyless offers API (https://rhunternehmerwissengmbh.recruitee.com/api/offers/). CC hit ~19."
+      "notes": "Rhunternehmerwissengmbh Careers - Recruitee keyless offers API (https://rhunternehmerwissengmbh.recruitee.com/api/offers/). CC hit ~19. CI run 49913627344: 19 rows exported (HF 429 tolerated where shown). Enabled."
     },
     {
       "code": "payter_careers",
@@ -99093,7 +99093,7 @@
       "timeout": 45,
       "max_env": "PAYTER_CAREERS_MAX_JOBS_PER_RUN",
       "enabled": true,
-      "notes": "Payter Careers - Recruitee keyless offers API (https://payter.recruitee.com/api/offers/). CC hit ~14."
+      "notes": "Payter Careers - Recruitee keyless offers API (https://payter.recruitee.com/api/offers/). CC hit ~14. CI run 49913527794: 14 rows exported (HF 429 tolerated where shown). Enabled."
     },
     {
       "code": "avantageplus_careers",
@@ -99102,7 +99102,7 @@
       "timeout": 45,
       "max_env": "AVANTAGEPLUS_CAREERS_MAX_JOBS_PER_RUN",
       "enabled": true,
-      "notes": "Avantageplus Careers - Recruitee keyless offers API (https://avantageplus.recruitee.com/api/offers/). CC hit ~13."
+      "notes": "Avantageplus Careers - Recruitee keyless offers API (https://avantageplus.recruitee.com/api/offers/). CC hit ~13. CI run 49913446984: 13 rows exported (HF 429 tolerated where shown). Enabled."
     },
     {
       "code": "peddler_careers",
@@ -99111,7 +99111,7 @@
       "timeout": 45,
       "max_env": "PEDDLER_CAREERS_MAX_JOBS_PER_RUN",
       "enabled": true,
-      "notes": "Peddler Careers - Recruitee keyless offers API (https://peddler.recruitee.com/api/offers/). CC hit ~10."
+      "notes": "Peddler Careers - Recruitee keyless offers API (https://peddler.recruitee.com/api/offers/). CC hit ~10. CI run 49913570927: 10 rows exported (HF 429 tolerated where shown). Enabled."
     }
   ]
 }
