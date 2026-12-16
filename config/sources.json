@@ -98958,7 +98958,7 @@
       "timeout": 45,
       "max_env": "UKSJOBS_CAREERS_MAX_JOBS_PER_RUN",
       "enabled": true,
-      "notes": "Uksjobs Careers - softgarden HTML board (https://uksjobs.softgarden.io); list HTML + detail JSON-LD. probe hit ~104."
+      "notes": "Uksjobs Careers - softgarden HTML board (https://uksjobs.softgarden.io); list HTML + detail JSON-LD. probe hit ~104. CI run 49912023059: 60 rows exported (HF 429 tolerated where shown). Enabled."
     },
     {
       "code": "winkler_careers",
@@ -98967,7 +98967,7 @@
       "timeout": 45,
       "max_env": "WINKLER_CAREERS_MAX_JOBS_PER_RUN",
       "enabled": true,
-      "notes": "Winkler Careers - softgarden HTML board (https://winkler.softgarden.io); list HTML + detail JSON-LD. probe hit ~82."
+      "notes": "Winkler Careers - softgarden HTML board (https://winkler.softgarden.io); list HTML + detail JSON-LD. probe hit ~82. CI run 49912286847: 60 rows exported (HF 429 tolerated where shown). Enabled."
     },
     {
       "code": "ravago_careers",
@@ -98976,7 +98976,7 @@
       "timeout": 45,
       "max_env": "RAVAGO_CAREERS_MAX_JOBS_PER_RUN",
       "enabled": true,
-      "notes": "Ravago Careers - softgarden HTML board (https://ravago.softgarden.io); list HTML + detail JSON-LD. probe hit ~73."
+      "notes": "Ravago Careers - softgarden HTML board (https://ravago.softgarden.io); list HTML + detail JSON-LD. probe hit ~73. CI run 49911887661: 59 rows exported (HF 429 tolerated where shown). Enabled."
     },
     {
       "code": "transmission_careers",
@@ -98985,7 +98985,7 @@
       "timeout": 45,
       "max_env": "TRANSMISSION_CAREERS_MAX_JOBS_PER_RUN",
       "enabled": true,
-      "notes": "Transmission Careers - softgarden HTML board (https://transmission.softgarden.io); list HTML + detail JSON-LD. probe hit ~71."
+      "notes": "Transmission Careers - softgarden HTML board (https://transmission.softgarden.io); list HTML + detail JSON-LD. probe hit ~71. CI run 49911976389: 60 rows exported (HF 429 tolerated where shown). Enabled."
     },
     {
       "code": "vescon_careers",
@@ -98994,7 +98994,7 @@
       "timeout": 45,
       "max_env": "VESCON_CAREERS_MAX_JOBS_PER_RUN",
       "enabled": true,
-      "notes": "Vescon Careers - softgarden HTML board (https://vescon.softgarden.io); list HTML + detail JSON-LD. probe hit ~36."
+      "notes": "Vescon Careers - softgarden HTML board (https://vescon.softgarden.io); list HTML + detail JSON-LD. probe hit ~36. CI run 49912152385: 36 rows exported (HF 429 tolerated where shown). Enabled."
     },
     {
       "code": "universalmusic_careers",
@@ -99003,7 +99003,7 @@
       "timeout": 45,
       "max_env": "UNIVERSALMUSIC_CAREERS_MAX_JOBS_PER_RUN",
       "enabled": true,
-      "notes": "Universalmusic Careers - softgarden HTML board (https://universalmusic.softgarden.io); list HTML + detail JSON-LD. probe hit ~32."
+      "notes": "Universalmusic Careers - softgarden HTML board (https://universalmusic.softgarden.io); list HTML + detail JSON-LD. probe hit ~32. CI run 49912067327: 32 rows exported (HF 429 tolerated where shown). Enabled."
     },
     {
       "code": "vr_payment_careers",
@@ -99012,7 +99012,7 @@
       "timeout": 45,
       "max_env": "VR_PAYMENT_CAREERS_MAX_JOBS_PER_RUN",
       "enabled": true,
-      "notes": "Vr Payment Careers - softgarden HTML board (https://vr-payment.softgarden.io); list HTML + detail JSON-LD. probe hit ~31."
+      "notes": "Vr Payment Careers - softgarden HTML board (https://vr-payment.softgarden.io); list HTML + detail JSON-LD. probe hit ~31. CI run 49912244238: 31 rows exported (HF 429 tolerated where shown). Enabled."
     },
     {
       "code": "siltronic_careers",
@@ -99021,7 +99021,7 @@
       "timeout": 45,
       "max_env": "SILTRONIC_CAREERS_MAX_JOBS_PER_RUN",
       "enabled": true,
-      "notes": "Siltronic Careers - softgarden HTML board (https://siltronic.softgarden.io); list HTML + detail JSON-LD. probe hit ~28."
+      "notes": "Siltronic Careers - softgarden HTML board (https://siltronic.softgarden.io); list HTML + detail JSON-LD. probe hit ~28. CI run 49911932224: 28 rows exported (HF 429 tolerated where shown). Enabled."
     },
     {
       "code": "igoindustries_careers",
@@ -99030,7 +99030,7 @@
       "timeout": 45,
       "max_env": "IGOINDUSTRIES_CAREERS_MAX_JOBS_PER_RUN",
       "enabled": true,
-      "notes": "Igoindustries Careers - softgarden HTML board (https://igoindustries.softgarden.io); list HTML + detail JSON-LD. probe hit ~24."
+      "notes": "Igoindustries Careers - softgarden HTML board (https://igoindustries.softgarden.io); list HTML + detail JSON-LD. probe hit ~24. CI run 49911842857: 24 rows exported (HF 429 tolerated where shown). Enabled."
     },
     {
       "code": "cembra_careers",
@@ -99039,7 +99039,7 @@
       "timeout": 45,
       "max_env": "CEMBRA_CAREERS_MAX_JOBS_PER_RUN",
       "enabled": true,
-      "notes": "Cembra Careers - softgarden HTML board (https://cembra.softgarden.io); list HTML + detail JSON-LD. probe hit ~11."
+      "notes": "Cembra Careers - softgarden HTML board (https://cembra.softgarden.io); list HTML + detail JSON-LD. probe hit ~11. CI run 49911752186: 11 rows exported (HF 429 tolerated where shown). Enabled."
     },
     {
       "code": "darbo_careers",
@@ -99048,7 +99048,7 @@
       "timeout": 45,
       "max_env": "DARBO_CAREERS_MAX_JOBS_PER_RUN",
       "enabled": true,
-      "notes": "Darbo Careers - softgarden HTML board (https://darbo.softgarden.io); list HTML + detail JSON-LD. probe hit ~10."
+      "notes": "Darbo Careers - softgarden HTML board (https://darbo.softgarden.io); list HTML + detail JSON-LD. probe hit ~10. CI run 49911800201: 10 rows exported (HF 429 tolerated where shown). Enabled."
     },
     {
       "code": "verlagdertagesspiegelgmbh_careers",
@@ -99057,7 +99057,7 @@
       "timeout": 45,
       "max_env": "VERLAGDERTAGESSPIEGELGMBH_CAREERS_MAX_JOBS_PER_RUN",
       "enabled": true,
-      "notes": "Verlagdertagesspiegelgmbh Careers - softgarden HTML board (https://verlagdertagesspiegelgmbh.softgarden.io); list HTML + detail JSON-LD. probe hit ~10."
+      "notes": "Verlagdertagesspiegelgmbh Careers - softgarden HTML board (https://verlagdertagesspiegelgmbh.softgarden.io); list HTML + detail JSON-LD. probe hit ~10. CI run 49912110738: 10 rows exported (HF 429 tolerated where shown). Enabled."
     },
     {
       "code": "vettertec_careers",
@@ -99066,7 +99066,52 @@
       "timeout": 45,
       "max_env": "VETTERTEC_CAREERS_MAX_JOBS_PER_RUN",
       "enabled": true,
-      "notes": "Vettertec Careers - softgarden HTML board (https://vettertec.softgarden.io); list HTML + detail JSON-LD. probe hit ~10."
+      "notes": "Vettertec Careers - softgarden HTML board (https://vettertec.softgarden.io); list HTML + detail JSON-LD. probe hit ~10. CI run 49912197157: 10 rows exported (HF 429 tolerated where shown). Enabled."
+    },
+    {
+      "code": "nts_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 45,
+      "max_env": "NTS_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "Nts Careers - Recruitee keyless offers API (https://nts.recruitee.com/api/offers/). CC hit ~79."
+    },
+    {
+      "code": "rhunternehmerwissengmbh_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 45,
+      "max_env": "RHUNTERNEHMERWISSENGMBH_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "Rhunternehmerwissengmbh Careers - Recruitee keyless offers API (https://rhunternehmerwissengmbh.recruitee.com/api/offers/). CC hit ~19."
+    },
+    {
+      "code": "payter_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 45,
+      "max_env": "PAYTER_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "Payter Careers - Recruitee keyless offers API (https://payter.recruitee.com/api/offers/). CC hit ~14."
+    },
+    {
+      "code": "avantageplus_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 45,
+      "max_env": "AVANTAGEPLUS_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "Avantageplus Careers - Recruitee keyless offers API (https://avantageplus.recruitee.com/api/offers/). CC hit ~13."
+    },
+    {
+      "code": "peddler_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 45,
+      "max_env": "PEDDLER_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "Peddler Careers - Recruitee keyless offers API (https://peddler.recruitee.com/api/offers/). CC hit ~10."
     }
   ]
 }
