@@ -97698,7 +97698,7 @@
       "timeout": 45,
       "max_env": "IAS_CAREERS_CAREERS_MAX_JOBS_PER_RUN",
       "enabled": true,
-      "notes": "Ias Careers Careers - Rippling keyless board (api.rippling.com/platform/api/ats/v1/board/ias-careers/jobs); board+detail JSON. CC hit ~45."
+      "notes": "Ias Careers Careers - Rippling keyless board (api.rippling.com/platform/api/ats/v1/board/ias-careers/jobs); board+detail JSON. CC hit ~45. CI run 49738100686: 45 rows exported (HF 429 tolerated where shown). Enabled."
     },
     {
       "code": "krewe_careers",
@@ -97707,7 +97707,7 @@
       "timeout": 45,
       "max_env": "KREWE_CAREERS_MAX_JOBS_PER_RUN",
       "enabled": true,
-      "notes": "Krewe Careers - Rippling keyless board (api.rippling.com/platform/api/ats/v1/board/krewe/jobs); board+detail JSON. CC hit ~40."
+      "notes": "Krewe Careers - Rippling keyless board (api.rippling.com/platform/api/ats/v1/board/krewe/jobs); board+detail JSON. CC hit ~40. CI run 49738162014: 32 rows exported (HF 429 tolerated where shown). Enabled."
     },
     {
       "code": "dynamic_slr_careers",
@@ -97716,7 +97716,7 @@
       "timeout": 45,
       "max_env": "DYNAMIC_SLR_CAREERS_MAX_JOBS_PER_RUN",
       "enabled": true,
-      "notes": "Dynamic Slr Careers - Rippling keyless board (api.rippling.com/platform/api/ats/v1/board/dynamic-slr/jobs); board+detail JSON. CC hit ~30."
+      "notes": "Dynamic Slr Careers - Rippling keyless board (api.rippling.com/platform/api/ats/v1/board/dynamic-slr/jobs); board+detail JSON. CC hit ~30. CI run 49738008569: 30 rows exported (HF 429 tolerated where shown). Enabled."
     },
     {
       "code": "meritus_property_group_careers",
@@ -97725,7 +97725,7 @@
       "timeout": 45,
       "max_env": "MERITUS_PROPERTY_GROUP_CAREERS_MAX_JOBS_PER_RUN",
       "enabled": true,
-      "notes": "Meritus Property Group Careers - Rippling keyless board (api.rippling.com/platform/api/ats/v1/board/meritus-property-group/jobs); board+detail JSON. CC hit ~23."
+      "notes": "Meritus Property Group Careers - Rippling keyless board (api.rippling.com/platform/api/ats/v1/board/meritus-property-group/jobs); board+detail JSON. CC hit ~23. CI run 49738195142: 16 rows exported (HF 429 tolerated where shown). Enabled."
     },
     {
       "code": "hypervolt_careers",
@@ -97734,7 +97734,7 @@
       "timeout": 45,
       "max_env": "HYPERVOLT_CAREERS_MAX_JOBS_PER_RUN",
       "enabled": true,
-      "notes": "Hypervolt Careers - Rippling keyless board (api.rippling.com/platform/api/ats/v1/board/hypervolt/jobs); board+detail JSON. CC hit ~18."
+      "notes": "Hypervolt Careers - Rippling keyless board (api.rippling.com/platform/api/ats/v1/board/hypervolt/jobs); board+detail JSON. CC hit ~18. CI run 49738071153: 17 rows exported (HF 429 tolerated where shown). Enabled."
     },
     {
       "code": "icp_globalcareers_careers",
@@ -97743,7 +97743,7 @@
       "timeout": 45,
       "max_env": "ICP_GLOBALCAREERS_CAREERS_MAX_JOBS_PER_RUN",
       "enabled": true,
-      "notes": "Icp Globalcareers Careers - Rippling keyless board (api.rippling.com/platform/api/ats/v1/board/icp-globalcareers/jobs); board+detail JSON. CC hit ~16."
+      "notes": "Icp Globalcareers Careers - Rippling keyless board (api.rippling.com/platform/api/ats/v1/board/icp-globalcareers/jobs); board+detail JSON. CC hit ~16. CI run 49738131365: 14 rows exported (HF 429 tolerated where shown). Enabled."
     },
     {
       "code": "onfleet_careers_careers",
@@ -97752,7 +97752,7 @@
       "timeout": 45,
       "max_env": "ONFLEET_CAREERS_CAREERS_MAX_JOBS_PER_RUN",
       "enabled": true,
-      "notes": "Onfleet Careers Careers - Rippling keyless board (api.rippling.com/platform/api/ats/v1/board/onfleet-careers/jobs); board+detail JSON. CC hit ~15."
+      "notes": "Onfleet Careers Careers - Rippling keyless board (api.rippling.com/platform/api/ats/v1/board/onfleet-careers/jobs); board+detail JSON. CC hit ~15. CI run 49738226127: 4 rows exported (HF 429 tolerated where shown). Enabled."
     },
     {
       "code": "chess_careers",
@@ -97761,7 +97761,7 @@
       "timeout": 45,
       "max_env": "CHESS_CAREERS_MAX_JOBS_PER_RUN",
       "enabled": true,
-      "notes": "Chess Careers - Rippling keyless board (api.rippling.com/platform/api/ats/v1/board/chess/jobs); board+detail JSON. CC hit ~11."
+      "notes": "Chess Careers - Rippling keyless board (api.rippling.com/platform/api/ats/v1/board/chess/jobs); board+detail JSON. CC hit ~11. CI run 49737976647: 11 rows exported (HF 429 tolerated where shown). Enabled."
     },
     {
       "code": "halborn_careers",
@@ -97770,7 +97770,7 @@
       "timeout": 45,
       "max_env": "HALBORN_CAREERS_MAX_JOBS_PER_RUN",
       "enabled": true,
-      "notes": "Halborn Careers - Rippling keyless board (api.rippling.com/platform/api/ats/v1/board/halborn/jobs); board+detail JSON. CC hit ~10."
+      "notes": "Halborn Careers - Rippling keyless board (api.rippling.com/platform/api/ats/v1/board/halborn/jobs); board+detail JSON. CC hit ~10. CI run 49738040260: 7 rows exported (HF 429 tolerated where shown). Enabled."
     }
   ]
 }
