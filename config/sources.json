@@ -98885,8 +98885,8 @@
       "script": "scripts/run_html_scraper.py",
       "timeout": 45,
       "max_env": "EXPERIGREEN_CAREERS_MAX_JOBS_PER_RUN",
-      "enabled": true,
-      "notes": "Experigreen Careers - Greenhouse keyless board API (boards-api.greenhouse.io/v1/boards/experigreen/jobs). CC hit ~11."
+      "enabled": false,
+      "notes": "Experigreen Careers - Greenhouse keyless board API (boards-api.greenhouse.io/v1/boards/experigreen/jobs). CC hit ~11. Disabled 2026-12-17: CI run 49899546297 persisted 0 rows (empty/degraded board)."
     },
     {
       "code": "goalhonduras_careers",
@@ -98894,8 +98894,35 @@
       "script": "scripts/run_html_scraper.py",
       "timeout": 45,
       "max_env": "GOALHONDURAS_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": false,
+      "notes": "Goalhonduras Careers - Greenhouse keyless board API (boards-api.greenhouse.io/v1/boards/goalhonduras/jobs). CC hit ~11. Disabled 2026-12-17: CI run 49899589885 persisted 0 rows (empty/degraded board)."
+    },
+    {
+      "code": "zigabyte_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 45,
+      "max_env": "ZIGABYTE_CAREERS_MAX_JOBS_PER_RUN",
       "enabled": true,
-      "notes": "Goalhonduras Careers - Greenhouse keyless board API (boards-api.greenhouse.io/v1/boards/goalhonduras/jobs). CC hit ~11."
+      "notes": "Zigabyte Careers - BambooHR keyless careers JSON (https://zigabyte.bamboohr.com/careers/list). CC hit ~12."
+    },
+    {
+      "code": "girlsunitedfa_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 45,
+      "max_env": "GIRLSUNITEDFA_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "Girlsunitedfa Careers - BambooHR keyless careers JSON (https://girlsunitedfa.bamboohr.com/careers/list). CC hit ~10."
+    },
+    {
+      "code": "paleycenter_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 45,
+      "max_env": "PALEYCENTER_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "Paleycenter Careers - BambooHR keyless careers JSON (https://paleycenter.bamboohr.com/careers/list). CC hit ~10."
     }
   ]
 }
