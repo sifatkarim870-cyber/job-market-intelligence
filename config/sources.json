@@ -99112,6 +99112,24 @@
       "max_env": "PEDDLER_CAREERS_MAX_JOBS_PER_RUN",
       "enabled": true,
       "notes": "Peddler Careers - Recruitee keyless offers API (https://peddler.recruitee.com/api/offers/). CC hit ~10. CI run 49913570927: 10 rows exported (HF 429 tolerated where shown). Enabled."
+    },
+    {
+      "code": "action_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 45,
+      "max_env": "ACTION_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "Action Careers - Greenhouse keyless board API (boards-api.greenhouse.io/v1/boards/action/jobs). CC hit ~10."
+    },
+    {
+      "code": "pagaya_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 45,
+      "max_env": "PAGAYA_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "Pagaya Careers - Greenhouse keyless board API (boards-api.greenhouse.io/v1/boards/pagaya/jobs). CC hit ~10."
     }
   ]
 }
