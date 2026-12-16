@@ -98903,8 +98903,8 @@
       "script": "scripts/run_html_scraper.py",
       "timeout": 45,
       "max_env": "ZIGABYTE_CAREERS_MAX_JOBS_PER_RUN",
-      "enabled": true,
-      "notes": "Zigabyte Careers - BambooHR keyless careers JSON (https://zigabyte.bamboohr.com/careers/list). CC hit ~12."
+      "enabled": false,
+      "notes": "Zigabyte Careers - BambooHR keyless careers JSON (https://zigabyte.bamboohr.com/careers/list). CC hit ~12. Disabled 2026-12-17: CI run 49903334810 persisted 0 rows (empty/degraded board)."
     },
     {
       "code": "girlsunitedfa_careers",
@@ -98912,8 +98912,8 @@
       "script": "scripts/run_html_scraper.py",
       "timeout": 45,
       "max_env": "GIRLSUNITEDFA_CAREERS_MAX_JOBS_PER_RUN",
-      "enabled": true,
-      "notes": "Girlsunitedfa Careers - BambooHR keyless careers JSON (https://girlsunitedfa.bamboohr.com/careers/list). CC hit ~10."
+      "enabled": false,
+      "notes": "Girlsunitedfa Careers - BambooHR keyless careers JSON (https://girlsunitedfa.bamboohr.com/careers/list). CC hit ~10. Disabled 2026-12-17: CI run 49903254912 persisted 0 rows (empty/degraded board)."
     },
     {
       "code": "paleycenter_careers",
@@ -98921,8 +98921,8 @@
       "script": "scripts/run_html_scraper.py",
       "timeout": 45,
       "max_env": "PALEYCENTER_CAREERS_MAX_JOBS_PER_RUN",
-      "enabled": true,
-      "notes": "Paleycenter Careers - BambooHR keyless careers JSON (https://paleycenter.bamboohr.com/careers/list). CC hit ~10."
+      "enabled": false,
+      "notes": "Paleycenter Careers - BambooHR keyless careers JSON (https://paleycenter.bamboohr.com/careers/list). CC hit ~10. Disabled 2026-12-17: CI run 49903294260 persisted 0 rows (empty/degraded board)."
     }
   ]
 }
