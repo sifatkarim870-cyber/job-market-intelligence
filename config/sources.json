@@ -97778,8 +97778,8 @@
       "script": "scripts/run_html_scraper.py",
       "timeout": 45,
       "max_env": "FOODJI_CAREERS_MAX_JOBS_PER_RUN",
-      "enabled": true,
-      "notes": "Foodji Careers - Recruitee keyless offers API (https://foodji.recruitee.com/api/offers/). CC hit ~13."
+      "enabled": false,
+      "notes": "Foodji Careers - Recruitee keyless offers API (https://foodji.recruitee.com/api/offers/). CC hit ~13. Disabled 2026-12-16: CI run 49746513804 persisted 0 rows (empty/degraded board)."
     },
     {
       "code": "diggmbh_careers",
@@ -97788,7 +97788,7 @@
       "timeout": 45,
       "max_env": "DIGGMBH_CAREERS_MAX_JOBS_PER_RUN",
       "enabled": true,
-      "notes": "Diggmbh Careers - Recruitee keyless offers API (https://diggmbh.recruitee.com/api/offers/). CC hit ~12."
+      "notes": "Diggmbh Careers - Recruitee keyless offers API (https://diggmbh.recruitee.com/api/offers/). CC hit ~12. CI run 49746480772: 12 rows exported (HF 429 tolerated where shown). Enabled."
     }
   ]
 }
