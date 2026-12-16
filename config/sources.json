@@ -97401,7 +97401,7 @@
       "timeout": 45,
       "max_env": "SEKCAP_CAREERS_MAX_JOBS_PER_RUN",
       "enabled": true,
-      "notes": "Sekcap Careers - BambooHR keyless careers JSON (https://sekcap.bamboohr.com/careers/list). CC hit ~29."
+      "notes": "Sekcap Careers - BambooHR keyless careers JSON (https://sekcap.bamboohr.com/careers/list). CC hit ~29. CI run 49691048380: 29 rows exported (HF 429 tolerated where shown). Enabled."
     },
     {
       "code": "everguard_careers",
@@ -97410,7 +97410,7 @@
       "timeout": 45,
       "max_env": "EVERGUARD_CAREERS_MAX_JOBS_PER_RUN",
       "enabled": true,
-      "notes": "Everguard Careers - BambooHR keyless careers JSON (https://everguard.bamboohr.com/careers/list). CC hit ~25."
+      "notes": "Everguard Careers - BambooHR keyless careers JSON (https://everguard.bamboohr.com/careers/list). CC hit ~25. CI run 49690745374: 24 rows exported (HF 429 tolerated where shown). Enabled."
     },
     {
       "code": "alivation_careers",
@@ -97419,7 +97419,7 @@
       "timeout": 45,
       "max_env": "ALIVATION_CAREERS_MAX_JOBS_PER_RUN",
       "enabled": true,
-      "notes": "Alivation Careers - BambooHR keyless careers JSON (https://alivation.bamboohr.com/careers/list). CC hit ~24."
+      "notes": "Alivation Careers - BambooHR keyless careers JSON (https://alivation.bamboohr.com/careers/list). CC hit ~24. CI run 49690573214: 24 rows exported (HF 429 tolerated where shown). Enabled."
     },
     {
       "code": "sbjames_careers",
@@ -97428,7 +97428,7 @@
       "timeout": 45,
       "max_env": "SBJAMES_CAREERS_MAX_JOBS_PER_RUN",
       "enabled": true,
-      "notes": "Sbjames Careers - BambooHR keyless careers JSON (https://sbjames.bamboohr.com/careers/list). CC hit ~23."
+      "notes": "Sbjames Careers - BambooHR keyless careers JSON (https://sbjames.bamboohr.com/careers/list). CC hit ~23. CI run 49690909799: 21 rows exported (HF 429 tolerated where shown). Enabled."
     },
     {
       "code": "sigmaworld_careers",
@@ -97437,7 +97437,7 @@
       "timeout": 45,
       "max_env": "SIGMAWORLD_CAREERS_MAX_JOBS_PER_RUN",
       "enabled": true,
-      "notes": "Sigmaworld Careers - BambooHR keyless careers JSON (https://sigmaworld.bamboohr.com/careers/list). CC hit ~23."
+      "notes": "Sigmaworld Careers - BambooHR keyless careers JSON (https://sigmaworld.bamboohr.com/careers/list). CC hit ~23. CI run 49691086662: 23 rows exported (HF 429 tolerated where shown). Enabled."
     },
     {
       "code": "scps_careers",
@@ -97446,7 +97446,7 @@
       "timeout": 45,
       "max_env": "SCPS_CAREERS_MAX_JOBS_PER_RUN",
       "enabled": true,
-      "notes": "Scps Careers - BambooHR keyless careers JSON (https://scps.bamboohr.com/careers/list). CC hit ~21."
+      "notes": "Scps Careers - BambooHR keyless careers JSON (https://scps.bamboohr.com/careers/list). CC hit ~21. CI run 49690973774: 21 rows exported (HF 429 tolerated where shown). Enabled."
     },
     {
       "code": "saludamedical_careers",
@@ -97455,7 +97455,7 @@
       "timeout": 45,
       "max_env": "SALUDAMEDICAL_CAREERS_MAX_JOBS_PER_RUN",
       "enabled": true,
-      "notes": "Saludamedical Careers - BambooHR keyless careers JSON (https://saludamedical.bamboohr.com/careers/list). CC hit ~19."
+      "notes": "Saludamedical Careers - BambooHR keyless careers JSON (https://saludamedical.bamboohr.com/careers/list). CC hit ~19. CI run 49690876167: 19 rows exported (HF 429 tolerated where shown). Enabled."
     },
     {
       "code": "elutions_careers",
@@ -97464,7 +97464,7 @@
       "timeout": 45,
       "max_env": "ELUTIONS_CAREERS_MAX_JOBS_PER_RUN",
       "enabled": true,
-      "notes": "Elutions Careers - BambooHR keyless careers JSON (https://elutions.bamboohr.com/careers/list). CC hit ~18."
+      "notes": "Elutions Careers - BambooHR keyless careers JSON (https://elutions.bamboohr.com/careers/list). CC hit ~18. CI run 49690712510: 18 rows exported (HF 429 tolerated where shown). Enabled."
     },
     {
       "code": "2circleinc_careers",
@@ -97473,7 +97473,7 @@
       "timeout": 45,
       "max_env": "SRC_2CIRCLEINC_CAREERS_MAX_JOBS_PER_RUN",
       "enabled": true,
-      "notes": "2circleinc Careers - BambooHR keyless careers JSON (https://2circleinc.bamboohr.com/careers/list). CC hit ~16."
+      "notes": "2circleinc Careers - BambooHR keyless careers JSON (https://2circleinc.bamboohr.com/careers/list). CC hit ~16. CI run 49690537599: 16 rows exported (HF 429 tolerated where shown). Enabled."
     },
     {
       "code": "farmina_careers",
@@ -97482,7 +97482,7 @@
       "timeout": 45,
       "max_env": "FARMINA_CAREERS_MAX_JOBS_PER_RUN",
       "enabled": true,
-      "notes": "Farmina Careers - BambooHR keyless careers JSON (https://farmina.bamboohr.com/careers/list). CC hit ~15."
+      "notes": "Farmina Careers - BambooHR keyless careers JSON (https://farmina.bamboohr.com/careers/list). CC hit ~15. CI run 49690811780: 15 rows exported (HF 429 tolerated where shown). Enabled."
     },
     {
       "code": "sagamokanishnawbek_careers",
@@ -97491,7 +97491,7 @@
       "timeout": 45,
       "max_env": "SAGAMOKANISHNAWBEK_CAREERS_MAX_JOBS_PER_RUN",
       "enabled": true,
-      "notes": "Sagamokanishnawbek Careers - BambooHR keyless careers JSON (https://sagamokanishnawbek.bamboohr.com/careers/list). CC hit ~14."
+      "notes": "Sagamokanishnawbek Careers - BambooHR keyless careers JSON (https://sagamokanishnawbek.bamboohr.com/careers/list). CC hit ~14. CI run 49690843570: 14 rows exported (HF 429 tolerated where shown). Enabled."
     },
     {
       "code": "arraymarketing_careers",
@@ -97500,7 +97500,7 @@
       "timeout": 45,
       "max_env": "ARRAYMARKETING_CAREERS_MAX_JOBS_PER_RUN",
       "enabled": true,
-      "notes": "Arraymarketing Careers - BambooHR keyless careers JSON (https://arraymarketing.bamboohr.com/careers/list). CC hit ~12."
+      "notes": "Arraymarketing Careers - BambooHR keyless careers JSON (https://arraymarketing.bamboohr.com/careers/list). CC hit ~12. CI run 49690644991: 12 rows exported (HF 429 tolerated where shown). Enabled."
     },
     {
       "code": "dekkerdesign_careers",
@@ -97509,7 +97509,7 @@
       "timeout": 45,
       "max_env": "DEKKERDESIGN_CAREERS_MAX_JOBS_PER_RUN",
       "enabled": true,
-      "notes": "Dekkerdesign Careers - BambooHR keyless careers JSON (https://dekkerdesign.bamboohr.com/careers/list). CC hit ~12."
+      "notes": "Dekkerdesign Careers - BambooHR keyless careers JSON (https://dekkerdesign.bamboohr.com/careers/list). CC hit ~12. CI run 49690678357: 12 rows exported (HF 429 tolerated where shown). Enabled."
     },
     {
       "code": "screenpointmedical_careers",
@@ -97518,7 +97518,7 @@
       "timeout": 45,
       "max_env": "SCREENPOINTMEDICAL_CAREERS_MAX_JOBS_PER_RUN",
       "enabled": true,
-      "notes": "Screenpointmedical Careers - BambooHR keyless careers JSON (https://screenpointmedical.bamboohr.com/careers/list). CC hit ~12."
+      "notes": "Screenpointmedical Careers - BambooHR keyless careers JSON (https://screenpointmedical.bamboohr.com/careers/list). CC hit ~12. CI run 49691008956: 12 rows exported (HF 429 tolerated where shown). Enabled."
     },
     {
       "code": "facetofacegames_careers",
@@ -97527,7 +97527,7 @@
       "timeout": 45,
       "max_env": "FACETOFACEGAMES_CAREERS_MAX_JOBS_PER_RUN",
       "enabled": true,
-      "notes": "Facetofacegames Careers - BambooHR keyless careers JSON (https://facetofacegames.bamboohr.com/careers/list). CC hit ~11."
+      "notes": "Facetofacegames Careers - BambooHR keyless careers JSON (https://facetofacegames.bamboohr.com/careers/list). CC hit ~11. CI run 49690778436: 11 rows exported (HF 429 tolerated where shown). Enabled."
     },
     {
       "code": "scalepad_careers",
@@ -97536,7 +97536,7 @@
       "timeout": 45,
       "max_env": "SCALEPAD_CAREERS_MAX_JOBS_PER_RUN",
       "enabled": true,
-      "notes": "Scalepad Careers - BambooHR keyless careers JSON (https://scalepad.bamboohr.com/careers/list). CC hit ~11."
+      "notes": "Scalepad Careers - BambooHR keyless careers JSON (https://scalepad.bamboohr.com/careers/list). CC hit ~11. CI run 49690942389: 11 rows exported (HF 429 tolerated where shown). Enabled."
     },
     {
       "code": "smtdil_careers",
@@ -97545,7 +97545,7 @@
       "timeout": 45,
       "max_env": "SMTDIL_CAREERS_MAX_JOBS_PER_RUN",
       "enabled": true,
-      "notes": "Smtdil Careers - BambooHR keyless careers JSON (https://smtdil.bamboohr.com/careers/list). CC hit ~11."
+      "notes": "Smtdil Careers - BambooHR keyless careers JSON (https://smtdil.bamboohr.com/careers/list). CC hit ~11. CI run 49691188858: 11 rows exported (HF 429 tolerated where shown). Enabled."
     },
     {
       "code": "arcprograms_careers",
@@ -97554,7 +97554,7 @@
       "timeout": 45,
       "max_env": "ARCPROGRAMS_CAREERS_MAX_JOBS_PER_RUN",
       "enabled": true,
-      "notes": "Arcprograms Careers - BambooHR keyless careers JSON (https://arcprograms.bamboohr.com/careers/list). CC hit ~10."
+      "notes": "Arcprograms Careers - BambooHR keyless careers JSON (https://arcprograms.bamboohr.com/careers/list). CC hit ~10. CI run 49690610464: 10 rows exported (HF 429 tolerated where shown). Enabled."
     },
     {
       "code": "siteworx_careers",
@@ -97563,7 +97563,7 @@
       "timeout": 45,
       "max_env": "SITEWORX_CAREERS_MAX_JOBS_PER_RUN",
       "enabled": true,
-      "notes": "Siteworx Careers - BambooHR keyless careers JSON (https://siteworx.bamboohr.com/careers/list). CC hit ~10."
+      "notes": "Siteworx Careers - BambooHR keyless careers JSON (https://siteworx.bamboohr.com/careers/list). CC hit ~10. CI run 49691121443: 10 rows exported (HF 429 tolerated where shown). Enabled."
     },
     {
       "code": "smma_careers",
@@ -97572,7 +97572,7 @@
       "timeout": 45,
       "max_env": "SMMA_CAREERS_MAX_JOBS_PER_RUN",
       "enabled": true,
-      "notes": "Smma Careers - BambooHR keyless careers JSON (https://smma.bamboohr.com/careers/list). CC hit ~10."
+      "notes": "Smma Careers - BambooHR keyless careers JSON (https://smma.bamboohr.com/careers/list). CC hit ~10. CI run 49691155034: 10 rows exported (HF 429 tolerated where shown). Enabled."
     }
   ]
 }
