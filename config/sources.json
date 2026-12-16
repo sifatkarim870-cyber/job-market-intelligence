@@ -98814,7 +98814,7 @@
       "timeout": 45,
       "max_env": "ADJUVANTBH_CAREERS_MAX_JOBS_PER_RUN",
       "enabled": true,
-      "notes": "Adjuvantbh Careers - BambooHR keyless careers JSON (https://adjuvantbh.bamboohr.com/careers/list). CC hit ~16."
+      "notes": "Adjuvantbh Careers - BambooHR keyless careers JSON (https://adjuvantbh.bamboohr.com/careers/list). CC hit ~16. CI run 49881480955: 16 rows exported (HF 429 tolerated where shown). Enabled."
     },
     {
       "code": "adterra_careers",
@@ -98823,7 +98823,7 @@
       "timeout": 45,
       "max_env": "ADTERRA_CAREERS_MAX_JOBS_PER_RUN",
       "enabled": true,
-      "notes": "Adterra Careers - BambooHR keyless careers JSON (https://adterra.bamboohr.com/careers/list). CC hit ~10."
+      "notes": "Adterra Careers - BambooHR keyless careers JSON (https://adterra.bamboohr.com/careers/list). CC hit ~10. CI run 49881535339: 7 rows exported (HF 429 tolerated where shown). Enabled."
     },
     {
       "code": "dmfx_careers",
@@ -98832,7 +98832,7 @@
       "timeout": 45,
       "max_env": "DMFX_CAREERS_MAX_JOBS_PER_RUN",
       "enabled": true,
-      "notes": "Dmfx Careers - BambooHR keyless careers JSON (https://dmfx.bamboohr.com/careers/list). CC hit ~10."
+      "notes": "Dmfx Careers - BambooHR keyless careers JSON (https://dmfx.bamboohr.com/careers/list). CC hit ~10. CI run 49881585894: 10 rows exported (HF 429 tolerated where shown). Enabled."
     },
     {
       "code": "eaglebuilderslp_careers",
@@ -98841,7 +98841,7 @@
       "timeout": 45,
       "max_env": "EAGLEBUILDERSLP_CAREERS_MAX_JOBS_PER_RUN",
       "enabled": true,
-      "notes": "Eaglebuilderslp Careers - BambooHR keyless careers JSON (https://eaglebuilderslp.bamboohr.com/careers/list). CC hit ~10."
+      "notes": "Eaglebuilderslp Careers - BambooHR keyless careers JSON (https://eaglebuilderslp.bamboohr.com/careers/list). CC hit ~10. CI run 49881631751: 10 rows exported (HF 429 tolerated where shown). Enabled."
     },
     {
       "code": "exsquared_careers",
@@ -98850,7 +98850,34 @@
       "timeout": 45,
       "max_env": "EXSQUARED_CAREERS_MAX_JOBS_PER_RUN",
       "enabled": true,
-      "notes": "Exsquared Careers - BambooHR keyless careers JSON (https://exsquared.bamboohr.com/careers/list). CC hit ~10."
+      "notes": "Exsquared Careers - BambooHR keyless careers JSON (https://exsquared.bamboohr.com/careers/list). CC hit ~10. CI run 49881678694: 10 rows exported (HF 429 tolerated where shown). Enabled."
+    },
+    {
+      "code": "autohaus_hessengarage_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 45,
+      "max_env": "AUTOHAUS_HESSENGARAGE_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "Autohaus Hessengarage Careers - softgarden HTML board (https://autohaus-hessengarage.softgarden.io); list HTML + detail JSON-LD. probe hit ~17."
+    },
+    {
+      "code": "avalon_premium_cars_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 45,
+      "max_env": "AVALON_PREMIUM_CARS_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "Avalon Premium Cars Careers - softgarden HTML board (https://avalon-premium-cars.softgarden.io); list HTML + detail JSON-LD. probe hit ~14."
+    },
+    {
+      "code": "companyocchio_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 45,
+      "max_env": "COMPANYOCCHIO_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "Companyocchio Careers - softgarden HTML board (https://companyocchio.softgarden.io); list HTML + detail JSON-LD. probe hit ~10."
     }
   ]
 }
