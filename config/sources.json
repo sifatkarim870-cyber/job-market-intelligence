@@ -98931,7 +98931,7 @@
       "timeout": 45,
       "max_env": "PROFORMANCE_BUILDER_SOLUTIONS_CAREERS_MAX_JOBS_PER_RUN",
       "enabled": true,
-      "notes": "Proformance Builder Solutions Careers - Rippling keyless board (api.rippling.com/platform/api/ats/v1/board/proformance-builder-solutions/jobs); board+detail JSON. CC hit ~15."
+      "notes": "Proformance Builder Solutions Careers - Rippling keyless board (api.rippling.com/platform/api/ats/v1/board/proformance-builder-solutions/jobs); board+detail JSON. CC hit ~15. CI run 49909072239: 14 rows exported (HF 429 tolerated where shown). Enabled."
     },
     {
       "code": "dlsengineering_careers",
@@ -98940,7 +98940,7 @@
       "timeout": 45,
       "max_env": "DLSENGINEERING_CAREERS_MAX_JOBS_PER_RUN",
       "enabled": true,
-      "notes": "Dlsengineering Careers - Rippling keyless board (api.rippling.com/platform/api/ats/v1/board/dlsengineering/jobs); board+detail JSON. CC hit ~12."
+      "notes": "Dlsengineering Careers - Rippling keyless board (api.rippling.com/platform/api/ats/v1/board/dlsengineering/jobs); board+detail JSON. CC hit ~12. CI run 49908982388: 12 rows exported (HF 429 tolerated where shown). Enabled."
     },
     {
       "code": "processunity_careers",
@@ -98949,7 +98949,124 @@
       "timeout": 45,
       "max_env": "PROCESSUNITY_CAREERS_MAX_JOBS_PER_RUN",
       "enabled": true,
-      "notes": "Processunity Careers - Rippling keyless board (api.rippling.com/platform/api/ats/v1/board/processunity/jobs); board+detail JSON. CC hit ~10."
+      "notes": "Processunity Careers - Rippling keyless board (api.rippling.com/platform/api/ats/v1/board/processunity/jobs); board+detail JSON. CC hit ~10. CI run 49909025889: 10 rows exported (HF 429 tolerated where shown). Enabled."
+    },
+    {
+      "code": "uksjobs_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 45,
+      "max_env": "UKSJOBS_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "Uksjobs Careers - softgarden HTML board (https://uksjobs.softgarden.io); list HTML + detail JSON-LD. probe hit ~104."
+    },
+    {
+      "code": "winkler_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 45,
+      "max_env": "WINKLER_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "Winkler Careers - softgarden HTML board (https://winkler.softgarden.io); list HTML + detail JSON-LD. probe hit ~82."
+    },
+    {
+      "code": "ravago_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 45,
+      "max_env": "RAVAGO_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "Ravago Careers - softgarden HTML board (https://ravago.softgarden.io); list HTML + detail JSON-LD. probe hit ~73."
+    },
+    {
+      "code": "transmission_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 45,
+      "max_env": "TRANSMISSION_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "Transmission Careers - softgarden HTML board (https://transmission.softgarden.io); list HTML + detail JSON-LD. probe hit ~71."
+    },
+    {
+      "code": "vescon_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 45,
+      "max_env": "VESCON_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "Vescon Careers - softgarden HTML board (https://vescon.softgarden.io); list HTML + detail JSON-LD. probe hit ~36."
+    },
+    {
+      "code": "universalmusic_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 45,
+      "max_env": "UNIVERSALMUSIC_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "Universalmusic Careers - softgarden HTML board (https://universalmusic.softgarden.io); list HTML + detail JSON-LD. probe hit ~32."
+    },
+    {
+      "code": "vr_payment_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 45,
+      "max_env": "VR_PAYMENT_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "Vr Payment Careers - softgarden HTML board (https://vr-payment.softgarden.io); list HTML + detail JSON-LD. probe hit ~31."
+    },
+    {
+      "code": "siltronic_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 45,
+      "max_env": "SILTRONIC_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "Siltronic Careers - softgarden HTML board (https://siltronic.softgarden.io); list HTML + detail JSON-LD. probe hit ~28."
+    },
+    {
+      "code": "igoindustries_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 45,
+      "max_env": "IGOINDUSTRIES_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "Igoindustries Careers - softgarden HTML board (https://igoindustries.softgarden.io); list HTML + detail JSON-LD. probe hit ~24."
+    },
+    {
+      "code": "cembra_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 45,
+      "max_env": "CEMBRA_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "Cembra Careers - softgarden HTML board (https://cembra.softgarden.io); list HTML + detail JSON-LD. probe hit ~11."
+    },
+    {
+      "code": "darbo_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 45,
+      "max_env": "DARBO_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "Darbo Careers - softgarden HTML board (https://darbo.softgarden.io); list HTML + detail JSON-LD. probe hit ~10."
+    },
+    {
+      "code": "verlagdertagesspiegelgmbh_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 45,
+      "max_env": "VERLAGDERTAGESSPIEGELGMBH_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "Verlagdertagesspiegelgmbh Careers - softgarden HTML board (https://verlagdertagesspiegelgmbh.softgarden.io); list HTML + detail JSON-LD. probe hit ~10."
+    },
+    {
+      "code": "vettertec_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 45,
+      "max_env": "VETTERTEC_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "Vettertec Careers - softgarden HTML board (https://vettertec.softgarden.io); list HTML + detail JSON-LD. probe hit ~10."
     }
   ]
 }
