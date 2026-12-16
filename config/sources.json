@@ -97789,6 +97789,51 @@
       "max_env": "DIGGMBH_CAREERS_MAX_JOBS_PER_RUN",
       "enabled": true,
       "notes": "Diggmbh Careers - Recruitee keyless offers API (https://diggmbh.recruitee.com/api/offers/). CC hit ~12. CI run 49746480772: 12 rows exported (HF 429 tolerated where shown). Enabled."
+    },
+    {
+      "code": "igate_technologies_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 45,
+      "max_env": "IGATE_TECHNOLOGIES_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "Igate Technologies Careers - Workable keyless widget API (apply.workable.com/api/v1/widget/accounts/igate-technologies). CC hit ~14."
+    },
+    {
+      "code": "getolo_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 45,
+      "max_env": "GETOLO_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "Getolo Careers - Workable keyless widget API (apply.workable.com/api/v1/widget/accounts/getolo). CC hit ~10."
+    },
+    {
+      "code": "grant_thornton_new_zealand_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 45,
+      "max_env": "GRANT_THORNTON_NEW_ZEALAND_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "Grant Thornton New Zealand Careers - Workable keyless widget API (apply.workable.com/api/v1/widget/accounts/grant-thornton-new-zealand). CC hit ~10."
+    },
+    {
+      "code": "hamiltonian_dynamics_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 45,
+      "max_env": "HAMILTONIAN_DYNAMICS_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "Hamiltonian Dynamics Careers - Workable keyless widget API (apply.workable.com/api/v1/widget/accounts/hamiltonian-dynamics). CC hit ~10."
+    },
+    {
+      "code": "infotel_uk_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 45,
+      "max_env": "INFOTEL_UK_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "Infotel Uk Careers - Workable keyless widget API (apply.workable.com/api/v1/widget/accounts/infotel-uk). CC hit ~10."
     }
   ]
 }
