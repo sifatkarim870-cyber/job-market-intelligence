@@ -97573,6 +97573,78 @@
       "max_env": "SMMA_CAREERS_MAX_JOBS_PER_RUN",
       "enabled": true,
       "notes": "Smma Careers - BambooHR keyless careers JSON (https://smma.bamboohr.com/careers/list). CC hit ~10. CI run 49691155034: 10 rows exported (HF 429 tolerated where shown). Enabled."
+    },
+    {
+      "code": "kempquarries_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 45,
+      "max_env": "KEMPQUARRIES_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "Kempquarries Careers - BambooHR keyless careers JSON (https://kempquarries.bamboohr.com/careers/list). CC hit ~35."
+    },
+    {
+      "code": "maplr_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 45,
+      "max_env": "MAPLR_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "Maplr Careers - BambooHR keyless careers JSON (https://maplr.bamboohr.com/careers/list). CC hit ~20."
+    },
+    {
+      "code": "keymediahr_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 45,
+      "max_env": "KEYMEDIAHR_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "Keymediahr Careers - BambooHR keyless careers JSON (https://keymediahr.bamboohr.com/careers/list). CC hit ~15."
+    },
+    {
+      "code": "kryptonfs_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 45,
+      "max_env": "KRYPTONFS_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "Kryptonfs Careers - BambooHR keyless careers JSON (https://kryptonfs.bamboohr.com/careers/list). CC hit ~11."
+    },
+    {
+      "code": "kbebuilding_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 45,
+      "max_env": "KBEBUILDING_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "Kbebuilding Careers - BambooHR keyless careers JSON (https://kbebuilding.bamboohr.com/careers/list). CC hit ~10."
+    },
+    {
+      "code": "keishenv_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 45,
+      "max_env": "KEISHENV_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "Keishenv Careers - BambooHR keyless careers JSON (https://keishenv.bamboohr.com/careers/list). CC hit ~10."
+    },
+    {
+      "code": "kirkmarket_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 45,
+      "max_env": "KIRKMARKET_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "Kirkmarket Careers - BambooHR keyless careers JSON (https://kirkmarket.bamboohr.com/careers/list). CC hit ~10."
+    },
+    {
+      "code": "lindsayconstruction_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 45,
+      "max_env": "LINDSAYCONSTRUCTION_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "Lindsayconstruction Careers - BambooHR keyless careers JSON (https://lindsayconstruction.bamboohr.com/careers/list). CC hit ~10."
     }
   ]
 }
