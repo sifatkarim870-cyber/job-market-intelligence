@@ -97645,6 +97645,24 @@
       "max_env": "LINDSAYCONSTRUCTION_CAREERS_MAX_JOBS_PER_RUN",
       "enabled": true,
       "notes": "Lindsayconstruction Careers - BambooHR keyless careers JSON (https://lindsayconstruction.bamboohr.com/careers/list). CC hit ~10. CI run 49694355046: 10 rows exported (HF 429 tolerated where shown). Enabled."
+    },
+    {
+      "code": "affideaitaly_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 45,
+      "max_env": "AFFIDEAITALY_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "Affideaitaly Careers - Recruitee keyless offers API (https://affideaitaly.recruitee.com/api/offers/). CC hit ~67."
+    },
+    {
+      "code": "aegirmarine_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 45,
+      "max_env": "AEGIRMARINE_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "Aegirmarine Careers - Recruitee keyless offers API (https://aegirmarine.recruitee.com/api/offers/). CC hit ~39."
     }
   ]
 }
