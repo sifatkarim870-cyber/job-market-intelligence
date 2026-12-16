@@ -98778,7 +98778,7 @@
       "timeout": 45,
       "max_env": "CMLS_CAREERS_MAX_JOBS_PER_RUN",
       "enabled": true,
-      "notes": "Cmls Careers - Rippling keyless board (api.rippling.com/platform/api/ats/v1/board/cmls/jobs); board+detail JSON. CC hit ~12."
+      "notes": "Cmls Careers - Rippling keyless board (api.rippling.com/platform/api/ats/v1/board/cmls/jobs); board+detail JSON. CC hit ~12. CI run 49878276850: 9 rows exported (HF 429 tolerated where shown). Enabled."
     },
     {
       "code": "arine_careers",
@@ -98787,7 +98787,7 @@
       "timeout": 45,
       "max_env": "ARINE_CAREERS_MAX_JOBS_PER_RUN",
       "enabled": true,
-      "notes": "Arine Careers - Rippling keyless board (api.rippling.com/platform/api/ats/v1/board/arine/jobs); board+detail JSON. CC hit ~11."
+      "notes": "Arine Careers - Rippling keyless board (api.rippling.com/platform/api/ats/v1/board/arine/jobs); board+detail JSON. CC hit ~11. CI run 49878183559: 11 rows exported (HF 429 tolerated where shown). Enabled."
     },
     {
       "code": "cdata_software_careers",
@@ -98796,7 +98796,7 @@
       "timeout": 45,
       "max_env": "CDATA_SOFTWARE_CAREERS_MAX_JOBS_PER_RUN",
       "enabled": true,
-      "notes": "Cdata Software Careers - Rippling keyless board (api.rippling.com/platform/api/ats/v1/board/cdata-software/jobs); board+detail JSON. CC hit ~10."
+      "notes": "Cdata Software Careers - Rippling keyless board (api.rippling.com/platform/api/ats/v1/board/cdata-software/jobs); board+detail JSON. CC hit ~10. CI run 49878230485: 8 rows exported (HF 429 tolerated where shown). Enabled."
     },
     {
       "code": "electrosonic_careers_careers",
@@ -98805,7 +98805,52 @@
       "timeout": 45,
       "max_env": "ELECTROSONIC_CAREERS_CAREERS_MAX_JOBS_PER_RUN",
       "enabled": true,
-      "notes": "Electrosonic Careers Careers - Rippling keyless board (api.rippling.com/platform/api/ats/v1/board/electrosonic-careers/jobs); board+detail JSON. CC hit ~10."
+      "notes": "Electrosonic Careers Careers - Rippling keyless board (api.rippling.com/platform/api/ats/v1/board/electrosonic-careers/jobs); board+detail JSON. CC hit ~10. CI run 49878317892: 7 rows exported (HF 429 tolerated where shown). Enabled."
+    },
+    {
+      "code": "adjuvantbh_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 45,
+      "max_env": "ADJUVANTBH_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "Adjuvantbh Careers - BambooHR keyless careers JSON (https://adjuvantbh.bamboohr.com/careers/list). CC hit ~16."
+    },
+    {
+      "code": "adterra_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 45,
+      "max_env": "ADTERRA_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "Adterra Careers - BambooHR keyless careers JSON (https://adterra.bamboohr.com/careers/list). CC hit ~10."
+    },
+    {
+      "code": "dmfx_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 45,
+      "max_env": "DMFX_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "Dmfx Careers - BambooHR keyless careers JSON (https://dmfx.bamboohr.com/careers/list). CC hit ~10."
+    },
+    {
+      "code": "eaglebuilderslp_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 45,
+      "max_env": "EAGLEBUILDERSLP_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "Eaglebuilderslp Careers - BambooHR keyless careers JSON (https://eaglebuilderslp.bamboohr.com/careers/list). CC hit ~10."
+    },
+    {
+      "code": "exsquared_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 45,
+      "max_env": "EXSQUARED_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "Exsquared Careers - BambooHR keyless careers JSON (https://exsquared.bamboohr.com/careers/list). CC hit ~10."
     }
   ]
 }
