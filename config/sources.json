@@ -98562,7 +98562,7 @@
       "timeout": 45,
       "max_env": "NURO_CAREERS_MAX_JOBS_PER_RUN",
       "enabled": true,
-      "notes": "Nuro Careers - Greenhouse keyless board API (boards-api.greenhouse.io/v1/boards/nuro/jobs). CC hit ~91."
+      "notes": "Nuro Careers - Greenhouse keyless board API (boards-api.greenhouse.io/v1/boards/nuro/jobs). CC hit ~91. CI run 49784303640: 60 rows exported (HF 429 tolerated where shown). Enabled."
     },
     {
       "code": "crisprecruit_careers",
@@ -98571,7 +98571,7 @@
       "timeout": 45,
       "max_env": "CRISPRECRUIT_CAREERS_MAX_JOBS_PER_RUN",
       "enabled": true,
-      "notes": "Crisprecruit Careers - Greenhouse keyless board API (boards-api.greenhouse.io/v1/boards/crisprecruit/jobs). CC hit ~76."
+      "notes": "Crisprecruit Careers - Greenhouse keyless board API (boards-api.greenhouse.io/v1/boards/crisprecruit/jobs). CC hit ~76. CI run 49784107067: 60 rows exported (HF 429 tolerated where shown). Enabled."
     },
     {
       "code": "navvis_careers",
@@ -98580,7 +98580,7 @@
       "timeout": 45,
       "max_env": "NAVVIS_CAREERS_MAX_JOBS_PER_RUN",
       "enabled": true,
-      "notes": "Navvis Careers - Greenhouse keyless board API (boards-api.greenhouse.io/v1/boards/navvis/jobs). CC hit ~30."
+      "notes": "Navvis Careers - Greenhouse keyless board API (boards-api.greenhouse.io/v1/boards/navvis/jobs). CC hit ~30. CI run 49784224674: 30 rows exported (HF 429 tolerated where shown). Enabled."
     },
     {
       "code": "nextiva_careers",
@@ -98589,7 +98589,7 @@
       "timeout": 45,
       "max_env": "NEXTIVA_CAREERS_MAX_JOBS_PER_RUN",
       "enabled": true,
-      "notes": "Nextiva Careers - Greenhouse keyless board API (boards-api.greenhouse.io/v1/boards/nextiva/jobs). CC hit ~16."
+      "notes": "Nextiva Careers - Greenhouse keyless board API (boards-api.greenhouse.io/v1/boards/nextiva/jobs). CC hit ~16. CI run 49784264522: 16 rows exported (HF 429 tolerated where shown). Enabled."
     },
     {
       "code": "octanelending_careers",
@@ -98598,7 +98598,7 @@
       "timeout": 45,
       "max_env": "OCTANELENDING_CAREERS_MAX_JOBS_PER_RUN",
       "enabled": true,
-      "notes": "Octanelending Careers - Greenhouse keyless board API (boards-api.greenhouse.io/v1/boards/octanelending/jobs). CC hit ~14."
+      "notes": "Octanelending Careers - Greenhouse keyless board API (boards-api.greenhouse.io/v1/boards/octanelending/jobs). CC hit ~14. CI run 49784341297: 14 rows exported (HF 429 tolerated where shown). Enabled."
     },
     {
       "code": "emarketer_careers",
@@ -98607,7 +98607,7 @@
       "timeout": 45,
       "max_env": "EMARKETER_CAREERS_MAX_JOBS_PER_RUN",
       "enabled": true,
-      "notes": "Emarketer Careers - Greenhouse keyless board API (boards-api.greenhouse.io/v1/boards/emarketer/jobs). CC hit ~11."
+      "notes": "Emarketer Careers - Greenhouse keyless board API (boards-api.greenhouse.io/v1/boards/emarketer/jobs). CC hit ~11. CI run 49784145738: 11 rows exported (HF 429 tolerated where shown). Enabled."
     },
     {
       "code": "aclunj_careers",
@@ -98616,7 +98616,7 @@
       "timeout": 45,
       "max_env": "ACLUNJ_CAREERS_MAX_JOBS_PER_RUN",
       "enabled": true,
-      "notes": "Aclunj Careers - Greenhouse keyless board API (boards-api.greenhouse.io/v1/boards/aclunj/jobs). CC hit ~10."
+      "notes": "Aclunj Careers - Greenhouse keyless board API (boards-api.greenhouse.io/v1/boards/aclunj/jobs). CC hit ~10. CI run 49784068798: 10 rows exported (HF 429 tolerated where shown). Enabled."
     },
     {
       "code": "mineralystherapeutics_careers",
@@ -98625,7 +98625,7 @@
       "timeout": 45,
       "max_env": "MINERALYSTHERAPEUTICS_CAREERS_MAX_JOBS_PER_RUN",
       "enabled": true,
-      "notes": "Mineralystherapeutics Careers - Greenhouse keyless board API (boards-api.greenhouse.io/v1/boards/mineralystherapeutics/jobs). CC hit ~10."
+      "notes": "Mineralystherapeutics Careers - Greenhouse keyless board API (boards-api.greenhouse.io/v1/boards/mineralystherapeutics/jobs). CC hit ~10. CI run 49784188322: 10 rows exported (HF 429 tolerated where shown). Enabled."
     }
   ]
 }
