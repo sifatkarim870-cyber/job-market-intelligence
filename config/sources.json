@@ -97653,7 +97653,7 @@
       "timeout": 45,
       "max_env": "AFFIDEAITALY_CAREERS_MAX_JOBS_PER_RUN",
       "enabled": true,
-      "notes": "Affideaitaly Careers - Recruitee keyless offers API (https://affideaitaly.recruitee.com/api/offers/). CC hit ~67."
+      "notes": "Affideaitaly Careers - Recruitee keyless offers API (https://affideaitaly.recruitee.com/api/offers/). CC hit ~67. CI run 49697412768: 60 rows exported (HF 429 tolerated where shown). Enabled."
     },
     {
       "code": "aegirmarine_careers",
@@ -97662,7 +97662,7 @@
       "timeout": 45,
       "max_env": "AEGIRMARINE_CAREERS_MAX_JOBS_PER_RUN",
       "enabled": true,
-      "notes": "Aegirmarine Careers - Recruitee keyless offers API (https://aegirmarine.recruitee.com/api/offers/). CC hit ~39."
+      "notes": "Aegirmarine Careers - Recruitee keyless offers API (https://aegirmarine.recruitee.com/api/offers/). CC hit ~39. CI run 49697384326: 39 rows exported (HF 429 tolerated where shown). Enabled."
     }
   ]
 }
