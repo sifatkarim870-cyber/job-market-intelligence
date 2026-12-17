@@ -99723,7 +99723,7 @@
       "timeout": 45,
       "max_env": "FFAESTHETICS_CAREERS_MAX_JOBS_PER_RUN",
       "enabled": true,
-      "notes": "Ffaesthetics Careers - Rippling keyless board (api.rippling.com/platform/api/ats/v1/board/ffaesthetics/jobs); board+detail JSON. CC hit ~22."
+      "notes": "Ffaesthetics Careers - Rippling keyless board (api.rippling.com/platform/api/ats/v1/board/ffaesthetics/jobs); board+detail JSON. CC hit ~22. CI run 49960358647: 6 rows exported (HF 429 tolerated where shown). Enabled."
     },
     {
       "code": "mainline_careers",
@@ -99732,7 +99732,7 @@
       "timeout": 45,
       "max_env": "MAINLINE_CAREERS_MAX_JOBS_PER_RUN",
       "enabled": true,
-      "notes": "Mainline Careers - Rippling keyless board (api.rippling.com/platform/api/ats/v1/board/mainline/jobs); board+detail JSON. CC hit ~10."
+      "notes": "Mainline Careers - Rippling keyless board (api.rippling.com/platform/api/ats/v1/board/mainline/jobs); board+detail JSON. CC hit ~10. CI run 49960390497: 9 rows exported (HF 429 tolerated where shown). Enabled."
     }
   ]
 }
