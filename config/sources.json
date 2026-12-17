@@ -99389,8 +99389,8 @@
       "script": "scripts/run_html_scraper.py",
       "timeout": 45,
       "max_env": "LG2_CAREERS_MAX_JOBS_PER_RUN",
-      "enabled": true,
-      "notes": "Lg2 Careers - Recruitee keyless offers API (https://lg2.recruitee.com/api/offers/). CC hit ~31."
+      "enabled": false,
+      "notes": "Lg2 Careers - Recruitee keyless offers API (https://lg2.recruitee.com/api/offers/). CC hit ~31. Disabled 2026-12-17: CI run 49939849226 persisted 0 rows (empty/degraded board)."
     }
   ]
 }
