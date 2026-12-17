@@ -99733,6 +99733,51 @@
       "max_env": "MAINLINE_CAREERS_MAX_JOBS_PER_RUN",
       "enabled": true,
       "notes": "Mainline Careers - Rippling keyless board (api.rippling.com/platform/api/ats/v1/board/mainline/jobs); board+detail JSON. CC hit ~10. CI run 49960390497: 9 rows exported (HF 429 tolerated where shown). Enabled."
+    },
+    {
+      "code": "synergillc_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 45,
+      "max_env": "SYNERGILLC_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "Synergillc Careers - BambooHR keyless careers JSON (https://synergillc.bamboohr.com/careers/list). CC hit ~12."
+    },
+    {
+      "code": "uja_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 45,
+      "max_env": "UJA_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "Uja Careers - BambooHR keyless careers JSON (https://uja.bamboohr.com/careers/list). CC hit ~12."
+    },
+    {
+      "code": "supportiveci_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 45,
+      "max_env": "SUPPORTIVECI_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "Supportiveci Careers - BambooHR keyless careers JSON (https://supportiveci.bamboohr.com/careers/list). CC hit ~10."
+    },
+    {
+      "code": "tdg_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 45,
+      "max_env": "TDG_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "Tdg Careers - BambooHR keyless careers JSON (https://tdg.bamboohr.com/careers/list). CC hit ~10."
+    },
+    {
+      "code": "trusscore_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 45,
+      "max_env": "TRUSSCORE_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "Trusscore Careers - BambooHR keyless careers JSON (https://trusscore.bamboohr.com/careers/list). CC hit ~10."
     }
   ]
 }
