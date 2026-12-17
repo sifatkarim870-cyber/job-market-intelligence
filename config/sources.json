@@ -99678,7 +99678,7 @@
       "timeout": 45,
       "max_env": "LIBEREIN1_CAREERS_MAX_JOBS_PER_RUN",
       "enabled": true,
-      "notes": "Liberein1 Careers - Recruitee keyless offers API (https://liberein1.recruitee.com/api/offers/). CC hit ~22."
+      "notes": "Liberein1 Careers - Recruitee keyless offers API (https://liberein1.recruitee.com/api/offers/). CC hit ~22. CI run 49955742648: 22 rows exported (HF 429 tolerated where shown). Enabled."
     }
   ]
 }
