@@ -100030,6 +100030,51 @@
       "max_env": "ACCESSO_CAREERS_MAX_JOBS_PER_RUN",
       "enabled": true,
       "notes": "Accesso Careers - Greenhouse keyless board API (boards-api.greenhouse.io/v1/boards/accesso/jobs). CC hit ~11. CI run 49997517637: 11 rows exported (HF 429 tolerated where shown). Enabled."
+    },
+    {
+      "code": "nixtla_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 45,
+      "max_env": "NIXTLA_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "Nixtla Careers - Workable keyless widget API (apply.workable.com/api/v1/widget/accounts/nixtla). CC hit ~18."
+    },
+    {
+      "code": "hireframe_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 45,
+      "max_env": "HIREFRAME_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "Hireframe Careers - Workable keyless widget API (apply.workable.com/api/v1/widget/accounts/hireframe). CC hit ~10."
+    },
+    {
+      "code": "hosting_dot_c_om_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 45,
+      "max_env": "HOSTING_DOT_C_OM_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "Hosting Dot C Om Careers - Workable keyless widget API (apply.workable.com/api/v1/widget/accounts/hosting-dot-c-om). CC hit ~10."
+    },
+    {
+      "code": "infomineo_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 45,
+      "max_env": "INFOMINEO_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "Infomineo Careers - Workable keyless widget API (apply.workable.com/api/v1/widget/accounts/infomineo). CC hit ~10."
+    },
+    {
+      "code": "optimile_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 45,
+      "max_env": "OPTIMILE_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "Optimile Careers - Workable keyless widget API (apply.workable.com/api/v1/widget/accounts/optimile). CC hit ~10."
     }
   ]
 }
