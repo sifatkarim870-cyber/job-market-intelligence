@@ -99679,6 +99679,42 @@
       "max_env": "LIBEREIN1_CAREERS_MAX_JOBS_PER_RUN",
       "enabled": true,
       "notes": "Liberein1 Careers - Recruitee keyless offers API (https://liberein1.recruitee.com/api/offers/). CC hit ~22. CI run 49955742648: 22 rows exported (HF 429 tolerated where shown). Enabled."
+    },
+    {
+      "code": "plos_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 45,
+      "max_env": "PLOS_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "Plos Careers - Greenhouse keyless board API (boards-api.greenhouse.io/v1/boards/plos/jobs). CC hit ~11."
+    },
+    {
+      "code": "concerthealth_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 45,
+      "max_env": "CONCERTHEALTH_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "Concerthealth Careers - Greenhouse keyless board API (boards-api.greenhouse.io/v1/boards/concerthealth/jobs). CC hit ~10."
+    },
+    {
+      "code": "rectanglehealth_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 45,
+      "max_env": "RECTANGLEHEALTH_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "Rectanglehealth Careers - Greenhouse keyless board API (boards-api.greenhouse.io/v1/boards/rectanglehealth/jobs). CC hit ~10."
+    },
+    {
+      "code": "youcom_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 45,
+      "max_env": "YOUCOM_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "Youcom Careers - Greenhouse keyless board API (boards-api.greenhouse.io/v1/boards/youcom/jobs). CC hit ~10."
     }
   ]
 }
