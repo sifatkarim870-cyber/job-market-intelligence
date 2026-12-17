@@ -99741,7 +99741,7 @@
       "timeout": 45,
       "max_env": "SYNERGILLC_CAREERS_MAX_JOBS_PER_RUN",
       "enabled": true,
-      "notes": "Synergillc Careers - BambooHR keyless careers JSON (https://synergillc.bamboohr.com/careers/list). CC hit ~12."
+      "notes": "Synergillc Careers - BambooHR keyless careers JSON (https://synergillc.bamboohr.com/careers/list). CC hit ~12. CI run 49965914489: 12 rows exported (HF 429 tolerated where shown). Enabled."
     },
     {
       "code": "uja_careers",
@@ -99750,7 +99750,7 @@
       "timeout": 45,
       "max_env": "UJA_CAREERS_MAX_JOBS_PER_RUN",
       "enabled": true,
-      "notes": "Uja Careers - BambooHR keyless careers JSON (https://uja.bamboohr.com/careers/list). CC hit ~12."
+      "notes": "Uja Careers - BambooHR keyless careers JSON (https://uja.bamboohr.com/careers/list). CC hit ~12. CI run 49966006325: 12 rows exported (HF 429 tolerated where shown). Enabled."
     },
     {
       "code": "supportiveci_careers",
@@ -99759,7 +99759,7 @@
       "timeout": 45,
       "max_env": "SUPPORTIVECI_CAREERS_MAX_JOBS_PER_RUN",
       "enabled": true,
-      "notes": "Supportiveci Careers - BambooHR keyless careers JSON (https://supportiveci.bamboohr.com/careers/list). CC hit ~10."
+      "notes": "Supportiveci Careers - BambooHR keyless careers JSON (https://supportiveci.bamboohr.com/careers/list). CC hit ~10. CI run 49965884422: 10 rows exported (HF 429 tolerated where shown). Enabled."
     },
     {
       "code": "tdg_careers",
@@ -99768,7 +99768,7 @@
       "timeout": 45,
       "max_env": "TDG_CAREERS_MAX_JOBS_PER_RUN",
       "enabled": true,
-      "notes": "Tdg Careers - BambooHR keyless careers JSON (https://tdg.bamboohr.com/careers/list). CC hit ~10."
+      "notes": "Tdg Careers - BambooHR keyless careers JSON (https://tdg.bamboohr.com/careers/list). CC hit ~10. CI run 49965944325: 10 rows exported (HF 429 tolerated where shown). Enabled."
     },
     {
       "code": "trusscore_careers",
@@ -99777,7 +99777,16 @@
       "timeout": 45,
       "max_env": "TRUSSCORE_CAREERS_MAX_JOBS_PER_RUN",
       "enabled": true,
-      "notes": "Trusscore Careers - BambooHR keyless careers JSON (https://trusscore.bamboohr.com/careers/list). CC hit ~10."
+      "notes": "Trusscore Careers - BambooHR keyless careers JSON (https://trusscore.bamboohr.com/careers/list). CC hit ~10. CI run 49965975366: 10 rows exported (HF 429 tolerated where shown). Enabled."
+    },
+    {
+      "code": "ooma_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 45,
+      "max_env": "OOMA_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "Ooma Careers - Greenhouse keyless board API (boards-api.greenhouse.io/v1/boards/ooma/jobs). CC hit ~10."
     }
   ]
 }
