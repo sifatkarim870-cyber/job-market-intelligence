@@ -99976,6 +99976,15 @@
       "max_env": "GFO_KARRIERE_KLINIKEN_WISSEN_CAREERS_MAX_JOBS_PER_RUN",
       "enabled": true,
       "notes": "Gfo Karriere Kliniken Wissen Careers - softgarden HTML board (https://gfo-karriere-kliniken-wissen.softgarden.io); list HTML + detail JSON-LD. probe hit ~10. CI run 49988469225: 10 rows exported (HF 429 tolerated where shown). Enabled."
+    },
+    {
+      "code": "ams_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 45,
+      "max_env": "AMS_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "Ams Careers - Rippling keyless board (api.rippling.com/platform/api/ats/v1/board/ams/jobs); board+detail JSON. CC hit ~10."
     }
   ]
 }
