@@ -99984,7 +99984,43 @@
       "timeout": 45,
       "max_env": "AMS_CAREERS_MAX_JOBS_PER_RUN",
       "enabled": true,
-      "notes": "Ams Careers - Rippling keyless board (api.rippling.com/platform/api/ats/v1/board/ams/jobs); board+detail JSON. CC hit ~10."
+      "notes": "Ams Careers - Rippling keyless board (api.rippling.com/platform/api/ats/v1/board/ams/jobs); board+detail JSON. CC hit ~10. CI run 49992454733: 9 rows exported (HF 429 tolerated where shown). Enabled."
+    },
+    {
+      "code": "syberjet_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 45,
+      "max_env": "SYBERJET_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "Syberjet Careers - BambooHR keyless careers JSON (https://syberjet.bamboohr.com/careers/list). CC hit ~12."
+    },
+    {
+      "code": "crofton_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 45,
+      "max_env": "CROFTON_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "Crofton Careers - BambooHR keyless careers JSON (https://crofton.bamboohr.com/careers/list). CC hit ~10."
+    },
+    {
+      "code": "manaakiora_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 45,
+      "max_env": "MANAAKIORA_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "Manaakiora Careers - BambooHR keyless careers JSON (https://manaakiora.bamboohr.com/careers/list). CC hit ~10."
+    },
+    {
+      "code": "smartbox_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 45,
+      "max_env": "SMARTBOX_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "Smartbox Careers - BambooHR keyless careers JSON (https://smartbox.bamboohr.com/careers/list). CC hit ~10."
     }
   ]
 }
