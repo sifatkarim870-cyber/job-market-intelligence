@@ -100083,7 +100083,7 @@
       "timeout": 45,
       "max_env": "HOFMEISTERGUSSASPHALTGMBHCOKG_CAREERS_MAX_JOBS_PER_RUN",
       "enabled": true,
-      "notes": "Hofmeistergussasphaltgmbhcokg Careers - Recruitee keyless offers API (https://hofmeistergussasphaltgmbhcokg.recruitee.com/api/offers/). CC hit ~12."
+      "notes": "Hofmeistergussasphaltgmbhcokg Careers - Recruitee keyless offers API (https://hofmeistergussasphaltgmbhcokg.recruitee.com/api/offers/). CC hit ~12. CI run 50003291402: 12 rows exported (HF 429 tolerated where shown). Enabled."
     }
   ]
 }
