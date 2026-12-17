@@ -99687,7 +99687,7 @@
       "timeout": 45,
       "max_env": "PLOS_CAREERS_MAX_JOBS_PER_RUN",
       "enabled": true,
-      "notes": "Plos Careers - Greenhouse keyless board API (boards-api.greenhouse.io/v1/boards/plos/jobs). CC hit ~11."
+      "notes": "Plos Careers - Greenhouse keyless board API (boards-api.greenhouse.io/v1/boards/plos/jobs). CC hit ~11. CI run 49959046584: 11 rows exported (HF 429 tolerated where shown). Enabled."
     },
     {
       "code": "concerthealth_careers",
@@ -99696,7 +99696,7 @@
       "timeout": 45,
       "max_env": "CONCERTHEALTH_CAREERS_MAX_JOBS_PER_RUN",
       "enabled": true,
-      "notes": "Concerthealth Careers - Greenhouse keyless board API (boards-api.greenhouse.io/v1/boards/concerthealth/jobs). CC hit ~10."
+      "notes": "Concerthealth Careers - Greenhouse keyless board API (boards-api.greenhouse.io/v1/boards/concerthealth/jobs). CC hit ~10. CI run 49959016573: 10 rows exported (HF 429 tolerated where shown). Enabled."
     },
     {
       "code": "rectanglehealth_careers",
@@ -99705,7 +99705,7 @@
       "timeout": 45,
       "max_env": "RECTANGLEHEALTH_CAREERS_MAX_JOBS_PER_RUN",
       "enabled": true,
-      "notes": "Rectanglehealth Careers - Greenhouse keyless board API (boards-api.greenhouse.io/v1/boards/rectanglehealth/jobs). CC hit ~10."
+      "notes": "Rectanglehealth Careers - Greenhouse keyless board API (boards-api.greenhouse.io/v1/boards/rectanglehealth/jobs). CC hit ~10. CI run 49959074946: 10 rows exported (HF 429 tolerated where shown). Enabled."
     },
     {
       "code": "youcom_careers",
@@ -99714,7 +99714,25 @@
       "timeout": 45,
       "max_env": "YOUCOM_CAREERS_MAX_JOBS_PER_RUN",
       "enabled": true,
-      "notes": "Youcom Careers - Greenhouse keyless board API (boards-api.greenhouse.io/v1/boards/youcom/jobs). CC hit ~10."
+      "notes": "Youcom Careers - Greenhouse keyless board API (boards-api.greenhouse.io/v1/boards/youcom/jobs). CC hit ~10. CI run 49959106600: 10 rows exported (HF 429 tolerated where shown). Enabled."
+    },
+    {
+      "code": "ffaesthetics_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 45,
+      "max_env": "FFAESTHETICS_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "Ffaesthetics Careers - Rippling keyless board (api.rippling.com/platform/api/ats/v1/board/ffaesthetics/jobs); board+detail JSON. CC hit ~22."
+    },
+    {
+      "code": "mainline_careers",
+      "group": "html",
+      "script": "scripts/run_html_scraper.py",
+      "timeout": 45,
+      "max_env": "MAINLINE_CAREERS_MAX_JOBS_PER_RUN",
+      "enabled": true,
+      "notes": "Mainline Careers - Rippling keyless board (api.rippling.com/platform/api/ats/v1/board/mainline/jobs); board+detail JSON. CC hit ~10."
     }
   ]
 }
