@@ -70,10 +70,14 @@ desktop.ini
 # ============================================================================
 # Logs
 # ============================================================================
+# Ignore the whole runtime log tree (Kaggle scratch notebooks, parquet overlays,
+# result JSON, ad-hoc scripts). Existing tracked .gitkeep/meta files stay tracked.
+logs/
 logs/**/*.log
 logs/**/*.log.*
 *.log
 *_log.txt
+kaggle_translation_logs/
 
 # ============================================================================
 # Testing / coverage
@@ -121,6 +125,13 @@ corpus_export_tmp/
 # Generated translation-quality reports (scripts/eval_translation.py):
 # timestamped run artifacts, not source.
 reports/translation_eval/
+
+# Generated ML benchmark/model artifacts (regenerate with scripts/run_ml_benchmark.py).
+reports/ml_artifacts/
+
+# One-off debug scripts and generated backlog exports (not production source).
+scripts/archive/
+scripts/backlog_list.txt
 
 diagnostics/
 
