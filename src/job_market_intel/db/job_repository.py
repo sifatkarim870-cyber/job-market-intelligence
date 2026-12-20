@@ -71,6 +71,7 @@ from job_market_intel.db.repository import AbstractRepository
 from job_market_intel.db.transaction import transaction
 from job_market_intel.normalization.geographic_resolution import resolve_and_cache_location
 from job_market_intel.normalization.salary_standardization import normalize_annual_salary
+from job_market_intel.normalization.translation import detect_language
 
 if TYPE_CHECKING:
     from job_market_intel.cleaning.common import CleanedJob
@@ -480,28 +481,18 @@ class JobRepository(AbstractRepository[Any]):
         # identity -- it is today's scrape date and changes every run -- so
         # those rows are matched on (source_id, source_job_id) and keep their
         # original stored date.
-        if job.posting_date is None:
-            existing = session.execute(
-                text(
-                    "SELECT job_id, posting_date, content_hash FROM core.jobs "
-                    "WHERE source_id = :source_id AND source_job_id = :source_job_id "
-                    "ORDER BY posting_date DESC LIMIT 1"
-                ),
-                {"source_id": source_id, "source_job_id": job.source_job_id},
-            ).first()
-        else:
-            existing = session.execute(
-                text(
-                    "SELECT job_id, posting_date, content_hash FROM core.jobs "
-                    "WHERE source_id = :source_id AND source_job_id = :source_job_id "
-                    "AND posting_date = :posting_date LIMIT 1"
-                ),
-                {
-                    "source_id": source_id,
-                    "source_job_id": job.source_job_id,
-                    "posting_date": p_date,
-                },
-            ).first()
+        # Match on (source_id, source_job_id) regardless of posting_date:
+        # core.jobs is range-partitioned by posting_date, so a board refreshing
+        # a posting's date would otherwise miss a posting_date-filtered lookup
+        # and insert a duplicate row into a different monthly partition.
+        existing = session.execute(
+            text(
+                "SELECT job_id, posting_date, content_hash FROM core.jobs "
+                "WHERE source_id = :source_id AND source_job_id = :source_job_id "
+                "ORDER BY last_scraped_at DESC NULLS LAST, posting_date DESC LIMIT 1"
+            ),
+            {"source_id": source_id, "source_job_id": job.source_job_id},
+        ).first()
 
         currency_id = self.get_currency_id_by_code(session, job.currency_iso_code)
         # None for sources that don't report an employment type (RemoteOK,
@@ -795,6 +786,7 @@ class JobRepository(AbstractRepository[Any]):
                 return "updated"
         else:
             # Insert NEW job
+            detected_lang = detect_language((job.description_clean or "")[:1000] or job.job_title)
             job_id = session.execute(
                 text(
                     "INSERT INTO core.jobs "
@@ -803,14 +795,14 @@ class JobRepository(AbstractRepository[Any]):
                     "remote_work_type_id, job_category_id, application_url, application_method, visa_sponsorship, relocation_support, education_field_raw, education_field_normalized, experience_years_min, experience_years_max, seniority_role_type, is_managerial, work_schedule, skills_normalized, benefits_normalized, posting_date, posting_date_source, closing_date, "  # noqa: E501
                     "first_scraped_at, last_scraped_at, "
                     "last_scraping_session_id, "
-                    "job_status, content_hash, data_quality_score, job_title_en, raw_posting_date_text, raw_html_ref) "
+                    "job_status, content_hash, data_quality_score, language_code, job_title_en, raw_posting_date_text, raw_html_ref) "  # noqa: E501
                     "VALUES "
                     "(:source_id, :source_job_id, :original_url, :company_id, :job_title, "
                     ":location_id, :employment_type_id, :education_level_id, :experience_level_id, "
                     ":remote_work_type_id, :job_category_id, :application_url, :application_method, "
                     ":visa_sponsorship, :relocation_support, :education_field_raw, :education_field_normalized, :experience_years_min, :experience_years_max, :seniority_role_type, :is_managerial, :work_schedule, :skills_normalized, :benefits_normalized, :posting_date, :posting_date_source, :closing_date, "  # noqa: E501
                     "now(), now(), :session_id, "
-                    "'active', :content_hash, :data_quality_score, :job_title_en, "
+                    "'active', :content_hash, :data_quality_score, :language_code, :job_title_en, "
                     ":raw_posting_date_text, :raw_html_ref) "
                     "RETURNING job_id"
                 ),
@@ -820,6 +812,7 @@ class JobRepository(AbstractRepository[Any]):
                     "original_url": job.original_url,
                     "company_id": company_id,
                     "job_title": job.job_title,
+                    "language_code": detected_lang,
                     # The publisher's own English title, when the source
                     # publishes one. Setting it here makes translation.py's
                     # "job_title_en IS NULL" selection skip the row, so a

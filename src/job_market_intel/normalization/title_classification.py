@@ -148,7 +148,8 @@ _TITLE_NOISE_RE = re.compile(
     r"\s*(?:"
     r"\([^)]*\)"  # (anything)
     r"|\[[^\]]*\]"  # [anything]
-    r"|(?:\s*[-|–,]\s*)(?:remote|onsite|hybrid|full-?time|part-?time|urgent|immediate).*$"
+    r"|\|\s*[^|]{1,40}"  # | trailing pipe suffix (city, department, etc.)
+    r"|(?:\s*[-–,]\s*)(?:remote|onsite|hybrid|full-?time|part-?time|urgent|immediate|regio\b|region\b).*$"
     r")$",
     re.IGNORECASE,
 )

@@ -1384,7 +1384,13 @@ def extract_description_sections(
     # Deduplicate while preserving order, after the fallback has been merged in.
     for column, items in buckets.items():
         seen: set[str] = set()
-        buckets[column] = [item for item in items if not (item.lower() in seen or seen.add(item.lower()))]
+        deduped: list[str] = []
+        for item in items:
+            key = item.lower()
+            if key not in seen:
+                seen.add(key)
+                deduped.append(item)
+        buckets[column] = deduped
 
     return ExtractionResult(
         requirements=_render(buckets["requirements"]),

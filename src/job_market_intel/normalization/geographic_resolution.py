@@ -1736,7 +1736,7 @@ def resolve_and_cache_location(
             source_id,
             home_country,
         )
-    elif stale_country_conflict:
+    elif stale_country_conflict and cached is not None and home_country is not None:
         logger.info(
             "re-resolving stale location alias for {!r} (source_id={}): it is cached "
             "under {} but this is a {} board, and the current matching rules no "

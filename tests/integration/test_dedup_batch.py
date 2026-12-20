@@ -159,6 +159,11 @@ class TestDedupBatchAgainstLiveDB:
         # candidate on the second run. What must NOT happen is a new
         # match/apply against it, since its one-time duplicate partner
         # is now excluded by the is_duplicate_of IS NULL filter.
-        assert second_result["candidates_scanned"] == 1
+        # The SQL pre-filter only returns (title, company) groups with >= 2
+        # distinct unflagged sources, so once the duplicate partner is flagged
+        # the canonical job is also skipped on re-runs (0 or 1 scanned).
+        assert second_result["candidates_scanned"] <= 1
+        assert second_result["matches_found"] == 0
+        assert second_result["matches_applied"] == 0
         assert second_result["matches_found"] == 0
         assert second_result["matches_applied"] == 0

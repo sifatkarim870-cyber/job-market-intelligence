@@ -207,13 +207,7 @@ class TestSkillExtractionBatchAgainstLiveDB:
         ).scalar()
         assert count == 1
 
-    def test_job_with_no_matches_is_rescanned_next_run(self, db_session, make_cleaned_job) -> None:
-        # Documents the known limitation from the module docstring: a
-        # job that was scanned and genuinely matched nothing looks
-        # identical to an unscanned job (no bridge.job_skills row either
-        # way), so it keeps getting re-selected. Not incorrect, just
-        # wasteful -- this test exists so that behavior is visible and
-        # intentional, not an accidental discovery later.
+    def test_job_with_no_matches_is_marked_scanned_and_skipped_next_run(self, db_session, make_cleaned_job) -> None:
         category_id = _insert_skill_category(db_session, "Test No Match Category")
         _insert_skill(db_session, "Kubernetes", category_id)
 
@@ -232,4 +226,4 @@ class TestSkillExtractionBatchAgainstLiveDB:
         assert first_result["skill_associations_created"] == 0
 
         still_unscanned = fetch_unscanned_jobs(db_session)
-        assert any(j.job_id for j in still_unscanned if j.description_clean.startswith("This"))
+        assert not any(j.description_clean.startswith("This description mentions nothing") for j in still_unscanned)

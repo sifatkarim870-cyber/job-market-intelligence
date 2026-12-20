@@ -174,15 +174,48 @@ def fetch_dedup_candidates(session: Session) -> list[JobDedupRecord]:
     run is left alone — this function is safe to call repeatedly across
     runs without re-processing already-resolved rows).
     """
+    # Pre-filter in SQL to only (normalized_title, normalized_company) groups
+    # that appear in >= 2 distinct sources, avoiding loading hundreds of
+    # thousands of single-source rows into Python memory.
     rows = session.execute(
         text(
-            "SELECT "
-            "  j.job_id, j.posting_date, j.source_id, s.source_code, s.trust_score, "
-            "  j.job_title, c.company_name, j.content_hash "
-            "FROM core.jobs j "
-            "JOIN ref.sources s ON s.source_id = j.source_id "
-            "JOIN core.companies c ON c.company_id = j.company_id "
-            "WHERE j.job_status = 'active' AND j.is_duplicate_of IS NULL"
+            r"""
+            WITH base AS (
+                SELECT
+                    j.job_id,
+                    j.posting_date,
+                    j.source_id,
+                    s.source_code,
+                    s.trust_score,
+                    j.job_title,
+                    c.company_name,
+                    j.content_hash,
+                    btrim(regexp_replace(
+                        regexp_replace(lower(j.job_title), '[.,\-_/\\''"()&]', '', 'g'),
+                        '\s+', ' ', 'g'
+                    )) AS norm_title,
+                    btrim(regexp_replace(
+                        regexp_replace(lower(c.company_name), '[.,\-_/\\''"()&]', '', 'g'),
+                        '\s+', ' ', 'g'
+                    )) AS norm_company
+                FROM core.jobs j
+                JOIN ref.sources s ON s.source_id = j.source_id
+                JOIN core.companies c ON c.company_id = j.company_id
+                WHERE j.job_status = 'active' AND j.is_duplicate_of IS NULL
+            ),
+            multi_source_keys AS (
+                SELECT norm_title, norm_company
+                FROM base
+                GROUP BY norm_title, norm_company
+                HAVING COUNT(DISTINCT source_id) >= 2
+            )
+            SELECT
+                b.job_id, b.posting_date, b.source_id, b.source_code, b.trust_score,
+                b.job_title, b.company_name, b.content_hash
+            FROM base b
+            JOIN multi_source_keys k
+              ON k.norm_title = b.norm_title AND k.norm_company = b.norm_company
+            """
         )
     ).all()
 

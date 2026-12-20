@@ -303,8 +303,9 @@ def fetch_unscanned_jobs(
             "SELECT j.job_id, j.posting_date, "
             "COALESCE(jd.description_en, jd.description_clean) AS description_clean "
             "FROM core.jobs j "
-            "JOIN core.job_descriptions jd ON jd.job_id = j.job_id "
+            "JOIN core.job_descriptions jd ON jd.job_id = j.job_id AND jd.posting_date = j.posting_date "
             "WHERE jd.description_clean IS NOT NULL "
+            "AND jd.skills_extracted_at IS NULL "
             "AND NOT EXISTS ( "
             "  SELECT 1 FROM bridge.job_skills bjs "
             "  WHERE bjs.job_id = j.job_id AND bjs.extracted_by = :extracted_by "
@@ -391,6 +392,7 @@ def run_skill_extraction_batch(session: Session, extracted_by_label: str = DEFAU
     jobs = fetch_unscanned_jobs(session, extracted_by_label=extracted_by_label)
 
     associations_created = 0
+    scanned_keys: list[dict[str, object]] = []
     for job in jobs:
         skill_ids = extract_skill_ids(job.description_clean, short_terms, long_terms)
         if skill_ids:
@@ -401,6 +403,17 @@ def run_skill_extraction_batch(session: Session, extracted_by_label: str = DEFAU
                 skill_ids=skill_ids,
                 extracted_by_label=extracted_by_label,
             )
+        scanned_keys.append({"job_id": job.job_id, "posting_date": job.posting_date})
+
+    if scanned_keys:
+        session.execute(
+            text(
+                "UPDATE core.job_descriptions "
+                "SET skills_extracted_at = now() "
+                "WHERE job_id = :job_id AND posting_date = :posting_date"
+            ),
+            scanned_keys,
+        )
 
     logger.info(
         "Skill extraction batch: {} jobs scanned, {} skill association(s) created.",
