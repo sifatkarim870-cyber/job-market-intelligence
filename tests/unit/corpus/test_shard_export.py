@@ -219,6 +219,41 @@ def test_export_source_no_rows_is_a_noop(monkeypatch, tmp_path) -> None:
     assert state_writes == []
 
 
+def test_export_source_with_shared_state_skips_ledger_download(monkeypatch, tmp_path) -> None:
+    """--all passes one shared ledger so export_source does not re-read HF per source."""
+    from job_market_intel.corpus import shard_export as se
+
+    newest = datetime(2026, 11, 2, 10, tzinfo=UTC)
+    rows = [_row(source_job_id="1")]
+    shared: dict = {"other": {"watermark": "keep-me"}}
+    reads: list[str] = []
+    writes: list[dict] = []
+
+    class _Api:
+        token = "test-token"
+
+        def upload_file(self, **kwargs: object) -> None:
+            return None
+
+    monkeypatch.setattr(se, "fetch_rows", lambda *a, **k: (rows, newest))
+    monkeypatch.setattr(se, "read_state", lambda *a, **k: reads.append("read") or {})
+    monkeypatch.setattr(se, "write_state", lambda api, repo, state, tmp: writes.append(dict(state)))
+    monkeypatch.setattr(se, "HfApi", lambda token: _Api())
+
+    summary = export_source(
+        object(),  # type: ignore[arg-type]
+        "glints",
+        settings=CorpusSettings(hf_repo="owner/repo", hf_token="test-token"),
+        tmp_dir=tmp_path,
+        state=shared,
+    )
+
+    assert summary["uploaded"] is True
+    assert reads == []
+    assert shared["glints"]["watermark"] == newest.isoformat()
+    assert writes[-1]["other"] == {"watermark": "keep-me"}
+
+
 def test_settings_default_repo_and_prefix() -> None:
     settings = CorpusSettings()
     assert settings.hf_repo.startswith("Shifat2110724169/")

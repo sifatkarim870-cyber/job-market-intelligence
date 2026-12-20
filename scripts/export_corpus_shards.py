@@ -38,7 +38,18 @@ def _all_sources() -> list[str]:
     from job_market_intel.db.session import get_session
 
     with get_session() as session:
-        rows = session.execute(text("SELECT source_code FROM ref.sources ORDER BY 1")).all()
+        # Only sources that actually have rows in *this* database. CI shard
+        # jobs seed ref.sources with the full registry (11k+ rows) but persist
+        # rows for just the handful of sources their shard scraped; iterating
+        # every ref.sources entry made --all download the HF ledger per source
+        # and run for an hour before reaching the first real row.
+        rows = session.execute(
+            text(
+                "SELECT DISTINCT s.source_code FROM core.jobs j "
+                "JOIN ref.sources s ON s.source_id = j.source_id "
+                "ORDER BY 1"
+            )
+        ).all()
         return [r[0] for r in rows]
 
 
@@ -47,7 +58,7 @@ def _main() -> int:
 
     from job_market_intel.common.config import get_settings
     from job_market_intel.common.logger import configure_logging
-    from job_market_intel.corpus import CorpusSettings, export_source, fetch_rows
+    from job_market_intel.corpus import CorpusSettings, export_source, fetch_rows, resolve_token
     from job_market_intel.db.engine import get_engine
 
     parser = argparse.ArgumentParser(description=__doc__)
@@ -80,6 +91,18 @@ def _main() -> int:
     sources = _all_sources() if args.all else [args.source]
     engine = get_engine()
 
+    shared_state: dict | None = None
+    if args.all:
+        # Load the export ledger once for the whole batch; export_source would
+        # otherwise re-download it for every source.
+        from huggingface_hub import HfApi
+
+        from job_market_intel.corpus.shard_export import read_state
+
+        token = resolve_token(corpus)
+        if token:
+            shared_state = read_state(HfApi(token=token), corpus.hf_repo)
+
     print(f"repo    : {corpus.hf_repo}")
     print(f"sources : {len(sources)}")
     print("=" * 72)
@@ -93,7 +116,7 @@ def _main() -> int:
         print(f"  {'TOTAL':<14} {total:>7,} rows")
         return 0
 
-    summaries = [export_source(engine, code, corpus) for code in sources]
+    summaries = [export_source(engine, code, corpus, state=shared_state) for code in sources]
     for s in summaries:
         marker = "OK " if s.get("uploaded") else "-- "
         detail = s.get("error") or s.get("skipped") or ""

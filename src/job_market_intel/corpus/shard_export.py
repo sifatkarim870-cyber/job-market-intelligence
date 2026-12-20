@@ -363,11 +363,16 @@ def export_source(
     settings: CorpusSettings | None = None,
     origin: str = "ci",
     tmp_dir: Path | None = None,
+    state: dict | None = None,
 ) -> dict:
     """Export one source's new rows to a new immutable shard on Hugging Face.
 
     Returns a summary dict. Never raises: Hugging Face problems are logged and
     reported, because a corpus export must not fail the scrape that preceded it.
+
+    Pass ``state`` (a dict loaded once via :func:`read_state`) when exporting
+    many sources in one process so the ledger is not re-downloaded per source;
+    it is mutated in place as each source's watermark advances.
     """
     settings = settings or CorpusSettings()
     repo_id = settings.hf_repo
@@ -382,7 +387,7 @@ def export_source(
 
     try:
         api = HfApi(token=token)
-        state = read_state(api, repo_id)
+        state = state if state is not None else read_state(api, repo_id)
         since = (state.get(source_code) or {}).get("watermark")
         rows, newest = fetch_rows(engine, source_code, since, settings.max_rows_per_shard)
         summary["rows"] = len(rows)
