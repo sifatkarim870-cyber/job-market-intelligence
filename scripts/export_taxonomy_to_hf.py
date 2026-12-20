@@ -66,7 +66,7 @@ def main() -> None:
             token = val.strip()
             break
     if not token:
-        token_file = pathlib.Path(r"D:\Research_Project\JobMarketAnalysisPlatform\DataBase\Hugging_Face_token.txt")
+        token_file = pathlib.Path(r"D:\Research_Project\API\Hugging_Face_token.txt")
         token = token_file.read_text(encoding="utf-8").strip()
 
     api = HfApi(token=token)

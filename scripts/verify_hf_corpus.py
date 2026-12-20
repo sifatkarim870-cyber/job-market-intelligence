@@ -37,6 +37,7 @@ import json
 import os
 import pathlib
 import sys
+import time
 from dataclasses import dataclass, field
 
 import pyarrow.parquet as pq
@@ -60,6 +61,7 @@ def _resolve_token() -> str | None:
             return val.strip()
     for path in (
         pathlib.Path(os.environ["CORPUS_HF_TOKEN_FILE"]) if os.environ.get("CORPUS_HF_TOKEN_FILE") else None,
+        pathlib.Path(r"D:\Research_Project\API\Hugging_Face_token.txt"),
         pathlib.Path(__file__).resolve().parents[2] / "Hugging_Face_token.txt",
     ):
         if path and path.exists():
@@ -131,6 +133,102 @@ def check_sources_have_shards(files: list[str], report: Report) -> None:
         print(f"  note: shards present for sources not enabled: {extra}")
 
 
+def _read_parquet_with_retry(
+    fs: HfFileSystem,
+    path: str,
+    *,
+    columns: list[str] | None = None,
+    attempts: int = 7,
+):
+    for attempt in range(attempts):
+        try:
+            with fs.open(f"datasets/{REPO}/{path}", "rb") as fh:
+                pf = pq.ParquetFile(fh)
+                num_rows = pf.metadata.num_rows
+                names = list(pf.schema_arrow.names)
+                if columns is None:
+                    return num_rows, names, None
+                table = pf.read(columns=columns)
+                return num_rows, names, table
+        except Exception as exc:  # noqa: BLE001
+            msg = str(exc)
+            is_transient = "429" in msg or "Too Many Requests" in msg or "timed out" in msg.lower()
+            if attempt == attempts - 1 or not is_transient:
+                raise
+            time.sleep(min(90.0, 5.0 * (2**attempt)))
+    raise AssertionError("unreachable")
+
+
+def check_shards_single_pass(files: list[str], report: Report, token: str | None) -> None:
+    """Verify both shard schema and natural-key uniqueness in one pass per file."""
+    import concurrent.futures
+
+    expected = expected_columns()
+    fs = HfFileSystem(token=token)
+    shards = sorted(f for f in files if f.startswith("shards/") and f.endswith(".parquet"))
+
+    def _inspect_one(path: str):
+        try:
+            num_rows, names, table = _read_parquet_with_retry(fs, path, columns=["source_job_id", "posting_date"])
+            source = path.split("source=", 1)[1].split("/", 1)[0]
+            local_keys = {
+                (source, str(sid), str(pdate)[:10])
+                for sid, pdate in zip(
+                    table.column("source_job_id").to_pylist(),
+                    table.column("posting_date").to_pylist(),
+                    strict=False,
+                )
+            }
+            return path, num_rows, names, local_keys, None
+        except Exception as exc:  # noqa: BLE001
+            return path, 0, None, set(), exc
+
+    with concurrent.futures.ThreadPoolExecutor(max_workers=4) as ex:
+        results = list(ex.map(_inspect_one, shards))
+
+    bad_schema: list[str] = []
+    unreadable_keys: str | None = None
+    total_rows = 0
+    keys: set[tuple[str, str, str]] = set()
+
+    for path, num_rows, names, local_keys, exc in results:
+        if exc is not None:
+            bad_schema.append(f"{path}: unreadable ({type(exc).__name__})")
+            if unreadable_keys is None:
+                unreadable_keys = f"{path} unreadable: {type(exc).__name__}"
+            continue
+        total_rows += num_rows
+        if names != expected:
+            missing = [c for c in expected if c not in (names or [])]
+            extra = [c for c in (names or []) if c not in expected]
+            bad_schema.append(f"{path}: missing={missing} extra={extra}")
+        keys.update(local_keys)
+
+    report.add(
+        "shard schema matches exporter",
+        not bad_schema,
+        f"{len(shards)} shards, {total_rows:,} rows" + ("" if not bad_schema else f"; {len(bad_schema)} mismatched"),
+    )
+    for entry in bad_schema[:5]:
+        print(f"    {entry}")
+
+    if unreadable_keys is not None:
+        report.add("natural key ~unique across shards", False, unreadable_keys)
+    else:
+        extra = total_rows - len(keys)
+        ratio = extra / total_rows if total_rows else 0.0
+        ok = ratio <= DUPLICATE_RATIO_LIMIT
+        detail = f"{total_rows:,} rows, {len(keys):,} distinct"
+        if extra:
+            detail += f"; {extra:,} duplicated ({ratio:.1%})"
+            detail += (
+                f" > {DUPLICATE_RATIO_LIMIT:.0%} -- the nightly merge is not running"
+                if not ok
+                else " (normal merge window)"
+            )
+        report.add("natural key ~unique across shards", ok, detail)
+
+
 def check_shard_schema(files: list[str], report: Report, token: str | None) -> int:
     """Every shard must carry exactly the exporter's column list.
 
@@ -147,13 +245,12 @@ def check_shard_schema(files: list[str], report: Report, token: str | None) -> i
 
     def _check_one(path: str) -> tuple[str, int, list[str] | None, Exception | None]:
         try:
-            with fs.open(f"datasets/{REPO}/{path}", "rb") as fh:
-                pf = pq.ParquetFile(fh)
-                return path, pf.metadata.num_rows, list(pf.schema_arrow.names), None
+            num_rows, names, _ = _read_parquet_with_retry(fs, path)
+            return path, num_rows, names, None
         except Exception as exc:  # noqa: BLE001
             return path, 0, None, exc
 
-    with concurrent.futures.ThreadPoolExecutor(max_workers=16) as ex:
+    with concurrent.futures.ThreadPoolExecutor(max_workers=4) as ex:
         results = list(ex.map(_check_one, shards))
 
     for path, rows, names, exc in results:
@@ -267,8 +364,7 @@ def check_no_duplicate_identities(files: list[str], report: Report, token: str |
 
     def _read_keys(path: str) -> tuple[str, int, set[tuple[str, str, str]], Exception | None]:
         try:
-            with fs.open(f"datasets/{REPO}/{path}", "rb") as fh:
-                table = pq.read_table(fh, columns=["source_job_id", "posting_date"])
+            num_rows, _, table = _read_parquet_with_retry(fs, path, columns=["source_job_id", "posting_date"])
             source = path.split("source=", 1)[1].split("/", 1)[0]
             local_keys = set()
             for sid, pdate in zip(
@@ -277,11 +373,11 @@ def check_no_duplicate_identities(files: list[str], report: Report, token: str |
                 strict=False,
             ):
                 local_keys.add((source, str(sid), str(pdate)[:10]))
-            return path, table.num_rows, local_keys, None
+            return path, num_rows, local_keys, None
         except Exception as exc:  # noqa: BLE001
             return path, 0, set(), exc
 
-    with concurrent.futures.ThreadPoolExecutor(max_workers=16) as ex:
+    with concurrent.futures.ThreadPoolExecutor(max_workers=4) as ex:
         results = list(ex.map(_read_keys, shards))
 
     for path, _, _, exc in results:
@@ -324,8 +420,7 @@ def main() -> int:
     print(f"corpus repo: {REPO}  ({len(files)} files)\n")
 
     check_sources_have_shards(files, report)
-    check_shard_schema(files, report, token)
-    check_no_duplicate_identities(files, report, token)
+    check_shards_single_pass(files, report, token)
     check_state_snapshot(files, report)
     check_dumps(files, report)
     check_translations(report, token)

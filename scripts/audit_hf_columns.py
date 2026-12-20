@@ -53,7 +53,7 @@ TOKEN_PATH = Path(os.getenv("HF_TOKEN_PATH", "")) or ROOT.parent / "Hugging_Face
 _TOKEN_CANDIDATES = [
     ROOT.parent / "Hugging_Face_token.txt",
     ROOT.parent.parent / "Hugging_Face_token.txt",
-    Path(r"D:\Research_Project\JobMarketAnalysisPlatform\DataBase\Hugging_Face_token.txt"),
+    Path(r"D:\Research_Project\API\Hugging_Face_token.txt"),
 ]
 HF_TOKEN: str = ""
 for _c in _TOKEN_CANDIDATES:

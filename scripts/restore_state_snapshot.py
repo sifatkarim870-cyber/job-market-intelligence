@@ -37,7 +37,7 @@ STATE_PREFIX = "state/"
 #: Where the write token is read from when the environment does not supply one.
 #: A hardcoded Windows path here once made every CI job fail on a machine that
 #: has no such path -- see _resolve_token().
-TOKEN_FILE = pathlib.Path(r"D:\Research_Project\JobMarketAnalysisPlatform\DataBase\Hugging_Face_token.txt")
+TOKEN_FILE = pathlib.Path(r"D:\Research_Project\API\Hugging_Face_token.txt")
 
 
 def _resolve_token() -> str:

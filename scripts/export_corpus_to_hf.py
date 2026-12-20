@@ -79,7 +79,7 @@ def local_token() -> str:
         val = os.environ.get(var)
         if val and val.strip():
             return val.strip()
-    p = pathlib.Path(r"D:\Research_Project\JobMarketAnalysisPlatform\DataBase\Hugging_Face_token.txt")
+    p = pathlib.Path(r"D:\Research_Project\API\Hugging_Face_token.txt")
     return p.read_text(encoding="utf-8").strip()
 
 
@@ -143,34 +143,52 @@ def check_against_database(rows: int, engine) -> None:
 
 
 def build(engine, work: pathlib.Path, dt_partition: str) -> tuple[int, int, list[str]]:
-    """Write one shard per source from the local database.
+    """Write one shard per source from the local database using a single streamed query.
 
     Returns (rows, bytes, source codes written).
     """
     import pyarrow.parquet as pq
 
-    codes = _sources_of(engine)
     total_rows = total_bytes = 0
     written: list[str] = []
-    for code in sorted(codes):
-        rows = _fetch_source(engine, code)
-        if not rows:
-            logger.info("  {:<16} 0 rows", code)
-            continue
 
-        table = to_arrow(rows, "local")
+    def _flush(code: str, buf: list[tuple]) -> None:
+        nonlocal total_rows, total_bytes
+        if not buf:
+            return
+        table = to_arrow(buf, "local")
         out = work / "shards" / f"source={code}" / f"dt={dt_partition}" / "part-0.parquet"
         out.parent.mkdir(parents=True, exist_ok=True)
         pq.write_table(table, out, compression="snappy")
-        total_rows += len(rows)
+        total_rows += len(buf)
         total_bytes += out.stat().st_size
         written.append(code)
-        logger.info(
-            "  {:<16} {:>7,} rows  {:>8.1} KB",
-            code,
-            len(rows),
-            out.stat().st_size / 1024,
+        if len(written) % 500 == 0 or len(buf) >= 1000:
+            logger.info(
+                "  {:<16} {:>7,} rows  {:>8.1f} KB (sources={:,})",
+                code,
+                len(buf),
+                out.stat().st_size / 1024,
+                len(written),
+            )
+
+    current_code: str | None = None
+    buf: list[tuple] = []
+    with engine.connect() as conn:
+        result = conn.execution_options(stream_results=True, yield_per=10_000).execute(
+            text(SHARD_SELECT + " ORDER BY s.source_code")
         )
+        for row in result:
+            tup = tuple(row)
+            code = tup[1]
+            if current_code is not None and code != current_code:
+                _flush(current_code, buf)
+                buf.clear()
+            current_code = code
+            buf.append(tup)
+        if current_code is not None and buf:
+            _flush(current_code, buf)
+
     return total_rows, total_bytes, written
 
 
@@ -249,10 +267,23 @@ def main(argv: list[str] | None = None) -> int:
             logger.info("--dry-run: nothing uploaded or deleted")
             return 0
 
+        import time
+
         from huggingface_hub import CommitOperationDelete, HfApi
 
         api = HfApi(token=local_token())
-        existing = list(api.list_repo_files(REPO, repo_type="dataset"))
+        existing: list[str] = []
+        for attempt in range(6):
+            try:
+                existing = list(api.list_repo_files(REPO, repo_type="dataset"))
+                break
+            except Exception as exc:  # noqa: BLE001
+                if ("429" in str(exc) or "Too Many Requests" in str(exc)) and attempt < 5:
+                    wait_s = min(300, 60 * (attempt + 1))
+                    logger.warning("HF 429 on list_repo_files; sleeping {}s...", wait_s)
+                    time.sleep(wait_s)
+                    continue
+                raise
         stale = [f for f in existing if f.endswith(".parquet") and f.split("/", 1)[0] in SHARD_TREES]
 
         # Determine which old shards will become superseded once we upload.
@@ -270,22 +301,41 @@ def main(argv: list[str] | None = None) -> int:
         if args.keep_local_tree:
             delete = [f for f in delete if not f.startswith("shards_local/")]
 
-        logger.info("uploading snapshot to {}", REPO)
-        api.upload_folder(
-            folder_path=str(work / "shards"),
+        logger.info("uploading snapshot to {} via upload_large_folder", REPO)
+        api.upload_large_folder(
             repo_id=REPO,
+            folder_path=str(work),
             repo_type="dataset",
-            path_in_repo="shards",
-            commit_message=f"full local snapshot {dt_partition}: {rows:,} rows",
+            allow_patterns="shards/**",
+            num_workers=4,
+            print_report_every=60,
         )
         if delete:
-            logger.info("deleting {} superseded shard file(s) in one commit", len(delete))
-            api.create_commit(
-                repo_id=REPO,
-                repo_type="dataset",
-                commit_message=f"full local snapshot {dt_partition}: {rows:,} rows — prune superseded shards",
-                operations=[CommitOperationDelete(path_in_repo=f) for f in delete],
-            )
+            import time
+
+            logger.info("deleting {} superseded shard file(s) in batches", len(delete))
+            batch_size = 5000
+            for idx in range(0, len(delete), batch_size):
+                chunk = delete[idx : idx + batch_size]
+                for attempt in range(6):
+                    try:
+                        api.create_commit(
+                            repo_id=REPO,
+                            repo_type="dataset",
+                            commit_message=(
+                                f"full local snapshot {dt_partition}: {rows:,} rows"
+                                f" — prune superseded shards ({idx + 1}-{idx + len(chunk)})"
+                            ),
+                            operations=[CommitOperationDelete(path_in_repo=f) for f in chunk],
+                        )
+                        break
+                    except Exception as exc:  # noqa: BLE001
+                        if ("429" in str(exc) or "Too Many Requests" in str(exc)) and attempt < 5:
+                            wait_s = min(300, 30 * (attempt + 1))
+                            logger.warning("HF 429 on delete commit; sleeping {}s...", wait_s)
+                            time.sleep(wait_s)
+                            continue
+                        raise
 
         logger.info("done: HF now mirrors {} local rows", f"{rows:,}")
     finally:

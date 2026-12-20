@@ -47,7 +47,7 @@ import duckdb
 OVERLAY_REPO = "Shifat2110724169/job-market-intel-translations"
 OVERLAY_FILE = "translations.parquet"
 
-TOKEN_FILE = pathlib.Path(__file__).resolve().parents[2] / "Hugging_Face_token.txt"
+TOKEN_FILE = pathlib.Path(r"D:\Research_Project\API\Hugging_Face_token.txt")
 
 #: One row per (source_code, source_job_id), HEAD winning.
 #:

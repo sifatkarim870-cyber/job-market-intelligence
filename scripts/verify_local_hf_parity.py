@@ -62,6 +62,7 @@ def _resolve_token() -> str | None:
     if env_file:
         candidates.append(pathlib.Path(env_file))
     # scripts/ -> repo root -> DataBase/, where the token file has always lived.
+    candidates.append(pathlib.Path(__file__).resolve().parents[3] / "API" / "Hugging_Face_token.txt")
     candidates.append(pathlib.Path(__file__).resolve().parents[2] / "Hugging_Face_token.txt")
     for path in candidates:
         if path.exists():

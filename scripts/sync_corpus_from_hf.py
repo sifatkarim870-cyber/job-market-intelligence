@@ -46,7 +46,7 @@ from datetime import UTC, datetime
 from pathlib import Path
 
 DEFAULT_REPO = "Shifat2110724169/job-market-intel-corpus"
-DEFAULT_TOKEN_FILE = Path(r"D:\Research_Project\JobMarketAnalysisPlatform\DataBase\Hugging_Face_token.txt")
+DEFAULT_TOKEN_FILE = Path(r"D:\Research_Project\API\Hugging_Face_token.txt")
 DEFAULT_DEST = Path(r"D:\Research_Project\JobMarketAnalysisPlatform\DataBase\corpus_backup")
 MANIFEST_NAME = "manifest.json"
 

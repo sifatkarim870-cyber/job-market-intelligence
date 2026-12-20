@@ -56,7 +56,7 @@ def local_token() -> str:
         val = os.environ.get(var)
         if val and val.strip():
             return val.strip()
-    p = pathlib.Path(r"D:\Research_Project\JobMarketAnalysisPlatform\DataBase\Hugging_Face_token.txt")
+    p = pathlib.Path(r"D:\Research_Project\API\Hugging_Face_token.txt")
     return p.read_text(encoding="utf-8").strip()
 
 

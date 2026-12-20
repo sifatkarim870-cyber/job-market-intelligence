@@ -198,7 +198,7 @@ def _token() -> str:
     # which is what CI provides. On the laptop the token lives in a file that
     # nothing points at by default, so fall back to it before giving up -- the
     # same order restore_state_snapshot.py uses.
-    default_file = pathlib.Path(r"D:\Research_Project\JobMarketAnalysisPlatform\DataBase\Hugging_Face_token.txt")
+    default_file = pathlib.Path(r"D:\Research_Project\API\Hugging_Face_token.txt")
     if default_file.exists():
         return default_file.read_text(encoding="utf-8").strip()
     raise SystemExit("no HF token: set HF_TOKEN, or CORPUS_HF_TOKEN, or CORPUS_HF_TOKEN_FILE")
