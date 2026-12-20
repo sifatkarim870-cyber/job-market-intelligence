@@ -52,6 +52,9 @@ jobs:
       - name: ruff format --check
         run: uv run ruff format --check .
 
+      - name: mypy src
+        run: uv run mypy src
+
   test:
     name: Tests (pytest)
     runs-on: ubuntu-latest
