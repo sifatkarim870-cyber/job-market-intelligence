@@ -43,8 +43,11 @@ jobs:
         with:
           python-version: "3.11"
 
+      # --extra selenium as well as dev/test: mypy src type-checks
+      # scrapers/indeed/client.py and scrapers/browser_scraper/client.py, which
+      # import selenium at runtime; without it mypy reports import-not-found.
       - name: Install
-        run: uv sync --extra dev --extra test
+        run: uv sync --extra dev --extra test --extra selenium
 
       - name: ruff check
         run: uv run ruff check .
