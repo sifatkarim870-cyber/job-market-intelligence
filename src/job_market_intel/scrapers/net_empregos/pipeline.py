@@ -19,7 +19,7 @@ strict=False)``, which tolerates control characters inside strings.
 
 from __future__ import annotations
 
-from typing import Any
+from typing import TYPE_CHECKING, Any
 
 from loguru import logger
 from pydantic import BaseModel, Field
@@ -37,7 +37,10 @@ from job_market_intel.validation.net_empregos_validator import (
 
 # Imported lazily inside __init__: the cleaner imports this package's models via
 # __init__, which imports this module -- a top-level import here is circular.
-NetEmpregosCleaner = None
+
+
+if TYPE_CHECKING:
+    from job_market_intel.cleaning.net_empregos_cleaner import NetEmpregosCleaner
 
 
 class NetEmpregosPipelineRunResult(BaseModel):

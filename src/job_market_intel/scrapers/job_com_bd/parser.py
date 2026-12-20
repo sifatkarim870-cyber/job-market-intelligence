@@ -62,7 +62,7 @@ class JobComBdParser:
         company = comp_el.get_text(strip=True) if comp_el else None
         if not company:
             # Check page title fallback: "Job Title - Company Name"
-            if soup.title and " - " in soup.title.string:
+            if soup.title and soup.title.string and " - " in soup.title.string:
                 company = soup.title.string.split(" - ", 1)[1].strip()
         company = company or "Undisclosed Organization"
 
@@ -131,10 +131,10 @@ class JobComBdParser:
             single_m = re.search(r"([0-9]{2,3}(?:,[0-9]{3})+)", sal_raw)
             if single_m:
                 try:
-                    val = float(single_m.group(1).replace(",", ""))
-                    if val > 1000:
-                        sal_min = val
-                        sal_max = val
+                    sal_val = float(single_m.group(1).replace(",", ""))
+                    if sal_val > 1000:
+                        sal_min = sal_val
+                        sal_max = sal_val
                         sal_disclosed = True
                 except (ValueError, TypeError):
                     pass

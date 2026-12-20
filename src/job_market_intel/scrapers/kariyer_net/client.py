@@ -153,7 +153,7 @@ class KariyerNetClient:
             if base and base not in bases:
                 bases.append(base)
 
-        last_error: KariyerNetFetchError | None = None
+        last_error: KariyerNetFetchError | KariyerNetResponseError | None = None
         for base in bases:
             url = f"{base.rstrip('/')}{self._settings.detail_path}?jobId={job_id}"
             try:

@@ -138,18 +138,14 @@ class GreenhouseCleaner:
             # single-URL fallback the Remotive cleaner documents.
             apply_url=raw_job.absolute_url,
             original_url=raw_job.absolute_url,
-            posting_date=raw_job.first_published or raw_job.updated_at,
-            raw_posting_date_text=(
-                (raw_job.first_published or raw_job.updated_at).isoformat()
-                if (raw_job.first_published or raw_job.updated_at)
-                else None
-            ),
+            posting_date=(published_dt := raw_job.first_published or raw_job.updated_at),
+            raw_posting_date_text=(published_dt.isoformat() if published_dt is not None else None),
             # closing_date intentionally omitted: Greenhouse exposes no
             # posting-expiration field.
             data_quality_score=_compute_data_quality_score(
                 salary_disclosed=salary_disclosed,
                 location_cleaned=location_cleaned,
-                skills=skills,
+                skills=[s for s in skills if s],
                 word_count=word_count,
             ),
             raw_payload=raw_job.model_dump(mode="json"),

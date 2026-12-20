@@ -199,7 +199,7 @@ def parse_detail(slug: str, html: str, url: str | None = None, listing_page: int
             "page_bytes": len(html or ""),
             "overview": overview,
             "title_tag": soup.title.get_text(" ", strip=True) if soup.title else None,
-            "og_title": (soup.find("meta", property="og:title") or {}).get("content"),
+            "og_title": (og_tag.get("content") if (og_tag := soup.find("meta", property="og:title")) else None),
             "derived_posted_date": posted_date.isoformat() if posted_date else None,
         },
     )

@@ -102,8 +102,8 @@ def _extract_rows(soup: BeautifulSoup) -> dict[str, str]:
         "Category",
         "Salary",
     ):
-        for el in soup.find_all(string=re.compile(rf"\b{re.escape(label)}\b", re.I)):
-            parent = el.parent
+        for node in soup.find_all(string=re.compile(rf"\b{re.escape(label)}\b", re.I)):
+            parent = node.parent
             if parent is None:
                 continue
             txt = parent.get_text(" ", strip=True)

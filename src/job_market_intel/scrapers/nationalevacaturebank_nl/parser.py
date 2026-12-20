@@ -135,9 +135,9 @@ def _text(value: Any) -> str | None:
         return _text(value.get("name"))
     if isinstance(value, list):
         for item in value:
-            text = _text(item)
-            if text:
-                return text
+            item_text = _text(item)
+            if item_text:
+                return item_text
     return None
 
 

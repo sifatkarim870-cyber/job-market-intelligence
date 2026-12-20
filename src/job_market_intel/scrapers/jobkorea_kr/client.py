@@ -74,7 +74,7 @@ class JobkoreaClient:
             soup = BeautifulSoup(html, "html.parser")
             page_links = 0
             for a in soup.find_all("a", href=True):
-                match = _JOB_ID_RE.search(a["href"])
+                match = _JOB_ID_RE.search(str(a["href"]))
                 if match:
                     job_id = match.group(1)
                     if job_id not in discovered:

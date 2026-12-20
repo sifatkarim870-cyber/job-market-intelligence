@@ -56,7 +56,8 @@ class HasSourceJobId(Protocol):
     (see the module docstring).
     """
 
-    source_job_id: str
+    @property
+    def source_job_id(self) -> str: ...
 
 
 class BatchValidationReport(BaseModel):

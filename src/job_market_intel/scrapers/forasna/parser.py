@@ -86,7 +86,7 @@ def parse_listing(html: str) -> list[tuple[str, str]]:
     out: list[tuple[str, str]] = []
     seen: set[str] = set()
     for a in soup.find_all("a", href=True):
-        href = a["href"] or ""
+        href = str(a["href"] or "")
         match = _JOB_PATH_RE.search(href)
         if match is None:
             continue
@@ -175,7 +175,7 @@ def _page_description(soup: BeautifulSoup) -> str | None:
         if block is None:
             continue
         for sibling in block.find_all(recursive=False):
-            if sibling is heading or sibling.find(heading) is not None:
+            if sibling is heading or heading in sibling.descendants:
                 continue
             # The requirements block is a sibling of the body and is long
             # enough to pass the length threshold, so it is excluded by its

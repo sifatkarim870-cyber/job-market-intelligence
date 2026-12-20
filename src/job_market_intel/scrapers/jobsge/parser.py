@@ -274,7 +274,7 @@ def parse_listing(html: str, page: int = 1) -> dict[str, dict]:
                 break
         if anchor is None:
             continue
-        match = _AD_ID_RE.search(anchor["href"])
+        match = _AD_ID_RE.search(str(anchor["href"]))
         if match is None:
             continue
         ad_id = match.group(1)

@@ -353,7 +353,7 @@ def _detail_meta(soup: BeautifulSoup) -> dict[str, str]:
     out: dict[str, str] = {}
     for li in soup.select("ul.job-detail_list li"):
         img = li.find("img")
-        alt = (img.get("alt") if img is not None else "") or ""
+        alt = str(img.get("alt") if img is not None else "")
         field = _META_ALTS.get(alt.strip().lower())
         if field is None:
             continue

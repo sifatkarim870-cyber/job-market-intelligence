@@ -44,7 +44,7 @@ class HtmlScraperPipeline:
         source_code: str,
         settings: HtmlScraperSettings | None = None,
         validation_settings: Any | None = None,
-        client: HtmlScraperClient | None = None,
+        client: Any | None = None,
         parser: HtmlScraperParser | None = None,
         validator: Any | None = None,
         cleaner: Any | None = None,

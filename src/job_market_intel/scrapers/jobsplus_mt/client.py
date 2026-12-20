@@ -77,7 +77,7 @@ class JobsplusMtClient:
 
             new_count = 0
             for li in items:
-                job_id = (li.get("id") or "").strip()
+                job_id = str(li.get("id") or "").strip()
                 if not job_id or not job_id.isdigit():
                     continue
                 if job_id not in discovered:

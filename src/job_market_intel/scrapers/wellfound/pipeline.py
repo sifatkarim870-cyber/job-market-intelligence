@@ -37,10 +37,9 @@ from job_market_intel.validation.wellfound_validator import (
 
 # Imported lazily inside __init__: the cleaner imports this package's models via
 # __init__, which imports this module -- a top-level import here is circular.
-WellfoundCleaner = None
 
 if TYPE_CHECKING:
-    pass
+    from job_market_intel.cleaning.wellfound_cleaner import WellfoundCleaner
 
 
 class WellfoundPipelineRunResult(BaseModel):

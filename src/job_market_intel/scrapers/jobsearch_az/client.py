@@ -303,7 +303,6 @@ class JobSearchAzClient:
         urls = [f"{self._settings.base_url}{meta['path']}" for _, meta in selected]
 
         rendered: dict[str, str] = {}
-        failures: dict[str, str] = {}
         if self._settings.fetch_description and urls:
             try:
                 rendered, render_failures = self._render_many(urls)

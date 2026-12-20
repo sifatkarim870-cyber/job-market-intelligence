@@ -43,7 +43,7 @@ class OccComMxPipeline(HtmlScraperPipeline):
         browser_site_config = site_config or load_browser_site_config(source_code, browser_settings.sites_dir)
         super().__init__(
             source_code=source_code,
-            settings=browser_settings,  # type: ignore[arg-type]
+            settings=browser_settings,
             validation_settings=validation_settings,
             client=client or OccComMxClient(source_code, browser_settings, browser_site_config),
             parser=parser,

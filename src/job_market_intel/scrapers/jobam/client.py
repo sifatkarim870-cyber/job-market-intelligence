@@ -166,7 +166,7 @@ class JobAmClient:
         requirement does the final skipping.
         """
         try:
-            return self._request(url).text  # type: ignore[union-attr]
+            return self._request(url).text
         except PermanentHTTPError as exc:
             logger.debug(
                 "Job.am job {} detail page permanently unavailable ({}); treating as a dead listing.",
@@ -216,7 +216,7 @@ class JobAmClient:
         """
         response = self._get(self._settings.list_url, what="job list")
         try:
-            payload = response.json()  # type: ignore[union-attr]
+            payload = response.json()  # type: ignore[attr-defined]
         except ValueError as exc:
             raise JobAmResponseError(
                 f"Job.am job list returned non-JSON body ({exc}). The API's response shape may have changed."

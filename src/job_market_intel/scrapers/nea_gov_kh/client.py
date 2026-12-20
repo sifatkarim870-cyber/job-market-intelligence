@@ -85,6 +85,7 @@ class NeaGovKhClient:
         return status, text
 
     def _get_once(self, url: str) -> tuple[int, str]:
+        assert self._session is not None
         try:
             response = self._session.get(
                 url,
@@ -96,6 +97,7 @@ class NeaGovKhClient:
         return self._classify(response, url)
 
     def _post_once(self, url: str, data: dict[str, str]) -> tuple[int, str]:
+        assert self._session is not None
         try:
             response = self._session.post(
                 url,

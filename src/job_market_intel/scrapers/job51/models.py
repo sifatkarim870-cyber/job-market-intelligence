@@ -206,18 +206,20 @@ class RawJob51Job(BaseModel):
         if isinstance(location, str) and not location.strip():
             location = None
 
-        return cls(
-            jobId=entry.get("jobId"),
-            jobName=entry.get("jobName") or "",
-            company_name=company.strip(),
-            companyLogo=entry.get("companyLogo"),
-            jobAreaString=location,
-            jobHref=entry.get("jobHref") or "",
-            issueDateString=entry.get("issueDateString"),
-            termStr=entry.get("termStr"),
-            jobDescribe=entry.get("jobDescribe"),
-            jobSalaryMin=entry.get("jobSalaryMin"),
-            jobSalaryMax=entry.get("jobSalaryMax"),
-            provideSalaryString=entry.get("provideSalaryString"),
-            raw_payload=entry,
+        return cls.model_validate(
+            {
+                "jobId": entry.get("jobId"),
+                "jobName": entry.get("jobName") or "",
+                "company_name": company.strip(),
+                "companyLogo": entry.get("companyLogo"),
+                "jobAreaString": location,
+                "jobHref": entry.get("jobHref") or "",
+                "issueDateString": entry.get("issueDateString"),
+                "termStr": entry.get("termStr"),
+                "jobDescribe": entry.get("jobDescribe"),
+                "jobSalaryMin": entry.get("jobSalaryMin"),
+                "jobSalaryMax": entry.get("jobSalaryMax"),
+                "provideSalaryString": entry.get("provideSalaryString"),
+                "raw_payload": entry,
+            }
         )

@@ -217,8 +217,8 @@ class EmploiCiParser:
         desc_elem = soup.find("div", class_="job-description")
         if desc_elem:
             desc_text = desc_elem.get_text("\n", strip=True)
-        elif json_ld.get("description"):
-            desc_soup = BeautifulSoup(json_ld.get("description"), "html.parser")
+        elif isinstance(raw_desc := json_ld.get("description"), str) and raw_desc:
+            desc_soup = BeautifulSoup(raw_desc, "html.parser")
             desc_text = desc_soup.get_text("\n", strip=True)
         else:
             fallback_elem = soup.find(class_=re.compile(r"job-detail|description|job-content", re.I))

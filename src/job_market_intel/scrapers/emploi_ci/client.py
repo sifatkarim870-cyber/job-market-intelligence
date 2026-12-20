@@ -91,7 +91,7 @@ class EmploiCiClient:
             soup = BeautifulSoup(html, "html.parser")
             page_links = 0
             for a in soup.find_all("a", href=True):
-                href = a["href"].strip()
+                href = str(a["href"]).strip()
                 match = _JOB_LINK_RE.search(href)
                 if match:
                     job_id = match.group(1)

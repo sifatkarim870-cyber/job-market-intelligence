@@ -37,10 +37,9 @@ from job_market_intel.validation.builtin_validator import (
 
 # Imported lazily inside __init__: the cleaner imports this package's models via
 # __init__, which imports this module -- a top-level import here is circular.
-BuiltInCleaner = None
 
 if TYPE_CHECKING:
-    pass
+    from job_market_intel.cleaning.builtin_cleaner import BuiltInCleaner
 
 
 class BuiltInPipelineRunResult(BaseModel):

@@ -233,7 +233,7 @@ def build_location(payload: dict[str, Any], job_posting: dict[str, Any]) -> str:
             bedrijf = tewerkstelling.get("bedrijfsLocatie") or {}
             structured = bedrijf.get("gestructureerdAdres") or {}
             locality = clean_text(structured.get("gemeente"))
-    if not locality:
+    if not locality and listing is not None:
         locality = clean_text(listing.get("tewerkstellingsLocatieRegioOfAdres"))
 
     locality = _titlecase_or_blank(locality)

@@ -5,15 +5,11 @@ Uses plain HTTP (requests) + CSS selectors configured per site. No browser neede
 
 from __future__ import annotations
 
-import codecs
 import json
 import re
 import time
-import zlib
-from html import escape, unescape
-from html.parser import HTMLParser
 from typing import Any
-from urllib.parse import quote, urljoin, urlparse
+from urllib.parse import quote, urljoin
 from xml.etree import ElementTree
 
 import requests
@@ -29,6 +25,32 @@ from .config import (
     load_site_config,
 )
 from .exceptions import HtmlScraperFetchError, HtmlScraperResponseError
+from .html_helpers import (
+    _document_charset,
+    _extract_attr,
+    _extract_links_from_html,
+    _extract_text,
+    _is_job_url,
+    _is_offsite_social,
+    _LinkExtractor,
+    _response_text,
+)
+from .json_helpers import (
+    _as_number,
+    _discovery_key,
+    _fill_json_template,
+    _inflate_indexed_zlib,
+    _mapped_value,
+    _salary_band,
+    _string_of,
+    _structured_salary_html,
+    _xml_element_value,
+    _xml_local_name,
+    _xml_to_obj,
+    dotted,
+    mapped_json_html,
+    walk_dotted,
+)
 from .jsonld import json_ld_job_posting as _json_ld_job_posting
 
 #: Both HTTP libraries raise their own transport error, and curl_cffi's
@@ -85,439 +107,29 @@ _CHALLENGE_MARKERS = (
     "attention required",
 )
 
-
-def _extract_attr(element, attr: str) -> str | None:
-    """Extract an attribute value from a BeautifulSoup element."""
-    if element is None:
-        return None
-    val = element.get(attr)
-    return val.strip() if val else None
-
-
-def _extract_text(element) -> str | None:
-    """Extract cleaned text from a BeautifulSoup element."""
-    if element is None:
-        return None
-    text = element.get_text(" ", strip=True)
-    return text.strip() if text else None
-
-
-def _is_offsite_social(url: str) -> bool:
-    """Social/profile links are never a posting on the board being scraped."""
-    from job_market_intel.validation.html_scraper_quality import OFFSITE_HOSTS
-
-    host = urlparse(url).netloc.lower()
-    host = host[4:] if host.startswith("www.") else host
-    return any(host == h or host.endswith("." + h) for h in OFFSITE_HOSTS)
-
-
-def _is_job_url(url: str) -> bool:
-    """Heuristic: does this URL look like a job detail page?
-
-    Section URLs are rejected explicitly. Without that, the auto-detect pass
-    happily returns ``/job-search/operations-jobs`` and ``/jobs/today/`` --
-    category pages that mention "job" and were stored as postings.
-    """
-    from job_market_intel.validation.html_scraper_quality import (
-        SECTION_FRAGMENTS,
-        SECTION_SEGMENTS,
-        has_job_keyword,
-    )
-
-    path = urlparse(url).path.lower()
-    if len(path) <= 1:  # just "/"
-        return False
-    if not has_job_keyword(path):
-        return False
-    for fragment in SECTION_FRAGMENTS:
-        if fragment in path:
-            return False
-    segments = [s for s in path.split("/") if s]
-    last = segments[-1]
-    if last in SECTION_SEGMENTS:
-        return False
-    # "/en/ads/sri-lanka/driver-jobs", "/jobs-in-nepal/marketing-sales-jobs-in-nepal"
-    return not (last.endswith(("-jobs", "-job")) or "-jobs-in-" in last)
-
-
-class _LinkExtractor(HTMLParser):
-    """Collect every anchor whose URL looks like a job detail page."""
-
-    def __init__(self, base_url: str) -> None:
-        super().__init__()
-        self.base_url = base_url
-        self.links: list[tuple[str, str]] = []  # (url, text)
-        self._current_href: str | None = None
-        self._text_parts: list[str] = []
-
-    def handle_starttag(self, tag, attrs):
-        if tag != "a":
-            return
-        self._current_href = dict(attrs).get("href")
-        self._text_parts = []
-
-    def handle_data(self, data):
-        if self._current_href:
-            self._text_parts.append(data.strip())
-
-    def handle_endtag(self, tag):
-        if tag != "a" or not self._current_href:
-            return
-        full_url = urljoin(self.base_url, self._current_href)
-        text = " ".join(self._text_parts).strip()
-        if _is_job_url(full_url):
-            self.links.append((full_url, text))
-        self._current_href = None
-        self._text_parts = []
-
-
-def _extract_links_from_html(html: str, base_url: str) -> list[tuple[str, str]]:
-    """Extract all job-looking links from HTML."""
-    parser = _LinkExtractor(base_url)
-    parser.feed(html)
-    return parser.links
-
-
-_META_CHARSET = re.compile(
-    rb"""<meta[^>]+charset\s*=\s*["']?([-\w.:]+)""",
-    re.IGNORECASE,
-)
-
-
-def _document_charset(content: bytes) -> str | None:
-    """The charset a page declares about itself in its ``<meta>`` tags.
-
-    Empleos.net sends ``Content-Type: text/html; charset=`` (note the empty
-    value), which requests treats as a real but empty encoding and decodes as
-    ASCII, turning every Spanish accent into ``?``. The document itself says
-    ``<meta charset="windows-1252">``, so read that instead.
-    """
-    match = _META_CHARSET.search(content[:4096])
-    if not match:
-        return None
-    name = match.group(1).decode("ascii", "ignore").strip().lower()
-    try:
-        codecs.lookup(name)
-    except LookupError:
-        return None
-    return name
-
-
-def _response_text(resp: requests.Response) -> str:
-    """Decode a response, honouring the page's own charset declaration.
-
-    ikman.lk returns ``Content-Type: text/html`` with no charset and no meta
-    charset, so requests falls back to ISO-8859-1 and Sinhala titles arrive as
-    mojibake. Override that fallback only when the bytes really are UTF-8, so a
-    page that is genuinely Latin-1 is left alone.
-    """
-    ctype = resp.headers.get("content-type", "").lower()
-    declared = ""
-    if "charset=" in ctype:
-        declared = ctype.split("charset=", 1)[1].split(";")[0].strip(" '\"")
-    encoding = (resp.encoding or "").strip()
-    if not declared or not encoding:
-        document = _document_charset(resp.content)
-        if document:
-            resp.encoding = document
-        elif not encoding or encoding.lower() == "iso-8859-1":
-            try:
-                resp.content.decode("utf-8")
-            except UnicodeDecodeError:
-                if not encoding:
-                    resp.encoding = resp.apparent_encoding
-            else:
-                resp.encoding = "utf-8"
-    return resp.text
-
-
-def mapped_json_html(site_config: SiteConfig, payload: Any, url: str, listing: dict | None = None) -> str:
-    """Render mapped JSON fields into the minimal HTML the parser expects.
-
-    Two frameworks reach this point: the HTTP client when a board's data lives
-    at an API or in an attribute, and the browser client when the rendered page
-    publishes a schema.org ``JobPosting`` block instead of usable markup.
-    Rendering the mapped fields keeps the parser, quality filter and validator
-    on one path instead of growing a second JSON-to-model mapper.
-    """
-    mapping = site_config.detail_json_map
-    if not mapping:
-        return ""
-
-    def text_of(value: str | list[str]) -> str:
-        paths = value if isinstance(value, list) else [value]
-        parts = []
-        for path in paths:
-            found = _mapped_value(payload, path, listing)
-            if isinstance(found, list):
-                parts.extend(str(item) for item in found if item not in (None, ""))
-            elif found not in (None, ""):
-                parts.append(str(found))
-        return "\n".join(parts)
-
-    # A feed that splits the place into fields (Gupy sends ``city`` and
-    # ``state``) still means one location line, so its parts are comma-joined;
-    # a multi-part description stays a sequence of blocks separated by newlines.
-    def location_of(value: str | list[str]) -> str:
-        parts = [part.strip() for part in text_of(value).split("\n") if part.strip()]
-        return ", ".join(parts)
-
-    # Feeds often deliver already HTML-escaped text ("Copiap&oacute;");
-    # unescape first, then escape for the wrapper, so the parser sees the
-    # real character instead of a literal entity.
-    def plain(value: str | list[str]) -> str:
-        return escape(unescape(text_of(value)))
-
-    title = plain(mapping.get("title", ""))
-    company = plain(mapping.get("company", ""))
-    if not company.strip():
-        # A per-company ATS feed names the employer only in its URL slug; the
-        # site config supplies the constant so records are not "Unknown".
-        company = escape(unescape(site_config.detail_company_constant.strip()))
-    location = escape(unescape(location_of(mapping.get("location", ""))))
-    employment_type = plain(mapping.get("employment_type", ""))
-    description = text_of(mapping.get("description", ""))
-    if site_config.detail_html_unescape:
-        # Boards like Greenhouse double-encode the body ("&lt;div&gt;"); decode
-        # once so the parser strips real markup instead of storing literal tags.
-        description = unescape(description)
-    posted_date = plain(mapping.get("posted_date", ""))
-    closing_date = plain(mapping.get("closing_date", ""))
-    salary = plain(mapping.get("salary", ""))
-    salary_attrs, salary_text = _structured_salary_html(site_config, payload, listing)
-    if not salary:
-        salary = salary_text
-    return (
-        "<html><body>"
-        f"<h1>{title}</h1>"
-        f"<div id='company'>{company}</div>"
-        f"<div id='location'>{location}</div>"
-        f"<div id='employment_type'>{employment_type}</div>"
-        f"<div id='description'>{description}</div>"
-        f"<div id='posted_date'>{posted_date}</div>"
-        f"<div id='closing_date'>{closing_date}</div>"
-        f"<div id='salary'{salary_attrs}>{salary}</div>"
-        f"<a href='{escape(url)}'>apply</a>"
-        "</body></html>"
-    )
-
-
-def _structured_salary_html(site_config: SiteConfig, payload: Any, listing: dict | None) -> tuple[str, str]:
-    """Render a mapped ``baseSalary`` as node attributes plus readable text.
-
-    The framework hands the parser text, so a numeric salary would otherwise
-    reach the cleaner as an unparsed string. Boards that declare
-    ``detail_json_salary`` get the numbers back as ``data-salary-*`` attributes
-    on the ``#salary`` node, which the parser lifts into the raw record; the
-    text beside them is what a human reading the rendered page sees.
-    """
-    mapping = site_config.detail_json_salary
-    if not mapping:
-        return "", ""
-    band = _salary_band(mapping, payload, listing)
-    if band is None:
-        return "", ""
-    currency, unit, minimum, maximum = band
-
-    attributes = []
-    if currency:
-        attributes.append(("data-salary-currency", currency))
-    attributes.append(("data-salary-min", f"{minimum:g}"))
-    attributes.append(("data-salary-max", f"{maximum:g}"))
-    if unit:
-        attributes.append(("data-salary-unit", unit))
-    rendered = "".join(f" {name}='{escape(value)}'" for name, value in attributes)
-
-    if minimum == maximum:
-        band_text = f"{minimum:g}"
-    else:
-        band_text = f"{minimum:g} - {maximum:g}"
-    text = " ".join(part for part in (currency, band_text, unit) if part)
-    return rendered, escape(text)
-
-
-def _salary_band(mapping: dict[str, str], payload: Any, listing: dict | None) -> tuple[str, str, float, float] | None:
-    """Resolve a mapped salary to ``(currency, unit, min, max)``.
-
-    ``baseSalary`` carries a min/max pair on most ads and a single ``value`` on
-    the rest, and the two are levelled here so the caller sees one shape.
-    ``None`` means the payload published no usable figure.
-    """
-
-    def part(name: str) -> str:
-        path = mapping.get(name, "")
-        if not path.strip():
-            return ""
-        return _string_of(_mapped_value(payload, path, listing))
-
-    def number(name: str) -> float | None:
-        return _as_number(_mapped_value(payload, mapping.get(name, ""), listing))
-
-    minimum = number("min")
-    maximum = number("max")
-    if minimum is None and maximum is None:
-        minimum = maximum = number("value")
-    if minimum is None or maximum is None:
-        return None
-    if minimum > maximum:
-        minimum, maximum = maximum, minimum
-    return part("currency"), part("unit"), minimum, maximum
-
-
-def _string_of(value: Any) -> str:
-    """One resolved value as text; a list is flattened, as the mapper does."""
-    if isinstance(value, list):
-        return ", ".join(str(item) for item in value if item not in (None, ""))
-    if isinstance(value, float) and value.is_integer():
-        return str(int(value))
-    return "" if value in (None, "") else str(value)
-
-
-def _as_number(value: Any) -> float | None:
-    """A payload value as a finite float, or ``None`` when it is not one."""
-    if value in (None, "") or isinstance(value, bool):
-        return None
-    try:
-        number = float(value)
-    except (TypeError, ValueError):
-        return None
-    if number != number or number in (float("inf"), float("-inf")):
-        return None
-    return number
-
-
-def _mapped_value(payload: Any, path: str, listing: dict | None) -> Any:
-    """Resolve a ``detail_json_map`` path, allowing ``listing.`` fields.
-
-    APIs that keep the posting body separate from its metadata (Jobbnorge
-    sends employer and place in the search feed but the ad body from
-    another host) need both payloads in one record.
-
-    A path holding ``{...}`` placeholders is a template: each placeholder is
-    resolved like a path and the result is one string. Feeds that split pay
-    into ``minimumPay`` and ``payType`` (MSD) have no single field a map entry
-    could point at, and "30.0 Hourly rate" is what the ad itself says.
-    """
-    # An unmapped field is written as an empty string in the site config, and
-    # a blank path walks into ``_dotted`` with no keys, which returns the whole
-    # payload. That put the entire API response into MSD's ``company`` div and
-    # the parser stored it as the employer name.
-    if not path.strip():
-        return None
-    if "{" in path and "}" in path:
-        return _fill_json_template(payload, path, listing)
-    if path.startswith("listing.") and listing is not None:
-        return HtmlScraperClient._dotted(listing, path[len("listing.") :])
-    return HtmlScraperClient._dotted(payload, path)
-
-
-def _fill_json_template(payload: Any, template: str, listing: dict | None) -> str:
-    """Render ``{dotted.path}`` placeholders against a JSON payload."""
-
-    def resolve(path: str) -> str:
-        if not path.strip():
-            return ""
-        if path.startswith("listing."):
-            found = HtmlScraperClient._dotted(listing or {}, path[len("listing.") :])
-        else:
-            found = HtmlScraperClient._dotted(payload, path)
-        if isinstance(found, list):
-            return ", ".join(str(item) for item in found if item not in (None, ""))
-        if isinstance(found, float) and found.is_integer():
-            # JSON has no integers, so a rate of 25 arrives as 25.0 and would
-            # render "Hourly rate 25.0" where the ad says 25.
-            return str(int(found))
-        return "" if found in (None, "") else str(found)
-
-    resolved: list[str] = []
-
-    def substitute(match: re.Match[str]) -> str:
-        value = resolve(match.group(1).strip())
-        resolved.append(value)
-        return value
-
-    rendered = re.sub(r"\{([^{}]+)\}", substitute, template)
-    # A template is the shape of one fact ("{payType} {minimumPay}"). When the
-    # board publishes none of its parts, the literal punctuation would survive
-    # as a salary reading " -  por Mes ()" on an ad that discloses no pay.
-    if resolved and not any(resolved):
-        return ""
-    return rendered
-
-
-def _discovery_key(job: dict) -> str:
-    """The identity two discovered records are compared on.
-
-    Listings are normally deduplicated by URL, but a board with no per-posting
-    page gives every record the same URL (MIFOTRA lists all open ads on one
-    screen), so identity there is the posting id the feed carries. It is also
-    the record's ``source_job_id``, which is what the database dedupes on.
-    """
-    job_id = job.get("id")
-    if job_id not in (None, ""):
-        return f"id:{job_id}"
-    return f"url:{job.get('url', '')}"
-
-
-def _xml_local_name(tag: str) -> str:
-    """The tag name without any ``{namespace}`` prefix."""
-    return tag.rsplit("}", 1)[-1]
-
-
-def _xml_element_value(element: Any) -> Any:
-    """Convert one XML element to text, a dict, or a list of either.
-
-    Repeated child tags collapse into a list, which is exactly the shape
-    :meth:`HtmlScraperClient._dotted` and the ``listing_json_*`` mapping expect.
-    """
-    children = list(element)
-    if not children:
-        return (element.text or "").strip()
-    obj: dict[str, Any] = {}
-    for child in children:
-        key = _xml_local_name(child.tag)
-        value = _xml_element_value(child)
-        if key in obj:
-            if not isinstance(obj[key], list):
-                obj[key] = [obj[key]]
-            obj[key].append(value)
-        else:
-            obj[key] = value
-    return obj
-
-
-def _xml_to_obj(text: str) -> Any:
-    """Parse an XML listing feed into nested dicts and lists.
-
-    Personio's ``<co>.jobs.personio.de/xml`` feed is the current user: it
-    carries every posting, description included, and maps onto the ordinary
-    ``listing_json_path`` / ``detail_json_map`` fields once converted.
-    """
-    root = ElementTree.fromstring(text.strip())
-    return {_xml_local_name(root.tag): _xml_element_value(root)}
-
-
-def _inflate_indexed_zlib(payload: Any) -> Any:
-    """Decode a ``{"_data_": {"0": 120, "1": 156, ...}}`` zlib envelope.
-    zlib stream becomes one value keyed by its position, and the board's own
-    bundle reassembles and inflates the bytes with pako before parsing. A
-    payload that is not that envelope is returned untouched, so the option
-    stays harmless on boards that compress only some responses.
-    """
-    if not isinstance(payload, dict) or set(payload) != {"_data_"}:
-        return payload
-    data = payload["_data_"]
-    if not isinstance(data, dict) or not data:
-        return payload
-    try:
-        raw = bytes(int(data[str(index)]) for index in range(len(data)))
-    except (KeyError, TypeError, ValueError):
-        return payload
-    try:
-        return json.loads(zlib.decompress(raw))
-    except (zlib.error, json.JSONDecodeError, UnicodeDecodeError):
-        logger.warning("html_scraper: _data_ envelope did not inflate to JSON")
-        return payload
+__all__ = [
+    "HtmlScraperClient",
+    "mapped_json_html",
+    "_LinkExtractor",
+    "_as_number",
+    "_discovery_key",
+    "_document_charset",
+    "_extract_attr",
+    "_extract_links_from_html",
+    "_extract_text",
+    "_fill_json_template",
+    "_inflate_indexed_zlib",
+    "_is_job_url",
+    "_is_offsite_social",
+    "_mapped_value",
+    "_response_text",
+    "_salary_band",
+    "_string_of",
+    "_structured_salary_html",
+    "_xml_element_value",
+    "_xml_local_name",
+    "_xml_to_obj",
+]
 
 
 class HtmlScraperClient:
@@ -598,7 +210,7 @@ class HtmlScraperClient:
             request_headers.update(headers)
         if impersonate:
             return curl_requests.request(
-                method,
+                method,  # type: ignore[arg-type]
                 url,
                 impersonate=impersonate,
                 headers=request_headers,
@@ -755,38 +367,12 @@ class HtmlScraperClient:
 
     @staticmethod
     def _dotted(value: Any, path: str) -> Any:
-        """Walk a dotted ``a.b.c`` path through nested dicts.
-
-        A segment ending in ``[]`` maps the rest of the path over a list, so
-        ``components[].text`` returns the text of every component. This is how
-        feeds that split an ad into blocks (Jobbnorge) expose one description.
-        """
-        keys = [key.strip() for key in path.split(".") if key.strip()]
-        return HtmlScraperClient._walk_dotted(value, keys)
+        """Walk a dotted ``a.b.c`` path through nested dicts."""
+        return dotted(value, path)
 
     @staticmethod
     def _walk_dotted(node: Any, keys: list[str]) -> Any:
-        if not keys:
-            return node
-        key, rest = keys[0], keys[1:]
-        if key.endswith("[]"):
-            key = key[:-2]
-            if key:
-                if not isinstance(node, dict):
-                    return None
-                node = node.get(key)
-            if node is None:
-                return None
-            # ``jobLocation`` is a list on most ads of a board and a single
-            # object on the rest (Bundesagentur für Arbeit), and the mapping
-            # should not have to guess which one this ad used.
-            if not isinstance(node, list):
-                node = [node]
-            values = [HtmlScraperClient._walk_dotted(item, rest) for item in node]
-            return [value for value in values if value not in (None, "")]
-        if not isinstance(node, dict):
-            return None
-        return HtmlScraperClient._walk_dotted(node.get(key), rest)
+        return walk_dotted(node, keys)
 
     def _jobs_from_payload(self, payload: Any) -> list[dict]:
         """Turn the JSON job list into discovery records with detail URLs."""

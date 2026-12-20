@@ -32,10 +32,9 @@ from job_market_intel.validation.jobbank_validator import (
 
 # Imported lazily inside __init__: the cleaner imports this package's models via
 # __init__, which imports this module -- a top-level import here is circular.
-JobBankCleaner = None
 
 if TYPE_CHECKING:
-    pass
+    from job_market_intel.cleaning.jobbank_cleaner import JobBankCleaner
 
 
 class JobBankPipelineRunResult(BaseModel):

@@ -201,7 +201,8 @@ class RawAnpeMaliJob(BaseModel):
         if title is not None:
             title = unescape(title)
 
-        meta = record.get("meta") if isinstance(record.get("meta"), dict) else {}
+        raw_meta = record.get("meta")
+        meta = raw_meta if isinstance(raw_meta, dict) else {}
         company = _text(meta.get("_company_name")) or DEFAULT_COMPANY_NAME
 
         return cls(

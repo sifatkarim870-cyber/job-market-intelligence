@@ -121,7 +121,7 @@ def _extract_location(ld: dict) -> tuple[str | None, str | None]:
     city = str(address.get("addressLocality") or "").strip() or None
     region = str(address.get("addressRegion") or "").strip() or None
     country = str(address.get("addressCountry") or "").strip() or None
-    parts = []
+    parts: list[str] = []
     for part in (city, region):
         if part and part.casefold() not in {p.casefold() for p in parts}:
             parts.append(part)

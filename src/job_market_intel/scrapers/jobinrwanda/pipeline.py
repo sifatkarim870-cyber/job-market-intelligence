@@ -13,7 +13,7 @@ thin batch that could be mistaken for a quiet board.
 
 from __future__ import annotations
 
-from typing import Any
+from typing import TYPE_CHECKING, Any
 
 from loguru import logger
 from pydantic import BaseModel, Field
@@ -31,7 +31,10 @@ from job_market_intel.validation.jobinrwanda_validator import (
 
 # Imported lazily inside __init__: the cleaner imports this package's models via
 # __init__, which imports this module -- a top-level import here is circular.
-JobInRwandaCleaner = None
+
+
+if TYPE_CHECKING:
+    from job_market_intel.cleaning.jobinrwanda_cleaner import JobInRwandaCleaner
 
 
 class JobInRwandaPipelineRunResult(BaseModel):

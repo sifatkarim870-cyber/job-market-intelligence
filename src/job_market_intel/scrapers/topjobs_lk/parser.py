@@ -145,7 +145,7 @@ def parse_listing(html: str, page: int = 1, base_url: str = "https://topjobs.lk"
     soup = BeautifulSoup(html or "", "html.parser")
     cards: dict[str, dict] = {}
     for row in soup.select("tr[id^='tr']"):
-        match = _CREATE_ALERT.search(row.get("onclick") or "")
+        match = _CREATE_ALERT.search(str(row.get("onclick") or ""))
         if not match:
             continue
         rid, ac, jc, ec = match.groups()

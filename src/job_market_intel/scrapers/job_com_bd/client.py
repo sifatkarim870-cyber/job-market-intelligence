@@ -75,7 +75,7 @@ class JobComBdClient:
             soup = BeautifulSoup(html_doc, "html.parser")
             found_this_page = 0
             for a in soup.find_all("a", href=True):
-                href = a["href"].strip()
+                href = str(a["href"]).strip()
                 m = _JOB_LINK_RE.search(href)
                 if m:
                     job_id = m.group(1)

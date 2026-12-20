@@ -112,7 +112,7 @@ def _meta_title(soup: BeautifulSoup) -> str | None:
     for attr in ("property", "name"):
         tag = soup.find("meta", attrs={attr: "og:title"})
         if tag and tag.get("content"):
-            return tag["content"].strip()
+            return str(tag["content"]).strip()
     return None
 
 
@@ -704,10 +704,10 @@ def _structured_salary(soup: BeautifulSoup) -> dict[str, float | str]:
         number = _as_number(node.get(f"data-salary-{name}"))
         if number is not None:
             facts[f"salary_{name}"] = number
-    currency = (node.get("data-salary-currency") or "").strip().upper()
+    currency = str(node.get("data-salary-currency") or "").strip().upper()
     if re.fullmatch(r"[A-Z]{3}", currency):
         facts["salary_currency"] = currency
-    unit = (node.get("data-salary-unit") or "").strip()
+    unit = str(node.get("data-salary-unit") or "").strip()
     if unit:
         facts["salary_unit_text"] = unit
     return facts

@@ -31,10 +31,9 @@ from job_market_intel.validation.arbeitnow_validator import (
 # Imported lazily inside run(): the cleaner imports this package's models via
 # __init__, which imports this module -- a top-level import here makes that a
 # circular import. Same reason the other pipelines use TYPE_CHECKING blocks.
-ArbeitnowCleaner = None
 
 if TYPE_CHECKING:
-    pass
+    from job_market_intel.cleaning.arbeitnow_cleaner import ArbeitnowCleaner
 
 
 class ArbeitnowPipelineRunResult(BaseModel):

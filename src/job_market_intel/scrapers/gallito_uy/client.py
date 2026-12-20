@@ -87,7 +87,7 @@ class GallitoClient:
             soup = BeautifulSoup(html, "html.parser")
             page_links = 0
             for a in soup.find_all("a", href=True):
-                href = a["href"].strip()
+                href = str(a["href"]).strip()
                 match = _ANUNCIO_RE.search(href)
                 if match:
                     path_segment = match.group(1).rstrip("/")

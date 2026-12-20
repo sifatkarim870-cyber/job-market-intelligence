@@ -55,6 +55,7 @@ from __future__ import annotations
 
 import re
 from datetime import UTC, datetime
+from typing import Any
 
 from pydantic import BaseModel, field_validator
 
@@ -73,7 +74,7 @@ def _text(value: object) -> str | None:
     return text
 
 
-def _int(value: object) -> int | None:
+def _int(value: Any) -> int | None:
     """Coerce to int, or None when unparseable/absent (keeps ``-1``)."""
     if value is None or value == "":
         return None

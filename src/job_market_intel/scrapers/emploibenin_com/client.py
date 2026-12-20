@@ -140,7 +140,7 @@ class EmploiBeninClient:
             soup = BeautifulSoup(html, "html.parser")
             new = 0
             for anchor in soup.find_all("a", href=True):
-                href = anchor["href"].strip()
+                href = str(anchor["href"]).strip()
                 discovery_id = job_id_from_href(href)
                 if discovery_id is None or discovery_id in found:
                     continue

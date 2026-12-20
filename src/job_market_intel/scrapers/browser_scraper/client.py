@@ -385,7 +385,7 @@ class BrowserScraperClient:
             soup = BeautifulSoup(html, "html.parser")
             for element in soup.select(selector):
                 href = element.get("href")
-                if not href:
+                if not isinstance(href, str) or not href:
                     continue
                 link = _clean_detail_url(
                     urljoin(config.base_url, href.strip()),

@@ -43,6 +43,7 @@ form) so the model can treat it like every other source's URL.
 from __future__ import annotations
 
 from datetime import UTC, datetime
+from typing import Any
 
 from pydantic import BaseModel, ConfigDict, Field, field_validator
 
@@ -178,7 +179,7 @@ class RawGlintsJob(BaseModel):
 
     @field_validator("salary_from_raw", "salary_to_raw", mode="before")
     @classmethod
-    def _coerce_salary(cls, value: object) -> int | None:
+    def _coerce_salary(cls, value: Any) -> int | None:
         if value is None or value == "" or value == "None":
             return None
         try:
@@ -216,9 +217,12 @@ class RawGlintsJob(BaseModel):
                 (``id``/``title``) are missing — the parser logs and
                 skips such records rather than failing the run.
         """
-        company = data.get("company") if isinstance(data.get("company"), dict) else {}
-        industry = company.get("industry") if isinstance(company.get("industry"), dict) else {}
-        category = data.get("hierarchicalJobCategory") if isinstance(data.get("hierarchicalJobCategory"), dict) else {}
+        raw_company = data.get("company")
+        company = raw_company if isinstance(raw_company, dict) else {}
+        raw_industry = company.get("industry")
+        industry = raw_industry if isinstance(raw_industry, dict) else {}
+        raw_category = data.get("hierarchicalJobCategory")
+        category = raw_category if isinstance(raw_category, dict) else {}
 
         company_name = (
             _text_or_none(company.get("brandName"))
@@ -280,30 +284,32 @@ class RawGlintsJob(BaseModel):
         arrangement = _text_or_none(data.get("workArrangementOption"))
         is_remote = bool(data.get("isRemote")) or arrangement == "REMOTE"
 
-        return cls(
-            id=data.get("id", ""),
-            title=data.get("title") or "",
-            company_name=company_name,
-            CountryCode=_text_or_none(data.get("CountryCode")),
-            category_raw=_text_or_none(category.get("name")),
-            industry_raw=_text_or_none(industry.get("name")),
-            type=_text_or_none(data.get("type")),
-            workArrangementOption=arrangement,
-            location_raw=location_raw,
-            salary_from_raw=salary_from,
-            salary_to_raw=salary_to,
-            salary_currency=salary_currency,
-            salary_mode=salary_mode,
-            payment_frequency=payment_frequency,
-            shouldShowSalary=data.get("shouldShowSalary"),
-            is_work_from_home=is_remote,
-            tags=tags,
-            descriptionJsonString=_text_or_none(data.get("descriptionJsonString")),
-            original_url=original_url,
-            createdAt=data.get("createdAt"),
-            expiryDate=data.get("expiryDate"),
-            status=_text_or_none(data.get("status")),
-            jobSource=_text_or_none(data.get("jobSource")),
-            externalApplyURL=_text_or_none(data.get("externalApplyURL")),
-            raw_payload=data,
+        return cls.model_validate(
+            {
+                "id": data.get("id", ""),
+                "title": data.get("title") or "",
+                "company_name": company_name,
+                "CountryCode": _text_or_none(data.get("CountryCode")),
+                "category_raw": _text_or_none(category.get("name")),
+                "industry_raw": _text_or_none(industry.get("name")),
+                "type": _text_or_none(data.get("type")),
+                "workArrangementOption": arrangement,
+                "location_raw": location_raw,
+                "salary_from_raw": salary_from,
+                "salary_to_raw": salary_to,
+                "salary_currency": salary_currency,
+                "salary_mode": salary_mode,
+                "payment_frequency": payment_frequency,
+                "shouldShowSalary": data.get("shouldShowSalary"),
+                "is_work_from_home": is_remote,
+                "tags": tags,
+                "descriptionJsonString": _text_or_none(data.get("descriptionJsonString")),
+                "original_url": original_url,
+                "createdAt": data.get("createdAt"),
+                "expiryDate": data.get("expiryDate"),
+                "status": _text_or_none(data.get("status")),
+                "jobSource": _text_or_none(data.get("jobSource")),
+                "externalApplyURL": _text_or_none(data.get("externalApplyURL")),
+                "raw_payload": data,
+            }
         )

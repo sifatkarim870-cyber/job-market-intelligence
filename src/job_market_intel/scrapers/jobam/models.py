@@ -193,16 +193,18 @@ class RawJobAmJob(BaseModel):
         if not isinstance(company, str) or not company.strip():
             company = "Anonymous"
 
-        return cls(
-            Id=entry.get("Id"),
-            Title=entry.get("Title") or "",
-            company_name=company.strip(),
-            Logo=entry.get("Logo"),
-            Url=entry.get("Url") or "",
-            location_raw=location,
-            datePosted=detail.get("datePosted"),
-            validThrough=detail.get("validThrough") or entry.get("DeadLine"),
-            employmentType=detail.get("employmentType"),
-            description=detail.get("description"),
-            raw_payload=entry,
+        return cls.model_validate(
+            {
+                "Id": entry.get("Id"),
+                "Title": entry.get("Title") or "",
+                "company_name": company.strip(),
+                "Logo": entry.get("Logo"),
+                "Url": entry.get("Url") or "",
+                "location_raw": location,
+                "datePosted": detail.get("datePosted"),
+                "validThrough": detail.get("validThrough") or entry.get("DeadLine"),
+                "employmentType": detail.get("employmentType"),
+                "description": detail.get("description"),
+                "raw_payload": entry,
+            }
         )

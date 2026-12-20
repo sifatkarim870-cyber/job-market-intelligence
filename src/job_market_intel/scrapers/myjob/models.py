@@ -164,23 +164,25 @@ class RawMyJobJob(BaseModel):
         category = merged.get("category") or {}
         slug = merged.get("slug") or ""
         original_url = f"https://www.myjob.mu/jobs/{slug}" if isinstance(slug, str) and slug.strip() else ""
-        return cls(
-            id=merged.get("id", ""),
-            title=merged.get("title", "") or "",
-            slug=slug if isinstance(slug, str) else "",
-            company_name=company_name.strip(),
-            company_industry_raw=company.get("industry") if isinstance(company.get("industry"), str) else None,
-            company_logo_url=company.get("logo") if isinstance(company.get("logo"), str) else None,
-            category_raw=category.get("name") if isinstance(category.get("name"), str) else None,
-            jobType=merged.get("jobType"),
-            workArrangement=merged.get("workArrangement"),
-            location_raw=merged.get("location"),
-            salaryRange=merged.get("salaryRange"),
-            showSalary=bool(merged.get("showSalary", False)),
-            tags=merged.get("tags") or [],
-            description=merged.get("description"),
-            original_url=original_url,
-            postedAt=merged.get("postedAt"),
-            closingAt=merged.get("closingAt"),
-            raw_payload=merged,
+        return cls.model_validate(
+            {
+                "id": merged.get("id", ""),
+                "title": merged.get("title", "") or "",
+                "slug": slug if isinstance(slug, str) else "",
+                "company_name": company_name.strip(),
+                "company_industry_raw": company.get("industry") if isinstance(company.get("industry"), str) else None,
+                "company_logo_url": company.get("logo") if isinstance(company.get("logo"), str) else None,
+                "category_raw": category.get("name") if isinstance(category.get("name"), str) else None,
+                "jobType": merged.get("jobType"),
+                "workArrangement": merged.get("workArrangement"),
+                "location_raw": merged.get("location"),
+                "salaryRange": merged.get("salaryRange"),
+                "showSalary": bool(merged.get("showSalary", False)),
+                "tags": merged.get("tags") or [],
+                "description": merged.get("description"),
+                "original_url": original_url,
+                "postedAt": merged.get("postedAt"),
+                "closingAt": merged.get("closingAt"),
+                "raw_payload": merged,
+            }
         )

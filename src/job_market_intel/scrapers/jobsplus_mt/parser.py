@@ -102,7 +102,8 @@ class JobsplusMtParser:
         for li in soup.select("ul.tag-list-b > li"):
             txt = self._clean_text(li.get_text())
             icon = li.find("i")
-            icon_cls = " ".join(icon.get("class", [])) if icon else ""
+            raw_cls = icon.get("class") if icon else None
+            icon_cls = " ".join(raw_cls) if isinstance(raw_cls, list) else str(raw_cls or "")
             if "fa-clock" in icon_cls:
                 emp_type_raw = txt
             elif "fa-map-pin" in icon_cls and txt:

@@ -99,8 +99,11 @@ def _extract_location(
     geo = place.get("geo")
     if isinstance(geo, dict):
         try:
-            lat = float(geo.get("latitude"))
-            lon = float(geo.get("longitude"))
+            raw_lat = geo.get("latitude")
+            raw_lon = geo.get("longitude")
+            if raw_lat is not None and raw_lon is not None:
+                lat = float(raw_lat)
+                lon = float(raw_lon)
         except (TypeError, ValueError):
             pass
 

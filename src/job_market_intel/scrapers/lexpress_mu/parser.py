@@ -35,7 +35,7 @@ import re
 from datetime import date
 from urllib.parse import unquote_plus, urlparse
 
-from bs4 import BeautifulSoup
+from bs4 import BeautifulSoup, Tag
 from loguru import logger
 
 from job_market_intel.scrapers.lexpress_mu.models import RawLexpressMuJob
@@ -307,7 +307,7 @@ def _parse_french_date(text: str) -> date | None:
         return None
 
 
-def _extract_title(soup: BeautifulSoup) -> str | None:
+def _extract_title(soup: Tag) -> str | None:
     h1 = soup.find("h1")
     if h1:
         text = h1.get_text(" ", strip=True)
@@ -316,10 +316,10 @@ def _extract_title(soup: BeautifulSoup) -> str | None:
     return None
 
 
-def _extract_breadcrumb(soup: BeautifulSoup) -> tuple[str | None, str | None]:
+def _extract_breadcrumb(soup: Tag) -> tuple[str | None, str | None]:
     """Return ``(category, employment_type)`` from the ``Emplois > X`` line."""
     for p in soup.find_all("p"):
-        classes = p.get("class") or []
+        classes = p.get("class") or ()
         if "text-gray-500" not in classes or "text-sm" not in classes:
             continue
         text = p.get_text(" ", strip=True)
@@ -332,10 +332,10 @@ def _extract_breadcrumb(soup: BeautifulSoup) -> tuple[str | None, str | None]:
     return None, None
 
 
-def _extract_date(soup: BeautifulSoup) -> date | None:
+def _extract_date(soup: Tag) -> date | None:
     """The posting date is the ``text-xs text-gray-500`` <p> that is a date."""
     for p in soup.find_all("p"):
-        classes = p.get("class") or []
+        classes = p.get("class") or ()
         if "text-gray-500" not in classes or "text-xs" not in classes:
             continue
         parsed = _parse_french_date(p.get_text(" ", strip=True))
@@ -344,12 +344,12 @@ def _extract_date(soup: BeautifulSoup) -> date | None:
     return None
 
 
-def _extract_body(soup: BeautifulSoup) -> str:
+def _extract_body(soup: Tag) -> str:
     paragraphs = soup.find_all("p", class_="text-lg")
     return "\n\n".join(p.get_text("\n", strip=True) for p in paragraphs).strip()
 
 
-def _extract_location(soup: BeautifulSoup) -> str | None:
+def _extract_location(soup: Tag) -> str | None:
     for p in soup.find_all("p"):
         text = p.get_text(" ", strip=True)
         if text.startswith("Localisation:"):
@@ -359,7 +359,7 @@ def _extract_location(soup: BeautifulSoup) -> str | None:
     return None
 
 
-def _extract_phone(soup: BeautifulSoup) -> str | None:
+def _extract_phone(soup: Tag) -> str | None:
     for div in soup.find_all("div", class_=re.compile(r"font-semibold")):
         for child in div.find_all("div"):
             text = child.get_text(strip=True)
@@ -385,14 +385,15 @@ def _decode_cf_email(encoded: str | None) -> str | None:
         return None
 
 
-def _extract_emails(soup: BeautifulSoup) -> list[str]:
+def _extract_emails(soup: Tag) -> list[str]:
     emails: list[str] = []
     for anchor in soup.find_all("a", class_="__cf_email__"):
-        decoded = _decode_cf_email(anchor.get("data-cfemail"))
+        cf = anchor.get("data-cfemail")
+        decoded = _decode_cf_email(cf if isinstance(cf, str) else None)
         if decoded and decoded not in emails:
             emails.append(decoded)
     for anchor in soup.find_all("a", href=True):
-        href = anchor["href"]
+        href = str(anchor["href"])
         if href.lower().startswith("mailto:"):
             address = href.split(":", 1)[1].split("?", 1)[0].strip()
             if address and address not in emails:
@@ -400,9 +401,9 @@ def _extract_emails(soup: BeautifulSoup) -> list[str]:
     return emails
 
 
-def _extract_maps_query(soup: BeautifulSoup) -> str | None:
+def _extract_maps_query(soup: Tag) -> str | None:
     for anchor in soup.find_all("a", href=True):
-        match = _MAPS.search(anchor["href"])
+        match = _MAPS.search(str(anchor["href"]))
         if match:
             query = unquote_plus(match.group(1)).replace("+", " ").strip()
             if query:

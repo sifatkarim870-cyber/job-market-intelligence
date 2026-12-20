@@ -34,7 +34,6 @@ from job_market_intel.validation.greenhouse_validator import (
 # Imported lazily inside run(): the cleaner imports this package's models via
 # __init__, which imports this module -- a top-level import here makes that a
 # circular import. Same reason the other pipelines use TYPE_CHECKING blocks.
-GreenhouseCleaner = None
 
 #: Rows per transaction. See the commit in run() for why greenhouse cannot use
 #: one commit for the whole batch. At the measured 1.98 s/row, 100 rows is
@@ -44,7 +43,7 @@ GreenhouseCleaner = None
 PERSIST_BATCH_SIZE = 100
 
 if TYPE_CHECKING:
-    pass
+    from job_market_intel.cleaning.greenhouse_cleaner import GreenhouseCleaner
 
 
 class GreenhousePipelineRunResult(BaseModel):

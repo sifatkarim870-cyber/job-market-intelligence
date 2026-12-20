@@ -48,6 +48,7 @@ import json
 import re
 from datetime import UTC, datetime
 from html import unescape
+from typing import Any
 
 from pydantic import BaseModel, field_validator
 
@@ -176,7 +177,7 @@ def _first_text(value: object) -> str | None:
     return _text_or_none(value)
 
 
-def _money_value(value: object) -> int | None:
+def _money_value(value: Any) -> int | None:
     """``MonetaryAmount.value`` — scalar or ``QuantitativeValue`` dict.
 
     Observed scalar (``45000000``); the schema also allows
@@ -188,7 +189,7 @@ def _money_value(value: object) -> int | None:
     if value is None or value == "" or value == "None":
         return None
     try:
-        return int(value)
+        return int(value) if not isinstance(value, (list, dict)) else None
     except (TypeError, ValueError):
         return None
 
@@ -275,11 +276,11 @@ class RawJobinjaJob(BaseModel):
 
     @field_validator("base_salary_value", mode="before")
     @classmethod
-    def _coerce_salary(cls, value: object) -> int | None:
+    def _coerce_salary(cls, value: Any) -> int | None:
         if value is None or value == "" or value == "None":
             return None
         try:
-            return int(value)
+            return int(value) if not isinstance(value, (list, dict)) else None
         except (TypeError, ValueError):
             return None
 

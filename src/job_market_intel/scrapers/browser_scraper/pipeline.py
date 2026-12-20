@@ -39,7 +39,7 @@ class BrowserScraperPipeline(HtmlScraperPipeline):
         )
         super().__init__(
             source_code=source_code,
-            settings=self._browser_settings,  # type: ignore[arg-type]
+            settings=self._browser_settings,
             validation_settings=validation_settings,
             client=client or BrowserScraperClient(source_code, self._browser_settings, self._browser_site_config),
             parser=parser,

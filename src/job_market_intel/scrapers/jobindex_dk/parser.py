@@ -253,11 +253,11 @@ def parse_date(value: Any) -> datetime | None:  # noqa: C901 - one branch per da
 
     long_form = re.search(r"(\d{1,2})\.?\s+([A-Za-zÆØÅæøå]+)\s+(\d{4})", text)
     if long_form:
-        day, month_name, year = long_form.groups()
-        month = _MONTHS.get(month_name.lower())
-        if month:
+        day_s, month_name, year_s = long_form.groups()
+        month_num = _MONTHS.get(month_name.lower())
+        if month_num:
             try:
-                return datetime(int(year), month, int(day))
+                return datetime(int(year_s), month_num, int(day_s))
             except ValueError:
                 return None
 

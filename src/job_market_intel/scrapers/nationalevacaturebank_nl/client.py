@@ -68,6 +68,7 @@ class NationaleVacaturebankNlClient:
 
     def _request_once(self, url: str) -> tuple[int, str]:
         """One GET, classifying only 5xx/429 as retryable at this layer."""
+        assert self._session is not None
         try:
             response = self._session.get(
                 url,

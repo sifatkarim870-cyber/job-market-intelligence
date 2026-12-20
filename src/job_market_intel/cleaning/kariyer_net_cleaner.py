@@ -330,7 +330,7 @@ class KariyerNetCleaner:
             posting_date=posting_dt,
             closing_date=closing_dt,
             data_quality_score=_quality_score(
-                description=body,
+                description=body or "",
                 has_location=bool(raw.location_text and raw.location_text.strip()),
                 skills_normalized=skills_normalized,
             ),

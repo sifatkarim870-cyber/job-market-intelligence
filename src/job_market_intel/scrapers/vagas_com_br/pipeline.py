@@ -14,7 +14,7 @@ constrains it and the savepoint is the second line of defence.
 
 from __future__ import annotations
 
-from typing import Any
+from typing import TYPE_CHECKING, Any
 
 from loguru import logger
 from pydantic import BaseModel, Field
@@ -32,7 +32,10 @@ from job_market_intel.validation.vagas_com_br_validator import (
 
 # Imported lazily inside __init__: the cleaner imports this package's models via
 # __init__, which imports this module -- a top-level import here is circular.
-VagasComBrCleaner = None
+
+
+if TYPE_CHECKING:
+    from job_market_intel.cleaning.vagas_com_br_cleaner import VagasComBrCleaner
 
 
 class VagasComBrPipelineRunResult(BaseModel):

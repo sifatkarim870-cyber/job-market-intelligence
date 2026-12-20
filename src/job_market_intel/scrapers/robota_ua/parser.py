@@ -76,7 +76,7 @@ def _text(value: object) -> str | None:
     return cleaned or None
 
 
-def _money(value: object) -> int | float | None:
+def _money(value: Any) -> int | float | None:
     """Coerce a salary bound to a positive number; ``None`` for 0/absent."""
     if value is None or value == "":
         return None

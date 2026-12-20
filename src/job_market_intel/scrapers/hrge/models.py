@@ -32,6 +32,7 @@ handled by the translation layer.
 from __future__ import annotations
 
 from datetime import UTC, datetime
+from typing import Any
 
 from pydantic import BaseModel, ConfigDict, Field, field_validator
 
@@ -152,7 +153,7 @@ class RawHRGeJob(BaseModel):
 
     @field_validator("salary_from_raw", "salary_to_raw", mode="before")
     @classmethod
-    def _coerce_salary(cls, value: object) -> int | None:
+    def _coerce_salary(cls, value: Any) -> int | None:
         if value is None or value == "":
             return None
         try:
@@ -209,41 +210,47 @@ class RawHRGeJob(BaseModel):
         announcement_id_text = str(announcement_id).strip()
         original_url = f"https://www.hr.ge/announcement/{announcement_id_text}"
 
-        return cls(
-            announcementId=announcement_id,
-            title=entry.get("title") or "",
-            company_name=customer_name.strip(),
-            company_logo_url=logo_url if isinstance(logo_url, str) and logo_url.strip() else None,
-            category_raw=_first_name(requirements.get("specializationList")),
-            industry_raw=_first_name(requirements.get("industryList")),
-            seniority_raw=(
-                requirements.get("seniorityLevels")[0]
-                if isinstance(requirements.get("seniorityLevels"), list)
-                and requirements.get("seniorityLevels")
-                and isinstance(requirements.get("seniorityLevels")[0], str)
-                else None
-            ),
-            contract_type_raw=(
-                requirements.get("employmentTypeName")
-                if isinstance(requirements.get("employmentTypeName"), str)
-                else None
-            ),
-            work_schedule_raw=(
-                requirements.get("workScheduleName") if isinstance(requirements.get("workScheduleName"), str) else None
-            ),
-            work_form_raw=entry.get("employmentFormTypeName")
-            if isinstance(entry.get("employmentFormTypeName"), str)
-            else None,
-            location_raw=location,
-            salaryFrom=entry.get("salaryFrom"),
-            salaryTo=entry.get("salaryTo"),
-            showSalary=entry.get("showSalary"),
-            hideSalary=entry.get("hideSalary"),
-            isWorkFromHome=bool(entry.get("isWorkFromHome", False)),
-            tags=tags,
-            description=entry.get("description"),
-            original_url=original_url,
-            publishDate=entry.get("publishDate"),
-            deadlineDate=entry.get("deadlineDate"),
-            raw_payload=entry,
+        seniority_levels = requirements.get("seniorityLevels")
+        seniority_raw = (
+            seniority_levels[0]
+            if isinstance(seniority_levels, list) and seniority_levels and isinstance(seniority_levels[0], str)
+            else None
+        )
+        return cls.model_validate(
+            {
+                "announcementId": announcement_id,
+                "title": entry.get("title") or "",
+                "company_name": customer_name.strip(),
+                "company_logo_url": logo_url if isinstance(logo_url, str) and logo_url.strip() else None,
+                "category_raw": _first_name(requirements.get("specializationList")),
+                "industry_raw": _first_name(requirements.get("industryList")),
+                "seniority_raw": seniority_raw,
+                "contract_type_raw": (
+                    requirements.get("employmentTypeName")
+                    if isinstance(requirements.get("employmentTypeName"), str)
+                    else None
+                ),
+                "work_schedule_raw": (
+                    requirements.get("workScheduleName")
+                    if isinstance(requirements.get("workScheduleName"), str)
+                    else None
+                ),
+                "work_form_raw": (
+                    entry.get("employmentFormTypeName")
+                    if isinstance(entry.get("employmentFormTypeName"), str)
+                    else None
+                ),
+                "location_raw": location,
+                "salaryFrom": entry.get("salaryFrom"),
+                "salaryTo": entry.get("salaryTo"),
+                "showSalary": entry.get("showSalary"),
+                "hideSalary": entry.get("hideSalary"),
+                "isWorkFromHome": bool(entry.get("isWorkFromHome", False)),
+                "tags": tags,
+                "description": entry.get("description"),
+                "original_url": original_url,
+                "publishDate": entry.get("publishDate"),
+                "deadlineDate": entry.get("deadlineDate"),
+                "raw_payload": entry,
+            }
         )

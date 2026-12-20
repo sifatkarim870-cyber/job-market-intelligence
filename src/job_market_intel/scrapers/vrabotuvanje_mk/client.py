@@ -55,9 +55,9 @@ def _deserialize_nuxt_data(raw_data: list[Any]) -> dict[str, Any]:
                 return res
             if isinstance(target, dict):
                 seen.add(val)
-                res = {k: resolve(v, depth + 1) for k, v in target.items()}
+                resolved_dict = {k: resolve(v, depth + 1) for k, v in target.items()}
                 seen.remove(val)
-                return res
+                return resolved_dict
         return val
 
     for item in raw_data:

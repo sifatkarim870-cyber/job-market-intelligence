@@ -118,7 +118,7 @@ class ArbeitnowCleaner:
             data_quality_score=_compute_data_quality_score(
                 salary_disclosed=salary_disclosed,
                 location_cleaned=location_cleaned,
-                skills=skills,
+                skills=[s for s in skills if s],
                 word_count=word_count,
             ),
             raw_payload=raw_job.model_dump(mode="json"),

@@ -20,7 +20,7 @@ default delay in :mod:`.config` is the mitigation, and a run that reports a high
 
 from __future__ import annotations
 
-from typing import Any
+from typing import TYPE_CHECKING, Any
 
 from loguru import logger
 from pydantic import BaseModel, Field
@@ -38,7 +38,10 @@ from job_market_intel.validation.mustakbil_validator import (
 
 # Imported lazily inside __init__: the cleaner imports this package's models via
 # __init__, which imports this module -- a top-level import here is circular.
-MustakbilCleaner = None
+
+
+if TYPE_CHECKING:
+    from job_market_intel.cleaning.mustakbil_cleaner import MustakbilCleaner
 
 
 class MustakbilPipelineRunResult(BaseModel):

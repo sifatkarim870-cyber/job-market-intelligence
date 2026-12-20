@@ -88,7 +88,9 @@ class JobBankClient:
             url = self.search_url(term, page)
             html = self._get(url)
             soup = BeautifulSoup(html, "html.parser")
-            ids = [m.group(1) for m in (_POSTING_ID_RE.search(a.get("href", "")) for a in soup.select("a[href]")) if m]
+            ids = [
+                m.group(1) for m in (_POSTING_ID_RE.search(str(a.get("href", ""))) for a in soup.select("a[href]")) if m
+            ]
             if not ids:
                 break  # walked past the last page
             new = [i for i in ids if i not in seen]

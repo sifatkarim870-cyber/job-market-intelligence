@@ -129,19 +129,21 @@ class RawEmploiticJob(BaseModel):
         original_url = (
             f"https://emploitic.com/offres-d-emploi/{alias}" if isinstance(alias, str) and alias.strip() else ""
         )
-        return cls(
-            id=entry.get("id", ""),
-            title=entry.get("title", "") or "",
-            company_name=company_name.strip(),
-            company_sector_raw=sector.get("label") if isinstance(sector, dict) else None,
-            contract_type_raw=_first_label(entry.get("contractType")),
-            workMode=entry.get("workMode"),
-            job_level_raw=_first_label(entry.get("jobLevel")),
-            profession_raw=profession if isinstance(profession, str) else None,
-            location_raw=_first_label(entry.get("location")),
-            tags=entry.get("tags") or [],
-            description=entry.get("description"),
-            original_url=original_url,
-            publishedAt=entry.get("publishedAt"),
-            raw_payload=entry,
+        return cls.model_validate(
+            {
+                "id": entry.get("id", ""),
+                "title": entry.get("title", "") or "",
+                "company_name": company_name.strip(),
+                "company_sector_raw": sector.get("label") if isinstance(sector, dict) else None,
+                "contract_type_raw": _first_label(entry.get("contractType")),
+                "workMode": entry.get("workMode"),
+                "job_level_raw": _first_label(entry.get("jobLevel")),
+                "profession_raw": profession if isinstance(profession, str) else None,
+                "location_raw": _first_label(entry.get("location")),
+                "tags": entry.get("tags") or [],
+                "description": entry.get("description"),
+                "original_url": original_url,
+                "publishedAt": entry.get("publishedAt"),
+                "raw_payload": entry,
+            }
         )

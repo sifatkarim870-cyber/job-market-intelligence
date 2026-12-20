@@ -175,18 +175,16 @@ class RawJobmasterJob(BaseModel):
         now = datetime.now(UTC)
         posting_date = _normalize_relative(posted_m.group(1), now=now) if posted_m else None
 
-        description = _clean(_DESC_RE.search(html).group(1)) if _DESC_RE.search(html) else None
-        requirements = _clean(_REQS_RE.search(html).group(1)) if _REQS_RE.search(html) else None
-        if description and requirements:
-            description_html = (
-                _clean(_DESC_RE.search(html).group(1))
-                + "<br><br>דרישות המשרה:<br>"
-                + (_REQS_RE.search(html).group(1) if _REQS_RE.search(html) else "")
-            )
-        elif description:
-            description_html = _DESC_RE.search(html).group(1)
-        elif requirements:
-            description_html = _REQS_RE.search(html).group(1)
+        desc_m = _DESC_RE.search(html)
+        reqs_m = _REQS_RE.search(html)
+        description = _clean(desc_m.group(1)) if desc_m else None
+        requirements = _clean(reqs_m.group(1)) if reqs_m else None
+        if description and requirements and desc_m:
+            description_html = description + "<br><br>דרישות המשרה:<br>" + (reqs_m.group(1) if reqs_m else "")
+        elif desc_m:
+            description_html = desc_m.group(1)
+        elif reqs_m:
+            description_html = reqs_m.group(1)
         else:
             description_html = None
 

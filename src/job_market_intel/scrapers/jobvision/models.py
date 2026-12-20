@@ -52,6 +52,7 @@ r7/r9):
 from __future__ import annotations
 
 from datetime import UTC, datetime
+from typing import Any
 
 from pydantic import BaseModel, field_validator
 
@@ -94,7 +95,7 @@ def _iso_date(value: object) -> datetime | None:
     return parsed
 
 
-def _money(value: object) -> int | None:
+def _money(value: Any) -> int | None:
     """Coerce a salary bound to int in **source units** (millions of Toman).
 
     Keeps ``0`` (the cleaner applies the ≤0 → unstated rule); anything
