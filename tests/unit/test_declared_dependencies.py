@@ -62,6 +62,7 @@ ALIASES: dict[str, str] = {
     "bs4": "beautifulsoup4",
     "dotenv": "python-dotenv",
     "selenium": "seleniumbase",
+    "sklearn": "scikit-learn",
     # psycopg2 is distributed as psycopg2-binary; PyYAML's import name is yaml
     # while its distribution name is pyyaml.
     "psycopg2": "psycopg2-binary",

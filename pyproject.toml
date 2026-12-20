@@ -56,11 +56,11 @@ dependencies = [
     # purpose -- the export is the last step of every CI scrape job, so it must
     # be present in a plain `uv sync`, not only under a dev/analytics extra.
     "huggingface-hub>=0.34",
+    "joblib>=1.4",
     "langdetect>=1.0.9",
     "loguru>=0.7.3",
-    # Environment/config loading with real validation, type coercion, and
-    # clear error messages — exactly what the Step 3 base config loader
-    # needs, without hand-rolling env parsing.
+    "numpy>=2.0",
+    "pandas>=2.2",
     "passlib[bcrypt]>=1.7.4",
     # Headless browser for JS-rendered boards that are NOT Cloudflare-
     # protected (jobsearch.az, hiredly.com, jobsireland.ie, shine.com).
@@ -87,6 +87,7 @@ dependencies = [
     "pydantic-settings>=2.3",
     "python-dotenv>=1.0,<2.0",
     "requests>=2.34.2",
+    "scikit-learn>=1.5",
     # Step 29 (title/occupation classification): local multilingual
     # sentence-embedding model, run entirely offline once downloaded --
     # no API key, no per-request cost, no rate limits. Confirmed hard
@@ -237,19 +238,7 @@ warn_redundant_casts = true
 disallow_untyped_defs = false  # tighten incrementally as modules land
 
 [[tool.mypy.overrides]]
-# apscheduler ships no py.typed marker / type stubs as of 3.11.x. Silencing
-# import-untyped here (rather than sprinkling `# type: ignore` at each call
-# site in scheduler/service.py) is the standard mypy pattern for a
-# dependency that just doesn't publish types - our own code that imports it
-# is still fully checked.
-module = "apscheduler.*"
-ignore_missing_imports = true
-
-[[tool.mypy.overrides]]
-# seleniumbase (and the plain `selenium` package it wraps) ships no
-# py.typed marker either -- same standard mypy pattern as apscheduler
-# above, applied here for scrapers/indeed/client.py's own import.
-module = "seleniumbase.*"
+module = ["apscheduler.*", "seleniumbase.*", "pyarrow.*", "langdetect.*", "sklearn.*", "joblib.*", "pandas.*", "passlib.*"]
 ignore_missing_imports = true
 
 [tool.pytest.ini_options]

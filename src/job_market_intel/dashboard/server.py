@@ -14,10 +14,13 @@ from loguru import logger
 
 from job_market_intel.dashboard.queries import (
     DashboardFilters,
+    get_daily_skill_demand,
     get_filter_options,
+    get_ml_benchmark_summary,
     get_overview_metrics,
     get_pipeline_health,
     get_salary_insights,
+    get_scraper_health,
     get_skills_and_roles,
 )
 
@@ -104,6 +107,17 @@ class DashboardHandler(BaseHTTPRequestHandler):
             if path == "/api/pipeline":
                 force = query.get("force", ["0"])[0] == "1"
                 self._send_json(get_pipeline_health(force=force))
+                return
+            if path == "/api/demand":
+                force = query.get("force", ["0"])[0] == "1"
+                self._send_json(get_daily_skill_demand(force=force))
+                return
+            if path == "/api/ml/benchmark":
+                self._send_json(get_ml_benchmark_summary())
+                return
+            if path == "/api/scrapers/health":
+                force = query.get("force", ["0"])[0] == "1"
+                self._send_json(get_scraper_health(force=force))
                 return
 
             self.send_error(HTTPStatus.NOT_FOUND, f"Unknown route: {path}")

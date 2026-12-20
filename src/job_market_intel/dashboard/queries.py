@@ -106,7 +106,7 @@ def get_filter_options(force: bool = False) -> dict[str, Any]:
                        MAX(updated_at) AS max_updated
                 FROM core.jobs
             """)
-            ).fetchone()
+            ).one()
 
             countries = [
                 r[0]
@@ -215,7 +215,7 @@ def get_overview_metrics(filters: DashboardFilters, force: bool = False) -> dict
                     {where_sql}
                 """),
                 params,
-            ).fetchone()
+            ).one()
 
             salary_cnt = (
                 conn.execute(
@@ -429,7 +429,7 @@ def get_salary_insights(filters: DashboardFilters, force: bool = False) -> dict[
                     {where_sal}
                 """),
                 params,
-            ).fetchone()
+            ).one()
 
             by_country = conn.execute(
                 text(f"""
@@ -606,3 +606,139 @@ def get_pipeline_health(force: bool = False) -> dict[str, Any]:
         }
 
     return _cached(("pipeline",), DEFAULT_TTL_SECONDS, _run, force=force)
+
+
+def get_daily_skill_demand(limit: int = 30, force: bool = False) -> dict[str, Any]:
+    """Return top skills from analytics.skill_demand_daily aggregated across countries."""
+
+    def _run() -> dict[str, Any]:
+        with get_engine().connect() as conn:
+            top_rows = conn.execute(
+                text(
+                    """
+                    SELECT sk.skill_name, SUM(d.job_count) AS total_mentions
+                    FROM analytics.skill_demand_daily d
+                    JOIN ref.skills sk ON sk.skill_id = d.skill_id
+                    GROUP BY sk.skill_name
+                    ORDER BY total_mentions DESC
+                    LIMIT :limit
+                    """
+                ),
+                {"limit": limit},
+            ).all()
+            trend_rows = conn.execute(
+                text(
+                    """
+                    SELECT to_char(stat_date, 'YYYY-MM-DD') AS dt, SUM(job_count) AS mentions
+                    FROM analytics.skill_demand_daily
+                    GROUP BY stat_date
+                    ORDER BY stat_date DESC
+                    LIMIT 90
+                    """
+                )
+            ).all()
+        return {
+            "top_skills": [{"skill": r[0], "mentions": int(r[1])} for r in top_rows],
+            "daily_mentions": [{"date": r[0], "mentions": int(r[1])} for r in reversed(trend_rows)],
+        }
+
+    return _cached(("daily_skill_demand", limit), DEFAULT_TTL_SECONDS, _run, force=force)
+
+
+def get_ml_benchmark_summary() -> dict[str, Any]:
+    """Return the latest saved ML benchmark JSON if present."""
+    import json
+    from pathlib import Path
+
+    path = Path("reports/ml_artifacts/salary_benchmark.json")
+    if not path.is_file():
+        return {"status": "not_run", "results": []}
+    return json.loads(path.read_text(encoding="utf-8"))
+
+
+def get_scraper_health(stale_hours: int = 6, force: bool = False) -> dict[str, Any]:
+    """Return scraper session health, recent failures, and stale ``running`` counts."""
+
+    def _run() -> dict[str, Any]:
+        engine = get_engine()
+        with engine.connect() as conn:
+            status_rows = conn.execute(
+                text(
+                    """
+                    SELECT status, count(*)
+                    FROM ops.scraping_sessions
+                    GROUP BY status
+                    ORDER BY count(*) DESC
+                    """
+                )
+            ).all()
+            stale_running = conn.execute(
+                text(
+                    """
+                    SELECT count(*)
+                    FROM ops.scraping_sessions
+                    WHERE status = 'running'
+                      AND started_at < now() - make_interval(hours => :hrs)
+                    """
+                ),
+                {"hrs": stale_hours},
+            ).scalar_one()
+            recent_failures = conn.execute(
+                text(
+                    """
+                    SELECT COALESCE(error_type, 'unknown') AS error_type,
+                           http_status,
+                           count(*)
+                    FROM ops.failed_scrapes
+                    WHERE NOT resolved
+                    GROUP BY 1, 2
+                    ORDER BY 3 DESC
+                    LIMIT 10
+                    """
+                )
+            ).all()
+        return {
+            "session_statuses": {str(r[0]): int(r[1]) for r in status_rows},
+            "stale_running_sessions": int(stale_running),
+            "stale_threshold_hours": int(stale_hours),
+            "unresolved_failures": [
+                {"error_type": str(r[0]), "http_status": r[1], "count": int(r[2])} for r in recent_failures
+            ],
+        }
+
+    return _cached(("scraper_health", stale_hours), DEFAULT_TTL_SECONDS, _run, force=force)
+
+
+def reap_stale_scraping_sessions(stale_hours: int = 6, *, dry_run: bool = True) -> dict[str, Any]:
+    """Identify (and optionally mark failed) ``ops.scraping_sessions`` stuck in ``running``."""
+    engine = get_engine()
+    if dry_run:
+        with engine.connect() as conn:
+            count = conn.execute(
+                text(
+                    """
+                    SELECT count(*)
+                    FROM ops.scraping_sessions
+                    WHERE status = 'running'
+                      AND started_at < now() - make_interval(hours => :hrs)
+                    """
+                ),
+                {"hrs": stale_hours},
+            ).scalar_one()
+        return {"dry_run": True, "stale_hours": stale_hours, "would_reap": int(count), "reaped": 0}
+
+    with engine.begin() as conn:
+        res = conn.execute(
+            text(
+                """
+                UPDATE ops.scraping_sessions
+                SET status = 'failed',
+                    finished_at = COALESCE(finished_at, now())
+                WHERE status = 'running'
+                  AND started_at < now() - make_interval(hours => :hrs)
+                """
+            ),
+            {"hrs": stale_hours},
+        )
+        reaped = int(res.rowcount or 0)
+    return {"dry_run": False, "stale_hours": stale_hours, "would_reap": reaped, "reaped": reaped}

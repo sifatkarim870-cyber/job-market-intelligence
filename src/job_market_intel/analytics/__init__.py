@@ -1,9 +1,7 @@
-"""
-Analytics and reporting: exploratory data analysis utilities, aggregate queries against
-analytics.job_facts / analytics.skill_demand_daily, and dashboard data providers. (Built
-starting Step 28.)
+"""Analytics and reporting: aggregate queries and daily skill-demand builders."""
 
-NOTE: This package is currently scaffolding only (Step 3 — Development
-Environment). No business logic lives here yet; it will be implemented
-in later build steps per the project workflow.
-"""
+from __future__ import annotations
+
+from job_market_intel.analytics.skill_demand import refresh_skill_demand_daily
+
+__all__ = ["refresh_skill_demand_daily"]

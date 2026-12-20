@@ -1,9 +1,17 @@
-"""
-Explainable AI components: model explanation, feature-attribution reporting, and provenance
-surfacing (e.g. bridge.job_skills.confidence_score / extracted_by) for research-grade
-auditability. (Future phase.)
+"""Explainable AI components: additive feature attribution and permutation importance."""
 
-NOTE: This package is currently scaffolding only (Step 3 — Development
-Environment). No business logic lives here yet; it will be implemented
-in later build steps per the project workflow.
-"""
+from __future__ import annotations
+
+from job_market_intel.xai.explainer import (
+    FeatureContribution,
+    LocalExplanation,
+    compute_global_permutation_importance,
+    explain_linear_prediction,
+)
+
+__all__ = [
+    "FeatureContribution",
+    "LocalExplanation",
+    "compute_global_permutation_importance",
+    "explain_linear_prediction",
+]

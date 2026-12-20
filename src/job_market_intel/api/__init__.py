@@ -1,8 +1,14 @@
-"""
-REST API layer (FastAPI): endpoints exposing cleaned job-market data, wired to auth.users /
-auth.api_keys / auth.roles for authentication and role-based access. (Built in Step 34.)
+"""Authenticated REST API layer exposing job-market analytics and ML benchmarks."""
 
-NOTE: This package is currently scaffolding only (Step 3 — Development
-Environment). No business logic lives here yet; it will be implemented
-in later build steps per the project workflow.
-"""
+from __future__ import annotations
+
+from job_market_intel.api.auth import AuthenticatedCaller, authenticate_api_key, verify_api_key_hash
+from job_market_intel.api.server import ApiRequestHandler, serve_api
+
+__all__ = [
+    "ApiRequestHandler",
+    "AuthenticatedCaller",
+    "authenticate_api_key",
+    "serve_api",
+    "verify_api_key_hash",
+]

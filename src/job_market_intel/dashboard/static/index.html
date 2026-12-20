@@ -288,6 +288,7 @@
     <button class="tab" data-tab="skills">Skills &amp; Occupations</button>
     <button class="tab" data-tab="salaries">Salaries &amp; Markets</button>
     <button class="tab" data-tab="pipeline">Pipeline, Translation &amp; Live Feed</button>
+    <button class="tab" data-tab="intelligence">AI, Demand &amp; Scraper Health</button>
   </nav>
 
   <main>
@@ -344,6 +345,33 @@
           <h3>Latest 25 Scraped Jobs (Live DB Feed)</h3>
           <div style="overflow-x:auto; max-height:330px;">
             <table id="tblLatest"><thead><tr><th>Scraped At</th><th>Source</th><th>Country</th><th>Title</th><th>Lang</th></tr></thead><tbody></tbody></table>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div id="tab-intelligence" class="tab-pane">
+      <div class="kpi-grid">
+        <div class="kpi-card"><div class="kpi-title">Best Salary Model</div><div class="kpi-value" id="kpiMlBest">—</div><div class="kpi-sub" id="kpiMlR2">—</div></div>
+        <div class="kpi-card"><div class="kpi-title">Validation MAE (USD)</div><div class="kpi-value" id="kpiMlMae">—</div><div class="kpi-sub">Temporal holdout</div></div>
+        <div class="kpi-card"><div class="kpi-title">Top Demanded Skill</div><div class="kpi-value" id="kpiTopSkill">—</div><div class="kpi-sub" id="kpiTopSkillCnt">—</div></div>
+        <div class="kpi-card"><div class="kpi-title">Scraper Sessions</div><div class="kpi-value" id="kpiSessTotal">—</div><div class="kpi-sub" id="kpiSessStale">—</div></div>
+      </div>
+      <div class="chart-grid">
+        <div class="card col-8"><h3>Daily Skill Mentions (Last 90 Days — analytics.skill_demand_daily)</h3><div id="chartDemandTrend" class="plot"></div></div>
+        <div class="card col-4"><h3>Top 15 Demanded Skills (All Time)</h3><div id="chartDemandTop" class="plot"></div></div>
+        <div class="card col-6"><h3>Salary Model Validation MAE (USD)</h3><div id="chartMlModels" class="plot"></div></div>
+        <div class="card col-6"><h3>Scraper Session Status Breakdown (ops.scraping_sessions)</h3><div id="chartSessionStatus" class="plot"></div></div>
+        <div class="card col-7">
+          <h3>ML Salary Benchmark Comparison</h3>
+          <div style="overflow-x:auto; max-height:280px;">
+            <table id="tblMlModels"><thead><tr><th>Model</th><th>Val MAE</th><th>Val R² (log)</th><th>Test MAE</th><th>Test R² (log)</th></tr></thead><tbody></tbody></table>
+          </div>
+        </div>
+        <div class="card col-5">
+          <h3>Unresolved Scraper Failures (ops.failed_scrapes)</h3>
+          <div style="overflow-x:auto; max-height:280px;">
+            <table id="tblScraperFailures"><thead><tr><th>Error Type</th><th>HTTP Status</th><th>Count</th></tr></thead><tbody></tbody></table>
           </div>
         </div>
       </div>
@@ -537,12 +565,77 @@
       ).join('');
     }
 
+    async function loadIntelligence(force = false) {
+      const qs = force ? '?force=1' : '';
+      const [demand, ml, health] = await Promise.all([
+        fetch('/api/demand' + qs).then(r => r.json()),
+        fetch('/api/ml/benchmark').then(r => r.json()),
+        fetch('/api/scrapers/health' + qs).then(r => r.json()),
+      ]);
+
+      const results = ml.results || [];
+      const best = results.find(r => r.model_name === ml.best_model) || results[0];
+      document.getElementById('kpiMlBest').textContent = ml.best_model || 'not_run';
+      document.getElementById('kpiMlR2').textContent = best ? `Test R² (log): ${Number(best.test_r2_log).toFixed(3)}` : 'No benchmark saved';
+      document.getElementById('kpiMlMae').textContent = best ? fmtUsd(Math.round(best.val_mae_usd)) : '—';
+
+      const topSkills = demand.top_skills || [];
+      document.getElementById('kpiTopSkill').textContent = topSkills[0] ? topSkills[0].skill : '—';
+      document.getElementById('kpiTopSkillCnt').textContent = topSkills[0] ? `${fmt(topSkills[0].mentions)} mentions` : 'No skill demand data';
+
+      const sess = health.session_statuses || {};
+      const totalSess = Object.values(sess).reduce((a, b) => a + Number(b), 0);
+      document.getElementById('kpiSessTotal').textContent = fmt(totalSess);
+      document.getElementById('kpiSessStale').textContent = `${fmt(health.stale_running_sessions)} stale running (>${health.stale_threshold_hours}h)`;
+
+      const daily = demand.daily_mentions || [];
+      Plotly.newPlot('chartDemandTrend', [{
+        type: 'scatter',
+        mode: 'lines+markers',
+        fill: 'tozeroy',
+        x: daily.map(r => r.date),
+        y: daily.map(r => r.mentions),
+        line: { color: '#a78bfa', width: 2 },
+        marker: { size: 4 }
+      }], baseLayout(), { responsive: true });
+
+      hbar('chartDemandTop', topSkills.slice(0, 15).map(r => ({ label: r.skill, count: r.mentions })), '#38bdf8', 145);
+
+      Plotly.newPlot('chartMlModels', [{
+        type: 'bar',
+        x: results.map(r => r.model_name),
+        y: results.map(r => Math.round(r.val_mae_usd)),
+        marker: { color: results.map(r => r.model_name === ml.best_model ? '#10b981' : '#38bdf8') }
+      }], baseLayout({ margin: { t: 18, r: 18, b: 36, l: 65 } }), { responsive: true });
+
+      const sessEntries = Object.entries(sess);
+      Plotly.newPlot('chartSessionStatus', [{
+        type: 'pie',
+        hole: 0.45,
+        labels: sessEntries.map(([k]) => k),
+        values: sessEntries.map(([, v]) => v),
+        textinfo: 'label+value'
+      }], baseLayout({ margin: { t: 10, r: 10, b: 10, l: 10 }, showlegend: false }), { responsive: true });
+
+      document.querySelector('#tblMlModels tbody').innerHTML = results.map(r =>
+        `<tr><td><strong>${r.model_name}</strong>${r.model_name === ml.best_model ? ' <span class="badge badge-ok">best</span>' : ''}</td>` +
+        `<td>${fmtUsd(Math.round(r.val_mae_usd))}</td><td>${Number(r.val_r2_log).toFixed(3)}</td>` +
+        `<td>${fmtUsd(Math.round(r.test_mae_usd))}</td><td>${Number(r.test_r2_log).toFixed(3)}</td></tr>`
+      ).join('');
+
+      const failures = health.unresolved_failures || [];
+      document.querySelector('#tblScraperFailures tbody').innerHTML = failures.length
+        ? failures.map(f => `<tr><td>${f.error_type}</td><td>${f.http_status ?? '—'}</td><td>${fmt(f.count)}</td></tr>`).join('')
+        : '<tr><td colspan="3">No unresolved failures</td></tr>';
+    }
+
     async function refreshActiveTab(force = false) {
       if (force) await loadFilters(true);
       if (activeTab === 'overview') await loadOverview(force);
       else if (activeTab === 'skills') await loadSkills(force);
       else if (activeTab === 'salaries') await loadSalaries(force);
       else if (activeTab === 'pipeline') await loadPipeline(force);
+      else if (activeTab === 'intelligence') await loadIntelligence(force);
       document.getElementById('lastUpdated').textContent = new Date().toLocaleTimeString();
       resetCountdown();
     }

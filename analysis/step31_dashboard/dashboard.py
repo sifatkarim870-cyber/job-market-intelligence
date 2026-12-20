@@ -1,6 +1,9 @@
 """
-Step 31 — Interactive Dashboard
-Explainable AI Job Market Intelligence Platform
+DEPRECATED — Legacy Step 31 Streamlit Dashboard (built for the 607-row era).
+
+This prototype loads entire database tables into memory on startup and is
+superseded by the production SQL-backed dashboard in
+``src/job_market_intel/dashboard/server.py`` (``scripts/run_dashboard.py``).
 
 A local Streamlit app for exploring the local corpus database interactively.
 Data loading is intentionally NOT duplicated from Step 30 — this imports
