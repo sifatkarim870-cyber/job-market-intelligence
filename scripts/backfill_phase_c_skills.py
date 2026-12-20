@@ -124,6 +124,7 @@ def flush_batch(
     cur: psycopg.Cursor[Any],
     bridge_rows: list[tuple[int, Any, int, str, float, str]],
     jobs_updates: list[tuple[int, Any, str]],
+    scanned_keys: list[tuple[int, Any]],
 ) -> tuple[int, int]:
     """Flushes extracted skills to bridge.job_skills and updates core.jobs."""
     inserted = 0
@@ -173,6 +174,23 @@ def flush_batch(
             ),
         )
         updated_jobs = cur.rowcount or 0
+
+    if scanned_keys:
+        cur.execute(
+            """
+            UPDATE core.job_descriptions jd
+            SET skills_extracted_at = now()
+            FROM (
+                SELECT unnest(%s::bigint[]) as jid,
+                       unnest(%s::date[]) as pdate
+            ) u
+            WHERE jd.job_id = u.jid AND jd.posting_date = u.pdate
+        """,
+            (
+                [x[0] for x in scanned_keys],
+                [x[1] for x in scanned_keys],
+            ),
+        )
 
     return inserted, updated_jobs
 
@@ -227,6 +245,7 @@ def run_pipeline(
 
         bridge_rows: list[tuple[int, Any, int, str, float, str]] = []
         jobs_updates: list[tuple[int, Any, str]] = []
+        scanned_keys: list[tuple[int, Any]] = []
 
         while True:
             batch = read_cur.fetchmany(batch_size)
@@ -237,6 +256,7 @@ def run_pipeline(
                 jid = r["job_id"]
                 pdate = r["posting_date"]
                 desc = r["text"]
+                scanned_keys.append((jid, pdate))
 
                 matched_ids = extract_skills_from_text(desc, short_terms, long_terms, short_pat, long_pat)
 
@@ -251,13 +271,14 @@ def run_pipeline(
 
             total_scanned += len(batch)
 
-            if not dry_run and (bridge_rows or jobs_updates):
-                ins, upd = flush_batch(write_cur, bridge_rows, jobs_updates)
+            if not dry_run and scanned_keys:
+                ins, upd = flush_batch(write_cur, bridge_rows, jobs_updates, scanned_keys)
                 write_conn.commit()
                 total_bridge_inserted += ins
                 total_jobs_updated += upd
                 bridge_rows.clear()
                 jobs_updates.clear()
+                scanned_keys.clear()
 
             elapsed = time.time() - t0
             rate = total_scanned / max(0.1, elapsed)
