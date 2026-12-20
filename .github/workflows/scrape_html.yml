@@ -41,16 +41,23 @@ jobs:
         env:
           GROUP: html
           ONLY: ${{ inputs.only }}
+          TOTAL_SHARDS: 20
         run: |
           set -euo pipefail
-          matrix=$(jq -c --arg g "$GROUP" --arg only "$ONLY" '
-            { include: [ .sources[]
-                         | select(.group == $g and .enabled)
-                         | select($only == "" or .code == $only)
-                         | { code, script, timeout, max_env,
-                             browser: (.browser // false) } ] }' config/sources.json)
+          count=$(jq --arg g "$GROUP" --arg only "$ONLY" '
+            [ .sources[] | select(.group == $g and .enabled) | select($only == "" or .code == $only) ] | length
+          ' config/sources.json)
+          if [ "$count" -eq 0 ]; then
+            matrix='{"include":[]}'
+          elif [ -n "$ONLY" ]; then
+            matrix='{"include":[{"shard":0,"total_shards":1}]}'
+          else
+            matrix=$(jq -c -n --argjson n "$TOTAL_SHARDS" '
+              { include: [ range(0; $n) | { shard: ., total_shards: $n } ] }
+            ')
+          fi
           echo "matrix=$matrix" >> "$GITHUB_OUTPUT"
-          echo "$matrix" | jq -r '.include[] | "  \(.code)  timeout=\(.timeout)min  \(.script)"'
+          echo "Selected $count enabled HTML source(s) across $(jq '.include | length' <<< "$matrix") shard(s)"
 
   scrape:
     needs: prepare
@@ -93,17 +100,7 @@ jobs:
       - name: Install dependencies
         run: uv sync --extra dev --extra test
 
-      - name: Install Chromium (browser sources only)
-        # jobsearch.az is a Nuxt SPA: plain HTTP returns the bundle with zero
-        # anchors, so it can only be read through a real browser. `browser:
-        # true` in config/sources.json puts it in this group; every other source
-        # in the matrix skips this step and does not pay the download.
-        #
-        # --with-deps installs the shared libraries Chromium needs on the
-        # runner image (libnss3, libatk, ...). Without it Chromium starts and
-        # then dies with a bare "missing X server" style error that looks like
-        # a site problem rather than a runner one.
-        if: matrix.browser
+      - name: Install Chromium (for browser-backed HTML sources)
         run: uv run playwright install --with-deps chromium
 
       - name: Seed the ephemeral database from the HF state snapshot
@@ -113,52 +110,24 @@ jobs:
           uv run python scripts/restore_state_snapshot.py --source hf \
             --dsn "postgresql+psycopg://postgres:postgres@localhost:5432/jmi_ci"
 
-      - name: Apply the row-cap override
-        if: inputs.max_jobs != ''
-        env:
-          MAX_ENV: ${{ matrix.max_env }}
-          MAX_JOBS: ${{ inputs.max_jobs }}
-        run: |
-          if [ -z "$MAX_ENV" ]; then
-            echo "${{ matrix.code }} has no row cap; ignoring max_jobs"
-          else
-            echo "$MAX_ENV=$MAX_JOBS" >> "$GITHUB_ENV"
-            echo "row cap: $MAX_ENV=$MAX_JOBS"
-          fi
-
-      - name: Run ${{ matrix.code }} scraper
-        # Per-source cap from config/sources.json.
-        #
-        # This was the whole point of the `timeout` column, and it was never
-        # wired up: the matrix carried `timeout`, the prepare job printed it,
-        # and then every job got the flat job-level 90-minute ceiling instead.
-        # Glints (declared 90) therefore ran until the job ceiling killed it at
-        # exactly 1h30m, which is why the scheduled Scrape (HTML) runs at
-        # 2026-10-09T18:24Z and 2026-10-10T06:00Z were both cancelled after
-        # 1h30m37s rather than finishing. Step-level timeout-minutes supports a
-        # matrix expression, so the registry value is applied here and the
-        # job-level value stays a backstop.
-        timeout-minutes: ${{ matrix.timeout }}
+      - name: Run HTML shard ${{ matrix.shard }} / ${{ matrix.total_shards }}
         env:
           DATABASE_URL: postgresql+psycopg://postgres:postgres@localhost:5432/jmi_ci
-          # The source code travels as an environment variable, not as a
-          # command-line argument. Thirty-one bespoke runners in this group
-          # take no --source-code and fail with exit code 2 when given one;
-          # the framework runners (run_html_scraper.py, run_browser_scraper.py)
-          # read SOURCE_CODE when their own flag is absent.
-          SOURCE_CODE: ${{ matrix.code }}
-          # Ephemeral runner disk: never store a raw_html_ref that will dangle.
           RAW_ARCHIVE_ENABLED: "0"
-        run: uv run python ${{ matrix.script }}
+        run: |
+          uv run python scripts/run_html_shard.py \
+            --shard "${{ matrix.shard }}" \
+            --total-shards "${{ matrix.total_shards }}" \
+            --only "${{ inputs.only }}" \
+            --max-jobs "${{ inputs.max_jobs }}"
 
-      - name: Did the scraper persist any rows?
+      - name: Did the shard persist any rows?
         id: persisted
         if: always()
         env:
           DATABASE_URL: postgresql+psycopg://postgres:postgres@localhost:5432/jmi_ci
-          SOURCE_CODE: ${{ matrix.code }}
         run: |
-          count=$(uv run python scripts/count_source_rows.py --source "$SOURCE_CODE")
+          count=$(uv run python scripts/count_source_rows.py)
           echo "rows=$count" >> "$GITHUB_OUTPUT"
           if [ "$count" -gt 0 ]; then
             echo "has_rows=true" >> "$GITHUB_OUTPUT"
@@ -173,11 +142,9 @@ jobs:
         run: uv run python scripts/fill_description_sections.py
 
       - name: Export new rows to a Hugging Face shard
-        # See scrape_api.yml for why this exists and why it cannot fail the run.
-        # always() so a partially failed scrape still publishes its rows.
         if: always() && steps.persisted.outputs.has_rows == 'true'
         env:
           DATABASE_URL: postgresql+psycopg://postgres:postgres@localhost:5432/jmi_ci
           HF_TOKEN: ${{ secrets.HF_TOKEN }}
           CORPUS_HF_REPO: ${{ vars.CORPUS_HF_REPO }}
-        run: uv run python scripts/export_corpus_shards.py --source ${{ matrix.code }}
+        run: uv run python scripts/export_corpus_shards.py --all

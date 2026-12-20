@@ -1,16 +1,7 @@
 # Scrapers grouped by HOW THEY FETCH, not by brand. See scrape_api.yml for the
 # full rationale; this is the browser group (a real Chrome via seleniumbase UC).
 #
-# Deliberately EMPTY by default: config/sources.json has no enabled browser
-# source, so this workflow's matrix is {"include":[]} and it exits immediately.
-# It exists so that when a site genuinely needs a browser, switching it on is a
-# one-word edit in the registry rather than writing a workflow from scratch.
-#
-# If you enable a source here, also expect to need:
-#   * browser setup on the runner (chrome + driver, or a setup-chrome action),
-#     because ubuntu-latest ships no Chrome for scripted use;
-#   * caching of that browser, or every job pays the install cost;
-#   * a generous timeout -- Chrome startup alone is 20-60 s, and UC mode more.
+# Driven dynamically by config/sources.json (group == "browser" and enabled == true).
 
 name: Scrape (browser)
 

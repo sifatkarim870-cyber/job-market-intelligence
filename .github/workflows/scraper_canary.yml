@@ -1,0 +1,41 @@
+name: Scraper canary
+
+on:
+  schedule:
+    - cron: "15 3 * * 0"
+  workflow_dispatch:
+    inputs:
+      tier:
+        description: "Canary tier (api, html_dedicated, html_generic, browser, all)"
+        required: false
+        default: "api"
+      limit_per_tier:
+        description: "Max sources per tier"
+        required: false
+        default: "2"
+
+permissions:
+  contents: read
+
+jobs:
+  canary:
+    name: Multi-tier scraper canary
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: astral-sh/setup-uv@v3
+        with:
+          enable-cache: true
+
+      - name: Install dependencies
+        run: uv sync --frozen --no-dev
+
+      - name: Run read-only canary probe
+        run: |
+          uv run python scripts/run_scraper_canary.py \
+            --tier "${{ github.event.inputs.tier || 'api' }}" \
+            --limit-per-tier "${{ github.event.inputs.limit_per_tier || '2' }}" \
+            --timeout 45 \
+            --min-ok-ratio 0.5

@@ -1,0 +1,66 @@
+"""Unit tests for the multi-tier scraper canary runner."""
+
+from __future__ import annotations
+
+import subprocess
+from unittest.mock import patch
+
+from job_market_intel.scrapers.canary import (
+    build_canary_command,
+    classify_canary_output,
+    classify_tier,
+    run_canary_probe,
+    select_canary_sources,
+)
+
+SAMPLE_SOURCES = [
+    {
+        "code": "remoteok",
+        "group": "api",
+        "script": "scripts/run_remoteok_scraper.py",
+        "enabled": True,
+        "max_env": "REMOTEOK_MAX",
+    },
+    {"code": "indeed", "group": "browser", "script": "scripts/run_indeed_scraper.py", "enabled": False},
+    {"code": "glints", "group": "html", "script": "scripts/run_glints_scraper.py", "enabled": True},
+    {"code": "site_a", "group": "html", "script": "scripts/run_html_scraper.py", "enabled": True},
+    {"code": "site_b", "group": "browser", "script": "scripts/run_browser_scraper.py", "enabled": True},
+]
+
+
+def test_classify_tier_and_select_canary_sources() -> None:
+    assert classify_tier(SAMPLE_SOURCES[0]) == "api"
+    assert classify_tier(SAMPLE_SOURCES[2]) == "html_dedicated"
+    assert classify_tier(SAMPLE_SOURCES[3]) == "html_generic"
+    assert classify_tier(SAMPLE_SOURCES[4]) == "browser"
+
+    picked = select_canary_sources(SAMPLE_SOURCES, tier="all", limit_per_tier=1)
+    assert [(t, s["code"]) for t, s in picked] == [
+        ("api", "remoteok"),
+        ("html_dedicated", "glints"),
+        ("html_generic", "site_a"),
+        ("browser", "site_b"),
+    ]
+
+
+def test_build_canary_command_caps_jobs() -> None:
+    cmd_api, env_api = build_canary_command(SAMPLE_SOURCES[0], python_exe="py")
+    assert cmd_api == ["py", "scripts/run_remoteok_scraper.py", "--no-db"]
+    assert env_api["REMOTEOK_MAX"] == "3"
+
+    cmd_html, _ = build_canary_command(SAMPLE_SOURCES[3], python_exe="py")
+    assert cmd_html == ["py", "scripts/run_html_scraper.py", "--source", "site_a", "--max-jobs", "3", "--no-db"]
+
+
+def test_classify_canary_output_variants() -> None:
+    assert classify_canary_output("Postings fetched: 3\nParsed: 3", 0) == ("OK", 3)
+    assert classify_canary_output("403 Forbidden Cloudflare", 1) == ("BLOCKED", 0)
+    assert classify_canary_output("getaddrinfo failed", 1) == ("DNS_FAIL", 0)
+    assert classify_canary_output("nothing", 0) == ("EMPTY", 0)
+
+
+def test_run_canary_probe_handles_timeout() -> None:
+    with patch("job_market_intel.scrapers.canary.subprocess.run", side_effect=subprocess.TimeoutExpired("cmd", 5)):
+        res = run_canary_probe("api", SAMPLE_SOURCES[0], timeout_s=5, python_exe="py")
+    assert res.status == "TIMEOUT"
+    assert res.returncode == -1
