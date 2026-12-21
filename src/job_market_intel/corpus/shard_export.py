@@ -357,6 +357,85 @@ def resolve_token(settings: CorpusSettings) -> str | None:
     return None
 
 
+def _write_local_shard(
+    engine: Engine,
+    source_code: str,
+    settings: CorpusSettings,
+    origin: str,
+    out_dir: Path,
+    since: str | None,
+) -> tuple[list[tuple], str | None, Path | None, datetime | None]:
+    """Fetch one source's new rows and write them as a zstd Parquet shard under ``out_dir``."""
+    rows, newest = fetch_rows(engine, source_code, since, settings.max_rows_per_shard)
+    if not rows:
+        return [], None, None, None
+    tbl = to_arrow(rows, origin)
+    now = datetime.now(UTC)
+    stamp = now.strftime("%Y%m%dT%H%M%SZ")
+    rel = f"shards/source={source_code}/dt={now:%Y-%m-%d}/part-{stamp}.parquet"
+    local = out_dir / rel
+    local.parent.mkdir(parents=True, exist_ok=True)
+    pq.write_table(
+        tbl,
+        local,
+        compression="zstd",
+        compression_level=settings.compression_level,
+        use_dictionary=True,
+        write_statistics=True,
+    )
+    return rows, rel, local, newest
+
+
+def _state_record(
+    rows: list[tuple],
+    rel: str,
+    size: int,
+    newest: datetime | None,
+    since: str | None,
+) -> dict:
+    """Ledger entry for one exported source, keyed off the newest exported row."""
+    first = min((r[SHARD_COLUMNS.index("first_scraped_at")] for r in rows), default=None)
+    return {
+        "watermark": newest.isoformat() if newest else since,
+        "last_rows": len(rows),
+        "last_bytes": size,
+        "last_path": rel,
+        "last_export_at": datetime.now(UTC).isoformat(),
+        "oldest_first_scraped_in_shard": str(first) if first else None,
+    }
+
+
+def export_source_local(
+    engine: Engine,
+    source_code: str,
+    settings: CorpusSettings | None = None,
+    origin: str = "ci",
+    out_dir: Path | None = None,
+    since: str | None = None,
+) -> dict:
+    """Write one source's new rows as a local Parquet shard for a later batched HF commit.
+
+    Makes no Hugging Face calls. Returns a manifest entry:
+    ``{"source", "rows", "bytes", "path", "state": {...ledger record...}}``.
+    When there is nothing new, only ``source`` and ``rows: 0`` are set.
+    """
+    settings = settings or CorpusSettings()
+    out_dir = out_dir or Path("corpus_export_tmp")
+    rows, rel, local, newest = _write_local_shard(engine, source_code, settings, origin, out_dir, since)
+    entry: dict = {"source": source_code, "rows": len(rows)}
+    if not rows or rel is None or local is None:
+        return entry
+    size = local.stat().st_size
+    entry.update(
+        {
+            "bytes": size,
+            "path": rel,
+            "state": _state_record(rows, rel, size, newest, since),
+        }
+    )
+    return entry
+
+
 def export_source(
     engine: Engine,
     source_code: str,
@@ -389,26 +468,13 @@ def export_source(
         api = HfApi(token=token)
         state = state if state is not None else read_state(api, repo_id)
         since = (state.get(source_code) or {}).get("watermark")
-        rows, newest = fetch_rows(engine, source_code, since, settings.max_rows_per_shard)
+        rows, rel, local, newest = _write_local_shard(engine, source_code, settings, origin, tmp_dir, since)
         summary["rows"] = len(rows)
         summary["since"] = since
-        if not rows:
+        if not rows or rel is None or local is None:
             logger.info("corpus export {}: nothing new since {}", source_code, since)
             return summary
 
-        tbl = to_arrow(rows, origin)
-        stamp = datetime.now(UTC).strftime("%Y%m%dT%H%M%SZ")
-        rel = f"shards/source={source_code}/dt={datetime.now(UTC):%Y-%m-%d}/part-{stamp}.parquet"
-        local = tmp_dir / rel
-        local.parent.mkdir(parents=True, exist_ok=True)
-        pq.write_table(
-            tbl,
-            local,
-            compression="zstd",
-            compression_level=settings.compression_level,
-            use_dictionary=True,
-            write_statistics=True,
-        )
         summary["bytes"] = local.stat().st_size
         api.upload_file(
             path_or_fileobj=str(local),
@@ -420,18 +486,7 @@ def export_source(
 
         # Advance the watermark from the newest row we actually exported, not
         # from "now": a row written mid-export must still be picked up next run.
-        first = min(
-            (r[SHARD_COLUMNS.index("first_scraped_at")] for r in rows),
-            default=None,
-        )
-        state[source_code] = {
-            "watermark": newest.isoformat() if newest else since,
-            "last_rows": len(rows),
-            "last_bytes": summary["bytes"],
-            "last_path": rel,
-            "last_export_at": datetime.now(UTC).isoformat(),
-            "oldest_first_scraped_in_shard": str(first) if first else None,
-        }
+        state[source_code] = _state_record(rows, rel, summary["bytes"], newest, since)
         write_state(api, repo_id, state, tmp_dir)
         summary["uploaded"] = True
         logger.info(

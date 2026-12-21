@@ -117,6 +117,9 @@ def test_seed_steps_name_a_dsn(path: pathlib.Path):
             if "restore_state_snapshot" not in str(step.get("run", "")):
                 continue
             run = str(step["run"])
+            if "--download-only" in run:
+                # The seed job only downloads the snapshot into an artifact; no DB is touched.
+                continue
             assert "--dsn" in run, (
                 f"{path.name}::{job_name}::{step.get('name')} restores without --dsn, "
                 "so it defaults to the laptop's DSN and fails on every runner"

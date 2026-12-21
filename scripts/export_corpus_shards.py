@@ -8,6 +8,7 @@ backfill:
     python scripts/export_corpus_shards.py --source glints --since 2026-10-01T00:00:00Z
     python scripts/export_corpus_shards.py --all --dry-run
     python scripts/export_corpus_shards.py --source glints --strict
+    python scripts/export_corpus_shards.py --all --local-out export_out   # CI shard bundle, no HF calls
 
 Fails OPEN by default: Hugging Face problems are reported and the exit code
 stays 0, because a corpus export must not turn a successful scrape red. Pass
@@ -24,6 +25,7 @@ from __future__ import annotations
 
 import argparse
 import json
+import pathlib
 import sys
 import traceback
 
@@ -53,21 +55,67 @@ def _all_sources() -> list[str]:
         return [r[0] for r in rows]
 
 
+def _run_local(engine, sources: list[str], corpus, args, export_source_local, logger) -> int:
+    """Write new-row shards + manifest.jsonl under ``args.local_out`` (no HF calls).
+
+    Used by CI shard jobs: the actual Hugging Face commit happens once in a
+    separate export job that consumes these bundles, so no shard job needs HF
+    credentials and the Hub sees one batched commit instead of thousands of
+    per-source API calls.
+    """
+    out_dir = pathlib.Path(args.local_out)
+    out_dir.mkdir(parents=True, exist_ok=True)
+    manifest_path = out_dir / "manifest.jsonl"
+    entries: list[dict] = []
+    with manifest_path.open("w", encoding="utf-8") as fh:
+        for code in sources:
+            entry = export_source_local(engine, code, corpus, out_dir=out_dir, since=args.since)
+            if entry.get("rows"):
+                entries.append(entry)
+                fh.write(json.dumps(entry, sort_keys=True) + "\n")
+                fh.flush()
+                print(f"OK {code:<24} rows={entry['rows']:>6,}  {entry.get('bytes', 0) / 1024:>8.1f} KiB")
+    total_rows = sum(e["rows"] for e in entries)
+    print("=" * 72)
+    print(
+        json.dumps(
+            {
+                "local_shards": len(entries),
+                "rows_exported": total_rows,
+                "manifest": str(manifest_path),
+            },
+            indent=2,
+        )
+    )
+    logger.info("local corpus export finished: {} source(s), {} rows", len(entries), total_rows)
+    return 0
+
+
 def _main() -> int:
     from loguru import logger
 
     from job_market_intel.common.config import get_settings
     from job_market_intel.common.logger import configure_logging
-    from job_market_intel.corpus import CorpusSettings, export_source, fetch_rows, resolve_token
+    from job_market_intel.corpus import (
+        CorpusSettings,
+        export_source,
+        export_source_local,
+        fetch_rows,
+        resolve_token,
+    )
     from job_market_intel.db.engine import get_engine
 
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--source", help="source_code to export (e.g. glints)")
-    parser.add_argument("--all", action="store_true", help="export every source in ref.sources")
+    parser.add_argument("--all", action="store_true", help="export every source with rows in this database")
     parser.add_argument("--since", help="ISO watermark override; ignores the stored one")
     parser.add_argument("--repo", help="override CORPUS_HF_REPO")
     parser.add_argument("--max-rows", type=int, help="override CORPUS_MAX_ROWS_PER_SHARD")
     parser.add_argument("--dry-run", action="store_true", help="print counts, upload nothing")
+    parser.add_argument(
+        "--local-out",
+        help="write Parquet shards + manifest.jsonl under this directory instead of uploading to HF",
+    )
     parser.add_argument(
         "--strict",
         action="store_true",
@@ -90,6 +138,9 @@ def _main() -> int:
 
     sources = _all_sources() if args.all else [args.source]
     engine = get_engine()
+
+    if args.local_out:
+        return _run_local(engine, sources, corpus, args, export_source_local, logger)
 
     shared_state: dict | None = None
     if args.all:
@@ -140,7 +191,7 @@ def _main() -> int:
 
 def main() -> int:
     """Outermost guard so an import or config error also fails open."""
-    strict = "--strict" in sys.argv[1:]
+    strict = "--strict" in sys.argv[1:] or "--local-out" in sys.argv[1:]
     try:
         return _main()
     except SystemExit:

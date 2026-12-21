@@ -17,6 +17,7 @@ from __future__ import annotations
 from datetime import UTC, datetime
 
 import pyarrow as pa
+import pyarrow.parquet as pq
 import pytest
 
 from job_market_intel.corpus.shard_export import (
@@ -24,6 +25,7 @@ from job_market_intel.corpus.shard_export import (
     SHARD_SELECT,
     CorpusSettings,
     export_source,
+    export_source_local,
     fetch_rows,
     to_arrow,
 )
@@ -252,6 +254,38 @@ def test_export_source_with_shared_state_skips_ledger_download(monkeypatch, tmp_
     assert reads == []
     assert shared["glints"]["watermark"] == newest.isoformat()
     assert writes[-1]["other"] == {"watermark": "keep-me"}
+
+
+def test_export_source_local_writes_shard_without_hf(tmp_path) -> None:
+    """Local bundle mode writes a Parquet shard + manifest entry and makes no HF calls."""
+    newest = datetime(2026, 11, 2, 10, tzinfo=UTC)
+    first = datetime(2026, 11, 1, 10, tzinfo=UTC)
+    raw = [(*_row(source_job_id="1", first_scraped_at=first), newest)]
+    engine = _FakeEngine(raw)
+
+    entry = export_source_local(
+        engine,  # type: ignore[arg-type]
+        "glints",
+        settings=CorpusSettings(hf_repo="owner/repo"),
+        out_dir=tmp_path,
+    )
+
+    assert entry["source"] == "glints"
+    assert entry["rows"] == 1
+    assert entry["state"]["watermark"] == newest.isoformat()
+    assert entry["state"]["last_rows"] == 1
+    assert entry["state"]["last_path"] == entry["path"]
+    assert entry["state"]["oldest_first_scraped_in_shard"] == str(first)
+    local = tmp_path / entry["path"]
+    assert local.is_file()
+    assert entry["bytes"] == local.stat().st_size
+    assert pq.read_table(local).num_rows == 1
+
+
+def test_export_source_local_no_rows_is_empty_entry(tmp_path) -> None:
+    entry = export_source_local(_FakeEngine([]), "glints", out_dir=tmp_path)  # type: ignore[arg-type]
+    assert entry == {"source": "glints", "rows": 0}
+    assert list(tmp_path.rglob("*.parquet")) == []
 
 
 def test_settings_default_repo_and_prefix() -> None:

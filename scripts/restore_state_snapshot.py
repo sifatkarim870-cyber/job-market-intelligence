@@ -8,9 +8,12 @@ none is used.
 Usage:
     uv run python scripts/restore_state_snapshot.py --dsn <target> --source hf
     uv run python scripts/restore_state_snapshot.py --dsn <target> --state-dir <path>
+    uv run python scripts/restore_state_snapshot.py --download-only --dest <dir>
 
 ``--source hf`` downloads state/ from the corpus dataset repo. ``--state-dir``
-reads a local copy, which is how the round-trip is tested.
+reads a local copy, which is how the round-trip is tested. ``--download-only``
+just fetches the snapshot into ``--dest`` so CI can share it as an artifact
+instead of every job hitting the Hub.
 """
 
 from __future__ import annotations
@@ -406,7 +409,29 @@ def main() -> int:
     ap.add_argument("--source", choices=["hf", "dir"], default="hf")
     ap.add_argument("--state-dir", help="local state directory (with --source dir)")
     ap.add_argument("--skip-schema", action="store_true")
+    ap.add_argument(
+        "--download-only",
+        action="store_true",
+        help="Only download the HF state snapshot into --dest (no database needed); used by CI seed jobs.",
+    )
+    ap.add_argument("--dest", help="Destination directory for --download-only (schema.sql + *.parquet).")
     args = ap.parse_args()
+
+    if args.download_only:
+        if not args.dest:
+            ap.error("--download-only requires --dest")
+        work = pathlib.Path(tempfile.mkdtemp(prefix="jmi_restore_"))
+        try:
+            state_dir = download_state(work)
+            dest = pathlib.Path(args.dest)
+            if dest.exists():
+                shutil.rmtree(dest)
+            dest.parent.mkdir(parents=True, exist_ok=True)
+            shutil.copytree(state_dir, dest)
+            logger.info("state snapshot downloaded to {}", dest)
+        finally:
+            shutil.rmtree(work, ignore_errors=True)
+        return 0
 
     work = pathlib.Path(tempfile.mkdtemp(prefix="jmi_restore_"))
     try:

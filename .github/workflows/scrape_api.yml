@@ -66,8 +66,43 @@ jobs:
           echo "matrix=$matrix" >> "$GITHUB_OUTPUT"
           echo "$matrix" | jq -r '.include[] | "  \(.code)  timeout=\(.timeout)min  \(.script)"'
 
-  scrape:
+  seed:
     needs: prepare
+    if: needs.prepare.outputs.matrix != '{"include":[]}'
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Install uv
+        uses: astral-sh/setup-uv@v3
+        with:
+          enable-cache: true
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+
+      - name: Install dependencies
+        run: uv sync --extra dev --extra test
+
+      # One download per run, shared with every scrape job as an artifact.
+      - name: Download the state snapshot from HF once
+        env:
+          HF_TOKEN: ${{ secrets.HF_TOKEN }}
+        run: uv run python scripts/restore_state_snapshot.py --download-only --dest state_snapshot
+
+      - name: Share the state snapshot as an artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: state-snapshot
+          path: state_snapshot
+          retention-days: 1
+          if-no-files-found: error
+
+  scrape:
+    needs: [prepare, seed]
     if: needs.prepare.outputs.matrix != '{"include":[]}'
     runs-on: ubuntu-latest
     timeout-minutes: 90
@@ -110,11 +145,15 @@ jobs:
       - name: Install dependencies
         run: uv sync --extra dev --extra test
 
-      - name: Seed the ephemeral database from the HF state snapshot
-        env:
-          HF_TOKEN: ${{ secrets.HF_TOKEN }}
+      - name: Download the state snapshot artifact
+        uses: actions/download-artifact@v4
+        with:
+          name: state-snapshot
+          path: state_snapshot
+
+      - name: Restore the ephemeral database from the state snapshot artifact
         run: |
-          uv run python scripts/restore_state_snapshot.py --source hf \
+          uv run python scripts/restore_state_snapshot.py --source dir --state-dir state_snapshot \
             --dsn "postgresql+psycopg://postgres:postgres@localhost:5432/jmi_ci"
 
       - name: Apply the row-cap override

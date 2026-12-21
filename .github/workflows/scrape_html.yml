@@ -5,6 +5,17 @@
 # few hundred KB, with a mandatory delay. That is why this group gets its own
 # cron slot rather than sharing the 6-hourly API slot -- and why Glints, which
 # throttles us when hit too often, sits here and not there.
+#
+# Run layout (P0.6):
+#   prepare -> seed -> scrape (20 shards, matrix) -> export (single job)
+#   * `seed` downloads the HF state snapshot ONCE and shares it as an artifact;
+#     shard jobs restore from the artifact (no per-job HF calls).
+#   * shard jobs write new rows to local Parquet bundles (no HF calls) and
+#     upload them as artifacts; the single `export` job commits all bundles +
+#     the updated ledger in batched commits with 429 backoff, so the Hub sees
+#     a few dozen API calls instead of one preupload per source.
+#   * each shard rotates its source order per run id so any tail skipped by the
+#     wall-clock budget is covered on the next run.
 
 name: Scrape (HTML)
 
@@ -33,6 +44,7 @@ jobs:
     timeout-minutes: 5
     outputs:
       matrix: ${{ steps.build.outputs.matrix }}
+      rotation: ${{ steps.build.outputs.rotation }}
     steps:
       - uses: actions/checkout@v4
 
@@ -42,6 +54,7 @@ jobs:
           GROUP: html
           ONLY: ${{ inputs.only }}
           TOTAL_SHARDS: 20
+          RUN_ID: ${{ github.run_id }}
         run: |
           set -euo pipefail
           count=$(jq --arg g "$GROUP" --arg only "$ONLY" '
@@ -56,11 +69,47 @@ jobs:
               { include: [ range(0; $n) | { shard: ., total_shards: $n } ] }
             ')
           fi
+          rotation=$(( (RUN_ID * 37) % 1000003 ))
           echo "matrix=$matrix" >> "$GITHUB_OUTPUT"
-          echo "Selected $count enabled HTML source(s) across $(jq '.include | length' <<< "$matrix") shard(s)"
+          echo "rotation=$rotation" >> "$GITHUB_OUTPUT"
+          echo "Selected $count enabled HTML source(s) across $(jq '.include | length' <<< "$matrix") shard(s); rotation=$rotation"
+
+  seed:
+    needs: prepare
+    if: needs.prepare.outputs.matrix != '{"include":[]}'
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Install uv
+        uses: astral-sh/setup-uv@v3
+        with:
+          enable-cache: true
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+
+      - name: Install dependencies
+        run: uv sync --extra dev --extra test
+
+      - name: Download the state snapshot from HF once
+        env:
+          HF_TOKEN: ${{ secrets.HF_TOKEN }}
+        run: uv run python scripts/restore_state_snapshot.py --download-only --dest state_snapshot
+
+      - name: Share the state snapshot as an artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: state-snapshot
+          path: state_snapshot
+          retention-days: 1
+          if-no-files-found: error
 
   scrape:
-    needs: prepare
+    needs: [prepare, seed]
     if: needs.prepare.outputs.matrix != '{"include":[]}'
     runs-on: ubuntu-latest
     # Ceiling for the whole matrix; each source's own cap comes from the registry.
@@ -69,8 +118,8 @@ jobs:
       fail-fast: false
       matrix: ${{ fromJSON(needs.prepare.outputs.matrix) }}
     services:
-      # Ephemeral database seeded from the HF corpus repo; see scrape_api.yml
-      # for the full reasoning.
+      # Ephemeral database restored from the state-snapshot artifact; see
+      # scrape_api.yml for the full reasoning.
       postgres:
         image: postgres:18-alpine
         env:
@@ -103,11 +152,15 @@ jobs:
       - name: Install Chromium (for browser-backed HTML sources)
         run: uv run playwright install --with-deps chromium
 
-      - name: Seed the ephemeral database from the HF state snapshot
-        env:
-          HF_TOKEN: ${{ secrets.HF_TOKEN }}
+      - name: Download the state snapshot artifact
+        uses: actions/download-artifact@v4
+        with:
+          name: state-snapshot
+          path: state_snapshot
+
+      - name: Restore the ephemeral database from the state snapshot artifact
         run: |
-          uv run python scripts/restore_state_snapshot.py --source hf \
+          uv run python scripts/restore_state_snapshot.py --source dir --state-dir state_snapshot \
             --dsn "postgresql+psycopg://postgres:postgres@localhost:5432/jmi_ci"
 
       - name: Run HTML shard ${{ matrix.shard }} / ${{ matrix.total_shards }}
@@ -120,8 +173,9 @@ jobs:
             --total-shards "${{ matrix.total_shards }}" \
             --only "${{ inputs.only }}" \
             --max-jobs "${{ inputs.max_jobs }}" \
-            --workers 4 \
-            --max-minutes 70
+            --workers 6 \
+            --max-minutes 70 \
+            --rotation-offset "${{ needs.prepare.outputs.rotation }}"
 
       - name: Did the shard persist any rows?
         id: persisted
@@ -143,10 +197,56 @@ jobs:
           DATABASE_URL: postgresql+psycopg://postgres:postgres@localhost:5432/jmi_ci
         run: uv run python scripts/fill_description_sections.py
 
-      - name: Export new rows to a Hugging Face shard
+      - name: Prepare the local export bundle
+        if: always()
+        run: |
+          mkdir -p export_out
+          : > export_out/manifest.jsonl
+
+      - name: Write new rows to a local export bundle (no HF calls)
         if: always() && steps.persisted.outputs.has_rows == 'true'
         env:
           DATABASE_URL: postgresql+psycopg://postgres:postgres@localhost:5432/jmi_ci
+        run: uv run python scripts/export_corpus_shards.py --all --local-out export_out
+
+      - name: Upload the export bundle as an artifact
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: html-export-${{ matrix.shard }}
+          path: export_out
+          retention-days: 2
+          if-no-files-found: error
+
+  export:
+    needs: [prepare, scrape]
+    if: always() && needs.scrape.result != 'skipped'
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Install uv
+        uses: astral-sh/setup-uv@v3
+        with:
+          enable-cache: true
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+
+      - name: Install dependencies
+        run: uv sync --extra dev --extra test
+
+      - name: Download all shard export bundles
+        uses: actions/download-artifact@v4
+        with:
+          pattern: html-export-*
+          path: export_bundles
+
+      - name: Commit new shards and the ledger to Hugging Face in batches
+        env:
           HF_TOKEN: ${{ secrets.HF_TOKEN }}
           CORPUS_HF_REPO: ${{ vars.CORPUS_HF_REPO }}
-        run: uv run python scripts/export_corpus_shards.py --all
+        run: uv run python scripts/upload_corpus_export.py --export-dir export_bundles

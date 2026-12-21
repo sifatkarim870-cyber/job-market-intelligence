@@ -60,3 +60,24 @@ def test_run_selected_time_budget_skips_unstarted_sources(monkeypatch) -> None:
 
     assert ran == ["s0"]
     assert skipped == 3
+
+
+def test_rotate_sources_shifts_order_and_wraps() -> None:
+    from scripts.run_html_shard import rotate_sources
+
+    sources = [{"code": f"s{i}"} for i in range(5)]
+    assert [s["code"] for s in rotate_sources(sources, 0)] == ["s0", "s1", "s2", "s3", "s4"]
+    assert [s["code"] for s in rotate_sources(sources, 2)] == ["s2", "s3", "s4", "s0", "s1"]
+    assert [s["code"] for s in rotate_sources(sources, 7)] == ["s2", "s3", "s4", "s0", "s1"]
+    assert rotate_sources([], 3) == []
+
+
+def test_step_summary_reports_started_and_skipped(tmp_path, monkeypatch) -> None:
+    import scripts.run_html_shard as mod
+
+    summary = tmp_path / "summary.md"
+    monkeypatch.setenv("GITHUB_STEP_SUMMARY", str(summary))
+    mod._write_step_summary(shard=0, total_shards=20, selected=540, skipped=12)
+    text = summary.read_text(encoding="utf-8")
+    assert "HTML shard 1/20" in text
+    assert "| 540 | 528 | 12 |" in text

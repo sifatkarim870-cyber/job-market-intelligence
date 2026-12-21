@@ -82,6 +82,30 @@ def _count_rows(code: str) -> int:
         return 0
 
 
+def rotate_sources(selected: list[dict[str, Any]], rotation_offset: int) -> list[dict[str, Any]]:
+    """Rotate a shard's source order so skipped tails are covered on later runs."""
+    if not selected:
+        return []
+    offset = rotation_offset % len(selected)
+    return selected[offset:] + selected[:offset]
+
+
+def _write_step_summary(shard: int, total_shards: int, selected: int, skipped: int) -> None:
+    path = os.environ.get("GITHUB_STEP_SUMMARY")
+    if not path:
+        return
+    started = selected - skipped
+    try:
+        with open(path, "a", encoding="utf-8") as fh:
+            fh.write(
+                f"### HTML shard {shard + 1}/{total_shards}\n\n"
+                f"| selected | started | skipped (time budget) |\n|---:|---:|---:|\n"
+                f"| {selected} | {started} | {skipped} |\n\n"
+            )
+    except OSError as exc:  # pragma: no cover - summary is best effort
+        logger.warning("could not write GITHUB_STEP_SUMMARY: {}", exc)
+
+
 def run_selected(
     selected: list[dict[str, Any]],
     *,
@@ -139,7 +163,7 @@ def main(argv: list[str] | None = None) -> int:
     parser.add_argument(
         "--workers",
         type=int,
-        default=4,
+        default=6,
         help="Sources to run in parallel within this shard (each source is a separate site).",
     )
     parser.add_argument(
@@ -147,6 +171,12 @@ def main(argv: list[str] | None = None) -> int:
         type=float,
         default=70.0,
         help="Wall-clock budget for starting new sources (0 = unlimited); leaves headroom for export steps.",
+    )
+    parser.add_argument(
+        "--rotation-offset",
+        type=int,
+        default=0,
+        help="Rotate this shard's source order by this offset (e.g. derived from the workflow run id).",
     )
     args = parser.parse_args(argv)
 
@@ -157,15 +187,18 @@ def main(argv: list[str] | None = None) -> int:
         total_shards=args.total_shards,
         only=args.only.strip(),
     )
+    selected = rotate_sources(selected, args.rotation_offset)
     logger.info(
-        "Shard {}/{} selected {} HTML source(s) (workers={}, budget={}min).",
+        "Shard {}/{} selected {} HTML source(s) (workers={}, budget={}min, rotation={}).",
         args.shard + 1,
         args.total_shards,
         len(selected),
         max(1, args.workers),
         args.max_minutes,
+        args.rotation_offset,
     )
     if not selected:
+        _write_step_summary(args.shard, args.total_shards, 0, 0)
         return 0
 
     skipped = run_selected(
@@ -174,10 +207,23 @@ def main(argv: list[str] | None = None) -> int:
         workers=max(1, args.workers),
         max_minutes=max(0.0, args.max_minutes),
     )
+    started = len(selected) - skipped
+    logger.info(
+        "SHARD_SUMMARY shard={}/{} selected={} started={} skipped={}",
+        args.shard + 1,
+        args.total_shards,
+        len(selected),
+        started,
+        skipped,
+    )
     if skipped:
         logger.warning(
-            "Shard {}/{} stopped at time budget; {} source(s) not started.", args.shard + 1, args.total_shards, skipped
+            "Shard {}/{} stopped at time budget; {} source(s) not started (covered by rotation next run).",
+            args.shard + 1,
+            args.total_shards,
+            skipped,
         )
+    _write_step_summary(args.shard, args.total_shards, len(selected), skipped)
 
     return 0
 
