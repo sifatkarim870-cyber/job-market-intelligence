@@ -24,6 +24,19 @@ def test_scrape_workflows_export_after_failure() -> None:
 
 
 def test_export_is_not_gated_on_success_alone() -> None:
+    import yaml
+
     for name in ("scrape_api.yml", "scrape_html.yml", "scrape_browser.yml"):
-        text = (WORKFLOWS / name).read_text(encoding="utf-8")
-        assert "if: success()" not in text.split("- name: Export")[1].split("- name:")[0], name
+        doc = yaml.safe_load((WORKFLOWS / name).read_text(encoding="utf-8"))
+        export_steps = []
+        for job in (doc.get("jobs") or {}).values():
+            for step in job.get("steps") or []:
+                step_name = str(step.get("name", ""))
+                if step_name.startswith(("Export", "Write new rows")):
+                    export_steps.append(step)
+        assert export_steps, f"{name}: no export step found"
+        for step in export_steps:
+            condition = str(step.get("if", ""))
+            assert "always()" in condition and "steps.persisted.outputs.has_rows == 'true'" in condition, (
+                f"{name}::{step.get('name')} must export with always() when rows were persisted, got: {condition!r}"
+            )
