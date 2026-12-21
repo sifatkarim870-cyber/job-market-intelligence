@@ -165,6 +165,7 @@ jobs:
           fi
 
       - name: Run ${{ matrix.code }} scraper
+        id: scrape
         env:
           DATABASE_URL: postgresql+psycopg://postgres:postgres@localhost:5432/jmi_ci
           # The source code travels as an environment variable: the browser
@@ -199,7 +200,8 @@ jobs:
       - name: Export new rows to a Hugging Face shard
         # See scrape_api.yml for why this exists and why it cannot fail the run.
         # always() so a partially failed scrape still publishes its rows.
-        if: always() && steps.persisted.outputs.has_rows == 'true'
+        # A run reported BLOCKED (challenge_non_fatal source) collected nothing.
+        if: always() && steps.persisted.outputs.has_rows == 'true' && steps.scrape.outputs.blocked != 'true'
         env:
           DATABASE_URL: postgresql+psycopg://postgres:postgres@localhost:5432/jmi_ci
           HF_TOKEN: ${{ secrets.HF_TOKEN }}

@@ -99,6 +99,17 @@ class BrowserSiteConfig(SiteConfig):
     #: :attr:`challenge_markers` entry still fires, so a real challenge on the
     #: same board is still caught.
     ignore_challenge_markers: str = Field(default="")
+    #: Treat a bot challenge on this site as a known, expected outcome instead
+    #: of a failed run. Off by default: a challenge normally means the board
+    #: refused this client, and the run must say so. Some boards answer a
+    #: datacenter IP (a GitHub Actions runner) with a managed challenge while
+    #: serving ordinary pages to a residential IP, so their CI run can never
+    #: succeed. Naming such a site here keeps it enabled for local runs and
+    #: future proxies while its runner reports the challenge as BLOCKED and
+    #: exits 0 (zero rows persisted, no export) so one known-blocked board
+    #: cannot fail the whole browser matrix. Every other board still fails
+    #: loudly. Measured on 104_tw (2026-12-21).
+    challenge_non_fatal: bool = Field(default=False)
     #: Page text that means "the origin returned an error page, not the ad"
     #: (a Cloudflare 502/503/504, an upstream proxy error). This is deliberately
     #: separate from :attr:`challenge_markers`: a hit here is a per-ad fetch

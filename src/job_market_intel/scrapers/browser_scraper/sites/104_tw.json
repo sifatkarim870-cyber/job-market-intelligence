@@ -18,6 +18,7 @@
   "uc_mode": true,
   "headless": true,
   "max_detail_pages": 60,
+  "challenge_non_fatal": true,
   "selectors": {
     "job_card": "",
     "job_link": "a[href*='/job/']",
