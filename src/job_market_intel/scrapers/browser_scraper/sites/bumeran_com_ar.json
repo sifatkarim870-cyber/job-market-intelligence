@@ -8,6 +8,7 @@
   "max_pages": 1,
   "max_jobs_per_run": 40,
   "min_expected_jobs": 1,
+  "challenge_non_fatal": true,
   "listing_ready_selector": "a[href*='/empleos/']",
   "listing_wait_seconds": 12,
   "detail_ready_selector": "",

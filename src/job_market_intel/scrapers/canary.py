@@ -42,6 +42,7 @@ _BLOCK_MARKERS = (
     "Attention Required",
     "Access Denied",
     "captcha",
+    "bot challenge",
 )
 
 _DNS_MARKERS = (

@@ -59,6 +59,15 @@ def test_classify_canary_output_variants() -> None:
     assert classify_canary_output("nothing", 0) == ("EMPTY", 0)
 
 
+def test_a_non_fatal_bot_challenge_is_classified_blocked_not_empty() -> None:
+    """A challenge_non_fatal site exits 0; the canary must still say BLOCKED."""
+    output = (
+        "BROWSER SCRAPER - 104_TW - BLOCKED BY BOT CHALLENGE (non-fatal)\n"
+        "https://www.104.com.tw/jobs/search/ returned a bot challenge (matched 'challenge-platform')"
+    )
+    assert classify_canary_output(output, 0) == ("BLOCKED", 0)
+
+
 def test_run_canary_probe_handles_timeout() -> None:
     with patch("job_market_intel.scrapers.canary.subprocess.run", side_effect=subprocess.TimeoutExpired("cmd", 5)):
         res = run_canary_probe("api", SAMPLE_SOURCES[0], timeout_s=5, python_exe="py")

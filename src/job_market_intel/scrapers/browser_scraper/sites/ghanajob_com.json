@@ -8,6 +8,7 @@
   "max_pages": 8,
   "max_jobs_per_run": 60,
   "min_expected_jobs": 1,
+  "challenge_non_fatal": true,
   "listing_ready_selector": "a[href*='/job-vacancies-ghana/']",
   "listing_wait_seconds": 25,
   "detail_ready_selector": "h1",

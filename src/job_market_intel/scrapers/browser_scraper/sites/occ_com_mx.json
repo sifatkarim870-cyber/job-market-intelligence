@@ -8,6 +8,7 @@
   "max_pages": 4,
   "max_jobs_per_run": 60,
   "min_expected_jobs": 1,
+  "challenge_non_fatal": true,
   "listing_ready_selector": "li.vacancy-card",
   "listing_wait_seconds": 25,
   "uc_mode": true,

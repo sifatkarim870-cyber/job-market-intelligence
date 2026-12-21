@@ -106,6 +106,23 @@ def test_challenge_still_fails_a_site_without_the_flag(monkeypatch: pytest.Monke
     assert not output.exists()
 
 
-def test_104_tw_is_the_only_site_marked_challenge_non_fatal() -> None:
-    assert load_browser_site_config("104_tw").challenge_non_fatal is True
-    assert load_browser_site_config("ethiojobs").challenge_non_fatal is False
+@pytest.mark.parametrize(
+    "code",
+    [
+        "104_tw",
+        "ghanajob_com",
+        "yenibiris",
+        "rozee_pk",
+        "bumeran_com_ar",
+        "bumeran_com_pe",
+        "occ_com_mx",
+    ],
+)
+def test_chronic_ci_challenged_sites_are_marked_challenge_non_fatal(code: str) -> None:
+    """The boards Cloudflare refuses from a runner IP, and only those."""
+    assert load_browser_site_config(code).challenge_non_fatal is True
+
+
+@pytest.mark.parametrize("code", ["ethiojobs", "mojedelo", "pracuj_pl"])
+def test_other_browser_sites_keep_challenges_fatal(code: str) -> None:
+    assert load_browser_site_config(code).challenge_non_fatal is False

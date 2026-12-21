@@ -21,7 +21,9 @@ from job_market_intel.common.config import get_settings
 from job_market_intel.common.logger import configure_logging
 from job_market_intel.common.runner import runner_exit_code
 from job_market_intel.scrapers.browser_scraper import BrowserScraperSettings
+from job_market_intel.scrapers.browser_scraper.challenge import report_non_fatal_challenge
 from job_market_intel.scrapers.browser_scraper.config import load_browser_site_config
+from job_market_intel.scrapers.browser_scraper.exceptions import BrowserChallengeError
 from job_market_intel.scrapers.occ_com_mx import SOURCE_CODE, OccComMxPipeline
 
 
@@ -67,11 +69,20 @@ def main() -> int:
     store_db = not args.no_db
 
     logger.info("Starting OCC Mundial pipeline (store_db={}, max_jobs={}).", store_db, max_jobs)
-    result = OccComMxPipeline(
-        source_code=SOURCE_CODE,
-        settings=browser_settings,
-        site_config=site_config,
-    ).run(store_db=not args.no_db, max_jobs=max_jobs)
+    try:
+        result = OccComMxPipeline(
+            source_code=SOURCE_CODE,
+            settings=browser_settings,
+            site_config=site_config,
+        ).run(store_db=not args.no_db, max_jobs=max_jobs)
+    except BrowserChallengeError as exc:
+        # The listing is behind a Cloudflare managed challenge; a CI runner's
+        # datacenter IP is refused every time. The site config opts in to
+        # reporting that as BLOCKED instead of failing the browser matrix.
+        if not site_config.challenge_non_fatal:
+            raise
+        report_non_fatal_challenge(SOURCE_CODE, exc)
+        return 0
 
     print()
     print("=" * 72)

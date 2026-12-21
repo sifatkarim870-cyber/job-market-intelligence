@@ -18,42 +18,9 @@ from job_market_intel.scrapers.browser_scraper import (
     BrowserScraperPipeline,
     BrowserScraperSettings,
 )
+from job_market_intel.scrapers.browser_scraper.challenge import report_non_fatal_challenge
 from job_market_intel.scrapers.browser_scraper.config import load_browser_site_config
 from job_market_intel.scrapers.browser_scraper.exceptions import BrowserChallengeError
-
-
-def _report_blocked(source_code: str, exc: BrowserChallengeError) -> None:
-    """Say BLOCKED where CI can see it: log, step summary and annotation.
-
-    Only reached for a site marked ``challenge_non_fatal`` in its site config:
-    the board refused this client (a datacenter IP, usually) with a bot
-    challenge that will never clear in CI. The exit status is 0 and
-    ``blocked=true`` is written to $GITHUB_OUTPUT so the workflow skips the
-    export for this run; nothing was collected, so nothing is exported.
-    """
-    print("\n" + "=" * 64)
-    print(f"BROWSER SCRAPER - {source_code.upper()} - BLOCKED BY BOT CHALLENGE (non-fatal)")
-    print("=" * 64)
-    print(f"The site served a bot challenge instead of its listing: {exc}")
-    print("challenge_non_fatal is set for this source, so the run exits 0 and the")
-    print("browser matrix stays green. No rows were collected or persisted.")
-    summary_path = os.environ.get("GITHUB_STEP_SUMMARY")
-    if summary_path:
-        try:
-            with open(summary_path, "a", encoding="utf-8") as handle:
-                handle.write(f"### `{source_code}`: BLOCKED by bot challenge (non-fatal)\n\n")
-                handle.write(f"- {exc}\n- 0 rows persisted; no export.\n")
-        except OSError as err:  # best effort: reporting must not fail the run
-            print(f"could not write GITHUB_STEP_SUMMARY: {err}", file=sys.stderr)
-    output_path = os.environ.get("GITHUB_OUTPUT")
-    if output_path:
-        try:
-            with open(output_path, "a", encoding="utf-8") as handle:
-                handle.write("blocked=true\n")
-        except OSError as err:
-            print(f"could not write GITHUB_OUTPUT: {err}", file=sys.stderr)
-    if os.environ.get("GITHUB_ACTIONS") == "true":
-        print(f"::warning title={source_code} blocked by bot challenge::{exc}")
 
 
 def main() -> int:
@@ -91,7 +58,7 @@ def main() -> int:
     except BrowserChallengeError as exc:
         if not site_config.challenge_non_fatal:
             raise
-        _report_blocked(args.source_code, exc)
+        report_non_fatal_challenge(args.source_code, exc)
         return 0
 
     print("\n" + "=" * 64)
