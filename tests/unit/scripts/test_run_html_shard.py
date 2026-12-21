@@ -182,6 +182,39 @@ def test_select_shard_sources_is_host_affine_for_vendor_groups(tmp_path) -> None
     ]
 
 
+def test_select_shard_sources_spreads_tenant_vendor_hosts(tmp_path) -> None:
+    """Workday/Breezy/BambooHR tenants have distinct hosts; do not serialize them.
+
+    Run 50890708004 packed all 189 Workday boards (as vendor:workday, cap 2)
+    into shards 18-19 and skipped 60 sources at the 70-minute soft budget.
+    """
+    from scripts.run_html_shard import select_shard_sources
+
+    sites = tmp_path / "sites"
+    sites.mkdir()
+    sources = []
+    for index in range(8):
+        code = f"workday_tenant_{index}"
+        _write_site(
+            sites,
+            code,
+            listing_json_url=f"https://tenant{index}.wd1.myworkdayjobs.com/wday/cxs/tenant{index}/jobs",
+        )
+        sources.append(_html_source(code))
+    for index in range(2):
+        code = f"workday_shared_{index}"
+        _write_site(sites, code, listing_json_url="https://shared.wd1.myworkdayjobs.com/wday/cxs/shared/jobs")
+        sources.append(_html_source(code))
+
+    shards = [select_shard_sources(sources, shard=s, total_shards=4, sites_dir=sites) for s in range(4)]
+    placement = {source["code"]: shard for shard, bucket in enumerate(shards) for source in bucket}
+    assert len(placement) == 10
+    # Distinct tenant hosts spread across shards instead of one vendor pile.
+    tenant_shards = {placement[f"workday_tenant_{index}"] for index in range(8)}
+    assert len(tenant_shards) == 4
+    assert len({placement[f"workday_shared_{index}"] for index in range(2)}) == 1
+
+
 def test_select_shard_sources_splits_oversized_vendor_group_into_chunks(tmp_path) -> None:
     from scripts.run_html_shard import select_shard_sources
 
@@ -330,6 +363,14 @@ def test_classify_zero_row_categories() -> None:
         "killed after 2700s",
     )
     assert classify_zero_row("", zero, {}, is_feed=False)[0] == "MARKUP_CHANGED"
+    non_json = (
+        "Traceback (most recent call last):\n"
+        "job_market_intel.scrapers.html_scraper.exceptions.HtmlScraperResponseError: "
+        "listing JSON endpoint returned non-JSON for page 1: Expecting value\n"
+    )
+    classification, evidence = classify_zero_row(non_json, zero, {}, is_feed=True)
+    assert classification == "MARKUP_CHANGED"
+    assert "error=HtmlScraperResponseError: listing JSON endpoint returned non-JSON" in evidence
     persisted = dict(zero, updated=2)
     assert classify_zero_row("", persisted, {"429_by_host": {"x": 1}}, is_feed=False) is None
 

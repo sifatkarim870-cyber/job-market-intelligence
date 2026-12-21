@@ -258,8 +258,8 @@ def test_retryable_5xx_backoff_is_exponential_with_jitter(monkeypatch: pytest.Mo
     with pytest.raises(HtmlScraperFetchError):
         client._get("https://example.invalid/jobs")
 
-    assert calls["n"] == client_module._TRANSPORT_ATTEMPTS == 5
-    assert sleeps == [2.0, 4.0, 8.0, 16.0]
+    assert calls["n"] == client_module._TRANSPORT_ATTEMPTS == 6
+    assert sleeps == [2.0, 4.0, 8.0, 16.0, 30.0]
 
     client = _client()
     calls["n"] = 0
@@ -268,7 +268,92 @@ def test_retryable_5xx_backoff_is_exponential_with_jitter(monkeypatch: pytest.Mo
     monkeypatch.setattr(client_module.random, "uniform", lambda low, high: high)
     with pytest.raises(HtmlScraperFetchError):
         client._get("https://example.invalid/jobs")
-    assert sleeps == [2.5, 5.0, 10.0, 20.0]
+    assert sleeps == [2.5, 5.0, 10.0, 20.0, 37.5]
+
+
+def test_429_with_zero_retry_after_falls_back_to_cooldown_and_backoff(monkeypatch: pytest.MonkeyPatch) -> None:
+    """Workable sends ``Retry-After: 0``; retrying instantly burned all attempts.
+
+    Run 50890708004 lost 326 Workable boards because the client honored 0s
+    literally and retried every 0.5s host slot until attempts ran out.
+    """
+    client = _client()
+    calls = {"n": 0}
+    sleeps: list[float] = []
+
+    def throttled(method, url, headers=None, data=None):
+        calls["n"] += 1
+        if calls["n"] < 2:
+            resp = _response(b"slow down", status=429)
+            resp.headers["Retry-After"] = "0"
+            return resp
+        return _response(b"<html>ok</html>")
+
+    monkeypatch.setattr(client, "_transport", throttled)
+    monkeypatch.setattr(client_module.random, "uniform", lambda low, high: low)
+    monkeypatch.setattr(client_module.time, "sleep", sleeps.append)
+
+    assert client._get("https://example.invalid/jobs") == "<html>ok</html>"
+    assert sleeps == [pytest.approx(client_module._RATE_LIMIT_COOLDOWN_SECONDS)]
+    assert client.rate_limit_summary() == {
+        "429_by_host": {"example.invalid": 1},
+        "retry_after_honored": 0,
+        "retries": 1,
+    }
+
+
+def test_persistent_429_without_positive_retry_after_uses_cooldown_then_backoff(
+    monkeypatch: pytest.MonkeyPatch,
+) -> None:
+    client = _client()
+    calls = {"n": 0}
+    sleeps: list[float] = []
+
+    def always_429(method, url, headers=None, data=None):
+        calls["n"] += 1
+        return _response(b"slow down", status=429)
+
+    monkeypatch.setattr(client, "_transport", always_429)
+    monkeypatch.setattr(client_module.random, "uniform", lambda low, high: low)
+    monkeypatch.setattr(client_module.time, "sleep", sleeps.append)
+
+    with pytest.raises(HtmlScraperFetchError):
+        client._get("https://example.invalid/jobs")
+
+    assert calls["n"] == client_module._TRANSPORT_ATTEMPTS == 6
+    assert sleeps == [15.0, 15.0, 15.0, 16.0, 30.0]
+    assert client.rate_limit_summary()["retry_after_honored"] == 0
+    assert client.rate_limit_summary()["429_by_host"] == {"example.invalid": 6}
+
+
+def test_429_retry_after_zero_penalizes_shared_host_budget_with_cooldown(
+    monkeypatch: pytest.MonkeyPatch,
+) -> None:
+    client = _client()
+    calls = {"n": 0}
+    penalized: list[float] = []
+
+    def throttled(method, url, headers=None, data=None):
+        calls["n"] += 1
+        if calls["n"] < 2:
+            resp = _response(b"slow down", status=429)
+            resp.headers["Retry-After"] = "0"
+            return resp
+        return _response(b"<html>ok</html>")
+
+    monkeypatch.setattr(client, "_transport", throttled)
+    monkeypatch.setattr(client_module.random, "uniform", lambda low, high: low)
+    monkeypatch.setattr(client_module.time, "sleep", lambda _seconds: None)
+    monkeypatch.setattr(client_module.host_budget, "reserve_slot", lambda *_args, **_kwargs: 0.0)
+    monkeypatch.setattr(
+        client_module.host_budget,
+        "penalize_host",
+        lambda _dir, _url, seconds, **kwargs: penalized.append(float(seconds)),
+    )
+    client._host_budget_dir = "budget-dir"
+
+    assert client._get("https://example.invalid/jobs") == "<html>ok</html>"
+    assert penalized == [15.0]
 
 
 def test_transport_reserves_host_budget_and_penalizes_after_429(monkeypatch: pytest.MonkeyPatch) -> None:

@@ -25,7 +25,9 @@ from urllib.parse import urlparse
 #: Environment variable naming the shard's shared budget directory.
 BUDGET_DIR_ENV = "HTML_SCRAPER_HOST_BUDGET_DIR"
 
-#: Vendor-hosted ATS families whose boards share a rate-limiting host.
+#: Known ATS vendor families and their domains. Used for source weights and for
+#: classifying hosts; only families in :data:`SHARED_HOST_VENDORS` share one API
+#: host across tenants.
 _VENDOR_DOMAINS: tuple[tuple[str, tuple[str, ...]], ...] = (
     ("workable", ("workable.com",)),
     ("greenhouse", ("greenhouse.io",)),
@@ -45,23 +47,32 @@ _VENDOR_DOMAINS: tuple[tuple[str, tuple[str, ...]], ...] = (
     ("icims", ("icims.com",)),
 )
 
-#: Minimum seconds between requests from one shard to the vendor families
-#: measured as rate-limiting in CI (run 50758280979: apply.workable.com
-#: 63,752 retry lines; boards-api.greenhouse.io and Workday tenants next).
+#: Vendors whose boards all answer on one shared API host (``apply.workable.com``,
+#: ``boards-api.greenhouse.io``, ``api.ashbyhq.com``, ...). Those boards share an
+#: affinity key, worker cap, and request budget.
+#:
+#: The other known ATS families (BambooHR, Breezy, JazzHR, Personio, Recruitee,
+#: Teamtailor, Workday) give every tenant its own host
+#: (``tenant.bamboohr.com``, ``tenant.wd1.myworkdayjobs.com``, ...). Grouping
+#: them as one vendor family both serialized 189 independent Workday tenants
+#: behind a 2-worker cap and packed them into two shards (P0.7b run
+#: 50890708004 skipped 60 sources in those two shards), so they use exact-host
+#: affinity and the per-host worker cap instead.
+SHARED_HOST_VENDORS: frozenset[str] = frozenset(
+    {"workable", "greenhouse", "ashby", "lever", "smartrecruiters", "rippling", "jobscore"}
+)
+
+#: Minimum seconds between requests from one shard to a shared vendor API host.
+#: Workable 429s in run 50890708004 began after ~56 requests at the old 0.5s
+#: spacing (2 req/s per shard); 1.2s stays at 50 req/min, under its observed
+#: ~60/min limit, and still lets 439 boards finish in ~9 minutes per shard.
 HOST_REQUEST_INTERVALS: dict[str, float] = {
-    "workable": 0.5,
+    "workable": 1.2,
     "greenhouse": 0.1,
     "ashby": 0.2,
     "lever": 0.2,
     "smartrecruiters": 0.2,
     "rippling": 0.2,
-    "teamtailor": 0.25,
-    "recruitee": 0.25,
-    "bamboohr": 0.25,
-    "breezy": 0.25,
-    "personio": 0.25,
-    "jazzhr": 0.25,
-    "workday": 0.2,
     "jobscore": 0.2,
 }
 
@@ -71,16 +82,16 @@ HOST_REQUEST_INTERVALS: dict[str, float] = {
 DEFAULT_REQUEST_INTERVAL_SECONDS = 0.05
 
 #: Estimated worker-seconds per source board for shard packing, measured from
-#: run 50758280979 (P0.6) and rounded up. Workable is re-estimated for the
-#: inline widget feed (one listing request per board instead of up to 60
-#: detail requests) at 16s, the same conservative class as Greenhouse.
+#: run 50890708004 (P0.7b verification) and rounded up. Workday carries the
+#: 429-retry cost: measured mean 131s, p90 282s, max 460s across 129 completed
+#: boards, so 140s per board keeps its 189 boards balanced across shards.
 VENDOR_SOURCE_WEIGHTS: dict[str, float] = {
     "workable": 16.0,
     "greenhouse": 14.0,
     "smartrecruiters": 40.0,
     "bamboohr": 20.0,
     "ashby": 16.0,
-    "workday": 65.0,
+    "workday": 140.0,
     "lever": 20.0,
     "teamtailor": 18.0,
     "breezy": 22.0,
@@ -91,30 +102,24 @@ VENDOR_SOURCE_WEIGHTS: dict[str, float] = {
     "jobscore": 14.0,
 }
 
-#: Default weight for a board on a custom host (run-3 mean was ~43s).
+#: Default weight for a board on a custom host (run-4 mean was ~44s).
 DEFAULT_SOURCE_WEIGHT = 50.0
 
-#: Maximum concurrent sources per vendor family *within one shard*. Vendor
-#: request spacing in the shared budget is the second politeness layer; this
-#: cap keeps a shard from parking all six workers on one vendor host.
+#: Maximum concurrent sources per shared-host vendor family *within one shard*.
+#: Vendor request spacing in the shared budget is the second politeness layer;
+#: this cap keeps a shard from parking all six workers on one vendor host.
 VENDOR_WORKER_CAPS: dict[str, int] = {
-    "workable": 3,
+    "workable": 2,
     "greenhouse": 4,
     "smartrecruiters": 3,
-    "bamboohr": 3,
     "ashby": 3,
-    "workday": 2,
     "lever": 2,
-    "teamtailor": 3,
-    "breezy": 2,
-    "jazzhr": 2,
-    "recruitee": 2,
-    "personio": 2,
     "rippling": 2,
     "jobscore": 2,
 }
 
-#: Maximum concurrent sources for an exact non-vendor host within one shard.
+#: Maximum concurrent sources for an exact host (tenant ATS host or custom
+#: board host) within one shard.
 DEFAULT_HOST_WORKER_CAP = 2
 
 #: Wall-clock seconds a single vendor chunk may be estimated to occupy its
@@ -157,12 +162,18 @@ def vendor_for_host(host: str) -> str | None:
 
 
 def affinity_key_for_host(host: str) -> str:
-    """Affinity key used for shard assignment and the worker cap."""
+    """Affinity key used for shard assignment and the worker cap.
+
+    Shared-host ATS boards group under ``vendor:<family>``; tenant-subdomain
+    ATS boards and custom boards group under ``host:<exact host>``.
+    """
     normalized = host_of(host)
     if not normalized:
         return ""
     vendor = vendor_for_host(normalized)
-    return f"vendor:{vendor}" if vendor else f"host:{normalized}"
+    if vendor in SHARED_HOST_VENDORS:
+        return f"vendor:{vendor}"
+    return f"host:{normalized}"
 
 
 def affinity_key_for_url(url: str) -> str:
@@ -185,6 +196,10 @@ def source_weight_for_affinity(affinity: str) -> float:
     """Estimated worker-seconds for one source belonging to ``affinity``."""
     if affinity.startswith("vendor:"):
         return VENDOR_SOURCE_WEIGHTS.get(affinity.split(":", 1)[1], DEFAULT_SOURCE_WEIGHT)
+    if affinity.startswith("host:"):
+        vendor = vendor_for_host(affinity.split(":", 1)[1])
+        if vendor is not None:
+            return VENDOR_SOURCE_WEIGHTS.get(vendor, DEFAULT_SOURCE_WEIGHT)
     return DEFAULT_SOURCE_WEIGHT
 
 
@@ -201,7 +216,7 @@ def budget_key_for_url(url: str) -> tuple[str, float]:
     if not host:
         return "", 0.0
     vendor = vendor_for_host(host)
-    if vendor is not None:
+    if vendor in SHARED_HOST_VENDORS:
         return f"vendor:{vendor}", HOST_REQUEST_INTERVALS.get(vendor, DEFAULT_REQUEST_INTERVAL_SECONDS)
     return f"host:{host}", DEFAULT_REQUEST_INTERVAL_SECONDS
 

@@ -65,6 +65,7 @@ _RE_NETWORK_ERROR = re.compile(
     re.IGNORECASE,
 )
 _RE_NO_POSTINGS = re.compile(r"no postings found", re.IGNORECASE)
+_RE_EXCEPTION = re.compile(r"([A-Za-z_][\w.]*(?:Error|Exception)):\s+([^\r\n]+)")
 
 _DEFAULT_SITES_DIR: str | None = None
 
@@ -194,8 +195,25 @@ def _pack_shards(
     heap: list[tuple[float, int]] = [(0.0, shard) for shard in range(total_shards)]
     heapq.heapify(heap)
     assigned: list[list[tuple[int, dict[str, Any]]]] = [[] for _ in range(total_shards)]
+    used_affinities: list[set[str]] = [set() for _ in range(total_shards)]
     for chunk in chunks:
-        load, shard = heapq.heappop(heap)
+        affinity = str(chunk["affinity"])
+        skipped: list[tuple[float, int]] = []
+        chosen: tuple[float, int] | None = None
+        while heap:
+            item = heapq.heappop(heap)
+            if affinity not in used_affinities[item[1]]:
+                chosen = item
+                break
+            skipped.append(item)
+        if chosen is None:
+            # More chunks than shards: every shard already carries this
+            # affinity, so fall back to the least-loaded one.
+            chosen = skipped.pop(0)
+        for item in skipped:
+            heapq.heappush(heap, item)
+        load, shard = chosen
+        used_affinities[shard].add(affinity)
         assigned[shard].extend((index, source) for index, source, _ in chunk["items"])
         heapq.heappush(heap, (load + float(chunk["weight"]), shard))
     return [[source for _, source in sorted(bucket, key=lambda pair: pair[0])] for bucket in assigned]
@@ -249,6 +267,16 @@ def _to_int(value: Any) -> int:
         return int(value)
     except (TypeError, ValueError):
         return 0
+
+
+def _error_excerpt(text: str) -> str:
+    """Return a short final exception line from a failed source's log, if any."""
+    matches = _RE_EXCEPTION.findall(text)
+    if not matches:
+        return ""
+    name, message = matches[-1]
+    short_name = name.rsplit(".", 1)[-1]
+    return " ".join(f"{short_name}: {message}".split())[:160]
 
 
 def parse_run_summary(output: str) -> dict[str, Any]:
@@ -344,14 +372,26 @@ def classify_zero_row(
         return "DEAD", f"network error: {match_network.group(1)}"
     fetched = summary.get("fetched")
     failures = summary.get("fetch_failures")
-    if is_feed and (
-        _RE_NO_POSTINGS.search(text)
-        or (fetched == 0 and _to_int(failures) == 0 and summary.get("validation") is not None)
-    ):
-        return "DEAD", "valid-but-empty feed"
+    if is_feed:
+        if _RE_NO_POSTINGS.search(text):
+            return "DEAD", "valid-but-empty feed"
+        if (
+            not _RE_EXCEPTION.search(text)
+            and fetched == 0
+            and _to_int(failures) == 0
+            and summary.get("validation") is not None
+        ):
+            return "DEAD", "valid-but-empty feed"
     if _RE_NO_POSTINGS.search(text):
         return "MARKUP_CHANGED", "no postings discovered (HTTP 200)"
+    return "MARKUP_CHANGED", _zero_row_evidence(text, summary)
+
+
+def _zero_row_evidence(text: str, summary: dict[str, Any]) -> str:
+    """Short evidence string for a MARKUP_CHANGED zero-row source."""
     details: list[str] = []
+    fetched = summary.get("fetched")
+    failures = summary.get("fetch_failures")
     if fetched is not None:
         details.append(f"fetched={fetched}")
     if failures is not None:
@@ -363,7 +403,10 @@ def classify_zero_row(
         details.append(f"quality_dropped={dropped.group(1)}")
     if summary.get("validation"):
         details.append(f"validation={summary['validation']}")
-    return "MARKUP_CHANGED", ", ".join(details) or "zero rows persisted"
+    excerpt = _error_excerpt(text)
+    if excerpt:
+        details.append(f"error={excerpt[:100]}")
+    return ", ".join(details) or "zero rows persisted"
 
 
 def _run_source(

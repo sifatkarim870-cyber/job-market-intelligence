@@ -93,11 +93,14 @@ _TRANSPORT_ERRORS = (
 #: Cloudflare's origin-error band and behave the same way.
 _RETRYABLE_STATUS_CODES = frozenset({429, 500, 502, 503, 504, 520, 521, 522, 523, 524})
 
-#: Five attempts with exponential backoff (2s, 4s, 8s, 16s, each plus up to
-#: 25% jitter). Long enough to ride out a transient 5xx or a shared vendor
-#: host's 429 storm, short enough that a board which is really down still
-#: fails its listing page well inside the job timeout (P0.7b).
-_TRANSPORT_ATTEMPTS = 5
+#: Six attempts with exponential backoff (2s, 4s, 8s, 16s, 30s, each plus up
+#: to 25% jitter). A 429 without a positive Retry-After (Workable answers with
+#: ``Retry-After: 0`` once its per-IP limit trips) waits at least
+#: :data:`_RATE_LIMIT_COOLDOWN_SECONDS` instead, so the shared host budget can
+#: actually let the window reset. Long enough for a vendor's ~60s window,
+#: short enough that a board which is really down still fails inside its job
+#: timeout (P0.7b).
+_TRANSPORT_ATTEMPTS = 6
 _TRANSPORT_BACKOFF_BASE_SECONDS = 2.0
 _TRANSPORT_BACKOFF_MAX_SECONDS = 30.0
 _TRANSPORT_JITTER_FRACTION = 0.25
@@ -107,9 +110,12 @@ _TRANSPORT_JITTER_FRACTION = 0.25
 #: a shard worker past its budget; the shared host budget carries the wait.
 _RETRY_AFTER_MAX_SECONDS = 120.0
 
-#: Cooldown applied to the shared per-host budget when a 429 carries no
-#: Retry-After header.
-_RATE_LIMIT_COOLDOWN_SECONDS = 5.0
+#: Minimum wait for a 429 whose Retry-After is absent, zero or unparseable.
+#: Workable returned ``Retry-After: 0`` on 1,726 requests in run 50890708004;
+#: honoring 0 literally retried every 0.5s and exhausted all attempts, leaving
+#: 326 boards with zero rows. The 15s floor (with exponential backoff on top)
+#: covers a typical 60s rate-limit window across the 6 attempts.
+_RATE_LIMIT_COOLDOWN_SECONDS = 15.0
 
 
 def _parse_retry_after(value: str | None, *, now: float | None = None) -> float | None:
@@ -290,11 +296,13 @@ class HtmlScraperClient:
         caller unchanged, because ``raise_for_status`` is what decides a status
         is fatal.
 
-        Retryable statuses use exponential backoff with jitter; a ``Retry-After``
-        header (seconds or HTTP-date, capped) is honored for 429/503 instead.
-        When a shard shared budget directory is configured, every attempt first
-        reserves its host's next request slot and a 429 pushes that shared slot
-        forward so sibling processes back off too.
+        Retryable statuses use exponential backoff with jitter; a positive
+        ``Retry-After`` header (seconds or HTTP-date, capped) is honored for
+        429/503 instead. A 429 with a zero/missing Retry-After waits at least
+        :data:`_RATE_LIMIT_COOLDOWN_SECONDS` plus backoff. When a shard shared
+        budget directory is configured, every attempt first reserves its host's
+        next request slot and a 429 pushes that shared slot forward so sibling
+        processes back off too.
         """
         last_error: Exception | None = None
         for attempt in range(1, _TRANSPORT_ATTEMPTS + 1):
@@ -315,18 +323,24 @@ class HtmlScraperClient:
                 self._rate_limit_429_by_host[host] = self._rate_limit_429_by_host.get(host, 0) + 1
             if resp.status_code in _RETRYABLE_STATUS_CODES:
                 retry_after = _parse_retry_after(resp.headers.get("Retry-After"))
-                if retry_after is not None:
-                    host_budget.penalize_host(self._host_budget_dir, url, retry_after)
+                positive_retry_after = retry_after if retry_after is not None and retry_after > 0 else None
+                if positive_retry_after is not None:
+                    delay = positive_retry_after
+                    reason = f"HTTP {resp.status_code} (Retry-After {positive_retry_after:.0f}s)"
                 elif resp.status_code == 429:
-                    host_budget.penalize_host(self._host_budget_dir, url, _RATE_LIMIT_COOLDOWN_SECONDS)
+                    delay = max(_backoff_delay(attempt), _RATE_LIMIT_COOLDOWN_SECONDS)
+                    suffix = " (Retry-After 0s)" if retry_after is not None else ""
+                    reason = f"HTTP 429{suffix}"
+                else:
+                    delay = _backoff_delay(attempt)
+                    reason = f"HTTP {resp.status_code}"
+                if resp.status_code == 429:
+                    host_budget.penalize_host(self._host_budget_dir, url, delay)
+                elif positive_retry_after is not None:
+                    host_budget.penalize_host(self._host_budget_dir, url, positive_retry_after)
                 if attempt < _TRANSPORT_ATTEMPTS:
-                    if retry_after is not None:
-                        delay = retry_after
+                    if positive_retry_after is not None:
                         self._retry_after_honored += 1
-                        reason = f"HTTP {resp.status_code} (Retry-After {retry_after:.0f}s)"
-                    else:
-                        delay = _backoff_delay(attempt)
-                        reason = f"HTTP {resp.status_code}"
                     self._retry_count += 1
                     self._log_retry(url, attempt, reason, delay)
                     continue
