@@ -6,8 +6,12 @@ Uses plain HTTP (requests) + CSS selectors configured per site. No browser neede
 from __future__ import annotations
 
 import json
+import os
+import random
 import re
 import time
+from datetime import UTC
+from email.utils import parsedate_to_datetime
 from typing import Any
 from urllib.parse import quote, urljoin
 from xml.etree import ElementTree
@@ -18,6 +22,7 @@ from curl_cffi import requests as curl_requests
 from curl_cffi.requests import exceptions as curl_exceptions
 from loguru import logger
 
+from . import host_budget
 from .config import (
     GENERIC_LINK_SELECTOR,
     HtmlScraperSettings,
@@ -88,11 +93,55 @@ _TRANSPORT_ERRORS = (
 #: Cloudflare's origin-error band and behave the same way.
 _RETRYABLE_STATUS_CODES = frozenset({429, 500, 502, 503, 504, 520, 521, 522, 523, 524})
 
-#: Three attempts with 2s then 4s between them. Long enough to ride out one
-#: dropped connection or a transient 5xx, short enough that a board which is
-#: really down still fails the listing page well inside the job timeout.
-_TRANSPORT_ATTEMPTS = 3
-_TRANSPORT_RETRY_DELAYS = (2.0, 4.0)
+#: Five attempts with exponential backoff (2s, 4s, 8s, 16s, each plus up to
+#: 25% jitter). Long enough to ride out a transient 5xx or a shared vendor
+#: host's 429 storm, short enough that a board which is really down still
+#: fails its listing page well inside the job timeout (P0.7b).
+_TRANSPORT_ATTEMPTS = 5
+_TRANSPORT_BACKOFF_BASE_SECONDS = 2.0
+_TRANSPORT_BACKOFF_MAX_SECONDS = 30.0
+_TRANSPORT_JITTER_FRACTION = 0.25
+
+#: RFC 9110 Retry-After may name a number of seconds or an HTTP-date. Never
+#: sleep longer than this for one retry: a board asking for an hour would hold
+#: a shard worker past its budget; the shared host budget carries the wait.
+_RETRY_AFTER_MAX_SECONDS = 120.0
+
+#: Cooldown applied to the shared per-host budget when a 429 carries no
+#: Retry-After header.
+_RATE_LIMIT_COOLDOWN_SECONDS = 5.0
+
+
+def _parse_retry_after(value: str | None, *, now: float | None = None) -> float | None:
+    """Parse a ``Retry-After`` header into seconds, or ``None`` when absent/invalid."""
+    raw = (value or "").strip()
+    if not raw:
+        return None
+    try:
+        seconds = float(raw)
+    except ValueError:
+        try:
+            when = parsedate_to_datetime(raw)
+        except (TypeError, ValueError, OverflowError):
+            return None
+        if when is None:
+            return None
+        if when.tzinfo is None:
+            when = when.replace(tzinfo=UTC)
+        seconds = when.timestamp() - (time.time() if now is None else now)
+    if seconds != seconds:  # NaN guard
+        return None
+    return min(max(0.0, seconds), _RETRY_AFTER_MAX_SECONDS)
+
+
+def _backoff_delay(attempt: int) -> float:
+    """Exponential backoff for retry ``attempt`` (1-based), with jitter."""
+    base = min(
+        _TRANSPORT_BACKOFF_MAX_SECONDS,
+        _TRANSPORT_BACKOFF_BASE_SECONDS * (2 ** max(0, attempt - 1)),
+    )
+    return base + random.uniform(0.0, base * _TRANSPORT_JITTER_FRACTION)
+
 
 #: Phrases that identify an anti-bot interstitial rather than a board's own
 #: listing markup. Used only to explain an empty listing page in the logs.
@@ -145,6 +194,10 @@ class HtmlScraperClient:
         self._site_config = site_config or load_site_config(source_code, self._settings.sites_dir)
         self._listing_cursor = ""
         self._listing_form_state: tuple[str, dict[str, str]] | None = None
+        self._host_budget_dir = os.environ.get(host_budget.BUDGET_DIR_ENV, "").strip()
+        self._rate_limit_429_by_host: dict[str, int] = {}
+        self._retry_after_honored = 0
+        self._retry_count = 0
         self._session = requests.Session()
         self._session.headers.update(
             {
@@ -236,29 +289,63 @@ class HtmlScraperClient:
         5xx band). Any other response -- notably a 4xx -- is returned to the
         caller unchanged, because ``raise_for_status`` is what decides a status
         is fatal.
+
+        Retryable statuses use exponential backoff with jitter; a ``Retry-After``
+        header (seconds or HTTP-date, capped) is honored for 429/503 instead.
+        When a shard shared budget directory is configured, every attempt first
+        reserves its host's next request slot and a 429 pushes that shared slot
+        forward so sibling processes back off too.
         """
         last_error: Exception | None = None
         for attempt in range(1, _TRANSPORT_ATTEMPTS + 1):
+            wait = host_budget.reserve_slot(self._host_budget_dir, url)
+            if wait > 0:
+                time.sleep(wait)
             try:
                 resp = self._transport(method, url, headers=headers, data=data)
             except _TRANSPORT_ERRORS as exc:
                 last_error = exc
                 if attempt >= _TRANSPORT_ATTEMPTS:
                     break
-                self._log_retry(url, attempt, str(exc))
+                self._retry_count += 1
+                self._log_retry(url, attempt, str(exc), _backoff_delay(attempt))
                 continue
-            if resp.status_code in _RETRYABLE_STATUS_CODES and attempt < _TRANSPORT_ATTEMPTS:
-                self._log_retry(url, attempt, f"HTTP {resp.status_code}")
-                continue
+            if resp.status_code == 429:
+                host = host_budget.host_of(url) or url
+                self._rate_limit_429_by_host[host] = self._rate_limit_429_by_host.get(host, 0) + 1
+            if resp.status_code in _RETRYABLE_STATUS_CODES:
+                retry_after = _parse_retry_after(resp.headers.get("Retry-After"))
+                if retry_after is not None:
+                    host_budget.penalize_host(self._host_budget_dir, url, retry_after)
+                elif resp.status_code == 429:
+                    host_budget.penalize_host(self._host_budget_dir, url, _RATE_LIMIT_COOLDOWN_SECONDS)
+                if attempt < _TRANSPORT_ATTEMPTS:
+                    if retry_after is not None:
+                        delay = retry_after
+                        self._retry_after_honored += 1
+                        reason = f"HTTP {resp.status_code} (Retry-After {retry_after:.0f}s)"
+                    else:
+                        delay = _backoff_delay(attempt)
+                        reason = f"HTTP {resp.status_code}"
+                    self._retry_count += 1
+                    self._log_retry(url, attempt, reason, delay)
+                    continue
             return resp
         assert last_error is not None  # _TRANSPORT_ATTEMPTS >= 1
         raise last_error
 
-    def _log_retry(self, url: str, attempt: int, reason: str) -> None:
+    def rate_limit_summary(self) -> dict[str, Any]:
+        """Counters reported by the runner (429s per host, Retry-After honored)."""
+        return {
+            "429_by_host": dict(sorted(self._rate_limit_429_by_host.items())),
+            "retry_after_honored": self._retry_after_honored,
+            "retries": self._retry_count,
+        }
+
+    def _log_retry(self, url: str, attempt: int, reason: str, delay: float) -> None:
         """Warn about a retry and sleep before the next attempt."""
-        delay = _TRANSPORT_RETRY_DELAYS[attempt - 1]
         logger.warning(
-            "html_scraper transient failure for {} (attempt {}/{}): {}; retrying in {:.0f}s",
+            "html_scraper transient failure for {} (attempt {}/{}): {}; retrying in {:.1f}s",
             url,
             attempt,
             _TRANSPORT_ATTEMPTS,
@@ -948,6 +1035,7 @@ class HtmlScraperClient:
         selected = discovered[:budget]
         records = []
         for job in selected:
+            inline = bool(self._site_config.detail_json_from_listing and job.get("payload"))
             try:
                 html, canonical = self._detail_page(job)
                 url = canonical or job["url"]
@@ -969,7 +1057,8 @@ class HtmlScraperClient:
             except HtmlScraperFetchError as exc:
                 failures[job["url"]] = str(exc)
                 logger.warning("html_scraper detail fetch failed for {}: {}", job["url"], exc)
-            time.sleep(self._site_config.inter_request_delay_seconds)
+            if not inline:
+                time.sleep(self._site_config.inter_request_delay_seconds)
 
         if not records and not failures:
             raise HtmlScraperResponseError("discovery succeeded but every posting was dropped before fetching.")

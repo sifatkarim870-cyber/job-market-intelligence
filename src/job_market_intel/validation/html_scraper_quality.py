@@ -275,15 +275,29 @@ def _last_segment(path: str) -> str:
     return path.rstrip("/").rsplit("/", 1)[-1].lower()
 
 
-def _url_reason(url: str, site_host: str, detail_pattern: str = "") -> str | None:
-    """Reject when the URL names a section, an article, or another site."""
+def _url_reason(
+    url: str,
+    site_host: str,
+    detail_pattern: str = "",
+    *,
+    allow_offsite: bool = False,
+) -> str | None:
+    """Reject when the URL names a section, an article, or another site.
+
+    Structured JSON/XML feeds (``listing_json_url`` etc.) publish canonical
+    posting URLs that often live on a custom domain or tenant host different
+    from ``base_url`` (Teamtailor ``careers.telenor.se`` vs
+    ``telenorsweden.teamtailor.com``; Recruitee tenant vs branded domain). For
+    those sources the caller sets ``allow_offsite=True`` so only the path/text
+    checks apply and the host mismatch is not mistaken for an off-site link.
+    """
     path = urlparse(url).path.lower()
     segments = [s for s in path.split("/") if s]
     if not segments:
         return "site root, not a posting"
 
     host = _host(url)
-    if site_host and host and not _same_site(host, site_host):
+    if not allow_offsite and site_host and host and not _same_site(host, site_host):
         # Postings live on the board or its subdomains. Off-site links are the
         # board pointing at a subsidy page, a news story, or a social profile.
         return f"offsite link ({host})"
@@ -361,11 +375,14 @@ def reject_reason(
     site_host: str = "",
     min_description_chars: int = DEFAULT_MIN_DESCRIPTION_CHARS,
     detail_pattern: str = "",
+    allow_offsite: bool = False,
 ) -> str | None:
     """Return why this record is not a posting, or ``None`` when it looks like one."""
     if not url:
         return "no url"
-    return _url_reason(url, site_host, detail_pattern) or _text_reason(title, description, min_description_chars)
+    return _url_reason(url, site_host, detail_pattern, allow_offsite=allow_offsite) or _text_reason(
+        title, description, min_description_chars
+    )
 
 
 def filter_postings(
@@ -374,11 +391,14 @@ def filter_postings(
     site_host: str = "",
     min_description_chars: int = DEFAULT_MIN_DESCRIPTION_CHARS,
     detail_pattern: str = "",
+    allow_offsite: bool = False,
 ):
     """Split parsed records into real postings and rejects.
 
     Returns ``(kept, rejected)`` where ``rejected`` pairs the record with the
     reason, so the run log can say *why* a board yielded nothing.
+    ``allow_offsite`` is passed through for structured-feed sources whose
+    canonical posting URLs live on a domain other than ``site_host``.
     """
     kept = []
     rejected = []
@@ -390,6 +410,7 @@ def filter_postings(
             site_host=site_host,
             min_description_chars=min_description_chars,
             detail_pattern=detail_pattern,
+            allow_offsite=allow_offsite,
         )
         if reason is None:
             kept.append(job)

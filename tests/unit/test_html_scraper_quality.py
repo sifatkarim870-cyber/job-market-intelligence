@@ -15,7 +15,7 @@ from urllib.parse import urlparse
 
 import pytest
 
-from job_market_intel.validation.html_scraper_quality import reject_reason
+from job_market_intel.validation.html_scraper_quality import filter_postings, reject_reason
 
 DESCRIPTION = "We are hiring a senior engineer. " * 10
 
@@ -192,3 +192,73 @@ def test_detail_pattern_overrides_section_fragment() -> None:
         )
         is None
     )
+
+
+def test_feed_branded_host_urls_allowed_only_with_allow_offsite() -> None:
+    """Teamtailor/Recruitee feeds publish postings on the branded/tenant host.
+
+    ``centumts_careers`` has base_url careers.milliades.com while the feed's
+    job URLs live on centumts.recruitee.com; the offsite check used to drop all
+    16-20 records of such boards as "offsite link".
+    """
+    url = "https://careers.telenor.se/jobs/123456-senior-engineer"
+    kwargs = {"site_host": "telenorsweden.teamtailor.com", "detail_pattern": "/jobs/"}
+    assert reject_reason(url, "Senior Engineer", DESCRIPTION, **kwargs) == "offsite link (careers.telenor.se)"
+    assert reject_reason(url, "Senior Engineer", DESCRIPTION, allow_offsite=True, **kwargs) is None
+
+    # allow_offsite only relaxes the host-match rule; path/text checks still run.
+    assert (
+        reject_reason(
+            "https://careers.telenor.se/about-us",
+            "About us",
+            DESCRIPTION,
+            allow_offsite=True,
+            **kwargs,
+        )
+        == "path has no job keyword"
+    )
+    assert (
+        reject_reason(
+            "https://careers.telenor.se/jobs/",
+            "Jobs",
+            DESCRIPTION,
+            allow_offsite=True,
+            **kwargs,
+        )
+        == "navigation title ('Jobs')"
+    )
+    assert (
+        reject_reason(
+            url,
+            "Senior Engineer",
+            "",
+            allow_offsite=True,
+            **kwargs,
+        )
+        == "no job description (0 chars)"
+    )
+
+
+def test_filter_postings_passes_allow_offsite_through() -> None:
+    from types import SimpleNamespace
+
+    good = SimpleNamespace(
+        url="https://centumts.recruitee.com/o/senior-python-engineer",
+        title="Senior Python Engineer",
+        description=DESCRIPTION,
+    )
+    junk = SimpleNamespace(
+        url="https://centumts.recruitee.com/about",
+        title="About us",
+        description=DESCRIPTION,
+    )
+    kwargs = {"site_host": "careers.milliades.com", "detail_pattern": "/o/"}
+    kept, rejected = filter_postings([good, junk], allow_offsite=True, **kwargs)
+    assert kept == [good]
+    assert len(rejected) == 1 and rejected[0][0] is junk
+    assert "path has no job keyword" in rejected[0][1]
+
+    kept_strict, rejected_strict = filter_postings([good, junk], **kwargs)
+    assert kept_strict == []
+    assert len(rejected_strict) == 2
+    assert all("offsite link" in reason for _, reason in rejected_strict)

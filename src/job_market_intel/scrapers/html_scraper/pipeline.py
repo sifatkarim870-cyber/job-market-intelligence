@@ -25,6 +25,21 @@ from job_market_intel.validation.html_scraper_validator import HtmlScraperBatchV
 _HTTP_STATUS_RE = re.compile(r"\b(4\d\d|5\d\d)\s+(?:Client|Server)\s+Error", re.IGNORECASE)
 
 
+def _uses_structured_feed(site_config: Any) -> bool:
+    """True when discovery reads a JSON/XML feed rather than HTML links.
+
+    Feed items carry the site's canonical posting URL, which can live on a
+    branded/tenant host different from ``base_url``; those URLs must not be
+    rejected as offsite links by the quality gate.
+    """
+    return bool(
+        site_config.listing_json_url.strip()
+        or site_config.listing_sitemap_url.strip()
+        or site_config.listing_json_path.strip()
+        or (site_config.listing_json_selector.strip() and site_config.listing_json_attr.strip())
+    )
+
+
 class HtmlScraperPipelineRunResult(BaseModel):
     raw_count: int = Field(..., description="Posting pages fetched.")
     parsed_count: int = Field(..., description="Records parsed into typed models.")
@@ -92,6 +107,7 @@ class HtmlScraperPipeline:
             site_host=urlparse(self._site_config.base_url).netloc,
             detail_pattern=self._site_config.detail_url_pattern,
             min_description_chars=self._site_config.min_description_chars,
+            allow_offsite=_uses_structured_feed(self._site_config),
         )
         if rejected:
             logger.info(
@@ -135,6 +151,15 @@ class HtmlScraperPipeline:
             result.failed_count,
         )
         return result
+
+    def rate_limit_summary(self) -> dict[str, Any]:
+        """Per-host 429/retry counters from the fetch client (empty for fakes)."""
+        summary = getattr(self._client, "rate_limit_summary", None)
+        if callable(summary):
+            result = summary()
+            if isinstance(result, dict):
+                return result
+        return {}
 
     def _archive_raw_payloads(self, raw_jobs: list[dict], cleaned: list[Any]) -> None:
         """Write each posting's raw payload to the content-addressed archive.

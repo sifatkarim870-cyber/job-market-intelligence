@@ -4,27 +4,24 @@
   "country": "",
   "base_url": "https://apply.workable.com",
   "listing_path": "/",
-  "listing_json_url": "https://apply.workable.com/api/v1/widget/accounts/auprosports?compact=true",
+  "listing_json_url": "https://apply.workable.com/api/v1/widget/accounts/auprosports?details=true",
   "listing_json_path": "jobs",
   "listing_json_id_field": "shortcode",
   "listing_json_url_field": "url",
+  "detail_json_from_listing": true,
   "detail_json_url": "https://apply.workable.com/api/v1/accounts/auprosports/jobs/{id}",
   "detail_company_constant": "Athletes Unlimited",
   "detail_json_map": {
     "title": "title",
     "company": "company",
     "location": [
-      "location.city",
-      "location.region",
-      "location.country"
+      "city",
+      "state",
+      "country"
     ],
-    "description": [
-      "description",
-      "requirements",
-      "benefits"
-    ],
-    "posted_date": "listing.published_on",
-    "employment_type": "type"
+    "description": "description",
+    "posted_date": "published_on",
+    "employment_type": "employment_type"
   },
   "max_pages": 1,
   "max_jobs_per_run": 60,

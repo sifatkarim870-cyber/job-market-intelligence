@@ -10,12 +10,27 @@ Usage:
 from __future__ import annotations
 
 import argparse
+import json
 import os
 import sys
 
 from job_market_intel.common.runner import runner_exit_code
 from job_market_intel.scrapers.html_scraper import HtmlScraperPipeline, HtmlScraperSettings
 from job_market_intel.scrapers.html_scraper.config import load_site_config
+
+
+def _print_rate_limit_footer(pipeline: object) -> None:
+    """Emit machine-readable 429/retry counters parsed by run_html_shard.py."""
+    summary: dict[str, object] = {}
+    getter = getattr(pipeline, "rate_limit_summary", None)
+    if callable(getter):
+        try:
+            value = getter()
+        except Exception:  # pragma: no cover - footer must never break a run
+            value = {}
+        if isinstance(value, dict):
+            summary = value
+    print("HTML_SCRAPER_RATE_LIMIT " + json.dumps(summary, sort_keys=True))
 
 
 def main() -> int:
@@ -41,11 +56,16 @@ def main() -> int:
     if args.delay is not None:
         site_config = site_config.model_copy(update={"inter_request_delay_seconds": args.delay})
 
-    result = HtmlScraperPipeline(
+    pipeline = HtmlScraperPipeline(
         source_code=args.source_code,
         settings=settings,
         site_config=site_config,
-    ).run(store_db=not args.no_db, max_jobs=args.max_jobs)
+    )
+    try:
+        result = pipeline.run(store_db=not args.no_db, max_jobs=args.max_jobs)
+    except Exception:
+        _print_rate_limit_footer(pipeline)
+        raise
 
     print("\n" + "=" * 64)
     print(f"HTML SCRAPER - {args.source_code.upper()} - RUN SUMMARY")
@@ -67,6 +87,7 @@ def main() -> int:
         for issue in result.issues[:5]:
             print(f"  - {issue}")
     print("=" * 64)
+    _print_rate_limit_footer(pipeline)
 
     # A run that persisted nothing while reporting a failed batch validation is
     # broken, not quiet. Exiting 0 there is a green tick on a source that
