@@ -43,10 +43,14 @@ def select_shard_sources(
     return html_enabled[shard::total_shards]
 
 
-def _run_source(source: dict[str, Any], *, max_jobs: str = "") -> bool:
+def _run_source(source: dict[str, Any], *, max_jobs: str = "", timeout_cap: float | None = None) -> bool:
     code = str(source["code"])
     script = str(source["script"])
     timeout_sec = max(60, int(source.get("timeout", 15)) * 60)
+    if timeout_cap is not None:
+        # Never let one slow source run past the shard's hard deadline: a
+        # job cancelled by the 90-minute ceiling never reaches its export steps.
+        timeout_sec = max(1, min(timeout_sec, int(timeout_cap)))
 
     env = os.environ.copy()
     env["SOURCE_CODE"] = code
@@ -112,16 +116,21 @@ def run_selected(
     max_jobs: str = "",
     workers: int = 1,
     max_minutes: float = 0.0,
+    hard_max_minutes: float = 0.0,
 ) -> int:
     """Run the selected sources, at most ``workers`` in parallel.
 
-    Stops starting new sources once ``max_minutes`` of wall clock have elapsed
-    (0 disables the budget) and returns how many were skipped, so the job can
-    still run its persist/extract/export steps before the CI job timeout.
+    ``max_minutes`` is the soft budget: once elapsed, no new sources are started
+    (0 disables it). ``hard_max_minutes`` is the hard budget: in-flight sources
+    are killed at that deadline (their per-source timeout is capped to the
+    remaining time), so the script always returns in time for the job's
+    persist/extract/export steps. Returns how many sources were skipped.
     """
     if not selected:
         return 0
-    deadline = time.monotonic() + max_minutes * 60 if max_minutes > 0 else None
+    started_at = time.monotonic()
+    deadline = started_at + max_minutes * 60 if max_minutes > 0 else None
+    hard_deadline = started_at + hard_max_minutes * 60 if hard_max_minutes > 0 else None
     pending: queue.SimpleQueue[dict[str, Any]] = queue.SimpleQueue()
     for source in selected:
         pending.put(source)
@@ -136,11 +145,20 @@ def run_selected(
                 source = pending.get_nowait()
             except queue.Empty:
                 return
-            if deadline is not None and time.monotonic() >= deadline:
+            now = time.monotonic()
+            if deadline is not None and now >= deadline:
                 with lock:
                     skipped += 1
                 continue
-            _run_source(source, max_jobs=max_jobs)
+            cap: float | None = None
+            if hard_deadline is not None:
+                remaining = hard_deadline - now
+                if remaining <= 5:
+                    with lock:
+                        skipped += 1
+                    continue
+                cap = remaining
+            _run_source(source, max_jobs=max_jobs, timeout_cap=cap)
 
     pool_size = max(1, min(workers, len(selected)))
     if pool_size == 1:
@@ -170,7 +188,13 @@ def main(argv: list[str] | None = None) -> int:
         "--max-minutes",
         type=float,
         default=70.0,
-        help="Wall-clock budget for starting new sources (0 = unlimited); leaves headroom for export steps.",
+        help="Soft wall-clock budget: stop starting new sources after this (0 = unlimited).",
+    )
+    parser.add_argument(
+        "--hard-max-minutes",
+        type=float,
+        default=78.0,
+        help="Hard wall-clock budget: kill in-flight sources after this so export steps always run (0 = unlimited).",
     )
     parser.add_argument(
         "--rotation-offset",
@@ -189,12 +213,13 @@ def main(argv: list[str] | None = None) -> int:
     )
     selected = rotate_sources(selected, args.rotation_offset)
     logger.info(
-        "Shard {}/{} selected {} HTML source(s) (workers={}, budget={}min, rotation={}).",
+        "Shard {}/{} selected {} HTML source(s) (workers={}, budget={}/{}min, rotation={}).",
         args.shard + 1,
         args.total_shards,
         len(selected),
         max(1, args.workers),
         args.max_minutes,
+        args.hard_max_minutes,
         args.rotation_offset,
     )
     if not selected:
@@ -206,6 +231,7 @@ def main(argv: list[str] | None = None) -> int:
         max_jobs=args.max_jobs.strip(),
         workers=max(1, args.workers),
         max_minutes=max(0.0, args.max_minutes),
+        hard_max_minutes=max(0.0, args.hard_max_minutes),
     )
     started = len(selected) - skipped
     logger.info(

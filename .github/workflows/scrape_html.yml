@@ -164,6 +164,7 @@ jobs:
             --dsn "postgresql+psycopg://postgres:postgres@localhost:5432/jmi_ci"
 
       - name: Run HTML shard ${{ matrix.shard }} / ${{ matrix.total_shards }}
+        timeout-minutes: 82
         env:
           DATABASE_URL: postgresql+psycopg://postgres:postgres@localhost:5432/jmi_ci
           RAW_ARCHIVE_ENABLED: "0"
@@ -175,6 +176,7 @@ jobs:
             --max-jobs "${{ inputs.max_jobs }}" \
             --workers 6 \
             --max-minutes 70 \
+            --hard-max-minutes 78 \
             --rotation-offset "${{ needs.prepare.outputs.rotation }}"
 
       - name: Did the shard persist any rows?

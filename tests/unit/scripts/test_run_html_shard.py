@@ -72,6 +72,47 @@ def test_rotate_sources_shifts_order_and_wraps() -> None:
     assert rotate_sources([], 3) == []
 
 
+def test_run_selected_hard_deadline_caps_timeout_and_skips(monkeypatch) -> None:
+    import scripts.run_html_shard as mod
+
+    ran: list[str] = []
+    caps: list[float | None] = []
+    clock = iter([0.0, 0.0, 1000.0, 1000.0, 1000.0])
+
+    def fake_run(source, **kw):
+        ran.append(source["code"])
+        caps.append(kw.get("timeout_cap"))
+        return True
+
+    monkeypatch.setattr(mod, "_run_source", fake_run)
+    monkeypatch.setattr(mod.time, "monotonic", lambda: next(clock))
+
+    selected = [{"code": f"s{i}", "script": "x.py", "timeout": 1} for i in range(3)]
+    skipped = mod.run_selected(selected, workers=1, max_minutes=0.0, hard_max_minutes=1.0)
+
+    assert ran == ["s0"]
+    assert caps == [60.0]
+    assert skipped == 2
+
+
+def test_run_source_caps_timeout_to_remaining_hard_budget(monkeypatch) -> None:
+    import scripts.run_html_shard as mod
+
+    captured: dict = {}
+
+    class _Proc:
+        returncode = 0
+
+    def fake_run(cmd, **kwargs):
+        captured.update(kwargs)
+        return _Proc()
+
+    monkeypatch.setattr(mod.subprocess, "run", fake_run)
+    mod._run_source({"code": "slow", "script": "scripts/x.py", "timeout": 45}, timeout_cap=12.7)
+
+    assert captured["timeout"] == 12
+
+
 def test_step_summary_reports_started_and_skipped(tmp_path, monkeypatch) -> None:
     import scripts.run_html_shard as mod
 
