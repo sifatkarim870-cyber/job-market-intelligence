@@ -119,7 +119,9 @@ jobs:
             --shard "${{ matrix.shard }}" \
             --total-shards "${{ matrix.total_shards }}" \
             --only "${{ inputs.only }}" \
-            --max-jobs "${{ inputs.max_jobs }}"
+            --max-jobs "${{ inputs.max_jobs }}" \
+            --workers 4 \
+            --max-minutes 70
 
       - name: Did the shard persist any rows?
         id: persisted

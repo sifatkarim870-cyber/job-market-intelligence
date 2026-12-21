@@ -10,8 +10,12 @@ from __future__ import annotations
 import argparse
 import json
 import os
+import queue
 import subprocess
 import sys
+import threading
+import time
+from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
 from typing import Any
 
@@ -78,6 +82,53 @@ def _count_rows(code: str) -> int:
         return 0
 
 
+def run_selected(
+    selected: list[dict[str, Any]],
+    *,
+    max_jobs: str = "",
+    workers: int = 1,
+    max_minutes: float = 0.0,
+) -> int:
+    """Run the selected sources, at most ``workers`` in parallel.
+
+    Stops starting new sources once ``max_minutes`` of wall clock have elapsed
+    (0 disables the budget) and returns how many were skipped, so the job can
+    still run its persist/extract/export steps before the CI job timeout.
+    """
+    if not selected:
+        return 0
+    deadline = time.monotonic() + max_minutes * 60 if max_minutes > 0 else None
+    pending: queue.SimpleQueue[dict[str, Any]] = queue.SimpleQueue()
+    for source in selected:
+        pending.put(source)
+
+    skipped = 0
+    lock = threading.Lock()
+
+    def _worker() -> None:
+        nonlocal skipped
+        while True:
+            try:
+                source = pending.get_nowait()
+            except queue.Empty:
+                return
+            if deadline is not None and time.monotonic() >= deadline:
+                with lock:
+                    skipped += 1
+                continue
+            _run_source(source, max_jobs=max_jobs)
+
+    pool_size = max(1, min(workers, len(selected)))
+    if pool_size == 1:
+        _worker()
+        return skipped
+    with ThreadPoolExecutor(max_workers=pool_size) as pool:
+        futures = [pool.submit(_worker) for _ in range(pool_size)]
+        for future in futures:
+            future.result()
+    return skipped
+
+
 def main(argv: list[str] | None = None) -> int:
     parser = argparse.ArgumentParser(description="Run a shard of enabled HTML scrapers.")
     parser.add_argument("--shard", type=int, default=0)
@@ -85,6 +136,18 @@ def main(argv: list[str] | None = None) -> int:
     parser.add_argument("--only", type=str, default="")
     parser.add_argument("--max-jobs", type=str, default="")
     parser.add_argument("--sources-file", type=Path, default=DEFAULT_SOURCES_PATH)
+    parser.add_argument(
+        "--workers",
+        type=int,
+        default=4,
+        help="Sources to run in parallel within this shard (each source is a separate site).",
+    )
+    parser.add_argument(
+        "--max-minutes",
+        type=float,
+        default=70.0,
+        help="Wall-clock budget for starting new sources (0 = unlimited); leaves headroom for export steps.",
+    )
     args = parser.parse_args(argv)
 
     data = json.loads(args.sources_file.read_text(encoding="utf-8"))
@@ -95,16 +158,26 @@ def main(argv: list[str] | None = None) -> int:
         only=args.only.strip(),
     )
     logger.info(
-        "Shard {}/{} selected {} HTML source(s).",
+        "Shard {}/{} selected {} HTML source(s) (workers={}, budget={}min).",
         args.shard + 1,
         args.total_shards,
         len(selected),
+        max(1, args.workers),
+        args.max_minutes,
     )
     if not selected:
         return 0
 
-    for source in selected:
-        _run_source(source, max_jobs=args.max_jobs.strip())
+    skipped = run_selected(
+        selected,
+        max_jobs=args.max_jobs.strip(),
+        workers=max(1, args.workers),
+        max_minutes=max(0.0, args.max_minutes),
+    )
+    if skipped:
+        logger.warning(
+            "Shard {}/{} stopped at time budget; {} source(s) not started.", args.shard + 1, args.total_shards, skipped
+        )
 
     return 0
 
