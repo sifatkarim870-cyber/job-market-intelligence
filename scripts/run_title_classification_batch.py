@@ -27,6 +27,7 @@ from __future__ import annotations
 
 import argparse
 import sys
+from pathlib import Path
 
 from loguru import logger
 
@@ -52,6 +53,11 @@ _COMMIT_EVERY = 500
 #: as it goes.
 _CHUNK = 2_000
 
+#: Absolute default log dir anchored to the repo, not the process cwd. Under
+#: Task Scheduler the cwd was C:\Windows\System32 and ``log_dir="logs"`` raised
+#: PermissionError [WinError 5] before any classification work began.
+DEFAULT_LOG_DIR = Path(__file__).resolve().parents[1] / "logs"
+
 
 def main() -> int:
     parser = argparse.ArgumentParser(description="Title Classification Batch Job (Step 29)")
@@ -72,10 +78,15 @@ def main() -> int:
         default=3,
         help="Max CPU threads for embedding model (default: 3 = 25% of 12 cores).",
     )
+    parser.add_argument(
+        "--log-dir",
+        default=str(DEFAULT_LOG_DIR),
+        help="Directory for rotating log files (default: <repo>/logs, independent of cwd).",
+    )
     args = parser.parse_args()
 
     settings = get_settings()
-    configure_logging(log_dir="logs", console_level=settings.log_level, file_level="DEBUG")
+    configure_logging(log_dir=args.log_dir, console_level=settings.log_level, file_level="DEBUG")
 
     # Bound PyTorch & BLAS CPU usage so the laptop remains responsive
     import os

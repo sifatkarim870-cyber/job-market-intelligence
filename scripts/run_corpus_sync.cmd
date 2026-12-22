@@ -13,10 +13,25 @@ REM fresh manifest and exits without downloading anything.
 setlocal
 set "REPO=D:\Research_Project\JobMarketAnalysisPlatform\DataBase\job-market-intel"
 set "DEST=D:\Research_Project\JobMarketAnalysisPlatform\DataBase\corpus_backup"
+set "LOGDIR=%DEST%\logs"
+set "LOG=%LOGDIR%\sync.log"
 
-if not exist "%DEST%\logs" mkdir "%DEST%\logs"
+REM Task Scheduler starts this wrapper with an empty WorkingDirectory
+REM (C:\Windows\System32). Pin the cwd to the repo so relative paths inside the
+REM Python steps (settings/.env, logs/, local artifacts) resolve consistently.
+cd /d "%REPO%"
+if errorlevel 1 (
+  echo [run_corpus_sync] cannot change directory to "%REPO%"
+  exit /b 1
+)
 
-"%REPO%\.venv\Scripts\python.exe" "%REPO%\scripts\sync_corpus_from_hf.py" --dest "%DEST%" --max-age-hours 20 >> "%DEST%\logs\sync.log" 2>&1
+if not exist "%LOGDIR%" mkdir "%LOGDIR%"
+if not exist "%LOGDIR%" (
+  echo [run_corpus_sync] cannot create log directory "%LOGDIR%"
+  exit /b 1
+)
+
+"%REPO%\.venv\Scripts\python.exe" "%REPO%\scripts\sync_corpus_from_hf.py" --dest "%DEST%" --max-age-hours 20 >> "%LOG%" 2>&1
 set "PULL_RC=%ERRORLEVEL%"
 
 REM Fold CI's shards back into local BEFORE pushing. Order is load-bearing.
@@ -36,27 +51,51 @@ REM how a 401 Unauthorized on the HF publish step went unnoticed for hours on
 REM 2026-10-13, with local and HF silently out of step the whole time.
 REM Each stage's code is captured and the worst one is returned.
 set "MERGE_RC=0"
+set "TRANSLATE_RC=0"
+set "SECTIONS_RC=0"
+set "TITLE_RC=0"
+set "CLASSIFY_RC=0"
 set "EXPORT_RC=0"
 
-"%REPO%\.venv\Scripts\python.exe" "%REPO%\scripts\merge_incoming_shards.py" >> "%DEST%\logs\sync.log" 2>&1
+"%REPO%\.venv\Scripts\python.exe" "%REPO%\scripts\merge_incoming_shards.py" >> "%LOG%" 2>&1
 if errorlevel 1 (
   echo [run_corpus_sync] merge_incoming_shards FAILED, see sync.log
   set "MERGE_RC=1"
 )
 
-REM Pull and apply Kaggle GPU translations from HF before enriching
+REM Pull and apply Kaggle GPU translations from HF before enriching.
+REM --strict turns an unreachable overlay / failed chunk into a non-zero exit
+REM instead of a warning the wrapper could not see.
 echo [run_corpus_sync] applying Kaggle translations overlay from HF...
-"%REPO%\.venv\Scripts\python.exe" "%REPO%\scripts\apply_translations.py" >> "%DEST%\logs\sync.log" 2>&1
+"%REPO%\.venv\Scripts\python.exe" "%REPO%\scripts\apply_translations.py" --strict >> "%LOG%" 2>&1
+if errorlevel 1 (
+  echo [run_corpus_sync] apply_translations FAILED, see sync.log
+  set "TRANSLATE_RC=1"
+)
 
 REM Enrich and classify newly merged rows before exporting back to HF
 echo [run_corpus_sync] filling description sections...
-"%REPO%\.venv\Scripts\python.exe" "%REPO%\scripts\fill_description_sections.py" >> "%DEST%\logs\sync.log" 2>&1
+"%REPO%\.venv\Scripts\python.exe" "%REPO%\scripts\fill_description_sections.py" >> "%LOG%" 2>&1
+if errorlevel 1 (
+  echo [run_corpus_sync] fill_description_sections FAILED, see sync.log
+  set "SECTIONS_RC=1"
+)
 
 echo [run_corpus_sync] classifying titles...
-"%REPO%\.venv\Scripts\python.exe" "%REPO%\scripts\run_title_classification_batch.py" >> "%DEST%\logs\sync.log" 2>&1
+REM Pass the absolute log dir: configure_logging(log_dir="logs") failed with
+REM PermissionError [WinError 5] under Task Scheduler's System32 cwd.
+"%REPO%\.venv\Scripts\python.exe" "%REPO%\scripts\run_title_classification_batch.py" --log-dir "%LOGDIR%" >> "%LOG%" 2>&1
+if errorlevel 1 (
+  echo [run_corpus_sync] run_title_classification_batch FAILED, see sync.log
+  set "TITLE_RC=1"
+)
 
 echo [run_corpus_sync] applying Kaggle classification overlay from HF...
-"%REPO%\.venv\Scripts\python.exe" "%REPO%\scripts\apply_classifications.py" >> "%DEST%\logs\sync.log" 2>&1
+"%REPO%\.venv\Scripts\python.exe" "%REPO%\scripts\apply_classifications.py" --strict >> "%LOG%" 2>&1
+if errorlevel 1 (
+  echo [run_corpus_sync] apply_classifications FAILED, see sync.log
+  set "CLASSIFY_RC=1"
+)
 
 REM Push local -> HF. The requirement is that local and HF always agree, and a
 REM pull-only sync cannot deliver that: any correction made on this laptop (a
@@ -72,21 +111,26 @@ if "%MERGE_RC%"=="1" (
   echo [run_corpus_sync] merge FAILED -- SKIPPING export so unmerged CI shards are not deleted
   set "EXPORT_RC=1"
 ) else (
-  "%REPO%\.venv\Scripts\python.exe" "%REPO%\scripts\export_corpus_to_hf.py" >> "%DEST%\logs\sync.log" 2>&1
+  "%REPO%\.venv\Scripts\python.exe" "%REPO%\scripts\export_corpus_to_hf.py" >> "%LOG%" 2>&1
   if errorlevel 1 (
     echo [run_corpus_sync] export to HF FAILED, see sync.log
     set "EXPORT_RC=1"
   )
 )
 
-if not "%PULL_RC%"=="0"   set "PULL_RC=1"
-if "%MERGE_RC%"=="1"     set "PULL_RC=1"
-if "%EXPORT_RC%"=="1"    set "PULL_RC=1"
+set "FINAL_RC=0"
+if not "%PULL_RC%"=="0"   set "FINAL_RC=1"
+if "%MERGE_RC%"=="1"     set "FINAL_RC=1"
+if "%TRANSLATE_RC%"=="1" set "FINAL_RC=1"
+if "%SECTIONS_RC%"=="1"  set "FINAL_RC=1"
+if "%TITLE_RC%"=="1"     set "FINAL_RC=1"
+if "%CLASSIFY_RC%"=="1"  set "FINAL_RC=1"
+if "%EXPORT_RC%"=="1"    set "FINAL_RC=1"
 
-if "%PULL_RC%"=="0" (
-  echo [run_corpus_sync] OK ^(pull^ merge^ export^ all succeeded^)
+if "%FINAL_RC%"=="0" (
+  echo [run_corpus_sync] OK ^(pull^ merge^ enrich^ export^ all succeeded^)
 ) else (
-  echo [run_corpus_sync] FAILED ^(pull=%PULL_RC% merge=%MERGE_RC% export=%EXPORT_RC%^)
+  echo [run_corpus_sync] FAILED ^(pull=%PULL_RC% merge=%MERGE_RC% translate=%TRANSLATE_RC% sections=%SECTIONS_RC% title=%TITLE_RC% classify=%CLASSIFY_RC% export=%EXPORT_RC%^)
 )
 
-exit /b %PULL_RC%
+exit /b %FINAL_RC%
