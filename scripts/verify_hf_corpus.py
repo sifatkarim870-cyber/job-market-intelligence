@@ -25,6 +25,10 @@ this project has actually had, or to a class of failure that would be silent:
                                               path does not actually restore
   5. the translations overlay is non-empty  -- it has been 0 bytes and the run
                                               still said "done"
+  6. the export ledger names live shards -- ``_export_state.json`` once kept
+                                               pointing at deleted shards, and
+                                               its ``last_rows`` must equal the
+                                               Parquet rows it points at
 
 Run:  uv run python scripts/verify_hf_corpus.py
 Exit: 0 all checks pass, 1 something is wrong.
@@ -159,7 +163,7 @@ def _read_parquet_with_retry(
     raise AssertionError("unreachable")
 
 
-def check_shards_single_pass(files: list[str], report: Report, token: str | None) -> None:
+def check_shards_single_pass(files: list[str], report: Report, token: str | None) -> dict[str, int]:
     """Verify both shard schema and natural-key uniqueness in one pass per file."""
     import concurrent.futures
 
@@ -190,6 +194,7 @@ def check_shards_single_pass(files: list[str], report: Report, token: str | None
     unreadable_keys: str | None = None
     total_rows = 0
     keys: set[tuple[str, str, str]] = set()
+    rows_by_path: dict[str, int] = {}
 
     for path, num_rows, names, local_keys, exc in results:
         if exc is not None:
@@ -198,6 +203,7 @@ def check_shards_single_pass(files: list[str], report: Report, token: str | None
                 unreadable_keys = f"{path} unreadable: {type(exc).__name__}"
             continue
         total_rows += num_rows
+        rows_by_path[path] = num_rows
         if names != expected:
             missing = [c for c in expected if c not in (names or [])]
             extra = [c for c in (names or []) if c not in expected]
@@ -227,6 +233,118 @@ def check_shards_single_pass(files: list[str], report: Report, token: str | None
                 else " (normal merge window)"
             )
         report.add("natural key ~unique across shards", ok, detail)
+    return rows_by_path
+
+
+def _load_export_state(token: str | None) -> dict:
+    """Read ``_export_state.json`` from the corpus repo with 429 retry."""
+    from huggingface_hub import hf_hub_download
+
+    for attempt in range(1, 5):
+        try:
+            path = hf_hub_download(
+                repo_id=REPO,
+                filename="_export_state.json",
+                repo_type="dataset",
+                token=token,
+                revision="main",
+            )
+            data = json.loads(pathlib.Path(path).read_text(encoding="utf-8"))
+            if not isinstance(data, dict):
+                raise ValueError("_export_state.json is not a JSON object")
+            return data
+        except Exception as exc:  # noqa: BLE001 - retried only for transient responses
+            msg = str(exc)
+            transient = "429" in msg or "Too Many Requests" in msg or "timed out" in msg.lower()
+            if attempt == 4 or not transient:
+                raise
+            time.sleep(min(60.0, 5.0 * (2 ** (attempt - 1))))
+    raise AssertionError("unreachable")
+
+
+def check_export_state(
+    files: list[str],
+    report: Report,
+    token: str | None,
+    *,
+    state: dict | None = None,
+    rows_by_path: dict[str, int] | None = None,
+) -> None:
+    """Compare ``_export_state.json`` against the actual HF shard siblings.
+
+    Two guarantees from P0.10 are checked:
+
+    * every ledger ``last_path`` exists in the repository, and every source
+      that has shard files is represented in the ledger;
+    * each ``last_rows`` equals the Parquet row count of its ``last_path``, so
+      the ledger's row sum cannot silently diverge from the shards it names.
+
+    ``state`` and ``rows_by_path`` are injectable so this logic is testable
+    offline.
+    """
+    if state is None:
+        try:
+            state = _load_export_state(token)
+        except Exception as exc:  # noqa: BLE001 - reported as a failed check
+            report.add("export state last_path exists", False, f"cannot read _export_state.json: {type(exc).__name__}")
+            return
+    if not state:
+        report.add("export state last_path exists", False, "_export_state.json is empty")
+        return
+
+    file_set = set(files)
+    missing: list[str] = []
+    bad_rows: list[str] = []
+    total_state_rows = 0
+    listed_rows = 0
+    for code, entry in sorted(state.items()):
+        if not isinstance(entry, dict):
+            missing.append(code)
+            continue
+        last_path = entry.get("last_path")
+        if not isinstance(last_path, str) or last_path not in file_set:
+            missing.append(code)
+            continue
+        rows = entry.get("last_rows")
+        if not isinstance(rows, int) or isinstance(rows, bool) or rows < 0:
+            bad_rows.append(f"{code}: invalid last_rows {rows!r}")
+            continue
+        total_state_rows += rows
+        if rows_by_path is not None:
+            actual = rows_by_path.get(last_path)
+            if actual is None:
+                bad_rows.append(f"{code}: {last_path} unreadable/absent from shard pass")
+            else:
+                listed_rows += actual
+                if actual != rows:
+                    bad_rows.append(f"{code}: last_rows={rows} but shard has {actual}")
+
+    report.add(
+        "export state last_path exists",
+        not missing,
+        f"{len(state)} entries, {len(missing)} missing last_path" + (f" (e.g. {missing[:3]})" if missing else ""),
+    )
+    if rows_by_path is not None:
+        ok = not bad_rows and listed_rows == total_state_rows and total_state_rows > 0
+        detail = f"{total_state_rows:,} ledger rows across {len(state)} ledger shards"
+        if bad_rows:
+            detail += f"; {len(bad_rows)} mismatched (e.g. {bad_rows[:2]})"
+        elif listed_rows != total_state_rows:
+            detail += f"; last_path shards hold {listed_rows:,} rows"
+        report.add("export state last_rows matches shards", ok, detail)
+
+    shard_sources = {
+        f.split("source=", 1)[1].split("/", 1)[0]
+        for f in files
+        if f.startswith(("shards/", "shards_local/")) and f.endswith(".parquet") and "source=" in f
+    }
+    uncovered = sorted(shard_sources - set(state))
+    report.add(
+        "export state covers every shard source",
+        not uncovered,
+        f"{len(shard_sources)} shard sources, {len(uncovered)} absent from ledger"
+        + (f" (e.g. {uncovered[:3]})" if uncovered else ""),
+    )
 
 
 def check_shard_schema(files: list[str], report: Report, token: str | None) -> int:
@@ -420,7 +538,8 @@ def main() -> int:
     print(f"corpus repo: {REPO}  ({len(files)} files)\n")
 
     check_sources_have_shards(files, report)
-    check_shards_single_pass(files, report, token)
+    rows_by_path = check_shards_single_pass(files, report, token)
+    check_export_state(files, report, token, rows_by_path=rows_by_path)
     check_state_snapshot(files, report)
     check_dumps(files, report)
     check_translations(report, token)

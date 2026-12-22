@@ -134,3 +134,84 @@ class TestEnabledSources:
     def test_missing_registry_returns_empty_rather_than_raising(self, mod, monkeypatch):
         monkeypatch.setattr(mod, "SOURCES_JSON", Path("/nonexistent/sources.json"))
         assert mod.enabled_sources() == []
+
+
+class TestExportStateCheck:
+    """P0.10: the ledger must not point at deleted shards or lie about rows."""
+
+    @staticmethod
+    def _single(report, name):
+        matches = [c for c in report.checks if c[0] == name]
+        assert matches, f"missing check {name!r}"
+        return matches[0]
+
+    def test_matching_state_and_shards_pass(self, mod):
+        path = "shards/source=glints/dt=2026-12-22/part-0.parquet"
+        state = {"glints": {"last_path": path, "last_rows": 3}}
+        report = FakeReport()
+        mod.check_export_state(
+            [path, "dumps/full.dump"],
+            report,
+            None,
+            state=state,
+            rows_by_path={path: 3},
+        )
+        assert len(report.checks) == 3
+        assert all(ok for _, ok, _ in report.checks), report.checks
+        assert self._single(report, "export state last_rows matches shards")[0]  # type: ignore[index]
+
+    def test_missing_last_path_fails(self, mod):
+        live = "shards/source=glints/dt=2026-12-22/part-0.parquet"
+        gone = "shards/source=glints/dt=2026-12-07/part-0.parquet"
+        report = FakeReport()
+        mod.check_export_state(
+            [live],
+            report,
+            None,
+            state={"glints": {"last_path": gone, "last_rows": 3}},
+            rows_by_path={live: 3},
+        )
+        name, ok, detail = self._single(report, "export state last_path exists")
+        assert not ok
+        assert "glints" in detail
+
+    def test_row_count_mismatch_fails(self, mod):
+        path = "shards/source=glints/dt=2026-12-22/part-0.parquet"
+        report = FakeReport()
+        mod.check_export_state(
+            [path],
+            report,
+            None,
+            state={"glints": {"last_path": path, "last_rows": 99}},
+            rows_by_path={path: 3},
+        )
+        name, ok, detail = self._single(report, "export state last_rows matches shards")
+        assert not ok
+        assert "last_rows=99" in detail
+        assert "shard has 3" in detail
+
+    def test_shard_source_absent_from_ledger_fails(self, mod):
+        path = "shards/source=orphan/dt=2026-12-07/part-0.parquet"
+        report = FakeReport()
+        mod.check_export_state(
+            [path],
+            report,
+            None,
+            state={"glints": {"last_path": path, "last_rows": 1}},
+            rows_by_path={path: 1},
+        )
+        name, ok, detail = self._single(report, "export state covers every shard source")
+        assert not ok
+        assert "orphan" in detail
+
+    def test_empty_state_fails(self, mod):
+        report = FakeReport()
+        mod.check_export_state(["shards/source=glints/dt=2026-12-22/part-0.parquet"], report, None, state={})
+        assert report.checks and not report.checks[0][1]
+
+    def test_unreadable_state_is_reported_as_failure(self, mod, monkeypatch):
+        monkeypatch.setattr(mod, "_load_export_state", lambda token: (_ for _ in ()).throw(RuntimeError("429")))
+        report = FakeReport()
+        mod.check_export_state(["shards/source=glints/dt=2026-12-22/part-0.parquet"], report, None)
+        assert report.checks and report.checks[0][1] is False
+        assert "cannot read" in report.checks[0][2]
