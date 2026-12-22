@@ -57,6 +57,11 @@ SOURCES_JSON = pathlib.Path(__file__).resolve().parents[1] / "config" / "sources
 #: check_no_duplicate_identities() calls it a failure.
 DUPLICATE_RATIO_LIMIT = 0.15
 
+#: Concurrent Hugging Face shard reads. Lowered from 4 in P0.11: the corpus can
+#: hold tens of thousands of shards and four simultaneous column readers were
+#: enough to trigger 429 storms on the watchdog run.
+READ_CONCURRENCY = 2
+
 
 def _resolve_token() -> str | None:
     for var in ("CORPUS_HF_TOKEN", "HF_TOKEN", "HUGGING_FACE_HUB_TOKEN"):
@@ -187,7 +192,7 @@ def check_shards_single_pass(files: list[str], report: Report, token: str | None
         except Exception as exc:  # noqa: BLE001
             return path, 0, None, set(), exc
 
-    with concurrent.futures.ThreadPoolExecutor(max_workers=4) as ex:
+    with concurrent.futures.ThreadPoolExecutor(max_workers=READ_CONCURRENCY) as ex:
         results = list(ex.map(_inspect_one, shards))
 
     bad_schema: list[str] = []
@@ -368,7 +373,7 @@ def check_shard_schema(files: list[str], report: Report, token: str | None) -> i
         except Exception as exc:  # noqa: BLE001
             return path, 0, None, exc
 
-    with concurrent.futures.ThreadPoolExecutor(max_workers=4) as ex:
+    with concurrent.futures.ThreadPoolExecutor(max_workers=READ_CONCURRENCY) as ex:
         results = list(ex.map(_check_one, shards))
 
     for path, rows, names, exc in results:
@@ -495,7 +500,7 @@ def check_no_duplicate_identities(files: list[str], report: Report, token: str |
         except Exception as exc:  # noqa: BLE001
             return path, 0, set(), exc
 
-    with concurrent.futures.ThreadPoolExecutor(max_workers=4) as ex:
+    with concurrent.futures.ThreadPoolExecutor(max_workers=READ_CONCURRENCY) as ex:
         results = list(ex.map(_read_keys, shards))
 
     for path, _, _, exc in results:

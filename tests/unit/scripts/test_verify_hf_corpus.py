@@ -215,3 +215,23 @@ class TestExportStateCheck:
         mod.check_export_state(["shards/source=glints/dt=2026-12-22/part-0.parquet"], report, None)
         assert report.checks and report.checks[0][1] is False
         assert "cannot read" in report.checks[0][2]
+
+
+class TestWatchdogRuntimePolicy:
+    """P0.11: no 429 storm, and the schedule must not race the laptop export."""
+
+    def test_read_concurrency_is_lowered(self, mod):
+        assert mod.READ_CONCURRENCY <= 2
+        source = SCRIPT.read_text(encoding="utf-8")
+        assert "max_workers=4" not in source
+        assert "max_workers=READ_CONCURRENCY" in source
+
+    def test_workflow_runs_once_after_export_window(self):
+        workflow = (SCRIPT.parents[1] / ".github" / "workflows" / "corpus_watchdog.yml").read_text(encoding="utf-8")
+        assert 'cron: "17 10 * * *"' in workflow
+        assert "timeout-minutes: 45" in workflow
+        # The Summary step must reuse captured output rather than re-running the
+        # full network verifier.
+        assert workflow.count("uv run python scripts/verify_hf_corpus.py > watchdog_output.txt") == 1
+        assert "verify_hf_corpus.py || true" not in workflow
+        assert "watchdog_output.txt" in workflow
