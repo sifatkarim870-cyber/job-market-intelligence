@@ -136,6 +136,64 @@ class TestEnabledSources:
         assert mod.enabled_sources() == []
 
 
+class TestFooterParsing:
+    """P0.11 rework: schema/row checks must not read every shard's columns."""
+
+    @staticmethod
+    def _parquet_bytes() -> bytes:
+        import io
+
+        import pyarrow as pa
+        import pyarrow.parquet as pq
+
+        table = pa.table({"source_job_id": ["a", "b"], "posting_date": [1, 2], "title": ["x", "y"]})
+        buffer = io.BytesIO()
+        pq.write_table(table, buffer)
+        return buffer.getvalue()
+
+    def test_parses_metadata_from_footer_only(self, mod):
+        metadata = mod.parse_footer(self._parquet_bytes())
+        assert metadata.num_rows == 2
+        assert metadata.schema.names == ["source_job_id", "posting_date", "title"]
+
+    def test_truncated_footer_is_rejected(self, mod):
+        data = self._parquet_bytes()
+        # Keep the trailing length + PAR1 magic but drop the footer itself:
+        # silently accepting this would report an unreadable shard as valid.
+        with pytest.raises(ValueError, match="truncated"):
+            mod.parse_footer(data[-8:])
+
+    def test_non_parquet_bytes_are_rejected(self, mod):
+        with pytest.raises(ValueError, match="PAR1"):
+            mod.parse_footer(b"not parquet at all")
+
+    def test_content_range_total(self, mod):
+        assert mod._content_range_total("bytes 5027-70562/70563") == 70563
+        assert mod._content_range_total("bytes 0-1/*") is None
+        assert mod._content_range_total(None) is None
+
+
+class TestShardSampling:
+    def test_sample_is_deterministic_and_bounded(self, mod):
+        shards = [f"shards/source=s{index}/dt=2026-12-22/part-0.parquet" for index in range(10_000)]
+        first = mod.sample_shards(shards, 512)
+        second = mod.sample_shards(list(reversed(shards)), 512)
+        assert first == second
+        assert len(first) == 512
+        assert len(set(first)) == 512
+
+    def test_small_tree_is_checked_in_full(self, mod):
+        shards = ["a.parquet", "b.parquet"]
+        assert mod.sample_shards(shards, 512) == shards
+
+    def test_sample_covers_both_ends_and_zero_limit(self, mod):
+        shards = [f"{index}.parquet" for index in range(10)]
+        sample = mod.sample_shards(shards, 4)
+        assert sample[0] == shards[0]
+        assert sample[-1] == shards[-1]
+        assert mod.sample_shards(shards, 0) == []
+
+
 class TestExportStateCheck:
     """P0.10: the ledger must not point at deleted shards or lie about rows."""
 
@@ -222,9 +280,14 @@ class TestWatchdogRuntimePolicy:
 
     def test_read_concurrency_is_lowered(self, mod):
         assert mod.READ_CONCURRENCY <= 2
+        # Footer reads are one lightweight Range request per file, so they get
+        # their own modest concurrency rather than the full-column readers'
+        # limit. Still bounded: a 429 storm must not come back.
+        assert mod.FOOTER_CONCURRENCY <= 8
         source = SCRIPT.read_text(encoding="utf-8")
         assert "max_workers=4" not in source
         assert "max_workers=READ_CONCURRENCY" in source
+        assert "max_workers=FOOTER_CONCURRENCY" in source
 
     def test_workflow_runs_once_after_export_window(self):
         workflow = (SCRIPT.parents[1] / ".github" / "workflows" / "corpus_watchdog.yml").read_text(encoding="utf-8")

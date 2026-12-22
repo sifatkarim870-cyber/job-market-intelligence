@@ -36,17 +36,22 @@ Exit: 0 all checks pass, 1 something is wrong.
 
 from __future__ import annotations
 
+import concurrent.futures
 import hashlib
+import io
 import json
 import os
 import pathlib
+import struct
 import sys
+import threading
 import time
 from dataclasses import dataclass, field
 
+import pyarrow as pa
 import pyarrow.parquet as pq
 import requests
-from huggingface_hub import HfApi, HfFileSystem
+from huggingface_hub import HfApi, HfFileSystem, hf_hub_url
 
 REPO = os.environ.get("CORPUS_HF_REPO", "Shifat2110724169/job-market-intel-corpus")
 TRANSLATIONS_REPO = os.environ.get("CORPUS_HF_TRANSLATIONS_REPO", "Shifat2110724169/job-market-intel-translations")
@@ -54,13 +59,31 @@ STATE_DIR = "state/"
 SOURCES_JSON = pathlib.Path(__file__).resolve().parents[1] / "config" / "sources.json"
 
 #: Fraction of rows allowed to be duplicated between merges before
-#: check_no_duplicate_identities() calls it a failure.
+#: check_natural_key_uniqueness() calls it a failure.
 DUPLICATE_RATIO_LIMIT = 0.15
 
-#: Concurrent Hugging Face shard reads. Lowered from 4 in P0.11: the corpus can
-#: hold tens of thousands of shards and four simultaneous column readers were
-#: enough to trigger 429 storms on the watchdog run.
+#: Concurrent full-shard reads used by the natural-key sample. P0.11 lowered
+#: this from 4 because four simultaneous column readers were enough to trigger
+#: 429 storms on the watchdog run; one full download per sampled file is
+#: heavier than a footer read, so it stays deliberately low.
 READ_CONCURRENCY = 2
+
+#: Concurrent footer-only range reads. A footer read is a single HTTP Range
+#: request per shard -- no column data, no HfFileSystem metadata round-trips --
+#: so the old four-full-readers limit does not apply. Kept modest so a repo
+#: with ~11k shards finishes inside the watchdog timeout without a 429 storm.
+FOOTER_CONCURRENCY = 8
+
+#: Suffix size requested for the Parquet footer. Shard footers are ~15-25 KB;
+#: if one is larger, a second exact-range request finishes the read.
+FOOTER_PROBE_BYTES = 64 * 1024
+
+#: The natural-key check reads key columns from this many shards. The corpus
+#: can hold tens of thousands of files, and reading every row group is what
+#: made the P0.11 watchdog time out. A deterministic sample still detects the
+#: primary failure mode (the nightly merge stopped while CI kept publishing)
+#: without turning the watchdog into a second copy of the merge.
+KEY_SAMPLE_SHARDS = 512
 
 
 def _resolve_token() -> str | None:
@@ -142,70 +165,171 @@ def check_sources_have_shards(files: list[str], report: Report) -> None:
         print(f"  note: shards present for sources not enabled: {extra}")
 
 
-def _read_parquet_with_retry(
-    fs: HfFileSystem,
-    path: str,
+def _session(token: str | None) -> requests.Session:
+    """One requests Session per worker; Sessions are not thread-safe."""
+    from requests.adapters import HTTPAdapter
+
+    session = requests.Session()
+    # Range responses must be raw bytes: a transparent content-encoding would
+    # make Content-Range offsets disagree with the bytes we parse.
+    session.headers["Accept-Encoding"] = "identity"
+    if token:
+        session.headers["Authorization"] = f"Bearer {token}"
+    adapter = HTTPAdapter(pool_connections=4, pool_maxsize=4, max_retries=0)
+    session.mount("https://", adapter)
+    return session
+
+
+def _get_with_retry(
+    session: requests.Session,
+    url: str,
     *,
-    columns: list[str] | None = None,
+    headers: dict[str, str] | None = None,
     attempts: int = 7,
-):
+) -> requests.Response:
+    """GET with bounded retries, honouring 429 ``Retry-After`` and 5xx."""
+    last_exc: Exception | None = None
     for attempt in range(attempts):
         try:
-            with fs.open(f"datasets/{REPO}/{path}", "rb") as fh:
-                pf = pq.ParquetFile(fh)
-                num_rows = pf.metadata.num_rows
-                names = list(pf.schema_arrow.names)
-                if columns is None:
-                    return num_rows, names, None
-                table = pf.read(columns=columns)
-                return num_rows, names, table
-        except Exception as exc:  # noqa: BLE001
-            msg = str(exc)
-            is_transient = "429" in msg or "Too Many Requests" in msg or "timed out" in msg.lower()
-            if attempt == attempts - 1 or not is_transient:
+            response = session.get(url, headers=headers, timeout=(15, 180))
+        except requests.RequestException as exc:
+            last_exc = exc
+            if attempt == attempts - 1:
                 raise
-            time.sleep(min(90.0, 5.0 * (2**attempt)))
-    raise AssertionError("unreachable")
+            wait = min(60.0, 1.5 * (2**attempt))
+            print(f"    retry {url.rsplit('/', 1)[-1]} after {type(exc).__name__}; sleeping {wait:.0f}s")
+            time.sleep(wait)
+            continue
+
+        if response.status_code == 429:
+            retry_after = response.headers.get("Retry-After")
+            try:
+                wait = float(retry_after) if retry_after else 5.0 * (2**attempt)
+            except ValueError:
+                wait = 5.0 * (2**attempt)
+            wait = min(90.0, max(0.0, wait))
+            response.close()
+            if attempt == attempts - 1:
+                raise requests.HTTPError(f"429 Too Many Requests for {url}")
+            print(f"    HF 429; sleeping {wait:.0f}s before retry {attempt + 2}/{attempts}")
+            time.sleep(wait)
+            continue
+
+        if response.status_code >= 500:
+            response.close()
+            if attempt == attempts - 1:
+                response.raise_for_status()
+            wait = min(60.0, 1.5 * (2**attempt))
+            time.sleep(wait)
+            continue
+
+        response.raise_for_status()
+        return response
+    if last_exc is not None:
+        raise last_exc
+    raise requests.HTTPError(f"request failed without a response: {url}")
 
 
-def check_shards_single_pass(files: list[str], report: Report, token: str | None) -> dict[str, int]:
-    """Verify both shard schema and natural-key uniqueness in one pass per file."""
-    import concurrent.futures
+def _content_range_total(value: str | None) -> int | None:
+    """Total object size from a ``Content-Range: bytes a-b/total`` header."""
+    if not value or "/" not in value:
+        return None
+    total = value.rsplit("/", 1)[1].strip()
+    return int(total) if total.isdigit() else None
 
+
+def parse_footer(data: bytes) -> pq.FileMetaData:
+    """Read Parquet metadata from bytes that end with the file's footer.
+
+    A minimal buffer is ``PAR1`` + footer + footer-length + ``PAR1``; Arrow
+    only needs the footer for :func:`pyarrow.parquet.read_metadata`, which is
+    what lets the watchdog inspect every shard for one range request instead
+    of opening and column-reading every file through HfFileSystem.
+    """
+    if len(data) < 8 or data[-4:] != b"PAR1":
+        raise ValueError("not a Parquet file (missing trailing PAR1)")
+    footer_length = struct.unpack("<I", data[-8:-4])[0]
+    needed = footer_length + 8
+    if footer_length <= 0 or needed > len(data):
+        raise ValueError(f"truncated Parquet footer: need {needed} bytes, have {len(data)}")
+    return pq.read_metadata(pa.BufferReader(b"PAR1" + data[-needed:]))
+
+
+def _shard_url(path: str) -> str:
+    return hf_hub_url(repo_id=REPO, filename=path, repo_type="dataset", revision="main")
+
+
+def _read_remote_footer(session: requests.Session, path: str) -> pq.FileMetaData:
+    """Fetch just the Parquet footer with one suffix Range request."""
+    url = _shard_url(path)
+    response = _get_with_retry(session, url, headers={"Range": f"bytes=-{FOOTER_PROBE_BYTES}"})
+    if response.status_code == 200:
+        # A server/CDN that ignores Range returned the whole shard. Shards are
+        # small, so parsing it is still cheaper than another round-trip.
+        return parse_footer(response.content)
+
+    total = _content_range_total(response.headers.get("Content-Range"))
+    footer_length = struct.unpack("<I", response.content[-8:-4])[0]
+    needed = footer_length + 8
+    if needed <= len(response.content):
+        return parse_footer(response.content)
+
+    if total is None:
+        raise ValueError(f"cannot read {path}: missing Content-Range total")
+    exact = _get_with_retry(
+        session,
+        url,
+        headers={"Range": f"bytes={total - needed}-{total - 1}"},
+    )
+    if len(exact.content) != needed:
+        raise ValueError(f"short footer range for {path}: {len(exact.content)} of {needed} bytes")
+    return parse_footer(exact.content)
+
+
+def check_shards_footer(files: list[str], report: Report, token: str | None) -> dict[str, int]:
+    """Check every shard's schema and row count from its Parquet footer.
+
+    This replaces the P0.11 single pass that opened each shard through
+    HfFileSystem and read two columns from every row group. That took ~1.3 s
+    per file and timed out at 45 minutes; one suffix range request per shard
+    checks the same schema and yields the row counts the export-state check
+    needs, without reading any column data.
+    """
     expected = expected_columns()
-    fs = HfFileSystem(token=token)
     shards = sorted(f for f in files if f.startswith("shards/") and f.endswith(".parquet"))
+    local = threading.local()
+    sessions: list[requests.Session] = []
+    lock = threading.Lock()
+
+    def _session_for_thread() -> requests.Session:
+        session = getattr(local, "session", None)
+        if session is None:
+            session = _session(token)
+            local.session = session
+            with lock:
+                sessions.append(session)
+        return session
 
     def _inspect_one(path: str):
         try:
-            num_rows, names, table = _read_parquet_with_retry(fs, path, columns=["source_job_id", "posting_date"])
-            source = path.split("source=", 1)[1].split("/", 1)[0]
-            local_keys = {
-                (source, str(sid), str(pdate)[:10])
-                for sid, pdate in zip(
-                    table.column("source_job_id").to_pylist(),
-                    table.column("posting_date").to_pylist(),
-                    strict=False,
-                )
-            }
-            return path, num_rows, names, local_keys, None
+            metadata = _read_remote_footer(_session_for_thread(), path)
+            return path, metadata.num_rows, list(metadata.schema.names), None
         except Exception as exc:  # noqa: BLE001
-            return path, 0, None, set(), exc
+            return path, 0, None, exc
 
-    with concurrent.futures.ThreadPoolExecutor(max_workers=READ_CONCURRENCY) as ex:
-        results = list(ex.map(_inspect_one, shards))
+    try:
+        with concurrent.futures.ThreadPoolExecutor(max_workers=FOOTER_CONCURRENCY) as ex:
+            results = list(ex.map(_inspect_one, shards))
+    finally:
+        for session in sessions:
+            session.close()
 
     bad_schema: list[str] = []
-    unreadable_keys: str | None = None
     total_rows = 0
-    keys: set[tuple[str, str, str]] = set()
     rows_by_path: dict[str, int] = {}
-
-    for path, num_rows, names, local_keys, exc in results:
+    for path, num_rows, names, exc in results:
         if exc is not None:
             bad_schema.append(f"{path}: unreadable ({type(exc).__name__})")
-            if unreadable_keys is None:
-                unreadable_keys = f"{path} unreadable: {type(exc).__name__}"
             continue
         total_rows += num_rows
         rows_by_path[path] = num_rows
@@ -213,32 +337,116 @@ def check_shards_single_pass(files: list[str], report: Report, token: str | None
             missing = [c for c in expected if c not in (names or [])]
             extra = [c for c in (names or []) if c not in expected]
             bad_schema.append(f"{path}: missing={missing} extra={extra}")
-        keys.update(local_keys)
 
     report.add(
         "shard schema matches exporter",
         not bad_schema,
-        f"{len(shards)} shards, {total_rows:,} rows" + ("" if not bad_schema else f"; {len(bad_schema)} mismatched"),
+        f"{len(shards)} shards, {total_rows:,} rows (footer-only)"
+        + ("" if not bad_schema else f"; {len(bad_schema)} mismatched"),
     )
     for entry in bad_schema[:5]:
         print(f"    {entry}")
-
-    if unreadable_keys is not None:
-        report.add("natural key ~unique across shards", False, unreadable_keys)
-    else:
-        extra = total_rows - len(keys)
-        ratio = extra / total_rows if total_rows else 0.0
-        ok = ratio <= DUPLICATE_RATIO_LIMIT
-        detail = f"{total_rows:,} rows, {len(keys):,} distinct"
-        if extra:
-            detail += f"; {extra:,} duplicated ({ratio:.1%})"
-            detail += (
-                f" > {DUPLICATE_RATIO_LIMIT:.0%} -- the nightly merge is not running"
-                if not ok
-                else " (normal merge window)"
-            )
-        report.add("natural key ~unique across shards", ok, detail)
     return rows_by_path
+
+
+def sample_shards(shards: list[str], limit: int) -> list[str]:
+    """Deterministic, evenly spaced sample from the first to the last shard.
+
+    Both endpoints are included so a sample sees the oldest and newest shard
+    paths rather than stopping short of the tree's edge.
+    """
+    ordered = sorted(shards)
+    if limit <= 0 or not ordered:
+        return []
+    if len(ordered) <= limit:
+        return ordered
+    if limit == 1:
+        return [ordered[0]]
+    span = len(ordered) - 1
+    return [ordered[(index * span) // (limit - 1)] for index in range(limit)]
+
+
+def check_natural_key_uniqueness(files: list[str], report: Report, token: str | None) -> None:
+    """The natural key must be ~unique across a deterministic shard sample.
+
+    Not entirely unique, and that is expected. CI publishes incremental shards
+    named for their timestamp (``part-<ts>.parquet``) while the laptop's full
+    export writes ``part-0.parquet`` covering everything. Between a CI publish
+    and the next nightly merge both are present and the rows they share appear
+    twice -- 2,062 duplicated identities across 33 files on 2026-10-13, about
+    1.7% of rows, so a plain ``count(*)`` returned 119,343 instead of 117,281.
+
+    So the ratio is always reported, and this fails only past
+    :data:`DUPLICATE_RATIO_LIMIT`. A consumer who counts rows without
+    deduplicating is over-counting during the window; a ratio climbing toward
+    the limit means the nightly merge has stopped running entirely -- which is
+    the single point of failure this project has no other way to detect.
+
+    Reading every shard's key columns was the P0.11 timeout. The sample is
+    deterministic, so a given corpus yields the same ratio on every run.
+    """
+    shards = sorted(f for f in files if f.startswith("shards/") and f.endswith(".parquet"))
+    selected = sample_shards(shards, KEY_SAMPLE_SHARDS)
+    local = threading.local()
+    sessions: list[requests.Session] = []
+    lock = threading.Lock()
+
+    def _session_for_thread() -> requests.Session:
+        session = getattr(local, "session", None)
+        if session is None:
+            session = _session(token)
+            local.session = session
+            with lock:
+                sessions.append(session)
+        return session
+
+    def _read_keys(path: str):
+        try:
+            response = _get_with_retry(_session_for_thread(), _shard_url(path))
+            table = pq.read_table(io.BytesIO(response.content), columns=["source_job_id", "posting_date"])
+            source = path.split("source=", 1)[1].split("/", 1)[0]
+            keys = {
+                (source, str(sid), str(pdate)[:10])
+                for sid, pdate in zip(
+                    table.column("source_job_id").to_pylist(),
+                    table.column("posting_date").to_pylist(),
+                    strict=False,
+                )
+            }
+            return path, table.num_rows, keys, None
+        except Exception as exc:  # noqa: BLE001
+            return path, 0, set(), exc
+
+    try:
+        with concurrent.futures.ThreadPoolExecutor(max_workers=READ_CONCURRENCY) as ex:
+            results = list(ex.map(_read_keys, selected))
+    finally:
+        for session in sessions:
+            session.close()
+
+    for path, _, _, exc in results:
+        if exc is not None:
+            report.add(
+                "natural key ~unique across shards",
+                False,
+                f"{path} unreadable: {type(exc).__name__}",
+            )
+            return
+
+    total = sum(result[1] for result in results)
+    keys: set[tuple[str, str, str]] = set().union(*(result[2] for result in results))
+    extra = total - len(keys)
+    ratio = extra / total if total else 0.0
+    ok = ratio <= DUPLICATE_RATIO_LIMIT
+    detail = f"{len(selected)} of {len(shards)} shards sampled, {total:,} rows, {len(keys):,} distinct"
+    if extra:
+        detail += f"; {extra:,} duplicated ({ratio:.1%})"
+        detail += (
+            f" > {DUPLICATE_RATIO_LIMIT:.0%} -- the nightly merge is not running"
+            if not ok
+            else " (normal merge window)"
+        )
+    report.add("natural key ~unique across shards", ok, detail)
 
 
 def _load_export_state(token: str | None) -> dict:
@@ -352,50 +560,6 @@ def check_export_state(
     )
 
 
-def check_shard_schema(files: list[str], report: Report, token: str | None) -> int:
-    """Every shard must carry exactly the exporter's column list.
-
-    Metadata only -- pyarrow reads the Parquet footer in parallel threads,
-    so this costs a range request per file rather than a full download.
-    """
-    import concurrent.futures
-
-    expected = expected_columns()
-    fs = HfFileSystem(token=token)
-    shards = sorted(f for f in files if f.startswith("shards/") and f.endswith(".parquet"))
-    bad: list[str] = []
-    total = 0
-
-    def _check_one(path: str) -> tuple[str, int, list[str] | None, Exception | None]:
-        try:
-            num_rows, names, _ = _read_parquet_with_retry(fs, path)
-            return path, num_rows, names, None
-        except Exception as exc:  # noqa: BLE001
-            return path, 0, None, exc
-
-    with concurrent.futures.ThreadPoolExecutor(max_workers=READ_CONCURRENCY) as ex:
-        results = list(ex.map(_check_one, shards))
-
-    for path, rows, names, exc in results:
-        if exc is not None:
-            bad.append(f"{path}: unreadable ({type(exc).__name__})")
-            continue
-        total += rows
-        if names != expected:
-            missing = [c for c in expected if c not in names]
-            extra = [c for c in (names or []) if c not in expected]
-            bad.append(f"{path}: missing={missing} extra={extra}")
-
-    report.add(
-        "shard schema matches exporter",
-        not bad,
-        f"{len(shards)} shards, {total:,} rows" + ("" if not bad else f"; {len(bad)} mismatched"),
-    )
-    for entry in bad[:5]:
-        print(f"    {entry}")
-    return total
-
-
 def check_state_snapshot(files: list[str], report: Report) -> None:
     """CI seeds its throwaway database from state/; a broken seed is silent."""
     state_files = [f for f in files if f.startswith(STATE_DIR)]
@@ -464,71 +628,6 @@ def check_translations(report: Report, token: str | None) -> None:
         report.add("translations overlay non-empty", False, f"{type(exc).__name__}: {str(exc)[:60]}")
 
 
-def check_no_duplicate_identities(files: list[str], report: Report, token: str | None) -> None:
-    """The natural key must be ~unique across the whole shard tree.
-
-    Not entirely unique, and that is expected. CI publishes incremental shards
-    named for their timestamp (``part-<ts>.parquet``) while the laptop's full
-    export writes ``part-0.parquet`` covering everything. Between a CI publish
-    and the next nightly merge both are present and the rows they share appear
-    twice -- 2,062 duplicated identities across 33 files on 2026-10-13, about
-    1.7% of rows, so a plain ``count(*)`` returned 119,343 instead of 117,281.
-
-    So the ratio is always reported, and this fails only past
-    :data:`DUPLICATE_RATIO_LIMIT`. A consumer who counts rows without
-    deduplicating is over-counting during the window; a ratio climbing toward
-    the limit means the nightly merge has stopped running entirely -- which is
-    the single point of failure this project has no other way to detect.
-    """
-    import concurrent.futures
-
-    fs = HfFileSystem(token=token)
-    shards = sorted(f for f in files if f.startswith("shards/") and f.endswith(".parquet"))
-
-    def _read_keys(path: str) -> tuple[str, int, set[tuple[str, str, str]], Exception | None]:
-        try:
-            num_rows, _, table = _read_parquet_with_retry(fs, path, columns=["source_job_id", "posting_date"])
-            source = path.split("source=", 1)[1].split("/", 1)[0]
-            local_keys = set()
-            for sid, pdate in zip(
-                table.column("source_job_id").to_pylist(),
-                table.column("posting_date").to_pylist(),
-                strict=False,
-            ):
-                local_keys.add((source, str(sid), str(pdate)[:10]))
-            return path, num_rows, local_keys, None
-        except Exception as exc:  # noqa: BLE001
-            return path, 0, set(), exc
-
-    with concurrent.futures.ThreadPoolExecutor(max_workers=READ_CONCURRENCY) as ex:
-        results = list(ex.map(_read_keys, shards))
-
-    for path, _, _, exc in results:
-        if exc is not None:
-            report.add(
-                "natural key ~unique across shards",
-                False,
-                f"{path} unreadable: {type(exc).__name__}",
-            )
-            return
-
-    total = sum(r[1] for r in results)
-    keys: set[tuple[str, str, str]] = set().union(*(r[2] for r in results))
-
-    extra = total - len(keys)
-    ratio = extra / total if total else 0.0
-    ok = ratio <= DUPLICATE_RATIO_LIMIT
-    detail = f"{total:,} rows, {len(keys):,} distinct"
-    if extra:
-        detail += f"; {extra:,} duplicated ({ratio:.1%})"
-        detail += (
-            f" > {DUPLICATE_RATIO_LIMIT:.0%} -- the nightly merge is not running"
-            if not ok
-            else " (normal merge window)"
-        )
-    report.add("natural key ~unique across shards", ok, detail)
-
-
 def main() -> int:
     token = _resolve_token()
     api = HfApi(token=token)
@@ -543,8 +642,9 @@ def main() -> int:
     print(f"corpus repo: {REPO}  ({len(files)} files)\n")
 
     check_sources_have_shards(files, report)
-    rows_by_path = check_shards_single_pass(files, report, token)
+    rows_by_path = check_shards_footer(files, report, token)
     check_export_state(files, report, token, rows_by_path=rows_by_path)
+    check_natural_key_uniqueness(files, report, token)
     check_state_snapshot(files, report)
     check_dumps(files, report)
     check_translations(report, token)

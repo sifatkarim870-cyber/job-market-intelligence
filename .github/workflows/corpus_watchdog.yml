@@ -4,11 +4,11 @@ name: Corpus watchdog
 # else reports.
 #
 # Why this is scheduled rather than part of the quality gate: it needs the
-# network and reads ~60 MB of Parquet footers, and it is checking the *world*
-# (what CI published, what the laptop published) rather than the code. It is
-# also read-only and needs no database -- deliberately, because
-# verify_local_hf_parity.py can never run here: the laptop is the database of
-# record and a GitHub runner cannot reach it.
+# network and reads Parquet footers across the whole shard tree, and it is
+# checking the *world* (what CI published, what the laptop published) rather
+# than the code. It is also read-only and needs no database -- deliberately,
+# because verify_local_hf_parity.py can never run here: the laptop is the
+# database of record and a GitHub runner cannot reach it.
 #
 # The load-bearing check is the duplicate ratio. CI publishes incremental
 # shards named for their timestamp while the laptop's nightly full export
@@ -36,8 +36,10 @@ jobs:
   corpus:
     name: HF corpus self-consistency
     runs-on: ubuntu-latest
-    # Two workers reading tens of thousands of shards need more than the old
-    # 20-minute cap; the timeout is a backstop, not the target runtime.
+    # The verifier checks every shard's schema from its Parquet footer (one
+    # Range request per file) and reads key columns from a deterministic
+    # sample. Full column reads of every shard timed out at 45 minutes in
+    # P0.11; the timeout is still a backstop, not the target runtime.
     timeout-minutes: 45
     steps:
       - uses: actions/checkout@v4
