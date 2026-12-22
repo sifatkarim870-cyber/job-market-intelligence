@@ -39,8 +39,8 @@ jobs:
     # The verifier checks every shard's schema from its Parquet footer (one
     # Range request per file) and reads key columns from a deterministic
     # sample. Full column reads of every shard timed out at 45 minutes in
-    # P0.11; the timeout is still a backstop, not the target runtime.
-    timeout-minutes: 45
+    # P0.11; the timeout is a backstop, not the target runtime.
+    timeout-minutes: 90
     steps:
       - uses: actions/checkout@v4
 

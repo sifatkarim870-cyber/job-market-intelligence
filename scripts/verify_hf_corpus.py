@@ -70,9 +70,11 @@ READ_CONCURRENCY = 2
 
 #: Concurrent footer-only range reads. A footer read is a single HTTP Range
 #: request per shard -- no column data, no HfFileSystem metadata round-trips --
-#: so the old four-full-readers limit does not apply. Kept modest so a repo
-#: with ~11k shards finishes inside the watchdog timeout without a 429 storm.
-FOOTER_CONCURRENCY = 8
+#: so the old four-full-readers limit does not apply. 16 workers reached ~16
+#: req/s with no 429s in local measurement and keeps a full-schema check of a
+#: 72k-shard tree inside the watchdog timeout; every read still retries 429s
+#: with Retry-After backoff.
+FOOTER_CONCURRENCY = 16
 
 #: Suffix size requested for the Parquet footer. Shard footers are ~15-25 KB;
 #: if one is larger, a second exact-range request finishes the read.
@@ -197,7 +199,7 @@ def _get_with_retry(
             if attempt == attempts - 1:
                 raise
             wait = min(60.0, 1.5 * (2**attempt))
-            print(f"    retry {url.rsplit('/', 1)[-1]} after {type(exc).__name__}; sleeping {wait:.0f}s")
+            print(f"    retry {url.rsplit('/', 1)[-1]} after {type(exc).__name__}; sleeping {wait:.0f}s", flush=True)
             time.sleep(wait)
             continue
 
@@ -211,7 +213,7 @@ def _get_with_retry(
             response.close()
             if attempt == attempts - 1:
                 raise requests.HTTPError(f"429 Too Many Requests for {url}")
-            print(f"    HF 429; sleeping {wait:.0f}s before retry {attempt + 2}/{attempts}")
+            print(f"    HF 429; sleeping {wait:.0f}s before retry {attempt + 2}/{attempts}", flush=True)
             time.sleep(wait)
             continue
 
@@ -300,6 +302,8 @@ def check_shards_footer(files: list[str], report: Report, token: str | None) -> 
     local = threading.local()
     sessions: list[requests.Session] = []
     lock = threading.Lock()
+    started = time.time()
+    done = 0
 
     def _session_for_thread() -> requests.Session:
         session = getattr(local, "session", None)
@@ -311,10 +315,22 @@ def check_shards_footer(files: list[str], report: Report, token: str | None) -> 
         return session
 
     def _inspect_one(path: str):
+        nonlocal done
         try:
             metadata = _read_remote_footer(_session_for_thread(), path)
+            with lock:
+                done += 1
+                if done % 2000 == 0:
+                    elapsed = time.time() - started
+                    print(
+                        f"    [footer progress] {done}/{len(shards)} shards, "
+                        f"{elapsed:.0f}s, {done / elapsed:.1f} shards/s",
+                        flush=True,
+                    )
             return path, metadata.num_rows, list(metadata.schema.names), None
         except Exception as exc:  # noqa: BLE001
+            with lock:
+                done += 1
             return path, 0, None, exc
 
     try:

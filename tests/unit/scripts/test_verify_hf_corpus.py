@@ -281,9 +281,10 @@ class TestWatchdogRuntimePolicy:
     def test_read_concurrency_is_lowered(self, mod):
         assert mod.READ_CONCURRENCY <= 2
         # Footer reads are one lightweight Range request per file, so they get
-        # their own modest concurrency rather than the full-column readers'
-        # limit. Still bounded: a 429 storm must not come back.
-        assert mod.FOOTER_CONCURRENCY <= 8
+        # their own concurrency rather than the full-column readers' limit.
+        # Bounded so a 429 storm does not come back; every read still retries
+        # 429s with Retry-After backoff.
+        assert mod.FOOTER_CONCURRENCY <= 16
         source = SCRIPT.read_text(encoding="utf-8")
         assert "max_workers=4" not in source
         assert "max_workers=READ_CONCURRENCY" in source
@@ -292,7 +293,7 @@ class TestWatchdogRuntimePolicy:
     def test_workflow_runs_once_after_export_window(self):
         workflow = (SCRIPT.parents[1] / ".github" / "workflows" / "corpus_watchdog.yml").read_text(encoding="utf-8")
         assert 'cron: "17 10 * * *"' in workflow
-        assert "timeout-minutes: 45" in workflow
+        assert "timeout-minutes: 90" in workflow
         # The Summary step must reuse captured output rather than re-running the
         # full network verifier.
         assert workflow.count("uv run python scripts/verify_hf_corpus.py > watchdog_output.txt") == 1
