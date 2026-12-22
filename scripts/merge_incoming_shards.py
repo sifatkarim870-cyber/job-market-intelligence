@@ -29,16 +29,30 @@ That has two consequences, and this script exists for both:
 
 What it does
 ------------
-For each CI shard named in ``_export_state.json`` that is not yet recorded as
-merged:
+For each CI shard on the Hub that is not yet recorded as merged:
 
-  * download the shard, read it with pyarrow
+  * download the shard concurrently (bounded prefetch), read it with pyarrow
   * resolve the label columns back to ids via the ``ref.*`` lookups
     (the shard stores resolved labels, the database stores ids)
   * INSERT ... ON CONFLICT DO NOTHING on the natural key
   * insert ``core.job_descriptions`` rows for the descriptions
   * insert ``salary.job_salaries`` rows where salary data is present
-  * record the shard in ``public.ci_merged_shards`` so a re-run is a no-op
+  * record EVERY fully processed shard in ``public.ci_merged_shards`` --
+    including shards whose rows all already exist locally and zero-row shards
+    -- in the same transaction as its rows, so a re-run is a no-op
+
+``part-0.parquet`` snapshots for sources already in the ledger are NOT folded
+by default: they are full exports of the local database, so they cannot add a
+row local does not have, and the next full export rewrites/prunes them. The
+original timestamped CI shards are always folded. Sources present on the Hub
+but absent from ``_export_state.json`` have all their shards folded, snapshot
+included, because the ledger cannot vouch for them. ``--include-snapshots``
+folds snapshots for ledger sources too (useful for recovery).
+
+Why every processed shard is recorded: the old code only inserted a ledger row
+when a *new* job was inserted. Shards where every row already existed were
+re-downloaded on every run forever (tens of thousands of files) and the
+exporter's ``ci_merged_shards`` deletion gate could never prune them.
 
 ``company_id`` is NOT NULL. Shards have carried ``company_name`` since
 2026-11-04; before that they did not, so rows merged from older shards keep the
@@ -63,11 +77,17 @@ Usage:
 from __future__ import annotations
 
 import argparse
+import collections
+import concurrent.futures
 import datetime as dt
+import io
 import json
 import pathlib
 import sys
+import threading
+import time
 
+import requests
 from loguru import logger
 from sqlalchemy import Connection, create_engine, text
 from sqlalchemy.orm import Session
@@ -85,6 +105,8 @@ from job_market_intel.normalization.geographic_resolution import (  # noqa: E402
 REPO = "Shifat2110724169/job-market-intel-corpus"
 LOCAL_DSN = "postgresql+psycopg://app_user:changeme@localhost:5432/job_market_intelligence"
 STATE_PATH = "_export_state.json"
+SNAPSHOT_PART = "part-0.parquet"
+DEFAULT_DOWNLOAD_WORKERS = 16
 
 #: The ledger of shards already folded into local. Created by this script on
 #: first run; it is the ONLY durable record that a shard has been consumed,
@@ -302,9 +324,19 @@ def resolve_shard_companies(engine, rows: list[dict], cache: dict[str, int] | No
     if not names:
         return by_name
 
+    missing: list[tuple[str, str]] = []
+    for name in names:
+        normalized = name.lower()
+        company_id = cache.get(normalized)
+        if company_id is None:
+            missing.append((name, normalized))
+        else:
+            by_name[name] = company_id
+    if not missing:
+        return by_name
+
     with engine.begin() as conn:
-        for name in names:
-            normalized = name.lower()
+        for name, normalized in missing:
             company_id = cache.get(normalized)
             if company_id is None:
                 row = conn.execute(
@@ -350,6 +382,7 @@ def resolve_shard_locations(
     rows: list[dict],
     source_code: str,
     source_id: int | None,
+    cache: dict[tuple[int | None, str], int | None] | None = None,
 ) -> dict[str, int | None]:
     """``location_raw`` -> ``location_id`` for every distinct text in a shard.
 
@@ -369,6 +402,11 @@ def resolve_shard_locations(
     savepoint, which is precisely what that function's docstring is written to
     avoid. A Session gets the savepoint semantics for free.
 
+    ``cache`` is an optional process-wide ``(source_id, raw_location_text)``
+    memo supplied by the merge loop. Without it every shard re-runs the alias
+    lookup and source-country query for the same strings; across tens of
+    thousands of shards the same handful of locations repeats constantly.
+
     A location that will not resolve is logged and stored as ``None``. Geography
     is enrichment, not identity: a row that cannot be placed is still a row, and
     dropping a whole shard over one unparsable location string would not be.
@@ -378,6 +416,10 @@ def resolve_shard_locations(
     location_by_raw: dict[str, int | None] = {}
     with Session(engine) as geo:
         for raw in {r.get("location_raw") for r in rows if r.get("location_raw")}:
+            key = (source_id, raw)
+            if cache is not None and key in cache:
+                location_by_raw[raw] = cache[key]
+                continue
             try:
                 location_by_raw[raw] = resolve_and_cache_location(geo, raw, source_id)
             except Exception as exc:  # noqa: BLE001
@@ -388,8 +430,150 @@ def resolve_shard_locations(
                     exc,
                 )
                 location_by_raw[raw] = None
+            if cache is not None:
+                cache[key] = location_by_raw[raw]
         geo.commit()
     return location_by_raw
+
+
+def _coerce_ts(value) -> dt.datetime | None:
+    """Normalise a shard/DB timestamp to UTC for comparisons."""
+    if value is None:
+        return None
+    if isinstance(value, dt.datetime):
+        if value.tzinfo is None:
+            return value.replace(tzinfo=dt.UTC)
+        return value.astimezone(dt.UTC)
+    if isinstance(value, dt.date):
+        return dt.datetime(value.year, value.month, value.day, tzinfo=dt.UTC)
+    try:
+        parsed = dt.datetime.fromisoformat(str(value))
+    except ValueError:
+        return None
+    if parsed.tzinfo is None:
+        parsed = parsed.replace(tzinfo=dt.UTC)
+    return parsed.astimezone(dt.UTC)
+
+
+def _is_newer(candidate, current) -> bool:
+    """Whether ``last_scraped_at`` should actually advance.
+
+    Every UPDATE on ``core.jobs`` fires audit/AFTER triggers and touches every
+    index on the partition, so the old unconditional refresh rewrote hundreds
+    of thousands of rows with an identical timestamp on every merge. A missing
+    or unparsable candidate is never treated as newer; an unparsable stored
+    value falls back to the old behaviour of applying the UPDATE.
+    """
+    if candidate is None:
+        return False
+    cand = _coerce_ts(candidate)
+    if cand is None:
+        return True
+    cur = _coerce_ts(current)
+    if cur is None:
+        return True
+    return cand > cur
+
+
+def _prepare_rows(rows: list[dict]) -> list[tuple[dict, dt.date, str]]:
+    """Rows with a usable posting_date plus their resolved date provenance."""
+    prepared: list[tuple[dict, dt.date, str]] = []
+    for row in rows:
+        posting_date = _as_date(row.get("posting_date"))
+        if posting_date is None:
+            # uq_jobs_source_natural_key includes posting_date, so a row without
+            # one cannot be merged at all. Never fabricate the date.
+            logger.warning("skipping {}: no posting_date", row.get("source_job_id"))
+            continue
+        raw_source = row.get("posting_date_source")
+        if raw_source in ("source", "scrape_fallback"):
+            p_source = raw_source
+        else:
+            # Shards written before 2026-11-08 have no provenance column.
+            # Infer conservatively: a date equal to the first scrape date is
+            # treated as the fallback, never as a publisher date.
+            first = row.get("first_scraped_at")
+            first_date = first.date() if isinstance(first, dt.datetime) else _as_date(first)
+            p_source = "scrape_fallback" if first_date and posting_date == first_date else "source"
+        prepared.append((row, posting_date, p_source))
+    return prepared
+
+
+def _existing_job_maps(
+    conn: Connection,
+    source_id: int | None,
+    prepared: list[tuple[dict, dt.date, str]],
+) -> tuple[dict[tuple[str | None, dt.date], tuple], dict[str | None, tuple]]:
+    """Load local rows matching a whole shard in two set-based queries.
+
+    The previous per-row SELECT cost a round-trip per row. Exact matching is
+    ``(source_id, source_job_id, posting_date)``; ``scrape_fallback`` rows have
+    a date that drifts every run, so unmatched fallback ids are resolved the
+    same way as before (earliest ``first_scraped_at``) in one batch.
+    """
+    exact: dict[tuple[str | None, dt.date], tuple] = {}
+    fallback: dict[str | None, tuple] = {}
+    sids = sorted({sid for row, _, _ in prepared for sid in [_text(row.get("source_job_id"))] if sid is not None})
+    dates = sorted({posting_date for _, posting_date, _ in prepared})
+    if not sids or not dates:
+        return exact, fallback
+
+    exact_rows = conn.execute(
+        text(
+            """
+            SELECT source_job_id, posting_date, job_id, last_scraped_at
+            FROM core.jobs
+            WHERE source_id = :source_id
+              AND source_job_id = ANY(CAST(:sids AS text[]))
+              AND posting_date = ANY(CAST(:dates AS date[]))
+            """
+        ),
+        {"source_id": source_id, "sids": sids, "dates": dates},
+    ).all()
+    for r in exact_rows:
+        exact[(str(r.source_job_id), r.posting_date)] = (r.job_id, r.posting_date, r.last_scraped_at)
+
+    need_fallback = sorted(
+        {
+            sid
+            for row, posting_date, p_source in prepared
+            if p_source == "scrape_fallback"
+            for sid in [_text(row.get("source_job_id"))]
+            if sid is not None and (sid, posting_date) not in exact
+        }
+    )
+    if need_fallback:
+        fallback_rows = conn.execute(
+            text(
+                """
+                SELECT DISTINCT ON (source_job_id)
+                       source_job_id, posting_date, job_id, last_scraped_at
+                FROM core.jobs
+                WHERE source_id = :source_id
+                  AND source_job_id = ANY(CAST(:sids AS text[]))
+                ORDER BY source_job_id, first_scraped_at, posting_date
+                """
+            ),
+            {"source_id": source_id, "sids": need_fallback},
+        ).all()
+        for r in fallback_rows:
+            fallback[str(r.source_job_id)] = (r.job_id, r.posting_date, r.last_scraped_at)
+    return exact, fallback
+
+
+def _remember_job(
+    exact: dict[tuple[str | None, dt.date], tuple],
+    fallback: dict[str | None, tuple],
+    key: tuple[str | None, dt.date],
+    sid: str | None,
+    entry: tuple,
+) -> None:
+    exact[key] = entry
+    current = fallback.get(sid)
+    if current is not None and current[0] == entry[0]:
+        fallback[sid] = entry
+    else:
+        fallback.setdefault(sid, entry)
 
 
 def insert_shard(
@@ -400,12 +584,27 @@ def insert_shard(
     company_by_name: dict[str, int],
     fallback_company_id: int,
     shard_path: str,
+    location_cache: dict[tuple[int | None, str], int | None] | None = None,
 ) -> tuple[int, int]:
-    """Fold one shard's rows into local. Returns (inserted, conflicted)."""
+    """Fold one shard's rows into local. Returns (inserted, conflicted).
+
+    All rows and the ``public.ci_merged_shards`` upsert commit together in one
+    transaction. The ledger row is written for EVERY processed shard, including
+    all-conflict and zero-row shards; previously it was inserted only when a new
+    job was written, so already-folded shards were re-downloaded forever and
+    the exporter could never prune them.
+    """
     inserted = conflicted = 0
 
     source_id = maps["source_code"].get(source_code)
-    location_by_raw = resolve_shard_locations(engine, rows, source_code, source_id)
+    prepared = _prepare_rows(rows)
+    location_by_raw = resolve_shard_locations(
+        engine,
+        [row for row, _, _ in prepared],
+        source_code,
+        source_id,
+        location_cache,
+    )
 
     job_sql = text(
         """
@@ -432,105 +631,106 @@ def insert_shard(
         RETURNING job_id
         """
     )
+    update_last_sql = text(
+        """
+        UPDATE core.jobs
+        SET last_scraped_at = GREATEST(
+            COALESCE(:last_scraped_at, last_scraped_at), last_scraped_at
+        )
+        WHERE job_id = :job_id
+        """
+    )
+    ledger_sql = text(
+        """
+        INSERT INTO public.ci_merged_shards
+            (shard_path, source_code, rows_in_shard, rows_inserted, rows_conflict, merged_at)
+        VALUES (:p, :s, :n, :i, :c, now())
+        ON CONFLICT (shard_path) DO UPDATE SET
+            source_code = EXCLUDED.source_code,
+            rows_in_shard = EXCLUDED.rows_in_shard,
+            rows_inserted = EXCLUDED.rows_inserted,
+            rows_conflict = EXCLUDED.rows_conflict,
+            merged_at = now()
+        """
+    )
 
-    for row in rows:
-        posting_date = _as_date(row.get("posting_date"))
-        if posting_date is None:
-            # uq_jobs_source_natural_key includes posting_date, so a row without
-            # one cannot be merged at all. Never fabricate the date.
-            logger.warning("skipping {}: no posting_date", row.get("source_job_id"))
-            continue
+    with engine.begin() as conn:
+        exact, fallback = _existing_job_maps(conn, source_id, prepared)
+        salary_present: set[int] = set()
+        existing_ids = {entry[0] for entry in exact.values()} | {entry[0] for entry in fallback.values()}
+        if existing_ids:
+            salary_present = {
+                r[0]
+                for r in conn.execute(
+                    text("SELECT job_id FROM salary.job_salaries WHERE job_id = ANY(CAST(:ids AS bigint[]))"),
+                    {"ids": sorted(existing_ids)},
+                ).all()
+            }
 
-        raw_source = row.get("posting_date_source")
-        if raw_source in ("source", "scrape_fallback"):
-            p_source = raw_source
-        else:
-            # Shards written before 2026-11-08 have no provenance column.
-            # Infer conservatively: a date equal to the first scrape date is
-            # treated as the fallback, never as a publisher date.
-            first = row.get("first_scraped_at")
-            first_date = first.date() if isinstance(first, dt.datetime) else _as_date(first)
-            p_source = "scrape_fallback" if first_date and posting_date == first_date else "source"
+        for row, posting_date, p_source in prepared:
+            raw_company = row.get("company_name")
+            company_name = str(raw_company).strip() if raw_company else ""
+            source_job_id = _text(row.get("source_job_id"))
+            params = {
+                "source_id": source_id,
+                "source_job_id": source_job_id,
+                "original_url": _text(row.get("job_url")) or "",
+                "company_id": company_by_name.get(company_name, fallback_company_id),
+                "job_title": _text(row.get("title_original")) or "",
+                "location_id": location_by_raw.get(row.get("location_raw")),
+                "posting_date": posting_date,
+                "posting_date_source": p_source,
+                "closing_date": _as_date(row.get("closing_date")),
+                "first_scraped_at": row.get("first_scraped_at") or dt.datetime.now(dt.UTC),
+                "last_scraped_at": row.get("last_scraped_at") or row.get("first_scraped_at"),
+                "job_status": _text(row.get("job_status")) or "active",
+                "content_hash": _text(row.get("content_hash")) or "",
+                "data_quality_score": row.get("data_quality_score"),
+                "language_code": _text(row.get("language_code")),
+                "job_title_en": _text(row.get("title_en")),
+                "num_vacancies": row.get("num_vacancies"),
+                "visa_sponsorship": row.get("visa_sponsorship"),
+                "relocation_support": row.get("relocation_support"),
+                "application_method": _text(row.get("application_method")),
+                "application_url": _text(row.get("application_url")),
+                "normalized_title_id": None,
+                "job_category_id": None,
+                "employment_type_id": None,
+                "experience_level_id": None,
+                "education_level_id": None,
+            }
+            for column in ("job_category", "employment_type", "experience_level", "education_level"):
+                label = row.get(column)
+                params[f"{column}_id"] = maps.get(column, {}).get(label) if label else None
+            nti = row.get("normalized_title_id")
+            params["normalized_title_id"] = maps["normalized_title_id"].get(str(nti)) if nti else None
 
-        raw_company = row.get("company_name")
-        company_name = str(raw_company).strip() if raw_company else ""
-        params = {
-            "source_id": maps["source_code"].get(source_code),
-            "source_job_id": _text(row.get("source_job_id")),
-            "original_url": _text(row.get("job_url")) or "",
-            "company_id": company_by_name.get(company_name, fallback_company_id),
-            "job_title": _text(row.get("title_original")) or "",
-            "location_id": location_by_raw.get(row.get("location_raw")),
-            "posting_date": posting_date,
-            "posting_date_source": p_source,
-            "closing_date": _as_date(row.get("closing_date")),
-            "first_scraped_at": row.get("first_scraped_at") or dt.datetime.now(dt.UTC),
-            "last_scraped_at": row.get("last_scraped_at") or row.get("first_scraped_at"),
-            "job_status": _text(row.get("job_status")) or "active",
-            "content_hash": _text(row.get("content_hash")) or "",
-            "data_quality_score": row.get("data_quality_score"),
-            "language_code": _text(row.get("language_code")),
-            "job_title_en": _text(row.get("title_en")),
-            "num_vacancies": row.get("num_vacancies"),
-            "visa_sponsorship": row.get("visa_sponsorship"),
-            "relocation_support": row.get("relocation_support"),
-            "application_method": _text(row.get("application_method")),
-            "application_url": _text(row.get("application_url")),
-            "normalized_title_id": None,
-            "job_category_id": None,
-            "employment_type_id": None,
-            "experience_level_id": None,
-            "education_level_id": None,
-        }
-        for column in ("job_category", "employment_type", "experience_level", "education_level"):
-            label = row.get(column)
-            params[f"{column}_id"] = maps.get(column, {}).get(label) if label else None
-        nti = row.get("normalized_title_id")
-        params["normalized_title_id"] = maps["normalized_title_id"].get(str(nti)) if nti else None
-
-        with engine.begin() as conn:
+            job_key = (source_job_id, posting_date)
             if p_source == "scrape_fallback":
-                existing = conn.execute(
-                    text(
-                        "SELECT job_id, posting_date FROM core.jobs "
-                        "WHERE source_id = :source_id AND source_job_id = :source_job_id "
-                        "ORDER BY first_scraped_at, posting_date LIMIT 1"
-                    ),
-                    {"source_id": params["source_id"], "source_job_id": params["source_job_id"]},
-                ).first()
+                existing = exact.get(job_key) or fallback.get(source_job_id)
             else:
-                existing = conn.execute(
-                    text(
-                        "SELECT job_id, posting_date FROM core.jobs "
-                        "WHERE source_id = :source_id AND source_job_id = :source_job_id "
-                        "AND posting_date = :posting_date LIMIT 1"
-                    ),
-                    {
-                        "source_id": params["source_id"],
-                        "source_job_id": params["source_job_id"],
-                        "posting_date": posting_date,
-                    },
-                ).first()
+                existing = exact.get(job_key)
 
             if existing is not None:
+                existing_job_id, existing_posting_date, old_last = existing
                 # Already have this posting, possibly under a different
-                # posting_date. Refresh liveness and count it as a conflict.
-                conn.execute(
-                    text(
-                        "UPDATE core.jobs SET last_scraped_at = GREATEST("
-                        "COALESCE(:last_scraped_at, last_scraped_at), last_scraped_at) "
-                        "WHERE job_id = :job_id"
-                    ),
-                    {"job_id": existing.job_id, "last_scraped_at": params["last_scraped_at"]},
-                )
-                # The salary row is still written here. It used to be skipped
-                # by the `continue` below, which meant a job that already
-                # existed could never gain a salary record from a shard that
-                # carried one -- and, with the figure-only condition, a job
-                # whose posting had been merged before it had no salary row at
-                # all and no way to get one. The same is true of the job's
-                # description, which this path also skipped.
-                _insert_salary(conn, existing.job_id, existing.posting_date, row, maps)
+                # posting_date. Refresh liveness only when it advances, and
+                # count it as a conflict.
+                if _is_newer(params["last_scraped_at"], old_last):
+                    conn.execute(
+                        update_last_sql,
+                        {"job_id": existing_job_id, "last_scraped_at": params["last_scraped_at"]},
+                    )
+                    _remember_job(
+                        exact,
+                        fallback,
+                        job_key,
+                        source_job_id,
+                        (existing_job_id, existing_posting_date, params["last_scraped_at"]),
+                    )
+                if existing_job_id not in salary_present:
+                    if _insert_salary(conn, existing_job_id, existing_posting_date, row, maps):
+                        salary_present.add(existing_job_id)
                 conflicted += 1
                 continue
 
@@ -539,6 +739,13 @@ def insert_shard(
                 conflicted += 1
                 continue
             inserted += 1
+            _remember_job(
+                exact,
+                fallback,
+                job_key,
+                source_job_id,
+                (job_id, posting_date, params["last_scraped_at"]),
+            )
 
             desc = {c: row.get(c) for c in _DESCRIPTION_COLUMNS}
             if any(v is not None for v in desc.values()):
@@ -562,19 +769,19 @@ def insert_shard(
 
             # A salary row is written whenever the shard says ANYTHING about
             # pay -- not only when it carries a figure.
-            _insert_salary(conn, job_id, posting_date, row, maps)
+            if _insert_salary(conn, job_id, posting_date, row, maps):
+                salary_present.add(job_id)
 
-            conn.execute(
-                text(
-                    """
-                    INSERT INTO public.ci_merged_shards
-                        (shard_path, source_code, rows_in_shard, rows_inserted, rows_conflict)
-                    VALUES (:p, :s, 0, 0, 0)
-                    ON CONFLICT (shard_path) DO NOTHING
-                    """
-                ),
-                {"p": shard_path, "s": source_code},
-            )
+        conn.execute(
+            ledger_sql,
+            {
+                "p": shard_path,
+                "s": source_code,
+                "n": len(rows),
+                "i": inserted,
+                "c": conflicted,
+            },
+        )
 
     return inserted, conflicted
 
@@ -585,7 +792,7 @@ def _insert_salary(
     posting_date: str,
     row: dict,
     maps: dict,
-) -> None:
+) -> bool:
     """Write the job's ``salary.job_salaries`` row, if the shard says anything.
 
     A salary row is written whenever the shard says ANYTHING about pay -- not
@@ -614,6 +821,10 @@ def _insert_salary(
     A source that reports no currency, no pay period and no disclosed flag
     still gets no row -- the behaviour is unchanged for a shard that genuinely
     has nothing to say.
+
+    Returns True when this row carried a salary signal (whether or not the
+    INSERT was a conflict), so the caller can skip repeat checks for the same
+    job within the shard.
     """
     if not (
         row.get("salary_disclosed") is not None
@@ -622,7 +833,7 @@ def _insert_salary(
         or row.get("salary_min") is not None
         or row.get("salary_max") is not None
     ):
-        return
+        return False
     conn.execute(
         text(
             """
@@ -643,7 +854,7 @@ def _insert_salary(
             "posting_date": posting_date,
             "salary_min": row.get("salary_min"),
             "salary_max": row.get("salary_max"),
-            "currency_id": maps["salary_currency"].get(str(row.get("salary_currency")))
+            "currency_id": maps.get("salary_currency", {}).get(str(row.get("salary_currency")))
             if row.get("salary_currency")
             else None,
             "pay_period": _text(row.get("pay_period")),
@@ -653,6 +864,7 @@ def _insert_salary(
             "normalized_annual_max_usd": row.get("salary_annual_max_usd"),
         },
     )
+    return True
 
 
 def resolve_shard_paths(code: str, entry: dict, repo_files: set[str]) -> list[str]:
@@ -702,26 +914,177 @@ def resolve_shard_paths(code: str, entry: dict, repo_files: set[str]) -> list[st
     return ordered
 
 
+def _shards_by_source(repo_files: set[str]) -> dict[str, set[str]]:
+    """Group repo parquet paths by their ``source=<code>`` directory in one pass."""
+    grouped: dict[str, set[str]] = {}
+    prefix = "shards/source="
+    for path in repo_files:
+        if not (path.startswith(prefix) and path.endswith(".parquet")):
+            continue
+        rest = path[len(prefix) :]
+        code, sep, _ = rest.partition("/")
+        if sep and code:
+            grouped.setdefault(code, set()).add(path)
+    return grouped
+
+
+def _shard_sources(repo_files: set[str]) -> set[str]:
+    """Every source_code that has at least one parquet shard in the repo."""
+    return set(_shards_by_source(repo_files))
+
+
 def plan(
     ledger: dict,
     already: set[str],
     only: str | None,
     repo_files: set[str] | None = None,
+    *,
+    include_snapshots: bool = False,
 ) -> list[tuple[str, str, int]]:
-    """Ledger entries whose shard has not been folded into local yet."""
+    """Shards not yet folded into local, including orphan shard sources.
+
+    Ledger sources contribute their timestamped CI shards. Their
+    ``part-0.parquet`` snapshots are full exports of local and are skipped
+    unless ``include_snapshots`` is set. Sources that have shards on the Hub
+    but no ledger entry are folded unconditionally (snapshot included): the
+    ledger cannot vouch for them, and the previous code never saw them at all.
+
+    ``expected_rows`` is only meaningful for the ledger's ``last_path``; older
+    CI shards are compared against their own actual row count.
+    """
     repo_files = repo_files if repo_files is not None else set()
+    by_source = _shards_by_source(repo_files)
     out: list[tuple[str, str, int]] = []
     for code, entry in sorted(ledger.items()):
         if only and code != only:
             continue
-        for path in resolve_shard_paths(code, entry, repo_files):
+        if not isinstance(entry, dict):
+            entry = {}
+        last_path = entry.get("last_path")
+        last_rows = entry.get("last_rows")
+        if not isinstance(last_rows, int) or isinstance(last_rows, bool) or last_rows < 0:
+            last_rows = 0
+        for path in resolve_shard_paths(code, entry, by_source.get(code, set())):
             if path in already:
                 continue
-            out.append((code, path, entry.get("last_rows") or 0))
+            if not include_snapshots and path.endswith(f"/{SNAPSHOT_PART}"):
+                continue
+            out.append((code, path, last_rows if path == last_path else 0))
+
+    for code in sorted(set(by_source) - set(ledger)):
+        if only and code != only:
+            continue
+        for path in resolve_shard_paths(code, {}, by_source[code]):
+            if path in already:
+                continue
+            out.append((code, path, 0))
     return out
 
 
-def main(argv: list[str] | None = None) -> int:
+def _download_shard(
+    session: requests.Session,
+    repo_id: str,
+    path: str,
+    *,
+    attempts: int = 6,
+) -> bytes:
+    """Fetch one shard's Parquet bytes with bounded retries on 429/5xx/timeouts."""
+    from huggingface_hub import hf_hub_url
+
+    url = hf_hub_url(repo_id=repo_id, filename=path, repo_type="dataset", revision="main")
+    last_exc: Exception | None = None
+    for attempt in range(attempts):
+        try:
+            response = session.get(url, timeout=(15, 180))
+            if response.status_code == 429:
+                if attempt == attempts - 1:
+                    raise requests.HTTPError(f"429 Too Many Requests for {path}", response=response)
+                retry_after = response.headers.get("Retry-After")
+                try:
+                    wait = float(retry_after) if retry_after else 2.0 * (2**attempt)
+                except ValueError:
+                    wait = 2.0 * (2**attempt)
+                wait = max(0.0, min(wait, 180.0))
+                logger.warning(
+                    "HF 429 downloading {} (attempt {}/{}); sleeping {:.1f}s",
+                    path,
+                    attempt + 1,
+                    attempts,
+                    wait,
+                )
+                time.sleep(wait)
+                continue
+            response.raise_for_status()
+            return response.content
+        except requests.RequestException as exc:
+            last_exc = exc
+            status = getattr(getattr(exc, "response", None), "status_code", None)
+            msg = str(exc)
+            transient = (
+                (isinstance(status, int) and (status == 429 or status >= 500))
+                or "timed out" in msg.lower()
+                or "timeout" in msg.lower()
+                or "connection" in msg.lower()
+                or "remotedisconnected" in msg.lower()
+            )
+            if attempt == attempts - 1 or not transient:
+                raise
+            wait = min(30.0, 1.5 * (2**attempt))
+            logger.warning(
+                "download retry {} (attempt {}/{}): {}",
+                path,
+                attempt + 1,
+                attempts,
+                msg[:120],
+            )
+            time.sleep(wait)
+    if last_exc is not None:
+        raise last_exc
+    raise requests.HTTPError(f"download failed without an exception: {path}")
+
+
+def _download_session(token: str, workers: int, *, pool_size: int | None = None) -> requests.Session:
+    from requests.adapters import HTTPAdapter
+
+    session = requests.Session()
+    session.headers["Authorization"] = f"Bearer {token}"
+    size = pool_size if pool_size is not None else workers + 4
+    adapter = HTTPAdapter(pool_connections=size, pool_maxsize=size, max_retries=0)
+    session.mount("https://", adapter)
+    return session
+
+
+def _iter_downloads(
+    candidates: list[tuple[str, str, int]],
+    fetch,
+    *,
+    workers: int,
+    max_prefetch: int | None = None,
+):
+    """Yield ``(item, future)`` in plan order with a bounded download window."""
+    window = max_prefetch if max_prefetch is not None else max(2, workers * 4)
+    iterator = iter(candidates)
+    with concurrent.futures.ThreadPoolExecutor(max_workers=max(1, workers)) as pool:
+        pending: collections.deque = collections.deque()
+
+        def _submit_one() -> bool:
+            try:
+                item = next(iterator)
+            except StopIteration:
+                return False
+            pending.append((item, pool.submit(fetch, item[1])))
+            return True
+
+        for _ in range(window):
+            if not _submit_one():
+                break
+        while pending:
+            item, future = pending.popleft()
+            _submit_one()
+            yield item, future
+
+
+def main(argv: list[str] | None = None) -> int:  # noqa: C901 - one linear CLI flow
     ap = argparse.ArgumentParser(description=__doc__)
     ap.add_argument("--dry-run", action="store_true")
     ap.add_argument("--repo", default=REPO)
@@ -732,12 +1095,26 @@ def main(argv: list[str] | None = None) -> int:
         help=("re-fold shards already recorded in public.ci_merged_shards (ON CONFLICT keeps it safe)"),
     )
     ap.add_argument("--source", help="merge one source_code only")
+    ap.add_argument(
+        "--download-workers",
+        type=int,
+        default=DEFAULT_DOWNLOAD_WORKERS,
+        help="concurrent parquet downloads (bounded prefetch; default %(default)s)",
+    )
+    ap.add_argument(
+        "--include-snapshots",
+        action="store_true",
+        help="also fold part-0.parquet snapshots for ledger sources (default: skip; orphan sources always included)",
+    )
     args = ap.parse_args(argv)
+    if args.download_workers < 1:
+        ap.error("--download-workers must be >= 1")
 
     import pyarrow.parquet as pq
-    from huggingface_hub import HfApi, hf_hub_download
+    from huggingface_hub import HfApi
 
-    api = HfApi(token=_token())
+    token = _token()
+    api = HfApi(token=token)
     ledger = read_ledger(api, args.repo)
     if not ledger:
         logger.error("{} is empty or unreadable; nothing to merge", STATE_PATH)
@@ -750,88 +1127,149 @@ def main(argv: list[str] | None = None) -> int:
             conn.execute(text(LEDGER_DDL))
         already = merged_paths(engine)
 
+    repo_files = set(api.list_repo_files(args.repo, repo_type="dataset"))
     candidates = plan(
         ledger,
         already,
         args.source,
-        repo_files=set(api.list_repo_files(args.repo, repo_type="dataset")),
+        repo_files=repo_files,
+        include_snapshots=args.include_snapshots,
     )
 
     logger.info(
-        "ledger has {} sources; {} not yet merged ({} already recorded)",
+        "ledger has {} sources; {} not yet merged ({} already recorded); {} shard files in repo",
         len(ledger),
         len(candidates),
         len(already),
+        len(repo_files),
     )
     if not candidates:
         logger.info("nothing to merge")
         return 0
 
     maps = label_maps(engine)
+    known_sources = set(maps["source_code"])
+    unknown = sorted({code for code, _, _ in candidates if code not in known_sources})
+    if unknown:
+        logger.error(
+            "{} shard source(s) absent from ref.sources; NOT merging them: {}",
+            len(unknown),
+            unknown[:10],
+        )
+        candidates = [item for item in candidates if item[0] in known_sources]
+        if not candidates:
+            return 1
+
     company_cache: dict[str, int] = {}
-    fallback_company_id = unknown_company_id(engine)
+    location_cache: dict[tuple[int | None, str], int | None] = {}
+    fallback_company_id = 0 if args.dry_run else unknown_company_id(engine)
+
+    local_session = threading.local()
+    sessions: list[requests.Session] = []
+    sessions_lock = threading.Lock()
+
+    def _fetch(path: str) -> bytes:
+        session = getattr(local_session, "session", None)
+        if session is None:
+            # One Session per worker: requests.Session mutates cookie state and
+            # is not documented as safe to share across threads.
+            session = _download_session(token, args.download_workers, pool_size=4)
+            local_session.session = session
+            with sessions_lock:
+                sessions.append(session)
+        return _download_shard(session, args.repo, path)
 
     total_in = total_new = total_conflict = 0
-    for code, path, expected_rows in candidates:
-        try:
-            local = hf_hub_download(repo_id=args.repo, filename=path, repo_type="dataset", token=api.token)
-        except Exception as exc:  # noqa: BLE001
-            # A ledger path that is not in the repo means a snapshot export
-            # already replaced that shard. Report it; do not fail the merge.
-            logger.warning("{}: shard not downloadable ({}); skipping", code, str(exc)[:100])
-            continue
+    processed = failed = 0
+    try:
+        for (code, path, expected_rows), future in _iter_downloads(
+            candidates,
+            _fetch,
+            workers=args.download_workers,
+            max_prefetch=max(8, args.download_workers * 4),
+        ):
+            try:
+                content = future.result()
+            except Exception as exc:  # noqa: BLE001
+                logger.error("{}: shard not downloadable ({}); NOT recorded: {}", code, str(exc)[:120], path)
+                failed += 1
+                continue
 
-        table = pq.read_table(local)
-        rows = table.to_pylist()
-        missing = [c for c in ("source_job_id", "posting_date") if c not in table.column_names]
-        if missing:
-            logger.error("{}: shard lacks required column(s) {}; skipping", code, missing)
-            continue
+            try:
+                table = pq.read_table(io.BytesIO(content))
+                rows = table.to_pylist()
+            except Exception as exc:  # noqa: BLE001
+                logger.error("{}: unreadable shard ({}) {}; NOT recorded", code, str(exc)[:120], path)
+                failed += 1
+                continue
 
-        # The ledger records how many rows the export wrote. A shard holding
-        # fewer is truncated or was replaced, and merging it silently would
-        # under-count. Warn rather than abort: one bad shard must not stop the
-        # other sixteen sources from folding back.
-        if expected_rows and len(rows) != expected_rows:
-            logger.warning(
-                "{:<14} shard holds {} rows but the ledger recorded {}",
+            missing = [c for c in ("source_job_id", "posting_date") if c not in table.column_names]
+            if missing:
+                logger.error("{}: shard lacks required column(s) {} {}; NOT recorded", code, missing, path)
+                failed += 1
+                continue
+
+            # The ledger records how many rows the export wrote. A shard holding
+            # fewer is truncated or was replaced, and merging it silently would
+            # under-count. Warn rather than abort: one bad shard must not stop the
+            # other sources from folding back.
+            if expected_rows and len(rows) != expected_rows:
+                logger.warning(
+                    "{:<14} shard holds {} rows but the ledger recorded {}",
+                    code,
+                    f"{len(rows):,}",
+                    f"{expected_rows:,}",
+                )
+
+            logger.info("{:<14} {} rows in {}", code, f"{len(rows):,}", path)
+            if args.dry_run:
+                total_in += len(rows)
+                processed += 1
+                continue
+
+            try:
+                company_by_name = resolve_shard_companies(engine, rows, company_cache)
+                inserted, conflicted = insert_shard(
+                    engine,
+                    rows,
+                    code,
+                    maps,
+                    company_by_name,
+                    fallback_company_id,
+                    path,
+                    location_cache,
+                )
+            except Exception as exc:  # noqa: BLE001
+                logger.error("{}: merge failed ({}); shard NOT recorded: {}", code, str(exc)[:160], path)
+                failed += 1
+                continue
+
+            logger.info(
+                "{:<14} {:>7,} inserted, {:>7,} already in local (conflict)",
                 code,
-                f"{len(rows):,}",
-                f"{expected_rows:,}",
+                inserted,
+                conflicted,
             )
-
-        logger.info("{:<14} {} rows in {}", code, f"{len(rows):,}", path)
-        if args.dry_run:
             total_in += len(rows)
-            continue
-
-        company_by_name = resolve_shard_companies(engine, rows, company_cache)
-        inserted, conflicted = insert_shard(engine, rows, code, maps, company_by_name, fallback_company_id, path)
-        with engine.begin() as conn:
-            conn.execute(
-                text(
-                    """
-                    UPDATE public.ci_merged_shards
-                    SET rows_in_shard = :n, rows_inserted = :i, rows_conflict = :c,
-                        merged_at = now()
-                    WHERE shard_path = :p
-                    """
-                ),
-                {"n": len(rows), "i": inserted, "c": conflicted, "p": path},
-            )
-        logger.info(
-            "{:<14} {:>7,} inserted, {:>7,} already in local (conflict)",
-            code,
-            inserted,
-            conflicted,
-        )
-        total_in += len(rows)
-        total_new += inserted
-        total_conflict += conflicted
+            total_new += inserted
+            total_conflict += conflicted
+            processed += 1
+            if processed % 500 == 0:
+                logger.info(
+                    "progress: {} shards processed, {} rows read, {} inserted, {} conflicts, {} failed",
+                    processed,
+                    f"{total_in:,}",
+                    f"{total_new:,}",
+                    f"{total_conflict:,}",
+                    failed,
+                )
+    finally:
+        for session in sessions:
+            session.close()
 
     if args.dry_run:
         logger.info("--dry-run: would have processed {} rows; nothing written", f"{total_in:,}")
-        return 0
+        return 1 if failed or unknown else 0
 
     logger.info(
         "merge complete: {} rows read, {} new, {} already present locally",
@@ -839,6 +1277,13 @@ def main(argv: list[str] | None = None) -> int:
         f"{total_new:,}",
         f"{total_conflict:,}",
     )
+    if failed or unknown:
+        logger.error(
+            "merge finished with {} failed shard(s) and {} unknown source(s); unrecorded shards will be retried",
+            failed,
+            len(unknown),
+        )
+        return 1
     return 0
 
 

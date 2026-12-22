@@ -353,6 +353,67 @@ class TestRepublishedPostingIsNotASecondRow:
                     {"s": source_id, "slug": slug},
                 )
 
+    def test_an_older_shard_does_not_rewrite_last_scraped_at(self, engine, mod):
+        """Re-folding an old shard must not UPDATE a row whose timestamp is newer.
+
+        Every UPDATE fires audit triggers and rewrites all partition indexes;
+        the merge used to refresh last_scraped_at unconditionally.
+        """
+        import datetime as dt
+
+        source_id = self._source_id(engine)
+        slug = "republish-probe-older-shard"
+        path = f"shards/source=republish_probe/dt=2026-10-18/probe-{slug}.parquet"
+        try:
+            self._fold(
+                engine,
+                mod,
+                source_id,
+                slug,
+                "2026-10-15",
+                dt.datetime(2026, 10, 20, tzinfo=dt.UTC),
+                "source",
+            )
+            with engine.connect() as conn:
+                before = conn.execute(
+                    text("SELECT last_scraped_at FROM core.jobs WHERE source_id = :s AND source_job_id = :slug"),
+                    {"s": source_id, "slug": slug},
+                ).scalar_one()
+            self._fold(
+                engine,
+                mod,
+                source_id,
+                slug,
+                "2026-10-15",
+                dt.datetime(2026, 10, 15, tzinfo=dt.UTC),
+                "source",
+            )
+            with engine.connect() as conn:
+                after = conn.execute(
+                    text("SELECT last_scraped_at FROM core.jobs WHERE source_id = :s AND source_job_id = :slug"),
+                    {"s": source_id, "slug": slug},
+                ).scalar_one()
+            assert after == before
+        finally:
+            with engine.begin() as conn:
+                conn.execute(
+                    text("DELETE FROM core.jobs WHERE source_id = :s AND source_job_id = :slug"),
+                    {"s": source_id, "slug": slug},
+                )
+                conn.execute(
+                    text("DELETE FROM public.ci_merged_shards WHERE shard_path = :p"),
+                    {"p": path},
+                )
+
+
+def test_is_newer_handles_naive_and_aware_timestamps(mod):
+    import datetime as dt
+
+    assert mod._is_newer(None, None) is False
+    assert mod._is_newer(dt.datetime(2026, 10, 20), dt.datetime(2026, 10, 19, tzinfo=dt.UTC)) is True
+    assert mod._is_newer(dt.datetime(2026, 10, 18), dt.datetime(2026, 10, 19, tzinfo=dt.UTC)) is False
+    assert mod._is_newer(dt.datetime(2026, 10, 19, 1, tzinfo=dt.UTC), None) is True
+
 
 class TestShardGeographySurvivesTheMerge:
     """``location_raw`` must become ``location_id``, not be dropped.
@@ -801,3 +862,230 @@ def test_resolve_shard_companies_without_names_returns_empty(mod):
     conn = _CompanyConn()
     assert mod.resolve_shard_companies(_CompanyEngine(conn), [{"company_name": None}], {}) == {}
     assert conn.calls == []
+
+
+class TestPlanCoversEveryUnrecordedShard:
+    """plan() must fold new CI shards, skip derived snapshots, and see orphans.
+
+    Skipping ``part-0.parquet`` for ledger sources is safe because it is a
+    snapshot of local, which the next full export rewrites and prunes. Orphan
+    sources (shards present on the Hub but absent from ``_export_state.json``)
+    are folded in full because nothing vouches for their rows being local.
+    """
+
+    def test_known_source_folds_timestamped_shards_but_skips_snapshot(self, mod):
+        latest = "shards/source=reed/dt=2026-10-19/part-20261019T010203Z.parquet"
+        older = "shards/source=reed/dt=2026-10-19/part-20261019T000000Z.parquet"
+        snapshot = "shards/source=reed/dt=2026-10-19/part-0.parquet"
+        ledger = {"reed": {"last_path": latest, "last_rows": 2}}
+        repo_files = {latest, older, snapshot}
+
+        assert mod.plan(ledger, set(), None, repo_files) == [
+            ("reed", latest, 2),
+            ("reed", older, 0),
+        ]
+
+    def test_include_snapshots_flag_folds_snapshot_without_last_rows_hint(self, mod):
+        latest = "shards/source=reed/dt=2026-10-19/part-20261019T010203Z.parquet"
+        snapshot = "shards/source=reed/dt=2026-10-19/part-0.parquet"
+        ledger = {"reed": {"last_path": latest, "last_rows": 2}}
+        got = mod.plan(ledger, set(), None, {latest, snapshot}, include_snapshots=True)
+        assert got == [("reed", latest, 2), ("reed", snapshot, 0)]
+
+    def test_orphan_shard_sources_are_planned_even_with_snapshot_only(self, mod):
+        known = "shards/source=reed/dt=2026-10-19/part-20261019T010203Z.parquet"
+        orphan_ts = "shards/source=ghost/dt=2026-12-07/part-20261207T010203Z.parquet"
+        orphan_snap = "shards/source=ghost_snap/dt=2026-12-21/part-0.parquet"
+        ledger = {"reed": {"last_path": known, "last_rows": 1}}
+        repo_files = {known, orphan_ts, orphan_snap}
+
+        got = mod.plan(ledger, set(), None, repo_files)
+        assert ("ghost", orphan_ts, 0) in got
+        assert ("ghost_snap", orphan_snap, 0) in got
+
+    def test_recorded_and_filtered_shards_are_not_replanned(self, mod):
+        a = "shards/source=reed/dt=2026-10-19/part-20261019T010203Z.parquet"
+        b = "shards/source=reed/dt=2026-10-19/part-20261019T000000Z.parquet"
+        ledger = {"reed": {"last_path": a, "last_rows": 1}}
+        repo_files = {a, b}
+
+        assert mod.plan(ledger, {a}, None, repo_files) == [("reed", b, 0)]
+        assert mod.plan(ledger, set(), "other", repo_files) == []
+
+
+class _FakeResponse:
+    def __init__(self, status_code: int, body: bytes = b"", headers: dict | None = None):
+        self.status_code = status_code
+        self.content = body
+        self.headers = headers or {}
+
+    def raise_for_status(self):
+        if self.status_code >= 400:
+            import requests
+
+            exc = requests.HTTPError(f"{self.status_code} Client Error")
+            exc.response = self
+            raise exc
+
+
+class _FakeSession:
+    def __init__(self, responses):
+        self.responses = list(responses)
+        self.calls = 0
+
+    def get(self, url, timeout):
+        self.calls += 1
+        return self.responses.pop(0)
+
+
+def test_download_shard_retries_429_then_succeeds(mod, monkeypatch):
+    sleeps: list[float] = []
+    monkeypatch.setattr(mod.time, "sleep", sleeps.append)
+    session = _FakeSession([_FakeResponse(429, headers={"Retry-After": "3"}), _FakeResponse(200, b"parquet-bytes")])
+    assert mod._download_shard(session, "repo", "shards/source=x/dt=2026-12-22/part.ts.parquet") == b"parquet-bytes"
+    assert session.calls == 2
+    assert sleeps == [3.0]
+
+
+def test_download_shard_does_not_retry_a_404(mod, monkeypatch):
+    monkeypatch.setattr(mod.time, "sleep", lambda _: None)
+    session = _FakeSession([_FakeResponse(404)])
+    try:
+        mod._download_shard(session, "repo", "shards/source=x/dt=2026-12-22/missing.parquet")
+    except Exception as exc:  # noqa: BLE001
+        assert "404" in str(exc)
+    else:
+        raise AssertionError("404 must not be swallowed")
+    assert session.calls == 1
+
+
+class TestEveryProcessedShardIsRecordedInLedger:
+    """Every fully processed shard lands in ``public.ci_merged_shards``.
+
+    The old code inserted the ledger row only when a new job was written, so
+    all-conflict shards were re-downloaded forever and the exporter's deletion
+    gate never pruned them. The ledger row must be written in the same
+    transaction as the shard's rows, including for zero-row shards.
+    """
+
+    CODE = "ledger_probe"
+
+    @staticmethod
+    def _source_id(engine) -> int:
+        with engine.begin() as conn:
+            return conn.execute(
+                text(
+                    "INSERT INTO ref.sources (source_code, source_name, source_type) "
+                    "VALUES (:c, 'Ledger probe', 'job_board') "
+                    "ON CONFLICT (source_code) DO UPDATE SET source_name = 'Ledger probe' "
+                    "RETURNING source_id"
+                ),
+                {"c": TestEveryProcessedShardIsRecordedInLedger.CODE},
+            ).scalar_one()
+
+    @staticmethod
+    def _maps(source_id: int) -> dict:
+        return {
+            "source_code": {TestEveryProcessedShardIsRecordedInLedger.CODE: source_id},
+            "job_category": {},
+            "employment_type": {},
+            "experience_level": {},
+            "education_level": {},
+            "normalized_title_id": {},
+            "salary_currency": {},
+        }
+
+    @staticmethod
+    def _row(slug: str) -> dict:
+        import datetime as dt
+
+        stamp = dt.datetime(2026, 10, 18, tzinfo=dt.UTC)
+        return {
+            "source_job_id": slug,
+            "title_original": "Ledger Probe Engineer",
+            "job_url": f"https://example.invalid/{slug}",
+            "posting_date": "2026-10-18",
+            "posting_date_source": "source",
+            "location_raw": None,
+            "company_name": None,
+            "closing_date": None,
+            "first_scraped_at": stamp,
+            "last_scraped_at": stamp,
+            "job_status": "active",
+            "content_hash": "ledger-probe",
+            "data_quality_score": 1.0,
+            "language_code": None,
+            "title_en": None,
+            "description_clean": "Ledger probe description long enough to be stored.",
+            "salary_min": None,
+            "salary_max": None,
+            "salary_currency": None,
+            "pay_period": None,
+            "salary_disclosed": False,
+            "is_negotiable": None,
+        }
+
+    @staticmethod
+    def _ledger_row(engine, path: str):
+        with engine.connect() as conn:
+            return (
+                conn.execute(
+                    text(
+                        "SELECT source_code, rows_in_shard, rows_inserted, rows_conflict "
+                        "FROM public.ci_merged_shards WHERE shard_path = :p"
+                    ),
+                    {"p": path},
+                )
+                .mappings()
+                .one_or_none()
+            )
+
+    @staticmethod
+    def _cleanup(engine, source_id: int, paths: list[str]) -> None:
+        with engine.begin() as conn:
+            conn.execute(
+                text("DELETE FROM core.jobs WHERE source_id = :s AND source_job_id LIKE 'ledger-probe-%'"),
+                {"s": source_id},
+            )
+            for path in paths:
+                conn.execute(
+                    text("DELETE FROM public.ci_merged_shards WHERE shard_path = :p"),
+                    {"p": path},
+                )
+
+    def test_all_conflict_shard_is_recorded_and_rerun_is_idempotent(self, engine, mod):
+        source_id = self._source_id(engine)
+        company_id = mod.unknown_company_id(engine)
+        maps = self._maps(source_id)
+        row = self._row("ledger-probe-all-conflict")
+        first_path = "shards/source=ledger_probe/dt=2026-10-18/part-20261018T000000Z.parquet"
+        second_path = "shards/source=ledger_probe/dt=2026-10-18/part-20261018T000001Z.parquet"
+        try:
+            assert mod.insert_shard(engine, [row], self.CODE, maps, {}, company_id, first_path) == (1, 0)
+            assert mod.insert_shard(engine, [row], self.CODE, maps, {}, company_id, second_path) == (0, 1)
+
+            first = self._ledger_row(engine, first_path)
+            second = self._ledger_row(engine, second_path)
+            assert first is not None and first["rows_inserted"] == 1 and first["rows_conflict"] == 0
+            assert second is not None, "an all-conflict shard must still be recorded"
+            assert (second["rows_in_shard"], second["rows_inserted"], second["rows_conflict"]) == (1, 0, 1)
+
+            assert mod.insert_shard(engine, [row], self.CODE, maps, {}, company_id, second_path) == (0, 1)
+            again = self._ledger_row(engine, second_path)
+            assert (again["rows_in_shard"], again["rows_inserted"], again["rows_conflict"]) == (1, 0, 1)
+        finally:
+            self._cleanup(engine, source_id, [first_path, second_path])
+
+    def test_zero_row_shard_is_recorded(self, engine, mod):
+        source_id = self._source_id(engine)
+        company_id = mod.unknown_company_id(engine)
+        maps = self._maps(source_id)
+        path = "shards/source=ledger_probe/dt=2026-10-18/part-empty.parquet"
+        try:
+            assert mod.insert_shard(engine, [], self.CODE, maps, {}, company_id, path) == (0, 0)
+            row = self._ledger_row(engine, path)
+            assert row is not None, "a zero-row shard must be recorded so it is not re-read forever"
+            assert row["source_code"] == self.CODE
+            assert (row["rows_in_shard"], row["rows_inserted"], row["rows_conflict"]) == (0, 0, 0)
+        finally:
+            self._cleanup(engine, source_id, [path])
