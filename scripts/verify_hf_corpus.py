@@ -76,6 +76,28 @@ READ_CONCURRENCY = 2
 #: with Retry-After backoff.
 FOOTER_CONCURRENCY = 16
 
+#: Global cap on footer range requests across all threads. HF throttles bursts
+#: with 429s (the first scoped run saw ~171 req/s trigger 640 retries); pacing
+#: to 30 req/s keeps the full 72k-shard pass under the limit without backoff.
+FOOTER_REQUEST_RATE = 30
+
+#: Token-bucket pacing shared by all footer readers.
+_PACE_LOCK = threading.Lock()
+_PACE_NEXT = 0.0
+
+
+def _pace_request() -> None:
+    """Sleep until the global footer request rate stays under the cap."""
+    global _PACE_NEXT
+    with _PACE_LOCK:
+        now = time.monotonic()
+        target = max(now, _PACE_NEXT)
+        _PACE_NEXT = target + 1.0 / FOOTER_REQUEST_RATE
+        delay = target - now
+    if delay > 0:
+        time.sleep(delay)
+
+
 #: Suffix size requested for the Parquet footer. Shard footers are ~15-25 KB;
 #: if one is larger, a second exact-range request finishes the read.
 FOOTER_PROBE_BYTES = 64 * 1024
@@ -263,6 +285,7 @@ def _shard_url(path: str) -> str:
 
 def _read_remote_footer(session: requests.Session, path: str) -> pq.FileMetaData:
     """Fetch just the Parquet footer with one suffix Range request."""
+    _pace_request()
     url = _shard_url(path)
     response = _get_with_retry(session, url, headers={"Range": f"bytes=-{FOOTER_PROBE_BYTES}"})
     if response.status_code == 200:
@@ -278,6 +301,7 @@ def _read_remote_footer(session: requests.Session, path: str) -> pq.FileMetaData
 
     if total is None:
         raise ValueError(f"cannot read {path}: missing Content-Range total")
+    _pace_request()
     exact = _get_with_retry(
         session,
         url,

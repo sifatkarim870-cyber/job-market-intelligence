@@ -285,10 +285,15 @@ class TestWatchdogRuntimePolicy:
         # Bounded so a 429 storm does not come back; every read still retries
         # 429s with Retry-After backoff.
         assert mod.FOOTER_CONCURRENCY <= 16
+        # Burst throttling produced 640x429 on the first scoped run; footer
+        # requests are now rate-capped globally so pacing, not backoff, is the
+        # normal path.
+        assert mod.FOOTER_REQUEST_RATE <= 40
         source = SCRIPT.read_text(encoding="utf-8")
         assert "max_workers=4" not in source
         assert "max_workers=READ_CONCURRENCY" in source
         assert "max_workers=FOOTER_CONCURRENCY" in source
+        assert "_pace_request()" in source
 
     def test_workflow_runs_once_after_export_window(self):
         workflow = (SCRIPT.parents[1] / ".github" / "workflows" / "corpus_watchdog.yml").read_text(encoding="utf-8")
