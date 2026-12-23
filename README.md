@@ -105,6 +105,22 @@ transaction and records one `audit.change_log` row per changed job. Flagged
 rows remain in the corpus; the flag marks them for exclusion from
 deduplicated analyses.
 
+Near-duplicate detection (MinHash/LSH) is **deferred** (P1.5, 2026-12-23).
+`core.jobs.minhash_signature` is unpopulated (SQL `count(minhash_signature) = 0`),
+so flags cover exact duplicates only: canonical identity, exact non-blank
+`content_hash` matches, and the conservative cross-source title + company +
+3-day window match. A live 2026-12-23 evaluation on 162,445 unflagged rows in
+46,954 same-company/title groups found 353,059 MinHash candidate pairs at
+similarity ≥0.5, but a 52-pair stratified labeled sample rejected automatic
+flagging: same-source pairs were mostly distinct multi-location/template
+postings (5 duplicate / 19 distinct / 1 ambiguous), while high-similarity
+cross-source pairs (≥0.9) reached only 15 duplicate of 18 non-ambiguous pairs
+(83.3%) — below the precision needed for automatic flags. The evaluation and
+labeled pairs are in `../P1.5_NEAR_DUP_EVALUATION_2026-12-23.md`,
+`../P1.5_MINHASH_EVAL_2026-12-23.json` and
+`../P1.5_LABELED_SAMPLE_2026-12-23.json`. Near-duplicate copies with small
+text edits or cross-location template reuse remain unflagged in the corpus.
+
 ## Per-source pipeline
 
 Every scraper follows the same six stages, all under
@@ -199,6 +215,14 @@ The dataset card states these gaps; it does not claim full provenance.
 - **Deduplication:** 5,102 rows (0.6%) carry a cross-source `is_duplicate_of`
   flag and remain in the Parquet rows; natural-key duplicate groups are 0;
   9,858 `(source, source_job_id)` groups span multiple `posting_date` values.
+- **Near-duplicates:** MinHash/LSH near-duplicate detection is deferred;
+  `core.jobs.minhash_signature` is unpopulated, so near-copies that differ by
+  small wording edits or reuse a multi-location template remain unflagged.
+  On the live 2026-12-23 database (separate from the published-snapshot counts
+  above: 800,321 jobs, 37,073 flagged, 763,248 unflagged), 52 labeled MinHash
+  candidate pairs gave 5/24 duplicate precision same-source and 15/18 at
+  similarity ≥0.9 cross-source — not enough to auto-flag. See
+  `../P1.5_NEAR_DUP_EVALUATION_2026-12-23.md`.
 - **HF viewer copy:** the legacy auto-converted `data/train-0000*-of-00005.parquet`
   files (5 files, 380,220 rows from 2026-12-06) lag the corpus; the authoritative
   copy is `shards/`.

@@ -126,7 +126,9 @@ no language **16,485 (2.0%)**, Portuguese **13,308 (1.6%)**, Georgian **8,688
 - **Deduplication**: natural-key duplicate groups are **0**; **5,102 rows
   (0.6%)** carry a cross-source `is_duplicate_of` flag and remain in the Parquet
   rows; 9,858 `(source, source_job_id)` groups span multiple `posting_date`
-  values.
+  values. Near-duplicate detection (MinHash/LSH) is **not enabled** —
+  `core.jobs.minhash_signature` is unpopulated — so near-copies with small
+  wording edits or shared multi-location templates remain unflagged.
 - **Translation / provenance**: `description_en` covers 33.4% of rows;
   `translated_by` is NULL on **673,408 of 811,632 rows (83.0%)**; the
   translations overlay has 248,632 rows. `title_classified_by` is set on all
