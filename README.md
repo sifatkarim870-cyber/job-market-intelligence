@@ -90,6 +90,21 @@ and collapsed the duplicates the old fallback had introduced, but undated boards
 keep producing more: **174,239 rows (21.5%)** currently carry the
 `scrape_fallback` label (publisher-supplied: 637,393 / 78.5%).
 
+### Duplicate flags (`is_duplicate_of`)
+
+`core.jobs.is_duplicate_of` is a **one-hop** pointer to the canonical `job_id`
+of a duplicate component — never a chain, cycle or dangling target. Components
+join exact non-blank `content_hash` matches (same-source or cross-source) with
+existing valid `is_duplicate_of` edges. Within a component the canonical row
+has the highest `ref.sources.trust_score` (NULL sorts last), then the earliest
+`posting_date`, then the lowest `job_id`; every other row points directly to
+it. Dangling and self references are cleared. `scripts/backfill_content_hash_duplicates.py`
+applies this rule idempotently: `--dry-run` writes the exact change set to an
+optional JSON report, and `--apply` updates only changed rows in one
+transaction and records one `audit.change_log` row per changed job. Flagged
+rows remain in the corpus; the flag marks them for exclusion from
+deduplicated analyses.
+
 ## Per-source pipeline
 
 Every scraper follows the same six stages, all under
