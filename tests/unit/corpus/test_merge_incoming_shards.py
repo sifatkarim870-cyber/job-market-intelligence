@@ -259,8 +259,15 @@ class TestRepublishedPostingIsNotASecondRow:
                     {"s": source_id, "slug": slug},
                 )
 
-    def test_source_dated_relisting_creates_a_second_row(self, engine, mod):
-        """A publisher date IS identity: a genuine re-listing is a new posting."""
+    def test_source_dated_relisting_keeps_one_row(self, engine, mod):
+        """P1.2: publisher date is NOT identity either; same source_job_id = same row.
+
+        A shifted posting_date used to satisfy ``uq_jobs_source_natural_key``
+        and insert a second row, which is how the corpus accumulated thousands
+        of cross-partition duplicate groups. Identity is now
+        ``(source_id, source_job_id)`` in both the repository and the merge;
+        the existing row is updated and keeps its original posting_date.
+        """
         import datetime as dt
 
         source_id = self._source_id(engine)
@@ -284,12 +291,37 @@ class TestRepublishedPostingIsNotASecondRow:
                 dt.datetime(2026, 10, 19, tzinfo=dt.UTC),
                 "source",
             )
-            assert self._count(engine, source_id, slug) == 2
+            assert self._count(engine, source_id, slug) == 1
+            with engine.connect() as conn:
+                row = conn.execute(
+                    text(
+                        "SELECT posting_date, last_scraped_at FROM core.jobs "
+                        "WHERE source_id = :s AND source_job_id = :slug"
+                    ),
+                    {"s": source_id, "slug": slug},
+                ).one()
+                dup_groups = conn.execute(
+                    text(
+                        "SELECT count(*) FROM ("
+                        " SELECT 1 FROM core.jobs WHERE source_id = :s AND source_job_id = :slug"
+                        " GROUP BY source_id, source_job_id HAVING count(*) > 1) t"
+                    ),
+                    {"s": source_id, "slug": slug},
+                ).scalar_one()
+            assert str(row.posting_date) == "2026-10-15", "posting_date must not be rewritten on update"
+            assert dup_groups == 0
         finally:
             with engine.begin() as conn:
                 conn.execute(
                     text("DELETE FROM core.jobs WHERE source_id = :s AND source_job_id = :slug"),
                     {"s": source_id, "slug": slug},
+                )
+                conn.execute(
+                    text(
+                        "DELETE FROM public.ci_merged_shards "
+                        "WHERE source_code = 'republish_probe' AND shard_path LIKE :p"
+                    ),
+                    {"p": f"%probe-{slug}.parquet"},
                 )
 
     def test_a_genuinely_new_posting_is_still_inserted(self, engine, mod):

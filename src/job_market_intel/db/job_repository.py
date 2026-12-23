@@ -476,20 +476,19 @@ class JobRepository(AbstractRepository[Any]):
         # matched.
         c_date: date | None = job.closing_date.date() if isinstance(job.closing_date, datetime) else job.closing_date
 
-        # Identity: a publisher-supplied posting_date is part of the key, so a
-        # genuine re-listing on a new date is a new row. A fallback date is not
-        # identity -- it is today's scrape date and changes every run -- so
-        # those rows are matched on (source_id, source_job_id) and keep their
-        # original stored date.
-        # Match on (source_id, source_job_id) regardless of posting_date:
-        # core.jobs is range-partitioned by posting_date, so a board refreshing
-        # a posting's date would otherwise miss a posting_date-filtered lookup
-        # and insert a duplicate row into a different monthly partition.
+        # Canonical identity (P1.2): a posting is identified by
+        # (source_id, source_job_id) for every row, regardless of
+        # posting_date or posting_date_source. posting_date is the partition
+        # key / publisher metadata, not identity: core.jobs is range-partitioned
+        # by posting_date, so a board refreshing a posting's date would miss a
+        # date-filtered lookup and insert a duplicate row into another monthly
+        # partition. The existing row is updated and keeps its original
+        # posting_date; the same rule is enforced by merge_incoming_shards.py.
         existing = session.execute(
             text(
                 "SELECT job_id, posting_date, content_hash FROM core.jobs "
                 "WHERE source_id = :source_id AND source_job_id = :source_job_id "
-                "ORDER BY last_scraped_at DESC NULLS LAST, posting_date DESC LIMIT 1"
+                "ORDER BY last_scraped_at DESC NULLS LAST, posting_date DESC NULLS LAST, job_id DESC LIMIT 1"
             ),
             {"source_id": source_id, "source_job_id": job.source_job_id},
         ).first()

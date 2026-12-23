@@ -13,11 +13,13 @@ That has two consequences, and this script exists for both:
 
 1. **CI's shards hold rows local already has.** Local has ~112,834 rows across
    17 sources; CI re-scrapes the same boards every night. A naive re-insert
-   would duplicate most of the corpus. ``ON CONFLICT`` against
-   ``uq_jobs_source_natural_key (source_id, source_job_id, posting_date)``
-   makes the load idempotent, which is why the merge key is that constraint and
-   not ``job_id``: ``job_id`` is a per-database sequence, so CI job 12345 and
-   local job 12345 are unrelated postings.
+   would duplicate most of the corpus. The canonical identity is
+   ``(source_id, source_job_id)`` for every row (P1.2), matching
+   ``db/job_repository.py``: a re-scrape whose ``posting_date`` moved updates
+   the existing row and never inserts a second one. ``job_id`` is a
+   per-database sequence, so CI job 12345 and local job 12345 are unrelated
+   postings. ``ON CONFLICT (source_id, source_job_id, posting_date) DO NOTHING``
+   remains as a race guard for the same partition.
 
 2. **CI's new rows would otherwise never reach local.** Shards are immutable
    and HF is the only place they exist. Without a fold-back, the next
@@ -34,7 +36,8 @@ For each CI shard on the Hub that is not yet recorded as merged:
   * download the shard concurrently (bounded prefetch), read it with pyarrow
   * resolve the label columns back to ids via the ``ref.*`` lookups
     (the shard stores resolved labels, the database stores ids)
-  * INSERT ... ON CONFLICT DO NOTHING on the natural key
+  * INSERT ... ON CONFLICT DO NOTHING on the partition unique key after a
+    canonical-identity (source_id, source_job_id) pre-check
   * insert ``core.job_descriptions`` rows for the descriptions
   * insert ``salary.job_salaries`` rows where salary data is present
   * record EVERY fully processed shard in ``public.ci_merged_shards`` --
@@ -499,81 +502,39 @@ def _prepare_rows(rows: list[dict]) -> list[tuple[dict, dt.date, str]]:
     return prepared
 
 
-def _existing_job_maps(
-    conn: Connection,
-    source_id: int | None,
-    prepared: list[tuple[dict, dt.date, str]],
-) -> tuple[dict[tuple[str | None, dt.date], tuple], dict[str | None, tuple]]:
-    """Load local rows matching a whole shard in two set-based queries.
+def _existing_jobs(
+    conn: Connection, source_id: int | None, prepared: list[tuple[dict, dt.date, str]]
+) -> dict[str, tuple]:
+    """Load local rows matching a whole shard by canonical identity.
 
-    The previous per-row SELECT cost a round-trip per row. Exact matching is
-    ``(source_id, source_job_id, posting_date)``; ``scrape_fallback`` rows have
-    a date that drifts every run, so unmatched fallback ids are resolved the
-    same way as before (earliest ``first_scraped_at``) in one batch.
+    P1.2: identity is ``(source_id, source_job_id)`` for every row, regardless
+    of ``posting_date`` or ``posting_date_source``. ``posting_date`` is the
+    partition key / publisher metadata, not part of identity: a re-scrape whose
+    date moved must update the existing row instead of inserting a second one.
+    When historical duplicates already exist, pick the same winner as
+    ``dedup_source_natural_keys.py`` (latest ``last_scraped_at``, latest
+    ``posting_date``, highest ``job_id``).
     """
-    exact: dict[tuple[str | None, dt.date], tuple] = {}
-    fallback: dict[str | None, tuple] = {}
     sids = sorted({sid for row, _, _ in prepared for sid in [_text(row.get("source_job_id"))] if sid is not None})
-    dates = sorted({posting_date for _, posting_date, _ in prepared})
-    if not sids or not dates:
-        return exact, fallback
-
-    exact_rows = conn.execute(
+    if not sids:
+        return {}
+    rows = conn.execute(
         text(
             """
-            SELECT source_job_id, posting_date, job_id, last_scraped_at
+            SELECT DISTINCT ON (source_job_id)
+                   source_job_id, posting_date, job_id, last_scraped_at
             FROM core.jobs
             WHERE source_id = :source_id
               AND source_job_id = ANY(CAST(:sids AS text[]))
-              AND posting_date = ANY(CAST(:dates AS date[]))
+            ORDER BY source_job_id,
+                     last_scraped_at DESC NULLS LAST,
+                     posting_date DESC NULLS LAST,
+                     job_id DESC
             """
         ),
-        {"source_id": source_id, "sids": sids, "dates": dates},
+        {"source_id": source_id, "sids": sids},
     ).all()
-    for r in exact_rows:
-        exact[(str(r.source_job_id), r.posting_date)] = (r.job_id, r.posting_date, r.last_scraped_at)
-
-    need_fallback = sorted(
-        {
-            sid
-            for row, posting_date, p_source in prepared
-            if p_source == "scrape_fallback"
-            for sid in [_text(row.get("source_job_id"))]
-            if sid is not None and (sid, posting_date) not in exact
-        }
-    )
-    if need_fallback:
-        fallback_rows = conn.execute(
-            text(
-                """
-                SELECT DISTINCT ON (source_job_id)
-                       source_job_id, posting_date, job_id, last_scraped_at
-                FROM core.jobs
-                WHERE source_id = :source_id
-                  AND source_job_id = ANY(CAST(:sids AS text[]))
-                ORDER BY source_job_id, first_scraped_at, posting_date
-                """
-            ),
-            {"source_id": source_id, "sids": need_fallback},
-        ).all()
-        for r in fallback_rows:
-            fallback[str(r.source_job_id)] = (r.job_id, r.posting_date, r.last_scraped_at)
-    return exact, fallback
-
-
-def _remember_job(
-    exact: dict[tuple[str | None, dt.date], tuple],
-    fallback: dict[str | None, tuple],
-    key: tuple[str | None, dt.date],
-    sid: str | None,
-    entry: tuple,
-) -> None:
-    exact[key] = entry
-    current = fallback.get(sid)
-    if current is not None and current[0] == entry[0]:
-        fallback[sid] = entry
-    else:
-        fallback.setdefault(sid, entry)
+    return {str(r.source_job_id): (r.job_id, r.posting_date, r.last_scraped_at) for r in rows}
 
 
 def insert_shard(
@@ -655,9 +616,9 @@ def insert_shard(
     )
 
     with engine.begin() as conn:
-        exact, fallback = _existing_job_maps(conn, source_id, prepared)
+        existing_jobs = _existing_jobs(conn, source_id, prepared)
         salary_present: set[int] = set()
-        existing_ids = {entry[0] for entry in exact.values()} | {entry[0] for entry in fallback.values()}
+        existing_ids = {entry[0] for entry in existing_jobs.values()}
         if existing_ids:
             salary_present = {
                 r[0]
@@ -705,28 +666,21 @@ def insert_shard(
             nti = row.get("normalized_title_id")
             params["normalized_title_id"] = maps["normalized_title_id"].get(str(nti)) if nti else None
 
-            job_key = (source_job_id, posting_date)
-            if p_source == "scrape_fallback":
-                existing = exact.get(job_key) or fallback.get(source_job_id)
-            else:
-                existing = exact.get(job_key)
-
+            existing = existing_jobs.get(source_job_id)
             if existing is not None:
                 existing_job_id, existing_posting_date, old_last = existing
-                # Already have this posting, possibly under a different
-                # posting_date. Refresh liveness only when it advances, and
-                # count it as a conflict.
+                # Canonical identity (source_id, source_job_id): a shifted
+                # posting_date is the same posting, not a new row. Refresh
+                # liveness only when it advances, and count it as a conflict.
                 if _is_newer(params["last_scraped_at"], old_last):
                     conn.execute(
                         update_last_sql,
                         {"job_id": existing_job_id, "last_scraped_at": params["last_scraped_at"]},
                     )
-                    _remember_job(
-                        exact,
-                        fallback,
-                        job_key,
-                        source_job_id,
-                        (existing_job_id, existing_posting_date, params["last_scraped_at"]),
+                    existing_jobs[source_job_id] = (
+                        existing_job_id,
+                        existing_posting_date,
+                        params["last_scraped_at"],
                     )
                 if existing_job_id not in salary_present:
                     if _insert_salary(conn, existing_job_id, existing_posting_date, row, maps):
@@ -739,13 +693,7 @@ def insert_shard(
                 conflicted += 1
                 continue
             inserted += 1
-            _remember_job(
-                exact,
-                fallback,
-                job_key,
-                source_job_id,
-                (job_id, posting_date, params["last_scraped_at"]),
-            )
+            existing_jobs[source_job_id] = (job_id, posting_date, params["last_scraped_at"])
 
             desc = {c: row.get(c) for c in _DESCRIPTION_COLUMNS}
             if any(v is not None for v in desc.values()):

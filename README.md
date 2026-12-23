@@ -69,17 +69,23 @@ translate → sections → classify → apply → export in that order.
 
 ## The identity rule
 
-Every join, merge, dedupe and upsert keys on the **natural key**
-`(source_code, source_job_id, posting_date)` when `posting_date_source =
-'source'` — never `job_id`. `job_id` is a per-database identity sequence, so
-local job 12345 and CI job 12345 are unrelated postings. Keying on `job_id`
-silently deleted 38 real rows from the published corpus before it was caught.
+Every join, merge, dedupe and upsert keys on the **canonical identity**
+`(source_code, source_job_id)` for every posting, regardless of `posting_date`
+or `posting_date_source` — never `job_id`. `job_id` is a per-database identity
+sequence, so local job 12345 and CI job 12345 are unrelated postings. Keying on
+`job_id` silently deleted 38 real rows from the published corpus before it was
+caught.
 
-A `posting_date_source = 'scrape_fallback'` date is **not** identity: it is the
-scrape date substituted when the publisher omitted one, so it changes on every
-run. Those rows are matched on `(source_code, source_job_id)` and keep their
-original stored date. Time-series analyses must filter on `posting_date_source
-= 'source'`. A 2026-11-08 labelling pass relabelled pre-existing fallback rows
+`posting_date` is the partition key and publisher metadata, not identity. A
+re-scrape whose date moved (whether publisher-supplied or the
+`scrape_fallback` date substituted when the publisher omitted one) updates the
+existing row and keeps its original stored `posting_date`; it never inserts a
+second row. PostgreSQL requires any UNIQUE index on partitioned `core.jobs` to
+include `posting_date`, so uniqueness is enforced by the two write paths
+(`db/job_repository.py` and `scripts/merge_incoming_shards.py`) and supported by
+the non-unique identity index in `migrations/add_job_source_identity_index.sql`.
+Time-series analyses must still filter on `posting_date_source = 'source'`. A
+2026-11-08 labelling pass relabelled pre-existing fallback rows
 and collapsed the duplicates the old fallback had introduced, but undated boards
 keep producing more: **174,239 rows (21.5%)** currently carry the
 `scrape_fallback` label (publisher-supplied: 637,393 / 78.5%).
