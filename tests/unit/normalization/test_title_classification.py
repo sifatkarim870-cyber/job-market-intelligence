@@ -42,6 +42,8 @@ from job_market_intel.normalization.title_classification import (
     classify_jobs_batch,
     clean_title,
     extract_core_title,
+    fetch_jobs_for_reevaluation,
+    fetch_jobs_for_version_stamp,
     fetch_taxonomy,
     fetch_unclassified_jobs,
     looks_like_non_job_content,
@@ -159,6 +161,67 @@ class TestFetchUnclassifiedJobs:
         assert result[0].job_id == 1
         sql_text = str(mock_conn.execute.call_args[0][0])
         assert "title_classification_status IS NULL" in sql_text
+
+
+class TestFetchJobsForReevaluation:
+    """P1.8: standardize the classifier version -- everything not already
+    'matched' under the CURRENT v2 pipeline is re-run."""
+
+    def test_maps_rows_and_excludes_current_v2_matches(self) -> None:
+        mock_conn = MagicMock()
+        mock_conn.execute.return_value.all.return_value = [
+            MagicMock(job_id=7, posting_date="2026-08-02", job_title="Older v1 row", description_clean=None),
+        ]
+        from job_market_intel.normalization.title_classification import DEFAULT_CLASSIFIED_BY
+
+        result = fetch_jobs_for_reevaluation(mock_conn)
+        assert len(result) == 1
+        assert result[0].job_id == 7
+        sql_text = str(mock_conn.execute.call_args[0][0])
+        assert "title_classified_by IS DISTINCT FROM :current_label" in sql_text
+        assert "title_classification_status IS DISTINCT FROM 'matched'" in sql_text
+        params = mock_conn.execute.call_args[0][1]
+        assert params == {"current_label": DEFAULT_CLASSIFIED_BY}
+
+    def test_null_status_rows_are_included(self) -> None:
+        """NULL-safe: a row with title_classification_status IS NULL must be
+        selected -- the naive `NOT (status='matched' AND ...)` version excluded
+        these rows under SQL three-valued logic (NULL), which is exactly how
+        the 9,131 P1.8 rows with cleared classifications stayed unprocessed."""
+        mock_conn = MagicMock()
+        mock_conn.execute.return_value.all.return_value = [
+            MagicMock(job_id=9, posting_date="2026-08-03", job_title="Cleared title", description_clean=None),
+        ]
+        result = fetch_jobs_for_reevaluation(mock_conn)
+        assert len(result) == 1
+        assert result[0].job_id == 9
+        sql_text = str(mock_conn.execute.call_args[0][0])
+        assert "title_classification_status IS DISTINCT FROM 'matched'" in sql_text
+        assert "OR" in sql_text
+
+    def test_empty_taxonomy_table_still_returns_empty_list(self) -> None:
+        mock_conn = MagicMock()
+        mock_conn.execute.return_value.all.return_value = []
+        assert fetch_jobs_for_reevaluation(mock_conn) == []
+
+
+class TestFetchJobsForVersionStamp:
+    """P1.8 'restamp': only rows not already stamped by the current version."""
+
+    def test_selects_only_non_v2_rows(self) -> None:
+        mock_conn = MagicMock()
+        mock_conn.execute.return_value.all.return_value = [
+            MagicMock(job_id=11, posting_date="2026-08-04", job_title="v1 row", description_clean=None),
+        ]
+        from job_market_intel.normalization.title_classification import DEFAULT_CLASSIFIED_BY
+
+        result = fetch_jobs_for_version_stamp(mock_conn)
+        assert result[0].job_id == 11
+        sql_text = str(mock_conn.execute.call_args[0][0])
+        assert "title_classified_by IS DISTINCT FROM :current_label" in sql_text
+        assert "title_classification_status" not in sql_text
+        params = mock_conn.execute.call_args[0][1]
+        assert params == {"current_label": DEFAULT_CLASSIFIED_BY}
 
 
 class TestApplyClassification:

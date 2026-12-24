@@ -40,6 +40,8 @@ from job_market_intel.normalization import (  # noqa: E402
     DEFAULT_CLASSIFIED_BY,
     apply_classifications_bulk,
     classify_jobs_batch,
+    fetch_jobs_for_reevaluation,
+    fetch_jobs_for_version_stamp,
     fetch_taxonomy,
     fetch_unclassified_jobs,
 )
@@ -73,10 +75,24 @@ def main() -> int:
         help="Max jobs to process this run; 0 = all pending.",
     )
     parser.add_argument(
+        "--scope",
+        choices=("pending", "reevaluate", "restamp"),
+        default="pending",
+        help=(
+            "pending (default): rows with title_classification_status IS NULL. "
+            "reevaluate (P1.8): every row not already 'matched' under the current "
+            "v2 classifier -- older v1-era matches, all no_match rows, and rows whose "
+            "classification was reset -- so no_match gets another chance against the "
+            "current taxonomy. restamp (P1.8): only rows whose classified_by is not "
+            "the current v2 label (old stamps + NULL) -- fast standardization without "
+            "re-running the whole no_match population."
+        ),
+    )
+    parser.add_argument(
         "--threads",
         type=int,
         default=3,
-        help="Max CPU threads for embedding model (default: 3 = 25% of 12 cores).",
+        help="Max CPU threads for embedding model (default: 3 = 25%% of 12 cores).",
     )
     parser.add_argument(
         "--log-dir",
@@ -121,7 +137,13 @@ def main() -> int:
         taxonomy_texts = [entry.normalized_title for entry in taxonomy]
         taxonomy_embeddings = model.encode(taxonomy_texts, normalize_embeddings=True)
 
-        jobs = fetch_unclassified_jobs(session)
+        jobs = (
+            fetch_jobs_for_reevaluation(session)
+            if args.scope == "reevaluate"
+            else (
+                fetch_jobs_for_version_stamp(session) if args.scope == "restamp" else fetch_unclassified_jobs(session)
+            )
+        )
         if args.limit:
             jobs = jobs[: args.limit]
             logger.info("--limit: processing only {} pending jobs", len(jobs))

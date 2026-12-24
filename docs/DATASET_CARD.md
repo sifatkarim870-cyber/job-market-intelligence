@@ -110,10 +110,18 @@ no language **16,485 (2.0%)**, Portuguese **13,308 (1.6%)**, Georgian **8,688
   time-series work; same-day postings from dated boards are conservatively
   labelled `scrape_fallback` in the historical backfill. Future-dated postings
   exist (latest `posting_date` 2027-02-01).
-- **Title classification** matches at the 0.55 cosine threshold against a
-  **2,104-title** taxonomy; average confidence is **0.741**. At a stricter 0.70
-  cutoff coverage is **362,089 rows (44.6%)**. The threshold is not calibrated
-  against a labelled sample.
+- **Title classification** (live 2026-12-24) matches against the curated
+  **2,192-title** taxonomy with the calibrated **hybrid v2** pipeline
+  (exact/core-exact lookup + 0.78 embedding threshold;
+  `title_classified_by = hybrid:paraphrase-multilingual-MiniLM-L12-v2:v2` on
+  all 818,034 rows). **369,867 rows (45.2%)** are matched, avg confidence
+  **0.891**; **445,724 (54.5%)** are honest `no_match` (out-of-scope domains,
+  untranslated foreign titles, generic/ambiguous strings); 2,443 are
+  `excluded_non_job`. P1.8 expanded the taxonomy by 88 titles (17,793 rows
+  matched to them), re-stamped the whole corpus to one pipeline version, and
+  cleared NLLB-600M hallucinated `job_title_en` rows. Older sub-threshold
+  `embedding:…:v1` matches were re-graded honestly under 0.78, so headline
+  matched coverage fell from the 0.55-era 50% while precision rose.
 - **Skills** are matched by regex over `ref.skills` (**524 skills**) against
   description text; **454,257 rows (56.0%)** match.
 - **Salary** covers **145,419 rows (17.9%)** USD-normalized after the P1.6

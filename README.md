@@ -187,7 +187,7 @@ Nothing auto-merges entities or invents taxonomy terms.
 | Skill extraction | regex over `ref.skills` (524 skills) on description text | 454,257 (56.0%) |
 | Salary standardization | pay period × dated FX rate → USD annual | 142,959 (17.6%) disclosed amounts; 109,514 (13.5%) USD-normalized |
 | Geographic resolution | split `"Berlin, Germany · Remote"` → `ref.locations` | 802,952 (98.9%); 120 countries |
-| Title classification | local embeddings → a 2,104-title taxonomy, plus deny-list | 811,632 attempted (100%); 405,670 matched (50.0%); avg confidence 0.741 |
+| Title classification | local embeddings → a 2,192-title taxonomy (88 added P1.8), calibrated hybrid v2 (0.78 threshold) | 818,034 attempted (100%); 369,867 matched (45.2%); avg confidence 0.891 (P1.8 live 2026-12-24) |
 
 The salary USD-normalized count above is from the live 2026-12-24 DB after
 P1.6 dated-FX re-normalization and the P1.7 remediation: **145,419** bounded
@@ -224,8 +224,15 @@ does not claim full provenance.
   `posting_date_source = 'source'` for time-series work. The latest
   `posting_date` is 2027-02-01 (future-dated postings exist).
 - **Coverage ceilings:** English descriptions 33.4%; salary amount 17.6% / USD
-  13.5%; skills 56.0%; title matched 50.0% (0.55 cosine threshold, not calibrated
-  against a labelled sample; at a stricter 0.70 cutoff 362,089 rows / 44.6%).
+  13.5%; skills 56.0%; title matched 45.2% on the live 2026-12-24 table (see
+  below). The P0-era 0.55 threshold and its 0.70-cutoff variant are historical:
+  the calibrated 0.78 hybrid v2 pipeline has been live since 2026-11-10 and
+  P1.8 re-stamped **every** row with it, so old `embedding:…:v1` matches were
+  re-graded honestly (matched fell 407,171 → 369,867 as hallucination-prone
+  sub-threshold matches became `no_match`) while the 88-title taxonomy
+  expansion rescued 17,793 rows. All 818,034 rows now carry
+  `title_classified_by = hybrid:paraphrase-multilingual-MiniLM-L12-v2:v2`,
+  0 NULL statuses, 0 hallucinated-title rows.
 - **Deduplication:** 5,102 rows (0.6%) carry a cross-source `is_duplicate_of`
   flag and remain in the Parquet rows; natural-key duplicate groups are 0;
   9,858 `(source, source_job_id)` groups span multiple `posting_date` values.

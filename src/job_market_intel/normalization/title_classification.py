@@ -298,6 +298,72 @@ def fetch_taxonomy(session: Session) -> list[TaxonomyEntry]:
     ]
 
 
+def fetch_jobs_for_reevaluation(session: Session) -> list[UnclassifiedJob]:
+    """Fetches every job not already classified by the CURRENT pipeline.
+
+    P1.8 (standardize classifier version): rows stamped by the older v1
+    embedding classifier (``title_classified_by`` != the current v2 label),
+    every ``no_match`` row, and any row whose status is NULL (e.g. rows
+    whose hallucinated ``job_title_en`` was cleared) are re-run against the
+    current taxonomy/threshold. Rows already ``matched`` under the current
+    v2 pipeline are stable and excluded, so a periodic re-run never churns
+    the whole corpus.
+    """
+    rows = session.execute(
+        text(
+            "SELECT j.job_id, j.posting_date, "
+            "COALESCE(j.job_title_en, j.job_title) AS job_title, "
+            "COALESCE(jd.description_en, jd.description_clean) AS description_clean "
+            "FROM core.jobs j "
+            "LEFT JOIN core.job_descriptions jd ON jd.job_id = j.job_id "
+            "WHERE j.title_classification_status IS DISTINCT FROM 'matched' "
+            "   OR j.title_classified_by IS DISTINCT FROM :current_label"
+        ),
+        {"current_label": DEFAULT_CLASSIFIED_BY},
+    ).all()
+    return [
+        UnclassifiedJob(
+            job_id=row.job_id,
+            posting_date=row.posting_date,
+            job_title=row.job_title,
+            description_clean=row.description_clean,
+        )
+        for row in rows
+    ]
+
+
+def fetch_jobs_for_version_stamp(session: Session) -> list[UnclassifiedJob]:
+    """Fetches every job whose classification is NOT already stamped by the
+    CURRENT pipeline version (``DEFAULT_CLASSIFIED_BY``).
+
+    P1.8 'restamp' scope: only rows that still carry an older stamps/are NULL
+    (NULL-safe via ``IS DISTINCT FROM``). Completed ``no_match``/``matched``/
+    ``excluded_non_job`` rows stamped v2 are left alone -- use
+    :func:`fetch_jobs_for_reevaluation` when a taxonomy change makes it worth
+    giving ``no_match`` another chance.
+    """
+    rows = session.execute(
+        text(
+            "SELECT j.job_id, j.posting_date, "
+            "COALESCE(j.job_title_en, j.job_title) AS job_title, "
+            "COALESCE(jd.description_en, jd.description_clean) AS description_clean "
+            "FROM core.jobs j "
+            "LEFT JOIN core.job_descriptions jd ON jd.job_id = j.job_id "
+            "WHERE j.title_classified_by IS DISTINCT FROM :current_label"
+        ),
+        {"current_label": DEFAULT_CLASSIFIED_BY},
+    ).all()
+    return [
+        UnclassifiedJob(
+            job_id=row.job_id,
+            posting_date=row.posting_date,
+            job_title=row.job_title,
+            description_clean=row.description_clean,
+        )
+        for row in rows
+    ]
+
+
 def fetch_unclassified_jobs(session: Session) -> list[UnclassifiedJob]:
     """Fetches every job not yet processed by this batch job.
 

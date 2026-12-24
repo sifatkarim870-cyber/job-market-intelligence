@@ -54,6 +54,7 @@ def main() -> int:
                     title_classified_by = NULL,
                     updated_at = now()
                 WHERE job_title_en ILIKE '%Commission shall%'
+                   OR job_title_en ILIKE 'The Commission has%'
                    OR job_title_en ILIKE 'The following information%'
                    OR job_title_en ILIKE 'The following conditions%'
                    OR job_title_en ILIKE 'The following is a list%'

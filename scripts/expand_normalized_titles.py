@@ -101,6 +101,117 @@ NEW_TITLES: list[tuple[str, str, int | None]] = [
     ("Cleaner", "Hospitality & Cleaning", None),
     ("Butcher", "Food Production", None),
     ("Assistant Teacher", "Teaching", 2),
+    # P1.8 (2026-12-24): curated from the live no_match head (English titles,
+    # frequency >= 25, genuinely distinct occupations). All seniority None =
+    # level-agnostic canonical titles (prefix stripping covers Senior/Junior).
+    # Healthcare / allied health / social care
+    ("Caregiver", "Allied Health", None),
+    ("Home Health Aide", "Allied Health", None),
+    ("Certified Nursing Assistant", "Nursing", None),
+    ("Licensed Practical Nurse", "Nursing", None),
+    ("Patient Care Technician", "Nursing", None),
+    ("Nurse Anesthetist", "Nursing", None),
+    ("Clinical Research Nurse", "Nursing", None),
+    ("Direct Support Professional", "Allied Health", None),
+    ("Personal Care Attendant", "Allied Health", None),
+    ("Care Coordinator", "Healthcare Administration", None),
+    ("Case Manager", "Healthcare Administration", None),
+    ("Residential Counselor", "Allied Health", None),
+    ("Behavioral Interventionist", "Allied Health", None),
+    ("Care Companion", "Allied Health", None),
+    ("Phlebotomist", "Allied Health", None),
+    ("Registered Dietitian", "Allied Health", None),
+    ("Radiologic Technologist", "Allied Health", None),
+    ("Computed Tomography Technologist", "Allied Health", None),
+    ("Speech Language Pathologist", "Allied Health", None),
+    ("Licensed Clinical Social Worker", "Allied Health", None),
+    ("Veterinary Technician", "Allied Health", None),
+    ("Clinical Research Coordinator", "Research", None),
+    ("Emergency Medical Technician", "Public Safety", None),
+    ("Psychiatrist", "Physicians", None),
+    ("Primary Care Physician", "Physicians", None),
+    # Legal
+    ("Associate Attorney", "Legal Counsel", None),
+    ("Process Server", "Legal Counsel", None),
+    ("Document Controller", "Administration", None),
+    # Construction / trades / maintenance / production
+    ("Journeyman Electrician", "Construction Trades", None),
+    ("Site Engineer", "Civil & Structural Engineering", None),
+    ("Superintendent", "Construction Management", None),
+    ("Construction Superintendent", "Construction Management", None),
+    ("Laborer", "Construction Trades", None),
+    ("Commercial Vehicle Inspector", "Maintenance & Repair", None),
+    ("Collision Estimator", "Other Services", None),
+    ("Automotive Service Advisor", "Maintenance & Repair", None),
+    ("Automotive Detailer", "Other Services", None),
+    ("CNC Machinist", "Production", None),
+    ("Assembler", "Production", None),
+    ("Quality Control Inspector", "Production", None),
+    ("Mechatronics Technician", "Embedded / Hardware", None),
+    ("Controls Engineer", "Embedded / Hardware", None),
+    # Logistics / transport / supply chain
+    ("Material Handler", "Supply Chain & Logistics", None),
+    ("Forklift Operator", "Supply Chain & Logistics", None),
+    ("CDL Driver", "Road Transport", None),
+    ("School Bus Driver", "Road Transport", None),
+    ("Bus Driver", "Road Transport", None),
+    ("Truck Driver", "Road Transport", None),
+    # Hospitality / food / hotels
+    ("Server", "Restaurants & Catering", None),
+    ("Chef de Partie", "Restaurants & Catering", None),
+    ("Sous Chef", "Restaurants & Catering", None),
+    ("Line Cook", "Restaurants & Catering", None),
+    ("Prep Cook", "Restaurants & Catering", None),
+    ("Barback", "Restaurants & Catering", None),
+    ("Restaurant Manager", "Restaurants & Catering", None),
+    ("Room Attendant", "Hotels & Lodging", None),
+    ("Housekeeping Attendant", "Hotels & Lodging", None),
+    # Retail
+    ("Retail Associate", "Retail Sales", None),
+    ("Sales Associate", "Retail Sales", None),
+    ("Retail Supervisor", "Retail Management", None),
+    ("Shift Lead", "Retail Management", None),
+    ("Key Holder", "Retail Sales", None),
+    ("Merchandiser", "Retail Sales", None),
+    ("Deli Clerk", "Retail Sales", None),
+    ("Receiving Clerk", "Wholesale / Distribution", None),
+    # Sales / business / marketing / finance
+    ("Brand Ambassador", "Brand / Communications", None),
+    ("Client Relationship Manager", "Customer Success", None),
+    ("Relationship Manager", "Customer Success", None),
+    ("Implementation Specialist", "Customer Success", None),
+    ("Implementation Engineer", "Customer Success", None),
+    ("Partnerships Manager", "Business Development", None),
+    ("Engagement Manager", "Business Development", None),
+    ("Revenue Operations Manager", "Business Operations", None),
+    ("Operations Associate", "Business Operations", None),
+    ("Operations Coordinator", "Business Operations", None),
+    ("Center Manager", "Business Operations", None),
+    ("Admissions Representative", "Education Administration", None),
+    ("Territory Manager", "Sales", None),
+    ("Channel Account Manager", "Sales", None),
+    ("Appointment Setter", "Sales Development", None),
+    ("Sourcing Specialist", "Recruiting / Talent Acquisition", None),
+    ("Lifecycle Marketing Manager", "Marketing", None),
+    ("FP&A Manager", "FP&A", None),
+    ("Project Accountant", "Accounting", None),
+    ("Billing Specialist", "Accounting", None),
+    ("Insurance Underwriter", "Banking & Insurance", None),
+    ("Claims Adjuster", "Banking & Insurance", None),
+    ("Mortgage Loan Officer", "Banking & Insurance", None),
+    ("Quality Manager", "QA & Testing", None),
+    ("HSE Specialist", "Public Safety", None),
+    ("Safety Manager", "Public Safety", None),
+    ("Buyer", "Wholesale / Distribution", None),
+    ("Procurement Specialist", "Supply Chain & Logistics", None),
+    ("Contracts Manager", "Compliance / Risk", None),
+    # Tech / education
+    ("Java Developer", "Backend Engineering", None),
+    ("Full Stack Software Engineer", "Full-stack Engineering", None),
+    ("Member of Technical Staff", "Backend Engineering", None),
+    ("Application Support Engineer", "IT Helpdesk / Support", None),
+    ("Child Development Specialist", "Teaching", None),
+    ("Chess Instructor", "Teaching", None),
 ]
 
 
@@ -123,6 +234,7 @@ def main() -> int:
             WHERE translated_by IS NULL
               AND (
                 job_title_en ILIKE '%Commission shall%'
+                OR job_title_en ILIKE 'The Commission has%'
                 OR job_title_en ILIKE 'The following information%'
                 OR job_title_en ILIKE 'The following conditions%'
                 OR job_title_en ILIKE 'The following is a list%'
@@ -161,6 +273,7 @@ def main() -> int:
                 WHERE translated_by IS NULL
                   AND (
                     job_title_en ILIKE '%Commission shall%'
+                    OR job_title_en ILIKE 'The Commission has%'
                     OR job_title_en ILIKE 'The following information%'
                     OR job_title_en ILIKE 'The following conditions%'
                     OR job_title_en ILIKE 'The following is a list%'
