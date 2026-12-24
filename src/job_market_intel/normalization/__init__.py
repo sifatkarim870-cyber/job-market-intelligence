@@ -15,7 +15,8 @@ third — see ``skill_extraction.py`` for the description-text keyword-scan
 batch job (matches against the curated ``ref.skills`` vocabulary; never
 auto-creates new skills). Salary/currency normalization (Step 27) is the
 fourth — see ``salary_standardization.py`` for the pay-period/currency
-annualization function. Unlike the three batch jobs above, it runs
+annualization function and dated-FX lookup (``salary.currency_exchange_rates``;
+static in-code rates retired in P1.6). Unlike the three batch jobs above, it runs
 inline from ``db.job_repository.save_cleaned_job`` rather than as a
 separate batch script, since every input it needs is already available
 at ingestion time (see that module's docstring for why). Geographic
@@ -71,6 +72,7 @@ from job_market_intel.normalization.geographic_resolution import (
 )
 from job_market_intel.normalization.salary_standardization import (
     normalize_annual_salary,
+    resolve_rate_to_usd,
 )
 from job_market_intel.normalization.skill_extraction import (
     DEFAULT_EXTRACTED_BY,
@@ -178,6 +180,7 @@ __all__ = [
     "resolve_and_cache_location",
     "resolve_flores_code",
     "resolve_location_text",
+    "resolve_rate_to_usd",
     "run_company_resolution_batch",
     "run_dedup_batch",
     "run_skill_extraction_batch",

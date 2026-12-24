@@ -33,8 +33,8 @@ Two data facts shaped these defaults:
   1,700,000,000 monthly — unlike Jobvision's *millions of* Toman),
   gated by ``is_show_salary``; the raw model keeps source units and
   ``cleaning/irantalent_cleaner.py`` applies the ≤0/reversal/withhold
-  rules. Currency ``IRT`` is pending the user's
-  ``_USD_CONVERSION_RATES`` decision (no IRT rate yet ⇒ NULL, non-fatal).
+  rules. Currency ``IRT`` is whole Toman; P1.6 populates its dated rate in
+  ``salary.currency_exchange_rates`` as ``10 / IRR_per_USD`` (1 Toman = 10 Rial).
 * **``fetch_delay_seconds`` defaults to 0.25** — the same morning's
   Jobinja WAF challenge (unpaced listing bursts) was a reminder that
   the polite default is load-bearing; a full-corpus sweep is only 63

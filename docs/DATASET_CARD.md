@@ -116,11 +116,15 @@ no language **16,485 (2.0%)**, Portuguese **13,308 (1.6%)**, Georgian **8,688
   against a labelled sample.
 - **Skills** are matched by regex over `ref.skills` (**524 skills**) against
   description text; **454,257 rows (56.0%)** match.
-- **Salary** covers **142,959 rows (17.6%)** with a disclosed amount. Only
-  **109,514 rows (13.5%)** are USD-normalized (**76.6%** of disclosed amounts):
-  **30** currencies have static in-code rates (`_USD_CONVERSION_RATES`, dated
-  2026-11), and no per-row `fx_date` is stored. The
-  `salary.currency_exchange_rates` table exists but is empty.
+- **Salary** covers **142,959 rows (17.6%)** with a disclosed amount. In the
+  2026-12-23 snapshot **109,514 rows (13.5%)** are USD-normalized (**76.6%** of
+  disclosed amounts); the live table was re-normalized under P1.6 and the next
+  export will carry the updated coverage. Rates are dated rows in
+  `salary.currency_exchange_rates` with a `source` column
+  (`fawazahmed0/currency-api` from 2024-03-02, `fxratesapi.com/historical`
+  before that and as fallback, USD as the identity, IRT derived as 10/IRR).
+  Normalization resolves the newest `rate_date <= posting_date`
+  (carry-forward); no per-row `fx_date` is stored.
 - **Locations**: **8,680 rows (1.1%)** have no location; multi-country/global
   boards are deliberately left null rather than guessed.
 - **Deduplication**: natural-key duplicate groups are **0**; **5,102 rows
@@ -132,7 +136,9 @@ no language **16,485 (2.0%)**, Portuguese **13,308 (1.6%)**, Georgian **8,688
 - **Translation / provenance**: `description_en` covers 33.4% of rows;
   `translated_by` is NULL on **673,408 of 811,632 rows (83.0%)**; the
   translations overlay has 248,632 rows. `title_classified_by` is set on all
-  rows (hybrid 655,375 / embedding 156,253 / legacy 4); salary FX has no date.
+  rows (hybrid 655,375 / embedding 156,253 / legacy 4); salary FX has no
+  per-row `fx_date` (the effective rate date comes from the dated-rate table
+  via carry-forward).
 - **HF viewer copy:** the legacy auto-converted `data/*.parquet` files lag the
   corpus; see the note under Files.
 - **Live corpus:** CI publishes new timestamped shards between nightly syncs;

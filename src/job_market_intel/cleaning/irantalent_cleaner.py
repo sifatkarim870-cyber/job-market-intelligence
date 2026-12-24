@@ -18,11 +18,9 @@ Four Irantalent-specific quirks handled here:
   an Iran-only job board (Persian-majority ``fa``/``multi`` rows,
   Iranian employers, Iranian city names) quoting toman by convention —
   no ``تومان`` text field exists in the row the way Jobvision's
-  ``titleFa`` provided, so the site-scope fact is the anchor. Pending
-  the user's ``_USD_CONVERSION_RATES`` decision there is no IRT rate
-  yet and normalization honestly returns NULL (non-fatal, same state
-  Jobvision's IRT rows are in); whoever adds the rate must know these
-  raw values are **toman** (1 toman = 10 rial).
+  ``titleFa`` provided, so the site-scope fact is the anchor. P1.6 derives
+  an IRT rate from the dated IRR quote (``rate_to_usd = 10 / IRR``) because
+  these raw values are **toman** (1 toman = 10 rial).
 * **Employment maps from ``employment_type.title``** ("Full Time" →
   ``full_time``, "Part Time" → ``part_time``, "Freelance" →
   ``freelance`` observed; unrecognized values fall through to None —
@@ -185,8 +183,7 @@ class IrantalentCleaner:
             ),
             raw_payload=raw_job.raw_payload,
             # Iran-only board, toman by market convention (module
-            # docstring); no IRT rate in _USD_CONVERSION_RATES yet, so
-            # normalization honestly returns NULL (non-fatal).
+            # docstring); P1.6 derives the IRT rate from IRR as 10/IRR.
             currency_iso_code="IRT",
             # No period field exists in the payload; Iranian postings
             # quote monthly figures by convention (documented default,

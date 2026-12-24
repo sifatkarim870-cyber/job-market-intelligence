@@ -12,9 +12,10 @@ Step 27 note: unlike company resolution (Step 25) and skill extraction
 (Step 26), salary normalization runs inline here rather than as a
 separate batch job in ``normalization/`` -- see
 ``normalization/salary_standardization.py``'s module docstring for why
-(every input it needs is already available at ingestion time). This
-module calls ``normalize_annual_salary`` the same way it already calls
-``get_or_create_company``.
+(every input it needs is already available at ingestion time, and the dated
+FX rate is resolved inline from ``salary.currency_exchange_rates``). This
+module calls ``resolve_rate_to_usd`` and ``normalize_annual_salary`` the same
+way it already calls ``get_or_create_company``.
 
 Step 28 note: geographic resolution ALSO runs inline here, for a
 stronger reason than salary's -- it's not optional convenience, it's the
@@ -70,7 +71,10 @@ from job_market_intel.db.exceptions import RepositoryError
 from job_market_intel.db.repository import AbstractRepository
 from job_market_intel.db.transaction import transaction
 from job_market_intel.normalization.geographic_resolution import resolve_and_cache_location
-from job_market_intel.normalization.salary_standardization import normalize_annual_salary
+from job_market_intel.normalization.salary_standardization import (
+    normalize_annual_salary,
+    resolve_rate_to_usd,
+)
 from job_market_intel.normalization.translation import detect_language
 
 if TYPE_CHECKING:
@@ -492,6 +496,8 @@ class JobRepository(AbstractRepository[Any]):
             ),
             {"source_id": source_id, "source_job_id": job.source_job_id},
         ).first()
+        if existing is not None:
+            job_id, existing_posting_date, existing_hash = existing
 
         currency_id = self.get_currency_id_by_code(session, job.currency_iso_code)
         # None for sources that don't report an employment type (RemoteOK,
@@ -501,15 +507,20 @@ class JobRepository(AbstractRepository[Any]):
         experience_level_id = self.get_experience_level_id_by_code(session, job.experience_level_code)
         remote_work_type_id = self.get_remote_work_type_id_by_code(session, job.remote_work_type_code)
         job_category_id = self.get_job_category_id_by_code(session, job.job_category_code)
+        # P1.6: conversion rates are dated rows in salary.currency_exchange_rates.
+        # Resolve the newest rate_date on or before the salary row's posting_date:
+        # p_date for a new row, or the stored posting_date for an existing row
+        # (canonical identity keeps the original date when a publisher shifts it).
+        salary_posting_date = existing_posting_date if existing is not None else p_date
+        rate_to_usd = resolve_rate_to_usd(session, currency_id, salary_posting_date)
         normalized_annual_min_usd, normalized_annual_max_usd = normalize_annual_salary(
             job.salary_min,
             job.salary_max,
-            currency_iso_code=job.currency_iso_code,
+            rate_to_usd=rate_to_usd,
             pay_period=job.pay_period,
         )
 
         if existing:
-            job_id, existing_posting_date, existing_hash = existing
             if existing_hash == content_hash:
                 # Mark scraped, no content change
                 session.execute(
@@ -582,8 +593,9 @@ class JobRepository(AbstractRepository[Any]):
                 # covers the title, company, description, location and the
                 # salary BOUNDS -- but not the currency, the pay period, or
                 # the normalised USD figures derived from them. So a job whose
-                # currency changed, or whose conversion rate was added to
-                # _USD_CONVERSION_RATES afterwards, kept a stale salary row
+                # currency changed, or for which salary.currency_exchange_rates
+                # gained a rate (P1.6 replaced the static table with dated rows
+                # synced by scripts/sync_fx_rates.py), kept a stale salary row
                 # for ever: the hash matched, so the salary was never
                 # rewritten. Measured 2026-10-20: adding an EGP rate left
                 # every already-persisted forasna row with NULL normalised

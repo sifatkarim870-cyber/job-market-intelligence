@@ -43,13 +43,13 @@ format substitutes for the other: if you only need to query postings, the
 shards answer questions directly; if you need to rebuild a relational database,
 or the tables that have no flat equivalent, you need a dump.
 
-Tables that exist only in the dumps (local row counts, 2026-12-23):
+Tables that exist only in the dumps (local row counts, 2026-12-23; FX row populated 2026-12-24):
 
 | table | rows (local) | what it holds |
 |---|---:|---|
 | `salary.job_salaries` | 808,054 | every salary record (the shard keeps only the latest) |
 | `salary.salary_history` | 107,784 | salary changes over time |
-| `salary.currency_exchange_rates` | 0 | exchange-rate table (FX is a static in-code table of 30 rates) |
+| `salary.currency_exchange_rates` | 103,337 | dated FX rates to USD (`rate_to_usd numeric(28,16)` + provenance `source`; populated by `scripts/sync_fx_rates.py` for the 94 currencies used by bounded salaries, 2010-09-16..2026-12-24; looked up carry-forward as newest `rate_date <= posting_date`) |
 | `bridge.job_skills` | 2,129,196 | normalised job-to-skill mapping |
 | `bridge.job_benefits` | 0 | job-to-benefit mapping (no rows yet) |
 | `bridge.job_languages` | 0 | job-to-language mapping (no rows yet) |

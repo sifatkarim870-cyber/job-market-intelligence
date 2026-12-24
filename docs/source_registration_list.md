@@ -20,6 +20,14 @@ below records which, before the historical tables.
 - **C** -- buildable. Needs engineering time, not money.
 - **D** -- rejected. Not a posting list at all, so no amount of the above helps.
 
+> **Note (P1.6, 2026-12-24):** the historical registration entries below that
+> mention adding a rate to `salary_standardization._USD_CONVERSION_RATES`
+> record the mechanism in force at their registration date. That static dict
+> was retired in P1.6; rates are now dated rows in
+> `salary.currency_exchange_rates` populated by `scripts/sync_fx_rates.py` and
+> resolved by the newest `rate_date <= posting_date` (see
+> `normalization/salary_standardization.py`).
+
 ## STATUS RECONCILIATION -- 2026-11-13
 
 The tables below are the **2026-10-16/18 measurement record** and are kept as

@@ -7,7 +7,7 @@ there -- and both are invisible until a scrape suddenly cannot write.
 So CI gets an EPHEMERAL Postgres service container, seeded from this snapshot:
 
     state/schema.sql         full DDL, pg_dump --schema-only of local
-    state/reference.parquet  ref.* + bridge.* + core.companies + company aliases
+    state/reference.parquet  ref.* + bridge.* + salary.currency_exchange_rates
 
 reference is deliberately the whole of ref.* rather than the subset a scraper
 touches: it is 1,279 rows, so shipping all of it costs nothing and a source that
@@ -139,11 +139,15 @@ def _pg_dump_binary() -> pathlib.Path:
 def _reference_tables(engine) -> list[tuple[str, str]]:
     """Every table CI needs seeded, as (schema, table) pairs.
 
-    Only ``ref`` and ``bridge`` are shipped, and only the lookups: everything in
-    ``core`` is either the corpus itself (jobs, job_descriptions, or their
-    partitions), a cache the resolver rebuilds (location_aliases), or a table
-    whose identity column is GENERATED ALWAYS and therefore cannot be inserted
-    across databases (companies, job_skills).
+    Only ``ref`` and ``bridge`` are shipped, plus
+    ``salary.currency_exchange_rates``: everything in ``core`` is either the
+    corpus itself (jobs, job_descriptions, or their partitions), a cache the
+    resolver rebuilds (location_aliases), or a table whose identity column is
+    GENERATED ALWAYS and therefore cannot be inserted across databases
+    (companies, job_skills). The FX table is small (one row per used currency
+    per posting date, ~100k) and referenced by ``ref.currencies``; without it
+    CI-scraped salaries in non-USD currencies would resolve no dated rate and
+    stay unnormalized.
 
     Shipping ref.* is enough for a scrape to run: it carries the source registry,
     the country/city/region vocabulary, currencies, and the skill taxonomy. CI's
@@ -157,7 +161,8 @@ def _reference_tables(engine) -> list[tuple[str, str]]:
                 "SELECT n.nspname, c.relname "
                 "FROM pg_class c JOIN pg_namespace n ON n.oid = c.relnamespace "
                 "WHERE c.relkind = 'r' "
-                "  AND n.nspname IN ('ref', 'bridge') "
+                "  AND (n.nspname IN ('ref', 'bridge') "
+                "       OR (n.nspname = 'salary' AND c.relname = 'currency_exchange_rates')) "
                 "  AND NOT c.relispartition "
                 "ORDER BY 1, 2"
             )

@@ -82,6 +82,7 @@ def _mock_session(
     existing_row: tuple | None,
     new_job_id: int = 999,
     existing_salary: tuple | None = None,
+    rate_to_usd: float | None = 1.0,
 ) -> MagicMock:
     """A fake Session whose execute() branches on the SQL text of each
     statement it receives, rather than call order (see module docstring
@@ -94,6 +95,10 @@ def _mock_session(
     only consulted on the update-changed path; a (salary_min, salary_max)
     tuple, or None to simulate no prior salary row (shouldn't normally
     happen for a job that already exists, but tested defensively).
+    `rate_to_usd` is what the dated-FX lookup against
+    salary.currency_exchange_rates returns (P1.6); 1.0 by default so USD
+    tests keep an identity conversion, and None simulates a currency with
+    no rate dated on/before the posting date.
     """
     session = MagicMock()
 
@@ -104,6 +109,8 @@ def _mock_session(
             result.first.return_value = existing_row
         elif sql.startswith("INSERT INTO core.jobs"):
             result.scalar.return_value = new_job_id
+        elif "FROM salary.currency_exchange_rates" in sql:
+            result.scalar.return_value = rate_to_usd
         elif "FROM salary.job_salaries" in sql and "SELECT salary_min" in sql:
             result.first.return_value = existing_salary
         return result
@@ -177,8 +184,8 @@ class TestSaveCleanedJobBranches:
         # content hash covers salary_min and salary_max, and not the
         # currency, the pay period or the normalised USD figures derived from
         # them. Without this, a job whose currency changed -- or whose
-        # conversion rate was added to _USD_CONVERSION_RATES afterwards --
-        # kept a stale salary row for ever.
+        # currency gained a dated rate in salary.currency_exchange_rates
+        # afterwards -- kept a stale salary row for ever.
         #
         # Measured 2026-10-20: adding an EGP rate left every already-persisted
         # forasna row with NULL normalised columns, and the re-scrape that
@@ -901,17 +908,15 @@ class TestPerRecordCurrencyAndPayPeriod:
     def test_unknown_currency_salary_normalizes_to_none_with_no_exchange_rate(
         self, monkeypatch, make_cleaned_job
     ) -> None:
-        """A salary in a currency with no entry in _USD_CONVERSION_RATES
-        must NOT be silently treated as an annual USD figure. The honest
-        result is normalized_annual_*_usd = None, not a wrong number.
-        (Originally written with GBP, which had no rate then; GBP got a
-        dated rate on 2026-10-05 when Reed's real GBP salaries started
-        normalizing, so EUR now carries the still-unrated case.)"""
+        """A salary in a currency with no dated rate at/before its posting
+        date must NOT be silently treated as an annual USD figure. The
+        honest result is normalized_annual_*_usd = None, not a wrong
+        number."""
         repo = JobRepository()
         monkeypatch.setattr(repo, "get_or_create_company", lambda *a, **k: 42)
         monkeypatch.setattr(repo, "get_currency_id_by_code", lambda *a, **k: 7)
         monkeypatch.setattr(repo, "get_employment_type_id_by_code", lambda *a, **k: None)
-        session = _mock_session(existing_row=None, new_job_id=999)
+        session = _mock_session(existing_row=None, new_job_id=999, rate_to_usd=None)
         job = make_cleaned_job(
             source_job_id="1",
             job_title="AI Engineer",
@@ -920,11 +925,14 @@ class TestPerRecordCurrencyAndPayPeriod:
             salary_disclosed=True,
             currency_iso_code="EUR",
             pay_period="daily",
+            posting_date=datetime(2026, 1, 15, 12, 0, tzinfo=UTC),
         )
 
         repo.save_cleaned_job(session, job, source_id=1, session_id=1)
 
         params = session.execute.call_args_list
+        fx_lookup = next(c for c in params if "FROM salary.currency_exchange_rates" in str(c.args[0]))
+        assert fx_lookup.args[1] == {"currency_id": 7, "posting_date": date(2026, 1, 15)}
         salary_insert = next(
             c.args[1] for c in params if " ".join(str(c.args[0]).split()).startswith("INSERT INTO salary.job_salaries")
         )
@@ -938,18 +946,14 @@ class TestPerRecordCurrencyAndPayPeriod:
         assert salary_insert["pay_period"] == "daily"
 
     def test_rated_currency_normalizes_with_conversion_and_annualization(self, monkeypatch, make_cleaned_job) -> None:
-        """The counterpart: a currency WITH a dated rate (GBP, added
-        2026-10-05 alongside the first real GBP salaries) is converted
-        and annualized -- daily GBP * 260 working days * rate_to_usd."""
-        from job_market_intel.normalization.salary_standardization import (
-            _USD_CONVERSION_RATES,
-        )
-
+        """A currency WITH a dated rate is converted and annualized --
+        daily GBP * 260 working days * the rate resolved for its posting
+        date (P1.6 replaced the static dict with salary.currency_exchange_rates)."""
         repo = JobRepository()
         monkeypatch.setattr(repo, "get_or_create_company", lambda *a, **k: 42)
         monkeypatch.setattr(repo, "get_currency_id_by_code", lambda *a, **k: 7)
         monkeypatch.setattr(repo, "get_employment_type_id_by_code", lambda *a, **k: None)
-        session = _mock_session(existing_row=None, new_job_id=999)
+        session = _mock_session(existing_row=None, new_job_id=999, rate_to_usd=1.27)
         job = make_cleaned_job(
             source_job_id="1",
             job_title="AI Engineer",
@@ -958,6 +962,7 @@ class TestPerRecordCurrencyAndPayPeriod:
             salary_disclosed=True,
             currency_iso_code="GBP",
             pay_period="daily",
+            posting_date=datetime(2026, 1, 15, 12, 0, tzinfo=UTC),
         )
 
         repo.save_cleaned_job(session, job, source_id=1, session_id=1)
@@ -966,10 +971,82 @@ class TestPerRecordCurrencyAndPayPeriod:
         salary_insert = next(
             c.args[1] for c in params if " ".join(str(c.args[0]).split()).startswith("INSERT INTO salary.job_salaries")
         )
-        expected_min = round(450 * 260 * _USD_CONVERSION_RATES["GBP"], 2)
-        expected_max = round(600 * 260 * _USD_CONVERSION_RATES["GBP"], 2)
+        expected_min = round(450 * 260 * 1.27, 2)
+        expected_max = round(600 * 260 * 1.27, 2)
         assert salary_insert["normalized_annual_min_usd"] == expected_min
         assert salary_insert["normalized_annual_max_usd"] == expected_max
+
+
+class TestDatedFxLookup:
+    """P1.6: rates are resolved by (currency_id, posting_date) from
+    salary.currency_exchange_rates, with carry-forward via the newest
+    rate_date <= posting_date."""
+
+    @staticmethod
+    def _fx_params(session: MagicMock) -> dict:
+        for call in session.execute.call_args_list:
+            if "FROM salary.currency_exchange_rates" in str(call.args[0]):
+                return call.args[1]
+        raise AssertionError("no dated FX lookup was executed")
+
+    def test_insert_lookup_uses_job_posting_date(self, monkeypatch, make_cleaned_job) -> None:
+        repo = JobRepository()
+        monkeypatch.setattr(repo, "get_or_create_company", lambda *a, **k: 42)
+        monkeypatch.setattr(repo, "get_currency_id_by_code", lambda *a, **k: 7)
+        monkeypatch.setattr(repo, "get_employment_type_id_by_code", lambda *a, **k: None)
+        session = _mock_session(existing_row=None, new_job_id=999, rate_to_usd=1.0)
+        job = make_cleaned_job(
+            source_job_id="1",
+            posting_date=datetime(2026, 6, 15, 12, 0, tzinfo=UTC),
+            salary_min=100000,
+            salary_max=150000,
+            salary_disclosed=True,
+        )
+
+        repo.save_cleaned_job(session, job, source_id=1, session_id=1)
+
+        assert self._fx_params(session) == {"currency_id": 7, "posting_date": date(2026, 6, 15)}
+
+    def test_existing_row_lookup_uses_stored_posting_date(self, monkeypatch, make_cleaned_job) -> None:
+        """Canonical identity keeps the original posting_date when a
+        publisher shifts its date, so the rate lookup must use the stored
+        date, not the freshly scraped one."""
+        repo = JobRepository()
+        monkeypatch.setattr(repo, "get_or_create_company", lambda *a, **k: 42)
+        monkeypatch.setattr(repo, "get_currency_id_by_code", lambda *a, **k: 7)
+        monkeypatch.setattr(repo, "get_employment_type_id_by_code", lambda *a, **k: None)
+        job = make_cleaned_job(
+            source_job_id="1",
+            job_title="Engineer",
+            salary_min=100000,
+            salary_max=150000,
+            salary_disclosed=True,
+            posting_date=datetime(2026, 6, 1, 12, 0, tzinfo=UTC),
+        )
+        matching_hash = compute_job_content_hash(
+            job_title=job.job_title,
+            company_name=job.company_name,
+            description_clean=job.description_clean,
+            location_cleaned=job.location_cleaned,
+            salary_min=job.salary_min,
+            salary_max=job.salary_max,
+        )
+        session = _mock_session(
+            existing_row=(123, date(2026, 1, 1), matching_hash),
+            rate_to_usd=2.0,
+        )
+
+        status = repo.save_cleaned_job(session, job, source_id=1, session_id=1)
+
+        assert status == "unchanged"
+        assert self._fx_params(session) == {"currency_id": 7, "posting_date": date(2026, 1, 1)}
+        salary_update = next(
+            c.args[1]
+            for c in session.execute.call_args_list
+            if " ".join(str(c.args[0]).split()).startswith("UPDATE salary.job_salaries")
+        )
+        assert salary_update["normalized_annual_min_usd"] == 200000.0
+        assert salary_update["normalized_annual_max_usd"] == 300000.0
 
 
 class TestClosingDateThreading:

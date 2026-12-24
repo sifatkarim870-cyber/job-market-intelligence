@@ -185,9 +185,15 @@ Nothing auto-merges entities or invents taxonomy terms.
 | Dedup | title+company+date-window cross-source match → `is_duplicate_of` | 5,102 rows (0.6%) flagged; 0 natural-key duplicate groups |
 | Company resolution | pg_trgm similarity → alias candidates; never auto-merged | 79.8% real employer; 5.9% sentinel; 14.3% Unknown employer |
 | Skill extraction | regex over `ref.skills` (524 skills) on description text | 454,257 (56.0%) |
-| Salary standardization | pay period × 30 static currency rates → USD annual | 142,959 (17.6%) disclosed amounts; 109,514 (13.5%) USD-normalized |
+| Salary standardization | pay period × dated FX rate → USD annual | 142,959 (17.6%) disclosed amounts; 109,514 (13.5%) USD-normalized |
 | Geographic resolution | split `"Berlin, Germany · Remote"` → `ref.locations` | 802,952 (98.9%); 120 countries |
 | Title classification | local embeddings → a 2,104-title taxonomy, plus deny-list | 811,632 attempted (100%); 405,670 matched (50.0%); avg confidence 0.741 |
+
+The salary USD-normalized count above is from the 2026-12-23 published
+snapshot (pre-P1.6 static-rate era). P1.6 dated-FX re-normalization on the live
+2026-12-24 DB covers **145,050** bounded rows with a currency (out of 145,440
+bounded; 390 have NULL currency and stay unnormalized); the next corpus export
+carries the updated figures.
 
 Translation is local (NLLB-200): descriptions on Kaggle GPU, published as an
 additive overlay; titles were backfilled locally. No hosted LLM API, so no
@@ -196,9 +202,12 @@ per-row cost.
 Provenance is **partial**: `title_classified_by` is set for all 811,632 rows
 (hybrid 655,375 / embedding 156,253 / legacy 4), but `translated_by` is NULL for
 **673,408 of 811,632 rows (83.0%; older backfills did not stamp it)**, and FX
-normalization uses a static in-code table (30 currency rates;
-`salary.currency_exchange_rates` is empty) so no per-row `fx_date` is stored.
-The dataset card states these gaps; it does not claim full provenance.
+normalization resolves the newest dated row in `salary.currency_exchange_rates`
+with `rate_date <= posting_date` (populated by `scripts/sync_fx_rates.py`,
+provenance in `source`; USD is the identity, IRT is derived from IRR). No
+per-row `fx_date` column is stored, so the effective rate date is recoverable
+only through that carry-forward join. The dataset card states these gaps; it
+does not claim full provenance.
 
 ## Limitations
 

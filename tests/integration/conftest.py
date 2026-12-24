@@ -58,7 +58,7 @@ import os
 from collections.abc import Iterator
 
 import pytest
-from sqlalchemy import Connection
+from sqlalchemy import Connection, text
 from sqlalchemy.orm import Session
 
 from job_market_intel.db import engine as engine_module
@@ -136,6 +136,18 @@ def db_session(db_connection: Connection) -> Iterator[Session]:
 
     seed_currencies(db_connection)
     seed_sources(db_connection)
+    # P1.6: salary normalization resolves dated rows from
+    # salary.currency_exchange_rates. Seed a USD identity rate dated well
+    # before every test posting date so default USD salaries normalize;
+    # dated-FX tests add their own currency rows and roll back with the
+    # transaction.
+    db_connection.execute(
+        text(
+            "INSERT INTO salary.currency_exchange_rates (currency_id, rate_date, rate_to_usd, source) "
+            "SELECT currency_id, DATE '2020-01-01', 1, 'test: USD=1' "
+            "FROM ref.currencies WHERE iso_code = 'USD'"
+        )
+    )
 
     session = Session(bind=db_connection)
     yield session
