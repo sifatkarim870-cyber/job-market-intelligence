@@ -101,10 +101,16 @@ no language **16,485 (2.0%)**, Portuguese **13,308 (1.6%)**, Georgian **8,688
 - **Not globally representative.** **41.5%** of rows have no resolved country;
   English (51.8%) and Persian (10.1%) dominate language. Do not use it for
   cross-country comparisons without weighting or a country-specific subset.
-- **Employer identity is incomplete.** **48,028 rows (5.9%)** still point at the
-  historical CI-merge sentinel; the employer was not exported before 2026-11-04
-  and cannot be recovered from the corpus. A further **115,726 rows (14.3%)** are
-  `Unknown employer`. Real employer resolves for **647,878 rows (79.8%)**.
+- **Employer identity.** On the live 2026-12-24 table, **744,530 rows (91.0%)**
+  resolve to a real employer; **73,504 rows (9.0%)** point at one of three
+  flagged placeholder companies (`is_placeholder = true`; P1.9 migration):
+  `(unknown -- merged from CI shard)` 47,577 (the employer was not exported
+  before 2026-11-04 and is not recoverable from the corpus URL patterns' 0
+  hits), `Confidential employer` 15,470 (board withheld it), `Unknown
+  employer` 10,457 (non-ATS cleaners with no employer text). P1.9 additionally
+  resolved **102,066 `*_careers` ATS rows** to their employers (from the
+  board's registered name; 1,784 companies created) and backfilled
+  website/domain for 229 companies whose ATS host is employer-specific.
 - **Dates.** **174,239 rows (21.5%)** use the first scrape date because the
   publisher supplied none. Filter `posting_date_source = 'source'` for
   time-series work; same-day postings from dated boards are conservatively

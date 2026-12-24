@@ -218,8 +218,14 @@ does not claim full provenance.
 
 - **Not globally representative:** 41.5% of rows have no resolved country;
   English 51.8%, Persian 10.1%, German 7.9%, Spanish 5.5% dominate language.
-- **Employer identity is incomplete:** 5.9% historical CI-merge sentinel +
-  14.3% `Unknown employer`; real employer resolves for 79.8%.
+- **Employer identity is incomplete:** after P1.9 (2026-12-24), **73,504 rows
+  (9.0%)** point at a flagged placeholder company — `(unknown -- merged from CI
+  shard)` 47,577, `Confidential employer` 15,470, `Unknown employer` 10,457 —
+  while **102,066 `*_careers` ATS rows were resolved to their real employers**
+  (the board's registered name; e.g. "Cvshealth", "Hitachi"; 1,784 companies
+  created). The three sentinel/placeholder companies carry
+  `core.companies.is_placeholder = true` (analytics can exclude/downweight).
+  Real employer now resolves for **744,530 rows (91.0%)** (was 79.8%).
 - **Dates:** 21.5% use the first scrape date (`scrape_fallback`); filter
   `posting_date_source = 'source'` for time-series work. The latest
   `posting_date` is 2027-02-01 (future-dated postings exist).
