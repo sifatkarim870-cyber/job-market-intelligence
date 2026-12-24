@@ -31,7 +31,7 @@ import pytest
 from job_market_intel.cleaning.jobbank_cleaner import JobBankCleaner
 from job_market_intel.scrapers.jobbank.client import JobBankClient
 from job_market_intel.scrapers.jobbank.exceptions import JobBankParseError
-from job_market_intel.scrapers.jobbank.parser import JobBankParser, _parse_money
+from job_market_intel.scrapers.jobbank.parser import JobBankParser, _extract_salary, _parse_money
 
 # Trimmed from a real posting page fetched 2026-10-14 (posting 50483505).
 REAL_HTML = """
@@ -126,6 +126,40 @@ class TestParserSalary:
         html = "<html><body><h1>Title</h1><div class='job-posting-details'>" + "y" * 400 + "</div></body></html>"
         job = JobBankParser().parse("1", html)
         assert job.salary_min is None
+
+
+class TestExtractSalaryPrecedence:
+    """P1.7: budget-authority lines and the k-suffix figures behind them.
+
+    The four stored Job Bank >$1M outliers came from "Budgetary
+    responsibility" lines; the real figures are period-carrying salary
+    lines such as "$130k-$150k a year" and "$51.00 HOUR".
+    """
+
+    def test_period_carrying_range_beats_an_earlier_budget_line(self):
+        body = "Budgetary responsibility: $1,500,000 to $2,000,000\n\nSalary: $130k-$150k a year"
+        text, lo, hi, period = _extract_salary(body)
+        assert (lo, hi) == (130000.0, 150000.0)
+        assert period == "yearly"
+        assert "Budgetary" not in (text or "")
+
+    def test_budget_line_alone_yields_no_salary(self):
+        text, lo, hi, _period = _extract_salary("Budgetary responsibility: $4,000,000 to $5,000,000")
+        assert text is None and lo is None and hi is None
+
+    def test_hour_figure_twice_budget_word_on_other_lines(self):
+        body = "We manage budget: $4,000,000.\nPay is $50.13 HOUR."
+        _text, lo, _hi, period = _extract_salary(body)
+        assert lo == 50.13
+        assert period == "hourly"
+
+    def test_k_suffix_expands_to_thousands_in_parse_money(self):
+        assert _parse_money("$130k-$150k a year")[:2] == (130000.0, 150000.0)
+        assert _parse_money("$1.5M")[0] == 1500000.0
+
+    def test_median_wage_still_never_becomes_a_salary(self):
+        _text, lo, _hi, _period = _extract_salary("Median wage 50.26 $/hour in this occupation")
+        assert lo is None
 
 
 class TestParserFields:

@@ -26,8 +26,8 @@ from .exceptions import JobBankParseError
 #: period word varies ("$", "/", "per ", "a ", or nothing), so all are allowed.
 #: The first version matched only the empty case and returned None for every
 _SALARY_RE = re.compile(
-    r"(?P<lo>\$?\s?\d[\d,]*\.?\d*)\s*(?:-|â€“|to)?\s*"
-    r"(?P<hi>\$?\s?\d[\d,]*\.?\d*)?"
+    r"(?P<lo>\$?\s?\d[\d,]*\.?\d*\s?[km]?)\s*(?:-|â€“|to)?\s*"
+    r"(?P<hi>\$?\s?\d[\d,]*\.?\d*\s?[km]?)?"
     r"(?:\s*\$?\s*/?\s*(?:(?:per|a|an)\s+)?)?"
     r"(?P<per>hour|hourly|daily|day|weekly|week|monthly|month|annually|annual|year|yearly)?",
     re.I,
@@ -59,11 +59,46 @@ _MEDIAN_WAGE_RE = re.compile(r"median wage", re.I)
 #: Where the median-wage block sits, so a bare "50.26 $/hour" nearby is
 #: recognised as occupational furniture rather than the posting's own pay.
 _MEDIAN_WAGE_NEAR = re.compile(r"median wage", re.I)
+#: Management-frame lines ("Budgetary responsibility: $1,200,000 ...") quote the
+#: job's budget authority, not its pay -- before this filter the stored
+#: outliers for four Job Bank postings came from exactly those lines.
+_BUDGET_CONTEXT_RE = re.compile(r"budg\w*|responsib\w*", re.I)
+
+#: A range figure with no declared period -- used only as a fallback after
+#: period-carrying figures (a real posting always names its cadence).
+_RANGE_FIGURE_RE = re.compile(
+    r"\$?\s?\d[\d,]*\.?\d*\s?[km]?\s*(?:-|to)\s*\$?\s?\d[\d,]*\.?\d*\s?[km]?",
+    re.I,
+)
+#: A single figure that names its cadence ("$80,080 yearly").
+_SINGLE_FIGURE_PERIOD_RE = re.compile(
+    r"\$?\s?\d[\d,]*\.?\d*\s?[km]?\s*\$?\s*(?:per\s+)?(?:hour|hourly|daily|weekly|monthly|annually|annual|year|yearly)",
+    re.I,
+)
 #: "Title posted on Talent.com -\nSr Software Developer (Lead) - EN 178"
 _TITLE_RE = re.compile(r"Title posted on [^\n]*?-\s*\n\s*(.+)", re.I)
 _DEADLINE_RE = re.compile(r"application deadline:\s*([A-Z][a-z]{2}\s+\d{1,2}\s+\d{1,2}:\d{2}\s*[AP]M)", re.I)
 _POSTED_RE = re.compile(r"posted on\s+\n?\s*([A-Z][a-z]+\s+\d{1,2},\s+\d{4})", re.I)
 _DATE_RE = re.compile(r"\b(\d{4}-\d{2}-\d{2})\b")
+
+
+def _money_number(raw: str) -> float | None:
+    """A printed money token as a number, honouring k/m suffixes.
+
+    Job Bank prints "$130k-150k a year" and "$80,080 annually" in the same
+    body; float() would read "130k" as 130, understating a salary by 1000x.
+    """
+    token = (raw or "").replace("$", "").replace(",", "").strip().lower()
+    if not token:
+        return None
+    try:
+        if token.endswith("k"):
+            return float(token[:-1]) * 1000
+        if token.endswith("m"):
+            return float(token[:-1]) * 1_000_000
+        return float(token)
+    except ValueError:
+        return None
 
 
 def _parse_money(text: str) -> tuple[float | None, float | None, str | None]:
@@ -73,16 +108,10 @@ def _parse_money(text: str) -> tuple[float | None, float | None, str | None]:
     m = _SALARY_RE.search(text)
     if not m:
         return None, None, None
-    try:
-        lo = float(m.group("lo").replace("$", "").replace(",", "").strip())
-    except ValueError:
+    lo = _money_number(m.group("lo"))
+    if lo is None:
         return None, None, None
-    hi = None
-    if m.group("hi"):
-        try:
-            hi = float(m.group("hi").replace("$", "").replace(",", "").strip())
-        except ValueError:
-            hi = None
+    hi = _money_number(m.group("hi")) if m.group("hi") else None
     period = m.group("per")
     return lo, hi, (_PERIOD_MAP.get(period.lower()) if period else None)
 
@@ -235,38 +264,72 @@ def _extract_dates(body: str) -> tuple[date | None, date | None]:
     return posted, deadline
 
 
+def _line_window(body: str, start: int, end: int) -> str:
+    """The whole text line holding ``body[start:end]``.
+
+    Context filters (budget/median-wage furniture) must judge the figure's
+    own line, not a fixed character window -- a posting's "Budgetary
+    responsibility" paragraph can sit far above its salary line.
+    """
+    line_start = body.rfind("\n", 0, start) + 1
+    line_end = body.find("\n", end)
+    if line_end == -1:
+        line_end = len(body)
+    return body[line_start:line_end]
+
+
 def _extract_salary(body: str) -> tuple[str | None, float | None, float | None, str | None]:
-    """Find this posting's own pay, not the occupation's median wage.
+    """Find this posting's own pay, not median-wage or budget furniture.
 
     Split out of ``parse`` because the decision has two branches and the whole
-    method was over the complexity limit. The distinction that matters: Job
-    Bank prints a "Median wage ... 50.26 $/hour" block describing the
-    OCCUPATION on every posting. Reading that as the job's salary would write a
-    plausible, wrong number into every Canadian row -- which is exactly what
-    the first live run did before this was separated out.
+    method was over the complexity limit. Two traps on a Job Bank page can be
+    read as a salary:
+
+    - the OCCUPATION's "Median wage ... 50.26 $/hour" block, printed on every
+      posting; and
+    - management-frame lines such as "Budgetary responsibility: $1,200,000 -
+      $1,500,000", which quote the job's budget authority, not pay.
+
+    Both would write a plausible, wrong figure into Canadian rows -- the median
+    wage did exactly that on the first live run, and the budget lines produced
+    the four stored >$1M outliers measured in P1.7. A figure that names its own
+    cadence (hour/hourly/day/daily/week/weekly/month/monthly/annual/annually/
+    year/yearly) is this posting's strongest pay signal, so it is preferred over
+    a bare range.
     """
-    ranges = re.findall(
-        r"\$?\s?\d[\d,]*\.?\d*\s*(?:-|–|to)\s*\$?\s?\d[\d,]*\.?\d*"
-        r"(?:\s*\$?\s*(?:per\s+)?(?:hour|hourly|daily|weekly|monthly|"
-        r"annually|annual|year|yearly))?",
-        body,
-    )
-    if not ranges and not _MEDIAN_WAGE_NEAR.search(body or ""):
-        # A single figure is a real salary only when it is not the median-wage
-        # furniture this page is full of.
-        single = re.search(
-            r"\$?\s?\d[\d,]*\.?\d*\s*\$?\s*(?:per\s+)?"
-            r"(hour|hourly|daily|weekly|monthly|annually|annual|year|yearly)",
-            body,
-            re.I,
-        )
+    body = body or ""
+    # Best signal first: a figure (single or range) that parses with a named
+    # pay period, outside any budget/median-wage context.
+    for m in _SALARY_RE.finditer(body):
+        if not m.group("per"):
+            continue
+        window = _line_window(body, m.start(), m.end())
+        if _BUDGET_CONTEXT_RE.search(window) or _MEDIAN_WAGE_NEAR.search(window):
+            continue
+        text = m.group(0).strip()
+        lo, hi, period = _parse_money(text)
+        if lo is not None and period is not None:
+            return text, lo, hi, period
+    # Fall back: any range-like figure outside the furniture, then a single
+    # period-carrying figure (pre-P1.7 behaviour, minus the budget trap).
+    ranges = _RANGE_FIGURE_RE.findall(body)
+    if ranges:
+        for rng in ranges:
+            at = body.find(rng)
+            window = _line_window(body, at, at + len(rng))
+            if _BUDGET_CONTEXT_RE.search(window) or _MEDIAN_WAGE_NEAR.search(window):
+                continue
+            lo, hi, period = _parse_money(rng.strip())
+            if lo is not None:
+                return rng.strip(), lo, hi, period
+    if not _MEDIAN_WAGE_NEAR.search(body):
+        single = _SINGLE_FIGURE_PERIOD_RE.search(body)
         if single:
-            ranges = [single.group(0)]
-    if not ranges:
-        return None, None, None, None
-    text = ranges[0].strip()
-    lo, hi, period = _parse_money(text)
-    return text, lo, hi, period
+            text = single.group(0).strip()
+            lo, hi, period = _parse_money(text)
+            if lo is not None:
+                return text, lo, hi, period
+    return None, None, None, None
 
 
 def _value_after_label(flat: str, labels: tuple[str, ...]) -> str | None:

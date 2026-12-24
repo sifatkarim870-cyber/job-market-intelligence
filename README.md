@@ -189,11 +189,16 @@ Nothing auto-merges entities or invents taxonomy terms.
 | Geographic resolution | split `"Berlin, Germany · Remote"` → `ref.locations` | 802,952 (98.9%); 120 countries |
 | Title classification | local embeddings → a 2,104-title taxonomy, plus deny-list | 811,632 attempted (100%); 405,670 matched (50.0%); avg confidence 0.741 |
 
-The salary USD-normalized count above is from the 2026-12-23 published
-snapshot (pre-P1.6 static-rate era). P1.6 dated-FX re-normalization on the live
-2026-12-24 DB covers **145,050** bounded rows with a currency (out of 145,440
-bounded; 390 have NULL currency and stay unnormalized); the next corpus export
-carries the updated figures.
+The salary USD-normalized count above is from the live 2026-12-24 DB after
+P1.6 dated-FX re-normalization and the P1.7 remediation: **145,419** bounded
+rows with a currency are normalized (out of 145,440 bounded; 21 disclosed
+bounded rows with NULL currency stay unnormalized and are documented, not
+guessed). P1.7's two fixes mattered: the 369 Computrabajo Peru rows that had
+no `ref.currencies` row for PEN are now normalized (145,050 → 145,419), and
+every row whose normalized annual bound exceeds $1,000,000 carries
+`is_salary_outlier = true` with a closed-set `salary_outlier_reason`
+(166 flagged, **0 unflagged** — enforced by CHECK constraints in the schema).
+The next corpus export carries the updated figures.
 
 Translation is local (NLLB-200): descriptions on Kaggle GPU, published as an
 additive overlay; titles were backfilled locally. No hosted LLM API, so no

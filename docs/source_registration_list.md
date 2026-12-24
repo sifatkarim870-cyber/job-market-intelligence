@@ -27,6 +27,19 @@ below records which, before the historical tables.
 > `salary.currency_exchange_rates` populated by `scripts/sync_fx_rates.py` and
 > resolved by the newest `rate_date <= posting_date` (see
 > `normalization/salary_standardization.py`).
+>
+> **Note (P1.7, 2026-12-24):** the Computrabajo entries below (and the
+> Serbian boards) registered home-market currencies that had no
+> `ref.currencies` row — BOB/PEN/PYG/RSD are added in
+> `migrations/add_latam_currencies.sql` — and the four Latin-American
+> Computrabajo configs (`bo`, `cr`, `py`, `pe`) now set
+> `prefer_config_currency: true` because those boards' own JSON-LD emits a
+> `baseSalary.currency` of `USD` next to local-currency values
+> (cr's config previously said `USD` and is corrected to `CRC`). Stored rows
+> whose currency was that mislabel were relabelled and re-normalized by
+> `scripts/backfill_salary_usd.py`; anything that still annualizes above
+> $1M USD is flagged `is_salary_outlier` (see
+> `migrations/add_salary_outlier_flags.sql`).
 
 ## STATUS RECONCILIATION -- 2026-11-13
 

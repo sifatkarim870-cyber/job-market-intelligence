@@ -186,6 +186,16 @@ CURRENCIES: list[dict] = [
     # monthly wage in tugrik, so a MNT rate is added to
     # salary_standardization.py (1 USD ~ 3,400 MNT).
     {"iso_code": "MNT", "currency_name": "Mongolian Tugrik", "symbol": "MNT"},
+    # P1.7: the 2026 bulk HTML-scraper registrations named home-market
+    # currencies with no ref row, so those boards stored NULL currency_ids
+    # (get_currency_id_by_code logs a warning and returns None) and their
+    # disclosed amounts could never normalize. BOB/PEN/PYG are the
+    # Computrabajo Bolivia/Peru/Paraguay siblings; RSD is named by the
+    # three Serbian boards (helloworld_rs, nsz_gov_rs, poslovi_infostud_com).
+    {"iso_code": "BOB", "currency_name": "Bolivian Boliviano", "symbol": "Bs"},
+    {"iso_code": "PEN", "currency_name": "Peruvian Sol", "symbol": "S/"},
+    {"iso_code": "PYG", "currency_name": "Paraguayan Guarani", "symbol": "Gs"},
+    {"iso_code": "RSD", "currency_name": "Serbian Dinar", "symbol": "RSD"},
 ]
 
 

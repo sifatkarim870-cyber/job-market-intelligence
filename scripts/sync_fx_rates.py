@@ -305,8 +305,18 @@ def find_uncovered_pairs(
 
 def _load_targets(
     session: Session,
+    extra_currencies: Sequence[str] = (),
 ) -> tuple[dict[str, int], list[date], list[tuple[int, date]], int]:
-    """Read used currencies, target dates, required pairs and null-currency count."""
+    """Read used currencies, target dates, required pairs and null-currency count.
+
+    ``extra_currencies`` (ISO codes, e.g. BOB/PEN/PYG just added to
+    ``ref.currencies`` by the P1.7 migration but not yet attached to any
+    salary row) are included in the currency map so the sync writes dated
+    rates for them too -- a remediation backfill that only relabels stored
+    rows *after* rates exist needs the rates first. Pairs/dates still come
+    from the salary rows that exist today, which already span every posting
+    date in the corpus.
+    """
     currencies = {
         str(iso): int(currency_id)
         for currency_id, iso in session.execute(
@@ -318,6 +328,21 @@ def _load_targets(
             )
         ).all()
     }
+    if extra_currencies:
+        extras = {
+            str(iso): int(currency_id)
+            for currency_id, iso in session.execute(
+                text("SELECT currency_id, iso_code FROM ref.currencies WHERE UPPER(iso_code) = ANY(:codes)"),
+                {"codes": [code.upper() for code in extra_currencies]},
+            ).all()
+        }
+        missing = sorted({code.upper() for code in extra_currencies} - set(extras))
+        if missing:
+            raise SystemExit(
+                f"—extra-currencies references codes with no ref.currencies row: {', '.join(missing)}; "
+                "apply migrations/add_latam_currencies.sql first"
+            )
+        currencies.update(extras)
     required_pairs = [
         (int(currency_id), posting_date)
         for currency_id, posting_date in session.execute(
@@ -455,21 +480,29 @@ def main(argv: list[str] | None = None) -> int:
     parser.add_argument("--dry-run", action="store_true", help="fetch and verify coverage, write nothing")
     parser.add_argument("--apply", action="store_true", help="upsert the fetched rate rows")
     parser.add_argument("--workers", type=int, default=8, help="concurrent date fetches (default 8)")
+    parser.add_argument(
+        "--extra-currencies",
+        default="",
+        help="comma-separated ISO codes to rate even when no salary row uses them yet "
+        "(P1.7: BOB,PEN,PYG for the Computrabajo currency remediation)",
+    )
     args = parser.parse_args(argv)
     if not args.dry_run and not args.apply:
         parser.error("pass --dry-run or --apply")
     if args.dry_run and args.apply:
         parser.error("pass only one of --dry-run / --apply")
+    extra_currencies = tuple(code.strip().upper() for code in args.extra_currencies.split(",") if code.strip())
 
     engine = get_engine()
     with Session(engine) as session:
-        currencies, target_dates, required_pairs, null_currency_rows = _load_targets(session)
+        currencies, target_dates, required_pairs, null_currency_rows = _load_targets(session, extra_currencies)
         existing, existing_dates = _load_existing(session)
 
     logger.info(
-        "targets: {} used currencies, {} rate dates <= {}, {:,} required (currency, posting_date) pairs; "
+        "targets: {} used currencies{}, {} rate dates <= {}, {:,} required (currency, posting_date) pairs; "
         "{:,} disclosed bounded rows with NULL currency are out of FX reach",
         len(currencies),
+        f" (incl. extras {', '.join(extra_currencies)})" if extra_currencies else "",
         len(target_dates),
         date.today(),
         len(required_pairs),

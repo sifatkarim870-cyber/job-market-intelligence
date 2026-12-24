@@ -1,4 +1,4 @@
-"""Salary/currency normalization (Step 27; dated FX in P1.6).
+"""Salary/currency normalization (Step 27; dated FX in P1.6; outliers in P1.7).
 
 Where this fits: the design doc's own words on ``salary.job_salaries`` --
 "``normalized_annual_min_usd``/``normalized_annual_max_usd``: computed --
@@ -104,6 +104,66 @@ _ANNUALIZATION_MULTIPLIERS: dict[str, float] = {
     "monthly": 12.0,
     "yearly": 1.0,
 }
+
+# P1.7 salary-outlier rule
+# ------------------------
+# A salary row is an outlier when either normalized annual bound exceeds
+# this threshold. Persisted on ``salary.job_salaries`` as
+# ``is_salary_outlier`` + ``salary_outlier_reason`` (see
+# ``migrations/add_salary_outlier_flags.sql``); the schema also enforces the
+# same rule in SQL (``ck_job_salaries_outlier_flagged_above_1m``), so a row
+# above the threshold can never be silently unflagged. Reasons are
+# constrained to the closed set below; ``suspected_currency_mislabel`` /
+# ``suspected_period_mislabel`` are assigned only by the P1.7 remediation
+# backfill (``scripts/backfill_salary_usd.py``) where source-level evidence
+# shows a board's values are local-currency/hourly-scale but were stored as
+# USD/yearly -- flagging rather than silently capping preserves the raw
+# figure for review.
+SALARY_OUTLIER_THRESHOLD_USD = Decimal("1_000_000")
+
+OUTLIER_REASON_ANNUALIZED_OVER_1M = "annualized_over_1m_usd"
+OUTLIER_REASON_SUSPECTED_CURRENCY_MISLABEL = "suspected_currency_mislabel"
+OUTLIER_REASON_SUSPECTED_PERIOD_MISLABEL = "suspected_period_mislabel"
+
+_SALARY_OUTLIER_REASONS = frozenset(
+    {
+        OUTLIER_REASON_ANNUALIZED_OVER_1M,
+        OUTLIER_REASON_SUSPECTED_CURRENCY_MISLABEL,
+        OUTLIER_REASON_SUSPECTED_PERIOD_MISLABEL,
+    }
+)
+
+
+def classify_salary_outlier(
+    normalized_min_usd: int | float | Decimal | None,
+    normalized_max_usd: int | float | Decimal | None,
+    *,
+    reason_hint: str | None = None,
+) -> tuple[bool, str | None]:
+    """Classify normalized salary bounds against the P1.7 $1M threshold.
+
+    Rule (also enforced by the schema):
+        ``max(normalized_min_usd, normalized_max_usd) > 1,000,000``
+        ``   => is_salary_outlier`` with a documented reason.
+
+    The reason defaults to ``annualized_over_1m_usd``; the remediation
+    backfill passes ``suspected_currency_mislabel``/``suspected_period_mislabel``
+    where source-level evidence identified the over-threshold value as a
+    currency/period labelling bug rather than a genuine claim. Unknown hints
+    fall back to the default so the flag still satisfies the schema
+    flag/reason consistency constraint. Rows with no normalized bounds are
+    never outliers.
+
+    Returns:
+        ``(is_salary_outlier, salary_outlier_reason)``.
+    """
+    if normalized_min_usd is None and normalized_max_usd is None:
+        return False, None
+    highest = max(float(v) for v in (normalized_min_usd, normalized_max_usd) if v is not None)
+    if highest <= float(SALARY_OUTLIER_THRESHOLD_USD):
+        return False, None
+    reason = reason_hint if reason_hint in _SALARY_OUTLIER_REASONS else OUTLIER_REASON_ANNUALIZED_OVER_1M
+    return True, reason
 
 
 def resolve_rate_to_usd(

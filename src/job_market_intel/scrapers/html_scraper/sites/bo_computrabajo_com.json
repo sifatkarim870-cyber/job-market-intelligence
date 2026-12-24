@@ -25,6 +25,7 @@
   "request_timeout_seconds": 30,
   "inter_request_delay_seconds": 2.0,
   "currency_iso_code": "BOB",
+  "prefer_config_currency": true,
   "pay_period": "monthly",
   "country_fallback": "Bolivia"
 }

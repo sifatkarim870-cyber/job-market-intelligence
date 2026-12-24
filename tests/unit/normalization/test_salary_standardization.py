@@ -16,6 +16,10 @@ from decimal import Decimal
 from unittest.mock import MagicMock
 
 from job_market_intel.normalization.salary_standardization import (
+    OUTLIER_REASON_ANNUALIZED_OVER_1M,
+    OUTLIER_REASON_SUSPECTED_CURRENCY_MISLABEL,
+    OUTLIER_REASON_SUSPECTED_PERIOD_MISLABEL,
+    classify_salary_outlier,
     normalize_annual_salary,
     resolve_rate_to_usd,
 )
@@ -140,3 +144,69 @@ class TestResolveRateToUsd:
         assert resolve_rate_to_usd(session, None, date(2026, 12, 22)) is None
         assert resolve_rate_to_usd(session, 99, None) is None
         session.execute.assert_not_called()
+
+
+class TestOutlierClassification:
+    """P1.7: every normalized bound > $1M is flagged with a documented reason."""
+
+    def test_under_threshold_is_not_an_outlier(self) -> None:
+        flag, reason = classify_salary_outlier(90_000, 120_000)
+        assert flag is False
+        assert reason is None
+
+    def test_exactly_one_million_is_not_an_outlier(self) -> None:
+        flag, reason = classify_salary_outlier(999_999.99, 1_000_000)
+        assert flag is False
+        assert reason is None
+
+    def test_over_threshold_default_reason(self) -> None:
+        flag, reason = classify_salary_outlier(800_000, 1_200_000)
+        assert flag is True
+        assert reason == OUTLIER_REASON_ANNUALIZED_OVER_1M
+
+    def test_min_above_threshold_also_flags(self) -> None:
+        flag, reason = classify_salary_outlier(2_500_000, None)
+        assert flag is True
+        assert reason == OUTLIER_REASON_ANNUALIZED_OVER_1M
+
+    def test_max_above_threshold_single_bound(self) -> None:
+        flag, _reason = classify_salary_outlier(None, 30_000_000)
+        assert flag is True
+
+    def test_no_normalized_bounds_is_never_an_outlier(self) -> None:
+        flag, reason = classify_salary_outlier(None, None)
+        assert flag is False
+        assert reason is None
+
+    def test_reason_hint_is_preserved_when_known(self) -> None:
+        flag, reason = classify_salary_outlier(
+            1,
+            2_000_000,
+            reason_hint=OUTLIER_REASON_SUSPECTED_CURRENCY_MISLABEL,
+        )
+        assert flag is True
+        assert reason == OUTLIER_REASON_SUSPECTED_CURRENCY_MISLABEL
+
+    def test_period_mislabel_hint(self) -> None:
+        _flag, reason = classify_salary_outlier(
+            1,
+            2_000_000,
+            reason_hint=OUTLIER_REASON_SUSPECTED_PERIOD_MISLABEL,
+        )
+        assert reason == OUTLIER_REASON_SUSPECTED_PERIOD_MISLABEL
+
+    def test_unknown_hint_falls_back_to_default(self) -> None:
+        flag, reason = classify_salary_outlier(1, 2_000_000, reason_hint="not-a-documented-reason")
+        assert flag is True
+        assert reason == OUTLIER_REASON_ANNUALIZED_OVER_1M
+
+    def test_hint_does_not_apply_below_threshold(self) -> None:
+        flag, reason = classify_salary_outlier(1, 10_000, reason_hint=OUTLIER_REASON_SUSPECTED_CURRENCY_MISLABEL)
+        assert flag is False
+        assert reason is None
+
+    def test_decimal_bounds_are_accepted(self) -> None:
+        flag, _reason = classify_salary_outlier(Decimal("500000"), Decimal("2000000.50"))
+        assert flag is True
+        flag2, _r2 = classify_salary_outlier(Decimal("500000"), Decimal("900000.50"))
+        assert flag2 is False

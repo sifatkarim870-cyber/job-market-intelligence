@@ -307,6 +307,18 @@ class SiteConfig(BaseModel):
     inter_request_delay_seconds: float = Field(default=0.1, ge=0.0)
     currency_iso_code: str = Field(default="USD", description="Default currency")
     pay_period: str = Field(default="monthly", description="Default pay period")
+    #: Some boards emit a schema.org ``baseSalary`` whose ``currency`` says USD
+    #: while the numeric value is clearly the home-market currency (measured
+    #: on the Latin-American Computrabajo platforms: a Paraguay posting stored
+    #: 30,440,000 "USD" monthly whose scale is guaranies). By default the
+    #: ad's own published currency wins over the board default, which is right
+    #: for most boards (an NZ hourly wage must not be stamped NZD default).
+    #: Opting in makes a board's configured currency always win, so those
+    #: mislabelled payloads are stored in the home currency instead of USD.
+    #: Only set on boards verified to mislabel currency in their own payloads.
+    prefer_config_currency: bool = Field(
+        default=False, description="Ignore the ad's published currency; always use the site default"
+    )
     country_fallback: str = Field(default="", description="Fallback country name")
     #: The quality gate drops a parsed record whose body is shorter than this,
     #: because an auto-generated listing that links to navigation yields a page

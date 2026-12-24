@@ -14,9 +14,15 @@ from decimal import Decimal
 
 import pytest
 from sqlalchemy import text
+from sqlalchemy.exc import IntegrityError
 
 from job_market_intel.db.job_repository import JobRepository
-from job_market_intel.normalization.salary_standardization import resolve_rate_to_usd
+from job_market_intel.normalization.salary_standardization import (
+    OUTLIER_REASON_ANNUALIZED_OVER_1M,
+    OUTLIER_REASON_SUSPECTED_CURRENCY_MISLABEL,
+    classify_salary_outlier,
+    resolve_rate_to_usd,
+)
 
 pytestmark = pytest.mark.requires_live_db
 
@@ -98,3 +104,110 @@ class TestDatedFxLookupIntegration:
         assert row is not None
         assert float(row[0]) == round(5000 * 12 * 1.10, 2)
         assert float(row[1]) == round(7000 * 12 * 1.10, 2)
+
+
+class TestOutlierFlagsIntegration:
+    """P1.7: the $1M rule is enforced by the repository writes AND by SQL."""
+
+    def test_over_threshold_salary_is_flagged_on_insert(self, db_session, make_cleaned_job) -> None:
+        repo = JobRepository()
+        source_id = repo.get_source_id_by_code(db_session, "remoteok")
+        session_id = repo.create_scraping_session(db_session, source_id)
+        # db_session's fixture already seeds a USD identity rate dated
+        # 2020-01-01, so an over-$1M yearly USD salary normalizes inline.
+
+        job = make_cleaned_job(
+            source_job_id="outlier-int-1",
+            job_title="CEO",
+            company_name="Corp X",
+            salary_min=2_000_000,
+            salary_max=2_500_000,
+            salary_disclosed=True,
+            currency_iso_code="USD",
+            pay_period="yearly",
+            posting_date=datetime(2026, 2, 1, 12, 0, tzinfo=UTC),
+        )
+        assert repo.save_cleaned_job(db_session, job, source_id=source_id, session_id=session_id) == "inserted"
+
+        row = db_session.execute(
+            text(
+                "SELECT s.is_salary_outlier, s.salary_outlier_reason, s.normalized_annual_max_usd "
+                "FROM salary.job_salaries s JOIN core.jobs j ON j.job_id = s.job_id "
+                "WHERE j.source_id = :sid AND j.source_job_id = :sjid"
+            ),
+            {"sid": source_id, "sjid": "outlier-int-1"},
+        ).first()
+        assert row is not None
+        assert row[0] is True
+        assert row[1] == OUTLIER_REASON_ANNUALIZED_OVER_1M
+        assert float(row[2]) == 2_500_000.0
+
+    def test_below_threshold_salary_is_not_flagged(self, db_session, make_cleaned_job) -> None:
+        repo = JobRepository()
+        source_id = repo.get_source_id_by_code(db_session, "remoteok")
+        session_id = repo.create_scraping_session(db_session, source_id)
+
+        job = make_cleaned_job(
+            source_job_id="outlier-int-2",
+            job_title="Engineer",
+            company_name="Corp Y",
+            salary_min=100_000,
+            salary_max=120_000,
+            salary_disclosed=True,
+            currency_iso_code="USD",
+            pay_period="yearly",
+            posting_date=datetime(2026, 2, 1, 12, 0, tzinfo=UTC),
+        )
+        repo.save_cleaned_job(db_session, job, source_id=source_id, session_id=session_id)
+        row = db_session.execute(
+            text(
+                "SELECT s.is_salary_outlier, s.salary_outlier_reason "
+                "FROM salary.job_salaries s JOIN core.jobs j ON j.job_id = s.job_id "
+                "WHERE j.source_id = :sid AND j.source_job_id = :sjid"
+            ),
+            {"sid": source_id, "sjid": "outlier-int-2"},
+        ).first()
+        assert row is not None
+        assert row[0] is False
+        assert row[1] is None
+
+    def test_constraint_rejects_unflagged_over_threshold_row(self, db_session, make_cleaned_job) -> None:
+        """The schema enforces the rule even if application code regresses."""
+        repo = JobRepository()
+        source_id = repo.get_source_id_by_code(db_session, "remoteok")
+        session_id = repo.create_scraping_session(db_session, source_id)
+
+        job = make_cleaned_job(
+            source_job_id="outlier-int-3",
+            job_title="Analyst",
+            company_name="Corp Z",
+            salary_min=50_000,
+            salary_max=60_000,
+            salary_disclosed=True,
+            currency_iso_code="USD",
+            pay_period="yearly",
+            posting_date=datetime(2026, 2, 1, 12, 0, tzinfo=UTC),
+        )
+        repo.save_cleaned_job(db_session, job, source_id=source_id, session_id=session_id)
+
+        with pytest.raises(IntegrityError):
+            db_session.execute(
+                text(
+                    "UPDATE salary.job_salaries s SET "
+                    "normalized_annual_min_usd = 1, normalized_annual_max_usd = 2000000, "
+                    "is_salary_outlier = false, salary_outlier_reason = NULL "
+                    "WHERE s.job_salary_id = ("
+                    "  SELECT s2.job_salary_id FROM salary.job_salaries s2 "
+                    "  JOIN core.jobs j ON j.job_id = s2.job_id "
+                    "  WHERE j.source_id = :sid AND j.source_job_id = 'outlier-int-3'"
+                    ")"
+                ),
+                {"sid": source_id},
+            )
+
+    def test_flags_round_trip_matches_classifier(self, db_session) -> None:
+        # The pure classifier and the DB agree at the boundary.
+        assert classify_salary_outlier(1, 999_999.99)[0] is False
+        flag, reason = classify_salary_outlier(1, 2_000_000, reason_hint=OUTLIER_REASON_SUSPECTED_CURRENCY_MISLABEL)
+        assert flag is True
+        assert reason == OUTLIER_REASON_SUSPECTED_CURRENCY_MISLABEL

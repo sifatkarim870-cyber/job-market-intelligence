@@ -82,6 +82,7 @@ class HtmlScraperPipeline:
             self._cleaner = _Cleaner(
                 currency_iso_code=self._site_config.currency_iso_code,
                 pay_period=self._site_config.pay_period,
+                prefer_config_currency=self._site_config.prefer_config_currency,
             )
 
     def run(self, *, store_db: bool = True, max_jobs: int | None = None) -> HtmlScraperPipelineRunResult:

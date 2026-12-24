@@ -47,9 +47,9 @@ Tables that exist only in the dumps (local row counts, 2026-12-23; FX row popula
 
 | table | rows (local) | what it holds |
 |---|---:|---|
-| `salary.job_salaries` | 808,054 | every salary record (the shard keeps only the latest) |
+| `salary.job_salaries` | 814,462 | every salary record (the shard keeps only the latest); P1.7 adds `is_salary_outlier boolean` + `salary_outlier_reason text` with CHECK constraints enforcing the $1M flag rule |
 | `salary.salary_history` | 107,784 | salary changes over time |
-| `salary.currency_exchange_rates` | 103,337 | dated FX rates to USD (`rate_to_usd numeric(28,16)` + provenance `source`; populated by `scripts/sync_fx_rates.py` for the 94 currencies used by bounded salaries, 2010-09-16..2026-12-24; looked up carry-forward as newest `rate_date <= posting_date`) |
+| `salary.currency_exchange_rates` | 106,661 | dated FX rates to USD (`rate_to_usd numeric(28,16)` + provenance `source`; populated by `scripts/sync_fx_rates.py` for the 97 currencies used by bounded salaries (incl. BOB/PEN/PYG added in P1.7), 2010-09-16..2026-12-24; looked up carry-forward as newest `rate_date <= posting_date`) |
 | `bridge.job_skills` | 2,129,196 | normalised job-to-skill mapping |
 | `bridge.job_benefits` | 0 | job-to-benefit mapping (no rows yet) |
 | `bridge.job_languages` | 0 | job-to-language mapping (no rows yet) |

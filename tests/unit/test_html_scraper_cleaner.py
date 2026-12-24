@@ -46,6 +46,56 @@ def test_cleaner_uses_the_boards_currency_and_period() -> None:
     assert job.pay_period == "hourly"
 
 
+def _raw_with_salary(currency: str = "USD") -> RawHtmlScraperJob:
+    """A raw record carrying schema.org-style salary facts (P1.7)."""
+    raw = _raw()
+    raw.raw = {
+        "salary_min": 3_000_000,
+        "salary_max": 3_000_000,
+        "salary_unit_text": "MONTH",
+        "salary_currency": currency,
+    }
+    return raw
+
+
+def test_published_currency_overrides_the_config_by_default() -> None:
+    job = HtmlScraperCleaner(currency_iso_code="PYG", pay_period="monthly").clean_job(_raw_with_salary(currency="USD"))
+
+    assert job.salary_disclosed is True
+    assert job.currency_iso_code == "USD"
+
+
+def test_prefer_config_currency_ignores_the_published_currency() -> None:
+    """P1.7: Latin-American Computrabajo payloads publish ``USD`` next to
+    local-currency values; opted-in boards keep their home currency."""
+    job = HtmlScraperCleaner(
+        currency_iso_code="PYG",
+        pay_period="monthly",
+        prefer_config_currency=True,
+    ).clean_job(_raw_with_salary(currency="USD"))
+
+    assert job.currency_iso_code == "PYG"
+    # The ad's own period still wins; only the currency is pinned.
+    assert job.pay_period == "monthly"
+
+
+def test_pipeline_passes_prefer_config_currency_through() -> None:
+    config = SiteConfig(
+        source_code="unit_test",
+        source_name="Unit test board",
+        country="Paraguay",
+        base_url="https://example.invalid",
+        currency_iso_code="PYG",
+        pay_period="monthly",
+        prefer_config_currency=True,
+    )
+    pipeline = HtmlScraperPipeline("unit_test", site_config=config)
+
+    job = pipeline._cleaner.clean_job(_raw_with_salary(currency="USD"))
+
+    assert job.currency_iso_code == "PYG"
+
+
 def test_pipeline_passes_the_site_config_to_the_cleaner() -> None:
     config = SiteConfig(
         source_code="unit_test",

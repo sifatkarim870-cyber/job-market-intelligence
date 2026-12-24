@@ -116,15 +116,21 @@ no language **16,485 (2.0%)**, Portuguese **13,308 (1.6%)**, Georgian **8,688
   against a labelled sample.
 - **Skills** are matched by regex over `ref.skills` (**524 skills**) against
   description text; **454,257 rows (56.0%)** match.
-- **Salary** covers **142,959 rows (17.6%)** with a disclosed amount. In the
-  2026-12-23 snapshot **109,514 rows (13.5%)** are USD-normalized (**76.6%** of
-  disclosed amounts); the live table was re-normalized under P1.6 and the next
-  export will carry the updated coverage. Rates are dated rows in
-  `salary.currency_exchange_rates` with a `source` column
+- **Salary** covers **145,419 rows (17.9%)** USD-normalized after the P1.6
+  dated-FX re-normalization and the P1.7 remediation (the 369 Computrabajo
+  Peru rows with no PEN rate are now converted; 21 disclosed bounded rows with
+  NULL currency remain unnormalized and are documented, not guessed). Rates
+  are dated rows in `salary.currency_exchange_rates` with a `source` column
   (`fawazahmed0/currency-api` from 2024-03-02, `fxratesapi.com/historical`
   before that and as fallback, USD as the identity, IRT derived as 10/IRR).
   Normalization resolves the newest `rate_date <= posting_date`
-  (carry-forward); no per-row `fx_date` is stored.
+  (carry-forward); no per-row `fx_date` is stored. Since P1.7 every row whose
+  normalized annual bound exceeds **$1,000,000** is flagged
+  (`is_salary_outlier = true` + closed-set `salary_outlier_reason`);
+  **166 rows flagged, 0 unflagged** (enforced by schema CHECK constraints).
+  A flagged value is a label for consumers — the raw salary/currency/period
+  are never rewritten. The counts in the tables above are from the live
+  2026-12-24 table, not the 2026-12-23 export; the next export carries them.
 - **Locations**: **8,680 rows (1.1%)** have no location; multi-country/global
   boards are deliberately left null rather than guessed.
 - **Deduplication**: natural-key duplicate groups are **0**; **5,102 rows
