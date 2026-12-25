@@ -33,6 +33,16 @@ The laptop database of record is not directly reachable from CI, so CI cannot
 produce a fresh `local_full.dump`. To refresh it, run `pg_dump -Fc` locally and
 upload it deliberately; `sync_corpus_from_hf.py` only downloads dumps from HF.
 
+### Local pre-write backups (`DataBase/corpus_backup/`)
+
+Before each live schema/data remediation a full laptop dump is taken and
+verified (`pg_restore -l` + SHA-256) so writes can be rolled back:
+
+| file | bytes | SHA-256 |
+|---|---:|---|
+| `pre_p111_bridges_2026-12-25.dump` | 2,468,012,995 | `98638AFFEB47E6E92673C3F26376AF5E10FCE7AE128B36A9B66D4E000AAD831B` |
+| `pre_p112_sparse_backfill_2026-12-26.dump` | 2,487,827,487 | `5BDD36820B5B4402006D85638BF552EB9D8E09B3EEE760021E261EE9A59202C8` |
+
 ## Why both a Parquet corpus and a dump
 
 The shards are the **queryable** copy: one flat, analysis-ready row per posting

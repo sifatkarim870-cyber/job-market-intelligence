@@ -155,6 +155,37 @@ no language **16,485 (2.0%)**, Portuguese **13,308 (1.6%)**, Georgian **8,688
   `description_raw` is empty corpus-wide (no raw HTML retained), so the
   scrubbed analytical text is the only stored copy of the job body. Residual
   email/phone patterns in stored text: **0**.
+- **Sparse attribute backfills (P1.12, live 2026-12-26; 866,958 rows).**
+  `experience_level_id`, `employment_type_id` and `remote_work_type_id` are
+  populated only where an explicit, testable rule exists
+  (`cleaning/sparse_attribute_rules.py`; run by
+  `scripts/backfill_sparse_attributes.py`, NULL-only and idempotent):
+  * **experience** — explicit seniority markers in the publisher's
+    `job_title` (executive/principal/lead/senior/mid/junior/entry) plus
+    structured "Experience/Seniority Level:" labels with one level value;
+  * **employment** — explicit markers in `job_title` (full/part-time incl.
+    common non-English terms, contract, temporary, seasonal, interim,
+    internship, freelance, apprenticeship) plus structured "Employment/Job/
+    Position Type:" labels;
+  * **remote work** — the source's own location text via
+    `core.location_aliases` (explicit `"Remote - Denmark"`-style, hybrid,
+    on-site and pure-global claims), structured "Work Arrangement:"/
+    "Workplace Type:" labels for hybrid/on-site/global, and explicit
+    hybrid/on-site/global title markers.
+
+  Live NULL rates (866,958 rows): experience **52.66%** (was 54.97%),
+  employment **36.69%** (was 38.84%), remote work **90.12%** (was 91.57%) —
+  **19,948 / 18,607 / 12,527 rows** respectively were backfilled. The
+  remainder is NULL by a documented decision, not by omission: the original
+  title/location/description carries no explicit signal, and for remote work
+  a bare "Remote" without a named scope is never coerced into a
+  country/global code. Discarded signals: `ref.normalized_job_titles.
+  seniority_hint` (the classifier's normalized title *adds* seniority, e.g.
+  "Project Engineer" → "Senior Project Engineer" at confidence 1.0),
+  machine-translated `job_title_en` (can introduce seniority words), and the
+  legacy `"Worldwide / remote (unspecified location)"` placeholder (carried by
+  on-site postings too — it is a missing-location fallback, not remote
+  evidence).
 - **Bridge tables (P1.11, live 2026-12-25; 854,078 rows).**
   `bridge.job_benefits` holds **146,947 links across 72,482 jobs (8.5%)**,
   derived from the 9-tag `core.jobs.benefits_normalized` taxonomy onto 10

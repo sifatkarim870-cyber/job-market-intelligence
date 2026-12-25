@@ -236,6 +236,16 @@ does not claim full provenance.
   scrubs+flags going forward). Personal names and unrecognised formats are
   deliberately **not** scrubbed (documented policy in
   `cleaning/pii_redaction.py` and the dataset card).
+- **Sparse attribute backfills (P1.12, 2026-12-26):** `experience_level_id`,
+  `employment_type_id` and `remote_work_type_id` are backfilled **only** where
+  explicit, testable rules exist (`cleaning/sparse_attribute_rules.py`;
+  `scripts/backfill_sparse_attributes.py --dry-run|--apply`, NULL-only and
+  idempotent). Live NULL rates moved to **experience 52.66%** (was 54.97%),
+  **employment 36.69%** (was 38.84%), **remote work 90.12%** (was 91.57%) on
+  866,958 rows. Everything else stays NULL by design: titles carry no explicit
+  marker, the description has no structured label, or (remote) the posting
+  says "Remote" without naming a scope — the taxonomy has no "remote,
+  unspecified" code, so the scope is never invented.
 - **Coverage ceilings:** English descriptions 33.4%; salary amount 17.6% / USD
   13.5%; skills 56.0%; title matched 45.2% on the live 2026-12-24 table (see
   below). The P0-era 0.55 threshold and its 0.70-cutoff variant are historical:
