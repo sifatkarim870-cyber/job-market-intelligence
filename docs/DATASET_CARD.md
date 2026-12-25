@@ -145,6 +145,16 @@ no language **16,485 (2.0%)**, Portuguese **13,308 (1.6%)**, Georgian **8,688
   A flagged value is a label for consumers — the raw salary/currency/period
   are never rewritten. The counts in the tables above are from the live
   2026-12-24 table, not the 2026-12-23 export; the next export carries them.
+- **PII policy (P1.10, 2026-12-25).** Stored description text is scrubbed of
+  email addresses, `mailto:` links and phone numbers (replaced with
+  `[REDACTED]`) — **130,367 rows redacted** in the backfill; every description
+  row is marked `pii_scrubbed = true` (`pii_scrubbed_at`), and the ingestion
+  path scrubs+flags going forward. **Not scrubbed (documented decision):**
+  personal names (no reliable signal; a name redactor would corrupt legitimate
+  content) and contact formats outside the conservative regexes.
+  `description_raw` is empty corpus-wide (no raw HTML retained), so the
+  scrubbed analytical text is the only stored copy of the job body. Residual
+  email/phone patterns in stored text: **0**.
 - **Locations**: **8,680 rows (1.1%)** have no location; multi-country/global
   boards are deliberately left null rather than guessed.
 - **Deduplication**: natural-key duplicate groups are **0**; **5,102 rows

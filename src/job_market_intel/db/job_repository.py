@@ -67,6 +67,7 @@ from loguru import logger
 from sqlalchemy import text
 from sqlalchemy.orm import Session
 
+from job_market_intel.cleaning.pii_redaction import scrub_pii
 from job_market_intel.db.exceptions import RepositoryError
 from job_market_intel.db.repository import AbstractRepository
 from job_market_intel.db.transaction import transaction
@@ -450,6 +451,20 @@ class JobRepository(AbstractRepository[Any]):
             'unchanged' if content hash matched existing record.
         """
         company_id = self.get_or_create_company(session, job.company_name, job.company_logo_url)
+        # P1.10: the stored description text is PII-scrubbed (email/phone/
+        # mailto -> [REDACTED]) before it is hashed or persisted, so the scraped
+        # analytical text never carries contact details, and the content hash
+        # (computed on the scrubbed text) stays stable across re-scrapes.
+        scrubbed_description = scrub_pii(job.description_clean)
+        # Keep the cleaner's word_count unless redaction actually changed the
+        # text (the cleaner counts the stripped body, which can differ from a
+        # naive len(description.split()) by a token when the ad carries
+        # trailing/leading whitespace).
+        stored_word_count = (
+            len(scrubbed_description.split())
+            if scrubbed_description and scrubbed_description != job.description_clean
+            else job.word_count
+        )
         # Step 28: resolved inline, not as a deferred batch job -- see
         # this module's docstring and geographic_resolution.py's for why.
         # None if job.location_cleaned is None/blank (no signal to
@@ -458,7 +473,7 @@ class JobRepository(AbstractRepository[Any]):
         content_hash = compute_job_content_hash(
             job_title=job.job_title,
             company_name=job.company_name,
-            description_clean=job.description_clean,
+            description_clean=scrubbed_description,
             location_cleaned=job.location_cleaned,
             salary_min=job.salary_min,
             salary_max=job.salary_max,
@@ -725,12 +740,13 @@ class JobRepository(AbstractRepository[Any]):
                         "UPDATE core.job_descriptions SET "
                         "description_clean = :description_clean, "
                         "word_count = :word_count, "
+                        "pii_scrubbed = true, pii_scrubbed_at = now(), "
                         "updated_at = now() "
                         "WHERE job_id = :job_id AND posting_date = :posting_date"
                     ),
                     {
-                        "description_clean": job.description_clean,
-                        "word_count": job.word_count,
+                        "description_clean": scrubbed_description,
+                        "word_count": stored_word_count,
                         "job_id": job_id,
                         "posting_date": existing_posting_date,
                     },
@@ -815,7 +831,7 @@ class JobRepository(AbstractRepository[Any]):
                 return "updated"
         else:
             # Insert NEW job
-            detected_lang = detect_language((job.description_clean or "")[:1000] or job.job_title)
+            detected_lang = detect_language((scrubbed_description or "")[:1000] or job.job_title)
             job_id = session.execute(
                 text(
                     "INSERT INTO core.jobs "
@@ -886,18 +902,18 @@ class JobRepository(AbstractRepository[Any]):
             if job_id is None:
                 raise RepositoryError(f"Failed to insert job {job.source_job_id}")
 
-            # Insert job_description
+            # Insert job_description (P1.10: scrubbed + flagged)
             session.execute(
                 text(
                     "INSERT INTO core.job_descriptions "
-                    "(job_id, posting_date, description_clean, word_count) "
-                    "VALUES (:job_id, :posting_date, :description_clean, :word_count)"
+                    "(job_id, posting_date, description_clean, word_count, pii_scrubbed, pii_scrubbed_at) "
+                    "VALUES (:job_id, :posting_date, :description_clean, :word_count, true, now())"
                 ),
                 {
                     "job_id": job_id,
                     "posting_date": p_date,
-                    "description_clean": job.description_clean,
-                    "word_count": job.word_count,
+                    "description_clean": scrubbed_description,
+                    "word_count": stored_word_count,
                 },
             )
 

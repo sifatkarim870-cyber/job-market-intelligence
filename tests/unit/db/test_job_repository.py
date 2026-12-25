@@ -220,6 +220,79 @@ class TestSaveCleanedJobBranches:
         assert any(sql.startswith("UPDATE salary.job_salaries") for sql in executed_sql)
 
 
+class TestPiiScrubbingOnWrite:
+    """P1.10: description text is scrubbed before it is hashed/persisted."""
+
+    def _executed(self, session) -> list[tuple[str, dict]]:
+        return [
+            (" ".join(str(c.args[0]).split()), c.args[1] if len(c.args) > 1 else None)
+            for c in session.execute.call_args_list
+        ]
+
+    def test_insert_scrubs_email_and_phone(self, monkeypatch, make_cleaned_job) -> None:
+        repo = JobRepository()
+        monkeypatch.setattr(repo, "get_or_create_company", lambda *a, **k: 42)
+        monkeypatch.setattr(repo, "get_currency_id_by_code", lambda *a, **k: 7)
+        monkeypatch.setattr(repo, "get_employment_type_id_by_code", lambda *a, **k: None)
+        session = _mock_session(existing_row=None, new_job_id=999)
+        job = make_cleaned_job(
+            source_job_id="pii-1",
+            job_title="Engineer",
+            description_clean="Apply to john.doe@example.com or call +1 555-123-4567 today",
+            word_count=8,
+        )
+
+        status = repo.save_cleaned_job(session, job, source_id=1, session_id=1)
+
+        assert status == "inserted"
+        desc_write = [
+            (sql, params)
+            for sql, params in self._executed(session)
+            if sql.startswith("INSERT INTO core.job_descriptions")
+        ]
+        assert len(desc_write) == 1
+        _sql, params = desc_write[0]
+        assert "pii_scrubbed" in _sql
+        assert "john.doe@example.com" not in params["description_clean"]
+        assert "+1 555-123-4567" not in params["description_clean"]
+        assert params["description_clean"].count("[REDACTED]") == 2
+        # The content hash is computed on the scrubbed text too.
+        jobs_write = [
+            (sql, params) for sql, params in self._executed(session) if sql.startswith("INSERT INTO core.jobs")
+        ]
+        _jsql, jparams = jobs_write[0]
+        assert "john.doe@example.com" not in jparams["content_hash"]
+
+    def test_content_changed_update_scrubs_and_flags(self, monkeypatch, make_cleaned_job) -> None:
+        repo = JobRepository()
+        monkeypatch.setattr(repo, "get_or_create_company", lambda *a, **k: 42)
+        monkeypatch.setattr(repo, "get_currency_id_by_code", lambda *a, **k: 7)
+        monkeypatch.setattr(repo, "get_employment_type_id_by_code", lambda *a, **k: None)
+        job = make_cleaned_job(
+            source_job_id="pii-2",
+            job_title="Senior Engineer",
+            description_clean="Reach hr@acme.test or (212) 555-0142",
+            word_count=5,
+        )
+        session = _mock_session(
+            existing_row=(123, date(2026, 1, 1), "0" * 64),
+            existing_salary=(None, None),
+        )
+
+        status = repo.save_cleaned_job(session, job, source_id=1, session_id=1)
+
+        assert status == "updated"
+        desc_write = [
+            (sql, params) for sql, params in self._executed(session) if sql.startswith("UPDATE core.job_descriptions")
+        ]
+        assert len(desc_write) == 1
+        _sql, params = desc_write[0]
+        assert "pii_scrubbed = true" in _sql
+        assert "[REDACTED]" in params["description_clean"]
+        assert "hr@acme.test" not in params["description_clean"]
+        assert "(212) 555-0142" not in params["description_clean"]
+
+
 class TestEnglishTitlePersistence:
     """``core.jobs.job_title_en`` for a source that publishes its own English.
 

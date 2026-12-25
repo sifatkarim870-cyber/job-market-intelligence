@@ -97,6 +97,7 @@ from sqlalchemy.orm import Session
 
 sys.path.insert(0, str(pathlib.Path(__file__).resolve().parents[1] / "src"))
 
+from job_market_intel.cleaning.pii_redaction import scrub_pii  # noqa: E402
 from job_market_intel.corpus.shard_export import (
     CorpusSettings,  # noqa: E402
     resolve_token,  # noqa: E402
@@ -697,17 +698,27 @@ def insert_shard(
 
             desc = {c: row.get(c) for c in _DESCRIPTION_COLUMNS}
             if any(v is not None for v in desc.values()):
+                # P1.10: CI shards carry unscrubbed description text -- apply
+                # the same PII policy the live ingestion path uses and flag the
+                # row, so a fold-back never reintroduces contact details.
+                desc = {
+                    **desc,
+                    "description_clean": scrub_pii(desc.get("description_clean")),
+                    "description_en": scrub_pii(desc.get("description_en")),
+                }
                 conn.execute(
                     text(
                         """
                         INSERT INTO core.job_descriptions (
                             job_id, posting_date, description_clean, description_en,
                             requirements, responsibilities, required_skills_text,
-                            preferred_skills_text, word_count
+                            preferred_skills_text, word_count,
+                            pii_scrubbed, pii_scrubbed_at
                         ) VALUES (
                             :job_id, :posting_date, :description_clean, :description_en,
                             :requirements, :responsibilities, :required_skills_text,
-                            :preferred_skills_text, :word_count
+                            :preferred_skills_text, :word_count,
+                            true, now()
                         )
                         ON CONFLICT (job_id) DO NOTHING
                         """

@@ -229,6 +229,12 @@ does not claim full provenance.
 - **Dates:** 21.5% use the first scrape date (`scrape_fallback`); filter
   `posting_date_source = 'source'` for time-series work. The latest
   `posting_date` is 2027-02-01 (future-dated postings exist).
+- **PII (P1.10, 2026-12-25):** stored description text is scrubbed of email
+  addresses, `mailto:` links and phone numbers (`[REDACTED]`; **130,367 rows
+  redacted**, `pii_scrubbed = true` on all 815,702 description rows, ingestion
+  scrubs+flags going forward). Personal names and unrecognised formats are
+  deliberately **not** scrubbed (documented policy in
+  `cleaning/pii_redaction.py` and the dataset card).
 - **Coverage ceilings:** English descriptions 33.4%; salary amount 17.6% / USD
   13.5%; skills 56.0%; title matched 45.2% on the live 2026-12-24 table (see
   below). The P0-era 0.55 threshold and its 0.70-cutoff variant are historical:
