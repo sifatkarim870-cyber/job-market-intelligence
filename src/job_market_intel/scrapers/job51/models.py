@@ -46,7 +46,8 @@ fields:
   payload (34–3,455 chars observed; no detail-page fetch needed).
   ``workYearString``/``degreeString``/``jobTags``/``industryType*Str``
   stay in ``raw_payload`` only: experience/degree/benefit tags are not
-  skills, and ``ref.industries`` is empty for every source so far.
+  skills, and ``ref.industries`` is empty for every source so far
+  (``bridge.company_industries`` was retired in P1.11).
 """
 
 from __future__ import annotations

@@ -75,9 +75,10 @@ class RawIndeedJob(BaseModel):
             badge.
         posted_text: Raw "posted" badge text (e.g. "New", "Posted 3 days
             ago"), or None.
-        benefits: Benefit strings as listed on the card, verbatim (mapped
-            to ref.benefits downstream the same way the other sources'
-            cleaners already do).
+        benefits: Benefit strings as listed on the card, verbatim. Kept as
+            raw-only payload data: no cleaner maps this list onto
+            ref.benefits today (P1.11 populates bridge.job_benefits from the
+            separate 9-tag core.jobs.benefits_normalized taxonomy instead).
         detail_url: The job's ``/viewjob?jk=...`` URL, or None for
             sponsored cards (which have no such URL to visit).
         description_raw: Full description text, only present when the
@@ -95,9 +96,11 @@ class RawIndeedJob(BaseModel):
             preserved even though ``CleanedJob`` (cleaning/common.py) has
             no field for any of them today — flagged, not silently
             dropped: promoting them onto ``core.jobs.employment_type_id``
-            / ``bridge.job_benefits`` is future work this delivery
-            deliberately doesn't take on. See indeed_cleaner.py's module
-            docstring.
+            or into ``ref.benefits`` is future work this delivery
+            deliberately doesn't take on. P1.11 now populates
+            ``bridge.job_benefits`` from ``core.jobs.benefits_normalized``
+            (the 9-tag taxonomy), not from this verbatim card list. See
+            indeed_cleaner.py's module docstring.
     """
 
     model_config = ConfigDict(str_strip_whitespace=True)

@@ -51,14 +51,18 @@ Tables that exist only in the dumps (local row counts, 2026-12-23; FX row popula
 | `salary.salary_history` | 107,784 | salary changes over time |
 | `salary.currency_exchange_rates` | 106,661 | dated FX rates to USD (`rate_to_usd numeric(28,16)` + provenance `source`; populated by `scripts/sync_fx_rates.py` for the 97 currencies used by bounded salaries (incl. BOB/PEN/PYG added in P1.7), 2010-09-16..2026-12-24; looked up carry-forward as newest `rate_date <= posting_date`) |
 | `bridge.job_skills` | 2,129,196 | normalised job-to-skill mapping |
-| `bridge.job_benefits` | 0 | job-to-benefit mapping (no rows yet) |
-| `bridge.job_languages` | 0 | job-to-language mapping (no rows yet) |
-| `bridge.job_categories_map` | 0 | job-to-category mapping (no rows yet) |
+| `bridge.job_benefits` | 146,947 | job-to-benefit mapping derived from `core.jobs.benefits_normalized` (72,482 jobs; P1.11, 2026-12-25) |
+| `bridge.job_categories_map` | 225,148 | job-to-category primary mapping (`is_primary = true`, one link per categorised job; P1.11, 2026-12-25) |
 | `audit.job_field_changes` | 887 | field-level change history |
 | `audit.job_status_history` | 107,710 | status-change history |
 | `ops.scraping_sessions` | 7,028 | scrape run audit trail |
 | `ops.scraper_logs` | 0 | per-request log rows |
 | `*_job_salary_id_seq` etc. | — | sequences, so identity counters come back correct |
+
+`bridge.job_languages` and `bridge.company_industries` were retired and
+dropped by P1.11 (2026-12-25): no language-requirement/proficiency data or
+industry source exists to populate them. The `ref.languages` (35 rows) and
+`ref.industries` (0 rows) lookup tables remain.
 
 ## Freshness
 

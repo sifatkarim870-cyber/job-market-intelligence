@@ -40,8 +40,9 @@ Consequences baked into this model:
   job's page is one of the dead ones. Both originals always remain in
   ``raw_payload``.
 * ``IndustryId(s)`` are kept in ``raw_payload`` but have no model field:
-  ``ref.industries`` is empty for every source so far (Indeed included),
-  so mapping them would be a seed project of its own, not a parse.
+  ``ref.industries`` is empty for every source so far (Indeed included)
+  and P1.11 retired ``bridge.company_industries`` (no industry source
+  exists), so mapping them would be a seed project of its own, not a parse.
 """
 
 from __future__ import annotations

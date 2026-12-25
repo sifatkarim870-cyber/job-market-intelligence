@@ -38,7 +38,7 @@ from __future__ import annotations
 from datetime import UTC, date, datetime
 from unittest.mock import MagicMock
 
-from job_market_intel.db.job_repository import JobRepository, compute_job_content_hash
+from job_market_intel.db.job_repository import JobRepository, compute_job_content_hash, sync_job_bridges
 
 
 class TestJobContentHashing:
@@ -1390,3 +1390,146 @@ class TestSaveCleanedJobsCommitBatching:
         counts = repo.save_cleaned_jobs(session=session, jobs=jobs, source_id=1, commit_every=5)
 
         assert counts == {"inserted": 12, "updated": 0, "unchanged": 0, "failed": 0}
+
+
+class TestBridgeSyncOnWrite:
+    """P1.11: every save reconciles bridge.job_benefits and
+    bridge.job_categories_map in step with core.jobs.
+
+    ``sync_job_bridges`` is passed the post-scrub ``benefits_normalized`` tag
+    string and the resolved ``job_category_id`` on all three save paths. The
+    SQL is mocked here; real-SQL validity is covered by the live-DB merge /
+    backfill / pipeline integration tests.
+    """
+
+    def _repo(self, monkeypatch) -> JobRepository:
+        repo = JobRepository()
+        monkeypatch.setattr(repo, "get_or_create_company", lambda *a, **k: 42)
+        monkeypatch.setattr(repo, "get_currency_id_by_code", lambda *a, **k: 7)
+        monkeypatch.setattr(repo, "get_employment_type_id_by_code", lambda *a, **k: None)
+        monkeypatch.setattr(repo, "get_job_category_id_by_code", lambda *a, **k: 5)
+        return repo
+
+    @staticmethod
+    def _calls(session) -> list[tuple[str, dict]]:
+        out = []
+        for c in session.execute.call_args_list:
+            sql = " ".join(str(c.args[0]).split())
+            params = c.args[1] if len(c.args) > 1 else c.kwargs.get("params")
+            out.append((sql, params or {}))
+        return out
+
+    @staticmethod
+    def _matching_hash(job) -> str:
+        return compute_job_content_hash(
+            job_title=job.job_title,
+            company_name=job.company_name,
+            description_clean=job.description_clean,
+            location_cleaned=job.location_cleaned,
+            salary_min=job.salary_min,
+            salary_max=job.salary_max,
+        )
+
+    def test_insert_writes_category_and_benefit_bridge_rows(self, monkeypatch, make_cleaned_job) -> None:
+        repo = self._repo(monkeypatch)
+        session = _mock_session(existing_row=None, new_job_id=999)
+        job = make_cleaned_job(
+            source_job_id="bridge-1",
+            posting_date=date(2026, 12, 1),
+            job_category_code="engineering",
+            benefits_normalized="health_insurance,dental_vision",
+        )
+
+        status = repo.save_cleaned_job(session, job, source_id=1, session_id=1)
+
+        assert status == "inserted"
+        calls = self._calls(session)
+        cat_inserts = [(sql, p) for sql, p in calls if sql.startswith("INSERT INTO bridge.job_categories_map")]
+        assert len(cat_inserts) == 1
+        assert "ON CONFLICT (job_id, job_category_id)" in cat_inserts[0][0]
+        assert cat_inserts[0][1] == {"job_id": 999, "posting_date": date(2026, 12, 1), "job_category_id": 5}
+        cat_deletes = [(sql, p) for sql, p in calls if sql.startswith("DELETE FROM bridge.job_categories_map")]
+        assert len(cat_deletes) == 1
+        assert cat_deletes[0][1]["job_category_id"] == 5
+        names = ["Health Insurance", "Dental Insurance", "Vision Insurance"]
+        ben_inserts = [(sql, p) for sql, p in calls if sql.startswith("INSERT INTO bridge.job_benefits")]
+        assert len(ben_inserts) == 1
+        assert ben_inserts[0][1] == {"job_id": 999, "posting_date": date(2026, 12, 1), "names": names}
+        ben_deletes = [(sql, p) for sql, p in calls if sql.startswith("DELETE FROM bridge.job_benefits")]
+        assert len(ben_deletes) == 1
+        assert "NOT IN" in ben_deletes[0][0]
+        assert ben_deletes[0][1] == {"job_id": 999, "posting_date": date(2026, 12, 1), "names": names}
+
+    def test_unchanged_save_syncs_against_stored_posting_date(self, monkeypatch, make_cleaned_job) -> None:
+        repo = self._repo(monkeypatch)
+        job = make_cleaned_job(
+            source_job_id="bridge-2",
+            job_title="Engineer",
+            posting_date=date(2026, 12, 20),
+            job_category_code="engineering",
+            benefits_normalized="wellness_perks",
+        )
+        session = _mock_session(existing_row=(123, date(2026, 1, 1), self._matching_hash(job)))
+
+        status = repo.save_cleaned_job(session, job, source_id=1, session_id=1)
+
+        assert status == "unchanged"
+        calls = self._calls(session)
+        cat_inserts = [p for sql, p in calls if sql.startswith("INSERT INTO bridge.job_categories_map")]
+        assert cat_inserts == [{"job_id": 123, "posting_date": date(2026, 1, 1), "job_category_id": 5}]
+        ben_inserts = [p for sql, p in calls if sql.startswith("INSERT INTO bridge.job_benefits")]
+        assert ben_inserts == [{"job_id": 123, "posting_date": date(2026, 1, 1), "names": ["Wellness Perks"]}]
+
+    def test_updated_save_syncs_against_stored_posting_date(self, monkeypatch, make_cleaned_job) -> None:
+        repo = self._repo(monkeypatch)
+        job = make_cleaned_job(
+            source_job_id="bridge-3",
+            job_title="Senior Engineer",
+            posting_date=date(2026, 12, 20),
+            job_category_code="engineering",
+            benefits_normalized="dental_vision,wellness_perks",
+        )
+        session = _mock_session(
+            existing_row=(123, date(2026, 1, 1), "0" * 64),
+            existing_salary=(None, None),
+        )
+
+        status = repo.save_cleaned_job(session, job, source_id=1, session_id=1)
+
+        assert status == "updated"
+        calls = self._calls(session)
+        cat_inserts = [p for sql, p in calls if sql.startswith("INSERT INTO bridge.job_categories_map")]
+        assert cat_inserts == [{"job_id": 123, "posting_date": date(2026, 1, 1), "job_category_id": 5}]
+        ben_inserts = [(sql, p) for sql, p in calls if sql.startswith("INSERT INTO bridge.job_benefits")]
+        assert len(ben_inserts) == 1
+        assert ben_inserts[0][1]["posting_date"] == date(2026, 1, 1)
+        assert ben_inserts[0][1]["names"] == ["Dental Insurance", "Vision Insurance", "Wellness Perks"]
+
+    def test_none_values_do_not_touch_bridge_tables(self) -> None:
+        session = MagicMock()
+
+        sync_job_bridges(
+            session,
+            job_id=1,
+            posting_date=date(2026, 1, 1),
+            benefits_normalized=None,
+            job_category_id=None,
+        )
+
+        session.execute.assert_not_called()
+
+    def test_empty_benefits_string_still_clears_stale_rows(self) -> None:
+        session = MagicMock()
+
+        sync_job_bridges(
+            session,
+            job_id=1,
+            posting_date=date(2026, 1, 1),
+            benefits_normalized="",
+            job_category_id=None,
+        )
+
+        statements = [self._calls(session)[0]]
+        assert statements[0][0].startswith("DELETE FROM bridge.job_benefits")
+        assert statements[0][1]["names"] == []
+        assert session.execute.call_count == 1

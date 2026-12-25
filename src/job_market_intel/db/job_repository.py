@@ -64,10 +64,11 @@ from datetime import date, datetime
 from typing import TYPE_CHECKING, Any
 
 from loguru import logger
-from sqlalchemy import text
+from sqlalchemy import Connection, text
 from sqlalchemy.orm import Session
 
 from job_market_intel.cleaning.pii_redaction import scrub_pii
+from job_market_intel.cleaning.qualification_mappers import benefit_names_for_tags
 from job_market_intel.db.exceptions import RepositoryError
 from job_market_intel.db.repository import AbstractRepository
 from job_market_intel.db.transaction import transaction
@@ -106,6 +107,72 @@ def compute_job_content_hash(
         f"{salary_max or ''}"
     )
     return hashlib.sha256(payload.encode("utf-8")).hexdigest()
+
+
+def sync_job_bridges(
+    connection: Session | Connection,
+    *,
+    job_id: int,
+    posting_date: date,
+    benefits_normalized: str | None,
+    job_category_id: int | None,
+) -> None:
+    """Keep the P1.11 bridge rows in step with ``core.jobs`` for one job.
+
+    P1.11: ``bridge.job_benefits`` is Derived from ``core.jobs.benefits_normalized``
+    through the deterministic ``BENEFIT_TAG_TO_NAMES`` map (the Wellness Perks
+    row is added by ``migrations/p1_11_bridge_tables.sql``), and
+    ``bridge.job_categories_map`` is the primary-category projection of
+    ``core.jobs.job_category_id`` (``is_primary = true``).
+
+    Only a *provided* (non-None) value is synchronised: the core UPDATEs use
+    ``COALESCE(:value, existing)``, so ``None`` means "keep what is stored"
+    and the existing bridge rows stay valid. When a value is provided the
+    job's bridge rows are reconciled in place (existing matching rows are
+    left untouched, stale rows are deleted, missing rows inserted), so a
+    changed category or tag set cannot leave stale links behind and a repeat
+    save of an unchanged job writes nothing. ``connection`` is either the
+    repository's ``Session`` or the CI fold-back path's bare ``Connection``.
+    """
+    key: dict[str, object] = {"job_id": job_id, "posting_date": posting_date}
+    if job_category_id is not None:
+        connection.execute(
+            text(
+                "INSERT INTO bridge.job_categories_map AS m "
+                "(job_id, posting_date, job_category_id, is_primary) "
+                "VALUES (:job_id, :posting_date, :job_category_id, true) "
+                "ON CONFLICT (job_id, job_category_id) DO UPDATE SET is_primary = true "
+                "WHERE m.is_primary IS NOT TRUE"
+            ),
+            {**key, "job_category_id": job_category_id},
+        )
+        connection.execute(
+            text(
+                "DELETE FROM bridge.job_categories_map WHERE job_id = :job_id AND job_category_id <> :job_category_id"
+            ),
+            {**key, "job_category_id": job_category_id},
+        )
+    if benefits_normalized is not None:
+        names = list(benefit_names_for_tags(benefits_normalized))
+        connection.execute(
+            text(
+                "DELETE FROM bridge.job_benefits "
+                "WHERE job_id = :job_id AND benefit_id NOT IN ("
+                "  SELECT benefit_id FROM ref.benefits WHERE benefit_name = ANY(CAST(:names AS text[]))"
+                ")"
+            ),
+            {**key, "names": names},
+        )
+        if names:
+            connection.execute(
+                text(
+                    "INSERT INTO bridge.job_benefits (job_id, posting_date, benefit_id) "
+                    "SELECT :job_id, :posting_date, b.benefit_id FROM ref.benefits b "
+                    "WHERE b.benefit_name = ANY(CAST(:names AS text[])) "
+                    "ON CONFLICT (job_id, benefit_id) DO NOTHING"
+                ),
+                {**key, "names": names},
+            )
 
 
 class JobRepository(AbstractRepository[Any]):
@@ -657,6 +724,13 @@ class JobRepository(AbstractRepository[Any]):
                         "salary_outlier_reason": salary_outlier_reason,
                     },
                 )
+                sync_job_bridges(
+                    session,
+                    job_id=job_id,
+                    posting_date=existing_posting_date,
+                    benefits_normalized=job.benefits_normalized,
+                    job_category_id=job_category_id,
+                )
                 return "unchanged"
             else:
                 # Content changed -> Update job, description, salary
@@ -828,6 +902,13 @@ class JobRepository(AbstractRepository[Any]):
                         "posting_date": existing_posting_date,
                     },
                 )
+                sync_job_bridges(
+                    session,
+                    job_id=job_id,
+                    posting_date=existing_posting_date,
+                    benefits_normalized=job.benefits_normalized,
+                    job_category_id=job_category_id,
+                )
                 return "updated"
         else:
             # Insert NEW job
@@ -966,6 +1047,14 @@ class JobRepository(AbstractRepository[Any]):
                     "currency_id": currency_id,
                     "pay_period": job.pay_period,
                 },
+            )
+
+            sync_job_bridges(
+                session,
+                job_id=job_id,
+                posting_date=p_date,
+                benefits_normalized=job.benefits_normalized,
+                job_category_id=job_category_id,
             )
 
             return "inserted"

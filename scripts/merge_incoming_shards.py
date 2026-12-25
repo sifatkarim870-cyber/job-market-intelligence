@@ -38,6 +38,11 @@ For each CI shard on the Hub that is not yet recorded as merged:
     (the shard stores resolved labels, the database stores ids)
   * INSERT ... ON CONFLICT DO NOTHING on the partition unique key after a
     canonical-identity (source_id, source_job_id) pre-check
+  * copy ``benefits_normalized`` onto the new ``core.jobs`` row and write the
+    P1.11 bridge rows (``bridge.job_benefits`` via the shared
+    ``BENEFIT_TAG_TO_NAMES`` map and the primary
+    ``bridge.job_categories_map`` row) for every newly inserted job, using
+    the same ``sync_job_bridges`` helper as local ingestion
   * insert ``core.job_descriptions`` rows for the descriptions
   * insert ``salary.job_salaries`` rows where salary data is present
   * record EVERY fully processed shard in ``public.ci_merged_shards`` --
@@ -102,6 +107,7 @@ from job_market_intel.corpus.shard_export import (
     CorpusSettings,  # noqa: E402
     resolve_token,  # noqa: E402
 )
+from job_market_intel.db.job_repository import sync_job_bridges  # noqa: E402
 from job_market_intel.normalization.geographic_resolution import (  # noqa: E402
     resolve_and_cache_location,
 )
@@ -578,7 +584,7 @@ def insert_shard(
             visa_sponsorship, relocation_support, application_method,
             application_url, posting_date, posting_date_source, closing_date, first_scraped_at,
             last_scraped_at, job_status, content_hash, data_quality_score,
-            language_code, job_title_en, created_at, updated_at
+            language_code, job_title_en, benefits_normalized, created_at, updated_at
         ) VALUES (
             :source_id, :source_job_id, :original_url, :company_id, :job_title,
             :location_id,
@@ -587,7 +593,7 @@ def insert_shard(
             :visa_sponsorship, :relocation_support, :application_method,
             :application_url, :posting_date, :posting_date_source, :closing_date, :first_scraped_at,
             :last_scraped_at, :job_status, :content_hash, :data_quality_score,
-            :language_code, :job_title_en, now(), now()
+            :language_code, :job_title_en, :benefits_normalized, now(), now()
         )
         ON CONFLICT (source_id, source_job_id, posting_date) DO NOTHING
         RETURNING job_id
@@ -650,6 +656,7 @@ def insert_shard(
                 "data_quality_score": row.get("data_quality_score"),
                 "language_code": _text(row.get("language_code")),
                 "job_title_en": _text(row.get("title_en")),
+                "benefits_normalized": _text(row.get("benefits_normalized")),
                 "num_vacancies": row.get("num_vacancies"),
                 "visa_sponsorship": row.get("visa_sponsorship"),
                 "relocation_support": row.get("relocation_support"),
@@ -695,6 +702,15 @@ def insert_shard(
                 continue
             inserted += 1
             existing_jobs[source_job_id] = (job_id, posting_date, params["last_scraped_at"])
+            # P1.11: keep the job-derived bridge tables in step with the new
+            # core.jobs row (category primary projection + benefit tags).
+            sync_job_bridges(
+                conn,
+                job_id=job_id,
+                posting_date=posting_date,
+                benefits_normalized=params["benefits_normalized"],
+                job_category_id=params["job_category_id"],
+            )
 
             desc = {c: row.get(c) for c in _DESCRIPTION_COLUMNS}
             if any(v is not None for v in desc.values()):

@@ -1121,3 +1121,146 @@ class TestEveryProcessedShardIsRecordedInLedger:
             assert (row["rows_in_shard"], row["rows_inserted"], row["rows_conflict"]) == (0, 0, 0)
         finally:
             self._cleanup(engine, source_id, [path])
+
+
+class TestShardBridgeRows:
+    """P1.11: a folded-back CI row's category + benefit tags must reach the
+    bridge tables.
+
+    The merge used to omit ``benefits_normalized`` from its ``core.jobs``
+    INSERT and wrote no bridge rows, so CI-created jobs were invisible to
+    ``bridge.job_benefits`` / ``bridge.job_categories_map``.
+    """
+
+    CODE = "bridge_probe"
+    SLUG = "bridge-probe-1"
+    PATH = "shards/source=bridge_probe/dt=2026-10-18/bridge-probe-1.parquet"
+
+    @staticmethod
+    def _source_id(engine) -> int:
+        with engine.begin() as conn:
+            return conn.execute(
+                text(
+                    "INSERT INTO ref.sources (source_code, source_name, source_type) "
+                    "VALUES (:c, 'Bridge probe', 'job_board') "
+                    "ON CONFLICT (source_code) DO UPDATE SET source_name = 'Bridge probe' "
+                    "RETURNING source_id"
+                ),
+                {"c": TestShardBridgeRows.CODE},
+            ).scalar_one()
+
+    def test_new_job_carries_benefits_and_writes_bridge_rows(self, engine, mod):
+        import datetime as dt
+
+        source_id = self._source_id(engine)
+        with engine.connect() as conn:
+            cat = conn.execute(
+                text("SELECT job_category_id, label FROM ref.job_categories ORDER BY job_category_id LIMIT 1")
+            ).one()
+            names = ["Health Insurance", "Dental Insurance", "Vision Insurance"]
+            found = (
+                conn.execute(
+                    text("SELECT benefit_name FROM ref.benefits WHERE benefit_name = ANY(CAST(:n AS text[]))"),
+                    {"n": names},
+                )
+                .scalars()
+                .all()
+            )
+        assert sorted(found) == sorted(names), "ref.benefits is missing the P1.11 canonical benefit rows"
+
+        company_id = mod.unknown_company_id(engine)
+        maps = {
+            "source_code": {self.CODE: source_id},
+            "job_category": {cat.label: int(cat.job_category_id)},
+            "employment_type": {},
+            "experience_level": {},
+            "education_level": {},
+            "normalized_title_id": {},
+            "salary_currency": {},
+        }
+        stamp = dt.datetime(2026, 10, 18, tzinfo=dt.UTC)
+        row = {
+            "source_job_id": self.SLUG,
+            "source_code": self.CODE,
+            "title_original": "Bridge Probe Engineer",
+            "job_url": f"https://example.invalid/{self.SLUG}",
+            "posting_date": "2026-10-18",
+            "posting_date_source": "source",
+            "location_raw": None,
+            "company_name": None,
+            "closing_date": None,
+            "first_scraped_at": stamp,
+            "last_scraped_at": stamp,
+            "job_status": "active",
+            "content_hash": "bridge-probe",
+            "data_quality_score": 1.0,
+            "language_code": None,
+            "title_en": None,
+            "job_category": cat.label,
+            "benefits_normalized": "health_insurance,dental_vision,unknown_tag",
+            "description_clean": "Bridge probe description long enough to be stored.",
+            "salary_min": None,
+            "salary_max": None,
+            "salary_currency": None,
+            "pay_period": None,
+            "salary_disclosed": False,
+            "is_negotiable": None,
+        }
+        try:
+            assert mod.insert_shard(engine, [row], self.CODE, maps, {}, company_id, self.PATH) == (1, 0)
+            with engine.connect() as conn:
+                job = conn.execute(
+                    text(
+                        "SELECT job_id, posting_date, job_category_id, benefits_normalized FROM core.jobs "
+                        "WHERE source_id = :s AND source_job_id = :slug"
+                    ),
+                    {"s": source_id, "slug": self.SLUG},
+                ).one()
+                job_id = int(job.job_id)
+                assert job.job_category_id == int(cat.job_category_id)
+                assert job.benefits_normalized == "health_insurance,dental_vision,unknown_tag"
+                benefit_rows = (
+                    conn.execute(
+                        text(
+                            "SELECT b.benefit_name FROM bridge.job_benefits jb "
+                            "JOIN ref.benefits b ON b.benefit_id = jb.benefit_id "
+                            "WHERE jb.job_id = :j ORDER BY b.benefit_name"
+                        ),
+                        {"j": job_id},
+                    )
+                    .scalars()
+                    .all()
+                )
+                assert list(benefit_rows) == ["Dental Insurance", "Health Insurance", "Vision Insurance"]
+                cat_rows = conn.execute(
+                    text(
+                        "SELECT job_category_id, is_primary, posting_date FROM bridge.job_categories_map "
+                        "WHERE job_id = :j"
+                    ),
+                    {"j": job_id},
+                ).all()
+                assert [(r.job_category_id, r.is_primary, r.posting_date) for r in cat_rows] == [
+                    (int(cat.job_category_id), True, job.posting_date)
+                ]
+
+            # Re-folding the same shard is a conflict and must not duplicate rows.
+            assert mod.insert_shard(engine, [row], self.CODE, maps, {}, company_id, self.PATH) == (0, 1)
+            with engine.connect() as conn:
+                counts = conn.execute(
+                    text(
+                        "SELECT (SELECT count(*) FROM bridge.job_benefits WHERE job_id = :j), "
+                        "(SELECT count(*) FROM bridge.job_categories_map WHERE job_id = :j)"
+                    ),
+                    {"j": job_id},
+                ).one()
+                assert tuple(counts) == (3, 1)
+        finally:
+            with engine.begin() as conn:
+                conn.execute(
+                    text("DELETE FROM core.jobs WHERE source_id = :s AND source_job_id = :slug"),
+                    {"s": source_id, "slug": self.SLUG},
+                )
+                conn.execute(
+                    text("DELETE FROM public.ci_merged_shards WHERE shard_path = :p"),
+                    {"p": self.PATH},
+                )

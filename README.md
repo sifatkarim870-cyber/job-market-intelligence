@@ -157,8 +157,9 @@ and **136 base tables/partitions** across non-system schemas.
 
 `core` (jobs monthly range-partitioned by `posting_date` — **60 monthly
 partitions, 2024-08 through 2029-07, plus `jobs_default` = 61 child tables**,
-descriptions, companies, aliases) · `ref` (17 lookup tables) · `bridge` (5
-job↔skill/benefit/language association tables) · `salary` (current salaries +
+descriptions, companies, aliases) · `ref` (17 lookup tables) · `bridge` (3
+job↔skill, benefit and primary-category association tables; P1.11 retired the
+empty `job_languages` and `company_industries` tables) · `salary` (current salaries +
 append-only history + currency-rate table) · `ops` (sessions, logs, failures,
 query queues) · `audit` (append-only status and field-change history) ·
 `analytics` (facts, daily skill demand, active-jobs view) · `auth` · `system`.

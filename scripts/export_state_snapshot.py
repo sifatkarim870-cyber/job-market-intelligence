@@ -7,11 +7,22 @@ there -- and both are invisible until a scrape suddenly cannot write.
 So CI gets an EPHEMERAL Postgres service container, seeded from this snapshot:
 
     state/schema.sql         full DDL, pg_dump --schema-only of local
-    state/reference.parquet  ref.* + bridge.* + salary.currency_exchange_rates
+    state/reference.parquet  ref.* + salary.currency_exchange_rates
 
 reference is deliberately the whole of ref.* rather than the subset a scraper
 touches: it is 1,279 rows, so shipping all of it costs nothing and a source that
 needs something unusual does not fail confusingly.
+
+P1.11: the ``bridge.*`` tables are NOT shipped. Every one of them is derived
+from core.jobs and references ``core.jobs (job_id, posting_date)`` by foreign
+key, and core.jobs is deliberately absent from CI's seed:
+``bridge.job_skills`` / ``bridge.job_benefits`` / ``bridge.job_categories_map``
+are job-derived association rows rebuilt on write (``sync_job_bridges`` /
+``merge_incoming_shards``), not reference vocabulary. ``bridge.job_languages``
+and ``bridge.company_industries`` were retired and dropped in P1.11. The
+remaining reference vocabulary stays in ``ref.*``; ``ref.languages`` and
+``ref.industries`` are kept though currently unused (see migrations/
+p1_11_bridge_tables.sql).
 
 What is NOT shipped: core.jobs. Deduplication state cannot be seeded there
 without lying to the schema -- core.jobs has no unique constraint on
@@ -139,15 +150,19 @@ def _pg_dump_binary() -> pathlib.Path:
 def _reference_tables(engine) -> list[tuple[str, str]]:
     """Every table CI needs seeded, as (schema, table) pairs.
 
-    Only ``ref`` and ``bridge`` are shipped, plus
-    ``salary.currency_exchange_rates``: everything in ``core`` is either the
-    corpus itself (jobs, job_descriptions, or their partitions), a cache the
-    resolver rebuilds (location_aliases), or a table whose identity column is
-    GENERATED ALWAYS and therefore cannot be inserted across databases
-    (companies, job_skills). The FX table is small (one row per used currency
-    per posting date, ~100k) and referenced by ``ref.currencies``; without it
-    CI-scraped salaries in non-USD currencies would resolve no dated rate and
-    stay unnormalized.
+    Only ``ref.*`` is shipped, plus ``salary.currency_exchange_rates``:
+    everything in ``core`` is either the corpus itself (jobs,
+    job_descriptions, or their partitions), a cache the resolver rebuilds
+    (location_aliases), or a table whose identity column is GENERATED ALWAYS
+    and therefore cannot be inserted across databases (companies,
+    job_skills). The FX table is small (one row per used currency per posting
+    date, ~100k) and referenced by ``ref.currencies``; without it CI-scraped
+    salaries in non-USD currencies would resolve no dated rate and stay
+    unnormalized.
+
+    ``bridge.*`` is excluded entirely (P1.11): those tables are job-derived
+    association rows with FK to ``core.jobs`` and have no meaning in a seed
+    without jobs; the write paths rebuild them for every row they create.
 
     Shipping ref.* is enough for a scrape to run: it carries the source registry,
     the country/city/region vocabulary, currencies, and the skill taxonomy. CI's
@@ -168,8 +183,8 @@ def _reference_tables(engine) -> list[tuple[str, str]]:
             )
         ).all()
     pairs = [(s, t) for s, t in rows]
-    # Derived from jobs, FK to core.jobs, rebuilt on every write.
-    _EXCLUDED = {"job_skills", "job_languages"}
+    # Derived from jobs, FK to core.jobs, rebuilt on every write (P1.11).
+    _EXCLUDED = {"job_skills", "job_benefits", "job_categories_map"}
     return [(s, t) for s, t in pairs if t not in _EXCLUDED]
 
 

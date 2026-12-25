@@ -155,6 +155,21 @@ no language **16,485 (2.0%)**, Portuguese **13,308 (1.6%)**, Georgian **8,688
   `description_raw` is empty corpus-wide (no raw HTML retained), so the
   scrubbed analytical text is the only stored copy of the job body. Residual
   email/phone patterns in stored text: **0**.
+- **Bridge tables (P1.11, live 2026-12-25; 854,078 rows).**
+  `bridge.job_benefits` holds **146,947 links across 72,482 jobs (8.5%)**,
+  derived from the 9-tag `core.jobs.benefits_normalized` taxonomy onto 10
+  canonical `ref.benefits` names (including the new `Wellness Perks`; the
+  lookup table has 32 seed rows, most unmatched because the extractor tags
+  only 9). `bridge.job_categories_map` holds **225,148 rows (26.4% of jobs),
+  one `is_primary = true` link per categorised job** mirroring
+  `core.jobs.job_category_id`; there is no secondary-category source, so no
+  multi-category mapping is claimed. `bridge.job_languages` and
+  `bridge.company_industries` were **retired and dropped**: no language
+  requirement/proficiency data exists (`core.jobs.language_code` is the
+  posting language) and `ref.industries` is empty (0 rows; no raw industry
+  text retained). `ref.languages` (35 rows) and `ref.industries` (0 rows)
+  remain reference vocabulary tables. The HF `state/` snapshot ships `ref.*`
+  + FX only, never bridge rows.
 - **Locations**: **8,680 rows (1.1%)** have no location; multi-country/global
   boards are deliberately left null rather than guessed.
 - **Deduplication**: natural-key duplicate groups are **0**; **5,102 rows

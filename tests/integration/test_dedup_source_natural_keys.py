@@ -3,8 +3,9 @@
 Covers the exact dry-run report and every child/FK table the script re-points
 or migrates: core.jobs.is_duplicate_of, salary.salary_history,
 audit.job_status_history, audit.job_field_changes, bridge.job_skills,
-bridge.job_benefits, bridge.job_languages, bridge.job_categories_map, plus
-salary/description preservation and loser deletion.
+bridge.job_benefits, bridge.job_categories_map, plus
+salary/description preservation and loser deletion. (bridge.job_languages
+was retired/dropped in P1.11, so it is no longer a child table.)
 """
 
 from __future__ import annotations
@@ -63,14 +64,6 @@ def _ensure_refs(conn) -> dict[str, int]:
         benefit_id = conn.execute(
             text("INSERT INTO ref.benefits (benefit_name) VALUES ('P11 Benefit') RETURNING benefit_id")
         ).scalar_one()
-    language_id = conn.execute(text("SELECT language_id FROM ref.languages ORDER BY 1 LIMIT 1")).scalar()
-    if language_id is None:
-        language_id = conn.execute(
-            text(
-                "INSERT INTO ref.languages (iso_code, language_name) "
-                "VALUES ('p11', 'P11 Language') RETURNING language_id"
-            )
-        ).scalar_one()
     job_category_id = conn.execute(text("SELECT job_category_id FROM ref.job_categories ORDER BY 1 LIMIT 1")).scalar()
     if job_category_id is None:
         job_category_id = conn.execute(
@@ -83,7 +76,6 @@ def _ensure_refs(conn) -> dict[str, int]:
         "skill_a": skill_ids[0],
         "skill_b": skill_ids[1],
         "benefit_id": int(benefit_id),
-        "language_id": int(language_id),
         "job_category_id": int(job_category_id),
     }
 
@@ -218,14 +210,6 @@ def _child_rows(conn, job_id: int, posting_date: date, refs: dict[str, int]) -> 
     )
     conn.execute(
         text(
-            "INSERT INTO bridge.job_languages "
-            "(job_id, posting_date, language_id, proficiency_level, is_required) "
-            "VALUES (:job_id, :posting_date, :language_id, 'fluent', true)"
-        ),
-        {"job_id": job_id, "posting_date": posting_date, "language_id": refs["language_id"]},
-    )
-    conn.execute(
-        text(
             "INSERT INTO bridge.job_categories_map "
             "(job_id, posting_date, job_category_id, is_primary) "
             "VALUES (:job_id, :posting_date, :category_id, true)"
@@ -311,7 +295,6 @@ class TestDedupSourceNaturalKeys:
         assert any(row["change_id"] == child_ids["change_id"] for row in affected["audit.job_field_changes"])
         assert any(row["skill_id"] == refs["skill_a"] and row["collides"] for row in affected["bridge.job_skills"])
         assert any(row["benefit_id"] == refs["benefit_id"] for row in affected["bridge.job_benefits"])
-        assert any(row["language_id"] == refs["language_id"] for row in affected["bridge.job_languages"])
         assert any(row["job_category_id"] == refs["job_category_id"] for row in affected["bridge.job_categories_map"])
         assert any(row["loser_id"] == loser_id for row in affected["salary.job_salaries"])
         assert any(row["loser_id"] == loser_id for row in affected["core.job_descriptions"])
@@ -402,7 +385,6 @@ class TestDedupSourceNaturalKeys:
         assert summary["repointed_field_changes"] >= 1
         assert summary["migrated_skills"] >= 1
         assert summary["migrated_benefits"] >= 1
-        assert summary["migrated_languages"] >= 1
         assert summary["migrated_categories"] >= 1
         assert summary["losers_deleted"] >= 1
 
@@ -431,7 +413,6 @@ class TestDedupSourceNaturalKeys:
         # Bridge rows were migrated with winner_date; colliding skill not duplicated.
         for table, id_column, id_value in (
             ("bridge.job_benefits", "benefit_id", refs["benefit_id"]),
-            ("bridge.job_languages", "language_id", refs["language_id"]),
             ("bridge.job_categories_map", "job_category_id", refs["job_category_id"]),
         ):
             rows = conn.execute(

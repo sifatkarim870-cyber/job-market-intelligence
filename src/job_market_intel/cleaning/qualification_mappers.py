@@ -875,6 +875,44 @@ def extract_normalized_benefits(text: str | None) -> str | None:
     return ",".join(matched) if matched else None
 
 
+#: P1.11: normalized benefit tag (from ``extract_normalized_benefits``) ->
+#: canonical ``ref.benefits.benefit_name`` rows for ``bridge.job_benefits``.
+#: ``dental_vision`` maps to both Dental and Vision insurance;
+#: ``wellness_perks`` maps to the ``Wellness Perks`` row added by
+#: ``migrations/p1_11_bridge_tables.sql`` (seed parity in ``seed/benefits.py``)
+#: because the tag is a disjunction
+#: (gym / wellness stipend / mental-health support / meals / commuter perks)
+#: that no pre-existing benefit row captures.
+BENEFIT_TAG_TO_NAMES: dict[str, tuple[str, ...]] = {
+    "health_insurance": ("Health Insurance",),
+    "dental_vision": ("Dental Insurance", "Vision Insurance"),
+    "retirement_401k": ("401(k) / Retirement Plan",),
+    "paid_time_off": ("Paid Time Off (PTO)",),
+    "equity_stock_options": ("Stock Options / Equity",),
+    "parental_leave": ("Paid Parental Leave",),
+    "tuition_reimbursement": ("Tuition Reimbursement",),
+    "relocation_assistance": ("Relocation Assistance",),
+    "wellness_perks": ("Wellness Perks",),
+}
+
+
+def benefit_names_for_tags(benefits_normalized: str | None) -> tuple[str, ...]:
+    """Return deduplicated ``ref.benefits.benefit_name`` values for the
+    comma-separated ``benefits_normalized`` string stored on ``core.jobs``.
+
+    Unknown/blank tags are ignored (never guessed); order follows the input
+    so the mapping is deterministic.
+    """
+    if not benefits_normalized:
+        return ()
+    names: list[str] = []
+    for raw_tag in benefits_normalized.split(","):
+        for name in BENEFIT_TAG_TO_NAMES.get(raw_tag.strip(), ()):
+            if name not in names:
+                names.append(name)
+    return tuple(names)
+
+
 # ---------------------------------------------------------------------------
 # Skills normalization
 # ---------------------------------------------------------------------------

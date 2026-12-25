@@ -39,6 +39,7 @@ _BENEFITS = [
     ("Visa Sponsorship", "other", None),
     ("Childcare Support", "other", None),
     ("Professional Development Budget", "other", None),
+    ("Wellness Perks", "perks", None),
 ]
 
 

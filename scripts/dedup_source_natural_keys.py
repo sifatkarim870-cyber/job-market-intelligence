@@ -51,7 +51,6 @@ FK_TABLES = (
     "audit.job_field_changes",
     "bridge.job_skills",
     "bridge.job_benefits",
-    "bridge.job_languages",
     "bridge.job_categories_map",
     "salary.job_salaries",
     "core.job_descriptions",
@@ -232,19 +231,6 @@ def _fetch_report(conn: Connection) -> dict:
             ORDER BY b.job_id, b.posting_date, b.benefit_id
             """
         ),
-        "bridge.job_languages": rows(
-            """
-            SELECT b.job_id AS loser_id, b.posting_date AS loser_date, b.language_id,
-                   b.proficiency_level, b.is_required, m.winner_id, m.winner_date,
-                   EXISTS (
-                       SELECT 1 FROM bridge.job_languages w
-                       WHERE w.job_id = m.winner_id AND w.language_id = b.language_id
-                   ) AS collides
-            FROM bridge.job_languages b
-            JOIN _dup_map m ON b.job_id = m.loser_id AND b.posting_date = m.loser_date
-            ORDER BY b.job_id, b.posting_date, b.language_id
-            """
-        ),
         "bridge.job_categories_map": rows(
             """
             SELECT b.job_id AS loser_id, b.posting_date AS loser_date, b.job_category_id,
@@ -298,7 +284,6 @@ def _summary_from_report(report: dict) -> dict[str, int]:
     affected = report["affected_rows"]
     skills = affected["bridge.job_skills"]
     benefits = affected["bridge.job_benefits"]
-    languages = affected["bridge.job_languages"]
     categories = affected["bridge.job_categories_map"]
     salaries = affected["salary.job_salaries"]
     descriptions = affected["core.job_descriptions"]
@@ -348,9 +333,6 @@ def _summary_from_report(report: dict) -> dict[str, int]:
         "migrated_benefits": migratable(benefits, ("benefit_id",)),
         "colliding_benefits": colliding(benefits),
         "deleted_benefits": len(benefits),
-        "migrated_languages": migratable(languages, ("language_id",)),
-        "colliding_languages": colliding(languages),
-        "deleted_languages": len(languages),
         "migrated_categories": migratable(categories, ("job_category_id",)),
         "colliding_categories": colliding(categories),
         "deleted_categories": len(categories),
@@ -455,27 +437,6 @@ def deduplicate_source_keys(
     deleted_benefits = conn.execute(
         text(
             "DELETE FROM bridge.job_benefits b USING _dup_map m "
-            "WHERE b.job_id = m.loser_id AND b.posting_date = m.loser_date"
-        )
-    ).rowcount
-
-    migrated_languages = conn.execute(
-        text(
-            """
-            INSERT INTO bridge.job_languages (
-                job_id, posting_date, language_id, proficiency_level, is_required
-            )
-            SELECT DISTINCT ON (m.winner_id, b.language_id)
-                m.winner_id, m.winner_date, b.language_id, b.proficiency_level, b.is_required
-            FROM bridge.job_languages b
-            JOIN _dup_map m ON m.loser_id = b.job_id AND m.loser_date = b.posting_date
-            ON CONFLICT DO NOTHING
-            """
-        )
-    ).rowcount
-    deleted_languages = conn.execute(
-        text(
-            "DELETE FROM bridge.job_languages b USING _dup_map m "
             "WHERE b.job_id = m.loser_id AND b.posting_date = m.loser_date"
         )
     ).rowcount
@@ -608,8 +569,6 @@ def deduplicate_source_keys(
         "deleted_skills": int(deleted_skills or 0),
         "migrated_benefits": int(migrated_benefits or 0),
         "deleted_benefits": int(deleted_benefits or 0),
-        "migrated_languages": int(migrated_languages or 0),
-        "deleted_languages": int(deleted_languages or 0),
         "migrated_categories": int(migrated_categories or 0),
         "deleted_categories": int(deleted_categories or 0),
         "repointed_salary_history": int(repointed_sal_hist or 0),

@@ -32,10 +32,10 @@ constants and their docstrings for the precedent):
 2. Fields with no CleanedJob column yet. employment_type_text, benefits,
    is_sponsored, is_easy_apply, and posted_text all come through on
    RawIndeedJob (see its own docstring) but CleanedJob (cleaning/common.py)
-   has no field for any of them — core.jobs.employment_type_id and
-   bridge.job_benefits exist in the schema, but nothing in the current
-   cleaning/persistence pipeline (for any of the three live sources
-   either) populates them yet. This cleaner preserves all five in
+   has no field for any of them. P1.11 populates bridge.job_benefits from
+   core.jobs.benefits_normalized (the 9-tag taxonomy), not from Indeed's
+   verbatim card strings, and core.jobs.employment_type_id still has no
+   writer in this cleaner. This cleaner preserves all five in
    CleanedJob.raw_payload rather than dropping them, so promoting them
    into the schema later is a matter of extending CleanedJob and
    job_repository.py, not re-scraping.
