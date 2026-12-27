@@ -274,6 +274,27 @@ class TestExportStateCheck:
         assert report.checks and report.checks[0][1] is False
         assert "cannot read" in report.checks[0][2]
 
+    def test_duplicate_last_path_fails(self, mod):
+        path = "shards/source=glints/dt=2026-12-22/part-0.parquet"
+        state = {
+            "glints": {"last_path": path, "last_rows": 3},
+            "glints_alias": {"last_path": path, "last_rows": 3},
+        }
+        report = FakeReport()
+        mod.check_export_state([path], report, None, state=state, rows_by_path={path: 3})
+        name, ok, detail = self._single(report, "export state last_path exists")
+        assert not ok
+        assert "duplicate of glints" in detail
+
+    def test_path_under_another_source_fails(self, mod):
+        other = "shards/source=reed/dt=2026-12-22/part-0.parquet"
+        state = {"glints": {"last_path": other, "last_rows": 3}}
+        report = FakeReport()
+        mod.check_export_state([other], report, None, state=state, rows_by_path={other: 3})
+        name, ok, detail = self._single(report, "export state last_path exists")
+        assert not ok
+        assert "path under source=reed" in detail
+
 
 class TestWatchdogRuntimePolicy:
     """P0.11: no 429 storm, and the schedule must not race the laptop export."""

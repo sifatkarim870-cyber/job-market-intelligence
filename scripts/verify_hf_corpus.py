@@ -26,9 +26,12 @@ this project has actually had, or to a class of failure that would be silent:
   5. the translations overlay is non-empty  -- it has been 0 bytes and the run
                                               still said "done"
   6. the export ledger names live shards -- ``_export_state.json`` once kept
-                                               pointing at deleted shards, and
-                                               its ``last_rows`` must equal the
-                                               Parquet rows it points at
+                                               pointing at deleted shards; every
+                                               last_path must exist, be unique
+                                               and belong to its source, each
+                                               last_rows must equal its shard's
+                                               Parquet rows, and the ledger sum
+                                               must equal those shard rows
 
 Run:  uv run python scripts/verify_hf_corpus.py
 Exit: 0 all checks pass, 1 something is wrong.
@@ -515,6 +518,48 @@ def _load_export_state(token: str | None) -> dict:
     raise AssertionError("unreachable")
 
 
+def _shard_source(path: str) -> str | None:
+    """``shards/source=glints/dt=.../part-0.parquet`` -> ``glints``; else None."""
+    if not path.endswith(".parquet"):
+        return None
+    parts = path.split("/")
+    if len(parts) < 3 or parts[0] not in ("shards", "shards_local") or not parts[1].startswith("source="):
+        return None
+    return parts[1].split("=", 1)[1] or None
+
+
+def _check_export_entry(
+    code: str,
+    entry: object,
+    file_set: set[str],
+    seen_paths: dict[str, str],
+    rows_by_path: dict[str, int] | None,
+) -> tuple[list[str], list[str], int, int]:
+    """Validate one ledger entry; return ``(missing, bad_rows, declared, listed)``."""
+    if not isinstance(entry, dict):
+        return [code], [], 0, 0
+    last_path = entry.get("last_path")
+    if not isinstance(last_path, str) or last_path not in file_set:
+        return [code], [], 0, 0
+    first_owner = seen_paths.get(last_path)
+    if first_owner is not None:
+        return [f"{code}: duplicate of {first_owner}"], [], 0, 0
+    seen_paths[last_path] = code
+    owner = _shard_source(last_path)
+    if owner != code:
+        return [f"{code}: path under source={owner}"], [], 0, 0
+    rows = entry.get("last_rows")
+    if not isinstance(rows, int) or isinstance(rows, bool) or rows < 0:
+        return [], [f"{code}: invalid last_rows {rows!r}"], 0, 0
+    if rows_by_path is None:
+        return [], [], rows, 0
+    actual = rows_by_path.get(last_path)
+    if actual is None:
+        return [], [f"{code}: {last_path} unreadable/absent from shard pass"], rows, 0
+    bad_rows = [] if actual == rows else [f"{code}: last_rows={rows} but shard has {actual}"]
+    return [], bad_rows, rows, actual
+
+
 def check_export_state(
     files: list[str],
     report: Report,
@@ -525,12 +570,14 @@ def check_export_state(
 ) -> None:
     """Compare ``_export_state.json`` against the actual HF shard siblings.
 
-    Two guarantees from P0.10 are checked:
+    Invariants checked (P0.10, hardened in P2.2):
 
-    * every ledger ``last_path`` exists in the repository, and every source
-      that has shard files is represented in the ledger;
-    * each ``last_rows`` equals the Parquet row count of its ``last_path``, so
-      the ledger's row sum cannot silently diverge from the shards it names.
+    * every ledger ``last_path`` exists in the repository, sits under its own
+      ``source=<code>/`` partition, and is not shared by two entries;
+    * every source that has shard files is represented in the ledger;
+    * each ``last_rows`` equals the Parquet row count of its ``last_path`` and
+      the ledger's row sum equals the sum of those shard rows, so the ledger
+      cannot silently diverge from the shards it names.
 
     ``state`` and ``rows_by_path`` are injectable so this logic is testable
     offline.
@@ -548,35 +595,22 @@ def check_export_state(
     file_set = set(files)
     missing: list[str] = []
     bad_rows: list[str] = []
+    seen_paths: dict[str, str] = {}
     total_state_rows = 0
     listed_rows = 0
     for code, entry in sorted(state.items()):
-        if not isinstance(entry, dict):
-            missing.append(code)
-            continue
-        last_path = entry.get("last_path")
-        if not isinstance(last_path, str) or last_path not in file_set:
-            missing.append(code)
-            continue
-        rows = entry.get("last_rows")
-        if not isinstance(rows, int) or isinstance(rows, bool) or rows < 0:
-            bad_rows.append(f"{code}: invalid last_rows {rows!r}")
-            continue
-        total_state_rows += rows
-        if rows_by_path is not None:
-            actual = rows_by_path.get(last_path)
-            if actual is None:
-                bad_rows.append(f"{code}: {last_path} unreadable/absent from shard pass")
-            else:
-                listed_rows += actual
-                if actual != rows:
-                    bad_rows.append(f"{code}: last_rows={rows} but shard has {actual}")
+        entry_missing, entry_bad, declared, listed = _check_export_entry(
+            code, entry, file_set, seen_paths, rows_by_path
+        )
+        missing.extend(entry_missing)
+        bad_rows.extend(entry_bad)
+        total_state_rows += declared
+        listed_rows += listed
 
-    report.add(
-        "export state last_path exists",
-        not missing,
-        f"{len(state)} entries, {len(missing)} missing last_path" + (f" (e.g. {missing[:3]})" if missing else ""),
-    )
+    detail_missing = f"{len(state)} entries, {len(missing)} missing/invalid last_path"
+    if missing:
+        detail_missing += f" (e.g. {missing[:3]})"
+    report.add("export state last_path exists", not missing, detail_missing)
     if rows_by_path is not None:
         ok = not bad_rows and listed_rows == total_state_rows and total_state_rows > 0
         detail = f"{total_state_rows:,} ledger rows across {len(state)} ledger shards"
@@ -586,11 +620,7 @@ def check_export_state(
             detail += f"; last_path shards hold {listed_rows:,} rows"
         report.add("export state last_rows matches shards", ok, detail)
 
-    shard_sources = {
-        f.split("source=", 1)[1].split("/", 1)[0]
-        for f in files
-        if f.startswith(("shards/", "shards_local/")) and f.endswith(".parquet") and "source=" in f
-    }
+    shard_sources = {source for f in files if (source := _shard_source(f)) is not None}
     uncovered = sorted(shard_sources - set(state))
     report.add(
         "export state covers every shard source",
@@ -623,7 +653,9 @@ def check_dumps(files: list[str], report: Report) -> None:
     if not dumps:
         report.add("pg_dump present", False, "no dumps/*.dump on HF")
         return
-    verified, skipped, broken = [], [], []
+    verified: list[str] = []
+    skipped: list[str] = []
+    broken: list[str] = []
     for dump in dumps:
         digest_file = f"{dump}.sha256"
         if digest_file not in files:

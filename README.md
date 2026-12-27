@@ -83,6 +83,21 @@ re-grounds every source with a stale or increment-pointed ledger entry to a
 fresh full `part-0` shard — the same work one full export would do, after which
 daily runs only touch genuinely changed sources.
 
+**Export-state invariants (P2.2).** `_export_state.json` is committed in one
+atomic Hub commit *before* any superseded shard is deleted, and only after the
+ledger passes its invariant check: every `last_path` exists on the Hub, sits
+under its own `source=<code>/` partition, and is not shared by two entries;
+each `last_rows` equals the Parquet rows of the shard it names and
+`sum(last_rows)` equals those shard rows; every source with a shard file is in
+the ledger. Incremental runs deep-check the freshly written shards from local
+files and check untouched entries structurally; the nightly corpus watchdog
+reads every remote footer. A pre-delete guard refuses any delete list naming a
+path in the new ledger, and after the delete batches the repository is
+re-listed to re-verify the committed ledger (no dangling `last_path`). The
+quality gate runs `tests/unit/scripts/test_export_state_invariants.py` as its
+own `export_state_invariant` job, exercising both the exporter verifier and the
+watchdog sibling check on a synthetic repository.
+
 ## The identity rule
 
 Every join, merge, dedupe and upsert keys on the **canonical identity**

@@ -62,6 +62,18 @@ first run after a gap without a full snapshot re-grounds stale/increment-pointed
 ledger entries to fresh full `part-0` shards, then daily runs stay small. Row
 parity is verified per source after every run.
 
+**Atomic ledger and invariants (P2.2).** The export commits
+`_export_state.json` atomically before deleting any superseded shard, after
+`verify_state` proves every `last_path` exists, is unique and sits under its
+own `source=<code>/` partition, every `last_rows` equals its Parquet shard rows,
+`sum(last_rows)` equals the sum of those shard rows, the snapshot records match
+the shards just written, and every shard source is in the ledger. A pre-delete
+guard refuses any deletion naming a ledger path, and a post-delete repository
+listing re-verifies the committed ledger so an export cannot end with a
+dangling `last_path`. The quality gate job `export_state_invariant` runs the
+invariant contract tests offline; the scheduled corpus watchdog re-checks the
+live ledger against every shard footer.
+
 ---
 
 ## Operating notes

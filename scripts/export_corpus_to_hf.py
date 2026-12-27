@@ -41,14 +41,26 @@ Replace, not merge
 The upload replaces every shard tree with one ``shards/`` tree built from local.
 Keeping both ``shards/`` and ``shards_local/`` would double-count rows.
 
-Ledger ordering
----------------
+Ledger ordering and invariants (P2.2)
+-------------------------------------
 ``_export_state.json`` is rewritten for every source in the snapshot
 (``last_path``/``last_rows``/``last_export_at``) in one atomic Hub commit
-*before* superseded shards are deleted. The new ``last_path`` files are checked
-to exist on the Hub and the ledger's row counts are checked against the Parquet
-shards first, so a crash between the two commits can only leave extra old
-shards (cleaned up next run), never a ledger pointing at a deleted file.
+*before* superseded shards are deleted. Before committing, the new ledger is
+checked against the repository siblings and the Parquet shards:
+
+* every ``last_path`` exists on the Hub, sits under its own
+  ``source=<code>/`` partition, and is not shared by two ledger entries;
+* every ``last_rows`` equals the rows the shard at ``last_path`` actually
+  holds, ``sum(last_rows)`` equals the sum of those shard rows, and the
+  snapshot records match the shards just written;
+* every source that has a shard file is represented in the ledger.
+
+Deletion then runs with a hard guard: no shard named by the new ledger may
+appear in the delete list. After the delete batches finish the repository is
+listed once more and the ledger is re-verified, so a successful export ends
+with the ledger and the live siblings agreeing. A crash between the state
+commit and the deletes can only leave extra old shards (cleaned up next run),
+never a ledger pointing at a deleted file.
 
 Safety
 ------
@@ -675,54 +687,121 @@ def reconcile_state(
     return state
 
 
+def _ledger_pointer_problems(
+    code: str,
+    entry: Any,
+    file_set: set[str],
+    seen_paths: dict[str, str],
+) -> tuple[str | None, list[str]]:
+    """Validate one ledger entry's ``last_path``; return ``(path, problems)``."""
+    if not isinstance(entry, dict):
+        return None, [f"{code}: ledger entry is not an object"]
+    path = entry.get("last_path")
+    if not isinstance(path, str) or path not in file_set:
+        return None, [f"{code}: last_path missing on HF: {path!r}"]
+    problems: list[str] = []
+    first_owner = seen_paths.get(path)
+    if first_owner is not None:
+        problems.append(f"{code}: last_path {path!r} already used by {first_owner!r}")
+    else:
+        seen_paths[path] = code
+    owner = _source_of_shard(path)
+    if owner != code:
+        problems.append(f"{code}: last_path {path!r} belongs to source {owner!r}, not {code!r}")
+    return path, problems
+
+
+def _snapshot_record_problems(
+    state: dict[str, dict[str, Any]],
+    snapshot_records: dict[str, dict[str, Any]],
+) -> list[str]:
+    """Every snapshot source must be in the ledger with the exact shard rows."""
+    problems: list[str] = []
+    snapshot_rows = sum(int(record["last_rows"]) for record in snapshot_records.values())
+    missing_sources = sorted(set(snapshot_records) - set(state))
+    if missing_sources:
+        return [f"{len(missing_sources)} snapshot source(s) missing from state: {missing_sources[:5]}"]
+    snapshot_sum = 0
+    complete_sum = True
+    for code, record in snapshot_records.items():
+        entry = state[code]
+        if not isinstance(entry, dict):
+            problems.append(f"{code}: state entry is not an object")
+            complete_sum = False
+            continue
+        rows = entry.get("last_rows")
+        if isinstance(rows, int) and not isinstance(rows, bool) and rows >= 0:
+            snapshot_sum += rows
+        else:
+            complete_sum = False
+        if entry.get("last_path") != record["last_path"]:
+            problems.append(f"{code}: state last_path does not match snapshot shard")
+        elif rows != record["last_rows"]:
+            problems.append(f"{code}: state last_rows does not match snapshot shard")
+    if complete_sum and snapshot_sum != snapshot_rows:
+        problems.append(f"snapshot last_rows sum {snapshot_sum} != snapshot shard rows {snapshot_rows}")
+    return problems
+
+
 def verify_state(
     state: dict[str, dict[str, Any]],
     repo_files: Iterable[str],
     *,
     snapshot_records: dict[str, dict[str, Any]] | None = None,
     inspect_shard: Callable[[str], tuple[int, int | None]] | None = None,
+    inspect_codes: set[str] | None = None,
 ) -> list[str]:
     """Return violations of the export-state invariants (empty means valid).
 
-    The hard invariants are: every ledger ``last_path`` exists on the Hub; every
-    ``last_rows`` is a non-negative integer equal to the rows in that Parquet
-    shard (when ``inspect_shard`` is supplied); and the snapshot's
-    ``sum(last_rows)`` equals the rows actually written into snapshot shards.
+    Hard invariants (P2.2):
+
+    * every ledger ``last_path`` exists on the Hub, sits under its own
+      ``source=<code>/`` partition, and no two entries share a shard;
+    * every ``last_rows`` is a non-negative integer;
+    * when ``inspect_shard`` is supplied, each inspected entry's ``last_rows``
+      equals the rows its Parquet shard actually holds, and the inspected
+      set's ``sum(last_rows)`` equals the sum of those shard rows
+      (``inspect_codes`` limits the deep read to the freshly written sources
+      on an incremental run; ``None`` inspects the whole ledger);
+    * every source that has a shard file on the Hub is in the ledger;
+    * with ``snapshot_records``, every snapshot source is present with the
+      exact ``last_path``/``last_rows`` and the snapshot ``sum(last_rows)``
+      equals the rows actually written into the snapshot shards.
     """
     file_set = set(repo_files)
     problems: list[str] = []
+    seen_paths: dict[str, str] = {}
+    deep_declared = deep_actual = deep_inspected = 0
+
     for code, entry in sorted(state.items()):
-        if not isinstance(entry, dict):
-            problems.append(f"{code}: ledger entry is not an object")
-            continue
-        path = entry.get("last_path")
-        if not isinstance(path, str) or path not in file_set:
-            problems.append(f"{code}: last_path missing on HF: {path!r}")
+        path, pointer_problems = _ledger_pointer_problems(code, entry, file_set, seen_paths)
+        problems.extend(pointer_problems)
+        if path is None or not isinstance(entry, dict):
             continue
         rows = entry.get("last_rows")
         if not isinstance(rows, int) or isinstance(rows, bool) or rows < 0:
             problems.append(f"{code}: invalid last_rows: {rows!r}")
             continue
-        if inspect_shard is not None:
+        if inspect_shard is not None and (inspect_codes is None or code in inspect_codes):
             actual_rows, _ = inspect_shard(path)
+            deep_declared += rows
+            deep_actual += actual_rows
+            deep_inspected += 1
             if actual_rows != rows:
                 problems.append(f"{code}: last_rows={rows} but {path} holds {actual_rows} rows")
 
+    if inspect_shard is not None and deep_inspected and deep_declared != deep_actual:
+        problems.append(
+            f"last_rows sum {deep_declared} != shard rows {deep_actual} over {deep_inspected} inspected shard(s)"
+        )
+
+    shard_sources = {owner for path in file_set if (owner := _source_of_shard(path)) is not None}
+    uncovered = sorted(shard_sources - set(state))
+    if uncovered:
+        problems.append(f"{len(uncovered)} shard source(s) absent from ledger: {uncovered[:5]}")
+
     if snapshot_records is not None:
-        snapshot_rows = sum(int(record["last_rows"]) for record in snapshot_records.values())
-        missing_sources = sorted(set(snapshot_records) - set(state))
-        if missing_sources:
-            problems.append(f"{len(missing_sources)} snapshot source(s) missing from state: {missing_sources[:5]}")
-        else:
-            snapshot_sum = sum(int(state[code]["last_rows"]) for code in snapshot_records)
-            if snapshot_sum != snapshot_rows:
-                problems.append(f"snapshot last_rows sum {snapshot_sum} != snapshot shard rows {snapshot_rows}")
-            for code, record in snapshot_records.items():
-                entry = state[code]
-                if entry.get("last_path") != record["last_path"]:
-                    problems.append(f"{code}: state last_path does not match snapshot shard")
-                elif entry.get("last_rows") != record["last_rows"]:
-                    problems.append(f"{code}: state last_rows does not match snapshot shard")
+        problems.extend(_snapshot_record_problems(state, snapshot_records))
     return problems
 
 
@@ -851,11 +930,12 @@ def _publish_and_commit(
         new_state,
         repo_files,
         snapshot_records=records,
-        # Incremental runs do not deep-read every unmodified remote footer
-        # (the corpus watchdog does that nightly); the written sources' rows
-        # are validated exact here and every ledger last_path/last_rows is
-        # still structurally checked.
-        inspect_shard=None if incremental else inspect_shard,
+        inspect_shard=inspect_shard,
+        # Incremental runs deep-check the freshly written shards from their
+        # local files and keep every untouched entry structural (the corpus
+        # watchdog reads every remote footer nightly); a full run deep-checks
+        # every ledger entry, remote shards included.
+        inspect_codes=set(records) if incremental else None,
     )
     if problems:
         raise RuntimeError(f"export state invariant failed ({len(problems)} problem(s)): " + "; ".join(problems[:5]))
@@ -864,12 +944,22 @@ def _publish_and_commit(
         logger.warning("row parity: {}", warning)
     if p_problems:
         raise RuntimeError("row parity failed: " + "; ".join(p_problems[:6]))
+
+    # Hard pre-delete guard (P2.2): the deletion list must never name a shard
+    # the ledger just committed to. Fail before the state commit if it does.
+    referenced = {str(entry["last_path"]) for entry in new_state.values() if isinstance(entry, dict)}
+    clash = sorted(set(delete) & referenced)
+    if clash:
+        raise RuntimeError(f"refusing to delete {len(clash)} shard(s) referenced by the new ledger: {clash[:5]}")
+
     state_rows = sum(int(entry.get("last_rows") or 0) for entry in new_state.values())
     logger.info(
-        "ledger verified: {} entries, last_rows sum {} ({} snapshot shards; all last_path exist)",
+        "ledger verified: {} entries, last_rows sum {} ({} snapshot shards written; {} entries deep-checked; "
+        "all last_path exist, unique, under their source)",
         len(new_state),
         f"{state_rows:,}",
         f"{len(records):,}",
+        f"{len(records):,}" if incremental else f"{len(new_state):,}",
     )
 
     # Commit the ledger FIRST. Deletion is irreversible; it may only start
@@ -908,6 +998,28 @@ def _publish_and_commit(
             _delete_batch,
             f"delete shard batch starting at {idx + 1}",
             initial_wait=30.0,
+        )
+
+    # Post-delete invariant (P2.2): after pruning, the committed ledger must
+    # still point only at files that exist on the Hub. A fresh listing is the
+    # proof; any dangling last_path raised here fails the export loudly.
+    if delete:
+        repo_files_after = list(
+            _with_retry(
+                lambda: list(api.list_repo_files(REPO, repo_type="dataset")),
+                "list repo files after delete",
+                initial_wait=60.0,
+            )
+        )
+        after_problems = verify_state(new_state, repo_files_after, snapshot_records=records)
+        if after_problems:
+            raise RuntimeError(
+                f"post-delete state invariant failed ({len(after_problems)} problem(s)): "
+                + "; ".join(after_problems[:5])
+            )
+        logger.info(
+            "post-delete invariant verified: all {} ledger last_path files still exist on HF",
+            len(new_state),
         )
 
 

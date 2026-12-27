@@ -267,6 +267,18 @@ def test_verify_state_reports_missing_paths_wrong_rows_and_snapshot_sum():
     missing_snapshot = exporter.verify_state({}, [good_path], snapshot_records=records)
     assert any("snapshot source(s) missing from state" in problem for problem in missing_snapshot)
 
+    malformed = exporter.verify_state({"glints": "not-a-dict"}, [good_path], snapshot_records=records)
+    assert any("ledger entry is not an object" in problem for problem in malformed)
+    assert any("glints: state entry is not an object" in problem for problem in malformed)
+    no_rows = exporter.verify_state(
+        {"glints": {"last_path": good_path}},
+        [good_path],
+        snapshot_records=records,
+        inspect_shard=lambda _: (2, 10),
+    )
+    assert any("glints: invalid last_rows" in problem for problem in no_rows)
+    assert any("glints: state last_rows does not match snapshot shard" in problem for problem in no_rows)
+
 
 class _FakeHubApi:
     def __init__(self, files: dict[str, bytes]):
@@ -275,6 +287,7 @@ class _FakeHubApi:
         self.events: list[tuple] = []
         self.fail_state_commit = False
         self.drop_upload_source: str | None = None
+        self.tamper_delete_path: str | None = None
 
     def list_repo_files(self, repo_id: str, repo_type: str = "dataset") -> list[str]:
         self.events.append(("list", len(self.files)))
@@ -309,6 +322,8 @@ class _FakeHubApi:
             else:
                 self.files.pop(name, None)
         kind = "state_commit" if names == ["_export_state.json"] else "delete_commit"
+        if kind == "delete_commit" and self.tamper_delete_path:
+            self.files.pop(self.tamper_delete_path, None)
         self.events.append((kind, names))
 
 
@@ -419,6 +434,10 @@ def test_main_commits_state_before_deleting_and_keeps_invariants(monkeypatch: py
     delete_idx = event_kinds.index("delete_commit")
     assert state_idx < delete_idx
     assert fake.events[delete_idx][1] == [paths["old_glints"]]
+    # P2.2: the repository is re-listed after deletion and the committed
+    # ledger is re-verified against the surviving siblings.
+    assert event_kinds[-1] == "list"
+    assert event_kinds.count("list") == 2
 
 
 def test_main_does_not_delete_when_state_commit_fails(monkeypatch: pytest.MonkeyPatch):
@@ -714,3 +733,93 @@ def test_main_incremental_nothing_dirty_does_no_writes(monkeypatch: pytest.Monke
     assert built == {}  # build never ran
     assert fake.files["_export_state.json"] == b"{}"
     assert not any(event[0] in ("upload", "state_commit", "delete_commit") for event in fake.events)
+
+
+# ---------------------------------------------------------------------------
+# P2.2 - atomic ledger invariants and the delete guard
+# ---------------------------------------------------------------------------
+
+
+def test_verify_state_rejects_duplicate_last_path():
+    path = "shards/source=glints/dt=2026-12-22/part-0.parquet"
+    state = {
+        "glints": {"last_path": path, "last_rows": 2},
+        "glints_copy": {"last_path": path, "last_rows": 2},
+    }
+    problems = exporter.verify_state(state, [path], inspect_shard=lambda _: (2, 10))
+    assert any("glints_copy" in p and "already used by 'glints'" in p for p in problems)
+
+
+def test_verify_state_rejects_cross_source_last_path():
+    path = "shards/source=glints/dt=2026-12-22/part-0.parquet"
+    problems = exporter.verify_state({"reed": {"last_path": path, "last_rows": 2}}, [path])
+    assert any("reed" in p and "belongs to source 'glints'" in p for p in problems)
+
+
+def test_verify_state_rejects_uncovered_shard_source():
+    covered = "shards/source=glints/dt=2026-12-22/part-0.parquet"
+    stray = "shards/source=orphan/dt=2026-12-22/part-0.parquet"
+    state = {"glints": {"last_path": covered, "last_rows": 2}}
+    problems = exporter.verify_state(state, [covered, stray])
+    assert any("1 shard source(s) absent from ledger" in p and "orphan" in p for p in problems)
+
+
+def test_verify_state_checks_sum_last_rows_equals_shard_rows():
+    a = "shards/source=glints/dt=2026-12-22/part-0.parquet"
+    b = "shards/source=reed/dt=2026-12-22/part-0.parquet"
+    state = {
+        "glints": {"last_path": a, "last_rows": 2},
+        "reed": {"last_path": b, "last_rows": 3},
+    }
+    rows = {a: 2, b: 4}
+    problems = exporter.verify_state(state, [a, b], inspect_shard=lambda p: (rows[p], 10))
+    assert any("reed: last_rows=3" in p and "holds 4 rows" in p for p in problems)
+    assert any("last_rows sum 5 != shard rows 6 over 2 inspected shard(s)" in p for p in problems)
+
+
+def test_verify_state_inspect_codes_limits_deep_reads():
+    a = "shards/source=glints/dt=2026-12-22/part-0.parquet"
+    b = "shards/source=reed/dt=2026-12-22/part-0.parquet"
+    state = {
+        "glints": {"last_path": a, "last_rows": 2},
+        "reed": {"last_path": b, "last_rows": 3},
+    }
+    inspected: list[str] = []
+
+    def inspect(path: str) -> tuple[int, int | None]:
+        inspected.append(path)
+        return (2, 10) if path == a else (99, 10)
+
+    problems = exporter.verify_state(state, [a, b], inspect_shard=inspect, inspect_codes={"glints"})
+    assert inspected == [a]
+    assert problems == []
+
+
+def test_main_refuses_to_delete_a_shard_named_by_the_new_ledger(monkeypatch: pytest.MonkeyPatch):
+    initial_state, files, paths = _p010_fixture()
+    fake, _ = _patch_fake_export(monkeypatch, initial_state, files)
+    monkeypatch.setattr(exporter, "deletable_shards", lambda *args, **kwargs: [paths["legacy"]])
+
+    with pytest.raises(RuntimeError, match="refusing to delete 1 shard"):
+        exporter.main([])
+
+    assert paths["legacy"] in fake.files
+    assert fake.files["_export_state.json"] == b"{}"
+    assert not any(event[0] in ("state_commit", "delete_commit") for event in fake.events)
+
+
+def test_main_post_delete_verification_catches_a_deleted_ledger_shard(monkeypatch: pytest.MonkeyPatch):
+    initial_state, files, paths = _p010_fixture()
+    fake, _ = _patch_fake_export(monkeypatch, initial_state, files)
+    fake.tamper_delete_path = paths["legacy"]
+
+    with pytest.raises(RuntimeError, match="post-delete state invariant failed") as excinfo:
+        exporter.main([])
+
+    assert "legacy" in str(excinfo.value)
+    assert paths["legacy"] not in fake.files  # the simulated bad delete did happen
+    kinds = [event[0] for event in fake.events]
+    # ledger was committed before the deletion started, and state was not re-committed after it
+    assert kinds.index("state_commit") < kinds.index("delete_commit")
+    assert kinds.count("state_commit") == 1
+    assert kinds[-1] == "list"
