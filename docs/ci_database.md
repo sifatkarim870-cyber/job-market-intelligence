@@ -74,6 +74,22 @@ dangling `last_path`. The quality gate job `export_state_invariant` runs the
 invariant contract tests offline; the scheduled corpus watchdog re-checks the
 live ledger against every shard footer.
 
+**Rate-limit-proof pull (P2.3).** `sync_corpus_from_hf.py` enumerates the
+corpus with one `HfApi.list_repo_tree` call (paginated metadata) and derives
+the remote row count from each shard's Parquet footer via a single HTTP Range
+GET -- no DuckDB, no per-shard HEAD, and no CSV/HF filesystem round-trips.
+Footer reads run under bounded concurrency with a global request-rate cap
+(default 30 req/s) and retry 429/5xx with `Retry-After`/exponential backoff.
+Completed counts are appended to `corpus_backup/footer_rows.jsonl` and flushed
+as they land, so an interrupted pull resumes rather than restarting its footer
+pass; on a clean finish the cache is compacted to the live shard set and reused
+while path+size+blob-id are unchanged. The merge half was already resumable
+through `public.ci_merged_shards` (written atomically with each shard's rows);
+P2.3 adds bounded retries to the Hub metadata calls (`list_repo_files`, the
+ledger fetch), 5xx/transport handling to shard downloads, and a
+`process_candidates` step whose failures are isolated and left unrecorded so
+the next run retries exactly them.
+
 ---
 
 ## Operating notes

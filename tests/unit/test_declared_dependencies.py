@@ -7,6 +7,13 @@ Why this file exists
 and appeared in **no** dependency list. It worked only because somebody had
 run ``uv pip install duckdb`` by hand.
 
+P2.3 later removed DuckDB from ``scripts/sync_corpus_from_hf.py`` entirely
+(the pull now lists the corpus via the Hub tree API and reads Parquet footers
+with paced Range GETs), but ``duckdb`` and ``pytz`` remain genuine runtime
+dependencies of the other corpus scripts listed in the regression test below;
+a plain ``uv sync`` prunes anything undeclared, so the audit is still load-
+bearing.
+
 On 2026-10-19 a plain ``uv sync`` pruned it, and ``run_corpus_sync.cmd``
 started failing its pull half with::
 
@@ -177,11 +184,16 @@ class TestDeclaredDependencies:
         """duckdb and pytz were the two that bit. Named so removing them is deliberate."""
         for package, consumers in {
             "duckdb": [
-                "scripts/sync_corpus_from_hf.py",
-                "scripts/merge_incoming_shards.py",
+                "scripts/apply_classifications.py",
                 "scripts/apply_translations.py",
+                "scripts/export_title_backfill_queue.py",
+                "scripts/repair_translations_overlay.py",
             ],
-            "pytz": ["scripts/sync_corpus_from_hf.py (via DuckDB TIMESTAMPTZ)"],
+            "pytz": [
+                "every DuckDB-parquet corpus read that materialises TIMESTAMPTZ "
+                "(e.g. scripts/apply_translations.py; sync_corpus_from_hf.py stopped using "
+                "DuckDB in P2.3 and now reads Parquet footers directly)"
+            ],
         }.items():
             assert package in declared, (
                 f"{package} was removed from pyproject.toml. It is needed by "

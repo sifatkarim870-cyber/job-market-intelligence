@@ -94,6 +94,7 @@ import pathlib
 import sys
 import threading
 import time
+from email.utils import parsedate_to_datetime
 
 import requests
 from loguru import logger
@@ -117,6 +118,11 @@ LOCAL_DSN = "postgresql+psycopg://app_user:changeme@localhost:5432/job_market_in
 STATE_PATH = "_export_state.json"
 SNAPSHOT_PART = "part-0.parquet"
 DEFAULT_DOWNLOAD_WORKERS = 16
+
+#: Attempts for the Hub metadata calls (``list_repo_files``, the ledger fetch).
+#: A 429 on these is retried with Retry-After/backoff instead of aborting the
+#: whole merge, which would then be re-run from scratch.
+HF_ATTEMPTS = 6
 
 #: The ledger of shards already folded into local. Created by this script on
 #: first run; it is the ONLY durable record that a shard has been consumed,
@@ -236,22 +242,105 @@ def _token() -> str:
     raise SystemExit("no HF token: set HF_TOKEN, or CORPUS_HF_TOKEN, or CORPUS_HF_TOKEN_FILE")
 
 
+def _http_status(exc: BaseException) -> int | None:
+    response = getattr(exc, "response", None)
+    status = getattr(response, "status_code", None)
+    return status if isinstance(status, int) else None
+
+
+def _is_transient_hf_error(exc: BaseException) -> bool:
+    """True when the Hub call is worth retrying: 429, 5xx, or transport trouble."""
+    status = _http_status(exc)
+    if status is not None:
+        return status == 429 or status >= 500
+    return isinstance(exc, (requests.RequestException, TimeoutError, ConnectionError))
+
+
+def _retry_after_seconds(value: str | None, attempt: int, *, base: float, cap: float) -> float:
+    if value:
+        try:
+            seconds = float(value)
+        except ValueError:
+            try:
+                when = parsedate_to_datetime(value)
+                if when.tzinfo is None:
+                    when = when.replace(tzinfo=dt.UTC)
+                seconds = (when - dt.datetime.now(dt.UTC)).total_seconds()
+            except (TypeError, ValueError, OverflowError):
+                seconds = None
+        if seconds is not None:
+            return min(cap, max(0.0, seconds))
+    return min(cap, base * (2**attempt))
+
+
+def _exception_wait(exc: BaseException, attempt: int, *, base: float = 2.0, cap: float = 180.0) -> float:
+    if _http_status(exc) == 429:
+        response = getattr(exc, "response", None)
+        headers = getattr(response, "headers", None) or {}
+        return _retry_after_seconds(headers.get("Retry-After"), attempt, base=base, cap=cap)
+    return min(60.0, 1.5 * (2**attempt))
+
+
+def _close_response(response) -> None:
+    close = getattr(response, "close", None)
+    if close is not None:
+        close()
+
+
+def list_repo_files_with_retry(api, repo_id: str, *, attempts: int = HF_ATTEMPTS) -> set[str]:
+    """The Hub's authoritative shard list, retried on 429/5xx/transport errors."""
+    last_exc: Exception | None = None
+    for attempt in range(attempts):
+        try:
+            return set(api.list_repo_files(repo_id, repo_type="dataset"))
+        except Exception as exc:  # noqa: BLE001
+            last_exc = exc
+            if not _is_transient_hf_error(exc):
+                raise
+            if attempt == attempts - 1:
+                raise
+            wait = _exception_wait(exc, attempt, base=5.0, cap=180.0)
+            logger.warning(
+                "HF list_repo_files retry {}/{} in {:.1f}s after {}: {}",
+                attempt + 2,
+                attempts,
+                wait,
+                type(exc).__name__,
+                str(exc)[:120],
+            )
+            time.sleep(wait)
+    if last_exc is not None:
+        raise last_exc
+    raise RuntimeError("list_repo_files failed without an exception")  # pragma: no cover
+
+
 def read_ledger(api, repo_id: str) -> dict:
     """The per-source watermark ledger, exactly as shard_export.py reads it."""
     from huggingface_hub import hf_hub_download
 
-    try:
-        path = hf_hub_download(
-            repo_id=repo_id,
-            filename=STATE_PATH,
-            repo_type="dataset",
-            token=api.token,
-            revision="main",
-        )
-        return json.loads(pathlib.Path(path).read_text(encoding="utf-8"))
-    except Exception as exc:  # noqa: BLE001
-        logger.warning("could not read {}: {}", STATE_PATH, exc)
-        return {}
+    last_exc: Exception | None = None
+    for attempt in range(HF_ATTEMPTS):
+        try:
+            path = hf_hub_download(
+                repo_id=repo_id,
+                filename=STATE_PATH,
+                repo_type="dataset",
+                token=api.token,
+                revision="main",
+            )
+            return json.loads(pathlib.Path(path).read_text(encoding="utf-8"))
+        except Exception as exc:  # noqa: BLE001
+            last_exc = exc
+            if not _is_transient_hf_error(exc):
+                logger.warning("could not read {}: {}", STATE_PATH, exc)
+                return {}
+            if attempt == HF_ATTEMPTS - 1:
+                break
+            wait = _exception_wait(exc, attempt, base=5.0, cap=180.0)
+            logger.warning("retrying {} in {:.1f}s: {}", STATE_PATH, wait, str(exc)[:120])
+            time.sleep(wait)
+    logger.warning("could not read {} (after {} attempts): {}", STATE_PATH, HF_ATTEMPTS, last_exc)
+    return {}
 
 
 def merged_paths(engine) -> set[str]:
@@ -971,38 +1060,9 @@ def _download_shard(
     for attempt in range(attempts):
         try:
             response = session.get(url, timeout=(15, 180))
-            if response.status_code == 429:
-                if attempt == attempts - 1:
-                    raise requests.HTTPError(f"429 Too Many Requests for {path}", response=response)
-                retry_after = response.headers.get("Retry-After")
-                try:
-                    wait = float(retry_after) if retry_after else 2.0 * (2**attempt)
-                except ValueError:
-                    wait = 2.0 * (2**attempt)
-                wait = max(0.0, min(wait, 180.0))
-                logger.warning(
-                    "HF 429 downloading {} (attempt {}/{}); sleeping {:.1f}s",
-                    path,
-                    attempt + 1,
-                    attempts,
-                    wait,
-                )
-                time.sleep(wait)
-                continue
-            response.raise_for_status()
-            return response.content
         except requests.RequestException as exc:
             last_exc = exc
-            status = getattr(getattr(exc, "response", None), "status_code", None)
-            msg = str(exc)
-            transient = (
-                (isinstance(status, int) and (status == 429 or status >= 500))
-                or "timed out" in msg.lower()
-                or "timeout" in msg.lower()
-                or "connection" in msg.lower()
-                or "remotedisconnected" in msg.lower()
-            )
-            if attempt == attempts - 1 or not transient:
+            if attempt == attempts - 1 or not _is_transient_hf_error(exc):
                 raise
             wait = min(30.0, 1.5 * (2**attempt))
             logger.warning(
@@ -1010,9 +1070,46 @@ def _download_shard(
                 path,
                 attempt + 1,
                 attempts,
-                msg[:120],
+                str(exc)[:120],
             )
             time.sleep(wait)
+            continue
+        if response.status_code == 429:
+            wait = _retry_after_seconds(response.headers.get("Retry-After"), attempt, base=2.0, cap=180.0)
+            if attempt == attempts - 1:
+                _close_response(response)
+                raise requests.HTTPError(f"429 Too Many Requests for {path}", response=response)
+            _close_response(response)
+            logger.warning(
+                "HF 429 downloading {} (attempt {}/{}); sleeping {:.1f}s",
+                path,
+                attempt + 1,
+                attempts,
+                wait,
+            )
+            time.sleep(wait)
+            continue
+        if response.status_code >= 500:
+            if attempt == attempts - 1:
+                response.raise_for_status()
+            wait = min(30.0, 1.5 * (2**attempt))
+            _close_response(response)
+            logger.warning(
+                "HF {} downloading {} (attempt {}/{}); sleeping {:.1f}s",
+                response.status_code,
+                path,
+                attempt + 1,
+                attempts,
+                wait,
+            )
+            time.sleep(wait)
+            continue
+        try:
+            response.raise_for_status()
+        except requests.RequestException:
+            _close_response(response)
+            raise
+        return response.content
     if last_exc is not None:
         raise last_exc
     raise requests.HTTPError(f"download failed without an exception: {path}")
@@ -1036,20 +1133,30 @@ def _iter_downloads(
     workers: int,
     max_prefetch: int | None = None,
 ):
-    """Yield ``(item, future)`` in plan order with a bounded download window."""
+    """Yield ``(item, future)`` in plan order with a bounded download window.
+
+    The window (``max(2, workers * 4)`` by default) bounds how many shard
+    downloads sit in flight or queued at once. If the consumer breaks early --
+    a ``KeyboardInterrupt`` on ``future.result()``, say -- queued downloads are
+    cancelled instead of making the process wait for every prefetched shard:
+    an interrupted merge resumes from ``public.ci_merged_shards``, which is
+    written atomically with each shard's rows, so the already-downloaded-but-
+    unmerged shards are simply fetched again.
+    """
     window = max_prefetch if max_prefetch is not None else max(2, workers * 4)
     iterator = iter(candidates)
-    with concurrent.futures.ThreadPoolExecutor(max_workers=max(1, workers)) as pool:
-        pending: collections.deque = collections.deque()
+    pool = concurrent.futures.ThreadPoolExecutor(max_workers=max(1, workers))
+    pending: collections.deque = collections.deque()
 
-        def _submit_one() -> bool:
-            try:
-                item = next(iterator)
-            except StopIteration:
-                return False
-            pending.append((item, pool.submit(fetch, item[1])))
-            return True
+    def _submit_one() -> bool:
+        try:
+            item = next(iterator)
+        except StopIteration:
+            return False
+        pending.append((item, pool.submit(fetch, item[1])))
+        return True
 
+    try:
         for _ in range(window):
             if not _submit_one():
                 break
@@ -1057,6 +1164,116 @@ def _iter_downloads(
             item, future = pending.popleft()
             _submit_one()
             yield item, future
+    finally:
+        if pending:
+            for _, future in pending:
+                future.cancel()
+            pool.shutdown(wait=False, cancel_futures=True)
+        else:
+            pool.shutdown(wait=True)
+
+
+def process_candidates(
+    candidates: list[tuple[str, str, int]],
+    fetch,
+    store,
+    *,
+    workers: int,
+    max_prefetch: int | None = None,
+    dry_run: bool = False,
+) -> dict[str, int]:
+    """Fold candidates with bounded downloads and per-shard error isolation.
+
+    ``fetch(path) -> bytes`` downloads a shard; ``store(code, path, rows)``
+    folds one shard and returns ``(inserted, conflicted)`` -- the real
+    implementation is ``insert_shard`` with its per-shard transaction that
+    records ``public.ci_merged_shards`` atomically with the rows. A shard that
+    fails to download, parse, or persist is counted as failed and left
+    unrecorded, so the next run (whose ``plan()`` excludes every recorded shard)
+    retries exactly the failures: that is the resumability contract.
+    """
+    import pyarrow.parquet as pq
+
+    total_in = total_new = total_conflict = 0
+    processed = failed = 0
+    for (code, path, expected_rows), future in _iter_downloads(
+        candidates,
+        fetch,
+        workers=workers,
+        max_prefetch=max_prefetch,
+    ):
+        try:
+            content = future.result()
+        except Exception as exc:  # noqa: BLE001
+            logger.error("{}: shard not downloadable ({}); NOT recorded: {}", code, str(exc)[:120], path)
+            failed += 1
+            continue
+
+        try:
+            table = pq.read_table(io.BytesIO(content))
+            rows = table.to_pylist()
+        except Exception as exc:  # noqa: BLE001
+            logger.error("{}: unreadable shard ({}) {}; NOT recorded", code, str(exc)[:120], path)
+            failed += 1
+            continue
+
+        missing = [c for c in ("source_job_id", "posting_date") if c not in table.column_names]
+        if missing:
+            logger.error("{}: shard lacks required column(s) {} {}; NOT recorded", code, missing, path)
+            failed += 1
+            continue
+
+        # The ledger records how many rows the export wrote. A shard holding
+        # fewer is truncated or was replaced, and merging it silently would
+        # under-count. Warn rather than abort: one bad shard must not stop the
+        # other sources from folding back.
+        if expected_rows and len(rows) != expected_rows:
+            logger.warning(
+                "{:<14} shard holds {} rows but the ledger recorded {}",
+                code,
+                f"{len(rows):,}",
+                f"{expected_rows:,}",
+            )
+
+        logger.info("{:<14} {} rows in {}", code, f"{len(rows):,}", path)
+        if dry_run:
+            total_in += len(rows)
+            processed += 1
+            continue
+
+        try:
+            inserted, conflicted = store(code, path, rows)
+        except Exception as exc:  # noqa: BLE001
+            logger.error("{}: merge failed ({}); shard NOT recorded: {}", code, str(exc)[:160], path)
+            failed += 1
+            continue
+
+        logger.info(
+            "{:<14} {:>7,} inserted, {:>7,} already in local (conflict)",
+            code,
+            inserted,
+            conflicted,
+        )
+        total_in += len(rows)
+        total_new += inserted
+        total_conflict += conflicted
+        processed += 1
+        if processed % 500 == 0:
+            logger.info(
+                "progress: {} shards processed, {} rows read, {} inserted, {} conflicts, {} failed",
+                processed,
+                f"{total_in:,}",
+                f"{total_new:,}",
+                f"{total_conflict:,}",
+                failed,
+            )
+    return {
+        "rows": total_in,
+        "inserted": total_new,
+        "conflicts": total_conflict,
+        "processed": processed,
+        "failed": failed,
+    }
 
 
 def main(argv: list[str] | None = None) -> int:  # noqa: C901 - one linear CLI flow
@@ -1085,7 +1302,6 @@ def main(argv: list[str] | None = None) -> int:  # noqa: C901 - one linear CLI f
     if args.download_workers < 1:
         ap.error("--download-workers must be >= 1")
 
-    import pyarrow.parquet as pq
     from huggingface_hub import HfApi
 
     token = _token()
@@ -1102,7 +1318,7 @@ def main(argv: list[str] | None = None) -> int:  # noqa: C901 - one linear CLI f
             conn.execute(text(LEDGER_DDL))
         already = merged_paths(engine)
 
-    repo_files = set(api.list_repo_files(args.repo, repo_type="dataset"))
+    repo_files = list_repo_files_with_retry(api, args.repo)
     candidates = plan(
         ledger,
         already,
@@ -1154,93 +1370,42 @@ def main(argv: list[str] | None = None) -> int:  # noqa: C901 - one linear CLI f
                 sessions.append(session)
         return _download_shard(session, args.repo, path)
 
-    total_in = total_new = total_conflict = 0
-    processed = failed = 0
+    def _store(code: str, path: str, rows: list[dict]) -> tuple[int, int]:
+        company_by_name = resolve_shard_companies(engine, rows, company_cache)
+        return insert_shard(
+            engine,
+            rows,
+            code,
+            maps,
+            company_by_name,
+            fallback_company_id,
+            path,
+            location_cache,
+        )
+
     try:
-        for (code, path, expected_rows), future in _iter_downloads(
+        outcome = process_candidates(
             candidates,
             _fetch,
+            _store,
             workers=args.download_workers,
             max_prefetch=max(8, args.download_workers * 4),
-        ):
-            try:
-                content = future.result()
-            except Exception as exc:  # noqa: BLE001
-                logger.error("{}: shard not downloadable ({}); NOT recorded: {}", code, str(exc)[:120], path)
-                failed += 1
-                continue
-
-            try:
-                table = pq.read_table(io.BytesIO(content))
-                rows = table.to_pylist()
-            except Exception as exc:  # noqa: BLE001
-                logger.error("{}: unreadable shard ({}) {}; NOT recorded", code, str(exc)[:120], path)
-                failed += 1
-                continue
-
-            missing = [c for c in ("source_job_id", "posting_date") if c not in table.column_names]
-            if missing:
-                logger.error("{}: shard lacks required column(s) {} {}; NOT recorded", code, missing, path)
-                failed += 1
-                continue
-
-            # The ledger records how many rows the export wrote. A shard holding
-            # fewer is truncated or was replaced, and merging it silently would
-            # under-count. Warn rather than abort: one bad shard must not stop the
-            # other sources from folding back.
-            if expected_rows and len(rows) != expected_rows:
-                logger.warning(
-                    "{:<14} shard holds {} rows but the ledger recorded {}",
-                    code,
-                    f"{len(rows):,}",
-                    f"{expected_rows:,}",
-                )
-
-            logger.info("{:<14} {} rows in {}", code, f"{len(rows):,}", path)
-            if args.dry_run:
-                total_in += len(rows)
-                processed += 1
-                continue
-
-            try:
-                company_by_name = resolve_shard_companies(engine, rows, company_cache)
-                inserted, conflicted = insert_shard(
-                    engine,
-                    rows,
-                    code,
-                    maps,
-                    company_by_name,
-                    fallback_company_id,
-                    path,
-                    location_cache,
-                )
-            except Exception as exc:  # noqa: BLE001
-                logger.error("{}: merge failed ({}); shard NOT recorded: {}", code, str(exc)[:160], path)
-                failed += 1
-                continue
-
-            logger.info(
-                "{:<14} {:>7,} inserted, {:>7,} already in local (conflict)",
-                code,
-                inserted,
-                conflicted,
-            )
-            total_in += len(rows)
-            total_new += inserted
-            total_conflict += conflicted
-            processed += 1
-            if processed % 500 == 0:
-                logger.info(
-                    "progress: {} shards processed, {} rows read, {} inserted, {} conflicts, {} failed",
-                    processed,
-                    f"{total_in:,}",
-                    f"{total_new:,}",
-                    f"{total_conflict:,}",
-                    failed,
-                )
+            dry_run=args.dry_run,
+        )
+    except KeyboardInterrupt:
+        logger.warning(
+            "merge interrupted; shards committed so far are recorded in {} and will be skipped on the next run",
+            LEDGER_TABLE,
+        )
+        return 130
     finally:
         for session in sessions:
             session.close()
+
+    total_in = outcome["rows"]
+    total_new = outcome["inserted"]
+    total_conflict = outcome["conflicts"]
+    failed = outcome["failed"]
 
     if args.dry_run:
         logger.info("--dry-run: would have processed {} rows; nothing written", f"{total_in:,}")

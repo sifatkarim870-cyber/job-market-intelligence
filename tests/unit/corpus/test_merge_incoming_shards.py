@@ -28,6 +28,7 @@ import importlib.util
 import pathlib
 
 import pytest
+import requests
 from sqlalchemy import create_engine, text
 
 DSN = "postgresql+psycopg://app_user:changeme@localhost:5432/job_market_intelligence"
@@ -1264,3 +1265,209 @@ class TestShardBridgeRows:
                     text("DELETE FROM public.ci_merged_shards WHERE shard_path = :p"),
                     {"p": self.PATH},
                 )
+
+
+class TestP2_3MergeResilience:
+    """P2.3: bounded listing retries, 5xx handling, and resumable folding.
+
+    The merge's resumability contract is that ``public.ci_merged_shards`` is
+    written atomically with each shard's rows: a shard that committed once is
+    never downloaded again, and a shard that failed to download/parse/persist
+    is not recorded and is retried by the next run. These tests prove the
+    contract without a database.
+    """
+
+    @staticmethod
+    def _shard_bytes(num_rows: int = 2) -> bytes:
+        import io
+
+        import pyarrow as pa
+        import pyarrow.parquet as pq
+
+        table = pa.table(
+            {
+                "source_job_id": [f"j{i}" for i in range(num_rows)],
+                "posting_date": ["2026-12-22"] * num_rows,
+                "title": ["x"] * num_rows,
+            }
+        )
+        buffer = io.BytesIO()
+        pq.write_table(table, buffer)
+        return buffer.getvalue()
+
+    @staticmethod
+    def _candidates() -> list[tuple[str, str, int]]:
+        return [
+            ("src_a", "shards/source=src_a/dt=2026-12-22/part-1.parquet", 2),
+            ("src_b", "shards/source=src_b/dt=2026-12-22/part-1.parquet", 2),
+            ("src_c", "shards/source=src_c/dt=2026-12-22/part-1.parquet", 2),
+        ]
+
+    def test_download_shard_retries_5xx_then_succeeds(self, mod, monkeypatch):
+        sleeps: list[float] = []
+        monkeypatch.setattr(mod.time, "sleep", sleeps.append)
+        session = _FakeSession([_FakeResponse(503), _FakeResponse(200, b"parquet-bytes")])
+        assert mod._download_shard(session, "repo", "shards/source=x/dt=2026-12-22/part-1.parquet") == b"parquet-bytes"
+        assert session.calls == 2
+        assert sleeps and sleeps[0] == 1.5
+
+    def test_download_shard_persistent_429_raises(self, mod, monkeypatch):
+        sleeps: list[float] = []
+        monkeypatch.setattr(mod.time, "sleep", sleeps.append)
+        session = _FakeSession([_FakeResponse(429, headers={"Retry-After": "1"})] * 3)
+        with pytest.raises(Exception, match="429"):
+            mod._download_shard(session, "repo", "shards/source=x/dt=2026-12-22/part-1.parquet", attempts=3)
+        assert session.calls == 3
+        assert sleeps == [1.0, 1.0]
+
+    def test_download_shard_recovers_from_a_transport_error(self, mod, monkeypatch):
+        sleeps: list[float] = []
+        monkeypatch.setattr(mod.time, "sleep", sleeps.append)
+
+        class _BrokenThenOk:
+            def __init__(self):
+                self.calls = 0
+
+            def get(self, url, timeout):
+                self.calls += 1
+                if self.calls == 1:
+                    raise requests.ConnectionError("refused")
+                return _FakeResponse(200, b"parquet-bytes")
+
+        session = _BrokenThenOk()
+        assert mod._download_shard(session, "repo", "shards/source=x/dt=2026-12-22/part-1.parquet") == b"parquet-bytes"
+        assert session.calls == 2
+        assert sleeps and sleeps[0] > 0
+
+    def test_repo_file_listing_retries_429_then_succeeds(self, mod, monkeypatch):
+        sleeps: list[float] = []
+        monkeypatch.setattr(mod.time, "sleep", sleeps.append)
+
+        class _HubErr(requests.HTTPError):
+            def __init__(self):
+                super().__init__("429")
+                response_type = type("_R", (), {"status_code": 429, "headers": {"Retry-After": "2"}})
+                self.response = response_type()
+
+        class _Api:
+            def __init__(self):
+                self.calls = 0
+
+            def list_repo_files(self, repo_id, repo_type=None):
+                self.calls += 1
+                if self.calls == 1:
+                    raise _HubErr()
+                return ["shards/source=a/dt=2026-12-22/part-1.parquet", "state/ref.countries.parquet"]
+
+        assert mod.list_repo_files_with_retry(_Api(), "repo", attempts=4) == {
+            "shards/source=a/dt=2026-12-22/part-1.parquet",
+            "state/ref.countries.parquet",
+        }
+        assert sleeps == [2.0]
+
+    def test_read_ledger_retries_429_then_succeeds(self, mod, monkeypatch, tmp_path):
+        import huggingface_hub
+
+        calls = {"n": 0}
+
+        class _HubErr(requests.HTTPError):
+            def __init__(self):
+                super().__init__("429")
+                response_type = type("_R", (), {"status_code": 429, "headers": {"Retry-After": "1"}})
+                self.response = response_type()
+
+        ledger_file = tmp_path / "_export_state.json"
+        ledger_file.write_text('{"src_a": {"last_path": "p", "last_rows": 2}}', encoding="utf-8")
+
+        def _fake_hf_download(**kwargs):
+            calls["n"] += 1
+            if calls["n"] == 1:
+                raise _HubErr()
+            return str(ledger_file)
+
+        monkeypatch.setattr(mod.time, "sleep", lambda _: None)
+        monkeypatch.setattr(huggingface_hub, "hf_hub_download", _fake_hf_download)
+
+        class _Api:
+            token = "tok"
+
+        ledger = mod.read_ledger(_Api(), "repo")
+        assert ledger["src_a"]["last_rows"] == 2
+        assert calls["n"] == 2
+
+    def test_process_candidates_isolates_failures_and_is_resumable(self, mod, monkeypatch):
+        candidates = self._candidates()
+        fetch_map = {
+            candidates[0][1]: self._shard_bytes(2),
+            candidates[1][1]: self._shard_bytes(2),
+        }
+        recorded: list[tuple[str, str]] = []
+
+        def _fetch(path: str) -> bytes:
+            if path not in fetch_map:
+                raise requests.HTTPError(f"404 {path}")
+            return fetch_map[path]
+
+        def _store(code: str, path: str, rows: list[dict]) -> tuple[int, int]:
+            recorded.append((code, path))
+            return len(rows), 0
+
+        outcome = mod.process_candidates(candidates, _fetch, _store, workers=1, max_prefetch=2)
+        assert outcome == {"rows": 4, "inserted": 4, "conflicts": 0, "processed": 2, "failed": 1}
+
+        # The committed shards are excluded on resume; only src_c is retried.
+        remaining = mod.plan({}, {p for _, p in recorded}, None, {c[1] for c in candidates})
+        assert [(code, path) for code, path, _ in remaining] == [(candidates[2][0], candidates[2][1])]
+
+        fetch_map[candidates[2][1]] = self._shard_bytes(2)
+        second = mod.process_candidates(remaining, _fetch, _store, workers=1, max_prefetch=2)
+        assert second["processed"] == 1 and second["failed"] == 0
+
+    def test_unreadable_shard_is_not_recorded(self, mod):
+        candidates = [("src_a", "shards/source=src_a/dt=2026-12-22/part-1.parquet", 2)]
+        recorded: list = []
+
+        def _store(code, path, rows):
+            recorded.append(path)
+            return 0, 0
+
+        def _fetch(path):
+            return b"definitely not parquet"
+
+        outcome = mod.process_candidates(candidates, _fetch, _store, workers=1)
+        assert outcome["failed"] == 1 and recorded == []
+
+    def test_interrupted_merge_records_nothing_and_resumes(self, mod):
+        candidates = self._candidates()
+        recorded: list[tuple[str, str]] = []
+
+        def _fetch(path: str) -> bytes:
+            return self._shard_bytes(2)
+
+        def _store(code: str, path: str, rows: list[dict]) -> tuple[int, int]:
+            recorded.append((code, path))
+            raise KeyboardInterrupt()
+
+        with pytest.raises(KeyboardInterrupt):
+            mod.process_candidates(candidates, _fetch, _store, workers=1, max_prefetch=2)
+        assert len(recorded) == 1
+        # plan() sees the one committed shard as merged and plans the rest.
+        recorded_paths = {p for _, p in recorded}
+        recorded_pairs = set(recorded)
+        remaining = mod.plan({}, recorded_paths, None, {c[1] for c in candidates})
+        assert {(code, path) for code, path, _ in remaining} == {(c[0], c[1]) for c in candidates} - recorded_pairs
+
+    def test_dry_run_never_writes(self, mod):
+        candidates = self._candidates()
+        called: list[str] = []
+
+        def _fetch(path):
+            return self._shard_bytes(2)
+
+        def _store(code, path, rows):
+            called.append(path)
+            return 0, 0
+
+        outcome = mod.process_candidates(candidates, _fetch, _store, workers=1, dry_run=True)
+        assert outcome["rows"] == 6 and outcome["processed"] == 3
+        assert called == []

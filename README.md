@@ -98,6 +98,20 @@ quality gate runs `tests/unit/scripts/test_export_state_invariants.py` as its
 own `export_state_invariant` job, exercising both the exporter verifier and the
 watchdog sibling check on a synthetic repository.
 
+**Rate-limit-proof pull (P2.3).** `sync_corpus_from_hf.py` replaced its
+DuckDB-driven row count (one HTTP HEAD per shard; collapsed into `429 Too Many
+Requests` on 2026-12-21) with one `list_repo_tree` call plus a single paced,
+retried Range GET per shard to read its Parquet footer. Footer reads run under
+bounded concurrency with a global request-rate cap and `Retry-After`/backoff on
+429/5xx. Completed counts are flushed to `corpus_backup/footer_rows.jsonl` as
+they land, so an interrupted pull resumes instead of restarting its footer pass,
+and the cache is compacted and reused across runs for unchanged files.
+`merge_incoming_shards.py` retries its Hub metadata calls with the same
+backoff, handles 5xx/transport errors on shard downloads, and isolates each
+shard in a `process_candidates` pass whose failures stay unrecorded -- so a
+re-run retries exactly the shards that failed, while every shard committed (with
+its atomic `public.ci_merged_shards` row) is never downloaded again.
+
 ## The identity rule
 
 Every join, merge, dedupe and upsert keys on the **canonical identity**
