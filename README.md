@@ -47,7 +47,8 @@ scrape_browser (21 enabled, 24h)┘
   (destroyed each run)                                              │
                                                                       ▼
   LOCAL POSTGRES ◄── merge ◄── run_corpus_sync.cmd ◄── pull ◄── HF ◄┘
-   (system of record)  └──► export full snapshot ──► HF
+   (system of record)  └──► incremental export ──► HF
+                              (--full snapshot as fallback)
 
   Kaggle: NLLB-200 translations ──► translations overlay ──► apply to local
 ```
@@ -66,6 +67,21 @@ from the database of record and deletes superseded shards only after the export
 ledger proves they are safe to remove, so an unmerged CI row is not destroyed by
 the push meant to publish it. `run_corpus_sync.cmd` enforces pull → merge →
 translate → sections → classify → apply → export in that order.
+
+**Incremental export (P2.1).** The daily `run_corpus_sync.cmd` export runs with
+`--incremental`: each source's recent-row watermark
+(`COALESCE(updated_at, created_at)`, stamped on every insert and corrective
+UPDATE) is compared against the source's `_export_state.json` watermark, and
+only sources whose rows actually changed are rebuilt and uploaded — unmodified
+sources keep their shards byte-for-byte and their ledger entries. `--full` (the
+default) remains the explicit fallback for a fresh authoritative snapshot, with
+the identical safety guarantees. Row parity is enforced per source in both
+modes (written shard rows == local row count, and the ledger's `sum(last_rows)`
+against the local total, with preserved unmerged CI shards warned about, not
+failed). The first incremental run after a long period without a full snapshot
+re-grounds every source with a stale or increment-pointed ledger entry to a
+fresh full `part-0` shard — the same work one full export would do, after which
+daily runs only touch genuinely changed sources.
 
 ## The identity rule
 

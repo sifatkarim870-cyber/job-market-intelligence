@@ -13,6 +13,21 @@ agree, so a change in one must appear in the other.
 This does the other half of that contract: a full, authoritative snapshot of
 the LOCAL database, uploaded so HF matches local row for row.
 
+P2.1 incremental mode (--incremental)
+-------------------------------------
+By default the whole snapshot is rebuilt and re-uploaded (--full). From P2.1
+the daily run uses ``--incremental``: each source's ledger ``watermark``
+(``COALESCE(updated_at, created_at)``, stamped on every insert and corrective
+UPDATE by ``system.set_updated_at()``) is compared against the local
+``max(COALESCE(updated_at, created_at))``, and only sources that are dirty -
+new/changed rows, a dangling or missing ledger pointer, or a row-count
+mismatch - are rebuilt, uploaded and reconciled. Unmodified sources keep
+their exact shards and ledger entries, which is what cuts the daily upload
+from ~2.3 GB back to only the sources that moved. ``--full`` remains the
+explicit fallback (and the default when no flag is passed). Every safety
+property of the full export is preserved, and row parity is enforced per
+source (``parity_problems``) in both modes.
+
 CI rows arrive before this runs
 -------------------------------
 CI scrapes into an ephemeral container and publishes what it wrote as shards on
@@ -48,7 +63,9 @@ kept. DuckDB reads of the corpus keep working because the path shape
 
 Usage:
     python scripts/export_corpus_to_hf.py --dry-run
-    python scripts/export_corpus_to_hf.py
+    python scripts/export_corpus_to_hf.py --incremental --dry-run
+    python scripts/export_corpus_to_hf.py --incremental
+    python scripts/export_corpus_to_hf.py            # equivalent to --full
 """
 
 from __future__ import annotations
@@ -162,8 +179,19 @@ def check_against_database(rows: int, engine) -> None:
         )
 
 
-def build(engine, work: pathlib.Path, dt_partition: str) -> tuple[int, int, dict[str, dict[str, Any]]]:
+def build(
+    engine,
+    work: pathlib.Path,
+    dt_partition: str,
+    codes: set[str] | None = None,
+) -> tuple[int, int, dict[str, dict[str, Any]]]:
     """Write one shard per source from the local database using a single streamed query.
+
+    ``codes`` -- when given, only those sources are written (the P2.1
+    incremental mode); ``None`` writes every source (full snapshot). Identical
+    output shape either way: one ``part-0.parquet`` per source containing ALL
+    of that source's rows, so the ledger's ``sum(last_rows)`` keeps equalling
+    the database row count.
 
     Returns ``(rows, bytes, records)`` where ``records`` maps source_code to the
     ``_export_state.json`` entry for the shard just written. The snapshot query
@@ -210,18 +238,22 @@ def build(engine, work: pathlib.Path, dt_partition: str) -> tuple[int, int, dict
                 len(records),
             )
 
-    stream_sql = (
-        SHARD_SELECT.replace(
-            "FROM core.jobs j",
-            f", {WATERMARK_EXPR} AS _watermark\nFROM core.jobs j",
-            1,
-        )
-        + " ORDER BY s.source_code"
+    stream_sql = SHARD_SELECT.replace(
+        "FROM core.jobs j",
+        f", {WATERMARK_EXPR} AS _watermark\nFROM core.jobs j",
+        1,
     )
+    params: dict[str, object] = {}
+    if codes is not None:
+        stream_sql += " WHERE s.source_code = ANY(:codes)"
+        params["codes"] = sorted(codes)
+    stream_sql += " ORDER BY s.source_code"
     current_code: str | None = None
     buf: list[tuple] = []
     with engine.connect() as conn:
-        result = conn.execution_options(stream_results=True, yield_per=10_000).execute(text(stream_sql))
+        result = conn.execution_options(stream_results=True, yield_per=10_000).execute(
+            text(stream_sql), *([params] if codes is not None else [])
+        )
         for row in result:
             tup = tuple(row)
             code = tup[1]
@@ -301,6 +333,203 @@ def read_state_strict(api: Any, repo_id: str) -> dict[str, Any]:
     if not isinstance(data, dict):
         raise ValueError(f"{STATE_PATH} in {repo_id} is not a JSON object")
     return data
+
+
+# ---------------------------------------------------------------------------
+# P2.1 - incremental export: per-source change detection + row parity
+# ---------------------------------------------------------------------------
+
+#: Per-source change signal. The ledger already stores ``watermark`` =
+#: ``COALESCE(updated_at, created_at)`` (see ``_state_record`` / ``build`), and
+#: ``core.jobs.updated_at`` is stamped on every insert and corrective update by
+#: ``system.set_updated_at()``, so a source is dirty exactly when its newest
+#: watermark is newer than the watermark its last shard was built from. The two
+#: sides of the comparison must use the SAME expression or corrections would be
+#: missed forever -- keep in sync with ``shard_export.WATERMARK_EXPR``.
+_CHANGE_SUMMARY_SQL = """
+SELECT s.source_code,
+       max({wm}) AS watermark,
+       count(*)   AS rows
+FROM core.jobs j
+JOIN ref.sources s ON s.source_id = j.source_id
+GROUP BY 1
+""".format(wm="COALESCE(j.updated_at, j.created_at)")
+
+
+def source_change_summary(engine) -> dict[str, dict[str, Any]]:
+    """Per-source ``{"watermark": datetime|None, "rows": int}`` from local.
+
+    One grouped scan over ``core.jobs`` (an index on ``source_id`` is not
+    required; the pass is cheap and the daily export only touches the rows it
+    reads). ``watermark`` is the tz-aware ``max(COALESCE(updated_at,
+    created_at))`` and may be None only if a source somehow carries no stamp.
+    """
+    with engine.connect() as conn:
+        raw = conn.execute(text(_CHANGE_SUMMARY_SQL)).all()
+    return {str(code): {"watermark": wm, "rows": int(rows)} for code, wm, rows in raw}
+
+
+def _parse_watermark(value: Any) -> dt.datetime | None:
+    """Ledger watermark (ISO string or datetime) -> tz-aware UTC datetime."""
+    if value is None:
+        return None
+    if isinstance(value, dt.datetime):
+        parsed = value
+    else:
+        try:
+            parsed = dt.datetime.fromisoformat(str(value).replace("Z", "+00:00"))
+        except ValueError:
+            return None
+    if parsed.tzinfo is None:  # legacy naive stamp: treat as UTC
+        parsed = parsed.replace(tzinfo=dt.UTC)
+    return parsed.astimezone(dt.UTC)
+
+
+def incremental_plan(
+    current: dict[str, dict[str, Any]],
+    ledger: dict[str, Any],
+    repo_files: Iterable[str],
+) -> tuple[list[str], list[str]]:
+    """Which sources need an export this run, plus why (P2.1 dirty tracking).
+
+    ``current`` is :func:`source_change_summary` output, ``ledger`` the parsed
+    ``_export_state.json``, ``repo_files`` the HF file listing. A source is
+    dirty if any of:
+      * it has no ledger entry at all (new source since last export);
+      * its ledger ``last_path`` is missing from the repo (dangling pointer
+        must be repaired by a fresh export);
+      * its local watermark is newer than the stored watermark (new rows or
+        corrections - the trigger stamps ``updated_at`` on both);
+      * the ledger gives no usable watermark to compare against (first
+        incremental run after legacy adoptions, or an unparseable stamp);
+      * local holds strictly MORE rows than the ledger records but the
+        watermark did not advance (a backdated insert; the full re-export also
+        refreshes ``last_rows`` so parity checks stay exact).
+
+    Returns ``(dirty_codes_sorted, notes)`` where ``notes`` explains each dirty
+    decision (and is never fatal).
+    """
+    file_set = set(repo_files)
+    dirty: set[str] = set()
+    notes: list[str] = []
+    for code, info in sorted(current.items()):
+        entry = ledger.get(code)
+        if not isinstance(entry, dict):
+            dirty.add(code)
+            notes.append(f"{code}: no ledger entry - export")
+            continue
+        last_path = entry.get("last_path")
+        if not (isinstance(last_path, str) and last_path in file_set):
+            dirty.add(code)
+            notes.append(f"{code}: ledger last_path {last_path!r} missing on HF - export")
+            continue
+        stored = _parse_watermark(entry.get("watermark"))
+        local_wm = _parse_watermark(info.get("watermark"))
+        if stored is None or local_wm is None:
+            dirty.add(code)
+            notes.append(f"{code}: no comparable watermark (stored={stored!r}, local={local_wm!r}) - export")
+            continue
+        if local_wm > stored:
+            dirty.add(code)
+            notes.append(f"{code}: watermark {local_wm.isoformat()} > stored {stored.isoformat()} - export")
+            continue
+        ledger_rows = entry.get("last_rows")
+        if isinstance(ledger_rows, int) and info["rows"] > ledger_rows:
+            dirty.add(code)
+            notes.append(
+                f"{code}: local rows {info['rows']} exceed ledger {ledger_rows} with unchanged watermark - export"
+            )
+    for code in sorted(set(ledger) - set(current)):
+        notes.append(f"{code}: no local rows this run (ledger entry kept untouched)")
+    return sorted(dirty), notes
+
+
+def parity_problems(
+    written: dict[str, dict[str, Any]],
+    db_counts: dict[str, dict[str, Any]],
+    state: dict[str, dict[str, Any]],
+) -> tuple[list[str], list[str]]:
+    """Post-export row-parity invariants (P2.1 acceptance).
+
+    Fatal ``problems``:
+      * an unwritten source whose ledger rows are FEWER than its local count
+        (that is a dirty signal that slipped through, or rows were deleted
+        without a watermark bump);
+      * an unwritten source missing from the ledger;
+      * a ledger ``sum(last_rows)`` below the local total.
+
+    Warned conditions (not fatal):
+      * a written source whose row count drifted from the change summary --
+        the corpus is live and rows can land during a long build, so the
+        difference is real growth/shrink to be shipped on the next run;
+      * an unwritten source whose ledger rows EXCEED its local count -- an
+        unmerged CI shard whose extra rows are intentionally preserved;
+      * a ledger ``sum(last_rows)`` above the local total for the same reason.
+
+    Returns ``(problems, warnings)``.
+    """
+    problems: list[str] = []
+    warnings: list[str] = []
+    for code, info in sorted(db_counts.items()):
+        entry = state.get(code)
+        if isinstance(entry, dict) and entry.get("last_rows") is not None:
+            ledger_rows = int(entry["last_rows"])
+        else:
+            ledger_rows = None
+        if code in written:
+            # The corpus is a live system of record: rows can land between the
+            # change-summary snapshot and the (long) shard build. A written
+            # shard is byte-for-byte what the build query returned -- verified
+            # by ``verify_state``'s snapshot invariant -- so a row-count drift
+            # against the snapshot is growth/shrink during the run, not a data
+            # problem, and ships on the next run (same tolerance as the
+            # pre-P2.1 ``check_against_database``).
+            if ledger_rows != info["rows"]:
+                direction = "grew after build" if ledger_rows < info["rows"] else "shrank after build"
+                warnings.append(
+                    f"{code}: wrote {ledger_rows} rows, local now {info['rows']} ({direction}); not yet shipped"
+                )
+            continue
+        if ledger_rows is None:
+            problems.append(f"{code}: unwritten source is missing from the ledger")
+        elif info["rows"] > ledger_rows:
+            problems.append(
+                f"{code}: local rows {info['rows']} exceed ledger {ledger_rows} but source was not exported"
+            )
+        elif info["rows"] < ledger_rows:
+            warnings.append(f"{code}: ledger rows {ledger_rows} exceed local {info['rows']} (unmerged CI shard kept)")
+    # Ledger-total check. A shortfall is a real parity violation unless every
+    # shortfalling source was written this run (rows that landed during the
+    # long build ship next run); a surplus is the documented unmerged-CI case.
+    shortfall_codes: list[str] = []
+    for code, info in sorted(db_counts.items()):
+        entry = state.get(code)
+        if isinstance(entry, dict) and entry.get("last_rows") is not None:
+            ledger_rows = int(entry["last_rows"])
+        elif code not in written:
+            shortfall_codes.append(code)
+            continue
+        else:
+            continue
+        if ledger_rows < info["rows"]:
+            shortfall_codes.append(code)
+    total_db = sum(int(info["rows"]) for info in db_counts.values())
+    total_ledger = sum(
+        int(entry["last_rows"])
+        for entry in state.values()
+        if isinstance(entry, dict) and entry.get("last_rows") is not None
+    )
+    if total_ledger < total_db:
+        if shortfall_codes and all(code in written for code in shortfall_codes):
+            warnings.append(
+                f"ledger sum {total_ledger} < local total {total_db} "
+                "(rows landed during the export; next run ships them)"
+            )
+        else:
+            problems.append(f"ledger sum {total_ledger} < local total {total_db}")
+    elif total_ledger > total_db:
+        warnings.append(f"ledger sum {total_ledger} > local total {total_db} (unmerged CI shards kept)")
+    return problems, warnings
 
 
 def commit_state(api: Any, repo_id: str, state: dict[str, Any], work: pathlib.Path, *, message: str) -> None:
@@ -430,7 +659,7 @@ def reconcile_state(
         if code in state:
             continue
         newest = sorted(paths)[-1]
-        entry: dict[str, Any] = {
+        adopted: dict[str, Any] = {
             "watermark": None,
             "last_rows": 0,
             "last_bytes": None,
@@ -440,9 +669,9 @@ def reconcile_state(
         }
         if inspect_shard is not None:
             rows, size = inspect_shard(newest)
-            entry["last_rows"] = rows
-            entry["last_bytes"] = size
-        state[code] = entry
+            adopted["last_rows"] = rows
+            adopted["last_bytes"] = size
+        state[code] = adopted
     return state
 
 
@@ -543,6 +772,145 @@ def deletable_shards(
     return out
 
 
+def _publish_and_commit(
+    api: Any,
+    engine,
+    records: dict[str, dict[str, Any]],
+    rows: int,
+    db_counts: dict[str, dict[str, Any]],
+    dt_partition: str,
+    work: pathlib.Path,
+    existing_state: dict[str, Any] | None,
+    *,
+    incremental: bool,
+    keep_local_tree: bool,
+) -> None:
+    """Upload built shards, reconcile the ledger, verify invariants, then
+    delete superseded shards (shared tail of the full and incremental paths).
+
+    Order is load-bearing: the ledger that names the new ``last_path`` files is
+    committed before any deletion, and deletion only touches shards of sources
+    written this run (plus the merged-shard protection). Raises on any
+    invariant violation without writing state or deleting anything.
+    """
+    from huggingface_hub import CommitOperationDelete
+
+    logger.info("uploading snapshot to {} via upload_large_folder", REPO)
+    api.upload_large_folder(
+        repo_id=REPO,
+        folder_path=str(work),
+        repo_type="dataset",
+        allow_patterns="shards/**",
+        num_workers=4,
+        print_report_every=60,
+    )
+
+    repo_files = list(
+        _with_retry(
+            lambda: list(api.list_repo_files(REPO, repo_type="dataset")),
+            "list repo files after upload",
+            initial_wait=60.0,
+        )
+    )
+    uploaded = {record["last_path"] for record in records.values()}
+    missing_uploaded = sorted(uploaded - set(repo_files))
+    if missing_uploaded:
+        raise RuntimeError(
+            f"{len(missing_uploaded)} snapshot shard(s) missing on HF after upload; "
+            f"refusing to update state or delete shards: {missing_uploaded[:5]}"
+        )
+
+    existing_state = existing_state or read_state_strict(api, REPO)
+    logger.info("ledger {} has {} source entries before export", STATE_PATH, len(existing_state))
+
+    stale = [f for f in repo_files if f.endswith(".parquet") and f.split("/", 1)[0] in SHARD_TREES]
+    merged = merged_shard_paths(engine)
+    delete = deletable_shards(
+        stale,
+        list(records),
+        uploaded,
+        rows=rows,
+        merged=merged,
+    )
+    if keep_local_tree:
+        delete = [f for f in delete if not f.startswith("shards_local/")]
+    if not delete:
+        logger.info("no superseded shards to delete")
+
+    def inspect_shard(path: str) -> tuple[int, int | None]:
+        local = work / path
+        if local.exists():
+            import pyarrow.parquet as pq
+
+            return pq.read_metadata(local).num_rows, local.stat().st_size
+        token = str(api.token) if api.token else None
+        return _inspect_remote_shard(token, REPO, path)
+
+    new_state = reconcile_state(existing_state, records, repo_files, inspect_shard=inspect_shard)
+    problems = verify_state(
+        new_state,
+        repo_files,
+        snapshot_records=records,
+        # Incremental runs do not deep-read every unmodified remote footer
+        # (the corpus watchdog does that nightly); the written sources' rows
+        # are validated exact here and every ledger last_path/last_rows is
+        # still structurally checked.
+        inspect_shard=None if incremental else inspect_shard,
+    )
+    if problems:
+        raise RuntimeError(f"export state invariant failed ({len(problems)} problem(s)): " + "; ".join(problems[:5]))
+    p_problems, p_warnings = parity_problems(records, db_counts, new_state)
+    for warning in p_warnings:
+        logger.warning("row parity: {}", warning)
+    if p_problems:
+        raise RuntimeError("row parity failed: " + "; ".join(p_problems[:6]))
+    state_rows = sum(int(entry.get("last_rows") or 0) for entry in new_state.values())
+    logger.info(
+        "ledger verified: {} entries, last_rows sum {} ({} snapshot shards; all last_path exist)",
+        len(new_state),
+        f"{state_rows:,}",
+        f"{len(records):,}",
+    )
+
+    # Commit the ledger FIRST. Deletion is irreversible; it may only start
+    # after the state pointing at the new shards is durably on the Hub.
+    mode_label = "incremental" if incremental else "full local snapshot"
+    commit_state(
+        api,
+        REPO,
+        new_state,
+        work,
+        message=(f"{mode_label} {dt_partition}: {rows:,} rows, {len(records):,} sources - update {STATE_PATH}"),
+    )
+    logger.info(
+        "committed {} atomically ({} source entries); deleting {} superseded shard file(s) in batches",
+        STATE_PATH,
+        len(new_state),
+        len(delete),
+    )
+
+    batch_size = 5000
+    for idx in range(0, len(delete), batch_size):
+        chunk = delete[idx : idx + batch_size]
+
+        def _delete_batch(chunk: list[str] = chunk, idx: int = idx) -> None:
+            api.create_commit(
+                repo_id=REPO,
+                repo_type="dataset",
+                commit_message=(
+                    f"{mode_label} {dt_partition}: {rows:,} rows"
+                    f" - prune superseded shards ({idx + 1}-{idx + len(chunk)})"
+                ),
+                operations=[CommitOperationDelete(path_in_repo=f) for f in chunk],
+            )
+
+        _with_retry(
+            _delete_batch,
+            f"delete shard batch starting at {idx + 1}",
+            initial_wait=30.0,
+        )
+
+
 def main(argv: list[str] | None = None) -> int:
     ap = argparse.ArgumentParser(description=__doc__)
     ap.add_argument("--dry-run", action="store_true")
@@ -551,15 +919,64 @@ def main(argv: list[str] | None = None) -> int:
         action="store_true",
         help="do not delete shards_local/ (legacy tree; normally removed)",
     )
+    mode = ap.add_mutually_exclusive_group()
+    mode.add_argument(
+        "--incremental",
+        action="store_true",
+        help="P2.1: export only sources whose rows changed since the ledger watermark "
+        "(keeps unmodified shards untouched; full fallback via --full)",
+    )
+    mode.add_argument(
+        "--full",
+        action="store_true",
+        help="export every source (the pre-P2.1 full-snapshot behaviour; default)",
+    )
     args = ap.parse_args(argv)
+    incremental = bool(args.incremental) and not args.full
 
     engine = create_engine(LOCAL_DSN)
     dt_partition = dt.datetime.now(dt.UTC).date().isoformat()
 
     work = pathlib.Path(tempfile.mkdtemp(prefix="jmi_snapshot_"))
     try:
-        logger.info("building snapshot from LOCAL -> {}", work)
-        rows, nbytes, records = build(engine, work, dt_partition)
+        db_counts = source_change_summary(engine)
+        total_db = sum(int(info["rows"]) for info in db_counts.values())
+
+        from huggingface_hub import HfApi
+
+        api = HfApi(token=local_token())
+
+        existing_state: dict[str, Any] | None = None
+        if incremental:
+            # Read the ledger BEFORE building so the change plan is grounded in
+            # what is actually on the Hub (never in what we are about to write).
+            existing_state = read_state_strict(api, REPO)
+            repo_files_before = list(
+                _with_retry(
+                    lambda: list(api.list_repo_files(REPO, repo_type="dataset")),
+                    "list repo files for incremental plan",
+                    initial_wait=60.0,
+                )
+            )
+            dirty, notes = incremental_plan(db_counts, existing_state, repo_files_before)
+            for note in notes:
+                logger.info("  plan: {}", note)
+            logger.info(
+                "incremental plan: {:,} of {:,} sources with rows need an export",
+                len(dirty),
+                len(db_counts),
+            )
+            if not dirty:
+                logger.info("no source changed since its last export; nothing to upload or delete")
+                return 0
+            logger.info("building {} dirty source shard(s) from LOCAL -> {}", len(dirty), work)
+            rows, nbytes, records = build(engine, work, dt_partition, codes=set(dirty))
+        else:
+            logger.info("building full snapshot from LOCAL -> {}", work)
+            rows, nbytes, records = build(engine, work, dt_partition)
+            # The whole point of this script: the database and HF must agree.
+            check_against_database(rows, engine)
+
         logger.info(
             "built {} rows / {:.1f} MB across {} shards",
             f"{rows:,}",
@@ -570,135 +987,49 @@ def main(argv: list[str] | None = None) -> int:
         if snapshot_state_rows != rows:
             raise RuntimeError(f"snapshot state rows {snapshot_state_rows} != built shard rows {rows}")
 
-        # The whole point of this script: the database and HF must agree.
-        check_against_database(rows, engine)
+        # Re-read the per-source row counts AFTER the build so the parity check
+        # compares against the database the shards were actually built from
+        # (rows that landed during the long build become a warning, not a
+        # false failure).
+        db_counts = source_change_summary(engine)
+        total_db = sum(int(info["rows"]) for info in db_counts.values())
 
         if args.dry_run:
-            logger.info(
-                "--dry-run: would write {} with {} source entries (last_rows sum {}); nothing uploaded or deleted",
-                STATE_PATH,
-                len(records),
-                snapshot_state_rows,
-            )
+            if incremental:
+                logger.info(
+                    "--dry-run: would upload {} source shard(s) ({:,} rows, {:,.1f} MB) and update {}; "
+                    "nothing uploaded or deleted",
+                    len(records),
+                    rows,
+                    nbytes / 1e6,
+                    STATE_PATH,
+                )
+            else:
+                logger.info(
+                    "--dry-run: would write {} with {} source entries (last_rows sum {}); nothing uploaded or deleted",
+                    STATE_PATH,
+                    len(records),
+                    snapshot_state_rows,
+                )
             return 0
 
         if rows == 0:
             logger.error("snapshot is empty; refusing to update state or delete any shard")
             return 1
 
-        from huggingface_hub import CommitOperationDelete, HfApi
-
-        api = HfApi(token=local_token())
-
-        logger.info("uploading snapshot to {} via upload_large_folder", REPO)
-        api.upload_large_folder(
-            repo_id=REPO,
-            folder_path=str(work),
-            repo_type="dataset",
-            allow_patterns="shards/**",
-            num_workers=4,
-            print_report_every=60,
-        )
-
-        repo_files = list(
-            _with_retry(
-                lambda: list(api.list_repo_files(REPO, repo_type="dataset")),
-                "list repo files after upload",
-                initial_wait=60.0,
-            )
-        )
-        uploaded = {record["last_path"] for record in records.values()}
-        missing_uploaded = sorted(uploaded - set(repo_files))
-        if missing_uploaded:
-            raise RuntimeError(
-                f"{len(missing_uploaded)} snapshot shard(s) missing on HF after upload; "
-                f"refusing to update state or delete shards: {missing_uploaded[:5]}"
-            )
-
-        existing_state = read_state_strict(api, REPO)
-        logger.info("ledger {} has {} source entries before export", STATE_PATH, len(existing_state))
-
-        stale = [f for f in repo_files if f.endswith(".parquet") and f.split("/", 1)[0] in SHARD_TREES]
-        merged = merged_shard_paths(engine)
-        delete = deletable_shards(
-            stale,
-            list(records),
-            uploaded,
-            rows=rows,
-            merged=merged,
-        )
-        if args.keep_local_tree:
-            delete = [f for f in delete if not f.startswith("shards_local/")]
-        if not delete:
-            logger.info("no superseded shards to delete")
-
-        def inspect_shard(path: str) -> tuple[int, int | None]:
-            local = work / path
-            if local.exists():
-                import pyarrow.parquet as pq
-
-                return pq.read_metadata(local).num_rows, local.stat().st_size
-            return _inspect_remote_shard(api.token, REPO, path)
-
-        new_state = reconcile_state(existing_state, records, repo_files, inspect_shard=inspect_shard)
-        problems = verify_state(
-            new_state,
-            repo_files,
-            snapshot_records=records,
-            inspect_shard=inspect_shard,
-        )
-        if problems:
-            raise RuntimeError(
-                f"export state invariant failed ({len(problems)} problem(s)): " + "; ".join(problems[:5])
-            )
-        state_rows = sum(int(entry.get("last_rows") or 0) for entry in new_state.values())
-        logger.info(
-            "ledger verified: {} entries, last_rows sum {} ({} snapshot shards; all last_path exist)",
-            len(new_state),
-            f"{state_rows:,}",
-            f"{len(records):,}",
-        )
-
-        # Commit the ledger FIRST. Deletion is irreversible; it may only start
-        # after the state pointing at the new shards is durably on the Hub.
-        commit_state(
+        _publish_and_commit(
             api,
-            REPO,
-            new_state,
+            engine,
+            records,
+            rows,
+            db_counts,
+            dt_partition,
             work,
-            message=(
-                f"full local snapshot {dt_partition}: {rows:,} rows, {len(records):,} sources - update {STATE_PATH}"
-            ),
+            existing_state,
+            incremental=incremental,
+            keep_local_tree=args.keep_local_tree,
         )
-        logger.info(
-            "committed {} atomically ({} source entries); deleting {} superseded shard file(s) in batches",
-            STATE_PATH,
-            len(new_state),
-            len(delete),
-        )
-
-        batch_size = 5000
-        for idx in range(0, len(delete), batch_size):
-            chunk = delete[idx : idx + batch_size]
-
-            def _delete_batch(chunk: list[str] = chunk, idx: int = idx) -> None:
-                api.create_commit(
-                    repo_id=REPO,
-                    repo_type="dataset",
-                    commit_message=(
-                        f"full local snapshot {dt_partition}: {rows:,} rows"
-                        f" - prune superseded shards ({idx + 1}-{idx + len(chunk)})"
-                    ),
-                    operations=[CommitOperationDelete(path_in_repo=f) for f in chunk],
-                )
-
-            _with_retry(
-                _delete_batch,
-                f"delete shard batch starting at {idx + 1}",
-                initial_wait=30.0,
-            )
-
-        logger.info("done: HF now mirrors {} local rows", f"{rows:,}")
+        logger.info("done: HF now mirrors {} local rows", f"{total_db:,}")
     finally:
         shutil.rmtree(work, ignore_errors=True)
     return 0

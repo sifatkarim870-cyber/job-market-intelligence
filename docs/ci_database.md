@@ -47,12 +47,20 @@ The laptop is the database of record. `scripts/run_corpus_sync.cmd`:
 
 1. pulls the HF shards with `scripts/sync_corpus_from_hf.py`;
 2. folds them into local with `scripts/merge_incoming_shards.py`;
-3. only if the merge succeeded, rebuilds the full HF snapshot from local with
-   `scripts/export_corpus_to_hf.py`.
+3. only if the merge succeeded, exports with
+   `scripts/export_corpus_to_hf.py --incremental` (`--full` is the fallback).
 
-The merge-before-export order is load-bearing. The full export deletes shards
+The merge-before-export order is load-bearing. The export deletes shards
 it did not just write, so exporting after a failed merge would destroy the CI
 rows the merge was supposed to fold in.
+
+**Incremental export (P2.1).** `--incremental` compares each source's
+`max(COALESCE(updated_at, created_at))` with the `_export_state.json`
+watermark recorded when its current shard was built and re-exports only sources
+whose rows changed; unmodified shards and ledger entries are untouched. The
+first run after a gap without a full snapshot re-grounds stale/increment-pointed
+ledger entries to fresh full `part-0` shards, then daily runs stay small. Row
+parity is verified per source after every run.
 
 ---
 

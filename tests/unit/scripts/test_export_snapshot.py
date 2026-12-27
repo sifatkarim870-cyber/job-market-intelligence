@@ -375,6 +375,7 @@ def _patch_fake_export(monkeypatch: pytest.MonkeyPatch, initial_state: dict, fil
     monkeypatch.setattr(exporter, "build", fake_build)
     monkeypatch.setattr(exporter, "local_token", lambda: "test-token")
     monkeypatch.setattr(exporter, "create_engine", lambda dsn: object())
+    monkeypatch.setattr(exporter, "source_change_summary", lambda engine: {})
     monkeypatch.setattr(
         exporter,
         "merged_shard_paths",
@@ -472,3 +473,244 @@ def test_read_state_strict_missing_file_is_empty_and_429_retries(monkeypatch: py
     monkeypatch.setattr(exporter.time, "sleep", lambda _seconds: None)
     assert exporter.read_state_strict(_Api(), "repo") == {"glints": {"last_rows": 2}}
     assert calls["n"] == 2
+
+
+# ---------------------------------------------------------------------------
+# P2.1 - incremental export: dirty-source tracking and row parity
+# ---------------------------------------------------------------------------
+
+
+def _wm(dt: datetime) -> str:
+    return dt.isoformat()
+
+
+T0 = datetime(2026, 12, 20, 12, 0, tzinfo=UTC)
+T1 = datetime(2026, 12, 21, 12, 0, tzinfo=UTC)
+T2 = datetime(2026, 12, 22, 12, 0, tzinfo=UTC)
+
+
+def _ledger_entry(code: str, watermark: str | None, rows: int = 10, path: str | None = None) -> dict:
+    return {
+        "watermark": watermark,
+        "last_rows": rows,
+        "last_bytes": 1,
+        "last_path": path or f"shards/source={code}/dt=2026-12-20/part-0.parquet",
+        "last_export_at": "2026-12-20T00:00:00+00:00",
+    }
+
+
+def _current(code: str, watermark: datetime, rows: int = 10) -> dict:
+    return {code: {"watermark": watermark, "rows": rows}}
+
+
+class TestIncrementalPlan:
+    def test_source_without_ledger_entry_is_dirty(self):
+        dirty, notes = exporter.incremental_plan(
+            _current("a", T1), {}, ["shards/source=a/dt=2026-12-20/part-0.parquet"]
+        )
+        assert dirty == ["a"]
+        assert any("no ledger entry" in n for n in notes)
+
+    def test_advanced_watermark_is_dirty(self):
+        ledger = {"a": _ledger_entry("a", _wm(T0))}
+        dirty, _ = exporter.incremental_plan(_current("a", T1), ledger, [ledger["a"]["last_path"]])
+        assert dirty == ["a"]
+
+    def test_unchanged_source_is_clean(self):
+        ledger = {"a": _ledger_entry("a", _wm(T1), rows=10)}
+        dirty, _ = exporter.incremental_plan(_current("a", T1, rows=10), ledger, [ledger["a"]["last_path"]])
+        assert dirty == []
+
+    def test_dangling_last_path_is_dirty(self):
+        ledger = {"a": _ledger_entry("a", _wm(T0))}
+        dirty, notes = exporter.incremental_plan(_current("a", T0), ledger, ["other.parquet"])
+        assert dirty == ["a"]
+        assert any("missing on HF" in n for n in notes)
+
+    def test_missing_ledger_watermark_is_dirty(self):
+        ledger = {"a": _ledger_entry("a", None)}
+        dirty, _ = exporter.incremental_plan(_current("a", T1), ledger, [ledger["a"]["last_path"]])
+        assert dirty == ["a"]
+
+    def test_local_rows_exceeding_ledger_is_dirty(self):
+        ledger = {"a": _ledger_entry("a", _wm(T0), rows=5)}
+        dirty, notes = exporter.incremental_plan(_current("a", T0, rows=6), ledger, [ledger["a"]["last_path"]])
+        assert dirty == ["a"]
+        assert any("exceed ledger" in n for n in notes)
+
+    def test_source_with_no_local_rows_is_not_dirty(self):
+        ledger = {"z": _ledger_entry("z", _wm(T1), rows=10)}
+        dirty, notes = exporter.incremental_plan({}, ledger, [ledger["z"]["last_path"]])
+        assert dirty == []
+        assert any("no local rows" in n for n in notes)
+
+    def test_dirty_output_is_sorted(self):
+        ledger = {"b": _ledger_entry("b", _wm(T0)), "a": _ledger_entry("a", _wm(T0))}
+        current = {"a": _current("a", T1)["a"], "b": _current("b", T1)["b"]}
+        current = {k: {"watermark": T1, "rows": 10} for k in current}
+        dirty, _ = exporter.incremental_plan(current, ledger, [ledger["a"]["last_path"], ledger["b"]["last_path"]])
+        assert dirty == ["a", "b"]
+
+    def test_parse_watermark_handles_z_offsets_and_naive(self):
+        assert exporter._parse_watermark("2026-12-20T12:00:00Z") == T0
+        assert exporter._parse_watermark("2026-12-20T12:00:00+00:00") == T0
+        assert exporter._parse_watermark("2026-12-20T12:00:00") == T0
+        assert exporter._parse_watermark(None) is None
+        assert exporter._parse_watermark("not-a-date") is None
+
+    def test_change_sql_watermark_expression_cannot_drift(self):
+        from job_market_intel.corpus.shard_export import WATERMARK_EXPR
+
+        assert "COALESCE(j.updated_at, j.created_at)" in exporter._CHANGE_SUMMARY_SQL
+        assert WATERMARK_EXPR == "COALESCE(j.updated_at, j.created_at)"
+
+
+class TestParityProblems:
+    def test_written_sources_exact(self):
+        written = {"a": {"last_rows": 10}}
+        db = {"a": {"rows": 10, "watermark": T1}}
+        state = {"a": {"last_rows": 10}}
+        assert exporter.parity_problems(written, db, state) == ([], [])
+
+    def test_written_row_drift_is_a_warning_not_fatal(self):
+        # The corpus is live: rows can land between the change summary and the
+        # build, so drift on a just-written source warns (ships next run)
+        # instead of failing the export.
+        written = {"a": {"last_rows": 10}}
+        db = {"a": {"rows": 12, "watermark": T1}}
+        state = {"a": {"last_rows": 10}}
+        problems, warnings = exporter.parity_problems(written, db, state)
+        assert problems == []
+        assert any("grew after build" in w or "not yet shipped" in w for w in warnings)
+
+    def test_unwritten_source_with_more_local_rows_is_fatal(self):
+        db = {"a": {"rows": 12, "watermark": T1}}
+        state = {"a": {"last_rows": 10}}
+        problems, _ = exporter.parity_problems({}, db, state)
+        assert any("exceed ledger" in p for p in problems)
+
+    def test_unwritten_source_with_more_ledger_rows_warns_unmerged_ci(self):
+        db = {"a": {"rows": 10, "watermark": T1}}
+        state = {"a": {"last_rows": 12}}
+        problems, warnings = exporter.parity_problems({}, db, state)
+        assert problems == []
+        assert any("unmerged CI shard" in w for w in warnings)
+
+    def test_total_ledger_below_local_is_fatal(self):
+        db = {"a": {"rows": 10, "watermark": T1}}
+        state = {"b": {"last_rows": 8}}
+        problems, _ = exporter.parity_problems({}, db, state)
+        assert any("ledger sum 8 < local total 10" in p for p in problems)
+
+
+# ---------------------------------------------------------------------------
+# P2.1 - end-to-end: an incremental main run uploads only the dirty source
+# ---------------------------------------------------------------------------
+
+
+def _patch_incremental_export(monkeypatch: pytest.MonkeyPatch, initial_ledger: dict, files: dict[str, bytes]):
+    """Like ``_patch_fake_export`` but honours ``build(codes=...)`` and a real
+    change summary so only the dirty source is uploaded."""
+    import huggingface_hub
+
+    from job_market_intel.corpus.shard_export import to_arrow
+
+    fake = _FakeHubApi(files)
+    built: dict = {}
+
+    def fake_build(engine, work, dt_partition, codes=None):
+        rows = {"glints": 2, "reed": 5}
+        records = {}
+        total_rows = total_bytes = 0
+        for code, n in rows.items():
+            if codes is not None and code not in codes:
+                continue
+            rel = f"shards/source={code}/dt={dt_partition}/part-0.parquet"
+            out = work / rel
+            out.parent.mkdir(parents=True, exist_ok=True)
+            pq.write_table(to_arrow([_shard_tuple(code, i) for i in range(n)], "local"), out, compression="snappy")
+            size = out.stat().st_size
+            records[code] = {
+                "watermark": "2026-12-22T00:00:00+00:00",
+                "last_rows": n,
+                "last_bytes": size,
+                "last_path": rel,
+                "last_export_at": datetime.now(UTC).isoformat(),
+                "oldest_first_scraped_in_shard": None,
+            }
+            total_rows += n
+            total_bytes += size
+        built["records"] = records
+        built["codes"] = set(codes or [])
+        return total_rows, total_bytes, records
+
+    def fake_summary(engine) -> dict:
+        # glints advanced past its ledger watermark; reed unchanged.
+        return {"glints": {"watermark": T2, "rows": 2}, "reed": {"watermark": T1, "rows": 5}}
+
+    monkeypatch.setattr(exporter, "build", fake_build)
+    monkeypatch.setattr(exporter, "local_token", lambda: "test-token")
+    monkeypatch.setattr(exporter, "create_engine", lambda dsn: object())
+    monkeypatch.setattr(exporter, "source_change_summary", fake_summary)
+    monkeypatch.setattr(exporter, "read_state_strict", lambda api, repo: copy.deepcopy(initial_ledger))
+    monkeypatch.setattr(
+        exporter,
+        "merged_shard_paths",
+        lambda engine: {"shards/source=glints/dt=2026-12-20/part-20261220T000000Z.parquet"},
+    )
+    monkeypatch.setattr(huggingface_hub, "HfApi", lambda token=None: fake)
+    return fake, built
+
+
+def test_main_incremental_uploads_only_the_dirty_source(monkeypatch: pytest.MonkeyPatch):
+    old_glints = "shards/source=glints/dt=2026-12-20/part-0.parquet"
+    old_reed = "shards/source=reed/dt=2026-12-20/part-0.parquet"
+    files = {
+        old_glints: _parquet_bytes("glints", 2),
+        old_reed: _parquet_bytes("reed", 5),
+        "dumps/full.dump": b"dump bytes",
+        "_export_state.json": b"{}",
+    }
+    ledger = {
+        "glints": _ledger_entry("glints", _wm(T0), rows=2, path=old_glints),
+        "reed": _ledger_entry("reed", _wm(T1), rows=5, path=old_reed),
+    }
+    fake, built = _patch_incremental_export(monkeypatch, ledger, files)
+
+    assert exporter.main(["--incremental"]) == 0
+
+    # only the dirty source was built/uploaded
+    assert built["codes"] == {"glints"}
+    final_state = json.loads(fake.files["_export_state.json"].decode("utf-8"))
+    assert final_state["glints"]["last_path"] == built["records"]["glints"]["last_path"]
+    assert final_state["reed"] == ledger["reed"]  # untouched
+    shard_new = built["records"]["glints"]["last_path"]
+    assert shard_new in fake.files
+    assert old_glints not in fake.files  # superseded snapshot pruned
+    assert old_reed in fake.files  # unmodified source's shard kept
+
+    # parity: ledger rows == local rows for both sources
+    problems, warnings = exporter.parity_problems(
+        built["records"], {"glints": {"rows": 2}, "reed": {"rows": 5}}, final_state
+    )
+    assert problems == []
+
+
+def test_main_incremental_nothing_dirty_does_no_writes(monkeypatch: pytest.MonkeyPatch):
+    old_glints = "shards/source=glints/dt=2026-12-20/part-0.parquet"
+    files = {
+        old_glints: _parquet_bytes("glints", 2),
+        "dumps/full.dump": b"dump bytes",
+        "_export_state.json": b"{}",
+    }
+    ledger = {"glints": _ledger_entry("glints", _wm(T1), rows=2, path=old_glints)}
+    fake, built = _patch_incremental_export(monkeypatch, ledger, files)
+    # fake_summary reports reed unchanged watermark T1; to make NOTHING dirty,
+    # point the summary at only the unchanged source.
+    monkeypatch.setattr(exporter, "source_change_summary", lambda engine: {"glints": {"watermark": T1, "rows": 2}})
+
+    assert exporter.main(["--incremental"]) == 0
+
+    assert built == {}  # build never ran
+    assert fake.files["_export_state.json"] == b"{}"
+    assert not any(event[0] in ("upload", "state_commit", "delete_commit") for event in fake.events)

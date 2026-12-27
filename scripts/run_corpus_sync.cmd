@@ -111,7 +111,10 @@ if "%MERGE_RC%"=="1" (
   echo [run_corpus_sync] merge FAILED -- SKIPPING export so unmerged CI shards are not deleted
   set "EXPORT_RC=1"
 ) else (
-  "%REPO%\.venv\Scripts\python.exe" "%REPO%\scripts\export_corpus_to_hf.py" >> "%LOG%" 2>&1
+  REM P2.1: incremental export -- only sources whose rows changed since the
+  REM ledger watermark are rebuilt and uploaded (unmodified shards untouched).
+  REM --full is the explicit fallback for a fresh authoritative snapshot.
+  "%REPO%\.venv\Scripts\python.exe" "%REPO%\scripts\export_corpus_to_hf.py" --incremental >> "%LOG%" 2>&1
   if errorlevel 1 (
     echo [run_corpus_sync] export to HF FAILED, see sync.log
     set "EXPORT_RC=1"
