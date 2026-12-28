@@ -120,6 +120,20 @@ re-grounded the ledger: `data/train` = 890,697 rows = local DB = the snapshot
 mirror, so the viewer's `default/train` split is no longer the stale 380,220-row
 2026-12-06 copy.
 
+**Round-trip CI coverage and watchdog timing (P2.6).** A new offline smoke test
+chains export → verify → restore on one synthetic repository
+(`tests/unit/scripts/test_round_trip_smoke.py`, run in the quality gate's
+`export_state_invariant` job alongside `test_export_state_invariants.py`): the
+exporter's publish-time `verify_state`, the watchdog's `check_export_state` and
+`check_sources_have_shards`, and the `state/` seed-snapshot completeness check
+(`check_state_snapshot`) that feeds `restore_state_snapshot.py`. The HTML
+scrape workflow now runs `verify_hf_corpus.py` **immediately after** its export
+job commits shards to HF (same runner, read-only), so the watchdog can no
+longer run before an export finishes; the scheduled 10:17 UTC job remains as an
+independent daily fallback. The watchdog's footer pass was nudged to a gentler
+profile (8 concurrent workers at 20 req/s, down from 16/30) so the check that
+must stay green for years keeps a wider margin below the Hub rate limit.
+
 ---
 
 ## Operating notes

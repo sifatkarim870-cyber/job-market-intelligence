@@ -111,7 +111,7 @@ jobs:
       - run: uv run pytest tests/unit/test_config_env_consistency.py -q --no-cov
 
   export_state_invariant:
-    name: Export state invariant (P2.2)
+    name: Export + round-trip invariants (P2.2/P2.6)
     runs-on: ubuntu-latest
     timeout-minutes: 10
     steps:
@@ -132,5 +132,11 @@ jobs:
       # rows; sum(last_rows) equals the sum of shard rows; every shard source
       # is covered. Builds a synthetic repository with real Parquet bytes and
       # runs both the exporter's verifier and the watchdog's sibling check.
-      - name: Export ledger invariant tests
-        run: uv run pytest tests/unit/scripts/test_export_state_invariants.py -q --no-cov
+      #
+      # P2.6: the round-trip smoke chains export -> verify -> restore on the
+      # same synthetic repository, so CI catches a regression in any leg of
+      # the CI scrape -> HF -> local cycle.
+      - name: Export + round-trip invariant tests
+        run: >-
+          uv run pytest tests/unit/scripts/test_export_state_invariants.py
+          tests/unit/scripts/test_round_trip_smoke.py -q --no-cov

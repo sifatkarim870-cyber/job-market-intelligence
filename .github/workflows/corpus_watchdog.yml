@@ -26,6 +26,12 @@ on:
     # ~06:25 UTC, so this leaves a buffer after export and hours before the
     # next local run. Off the hour on purpose: GitHub queues scheduled
     # workflows and the top of the hour is the worst slot.
+    #
+    # P2.6: the HTML export job also runs the verifier inline immediately
+    # after every export commit (scrape_html.yml "Verify published corpus"),
+    # so a scheduled run can never observe the pre-export state again. This
+    # schedule stays as an independent daily fallback for days when no scrape
+    # runs.
     - cron: "17 10 * * *"
   workflow_dispatch:
 

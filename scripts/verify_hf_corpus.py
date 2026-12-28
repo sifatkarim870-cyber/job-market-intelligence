@@ -72,17 +72,19 @@ DUPLICATE_RATIO_LIMIT = 0.15
 READ_CONCURRENCY = 2
 
 #: Concurrent footer-only range reads. A footer read is a single HTTP Range
-#: request per shard -- no column data, no HfFileSystem metadata round-trips --
-#: so the old four-full-readers limit does not apply. 16 workers reached ~16
-#: req/s with no 429s in local measurement and keeps a full-schema check of a
-#: 72k-shard tree inside the watchdog timeout; every read still retries 429s
-#: with Retry-After backoff.
-FOOTER_CONCURRENCY = 16
+#: request per shard -- no column data, no HfFileSystem metadata round-trips.
+#: 8 workers is deliberately gentler than the pull's 16: the watchdog is the
+#: thing that must stay green for years, so it trades a little wall time for a
+#: wider margin below the Hub's rate limit (P2.6); every read still retries
+#: 429s with Retry-After backoff.
+FOOTER_CONCURRENCY = 8
 
 #: Global cap on footer range requests across all threads. HF throttles bursts
 #: with 429s (the first scoped run saw ~171 req/s trigger 640 retries); pacing
-#: to 30 req/s keeps the full 72k-shard pass under the limit without backoff.
-FOOTER_REQUEST_RATE = 30
+#: to 20 req/s keeps the full pass under the limit with only occasional
+#: backoff, and the per-shard pass stays comfortably inside the 90-minute
+#: workflow timeout at ~16.5 shards/s.
+FOOTER_REQUEST_RATE = 20
 
 #: Token-bucket pacing shared by all footer readers.
 _PACE_LOCK = threading.Lock()
