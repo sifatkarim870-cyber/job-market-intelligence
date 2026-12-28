@@ -5,7 +5,7 @@ entity-resolved, time-varying dataset of job postings, built for reproducible
 research, forecasting, and dashboarding.
 
 **Status:** the data layer is built and running. **11,119 registered sources
-(10,858 enabled)**, **890,697 postings** from **11,074 boards with data**, a
+(10,858 enabled)**, **904,669 postings** from **11,074 boards with data**, a
 deployed PostgreSQL warehouse, a normalization/entity-resolution pipeline, and a
 published analysis-ready corpus. The serving/model layer (production API,
 forecasting, XAI) is roadmap work (Phases 3–4) — see *Roadmap*.
@@ -17,17 +17,17 @@ numbers in [Verification](#verification-2026-12-28) below).
 
 ## What this produces
 
-A research corpus of **890,697 job postings** across **11,074 boards** (11,119
+A research corpus of **904,669 job postings** across **11,074 boards** (11,119
 registry entries, 10,858 enabled; `ref.sources` holds 11,267 entries / 11,126
 active), published as denormalized Parquet shards on Hugging Face and as
-`pg_dump` archives. English descriptions: **268,753 (30.2%)**. Title-classified:
-**890,697 attempted (393,134 matched, 44.1%)**. Skills: **447,994 (50.3%)**.
-Salary amount: **160,561 (18.0%)**, USD-normalized: **159,090 (17.9%)**.
-Location resolved: **881,893 (99.0%)**. The full, generated table is in
+`pg_dump` archives. English descriptions: **268,767 (29.7%)**. Title-classified:
+**904,669 attempted (398,274 matched, 44.0%)**. Skills: **447,994 (49.5%)**.
+Salary amount: **164,525 (18.2%)**, USD-normalized: **163,051 (18.0%)**.
+Location resolved: **895,850 (99.0%)**. The full, generated table is in
 [`reports/current_metrics.md`](reports/current_metrics.md); run
 `uv run python scripts/publish_metrics.py` to refresh it.
 
-**The dataset is not globally representative.** **363,258 rows (40.8%)** have no
+**The dataset is not globally representative.** **366,745 rows (40.5%)** have no
 resolved country and **20.2%** have unresolved employer identity (5.9% historical
 CI-merge sentinel + 14.3% `Unknown employer`). Language is concentrated:
 English 51.8%, Persian 10.1%, German 7.9%, Spanish 5.5%. See the
@@ -443,15 +443,16 @@ built (Phases 3–4 of the roadmap):
   as a scheduled 10:17 UTC daily fallback; the full nightly sync itself runs
   on the laptop.
 
-**Recent activity.** As of 2026-12-28 the registry holds 11,119 entries (10,858
-enabled) and the corpus holds 890,697 rows across 11,074 boards. On 2026-12-28
-(P2.5) an incremental export re-grounded the ledger to local (8,140 snapshot
-shards written; ledger re-verified: all 11,074 `last_path`s exist, `last_rows`
-sum 890,707 = 890,697 local + 10 unmerged CI rows kept by the delete guard), and
-`data/train-*.parquet` was rebuilt to **890,697 rows** with a regenerated dataset
-card (`default`/`taxonomy`/`shards` configs, `dataset_info` present), so the
-viewer split matches local. The 2026-12-22/23 cycle that folded 61,525 CI shards
-and exported 11,074 snapshot shards (811,632 rows, 3.07 GB) remains the
+**Recent activity.** As of 2026-12-28/29 the registry holds 11,119 entries
+(10,858 enabled) and the corpus holds **904,669 rows** across 11,074 boards.
+The 2026-12-28 P2.5 viewer refresh was followed by the P2.7 end-to-end cycle
+(2026-12-28/29): pull rc 0, merge rc 0 (10,276 unmerged CI shards folded,
+13,972 new rows), enrich/classify applied, and an incremental export that
+re-grounded 10,145 snapshot shards, pruned 15,384 superseded files, and
+verified HF mirrors **904,669** local rows (`sum(last_rows)` 904,669; all
+11,074 `last_path`s exist). That cycle also fixed the merge's P1.7 salary
+outlier flagging (58 previously-failing over-$1M shards now merge cleanly).
+The 2026-12-22/23 cycle (61,525 CI shards folded, 811,632 rows) remains the
 historical baseline; the system-map /runbook HTML in the parent folder is a
 **historical snapshot**; `reports/current_metrics.md` is the live source of
 truth.
@@ -459,8 +460,8 @@ truth.
 ## Verification (2026-12-28)
 
 Verified on **2026-12-28** (local database query + `publish_metrics.py` at
-`2026-12-28T09:16:39Z`; HF API snapshot taken after the P2.5 incremental export
-and viewer rebuild) with:
+`2026-12-28T19:46:44Z`; HF API snapshot taken after the P2.7 end-to-end cycle)
+with:
 
 ```bash
 uv run python scripts/publish_metrics.py --output reports/current_metrics.md
@@ -468,20 +469,19 @@ uv run python scripts/publish_metrics.py --output reports/current_metrics.md
 # ref.locations/ref.countries, salary.job_salaries, public.ci_merged_shards,
 # information_schema/pg_class for schema/partition counts
 uv run python scripts/export_corpus_to_hf.py --incremental   # re-grounds shards/ledger to local
-uv run python scripts/export_consolidated_parquet.py         # rebuilds data/train-*.parquet + card
-uv run python scripts/verify_hf_corpus.py    # P2.5 watchdog run — 9/9 checks passed
+uv run python scripts/verify_hf_corpus.py    # P2.7 watchdog run — 9/9 checks passed
 ```
 
-Local DB of record: **890,697 jobs / 11,074 boards**. After the P2.5 export the
-HF repo held **23,817 `shards/` parquet files (4,376,809,199 bytes)**: **8,140
-fresh `part-0.parquet` snapshots** written that run plus retained older CI
-shards; `_export_state.json` has 11,074 entries with `last_rows` sum
-**890,707** (890,697 local + **10 unmerged CI rows kept and warned** — the
-delete guard never drops a shard local has not merged). The viewer copy
-`data/train-*.parquet` = **890,697 rows / 1,466 MiB**, matching local DB and
-the snapshot mirror exactly; the dataset card carries the `default` config and
-`dataset_info` (`num_examples: 890697`). Counts are live and drift as CI
-publishes and the nightly sync folds.
+Local DB of record: **904,669 jobs / 11,074 boards**, jobs == descriptions
+(no missing descriptions, 0 unclassified). After the P2.7 cycle the HF repo
+holds exactly **11,074 `part-0.parquet` snapshot shards (3,328,656,502
+bytes)** mirroring 904,669 rows; `_export_state.json` has 11,074 entries with
+`last_rows` sum **904,669 == local count**; 15,384 superseded shard files were
+pruned with the post-delete invariant re-verified. The viewer copy
+`data/train-*.parquet` (890,697 rows — rebuilt on demand by
+`export_consolidated_parquet.py`) and the `default` config/`dataset_info` are
+current as of the P2.5 refresh. Counts are live and drift as CI publishes and
+the nightly sync folds.
 
 ## License
 

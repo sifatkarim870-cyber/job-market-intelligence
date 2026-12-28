@@ -112,6 +112,9 @@ from job_market_intel.db.job_repository import sync_job_bridges  # noqa: E402
 from job_market_intel.normalization.geographic_resolution import (  # noqa: E402
     resolve_and_cache_location,
 )
+from job_market_intel.normalization.salary_standardization import (  # noqa: E402
+    classify_salary_outlier,
+)
 
 REPO = "Shifat2110724169/job-market-intel-corpus"
 LOCAL_DSN = "postgresql+psycopg://app_user:changeme@localhost:5432/job_market_intelligence"
@@ -893,6 +896,15 @@ def _insert_salary(
     still gets no row -- the behaviour is unchanged for a shard that genuinely
     has nothing to say.
 
+    P1.7 (P2.7 fix): the shard carries the normalized USD bounds but not the
+    outlier flag, and ``salary.job_salaries`` enforces (schema CHECK) that any
+    row whose normalized annual bound exceeds $1M must be flagged with a
+    closed-set reason. The merge therefore recomputes the flag with the same
+    ``classify_salary_outlier`` rule ingestion uses; without it, a shard with
+    an over-$1M bound failed the CHECK, rolled back the whole shard, and
+    blocked the nightly merge (observed 2026-12-28: 58 shards failed with
+    ``ck_job_salaries_outlier_flagged_above_1m``).
+
     Returns True when this row carried a salary signal (whether or not the
     INSERT was a conflict), so the caller can skip repeat checks for the same
     job within the shard.
@@ -905,17 +917,23 @@ def _insert_salary(
         or row.get("salary_max") is not None
     ):
         return False
+    is_outlier, outlier_reason = classify_salary_outlier(
+        row.get("salary_annual_min_usd"),
+        row.get("salary_annual_max_usd"),
+    )
     conn.execute(
         text(
             """
             INSERT INTO salary.job_salaries (
                 job_id, posting_date, salary_min, salary_max, currency_id,
                 pay_period, salary_disclosed, is_negotiable,
-                normalized_annual_min_usd, normalized_annual_max_usd
+                normalized_annual_min_usd, normalized_annual_max_usd,
+                is_salary_outlier, salary_outlier_reason
             ) VALUES (
                 :job_id, :posting_date, :salary_min, :salary_max, :currency_id,
                 :pay_period, :salary_disclosed, :is_negotiable,
-                :normalized_annual_min_usd, :normalized_annual_max_usd
+                :normalized_annual_min_usd, :normalized_annual_max_usd,
+                :is_salary_outlier, :salary_outlier_reason
             )
             ON CONFLICT (job_id) DO NOTHING
             """
@@ -933,6 +951,8 @@ def _insert_salary(
             "is_negotiable": row.get("is_negotiable"),
             "normalized_annual_min_usd": row.get("salary_annual_min_usd"),
             "normalized_annual_max_usd": row.get("salary_annual_max_usd"),
+            "is_salary_outlier": bool(is_outlier),
+            "salary_outlier_reason": outlier_reason,
         },
     )
     return True

@@ -1551,3 +1551,112 @@ class TestLedgerRowSemantics:
             workers=1,
         )
         assert outcome["row_mismatches"] == 0
+
+
+class TestMergedSalaryOutlierFlags:
+    """P2.7: the merge must apply the P1.7 $1M outlier rule to shard salaries.
+
+    Shards carry normalized USD bounds but not ``is_salary_outlier`` /
+    ``salary_outlier_reason``, and ``salary.job_salaries`` enforces by schema
+    CHECK that an over-$1M bound is flagged. Before this fix an over-$1M shard
+    violated the CHECK, rolled back its whole merge, and the nightly sync
+    failed (observed 2026-12-28: 58 shards ``ck_job_salaries_outlier_
+    flagged_above_1m``).
+    """
+
+    CODE = "outlier_probe"
+    PATH = "shards/source=outlier_probe/dt=2026-12-28/part-outlier.parquet"
+
+    @staticmethod
+    def _source_id(engine) -> int:
+        with engine.begin() as conn:
+            return conn.execute(
+                text(
+                    "INSERT INTO ref.sources (source_code, source_name, source_type) "
+                    "VALUES (:c, 'Outlier probe', 'job_board') "
+                    "ON CONFLICT (source_code) DO UPDATE SET source_name = 'Outlier probe' "
+                    "RETURNING source_id"
+                ),
+                {"c": TestMergedSalaryOutlierFlags.CODE},
+            ).scalar_one()
+
+    @staticmethod
+    def _maps(source_id: int, usd_id: int) -> dict:
+        return {
+            "source_code": {TestMergedSalaryOutlierFlags.CODE: source_id},
+            "job_category": {},
+            "employment_type": {},
+            "experience_level": {},
+            "education_level": {},
+            "normalized_title_id": {},
+            "salary_currency": {"USD": usd_id},
+        }
+
+    @staticmethod
+    def _row(slug: str, annual_min: float | None, annual_max: float | None) -> dict:
+        import datetime as dt
+
+        stamp = dt.datetime(2026, 12, 28, tzinfo=dt.UTC)
+        return {
+            "source_job_id": slug,
+            "title_original": "Outlier Probe Engineer",
+            "job_url": f"https://example.invalid/{slug}",
+            "posting_date": "2026-12-28",
+            "posting_date_source": "source",
+            "location_raw": None,
+            "company_name": None,
+            "closing_date": None,
+            "first_scraped_at": stamp,
+            "last_scraped_at": stamp,
+            "job_status": "active",
+            "content_hash": "outlier-probe",
+            "data_quality_score": 1.0,
+            "language_code": None,
+            "title_en": None,
+            "salary_min": 100000.0,
+            "salary_max": 200000.0,
+            "salary_currency": "USD",
+            "pay_period": "yearly",
+            "salary_disclosed": True,
+            "is_negotiable": None,
+            "salary_annual_min_usd": annual_min,
+            "salary_annual_max_usd": annual_max,
+        }
+
+    def test_over_1m_shard_is_flagged_and_under_1m_is_not(self, engine, mod):
+        source_id = self._source_id(engine)
+        with engine.connect() as conn:
+            usd_id = conn.execute(text("SELECT currency_id FROM ref.currencies WHERE iso_code = 'USD'")).scalar_one()
+        company_id = mod.unknown_company_id(engine)
+        maps = self._maps(source_id, int(usd_id))
+        under = self._row("outlier-probe-under", 500_000.0, 750_000.0)
+        over = self._row("outlier-probe-over", 1_250_000.0, 2_500_000.0)
+        try:
+            assert mod.insert_shard(engine, [under, over], self.CODE, maps, {}, company_id, self.PATH) == (2, 0)
+            with engine.connect() as conn:
+                rows = conn.execute(
+                    text(
+                        "SELECT j.source_job_id, s.is_salary_outlier, s.salary_outlier_reason "
+                        "FROM salary.job_salaries s "
+                        "JOIN core.jobs j ON j.job_id = s.job_id "
+                        "WHERE j.source_id = :sid AND j.source_job_id = ANY(CAST(:slugs AS text[])) "
+                        "ORDER BY j.source_job_id"
+                    ),
+                    {"sid": source_id, "slugs": ["outlier-probe-under", "outlier-probe-over"]},
+                ).all()
+            by_slug = {r.source_job_id: (r.is_salary_outlier, r.salary_outlier_reason) for r in rows}
+            assert by_slug["outlier-probe-under"] == (False, None)
+            assert by_slug["outlier-probe-over"] == (
+                True,
+                mod.classify_salary_outlier(1_250_000.0, 2_500_000.0)[1],
+            ), by_slug["outlier-probe-over"]
+        finally:
+            with engine.begin() as conn:
+                conn.execute(
+                    text(
+                        "DELETE FROM core.jobs WHERE source_id = :s AND "
+                        "source_job_id IN ('outlier-probe-under', 'outlier-probe-over')"
+                    ),
+                    {"s": source_id},
+                )
+                conn.execute(text("DELETE FROM public.ci_merged_shards WHERE shard_path = :p"), {"p": self.PATH})
