@@ -4,9 +4,18 @@ from __future__ import annotations
 
 from datetime import date
 
+import numpy as np
 import pandas as pd
 from sqlalchemy import text
 from sqlalchemy.orm import Session
+
+#: P3.1 sample definition: a salary row is kept only when BOTH normalized
+#: annual USD bounds fall inside this window. The old loader filtered the
+#: minimum alone, so an over-$1M (schema-flagged outlier) or absurd row could
+#: still enter the dataset through ``normalized_annual_max_usd`` -- including
+#: the $312M baseline outlier.
+SALARY_MIN_USD = 1_000.0
+SALARY_MAX_USD = 1_000_000.0
 
 
 def load_salary_dataset(
@@ -14,13 +23,43 @@ def load_salary_dataset(
     *,
     min_date: date = date(2024, 1, 1),
     limit: int | None = None,
+    min_salary: float = SALARY_MIN_USD,
+    max_salary: float = SALARY_MAX_USD,
 ) -> pd.DataFrame:
     """Load deduplicated, USD-normalized salary postings from PostgreSQL.
 
-    Filters to ``is_duplicate_of IS NULL``, ``salary_disclosed = true``,
-    ``normalized_annual_min_usd > 0``, and ``posting_date >= min_date``.
+    Sample definition (P3.1, documented so consumers know exactly what they
+    get):
+
+    * deduplicated: ``j.is_duplicate_of IS NULL``;
+    * a real posting: ``title_classification_status <> 'excluded_non_job'``;
+    * disclosed pay with a normalized annual figure:
+      ``salary_disclosed = true`` and ``normalized_annual_min_usd IS NOT NULL``;
+    * **both** normalized USD bounds inside ``[min_salary, max_salary]``
+      (default 1,000–1,000,000), so an unbounded or over-threshold
+      ``normalized_annual_max_usd`` cannot leak in; ``is_salary_outlier`` rows
+      are excluded as a belt-and-suspenders guard;
+    * ``posting_date >= min_date``.
+
+    When ``limit`` is set, the sample is the **most recent** ``limit``
+    postings (``ORDER BY posting_date DESC``), not the oldest: the old
+    loader's descending-pagination bug returned the oldest 25k rows for
+    ``limit=25000``.
+
+    The returned frame is sorted ascending by ``posting_date``/``job_id`` and
+    carries ``annual_mid_usd`` for regression targets.
     """
-    limit_sql = f"LIMIT {int(limit)}" if limit is not None else ""
+    if min_salary <= 0:
+        raise ValueError("min_salary must be > 0")
+    if max_salary <= min_salary:
+        raise ValueError("max_salary must be > min_salary")
+    limit_n = int(limit) if limit is not None else None
+    if limit_n is not None and limit_n < 1:
+        raise ValueError("limit must be >= 1")
+
+    recent = limit_n is not None
+    order = "j.posting_date DESC, j.job_id DESC" if recent else "j.posting_date ASC, j.job_id ASC"
+    limit_sql = f"LIMIT {limit_n}" if recent else ""
     rows = (
         session.execute(
             text(
@@ -56,12 +95,19 @@ def load_salary_dataset(
               AND j.posting_date >= :min_date
               AND sal.salary_disclosed = true
               AND sal.normalized_annual_min_usd IS NOT NULL
-              AND sal.normalized_annual_min_usd BETWEEN 1000 AND 1000000
-            ORDER BY j.posting_date ASC, j.job_id ASC
+              AND sal.normalized_annual_min_usd BETWEEN :min_salary AND :max_salary
+              AND COALESCE(sal.normalized_annual_max_usd, sal.normalized_annual_min_usd)
+                  BETWEEN :min_salary AND :max_salary
+              AND NOT sal.is_salary_outlier
+            ORDER BY {order}
             {limit_sql}
             """
             ),
-            {"min_date": min_date},
+            {
+                "min_date": min_date,
+                "min_salary": min_salary,
+                "max_salary": max_salary,
+            },
         )
         .mappings()
         .all()
@@ -70,6 +116,7 @@ def load_salary_dataset(
     df = pd.DataFrame([dict(r) for r in rows])
     if df.empty:
         return df
+    df = df.sort_values(["posting_date", "job_id"], kind="mergesort").reset_index(drop=True)
     df["annual_mid_usd"] = (df["annual_min_usd"] + df["annual_max_usd"]) / 2.0
     return df
 
@@ -81,19 +128,56 @@ def temporal_train_val_test_split(
     val_frac: float = 0.15,
     test_frac: float = 0.15,
 ) -> tuple[pd.DataFrame, pd.DataFrame, pd.DataFrame]:
-    """Chronologically split ``df`` into ``(train, val, test)`` without leakage."""
+    """Chronologically split ``df`` into ``(train, val, test)`` without leakage.
+
+    Splits are anchored on whole ``date_col`` values, so a single posting date
+    never straddles two splits: the boundary index is the first date at which
+    the cumulative row counts reach the target sizes. This closes a small
+    leakage hole in the old row-index split, where rows sharing a ``posting_date``
+    could fall on both sides of a boundary.
+    """
     if not (0.0 < val_frac < 0.5 and 0.0 < test_frac < 0.5 and val_frac + test_frac < 0.9):
         raise ValueError("Invalid val_frac / test_frac")
     if df.empty:
         return df.copy(), df.copy(), df.copy()
 
-    ordered = df.sort_values(date_col, kind="mergesort").reset_index(drop=True)
+    ordered = df.sort_values([date_col, "job_id"], kind="mergesort").reset_index(drop=True)
     n = len(ordered)
-    n_test = max(1, int(round(n * test_frac)))
-    n_val = max(1, int(round(n * val_frac)))
-    n_train = max(1, n - n_val - n_test)
+    target_test = max(1, int(round(n * test_frac)))
+    target_val = max(1, int(round(n * val_frac)))
+    target_train = max(1, n - target_val - target_test)
 
-    train = ordered.iloc[:n_train].copy()
-    val = ordered.iloc[n_train : n_train + n_val].copy()
-    test = ordered.iloc[n_train + n_val :].copy()
+    dates = ordered[date_col].to_numpy()
+    unique_dates, counts = np.unique(dates, return_counts=True)
+    cum = np.cumsum(counts)
+
+    # With too few distinct dates (or one giant date), an anchored split would
+    # degenerate; fall back to the plain row-index chronological split.
+    if len(unique_dates) < 3:
+        n_test = max(1, int(round(n * test_frac)))
+        n_val = max(1, int(round(n * val_frac)))
+        n_train = max(1, n - n_val - n_test)
+        train = ordered.iloc[:n_train].copy()
+        val = ordered.iloc[n_train : n_train + n_val].copy()
+        test = ordered.iloc[n_train + n_val :].copy()
+        return train, val, test
+
+    # Boundary index (into ``unique_dates``) such that dates[:i] hold at least
+    # ``target`` rows; walk forward so each split keeps >= 1 distinct date when
+    # the data allows it.
+    def _boundary(target: int) -> int:
+        idx = int(np.searchsorted(cum, target, side="left"))
+        return max(1, min(idx, len(unique_dates) - 1))
+
+    train_dates_end = _boundary(target_train)
+    val_dates_end = _boundary(target_train + target_val)
+
+    ordered["_p27_split"] = np.where(
+        np.isin(dates, unique_dates[:train_dates_end]),
+        0,
+        np.where(np.isin(dates, unique_dates[train_dates_end:val_dates_end]), 1, 2),
+    )
+    train = ordered.loc[ordered["_p27_split"] == 0].drop(columns="_p27_split").copy()
+    val = ordered.loc[ordered["_p27_split"] == 1].drop(columns="_p27_split").copy()
+    test = ordered.loc[ordered["_p27_split"] == 2].drop(columns="_p27_split").copy()
     return train, val, test
