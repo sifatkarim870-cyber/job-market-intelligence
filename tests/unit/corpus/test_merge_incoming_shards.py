@@ -1413,7 +1413,14 @@ class TestP2_3MergeResilience:
             return len(rows), 0
 
         outcome = mod.process_candidates(candidates, _fetch, _store, workers=1, max_prefetch=2)
-        assert outcome == {"rows": 4, "inserted": 4, "conflicts": 0, "processed": 2, "failed": 1}
+        assert outcome == {
+            "rows": 4,
+            "inserted": 4,
+            "conflicts": 0,
+            "processed": 2,
+            "failed": 1,
+            "row_mismatches": 0,
+        }
 
         # The committed shards are excluded on resume; only src_c is retried.
         remaining = mod.plan({}, {p for _, p in recorded}, None, {c[1] for c in candidates})
@@ -1471,3 +1478,76 @@ class TestP2_3MergeResilience:
         outcome = mod.process_candidates(candidates, _fetch, _store, workers=1, dry_run=True)
         assert outcome["rows"] == 6 and outcome["processed"] == 3
         assert called == []
+
+
+class TestLedgerRowSemantics:
+    """P2.4: ``last_rows`` names the shard at ``last_path`` -- never a guess.
+
+    ``last_rows`` is the Parquet row count of the file at ``last_path``
+    (cumulative for a ``part-0.parquet`` snapshot, batch rows for a timestamped
+    CI shard). The merge therefore only compares it against the one shard that
+    file names, and any residual mismatches are counted and capped so a bad
+    ledger cannot flood the log.
+    """
+
+    @staticmethod
+    def _shard_bytes(num_rows: int = 2) -> bytes:
+        import io
+
+        import pyarrow as pa
+        import pyarrow.parquet as pq
+
+        table = pa.table(
+            {
+                "source_job_id": [f"j{i}" for i in range(num_rows)],
+                "posting_date": ["2026-12-22"] * num_rows,
+                "title": ["x"] * num_rows,
+            }
+        )
+        buffer = io.BytesIO()
+        pq.write_table(table, buffer)
+        return buffer.getvalue()
+
+    def test_plan_expected_rows_only_for_exact_last_path(self, mod):
+        """Older CI shards are compared against their own rows, not last_rows."""
+        latest = "shards/source=reed/dt=2026-10-19/part-20261019T010203Z.parquet"
+        older = "shards/source=reed/dt=2026-10-19/part-20261019T000000Z.parquet"
+        snapshot = "shards/source=reed/dt=2026-10-19/part-0.parquet"
+        ledger = {"reed": {"last_path": latest, "last_rows": 2}}
+        planned = mod.plan(ledger, set(), None, {latest, older, snapshot}, include_snapshots=True)
+        got = {path: expected for code, path, expected in planned}
+        assert got[latest] == 2
+        assert got[older] == 0, "a non-last shard must not inherit the ledger's last_rows"
+        assert got[snapshot] == 0, "the snapshot gets its own comparison (0 == no expected hint)"
+
+    def test_mismatches_are_counted_and_capped(self, mod):
+        from loguru import logger as global_logger
+
+        candidates = [(f"s{i}", f"shards/source=s{i}/dt=2026-12-22/part-{i}.parquet", 5) for i in range(4)]
+        records: list[str] = []
+        sink_id = global_logger.add(records.append)
+        try:
+            outcome = mod.process_candidates(
+                candidates,
+                lambda path: self._shard_bytes(2),
+                lambda code, path, rows: (len(rows), 0),
+                workers=1,
+                mismatch_warn_cap=2,
+            )
+        finally:
+            global_logger.remove(sink_id)
+
+        assert outcome["row_mismatches"] == 4, "all four shards hold 2 rows but ledger said 5"
+        details = [m for m in records if "shard holds" in m and "ledger recorded" in m]
+        assert len(details) == 2, "detail lines are capped at mismatch_warn_cap"
+        assert sum(1 for m in records if "held a different row count" in m) == 1
+
+    def test_clean_run_reports_zero_mismatches(self, mod):
+        candidates = [("s0", "shards/source=s0/dt=2026-12-22/part-0.parquet", 2)]
+        outcome = mod.process_candidates(
+            candidates,
+            lambda path: self._shard_bytes(2),
+            lambda code, path, rows: (len(rows), 0),
+            workers=1,
+        )
+        assert outcome["row_mismatches"] == 0

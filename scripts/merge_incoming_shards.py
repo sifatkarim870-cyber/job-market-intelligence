@@ -124,6 +124,13 @@ DEFAULT_DOWNLOAD_WORKERS = 16
 #: whole merge, which would then be re-run from scratch.
 HF_ATTEMPTS = 6
 
+#: Cap on per-shard row-count-mismatch warning detail lines (P2.4). Only the
+#: shard named by the ledger's ``last_path`` carries an expected row count, so
+#: a healthy run logs at most one per source; the cap plus a run summary keeps
+#: the log readable even if a bad ledger ever carries bogus ``last_rows`` for
+#: many sources at once.
+ROW_MISMATCH_WARN_CAP = 100
+
 #: The ledger of shards already folded into local. Created by this script on
 #: first run; it is the ONLY durable record that a shard has been consumed,
 #: because the shard files themselves are immutable and never marked.
@@ -1181,6 +1188,7 @@ def process_candidates(
     workers: int,
     max_prefetch: int | None = None,
     dry_run: bool = False,
+    mismatch_warn_cap: int = ROW_MISMATCH_WARN_CAP,
 ) -> dict[str, int]:
     """Fold candidates with bounded downloads and per-shard error isolation.
 
@@ -1191,11 +1199,16 @@ def process_candidates(
     fails to download, parse, or persist is counted as failed and left
     unrecorded, so the next run (whose ``plan()`` excludes every recorded shard)
     retries exactly the failures: that is the resumability contract.
+
+    Row-count mismatches are counted in ``row_mismatches``. Only the ledger's
+    exact ``last_path`` carries an expected count, so a correct run logs at
+    most one detail line per source; detail lines are capped at
+    ``mismatch_warn_cap`` and followed by one run summary (P2.4).
     """
     import pyarrow.parquet as pq
 
     total_in = total_new = total_conflict = 0
-    processed = failed = 0
+    processed = failed = row_mismatches = 0
     for (code, path, expected_rows), future in _iter_downloads(
         candidates,
         fetch,
@@ -1223,17 +1236,23 @@ def process_candidates(
             failed += 1
             continue
 
-        # The ledger records how many rows the export wrote. A shard holding
-        # fewer is truncated or was replaced, and merging it silently would
-        # under-count. Warn rather than abort: one bad shard must not stop the
-        # other sources from folding back.
+        # The ledger's last_rows is the row count of the Parquet file at
+        # last_path (cumulative for a part-0 snapshot, the batch's rows for a
+        # timestamped CI shard). A shard holding fewer is truncated or was
+        # replaced, and merging it silently would under-count; a shard holding
+        # more suggests the ledger or the file is stale. Warn rather than
+        # abort: one bad shard must not stop the other sources from folding
+        # back, and a stale expected count is not a reason to skip rows.
         if expected_rows and len(rows) != expected_rows:
-            logger.warning(
-                "{:<14} shard holds {} rows but the ledger recorded {}",
-                code,
-                f"{len(rows):,}",
-                f"{expected_rows:,}",
-            )
+            row_mismatches += 1
+            if row_mismatches <= mismatch_warn_cap:
+                logger.warning(
+                    "{:<14} shard holds {} rows but the ledger recorded {} for its last_path: {}",
+                    code,
+                    f"{len(rows):,}",
+                    f"{expected_rows:,}",
+                    path,
+                )
 
         logger.info("{:<14} {} rows in {}", code, f"{len(rows):,}", path)
         if dry_run:
@@ -1267,12 +1286,20 @@ def process_candidates(
                 f"{total_conflict:,}",
                 failed,
             )
+    if row_mismatches:
+        logger.warning(
+            "{} shard(s) held a different row count than their ledger last_rows "
+            "(last_rows always names the Parquet rows of the shard at last_path: "
+            "cumulative for part-0 snapshots, batch rows for timestamped CI shards)",
+            row_mismatches,
+        )
     return {
         "rows": total_in,
         "inserted": total_new,
         "conflicts": total_conflict,
         "processed": processed,
         "failed": failed,
+        "row_mismatches": row_mismatches,
     }
 
 

@@ -55,6 +55,11 @@ checked against the repository siblings and the Parquet shards:
   snapshot records match the shards just written;
 * every source that has a shard file is represented in the ledger.
 
+Note (P2.4) that ``last_rows`` is the row count of the shard at ``last_path``
+only -- cumulative for a ``part-0.parquet`` snapshot, the batch's new rows for
+a timestamped CI increment shard -- so ``sum(last_rows)`` is a shard-file sum
+that reconciles with the shards' own rows, not a corpus-wide row total.
+
 Deletion then runs with a hard guard: no shard named by the new ledger may
 appear in the delete list. After the delete batches finish the repository is
 listed once more and the ledger is re-verified, so a successful export ends

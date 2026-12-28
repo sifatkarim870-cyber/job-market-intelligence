@@ -112,6 +112,16 @@ shard in a `process_candidates` pass whose failures stay unrecorded -- so a
 re-run retries exactly the shards that failed, while every shard committed (with
 its atomic `public.ci_merged_shards` row) is never downloaded again.
 
+**Ledger row semantics (P2.4).** A ledger `last_rows` is the Parquet row count
+of the file at `last_path` — *all* of a source's rows for a `part-0.parquet`
+snapshot, only that batch's new rows for a timestamped CI increment shard. So
+`sum(last_rows)` is a shard-file sum (combined with the P2.2 `last_rows ==
+shard rows` invariant it reconciles exactly), not the corpus row total; the
+total is the sum over all shards. The merge's "shard holds N rows but the
+ledger recorded M" check applies only to the exact `last_path` (the 
+pre-2026-12-22 flood that compared every shard was removed in P0.12), and
+`process_candidates` now caps such warnings with a run summary.
+
 ## The identity rule
 
 Every join, merge, dedupe and upsert keys on the **canonical identity**

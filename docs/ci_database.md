@@ -90,6 +90,26 @@ ledger fetch), 5xx/transport handling to shard downloads, and a
 `process_candidates` step whose failures are isolated and left unrecorded so
 the next run retries exactly them.
 
+**Ledger row semantics (P2.4).** `last_rows` always names the Parquet row count
+of the file at `last_path` — *cumulative* for a `part-0.parquet` snapshot
+(full local count for the source at export time) and *batch-only* for a
+timestamped CI shard (the new rows that run's export wrote since the
+watermark). `sum(last_rows)` is therefore the sum of rows over the
+ledger-named shard files, **not** the corpus total; the corpus total is the sum
+over *all* shard files (ledger snapshots plus still-unmerged CI increments).
+Every invariant that inspects `last_rows` — the exporter's atomic pre-delete
+`verify_state`, the watchdog's `last_rows matches shards` check, and the
+merge's expected-row-count comparison — compares it against that one shard
+only, and the live ledger is exact (`last_rows == shard rows` for all checked
+entries as of 2026-12-28; the 20 `last_path`s outside the footer pass were
+shards exported after the pass, not mismatches). The P0.12-era warning flood
+(21,221 lines, every one before 2026-12-22, from comparing `last_rows` against
+every shard of a source) can no longer occur — `plan()` sets `expected_rows`
+only for the exact `last_path` — and `merge_incoming_shards` additionally caps
+row-mismatch warning detail lines at 100 with one run summary, so even a future
+bad ledger cannot flood the log (counts surfaced in `process_candidates`'
+`row_mismatches`).
+
 ---
 
 ## Operating notes
