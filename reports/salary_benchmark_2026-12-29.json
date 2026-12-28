@@ -1,0 +1,59 @@
+{
+  "run_at": "2026-12-29",
+  "code_commit": "b8872e05",
+  "entrypoint": "scripts/run_ml_benchmark.py",
+  "sample_definition": {
+    "source": "core.jobs JOIN salary.job_salaries",
+    "filters": [
+      "is_duplicate_of IS NULL",
+      "title_classification_status <> 'excluded_non_job'",
+      "posting_date >= 2024-01-01",
+      "salary_disclosed = true",
+      "normalized_annual_min_usd IS NOT NULL",
+      "both normalized_annual_min_usd and COALESCE(normalized_annual_max_usd, min) BETWEEN 1000 AND 1000000",
+      "NOT is_salary_outlier"
+    ],
+    "sample_mode": "most_recent limit=25000",
+    "n_rows": 25000,
+    "date_range": "2026-12-09..2027-02-01",
+    "countries": 69,
+    "max_annual_max_usd": 1000000,
+    "split": {"train": 15556, "val": 4439, "test": 5005}
+  },
+  "best_model": "hist_gbrt",
+  "target": "log1p(annual_mid_usd)",
+  "results": [
+    {
+      "model_name": "dummy_median",
+      "val_mae_usd": 31389.5204189141,
+      "val_rmse_usd": 62799.51143239651,
+      "val_r2_log": -3.0030183082230266e-05,
+      "test_mae_usd": 19517.151054840833,
+      "test_rmse_usd": 38189.25817026789,
+      "test_r2_log": -0.008963648885548015
+    },
+    {
+      "model_name": "ridge_l2",
+      "val_mae_usd": 16776.797832245982,
+      "val_rmse_usd": 43430.13342797884,
+      "val_r2_log": 0.6513622848690338,
+      "test_mae_usd": 11346.413251457543,
+      "test_rmse_usd": 22670.09700020958,
+      "test_r2_log": 0.5973194849563768
+    },
+    {
+      "model_name": "hist_gbrt",
+      "val_mae_usd": 16349.111170177912,
+      "val_rmse_usd": 42520.14826245812,
+      "val_r2_log": 0.6391506899892196,
+      "test_mae_usd": 11285.380716986147,
+      "test_rmse_usd": 22659.722728685545,
+      "test_r2_log": 0.5866105486077278
+    }
+  ],
+  "baseline_2026_12_20": {
+    "ridge_l2_test_mae_usd": 53341,
+    "ridge_l2_test_rmse_usd": 1679287,
+    "dummy_test_mae_usd": 68547
+  }
+}
