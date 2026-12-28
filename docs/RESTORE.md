@@ -1,6 +1,6 @@
 # Restoring the database
 
-_Verified on 2026-12-23 (local Postgres + Hugging Face API). See [Verification](#verification-2026-12-23)._
+_Verified on 2026-12-28 (local Postgres + Hugging Face API). See [Verification](#verification-2026-12-28)._
 
 ```bash
 # Download the CI database dump (and, if present, its digest)
@@ -25,7 +25,7 @@ A private repo needs a token (`HF_TOKEN` / `--token`).
 
 | file | bytes | what it is |
 |---|---:|---|
-| `corpus_full.dump` (+ `.sha256`) | 1,380,294 | compressed `pg_dump` of the **CI ephemeral PostgreSQL database** seeded from the HF `state/` snapshot: schema, reference tables and any rows exported in that run. It is **not** a copy of the laptop's 811,632-row database. |
+| `corpus_full.dump` (+ `.sha256`) | 2,991,903 | compressed `pg_dump` of the **CI ephemeral PostgreSQL database** seeded from the HF `state/` snapshot: schema, reference tables and any rows exported in that run. It is **not** a copy of the laptop's 890,697-row database. |
 | `local_full.dump` (no digest) | 39,020,228 | an older full dump of the laptop's own database (file dated 2026-10-11); not current. |
 | `neon_full.dump` (+ `.sha256`) | 71,244,673 | a historical full dump taken while the pipeline still wrote to Neon. Kept for restoring pre-2026-10-11 state only; nothing publishes to it any more. |
 
@@ -46,23 +46,30 @@ verified (`pg_restore -l` + SHA-256) so writes can be rolled back:
 ## Why both a Parquet corpus and a dump
 
 The shards are the **queryable** copy: one flat, analysis-ready row per posting
-with every `ref.*` label already resolved. At verification time the 11,074
-snapshot shards were 3,065,098,078 bytes for 811,632 rows (~3,776 bytes/row).
-The compressed dumps are much smaller, but need PostgreSQL to query. Neither
-format substitutes for the other: if you only need to query postings, the
-shards answer questions directly; if you need to rebuild a relational database,
-or the tables that have no flat equivalent, you need a dump.
+with every `ref.*` label already resolved. On 2026-12-28 the HF repo held
+**23,817 `shards/` parquet files (4,376,809,199 bytes)** — 8,140 fresh
+`part-0.parquet` snapshot shards written by the P2.5 incremental export plus
+retained CI shards — mirroring the laptop's **890,697-row** database (plus 10
+unmerged CI rows kept by the delete guard). The Hugging Face viewer split
+(`data/train-*.parquet`) is a separate 5-file consolidated copy of the same
+890,697 rows. The compressed dumps are much smaller, but need PostgreSQL to
+query. Neither format substitutes for the other: if you only need to query
+postings, the shards answer questions directly; if you need to rebuild a
+relational database, or the tables that have no flat equivalent, you need a
+dump.
 
-Tables that exist only in the dumps (local row counts, 2026-12-23; FX row populated 2026-12-24):
+Tables that exist only in the dumps (local row counts, 2026-12-28; FX row populated 2026-12-24):
 
 | table | rows (local) | what it holds |
 |---|---:|---|
-| `salary.job_salaries` | 814,462 | every salary record (the shard keeps only the latest); P1.7 adds `is_salary_outlier boolean` + `salary_outlier_reason text` with CHECK constraints enforcing the $1M flag rule |
+| `core.jobs` | 890,697 | the job postings table of record (11,074 boards with data) |
+| `core.job_descriptions` | 890,697 | one scrubbed description row per job |
+| `salary.job_salaries` | 887,128 | every salary record (the shard keeps only the latest); P1.7 adds `is_salary_outlier boolean` + `salary_outlier_reason text` with CHECK constraints enforcing the $1M flag rule |
 | `salary.salary_history` | 107,784 | salary changes over time |
 | `salary.currency_exchange_rates` | 106,661 | dated FX rates to USD (`rate_to_usd numeric(28,16)` + provenance `source`; populated by `scripts/sync_fx_rates.py` for the 97 currencies used by bounded salaries (incl. BOB/PEN/PYG added in P1.7), 2010-09-16..2026-12-24; looked up carry-forward as newest `rate_date <= posting_date`) |
 | `bridge.job_skills` | 2,129,196 | normalised job-to-skill mapping |
-| `bridge.job_benefits` | 146,947 | job-to-benefit mapping derived from `core.jobs.benefits_normalized` (72,482 jobs; P1.11, 2026-12-25) |
-| `bridge.job_categories_map` | 225,148 | job-to-category primary mapping (`is_primary = true`, one link per categorised job; P1.11, 2026-12-25) |
+| `bridge.job_benefits` | 152,821 | job-to-benefit mapping derived from `core.jobs.benefits_normalized` (P1.11, 2026-12-25) |
+| `bridge.job_categories_map` | 227,988 | job-to-category primary mapping (`is_primary = true`, one link per categorised job; P1.11, 2026-12-25) |
 | `audit.job_field_changes` | 887 | field-level change history |
 | `audit.job_status_history` | 107,710 | status-change history |
 | `ops.scraping_sessions` | 7,028 | scrape run audit trail |
@@ -101,13 +108,22 @@ Two consequences worth knowing before you rely on this:
 - **The nightly dump is a safety net, not the primary store.** It exists so a
   lost database can be rebuilt, not so the pipeline depends on it.
 
-## Verification (2026-12-23)
+## Verification (2026-12-28)
 
 - File sizes and HF listing: Hugging Face API (`HfApi.dataset_info(...,
-  files_metadata=True)`) at `2026-12-23T01:28:30Z`: 11,074 snapshot shards
-  (3,065,098,078 bytes) + 39 pending CI timestamped shards (13,169,635 bytes).
-- Dump sizes: HF file metadata for `dumps/*` and local `corpus_backup/dumps/`.
+  files_metadata=True)`) on 2026-12-28 after the P2.5 export + viewer rebuild:
+  23,817 `shards/` parquet files (4,376,809,199 bytes) = 8,140 fresh snapshot
+  shards written that run plus retained CI shards; `data/train-*.parquet`
+  5 files / 1,537,484,662 bytes (890,697 rows) for the viewer default split;
+  `_export_state.json` 11,074 entries (`last_rows` sum 890,707 = 890,697
+  mirrored + 10 unmerged CI rows kept).
+- Dump sizes: HF file metadata for `dumps/*` (corpus_full.dump 2,991,903 +
+  sha; local_full 39,020,228; neon 71,244,673 + sha) and the mirrored local
+  `corpus_backup/dumps/`.
 - Table row counts: SQL `SELECT count(*)` against the local PostgreSQL database
-  (`core`, `salary`, `bridge`, `audit`, `ops` schemas).
-- Digest status: `scripts/verify_hf_corpus.py` (watchdog run `51196121509`):
-  `pg_dump sha256 verifies: 2 verified, 1 without a digest, 0 broken`.
+  (`core`, `salary`, `bridge`, `audit`, `ops` schemas) — see the table above.
+- Digest status / shard health: `scripts/verify_hf_corpus.py` (P2.5 watchdog
+  run): **9/9 checks passed** — shard schema 23,817 shards / 1,252,699 rows
+  (footer-only), export state last_rows 890,707 across 11,074 entries, `pg_dump
+  sha256 verifies: 2 verified, 1 without a digest, 0 broken`; `RESULT: corpus
+  self-consistent`.

@@ -17,14 +17,30 @@ tags:
 size_categories:
   - 100K<n<1M
 configs:
-  - config_name: shards
+  - config_name: default
     data_files:
       - split: train
-        path: shards/*/*/*.parquet
+        path: data/*.parquet
+    default: true
   - config_name: taxonomy
     data_files:
       - split: train
         path: ref/normalized_job_titles.parquet
+  - config_name: shards
+    data_files:
+      - split: train
+        path: shards/*/*/*.parquet
+dataset_info:
+  - config_name: default
+    splits:
+      - name: train
+        num_bytes: 1537484662
+        num_examples: 890697
+  - config_name: taxonomy
+    splits:
+      - name: train
+        num_bytes: 73185
+        num_examples: 2046
 ---
 
 # Job Market Intelligence Corpus
@@ -34,10 +50,10 @@ denormalized Parquet shards. It is the data layer of the Job Market
 Intelligence Platform; the production API, forecasting and XAI layers are not
 built yet (roadmap Phases 3–4).
 
-**Verified on 2026-12-23** (local Postgres + Hugging Face API).
-**Snapshot:** local database of record at 2026-12-23 (latest `posting_date` in
+**Verified on 2026-12-28** (local Postgres + Hugging Face API).
+**Snapshot:** local database of record at 2026-12-28 (latest `posting_date` in
 the corpus: 2027-02-01).
-**Rows:** **811,632**. **Boards with data:** **11,074** (11,119 registry entries,
+**Rows:** **890,697**. **Boards with data:** **11,074** (11,119 registry entries,
 10,858 enabled; `ref.sources` has 11,267 entries, 11,126 active).
 **Columns:** 58, one row per posting.
 
@@ -56,45 +72,46 @@ dumps/*.dump                          # pg_dump snapshots (see RESTORE.md)
 ref/normalized_job_titles.parquet     # title taxonomy
 ```
 
-At verification time HF held **11,074 `part-0.parquet` snapshot shards**
-(3,065,098,078 bytes) across 11,074 sources, plus **39 new CI timestamped
-shards** (13,169,635 bytes) published after the last export and awaiting the
-next nightly merge. `_export_state.json` had 11,074 entries; its `last_rows` sum
-was 787,183 because those 39 sources were repointed to their new CI shards after
-the export (the last full snapshot mirrored 811,632 rows = local DB).
+After the P2.5 refresh (2026-12-28) HF held **23,817 `shards/` parquet files**
+(4,376,809,199 bytes): **8,140 fresh `part-0.parquet` snapshot shards** were
+written by the incremental export plus retained CI shards across 11,074
+sources. `_export_state.json` had 11,074 entries; its `last_rows` sum was
+**890,707** (890,697 local rows mirrored by the snapshot shards + **10
+unmerged CI rows kept** by the deletion guard and warned about).
+
+The viewer split (`configs.default`) is backed by `data/train-0000*-of-00005.parquet`: **5 files, 890,697 rows, 1,466 MiB**, rebuilt from the database of record (2026-12-28), so `default/train` matches local DB and the snapshot mirror exactly.
 
 `posting_date` is the partition key; `posting_date_source` says whether it came
-from the publisher (`source`, 637,393 rows / 78.5%) or from the first scrape
-date (`scrape_fallback`, 174,239 rows / 21.5%).
+from the publisher (`source`, 716,372 rows / 80.4%) or from the first scrape
+date (`scrape_fallback`, 174,325 rows / 19.6%).
 
-> **Legacy viewer copy:** `data/train-0000*-of-00005.parquet` (5 files, 380,220
-> rows, 673 MB) is an older Hugging Face auto-converted view from 2026-12-06.
-> It lags the corpus. Use the `shards/` tree (or `state/`/`dumps/`) as the
-> authoritative data.
+> **Viewer copy (P2.5, 2026-12-28):** `data/train-0000*-of-00005.parquet`
+> (5 files, 890,697 rows, 1,466 MiB) is the refreshed Hugging Face viewer
+> split, rebuilt from the database of record by
+> `scripts/export_consolidated_parquet.py` and uploaded atomically with the
+> dataset card. Use the `shards/` tree (or `state/`/`dumps/`) for
+> per-source/time-versioned data.
 
 ## Coverage
 
 | Field | Count | Coverage |
 |---|---:|---:|
-| Job rows | 811,632 | 100.0% |
-| Descriptions in English (`description_en`) | 270,775 | 33.4% |
-| Title classification attempted | 811,632 | 100.0% |
-| Title matched to taxonomy | 405,670 | 50.0% |
-| Skills extracted (`skills_normalized`) | 454,257 | 56.0% |
-| Location resolved | 802,952 | 98.9% |
+| Job rows | 890,697 | 100.0% |
+| Descriptions in English (`description_en`) | 268,753 | 30.2% |
+| Title classification attempted | 890,697 | 100.0% |
+| Title matched to taxonomy | 393,134 | 44.1% |
+| Skills extracted (`skills_normalized`) | 447,994 | 50.3% |
+| Location resolved | 881,893 | 99.0% |
 | Countries represented | 120 | — |
-| No country resolved | 336,667 | 41.5% |
-| Salary amount disclosed | 142,959 | 17.6% |
-| Salary normalized to USD | 109,514 | 13.5% |
-| Real employer (not sentinel / Unknown employer) | 647,878 | 79.8% |
-| Publisher-supplied posting date | 637,393 | 78.5% |
-| Scrape-fallback posting date | 174,239 | 21.5% |
+| No country resolved | 363,258 | 40.8% |
+| Salary amount disclosed | 160,561 | 18.0% |
+| Salary normalized to USD | 159,090 | 17.9% |
+| Employer sentinel rows | 47,577 | 5.3% |
+| Publisher-supplied posting date | 716,372 | 80.4% |
+| Scrape-fallback posting date | 174,325 | 19.6% |
 
-Language distribution: English **420,542 (51.8%)**, Persian **81,955 (10.1%)**,
-German **63,882 (7.9%)**, Spanish **44,853 (5.5%)**, French **28,302 (3.5%)**,
-Dutch **23,674 (2.9%)**, Indonesian **20,831 (2.6%)**, Chinese **18,755 (2.3%)**,
-no language **16,485 (2.0%)**, Portuguese **13,308 (1.6%)**, Georgian **8,688
-(1.1%)**, Danish **6,937 (0.9%)**, others remainder.
+Language distribution: English **450,172 (50.5%)** is the top language; the
+full distribution is in [`reports/current_metrics.md`](../reports/current_metrics.md).
 
 ## Known limitations
 
@@ -221,7 +238,7 @@ no language **16,485 (2.0%)**, Portuguese **13,308 (1.6%)**, Georgian **8,688
   counts above are the verified 2026-12-23 snapshot and can drift until the next
   merge/export.
 
-## Verification (2026-12-23)
+## Verification (2026-12-28)
 
 Counts were verified against the local PostgreSQL database and the Hugging Face
 API with:
@@ -230,15 +247,17 @@ API with:
 uv run python scripts/publish_metrics.py --output reports/current_metrics.md
 # SQL: core.jobs, core.job_descriptions, ref.sources, ref.locations/ref.countries,
 #      salary.job_salaries, information_schema/pg_class, config/sources.json
-uv run python scripts/verify_hf_corpus.py    # GitHub watchdog run 51196121509: 9/9 passed
+uv run python scripts/export_corpus_to_hf.py --incremental
+uv run python scripts/export_consolidated_parquet.py
+uv run python scripts/verify_hf_corpus.py    # P2.5 watchdog — 9/9 checks passed, corpus self-consistent
 ```
 
-HF API snapshot at **2026-12-23T01:28:30Z** (`lastModified`
-2026-12-22T23:39:40Z): 11,145 files, 11,074 `part-0.parquet` shards across
-11,074 sources (3,065,098,078 bytes), 39 pending CI timestamped shards
-(13,169,635 bytes), `_export_state.json` 11,074 entries. Watchdog run
-`51196121509` on `bb2157dc` passed **9/9 checks** over 11,112 shards / 819,908
-rows (`RESULT: corpus self-consistent`).
+HF API snapshot after the P2.5 export + viewer rebuild: 23,817 `shards/`
+parquet files (4,376,809,199 bytes) = 8,140 fresh snapshot shards + retained CI
+files across 11,074 sources; `_export_state.json` 11,074 entries, `last_rows`
+sum 890,707 (890,697 mirrored + 10 unmerged CI rows kept); `data/train-*.parquet`
+= 890,697 rows matching local DB. Watchdog: **9/9 checks passed** over 23,817
+shards / 1,252,699 rows (`RESULT: corpus self-consistent`).
 
 ## Processing
 

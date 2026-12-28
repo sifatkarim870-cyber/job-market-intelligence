@@ -110,6 +110,16 @@ row-mismatch warning detail lines at 100 with one run summary, so even a future
 bad ledger cannot flood the log (counts surfaced in `process_candidates`'
 `row_mismatches`).
 
+**Viewer refresh (P2.5).** `scripts/export_consolidated_parquet.py` rebuilds
+`data/train-00000..00004-of-00005.parquet` (5 zstd files) from the database of
+record and uploads them with a regenerated HF dataset card in one atomic
+commit: `configs.default` -> `data/*.parquet`, `configs.taxonomy` ->
+`ref/normalized_job_titles.parquet`, `configs.shards` -> `shards/*/*/*.parquet`,
+plus fresh `dataset_info`. Refreshed on 2026-12-28 after an incremental export
+re-grounded the ledger: `data/train` = 890,697 rows = local DB = the snapshot
+mirror, so the viewer's `default/train` split is no longer the stale 380,220-row
+2026-12-06 copy.
+
 ---
 
 ## Operating notes

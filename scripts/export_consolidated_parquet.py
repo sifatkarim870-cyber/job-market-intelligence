@@ -255,12 +255,15 @@ def main() -> None:
     import re
 
     snapshot = str(max_posting_date)
+    # Match the Snapshot/Rows block even when blank lines separate the two
+    # lines, so a card that wraps awkwardly still gets refreshed.
     body, n1 = re.subn(
-        r"\*\*Snapshot:\*\*[^\n]*\n\*\*Rows:\*\*[^\n]*",
+        r"\*\*Snapshot:\*\*.*?\*\*Rows:\*\*[^\n]*",
         f"**Snapshot:** {snapshot} (latest posting date in the corpus: {snapshot}).\n"
         f"**Rows:** {total_exported:,}. **Boards with data:** {boards_with_data:,} "
         f"({registry_total:,} registered, {registry_enabled:,} enabled).",
         body,
+        flags=re.DOTALL,
     )
     body, n2 = re.subn(r"\| Job rows \| [\d,]+ \|", f"| Job rows | {total_exported:,} |", body)
     print(f"    card body refreshed (snapshot/rows {n1}, table {n2})")
