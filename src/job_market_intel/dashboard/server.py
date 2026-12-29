@@ -121,9 +121,9 @@ class DashboardHandler(BaseHTTPRequestHandler):
                 return
 
             self.send_error(HTTPStatus.NOT_FOUND, f"Unknown route: {path}")
-        except Exception as exc:
+        except Exception:  # noqa: BLE001 - log details, never leak them (P4.3)
             logger.exception("Dashboard request failed on {}", path)
-            self._send_json({"error": str(exc)}, status=HTTPStatus.INTERNAL_SERVER_ERROR)
+            self._send_json({"error": "Internal server error"}, status=HTTPStatus.INTERNAL_SERVER_ERROR)
 
 
 def serve_dashboard(host: str = "127.0.0.1", port: int = 8505) -> ThreadingHTTPServer:
