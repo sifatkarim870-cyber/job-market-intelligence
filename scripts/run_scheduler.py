@@ -1,5 +1,15 @@
 """Entry point to run the RemoteOK and Indeed pipeline schedulers.
 
+.. note:: SUPERSEDED (P5.4) — do not start, do not extend.
+
+    This entry point is **retired** in favor of the two-scheduler split:
+    GitHub Actions owns all scraping (``remoteok`` is enabled, api-group, and
+    scraped by CI every 6 h; ``indeed`` is disabled) and Windows Task
+    Scheduler owns the laptop corpus sync. Running this would scrape remoteok
+    a second time — a duplicate owner. See ``docs/scheduler_architecture.md``.
+    It is kept only for the historical record; ``--run-once`` remains a
+    harmless smoke-test if ever needed.
+
 Starts a long-running process that runs BOTH pipelines automatically on
 their own fixed intervals - every 12 hours each by default, configurable
 via SCHEDULER_SCRAPE_INTERVAL_HOURS (RemoteOK) and

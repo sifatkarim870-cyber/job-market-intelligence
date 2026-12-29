@@ -1,6 +1,18 @@
 """scheduler.service
 ==================
 
+.. note:: SUPERSEDED (P5.4) — do not start, do not extend.
+
+    This process-owned APScheduler is **retired** in favor of the two-scheduler
+    split: GitHub Actions owns all scraping (``remoteok`` is an enabled
+    api-group source scraped by CI every 6 h; ``indeed`` is disabled) and
+    Windows Task Scheduler owns the laptop corpus sync. Starting this module
+    would scrape remoteok a second time — a duplicate owner. See
+    ``docs/scheduler_architecture.md``.
+
+    The module and its tests remain in the tree to document the historical
+    design and its settings semantics.
+
 Builds a configured APScheduler instance that runs the RemoteOK and
 Indeed pipelines on their own fixed intervals (Step 12; extended here to
 add Indeed).
