@@ -19,6 +19,25 @@ from job_market_intel.dashboard.queries import (
 )
 from job_market_intel.db.engine import get_engine
 
+#: Each protected endpoint requires a scope. A valid key without the scope
+#: receives 403; there are no "super-key" endpoints (P4.1).
+_ENDPOINT_SCOPES = {
+    "/v1/jobs/summary": "jobs:read",
+    "/v1/skills/demand": "skills:read",
+    "/v1/ml/benchmark": "ml:read",
+}
+
+
+def _endpoint_scope(path: str) -> str | None:
+    return _ENDPOINT_SCOPES.get(path)
+
+
+def _scope_allowed(caller: AuthenticatedCaller, path: str) -> bool:
+    required = _endpoint_scope(path)
+    if required is None:
+        return False
+    return required in caller.scopes
+
 
 class ApiRequestHandler(BaseHTTPRequestHandler):
     def log_message(self, format: str, *args: Any) -> None:
@@ -51,6 +70,9 @@ class ApiRequestHandler(BaseHTTPRequestHandler):
         if caller is None:
             self._send_json({"error": "Unauthorized"}, status=HTTPStatus.UNAUTHORIZED)
             return
+        if not _scope_allowed(caller, path):
+            self._send_json({"error": "Forbidden: missing scope"}, status=HTTPStatus.FORBIDDEN)
+            return
 
         try:
             if path == "/v1/jobs/summary":
@@ -63,9 +85,9 @@ class ApiRequestHandler(BaseHTTPRequestHandler):
                 self._send_json({"caller": caller.role_name, "data": get_ml_benchmark_summary()})
                 return
             self._send_json({"error": f"Not found: {path}"}, status=HTTPStatus.NOT_FOUND)
-        except Exception as exc:
+        except Exception:  # noqa: BLE001 - log details, never leak them (P4.1)
             logger.exception("API error on {}", path)
-            self._send_json({"error": str(exc)}, status=HTTPStatus.INTERNAL_SERVER_ERROR)
+            self._send_json({"error": "Internal server error"}, status=HTTPStatus.INTERNAL_SERVER_ERROR)
 
 
 def serve_api(host: str = "127.0.0.1", port: int = 8000) -> ThreadingHTTPServer:

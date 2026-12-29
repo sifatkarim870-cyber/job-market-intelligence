@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import hashlib
+import hmac
 from dataclasses import dataclass
 
 from passlib.hash import bcrypt
@@ -20,13 +21,17 @@ class AuthenticatedCaller:
 
 
 def verify_api_key_hash(raw_key: str, stored_hash: str) -> bool:
-    """Verify a raw API key against either a bcrypt hash or SHA-256 hex digest."""
+    """Verify a raw API key against either a bcrypt hash or SHA-256 hex digest.
+
+    The SHA-256 branch compares digests with ``hmac.compare_digest`` (constant
+    time), so the endpoint cannot be used as a timing oracle (P4.1).
+    """
     if not raw_key or not stored_hash:
         return False
     if stored_hash.startswith(("$2a$", "$2b$", "$2y$")):
         return bool(bcrypt.verify(raw_key, stored_hash))
     digest = hashlib.sha256(raw_key.encode("utf-8")).hexdigest()
-    return digest == stored_hash
+    return hmac.compare_digest(digest, stored_hash.lower())
 
 
 def authenticate_api_key(

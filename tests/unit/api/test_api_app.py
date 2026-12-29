@@ -39,7 +39,7 @@ def test_api_health_and_unauthorized_rejection(monkeypatch) -> None:
         monkeypatch.setattr(
             "job_market_intel.api.server.ApiRequestHandler._authorize",
             lambda self: AuthenticatedCaller(
-                api_key_id=1, user_id=1, email="a@b.c", role_name="admin", scopes=("read",)
+                api_key_id=1, user_id=1, email="a@b.c", role_name="admin", scopes=("ml:read",)
             ),
         )
         with urlopen(f"http://127.0.0.1:{port}/v1/ml/benchmark", timeout=5) as resp:
