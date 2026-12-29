@@ -437,11 +437,12 @@ built (Phases 3–4 of the roadmap):
   (35) are the current target list; `docs/source_registration_list.md` and
   `docs/backlog_disposition_2026-11-12.md` carry the measured per-site reasons.
 - **Quality gate** — `quality.yml` runs ruff, mypy, pytest and the
-  env-consistency test on push/PR, and the `export_state_invariant` job also
-  runs the export→verify→restore round-trip smoke test (P2.6). The HF corpus
-  watchdog runs inline immediately after every scheduled HTML export and
-  as a scheduled 10:17 UTC daily fallback; the full nightly sync itself runs
-  on the laptop.
+  env-consistency test on push/PR, the `export_state_invariant` job runs the
+  export→verify→restore round-trip smoke test (P2.6), and a dedicated
+  `coverage` job gates analytics/dashboard/API coverage ≥ 50% with per-package
+  targets (P3.8). The HF corpus watchdog runs inline immediately after every
+  scheduled HTML export and as a scheduled 10:17 UTC daily fallback; the full
+  nightly sync itself runs on the laptop.
 
 **Recent activity.** As of 2026-12-28/29 the registry holds 11,119 entries
 (10,858 enabled) and the corpus holds **904,669 rows** across 11,074 boards.

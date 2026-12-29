@@ -140,3 +140,32 @@ jobs:
         run: >-
           uv run pytest tests/unit/scripts/test_export_state_invariants.py
           tests/unit/scripts/test_round_trip_smoke.py -q --no-cov
+
+  coverage:
+    name: Analytics/Dashboard/API coverage (P3.8)
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: astral-sh/setup-uv@v3
+        with:
+          enable-cache: true
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+
+      - run: uv sync --extra dev --extra test
+
+      # P3.8: dedicated coverage gate for the analytics / dashboard / API
+      # packages so the number is visible in CI, not just locally. Targets
+      # (measured 2026-12-29): api >= 70, dashboard >= 40, analytics >= 60;
+      # combined gate >= 50 (currently 52%). -o addopts='' clears the repo-wide
+      # coverage addopts so the threshold applies only to these packages.
+      - name: Coverage (analytics/dashboard/api)
+        run: >-
+          uv run pytest tests/unit/test_api_auth.py tests/unit/test_api_server_e2e.py
+          tests/unit/test_dashboard_coverage.py -q -o addopts=''
+          --cov=job_market_intel.api --cov=job_market_intel.dashboard
+          --cov=job_market_intel.analytics --cov-report=term-missing --cov-fail-under=50
