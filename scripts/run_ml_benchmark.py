@@ -15,9 +15,9 @@ from sqlalchemy import text
 
 from job_market_intel.db.session import get_session
 from job_market_intel.ml import (
+    evaluate_demand_forecasts,
     extract_skill_cooccurrence,
     fit_occupation_topics,
-    forecast_skill_demand,
     load_salary_dataset,
     temporal_train_val_test_split,
     train_and_evaluate_salary_models,
@@ -62,20 +62,44 @@ def main() -> int:
 
         import pandas as pd
 
+        # P3.3: evaluate the demand forecast PER skill x country series instead
+        # of the old single SUM(job_count) across all skills.
         daily_rows = session.execute(
             text(
                 """
-                SELECT stat_date, SUM(job_count) AS job_count
-                FROM analytics.skill_demand_daily
-                GROUP BY stat_date
-                ORDER BY stat_date
+                SELECT sk.skill_name, COALESCE(c.iso_code_2, 'UNK') AS country_code,
+                       d.stat_date, d.job_count
+                FROM analytics.skill_demand_daily d
+                JOIN ref.skills sk ON sk.skill_id = d.skill_id
+                LEFT JOIN ref.countries c ON c.country_id = d.country_id
                 """
             )
         ).all()
-        if len(daily_rows) >= 21:
-            daily_df = pd.DataFrame([{"stat_date": r[0], "job_count": int(r[1])} for r in daily_rows])
-            fc = forecast_skill_demand(daily_df, skill_name="ALL_SKILLS", horizon_days=7)
-            print(f"Demand forecast (7d): naive_mae={fc.naive_lag7_mae:.1f}, ridge_mae={fc.ridge_dow_mae:.1f}")
+        if daily_rows:
+            daily_df = pd.DataFrame(
+                [
+                    {
+                        "skill_name": r[0],
+                        "country_code": r[1],
+                        "stat_date": r[2],
+                        "job_count": int(r[3]),
+                    }
+                    for r in daily_rows
+                ]
+            )
+            evals = evaluate_demand_forecasts(daily_df, max_series=25)
+            s = evals["summary"]
+            print(
+                f"Demand backtest per skill x country: {s.get('n_series', 0)} series; "
+                f"ridge_mae_mean={s.get('ridge_dow_mae_mean', float('nan')):.1f}, "
+                f"naive_mae_mean={s.get('naive_lag7_mae_mean', float('nan')):.1f}, "
+                f"ridge_beats_naive={s.get('ridge_beats_naive', 0)}/{s.get('n_series', 0)}"
+            )
+            for e in evals["evaluations"][:5]:
+                print(
+                    f"    {e['skill_name']:<24} {e['country_code']:<3} | naive_mae={e['naive_lag7_mae']:.1f} "
+                    f"ridge_mae={e['ridge_dow_mae']:.1f} (n={e['points']}, total={int(e['series_job_count']):,})"
+                )
 
     return 0
 

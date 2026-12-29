@@ -68,3 +68,84 @@ def forecast_skill_demand(
         ridge_dow_mae=ridge_mae,
         forecast_values=[round(float(v), 2) for v in ridge_preds],
     )
+
+
+def evaluate_demand_forecasts(
+    daily_df: pd.DataFrame,
+    *,
+    skill_col: str = "skill_name",
+    country_col: str = "country_code",
+    date_col: str = "stat_date",
+    value_col: str = "job_count",
+    horizon_days: int = 7,
+    min_points: int | None = None,
+    max_series: int | None = None,
+) -> dict:
+    """Backtest the demand forecast per skill×country series (P3.3).
+
+    Each (skill, country) series with enough daily points is forecast over the
+    last ``horizon_days`` and scored by seasonal-naive and Ridge MAE. The old
+    benchmark path only evaluated ``SUM(job_count)`` across all skills, so a
+    single noisy aggregate hid per-segment behaviour entirely.
+
+    Returns ``{"evaluations": [...], "summary": {...}}`` where ``evaluations``
+    are ordered by series ``job_count`` descending (top ``max_series`` kept)
+    and each entry carries the segment's backtest metrics plus the absolute
+    error of the better model's held-out forecast.
+    """
+    min_points = min_points if min_points is not None else horizon_days + 14
+    if min_points < horizon_days + 7:
+        raise ValueError(f"min_points must be >= {horizon_days + 7}")
+    if daily_df.empty:
+        return {"evaluations": [], "summary": {}}
+
+    frame = daily_df[[skill_col, country_col, date_col, value_col]].copy()
+    frame[date_col] = pd.to_datetime(frame[date_col])
+    frame[value_col] = frame[value_col].astype(float)
+
+    evaluations: list[dict] = []
+    for (skill, country), group in frame.groupby([skill_col, country_col], sort=True):
+        series = group.sort_values(date_col)
+        if len(series) < min_points:
+            continue
+        try:
+            result = forecast_skill_demand(
+                series,
+                skill_name=f"{skill} / {country}",
+                date_col=date_col,
+                value_col=value_col,
+                horizon_days=horizon_days,
+            )
+        except ValueError:
+            continue
+        evaluations.append(
+            {
+                "skill_name": skill,
+                "country_code": country,
+                "points": len(series),
+                "series_job_count": float(series[value_col].sum()),
+                "horizon_days": horizon_days,
+                "naive_lag7_mae": result.naive_lag7_mae,
+                "ridge_dow_mae": result.ridge_dow_mae,
+                "better_mae": min(result.naive_lag7_mae, result.ridge_dow_mae),
+                "forecast_values": result.forecast_values,
+            }
+        )
+
+    evaluations.sort(key=lambda e: e["series_job_count"], reverse=True)
+    if max_series is not None and max_series > 0:
+        evaluations = evaluations[:max_series]
+
+    summary = {}
+    if evaluations:
+        naive = np.asarray([e["naive_lag7_mae"] for e in evaluations], dtype=float)
+        ridge = np.asarray([e["ridge_dow_mae"] for e in evaluations], dtype=float)
+        summary = {
+            "n_series": len(evaluations),
+            "naive_lag7_mae_mean": float(naive.mean()),
+            "naive_lag7_mae_median": float(np.median(naive)),
+            "ridge_dow_mae_mean": float(ridge.mean()),
+            "ridge_dow_mae_median": float(np.median(ridge)),
+            "ridge_beats_naive": int((ridge < naive).sum()),
+        }
+    return {"evaluations": evaluations, "summary": summary}

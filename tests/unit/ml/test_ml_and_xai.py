@@ -6,11 +6,12 @@ from datetime import date, timedelta
 
 import numpy as np
 import pandas as pd
+import pytest
 from sklearn.linear_model import Ridge
 from sklearn.pipeline import Pipeline
 
 from job_market_intel.ml.datasets import temporal_train_val_test_split
-from job_market_intel.ml.demand_forecast import forecast_skill_demand
+from job_market_intel.ml.demand_forecast import evaluate_demand_forecasts, forecast_skill_demand
 from job_market_intel.ml.features import build_salary_feature_transformer
 from job_market_intel.ml.salary_model import train_and_evaluate_salary_models
 from job_market_intel.ml.topics import fit_occupation_topics
@@ -113,3 +114,53 @@ def test_occupation_topics_and_demand_forecast() -> None:
     ev = forecast_skill_demand(daily, skill_name="Python", horizon_days=7)
     assert len(ev.forecast_values) == 7
     assert ev.ridge_dow_mae >= 0.0
+
+
+def _daily_for(skill: str, country: str, days: int, base: int) -> pd.DataFrame:
+    return pd.DataFrame(
+        {
+            "skill_name": [skill] * days,
+            "country_code": [country] * days,
+            "stat_date": pd.date_range("2026-09-01", periods=days, freq="D"),
+            "job_count": [base + (i % 7) for i in range(days)],
+        }
+    )
+
+
+def test_per_skill_country_backtest_reports_each_series() -> None:
+    daily = pd.concat(
+        [
+            _daily_for("Python", "US", 30, 100),
+            _daily_for("Python", "DE", 30, 60),
+            _daily_for("SQL", "US", 30, 80),
+            _daily_for("short_series", "US", 15, 50),  # below min_points -> skipped
+        ],
+        ignore_index=True,
+    )
+    result = evaluate_demand_forecasts(daily, max_series=10)
+    evals = result["evaluations"]
+    keys = {(e["skill_name"], e["country_code"]) for e in evals}
+    assert ("Python", "US") in keys
+    assert ("Python", "DE") in keys
+    assert ("SQL", "US") in keys
+    assert ("short_series", "US") not in keys
+    assert result["summary"]["n_series"] == 3
+    for e in evals:
+        assert len(e["forecast_values"]) == 7
+        assert e["naive_lag7_mae"] >= 0 and e["ridge_dow_mae"] >= 0
+
+
+def test_per_skill_country_backtest_orders_by_volume_and_caps() -> None:
+    daily = pd.concat([_daily_for(f"skill_{i}", "US", 30, 10 + i) for i in range(6)], ignore_index=True)
+    result = evaluate_demand_forecasts(daily, max_series=3)
+    assert len(result["evaluations"]) == 3
+    volumes = [e["series_job_count"] for e in result["evaluations"]]
+    assert volumes == sorted(volumes, reverse=True)
+
+
+def test_per_skill_country_backtest_validates_min_points() -> None:
+    daily = _daily_for("Python", "US", 30, 100)
+    with pytest.raises(ValueError, match="min_points"):
+        evaluate_demand_forecasts(daily, min_points=3)
+    empty = evaluate_demand_forecasts(daily.head(0))
+    assert empty == {"evaluations": [], "summary": {}}
