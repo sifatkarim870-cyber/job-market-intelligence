@@ -31,6 +31,10 @@ if not exist "%LOGDIR%" (
   exit /b 1
 )
 
+REM P5.2: bound/rotate sync.log before this run appends to it (161 MB grew
+REM historically; rotation is best-effort and must not fail the run).
+"%REPO%\.venv\Scripts\python.exe" "%REPO%\scripts\rotate_backup_logs.py" >> "%LOG%" 2>&1
+
 "%REPO%\.venv\Scripts\python.exe" "%REPO%\scripts\sync_corpus_from_hf.py" --dest "%DEST%" --max-age-hours 20 >> "%LOG%" 2>&1
 set "PULL_RC=%ERRORLEVEL%"
 

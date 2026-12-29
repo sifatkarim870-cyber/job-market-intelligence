@@ -44,6 +44,35 @@ def test_wrapper_refreshes_job_facts_matview_before_export():
     assert 'set "MATVIEW_RC=0"' in text
 
 
+def test_wrapper_rotates_sync_log_before_pull():
+    text = _cmd()
+    rotate_pos = text.index("rotate_backup_logs.py")
+    pull_pos = text.index("sync_corpus_from_hf.py")
+    assert rotate_pos < pull_pos
+
+
+def test_log_rotation_keeps_bounded_archives(tmp_path):
+    import importlib.util
+
+    spec = importlib.util.spec_from_file_location(
+        "rotate_backup_logs_under_test", ROOT / "scripts" / "rotate_backup_logs.py"
+    )
+    assert spec and spec.loader
+    mod = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(mod)
+
+    log = tmp_path / "sync.log"
+    log.write_text("x" * (20 * 1024 * 1024), encoding="utf-8")  # > 10 MB
+    assert mod.rotate(log, max_bytes=10 * 1024 * 1024, keep=3) is True
+    assert log.exists() and log.stat().st_size == 0
+    assert (tmp_path / "sync.log.1").exists()
+    assert not (tmp_path / "sync.log.3").exists()
+
+    small = tmp_path / "small.log"
+    small.write_text("tiny", encoding="utf-8")
+    assert mod.rotate(small, max_bytes=10 * 1024 * 1024, keep=3) is False
+
+
 def test_job_facts_owner_migration_is_tracked():
     migration = (ROOT / "migrations" / "analytics_job_facts_owner.sql").read_text(encoding="utf-8")
     assert "ALTER MATERIALIZED VIEW analytics.job_facts OWNER TO app_user;" in migration
