@@ -1,0 +1,29 @@
+{
+  "generated_at": "2026-12-29T21:38:36.358961+00:00",
+  "repo": "Shifat2110724169/job-market-intel-corpus",
+  "export_log": {
+    "window_days": 7,
+    "lines_scanned": 25000,
+    "error_markers": {},
+    "error_sample": [],
+    "has_hf_errors": false,
+    "hf_429_retries_in_window": 0,
+    "last_incremental_plan": null,
+    "shard_uploads_in_window": 0,
+    "uploads_in_window": 0,
+    "log_path": "D:\\Research_Project\\JobMarketAnalysisPlatform\\DataBase\\corpus_backup\\logs\\sync.log.1"
+  },
+  "commit_churn": {
+    "window_days": 7,
+    "commits_in_window": 2225,
+    "shard_commits": 852,
+    "state_commits": 857,
+    "other_commits": 516,
+    "first_seen": "2026-12-22T22:58:18+00:00",
+    "last_seen": "2026-12-29T21:21:58+00:00"
+  },
+  "rate_limits": {
+    "note": "no rate-limit headers returned (HTTP 200)"
+  },
+  "schedule_doc": "docs/export_schedule.md"
+}

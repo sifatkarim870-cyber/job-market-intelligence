@@ -48,7 +48,8 @@ scrape_browser (21 enabled, 24h)┘
                                                                       ▼
   LOCAL POSTGRES ◄── merge ◄── run_corpus_sync.cmd ◄── pull ◄── HF ◄┘
    (system of record)  └──► incremental export ──► HF
-                              (--full snapshot as fallback)
+                               (--full weekly, Sundays 04:20; see
+                                docs/export_schedule.md)
 
   Kaggle: NLLB-200 translations ──► translations overlay ──► apply to local
 ```
@@ -82,6 +83,18 @@ failed). The first incremental run after a long period without a full snapshot
 re-grounds every source with a stale or increment-pointed ledger entry to a
 fresh full `part-0` shard — the same work one full export would do, after which
 daily runs only touch genuinely changed sources.
+
+**Weekly full + HF churn policy (P5.3).** `run_corpus_sync.cmd` takes an
+optional `full` argument; the daily (03:20) and logon triggers export
+incrementally, while a weekly `JMI Corpus Sync (weekly full)` task (Sundays
+04:20, registered by `register_backup_task.ps1`) runs the authoritative
+`--full` snapshot — replacing the historical daily full rewrite (~2.3 GB /
+10,802 shards) with one weekly recount. `scripts/monitor_hf_export.py` runs
+after every export and records commit churn, HF 429 retries, and any real HF
+error markers into `reports/hf_export_monitor_<date>.{json,md}` (exit 1 + the
+nightly `FINAL_RC` when a marker is found; timestamp/filename millis are
+excluded so there are no false positives). Full cadence details:
+`docs/export_schedule.md`.
 
 **Export-state invariants (P2.2).** `_export_state.json` is committed in one
 atomic Hub commit *before* any superseded shard is deleted, and only after the

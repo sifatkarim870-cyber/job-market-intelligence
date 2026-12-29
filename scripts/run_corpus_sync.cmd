@@ -62,6 +62,7 @@ set "CLASSIFY_RC=0"
 set "SKILL_RC=0"
 set "MATVIEW_RC=0"
 set "EXPORT_RC=0"
+set "MONITOR_RC=0"
 
 "%REPO%\.venv\Scripts\python.exe" "%REPO%\scripts\merge_incoming_shards.py" >> "%LOG%" 2>&1
 if errorlevel 1 (
@@ -128,6 +129,15 @@ REM re-resolved location, a merged row, an applied translation) would sit here
 REM while HF kept serving the old values. That is exactly how 87,486 rows kept
 REM a stale location on HF.
 REM
+REM P5.3: export mode. The default daily/logon run is --incremental. The weekly
+REM "JMI Corpus Sync (weekly full)" task calls this wrapper with "full" as %1 to
+REM force an authoritative --full snapshot once a week (the fallback that used
+REM to run daily, trimming HF churn from ~11k shards/day to only changed
+REM sources + one weekly full recount). The export flag is bound BEFORE the
+REM merge guard so the mode survives a failed merge (export is skipped there).
+set "EXPORT_MODE=--incremental"
+if /I "%~1"=="full" set "EXPORT_MODE=--full"
+REM
 REM Export is SKIPPED when the merge failed. Export rebuilds shards/ from local
 REM and deletes every shard it did not just write, so exporting after a failed
 REM merge would delete the CI rows the merge was supposed to fold in. Failing
@@ -138,12 +148,25 @@ if "%MERGE_RC%"=="1" (
 ) else (
   REM P2.1: incremental export -- only sources whose rows changed since the
   REM ledger watermark are rebuilt and uploaded (unmodified shards untouched).
-  REM --full is the explicit fallback for a fresh authoritative snapshot.
-  "%REPO%\.venv\Scripts\python.exe" "%REPO%\scripts\export_corpus_to_hf.py" --incremental >> "%LOG%" 2>&1
+  REM P5.3: EXPORT_MODE selects --incremental for daily/logon runs and --full
+  REM for the weekly full task ("full" as %1). --full is the explicit fallback
+  REM for a fresh authoritative snapshot.
+  "%REPO%\.venv\Scripts\python.exe" "%REPO%\scripts\export_corpus_to_hf.py" %EXPORT_MODE% >> "%LOG%" 2>&1
   if errorlevel 1 (
     echo [run_corpus_sync] export to HF FAILED, see sync.log
     set "EXPORT_RC=1"
   )
+)
+
+REM P5.3: record HF export health (error markers, 429 retries, commit churn,
+REM rate-limit headers) into reports/hf_export_monitor_<date>.{json,md}. The
+REM monitor is report-only and never uploads; its exit code is folded into the
+REM final rc only when it actually found an HF error marker.
+echo [run_corpus_sync] monitoring HF export health...
+"%REPO%\.venv\Scripts\python.exe" "%REPO%\scripts\monitor_hf_export.py" --log "%LOG%" >> "%LOG%" 2>&1
+if errorlevel 1 (
+  echo [run_corpus_sync] monitor_hf_export found HF error markers, see reports/
+  set "MONITOR_RC=1"
 )
 
 set "FINAL_RC=0"
@@ -156,11 +179,12 @@ if "%CLASSIFY_RC%"=="1"   set "FINAL_RC=1"
 if "%SKILL_RC%"=="1"      set "FINAL_RC=1"
 if "%MATVIEW_RC%"=="1"    set "FINAL_RC=1"
 if "%EXPORT_RC%"=="1"     set "FINAL_RC=1"
+if "%MONITOR_RC%"=="1"    set "FINAL_RC=1"
 
 if "%FINAL_RC%"=="0" (
-  echo [run_corpus_sync] OK ^(pull^ merge^ enrich^ skill-demand^ job-facts^ export^ all succeeded^)
+  echo [run_corpus_sync] OK ^(pull^ merge^ enrich^ skill-demand^ job-facts^ export^ monitor^ all succeeded^)
 ) else (
-  echo [run_corpus_sync] FAILED ^(pull=%PULL_RC% merge=%MERGE_RC% translate=%TRANSLATE_RC% sections=%SECTIONS_RC% title=%TITLE_RC% classify=%CLASSIFY_RC% skill=%SKILL_RC% matview=%MATVIEW_RC% export=%EXPORT_RC%^)
+  echo [run_corpus_sync] FAILED ^(pull=%PULL_RC% merge=%MERGE_RC% translate=%TRANSLATE_RC% sections=%SECTIONS_RC% title=%TITLE_RC% classify=%CLASSIFY_RC% skill=%SKILL_RC% matview=%MATVIEW_RC% export=%EXPORT_RC% monitor=%MONITOR_RC%^)
 )
 
 exit /b %FINAL_RC%

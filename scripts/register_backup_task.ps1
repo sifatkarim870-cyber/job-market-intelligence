@@ -25,7 +25,12 @@ param(
     [string]$DestPath = "D:\Research_Project\JobMarketAnalysisPlatform\DataBase\corpus_backup",
     # Not $At/$Minute: those names collide with formatting operators here.
     [int]    $AtHour  = 3,
-    [int]    $AtMinute = 20
+    [int]    $AtMinute = 20,
+    # P5.3: weekly full snapshot. Runs the same wrapper with argument "full",
+    # which selects export_corpus_to_hf.py --full instead of --incremental.
+    [int]    $WeeklyHour  = 4,
+    [int]    $WeeklyMinute = 20,
+    [string] $WeeklyDay   = "SUN"
 )
 
 $ErrorActionPreference = "Stop"
@@ -34,6 +39,7 @@ if (-not (Test-Path $wrapper)) { throw "wrapper not found: $wrapper" }
 New-Item -ItemType Directory -Force -Path (Join-Path $DestPath "logs") | Out-Null
 
 $dailyName = "JMI Corpus Sync (daily)"
+$weeklyName = "JMI Corpus Sync (weekly full)"
 $logonKey  = "HKCU:\Software\Microsoft\Windows\CurrentVersion\Run"
 $logonName = "JMI Corpus Sync"
 
@@ -42,7 +48,14 @@ $at = "{0}:{1}" -f $AtHour.ToString("00"), $AtMinute.ToString("00")
 schtasks /create /tn $dailyName /tr "`"$wrapper`"" /sc daily /st $at /f | Out-Null
 Write-Output "scheduled task : $dailyName  (daily $at)"
 
-# 2. every logon -------------------------------------------------------------
+# 2. weekly full -------------------------------------------------------------
+# P5.3 cadence: daily incremental + one full authoritative snapshot per week.
+# The weekly task passes "full" as %1, so the wrapper's EXPORT_MODE=--full.
+$wat = "{0}:{1}" -f $WeeklyHour.ToString("00"), $WeeklyMinute.ToString("00")
+schtasks /create /tn $weeklyName /tr "`"$wrapper`" full" /sc weekly /d $WeeklyDay /st $wat /f | Out-Null
+Write-Output "scheduled task : $weeklyName  (weekly $WeeklyDay $wat, --full)"
+
+# 3. every logon -------------------------------------------------------------
 if (-not (Test-Path $logonKey)) { New-Item -Path $logonKey -Force | Out-Null }
 New-ItemProperty -Path $logonKey -Name $logonName -Value "`"$wrapper`"" `
     -PropertyType String -Force | Out-Null
@@ -52,10 +65,13 @@ Write-Output "logon trigger   : HKCU\...\Run\$logonName"
 $info = schtasks /query /tn $dailyName /fo LIST /v 2>&1
 $info | Select-String -Pattern "^Next Run Time|^Status|^Task To Run" |
     ForEach-Object { "  $($_.Line.Trim())" }
+$winfo = schtasks /query /tn $weeklyName /fo LIST /v 2>&1
+$winfo | Select-String -Pattern "^Next Run Time|^Status|^Task To Run" |
+    ForEach-Object { "  $($_.Line.Trim())" }
 $run = (Get-ItemProperty -Path $logonKey).$logonName
 Write-Output "  logon value    : $run"
 
 Write-Output ""
 Write-Output "run now : schtasks /run /tn `"$dailyName`""
-Write-Output "remove  : schtasks /delete /tn `"$dailyName`" /f  ;  Remove-ItemProperty -Path `"$logonKey`" -Name `"$logonName`""
+Write-Output "remove  : schtasks /delete /tn `"$dailyName`" /f  ;  schtasks /delete /tn `"$weeklyName`" /f  ;  Remove-ItemProperty -Path `"$logonKey`" -Name `"$logonName`""
 Write-Output "log     : $(Join-Path $DestPath 'logs\sync.log')"
