@@ -103,6 +103,31 @@ _SHORT_TERM_MAX_LENGTH = 2
 #: from earlier runs.
 DEFAULT_EXTRACTED_BY = "rule_based:description_keyword_scan_v1"
 
+
+def derive_confidence_tier(score: float | None) -> str:
+    """Bucket a confidence score into a tier (P3.6).
+
+    Mirrors the generated ``bridge.job_skills.confidence_tier`` column so
+    Python consumers and the database never disagree:
+
+    * ``None``       -> ``unknown``
+    * ``>= 0.9``     -> ``high``
+    * ``>= 0.7``     -> ``medium``
+    * otherwise      -> ``low``
+
+    The current extractor records ``1.0`` for every exact-vocabulary match,
+    so today's data is uniformly ``high``; the column and this function are
+    ready for a probabilistic extractor that exploits the full range.
+    """
+    if score is None:
+        return "unknown"
+    if score >= 0.9:
+        return "high"
+    if score >= 0.7:
+        return "medium"
+    return "low"
+
+
 #: Characters that do NOT count as a valid boundary for the general
 #: (long-term) pattern: matching stops only at letters/digits, so terms
 #: ending in punctuation (C++, C#, Node.js) still match correctly next

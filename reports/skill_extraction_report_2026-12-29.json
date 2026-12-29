@@ -1,0 +1,31 @@
+{
+  "as_of": "2026-12-29",
+  "sample_method": "skills-level precision/recall over a deterministic 200-job sample (smallest job_id with skills); gold = vocabulary/alias mention in title+description+required+preferred text (automated proxy, not human labels)",
+  "cardinality": {
+    "links": 2129196,
+    "total_jobs": 867596,
+    "jobs_with_skills": 440105,
+    "skills_used": 521,
+    "vocabulary": 524
+  },
+  "requirement_split": {
+    "required": 2129196
+  },
+  "confidence_tiers": {
+    "high": 2129196
+  },
+  "purity_checks": {
+    "bad_conf": 0,
+    "bad_req": 0,
+    "bad_tier": 0
+  },
+  "sample": {
+    "n_jobs": 200,
+    "true_positives": 1023,
+    "false_positives": 29,
+    "false_negatives": 1553,
+    "precision": 0.9724334600760456,
+    "recall": 0.39712732919254656,
+    "f1": 0.5639470782800441
+  }
+}
