@@ -32,3 +32,18 @@ def test_wrapper_captures_skill_failure_into_final_rc():
     assert re.search(r'if "%SKILL_RC%"=="1"\s+set "FINAL_RC=1"', text)
     assert "populate_skill_demand_daily FAILED" in text
     assert "SKILL_RC" not in text.split('set "SKILL_RC=0"', 1)[0], "SKILL_RC must not be referenced before init"
+
+
+def test_wrapper_refreshes_job_facts_matview_before_export():
+    text = _cmd()
+    assert "refresh_analytics_matviews.py" in text
+    matview_pos = text.index("refresh_analytics_matviews.py")
+    export_cmd = text.index('export_corpus_to_hf.py" --incremental')
+    assert matview_pos < export_cmd
+    assert re.search(r'if "%MATVIEW_RC%"=="1"\s+set "FINAL_RC=1"', text)
+    assert 'set "MATVIEW_RC=0"' in text
+
+
+def test_job_facts_owner_migration_is_tracked():
+    migration = (ROOT / "migrations" / "analytics_job_facts_owner.sql").read_text(encoding="utf-8")
+    assert "ALTER MATERIALIZED VIEW analytics.job_facts OWNER TO app_user;" in migration

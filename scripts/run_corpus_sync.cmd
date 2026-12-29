@@ -56,6 +56,7 @@ set "SECTIONS_RC=0"
 set "TITLE_RC=0"
 set "CLASSIFY_RC=0"
 set "SKILL_RC=0"
+set "MATVIEW_RC=0"
 set "EXPORT_RC=0"
 
 "%REPO%\.venv\Scripts\python.exe" "%REPO%\scripts\merge_incoming_shards.py" >> "%LOG%" 2>&1
@@ -108,6 +109,15 @@ if errorlevel 1 (
   set "SKILL_RC=1"
 )
 
+REM P3.5: refresh the materialized analytics.job_facts (owner grant applied by
+REM migrations/analytics_job_facts_owner.sql).
+echo [run_corpus_sync] refreshing analytics.job_facts materialized view...
+"%REPO%\.venv\Scripts\python.exe" "%REPO%\scripts\refresh_analytics_matviews.py" >> "%LOG%" 2>&1
+if errorlevel 1 (
+  echo [run_corpus_sync] refresh_analytics_matviews FAILED, see sync.log
+  set "MATVIEW_RC=1"
+)
+
 REM Push local -> HF. The requirement is that local and HF always agree, and a
 REM pull-only sync cannot deliver that: any correction made on this laptop (a
 REM re-resolved location, a merged row, an applied translation) would sit here
@@ -140,12 +150,13 @@ if "%SECTIONS_RC%"=="1"   set "FINAL_RC=1"
 if "%TITLE_RC%"=="1"      set "FINAL_RC=1"
 if "%CLASSIFY_RC%"=="1"   set "FINAL_RC=1"
 if "%SKILL_RC%"=="1"      set "FINAL_RC=1"
+if "%MATVIEW_RC%"=="1"    set "FINAL_RC=1"
 if "%EXPORT_RC%"=="1"     set "FINAL_RC=1"
 
 if "%FINAL_RC%"=="0" (
-  echo [run_corpus_sync] OK ^(pull^ merge^ enrich^ skill-demand^ export^ all succeeded^)
+  echo [run_corpus_sync] OK ^(pull^ merge^ enrich^ skill-demand^ job-facts^ export^ all succeeded^)
 ) else (
-  echo [run_corpus_sync] FAILED ^(pull=%PULL_RC% merge=%MERGE_RC% translate=%TRANSLATE_RC% sections=%SECTIONS_RC% title=%TITLE_RC% classify=%CLASSIFY_RC% skill=%SKILL_RC% export=%EXPORT_RC%^)
+  echo [run_corpus_sync] FAILED ^(pull=%PULL_RC% merge=%MERGE_RC% translate=%TRANSLATE_RC% sections=%SECTIONS_RC% title=%TITLE_RC% classify=%CLASSIFY_RC% skill=%SKILL_RC% matview=%MATVIEW_RC% export=%EXPORT_RC%^)
 )
 
 exit /b %FINAL_RC%

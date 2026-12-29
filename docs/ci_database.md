@@ -134,6 +134,15 @@ independent daily fallback. The watchdog's footer pass was nudged to a gentler
 profile (8 concurrent workers at 20 req/s, down from 16/30) so the check that
 must stay green for years keeps a wider margin below the Hub rate limit.
 
+**Analytics maintenance (P3.4/P3.5).** `run_corpus_sync.cmd` now refreshes
+`analytics.skill_demand_daily` (via `populate_skill_demand_daily.py`) and the
+materialized `analytics.job_facts` (via `scripts/refresh_analytics_matviews.py`,
+using `CONCURRENTLY` once populated) after enrichment and before export, with
+`SKILL_RC`/`MATVIEW_RC` folded into the wrapper's final exit code. Verified
+2026-12-29: skill demand refreshed to its join frontier (0 duplicate keys,
+`pct_of_total_postings` in [0,1]) and `job_facts` populated with 904,669 rows
+(`ispopulated = true`) matching `core.jobs`.
+
 ---
 
 ## Operating notes
