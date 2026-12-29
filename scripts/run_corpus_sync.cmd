@@ -55,6 +55,7 @@ set "TRANSLATE_RC=0"
 set "SECTIONS_RC=0"
 set "TITLE_RC=0"
 set "CLASSIFY_RC=0"
+set "SKILL_RC=0"
 set "EXPORT_RC=0"
 
 "%REPO%\.venv\Scripts\python.exe" "%REPO%\scripts\merge_incoming_shards.py" >> "%LOG%" 2>&1
@@ -97,6 +98,16 @@ if errorlevel 1 (
   set "CLASSIFY_RC=1"
 )
 
+REM P3.4: refresh analytics.skill_demand_daily (local-only table) after the
+REM merge+enrich so it always reaches the latest posting date; ran before
+REM export so a failed export cannot leave it behind.
+echo [run_corpus_sync] refreshing skill demand daily...
+"%REPO%\.venv\Scripts\python.exe" "%REPO%\scripts\populate_skill_demand_daily.py" >> "%LOG%" 2>&1
+if errorlevel 1 (
+  echo [run_corpus_sync] populate_skill_demand_daily FAILED, see sync.log
+  set "SKILL_RC=1"
+)
+
 REM Push local -> HF. The requirement is that local and HF always agree, and a
 REM pull-only sync cannot deliver that: any correction made on this laptop (a
 REM re-resolved location, a merged row, an applied translation) would sit here
@@ -122,18 +133,19 @@ if "%MERGE_RC%"=="1" (
 )
 
 set "FINAL_RC=0"
-if not "%PULL_RC%"=="0"   set "FINAL_RC=1"
-if "%MERGE_RC%"=="1"     set "FINAL_RC=1"
-if "%TRANSLATE_RC%"=="1" set "FINAL_RC=1"
-if "%SECTIONS_RC%"=="1"  set "FINAL_RC=1"
-if "%TITLE_RC%"=="1"     set "FINAL_RC=1"
-if "%CLASSIFY_RC%"=="1"  set "FINAL_RC=1"
-if "%EXPORT_RC%"=="1"    set "FINAL_RC=1"
+if not "%PULL_RC%"=="0"    set "FINAL_RC=1"
+if "%MERGE_RC%"=="1"      set "FINAL_RC=1"
+if "%TRANSLATE_RC%"=="1"  set "FINAL_RC=1"
+if "%SECTIONS_RC%"=="1"   set "FINAL_RC=1"
+if "%TITLE_RC%"=="1"      set "FINAL_RC=1"
+if "%CLASSIFY_RC%"=="1"   set "FINAL_RC=1"
+if "%SKILL_RC%"=="1"      set "FINAL_RC=1"
+if "%EXPORT_RC%"=="1"     set "FINAL_RC=1"
 
 if "%FINAL_RC%"=="0" (
-  echo [run_corpus_sync] OK ^(pull^ merge^ enrich^ export^ all succeeded^)
+  echo [run_corpus_sync] OK ^(pull^ merge^ enrich^ skill-demand^ export^ all succeeded^)
 ) else (
-  echo [run_corpus_sync] FAILED ^(pull=%PULL_RC% merge=%MERGE_RC% translate=%TRANSLATE_RC% sections=%SECTIONS_RC% title=%TITLE_RC% classify=%CLASSIFY_RC% export=%EXPORT_RC%^)
+  echo [run_corpus_sync] FAILED ^(pull=%PULL_RC% merge=%MERGE_RC% translate=%TRANSLATE_RC% sections=%SECTIONS_RC% title=%TITLE_RC% classify=%CLASSIFY_RC% skill=%SKILL_RC% export=%EXPORT_RC%^)
 )
 
 exit /b %FINAL_RC%
