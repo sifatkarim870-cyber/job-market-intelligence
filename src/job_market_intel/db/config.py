@@ -57,6 +57,7 @@ except ImportError:
 KNOWN_ENV_VARS: tuple[str, ...] = (
     "CI_CONTAINER_DB",
     "DATABASE_URL",
+    "LOCAL_DATABASE_URL",
     "DB_HOST",
     "DB_PORT",
     "DB_NAME",

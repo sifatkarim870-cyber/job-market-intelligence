@@ -61,13 +61,18 @@ ROOT = pathlib.Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "src"))
 
 REPO = "Shifat2110724169/job-market-intel-corpus"
-LOCAL_DSN = "postgresql+psycopg://app_user:changeme@localhost:5432/job_market_intelligence"
+LOCAL_DSN = os.environ.get(
+    "LOCAL_DATABASE_URL",
+    os.environ.get("DATABASE_URL", "postgresql+psycopg://app_user@localhost:5432/job_market_intelligence"),
+)
 STATE_PREFIX = "state/"
 
 
 def local_token() -> str:
-    p = pathlib.Path(r"D:\Research_Project\API\Hugging_Face_token.txt")
-    return p.read_text(encoding="utf-8").strip()
+    p = pathlib.Path(os.environ.get("CORPUS_HF_TOKEN_FILE", ""))
+    if p and p.exists():
+        return p.read_text(encoding="utf-8").strip()
+    return os.environ.get("CORPUS_HF_TOKEN", "")
 
 
 def _dump_schema(work: pathlib.Path) -> pathlib.Path:
@@ -76,7 +81,7 @@ def _dump_schema(work: pathlib.Path) -> pathlib.Path:
     out = work / "schema.sql"
     subprocess = _import_subprocess()
     env = os.environ.copy()
-    env["PGPASSWORD"] = "changeme"
+    env["PGPASSWORD"] = os.environ.get("PGPASSWORD", "")
     subprocess.run(
         [
             str(_pg_dump_binary()),

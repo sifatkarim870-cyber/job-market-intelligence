@@ -30,10 +30,19 @@ from urllib.parse import quote
 #: Used by the unit tests so they never reach a configured remote database.
 USE_REMOTE_ENV = "JMI_USE_REMOTE_DB"
 
-LOCAL_DSN = "postgresql+psycopg://app_user:changeme@localhost:5432/job_market_intelligence"
+#: Local database of record. Secrets never live in this file (P4.4): the
+#: password comes from DATABASE_URL / LOCAL_DATABASE_URL; the bare fallback
+#: carries no password and relies on local trust/auth for the given role.
+LOCAL_DSN = (
+    os.environ.get("DATABASE_URL")
+    or os.environ.get("LOCAL_DATABASE_URL")
+    or "postgresql+psycopg://app_user@localhost:5432/job_market_intelligence"
+)
 
 #: The throwaway container a scrape job starts when no DATABASE_URL is
 #: supplied. Seeded from the HF state snapshot and discarded at job end.
+#: These are inside-process ephemeral container credentials, not production
+#: secrets.
 CONTAINER_DSN = "postgresql+psycopg://postgres:postgres@localhost:5432/jmi_ci"
 
 

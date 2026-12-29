@@ -61,7 +61,7 @@ import requests
 from requests.adapters import HTTPAdapter
 
 DEFAULT_REPO = "Shifat2110724169/job-market-intel-corpus"
-DEFAULT_TOKEN_FILE = Path(r"D:\Research_Project\API\Hugging_Face_token.txt")
+DEFAULT_TOKEN_FILE = Path(os.environ["CORPUS_HF_TOKEN_FILE"]) if os.environ.get("CORPUS_HF_TOKEN_FILE") else None
 DEFAULT_DEST = Path(r"D:\Research_Project\JobMarketAnalysisPlatform\DataBase\corpus_backup")
 MANIFEST_NAME = "manifest.json"
 FOOTER_CACHE_NAME = "footer_rows.jsonl"

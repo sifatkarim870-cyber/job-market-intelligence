@@ -46,7 +46,10 @@ DB_DSN = os.environ.get(
     "LOCAL_DATABASE_URL",
     os.environ.get(
         "DATABASE_URL",
-        "postgresql://app_user:changeme@localhost:5432/job_market_intelligence",
+        os.environ.get(
+            "LOCAL_DATABASE_URL",
+            os.environ.get("DATABASE_URL", "postgresql+psycopg://app_user@localhost:5432/job_market_intelligence"),
+        ),
     ),
 )
 
@@ -56,8 +59,10 @@ def local_token() -> str:
         val = os.environ.get(var)
         if val and val.strip():
             return val.strip()
-    p = pathlib.Path(r"D:\Research_Project\API\Hugging_Face_token.txt")
-    return p.read_text(encoding="utf-8").strip()
+    p = pathlib.Path(os.environ["CORPUS_HF_TOKEN_FILE"]) if os.environ.get("CORPUS_HF_TOKEN_FILE") else None
+    if p is not None and p.exists():
+        return p.read_text(encoding="utf-8").strip()
+    return None
 
 
 def pyarrow_type_to_hf(t_str: str) -> str:

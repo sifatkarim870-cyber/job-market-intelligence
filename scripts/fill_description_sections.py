@@ -49,7 +49,10 @@ from sqlalchemy import text
 #: Overridable via --dsn. A hardcoded DSN here once made a test write to the
 #: live corpus, where the statements happened to match nothing -- but only by
 #: luck. Use --dsn so a run cannot silently target the wrong database.
-LOCAL_DSN = "postgresql+psycopg://app_user:changeme@localhost:5432/job_market_intelligence"
+LOCAL_DSN = os.environ.get(
+    "LOCAL_DATABASE_URL",
+    os.environ.get("DATABASE_URL", "postgresql+psycopg://app_user@localhost:5432/job_market_intelligence"),
+)
 
 BATCH = 2000
 

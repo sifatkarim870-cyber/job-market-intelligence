@@ -34,13 +34,16 @@ import pyarrow.parquet as pq
 from loguru import logger
 from sqlalchemy import create_engine, text
 
-LOCAL_DSN = "postgresql+psycopg://app_user:changeme@localhost:5432/job_market_intelligence"
+LOCAL_DSN = os.environ.get(
+    "LOCAL_DATABASE_URL",
+    os.environ.get("DATABASE_URL", "postgresql+psycopg://app_user@localhost:5432/job_market_intelligence"),
+)
 REPO = "Shifat2110724169/job-market-intel-corpus"
 STATE_PREFIX = "state/"
 #: Where the write token is read from when the environment does not supply one.
 #: A hardcoded Windows path here once made every CI job fail on a machine that
 #: has no such path -- see _resolve_token().
-TOKEN_FILE = pathlib.Path(r"D:\Research_Project\API\Hugging_Face_token.txt")
+TOKEN_FILE = pathlib.Path(os.environ["CORPUS_HF_TOKEN_FILE"]) if os.environ.get("CORPUS_HF_TOKEN_FILE") else None
 
 
 def _resolve_token() -> str:
@@ -55,10 +58,12 @@ def _resolve_token() -> str:
     env_token = os.environ.get("HF_TOKEN")
     if env_token:
         return env_token
-    if TOKEN_FILE.exists():
-        return TOKEN_FILE.read_text(encoding="utf-8").strip()
+    token_file = TOKEN_FILE
+    if token_file is not None and token_file.exists():
+        return token_file.read_text(encoding="utf-8").strip()
     raise SystemExit(
-        "HF_TOKEN is not set and the token file is missing. Set HF_TOKEN, or place one at " + str(TOKEN_FILE)
+        "HF_TOKEN is not set and no token file is configured. "
+        "Set HF_TOKEN, or point CORPUS_HF_TOKEN_FILE at the token file."
     )
 
 

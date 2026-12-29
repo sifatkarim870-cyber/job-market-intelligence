@@ -122,7 +122,7 @@ def _resolve_token() -> str | None:
             return val.strip()
     for path in (
         pathlib.Path(os.environ["CORPUS_HF_TOKEN_FILE"]) if os.environ.get("CORPUS_HF_TOKEN_FILE") else None,
-        pathlib.Path(r"D:\Research_Project\API\Hugging_Face_token.txt"),
+        pathlib.Path(os.environ["CORPUS_HF_TOKEN_FILE"]) if os.environ.get("CORPUS_HF_TOKEN_FILE") else None,
         pathlib.Path(__file__).resolve().parents[2] / "Hugging_Face_token.txt",
     ):
         if path and path.exists():

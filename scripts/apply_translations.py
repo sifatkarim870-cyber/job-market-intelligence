@@ -27,6 +27,7 @@ Usage:
 from __future__ import annotations
 
 import argparse
+import os
 import sys
 
 from loguru import logger
@@ -39,7 +40,10 @@ CORPUS_REPO = "Shifat2110724169/job-market-intel-corpus"
 #: Overridable via --dsn so the test suite can point at a scratch database.
 #: A hardcoded DSN here once made the test write to the live corpus, where the
 #: statements happened to match nothing -- but only by luck.
-LOCAL_DSN = "postgresql+psycopg://app_user:changeme@localhost:5432/job_market_intelligence"
+LOCAL_DSN = os.environ.get(
+    "LOCAL_DATABASE_URL",
+    os.environ.get("DATABASE_URL", "postgresql+psycopg://app_user@localhost:5432/job_market_intelligence"),
+)
 
 BATCH = 2000
 

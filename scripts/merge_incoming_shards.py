@@ -90,6 +90,7 @@ import concurrent.futures
 import datetime as dt
 import io
 import json
+import os
 import pathlib
 import sys
 import threading
@@ -117,7 +118,10 @@ from job_market_intel.normalization.salary_standardization import (  # noqa: E40
 )
 
 REPO = "Shifat2110724169/job-market-intel-corpus"
-LOCAL_DSN = "postgresql+psycopg://app_user:changeme@localhost:5432/job_market_intelligence"
+LOCAL_DSN = os.environ.get(
+    "LOCAL_DATABASE_URL",
+    os.environ.get("DATABASE_URL", "postgresql+psycopg://app_user@localhost:5432/job_market_intelligence"),
+)
 STATE_PATH = "_export_state.json"
 SNAPSHOT_PART = "part-0.parquet"
 DEFAULT_DOWNLOAD_WORKERS = 16
@@ -246,8 +250,8 @@ def _token() -> str:
     # which is what CI provides. On the laptop the token lives in a file that
     # nothing points at by default, so fall back to it before giving up -- the
     # same order restore_state_snapshot.py uses.
-    default_file = pathlib.Path(r"D:\Research_Project\API\Hugging_Face_token.txt")
-    if default_file.exists():
+    default_file = pathlib.Path(os.environ["CORPUS_HF_TOKEN_FILE"]) if os.environ.get("CORPUS_HF_TOKEN_FILE") else None
+    if default_file is not None and default_file.exists():
         return default_file.read_text(encoding="utf-8").strip()
     raise SystemExit("no HF token: set HF_TOKEN, or CORPUS_HF_TOKEN, or CORPUS_HF_TOKEN_FILE")
 
