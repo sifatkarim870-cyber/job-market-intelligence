@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import json
+import os
 from http import HTTPStatus
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from typing import Any
@@ -11,6 +12,7 @@ from urllib.parse import urlparse
 from loguru import logger
 
 from job_market_intel.api.auth import AuthenticatedCaller, authenticate_api_key
+from job_market_intel.api.rate_limit import RateLimiter
 from job_market_intel.dashboard.queries import (
     DashboardFilters,
     get_daily_skill_demand,
@@ -18,6 +20,12 @@ from job_market_intel.dashboard.queries import (
     get_overview_metrics,
 )
 from job_market_intel.db.engine import get_engine
+
+#: In-process sliding-window rate limit (P4.2). Configurable via env for local
+#: tuning; a horizontally-scaled deployment should enforce limits at the proxy.
+API_RATE_LIMIT_REQUESTS = int(os.environ.get("API_RATE_LIMIT_REQUESTS", "60"))
+API_RATE_LIMIT_WINDOW = float(os.environ.get("API_RATE_LIMIT_WINDOW", "60"))
+_RATE_LIMITER = RateLimiter(API_RATE_LIMIT_REQUESTS, API_RATE_LIMIT_WINDOW)
 
 #: Each protected endpoint requires a scope. A valid key without the scope
 #: receives 403; there are no "super-key" endpoints (P4.1).
@@ -43,14 +51,27 @@ class ApiRequestHandler(BaseHTTPRequestHandler):
     def log_message(self, format: str, *args: Any) -> None:
         logger.debug("api HTTP: " + format, *args)
 
-    def _send_json(self, payload: Any, status: int = HTTPStatus.OK) -> None:
+    def _send_json(
+        self, payload: Any, status: int = HTTPStatus.OK, extra_headers: dict[str, str] | None = None
+    ) -> None:
         body = json.dumps(payload, default=str).encode("utf-8")
         self.send_response(status)
         self.send_header("Content-Type", "application/json; charset=utf-8")
         self.send_header("Cache-Control", "no-store")
         self.send_header("Content-Length", str(len(body)))
+        for key, value in (extra_headers or {}).items():
+            self.send_header(key, value)
         self.end_headers()
         self.wfile.write(body)
+
+    def _rate_key(self) -> str:
+        """Rate-limit bucket: the caller's API public key, else peer IP (P4.2)."""
+        key = self.headers.get("X-API-Public-Key", "").strip()
+        if key:
+            return f"key:{key}"
+        address = getattr(self, "client_address", None)
+        peer = address[0] if address and address[0] else "unknown"
+        return f"ip:{peer}"
 
     def _authorize(self) -> AuthenticatedCaller | None:
         public_key = self.headers.get("X-API-Public-Key", "").strip()
@@ -64,6 +85,15 @@ class ApiRequestHandler(BaseHTTPRequestHandler):
         path = urlparse(self.path).path
         if path == "/v1/health":
             self._send_json({"status": "ok"})
+            return
+
+        if not _RATE_LIMITER.allow(self._rate_key()):
+            retry_after = _RATE_LIMITER.retry_after(self._rate_key())
+            self._send_json(
+                {"error": "Too many requests"},
+                status=HTTPStatus.TOO_MANY_REQUESTS,
+                extra_headers={"Retry-After": str(retry_after)},
+            )
             return
 
         caller = self._authorize()
