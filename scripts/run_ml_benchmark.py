@@ -2,7 +2,9 @@
 
 from __future__ import annotations
 
+import json
 import sys
+from dataclasses import asdict
 from pathlib import Path
 
 import numpy as np
@@ -23,7 +25,11 @@ from job_market_intel.ml import (
     train_and_evaluate_salary_models,
 )
 from job_market_intel.ml.features import build_salary_feature_transformer
-from job_market_intel.xai import compute_global_permutation_importance, explain_linear_prediction
+from job_market_intel.xai import (
+    compute_global_permutation_importance,
+    explain_linear_prediction,
+    explain_tree_prediction,
+)
 
 
 def main() -> int:
@@ -52,6 +58,20 @@ def main() -> int:
         )
         print("Top global permutation features:", [(d["feature"], round(d["importance_mean"], 4)) for d in imp[:5]])
 
+        # P3.7: tree-model explanation path (best model is the HGBRT).
+        feats = best_pipe.named_steps["features"]
+        x_vec_mat = feats.transform(val_df.iloc[[0]])
+        x_vec = np.asarray(x_vec_mat.toarray() if hasattr(x_vec_mat, "toarray") else x_vec_mat, dtype=float).ravel()
+        bg_tree = np.asarray(feats.transform(train_df).mean(axis=0)).ravel()
+        tree_expl = explain_tree_prediction(
+            best_pipe.named_steps["reg"], x_vec, bg_tree, list(feats.get_feature_names_out()), top_k=5
+        )
+        print(
+            f"Tree explanation (HGBRT, ablation): pred_log={tree_expl.prediction:.3f}, base={tree_expl.base_value:.3f}"
+        )
+        for c in tree_expl.top_contributions:
+            print(f"    {c.feature}: {c.contribution:+.4f}")
+
         cooc = extract_skill_cooccurrence(session, top_n=10)
         print(f"Top skill co-occurrence pairs ({len(cooc)}):")
         for _, row in cooc.head(5).iterrows():
@@ -62,6 +82,7 @@ def main() -> int:
 
         import pandas as pd
 
+        evals_summary: dict = {}
         # P3.3: evaluate the demand forecast PER skill x country series instead
         # of the old single SUM(job_count) across all skills.
         daily_rows = session.execute(
@@ -89,6 +110,7 @@ def main() -> int:
             )
             evals = evaluate_demand_forecasts(daily_df, max_series=25)
             s = evals["summary"]
+            evals_summary = s
             print(
                 f"Demand backtest per skill x country: {s.get('n_series', 0)} series; "
                 f"ridge_mae_mean={s.get('ridge_dow_mae_mean', float('nan')):.1f}, "
@@ -100,6 +122,33 @@ def main() -> int:
                     f"    {e['skill_name']:<24} {e['country_code']:<3} | naive_mae={e['naive_lag7_mae']:.1f} "
                     f"ridge_mae={e['ridge_dow_mae']:.1f} (n={e['points']}, total={int(e['series_job_count']):,})"
                 )
+
+        # P3.7: persist a deterministic XAI report (not only console output).
+        def _expl_as_dict(x: object) -> dict:
+            return {
+                "prediction": x.prediction,
+                "base_value": x.base_value,
+                "all_contributions_sum": x.all_contributions_sum,
+                "top_contributions": [
+                    {"feature": c.feature, "contribution": c.contribution} for c in x.top_contributions
+                ],
+            }
+
+        report = {
+            "as_of": "2026-12-29",
+            "salary_models": [asdict(r) for r in results],
+            "best_model": min(results, key=lambda r: r.val_mae_usd).model_name,
+            "global_permutation_importance": imp,
+            "linear_explanation_val_row0": _expl_as_dict(expl),
+            "tree_explanation_hgbrt_val_row0": _expl_as_dict(tree_expl),
+            "skill_cooccurrence_top10": cooc.head(10).to_dict(orient="records") if not cooc.empty else [],
+            "occupation_topics": {"n_topics": len(topics), "silhouette": sil},
+            "demand_backtest_summary": evals_summary,
+        }
+        out = Path("reports") / "xai_report_2026-12-29.json"
+        out.parent.mkdir(exist_ok=True)
+        out.write_text(json.dumps(report, indent=2, sort_keys=True, default=str), encoding="utf-8")
+        print(f"wrote {out}")
 
     return 0
 

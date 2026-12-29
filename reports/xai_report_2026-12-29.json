@@ -1,0 +1,248 @@
+{
+  "as_of": "2026-12-29",
+  "best_model": "hist_gbrt",
+  "demand_backtest_summary": {
+    "n_series": 25,
+    "naive_lag7_mae_mean": 28.502857142857142,
+    "naive_lag7_mae_median": 12.285714285714286,
+    "ridge_beats_naive": 4,
+    "ridge_dow_mae_mean": 32.98328477535263,
+    "ridge_dow_mae_median": 20.893419713324047
+  },
+  "global_permutation_importance": [
+    {
+      "feature": "country_code",
+      "importance_mean": 0.39161256298789576,
+      "importance_std": 0.01920082677161729
+    },
+    {
+      "feature": "employment_type",
+      "importance_mean": 0.09008998892149404,
+      "importance_std": 0.01104848867600958
+    },
+    {
+      "feature": "title",
+      "importance_mean": 0.06869424584385997,
+      "importance_std": 0.001636653247103345
+    },
+    {
+      "feature": "experience_level",
+      "importance_mean": 0.04031904056574628,
+      "importance_std": 0.004777755848847002
+    },
+    {
+      "feature": "remote_work_type",
+      "importance_mean": 0.0002958715389520898,
+      "importance_std": 8.416525376002862e-05
+    },
+    {
+      "feature": "job_id",
+      "importance_mean": 0.0,
+      "importance_std": 0.0
+    },
+    {
+      "feature": "posting_date",
+      "importance_mean": 0.0,
+      "importance_std": 0.0
+    },
+    {
+      "feature": "experience_years_min",
+      "importance_mean": 0.0,
+      "importance_std": 0.0
+    },
+    {
+      "feature": "is_managerial",
+      "importance_mean": 0.0,
+      "importance_std": 0.0
+    },
+    {
+      "feature": "annual_min_usd",
+      "importance_mean": 0.0,
+      "importance_std": 0.0
+    },
+    {
+      "feature": "annual_max_usd",
+      "importance_mean": 0.0,
+      "importance_std": 0.0
+    },
+    {
+      "feature": "skills_text",
+      "importance_mean": 0.0,
+      "importance_std": 0.0
+    },
+    {
+      "feature": "annual_mid_usd",
+      "importance_mean": 0.0,
+      "importance_std": 0.0
+    }
+  ],
+  "linear_explanation_val_row0": {
+    "all_contributions_sum": 1.1587131885678317,
+    "base_value": 9.875015159821984,
+    "prediction": 11.033728348389817,
+    "top_contributions": [
+      {
+        "contribution": 0.8325209182837502,
+        "feature": "cat__country_code_SG"
+      },
+      {
+        "contribution": 0.6812299831920098,
+        "feature": "title_tfidf__engineer"
+      },
+      {
+        "contribution": 0.24609352154144185,
+        "feature": "cat__experience_level_Unspecified"
+      },
+      {
+        "contribution": -0.13385216861619817,
+        "feature": "cat__country_code_US"
+      },
+      {
+        "contribution": -0.09787660552904069,
+        "feature": "cat__country_code_CH"
+      }
+    ]
+  },
+  "occupation_topics": {
+    "n_topics": 10,
+    "silhouette": 0.34936425806112464
+  },
+  "salary_models": [
+    {
+      "model_name": "dummy_median",
+      "test_mae_usd": 19517.151054840833,
+      "test_r2_log": -0.008963648885548015,
+      "test_rmse_usd": 38189.25817026789,
+      "val_mae_usd": 31389.5204189141,
+      "val_r2_log": -3.0030183082230266e-05,
+      "val_rmse_usd": 62799.51143239651
+    },
+    {
+      "model_name": "ridge_l2",
+      "test_mae_usd": 11346.413251457543,
+      "test_r2_log": 0.5973194849563768,
+      "test_rmse_usd": 22670.09700020958,
+      "val_mae_usd": 16776.797832245982,
+      "val_r2_log": 0.6513622848690338,
+      "val_rmse_usd": 43430.13342797884
+    },
+    {
+      "model_name": "hist_gbrt",
+      "test_mae_usd": 11285.380716986147,
+      "test_r2_log": 0.5866105486077278,
+      "test_rmse_usd": 22659.722728685545,
+      "val_mae_usd": 16349.111170177912,
+      "val_r2_log": 0.6391506899892196,
+      "val_rmse_usd": 42520.14826245812
+    }
+  ],
+  "skill_cooccurrence_top10": [
+    {
+      "count_a": 178313,
+      "count_b": 104318,
+      "pair_count": 60167,
+      "pmi": 0.3475,
+      "skill_a": "Communication",
+      "skill_b": "Teamwork"
+    },
+    {
+      "count_a": 178313,
+      "count_b": 110870,
+      "pair_count": 58509,
+      "pmi": 0.2586,
+      "skill_a": "Communication",
+      "skill_b": "Sales"
+    },
+    {
+      "count_a": 178313,
+      "count_b": 75247,
+      "pair_count": 46257,
+      "pmi": 0.4112,
+      "skill_a": "Communication",
+      "skill_b": "Leadership"
+    },
+    {
+      "count_a": 178313,
+      "count_b": 68744,
+      "pair_count": 40894,
+      "pmi": 0.3784,
+      "skill_a": "Communication",
+      "skill_b": "Organization"
+    },
+    {
+      "count_a": 178313,
+      "count_b": 65089,
+      "pair_count": 35904,
+      "pmi": 0.3029,
+      "skill_a": "Communication",
+      "skill_b": "Delivery"
+    },
+    {
+      "count_a": 104318,
+      "count_b": 110870,
+      "pair_count": 28856,
+      "pmi": 0.0878,
+      "skill_a": "Teamwork",
+      "skill_b": "Sales"
+    },
+    {
+      "count_a": 178313,
+      "count_b": 55839,
+      "pair_count": 28539,
+      "pmi": 0.2266,
+      "skill_a": "Communication",
+      "skill_b": "Microsoft Excel"
+    },
+    {
+      "count_a": 104318,
+      "count_b": 75247,
+      "pair_count": 27092,
+      "pmi": 0.4123,
+      "skill_a": "Teamwork",
+      "skill_b": "Leadership"
+    },
+    {
+      "count_a": 178313,
+      "count_b": 37748,
+      "pair_count": 25367,
+      "pmi": 0.5003,
+      "skill_a": "Communication",
+      "skill_b": "Attention to Detail"
+    },
+    {
+      "count_a": 104318,
+      "count_b": 68744,
+      "pair_count": 25040,
+      "pmi": 0.424,
+      "skill_a": "Teamwork",
+      "skill_b": "Organization"
+    }
+  ],
+  "tree_explanation_hgbrt_val_row0": {
+    "all_contributions_sum": 2.0714032015378123,
+    "base_value": 9.558215781940923,
+    "prediction": 11.217014406926147,
+    "top_contributions": [
+      {
+        "contribution": 0.847599002730183,
+        "feature": "cat__country_code_SG"
+      },
+      {
+        "contribution": 0.6430235459617943,
+        "feature": "title_tfidf__engineer"
+      },
+      {
+        "contribution": 0.544550389589336,
+        "feature": "cat__experience_level_Unspecified"
+      },
+      {
+        "contribution": 0.1420950780288841,
+        "feature": "cat__experience_level_Lead"
+      },
+      {
+        "contribution": -0.10586481477238507,
+        "feature": "title_tfidf__manager"
+      }
+    ]
+  }
+}
