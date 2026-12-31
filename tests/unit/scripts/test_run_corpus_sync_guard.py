@@ -76,11 +76,23 @@ def test_wrapper_overlay_scripts_use_strict_and_final_exit_checks_all_steps() ->
     text = SYNC.read_text(encoding="utf-8")
     assert r'apply_translations.py" --strict' in text
     assert r'apply_classifications.py" --strict' in text
-    for rc_var in ("PULL_RC", "MERGE_RC", "TRANSLATE_RC", "SECTIONS_RC", "TITLE_RC", "CLASSIFY_RC", "EXPORT_RC"):
+    for rc_var in (
+        "PULL_RC",
+        "PARITY_RC",
+        "MERGE_RC",
+        "TRANSLATE_RC",
+        "SECTIONS_RC",
+        "TITLE_RC",
+        "CLASSIFY_RC",
+        "SKILL_RC",
+        "MATVIEW_RC",
+        "EXPORT_RC",
+        "MONITOR_RC",
+    ):
         assert f'if "%{rc_var}%"=="1"' in text or f'if not "%{rc_var}%"=="0"' in text
     assert 'set "FINAL_RC=0"' in text
     assert "exit /b %FINAL_RC%" in text
-    assert "FAILED ^(pull=%PULL_RC% merge=%MERGE_RC% translate=%TRANSLATE_RC%" in text
+    assert "FAILED ^(pull=%PULL_RC% parity=%PARITY_RC% merge=%MERGE_RC% translate=%TRANSLATE_RC%" in text
 
 
 def test_title_classifier_log_dir_defaults_absolute_and_is_configurable() -> None:

@@ -1,0 +1,103 @@
+{
+  "baseline_id": "baseline_2027-01-01",
+  "created_at": "2027-01-01T00:00:00Z",
+  "created_by": "phase-0.2 automation master plan",
+  "git": {
+    "head": "ea31490f",
+    "head_full": "ea31490f82832229d8de40d0d811bbff5e51589c",
+    "branch": "main",
+    "remote": "https://github.com/sifatkarim870-cyber/job-market-intelligence"
+  },
+  "github_workflow_runs_at_freeze": {
+    "scrape_api": {"id": 52980152203, "conclusion": "failure", "at": "2026-12-31T14:17:04Z"},
+    "scrape_browser": {"id": 52973111065, "conclusion": "failure", "at": "2026-12-31T13:28:09Z"},
+    "scrape_html": {"id": 53029034847, "conclusion": null, "at": "2026-12-31T19:55:33Z", "note": "in progress at freeze"},
+    "quality": {"id": 52765284933, "conclusion": "success", "at": "2026-12-30T14:00:48Z"},
+    "corpus_dump": {"id": 52962378213, "conclusion": "success", "at": "2026-12-31T12:12:12Z"},
+    "corpus_watchdog": {"id": 53011941295, "conclusion": "success", "at": "2026-12-31T17:52:32Z"},
+    "note": "api/browser scrape runs were failing repeatedly (last 6 api + last 5 browser at audit; extended into 2026-12-31). html export step slow."
+
+  },
+  "scheduled_task": {
+    "daily": {
+      "last_run": "2027-01-01T03:20:01",
+      "last_result": 267009,
+      "next_run": "2027-01-02T03:20:00",
+      "note": "267009 = nonzero final rc (nightly folds all step codes); earlier run on 2026-12-31 exited 0x8007042B/1067 (process terminated); matview was left stale, refreshed 2027-01-01 during phase 0.1/0.3 work"
+    }
+  },
+  "live_database_counts_2027_01_01": {
+    "core.jobs": 966615,
+    "core.jobs canonical (no is_duplicate_of)": 929542,
+    "core.jobs dup-flagged": 37073,
+    "core.job_descriptions": 966615,
+    "core.companies": 149178,
+    "core.location_aliases": 53376,
+    "ref.sources": 11269,
+    "ref.locations": 969,
+    "ref.countries": 121,
+    "ref.cities": 630,
+    "ref.regions": 362,
+    "ref.industries": 0,
+    "ref.skills": 524,
+    "ref.currencies": 103,
+    "ref.normalized_job_titles": 2192,
+    "bridge.job_skills": 2129196,
+    "bridge.job_benefits": 186372,
+    "bridge.job_categories_map": 237677,
+    "salary.job_salaries": 963048,
+    "salary.salary_history": 107784,
+    "salary.currency_exchange_rates": 106661,
+    "ops.scraping_sessions": 7028,
+    "ops.source_statistics": 6214,
+    "ops.failed_scrapes": 50,
+    "ops.scrape_query_queue": 21657,
+    "audit.change_log": 39373,
+    "audit.job_status_history": 107710,
+    "audit.job_field_changes": 887,
+    "analytics.skill_demand_daily": 325315,
+    "analytics.job_facts (matview)": 966615,
+    "public.ci_merged_shards": 252839,
+    "index_count_audit_method (pg_class relkind i+I)": 1419,
+    "index_count_pg_indexes_non_system": 1139,
+    "invalid_indexes": 0,
+    "unvalidated_constraints": 0,
+    "note": "counts captured read-only 2027-01-01 after phase 0.1; matview refreshed to 966,615 (= core.jobs) during phase 0.1/0.3."
+  },
+  "backup": {
+    "dir": "DataBase/backups/2027-01-01",
+    "dump": "job_market_intelligence_20270101_013032.dump",
+    "dump_bytes": 1440762438,
+    "sha256": "476097c7145dc43c29913ad541a9340c90dd6d8ffd6054d41bcc6136c1ac36b4",
+    "restore_drill_db": "restore_drill_20270101",
+    "drill_verdict": "PASS",
+    "drill_mismatches": [],
+    "drill_note": "restored counts matched live for all tables/views/invariants (matview differed only because live was stale at dump time; drill was correct). drill db dropped after verification."
+  },
+  "hf_remote_at_audit_2026_12_31": {
+    "dataset": "Shifat2110724169/job-market-intel-corpus",
+    "sibling_files_total": 32294,
+    "shards_parquet_files": 32261,
+    "shards_bytes": 5250478093,
+    "data_train_parquet_files": 5,
+    "data_train_bytes": 1537484662,
+    "dumps_files": 5,
+    "dumps_bytes": 113256968,
+    "state_files": 18,
+    "ledger_entries": 11074,
+    "ledger_sum_last_rows": 488796,
+    "ledger_sum_last_bytes": 1498554296,
+    "unreferenced_files": 21187,
+    "unreferenced_bytes": 3751923797,
+    "note": "remote churning during sync; phase 3 will make releases atomic/versioned."
+  },
+  "dirty_files_unchanged": [
+    "reports/hf_export_monitor_2026-12-30.json",
+    "reports/hf_export_monitor_2026-12-30.md",
+    "scripts/peek_backlog.py (untracked)",
+    "scripts/probe_batch.py (untracked)",
+    "scripts/probe_candidates_2.py (untracked)",
+    "scripts/reconcile_check.py (untracked)",
+    "scripts/test_improved_classifier.py (untracked)"
+  ]
+}

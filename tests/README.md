@@ -1,9 +1,10 @@
 # Testing conventions
 
 This file documents how the test suite is organized and the conventions
-established in Step 16 (Build Testing Framework), so the next ~50
-scrapers' worth of tests follow one pattern instead of each
-reinventing it. It's a convention guide, not a full pytest tutorial.
+established in Step 16 (Build Testing Framework), so the next scrapers'
+worth of tests (the repo now holds **93 bespoke scraper packages** plus 3
+generic engines) follow one pattern instead of each reinventing it. It's a
+convention guide, not a full pytest tutorial.
 
 ## Layout
 
@@ -126,6 +127,16 @@ SQL doesn't use Postgres-only syntax or schema-qualified table names.
 ## Coverage
 
 `uv run pytest` runs with `--cov=src/job_market_intel --cov-report=term-missing`
-by default (see `pyproject.toml`). There's no enforced minimum-coverage
-gate, and that's deliberate — coverage percentage is a signal to look at,
-not a target to chase for its own sake.
+by default (see `pyproject.toml`). There's no enforced minimum-coverage gate
+for the suite as a whole — coverage percentage is a signal to look at, not a
+target to chase for its own sake.
+
+**One exception:** the CI quality workflow (`.github/workflows/quality.yml`,
+job `coverage`, P3.8) runs a **targeted coverage gate over the
+analytics / dashboard / API packages only**
+(`--cov=job_market_intel.analytics --cov=job_market_intel.dashboard
+--cov=job_market_intel.api ... --cov-fail-under=50`). Verified 2026-12-31:
+that targeted run is at **72% overall** (414 statements / 117 missed), with
+`dashboard/queries.py` the weak spot at **48%** (151 stmts / 79 missed). The
+rest of `src/job_market_intel` (scrapers, ML, XAI, exporters, merge scripts)
+is **not** covered by that gate.

@@ -4,35 +4,55 @@ An explainable-AI job market intelligence platform: a multi-source,
 entity-resolved, time-varying dataset of job postings, built for reproducible
 research, forecasting, and dashboarding.
 
-**Status:** the data layer is built and running. **11,119 registered sources
-(10,858 enabled)**, **904,669 postings** from **11,074 boards with data**, a
-deployed PostgreSQL warehouse, a normalization/entity-resolution pipeline, and a
-published analysis-ready corpus. The serving/model layer (production API,
-forecasting, XAI) is roadmap work (Phases 3–4) — see *Roadmap*.
+**Status (verified 2026-12-31):** the data layer is built and running.
+**11,119 registered sources** (10,858 enabled in `config/sources.json`),
+**938,311 postings** from **11,074 boards with data** (`ref.sources` = 11,269
+rows, 11,128 active), a deployed PostgreSQL warehouse, a
+normalization/entity-resolution pipeline, and a published analysis-ready
+corpus on Hugging Face. The serving/model layer — REST API, dashboard, ML,
+XAI — **is implemented and running**, but is in a hardening state: see
+*Known issues* and *Roadmap* below.
 
-**Verified on 2026-12-28** (local Postgres + HF API; commands and exact snapshot
-numbers in [Verification](#verification-2026-12-28) below).
+> **Read the re-audit first.** An independent re-audit (31 Dec 2026) verified
+> every headline number in this file against the live database, the test suite,
+> CI workflow runs, and the Hugging Face remote. It found that earlier docs
+> (904,669 rows, "52/52 complete", "scaffolding" claims) were stale or
+> overclaimed. Findings: `docs/` and the audit report. Counts here are the
+> live snapshot and drift as CI publishes and the nightly sync folds.
 
 ---
 
 ## What this produces
 
-A research corpus of **904,669 job postings** across **11,074 boards** (11,119
-registry entries, 10,858 enabled; `ref.sources` holds 11,267 entries / 11,126
+A research corpus of **938,311 job postings** across **11,074 boards** (11,119
+registry entries, 10,858 enabled; `ref.sources` holds 11,269 entries / 11,128
 active), published as denormalized Parquet shards on Hugging Face and as
-`pg_dump` archives. English descriptions: **268,767 (29.7%)**. Title-classified:
-**904,669 attempted (398,274 matched, 44.0%)**. Skills: **447,994 (49.5%)**.
-Salary amount: **164,525 (18.2%)**, USD-normalized: **163,051 (18.0%)**.
-Location resolved: **895,850 (99.0%)**. The full, generated table is in
-[`reports/current_metrics.md`](reports/current_metrics.md); run
-`uv run python scripts/publish_metrics.py` to refresh it.
+`pg_dump` archives. Verified 2026-12-31 (live DB; read-only queries; nightly
+sync was running, so counts may drift):
 
-**The dataset is not globally representative.** **366,745 rows (40.5%)** have no
-resolved country and **20.2%** have unresolved employer identity (5.9% historical
-CI-merge sentinel + 14.3% `Unknown employer`). Language is concentrated:
-English 51.8%, Persian 10.1%, German 7.9%, Spanish 5.5%. See the
-[dataset card](docs/DATASET_CARD.md) and *Limitations* below before using it for
-cross-country claims.
+- Descriptions in English (`description_en`): **269,372 (28.7%)**;
+  `job_title_en`: **384,508 (41.0%)**.
+- Title-classified: **938,311 attempted (409,858 matched, 43.7%; 525,211
+  no_match, 56.0%; 3,242 excluded)**.
+- Skills linked (`bridge.job_skills`): **2,129,196 links across 453,932 jobs
+  (48.4%) / 521 of 524 skills** — all links carry identical
+  `tier=high / requirement=required / method=rule_based:description_keyword_scan_v1`.
+- Salary disclosed: **170,071 (18.1%)**, USD-normalized: **168,629 (18.0%)**.
+- Location: **555,156 rows (59.2%) with a resolved country** (120 countries);
+  **374,311 rows (39.9%) have a location string but no resolved country**;
+  **8,844 (0.9%) have no location**.
+- `/analytics.skill_demand_daily`: 325,315 rows across 955 days / 120 countries.
+
+The full, generated table is in [`reports/current_metrics.md`](reports/current_metrics.md);
+run `uv run python scripts/publish_metrics.py` to refresh it.
+
+**The dataset is not globally representative.** **374,311 rows (39.9%)** have
+no resolved country, `ref.industries` is empty (0 rows), and language is
+concentrated: English 472,980, Persian 81,253, German 75,922, Spanish 65,440,
+Dutch 34,567, French 33,182, Chinese 22,889, Indonesian 22,328, Portuguese
+16,491, null 15,819, then a long tail. See the
+[dataset card](docs/DATASET_CARD.md) and *Limitations* below before using it
+for cross-country claims.
 
 ## Architecture in one picture
 
@@ -45,11 +65,11 @@ scrape_browser (21 enabled, 24h)┘
                           ▼
   ephemeral Postgres ──► Parse→Validate→Clean→Store ──► HF shards ─┐
   (destroyed each run)                                              │
-                                                                      ▼
+                                                                       ▼
   LOCAL POSTGRES ◄── merge ◄── run_corpus_sync.cmd ◄── pull ◄── HF ◄┘
    (system of record)  └──► incremental export ──► HF
-                               (--full weekly, Sundays 04:20; see
-                                docs/export_schedule.md)
+                                (--full weekly, Sundays 04:20; see
+                                 docs/export_schedule.md)
 
   Kaggle: NLLB-200 translations ──► translations overlay ──► apply to local
 ```
@@ -67,7 +87,8 @@ transport.
 from the database of record and deletes superseded shards only after the export
 ledger proves they are safe to remove, so an unmerged CI row is not destroyed by
 the push meant to publish it. `run_corpus_sync.cmd` enforces pull → merge →
-translate → sections → classify → apply → export in that order.
+translate → sections → classify → apply → export in that order, and folds every
+failure into its final exit code; the export step is skipped if the merge fails.
 
 **Incremental export (P2.1).** The daily `run_corpus_sync.cmd` export runs with
 `--incremental`: each source's recent-row watermark
@@ -75,65 +96,37 @@ translate → sections → classify → apply → export in that order.
 UPDATE) is compared against the source's `_export_state.json` watermark, and
 only sources whose rows actually changed are rebuilt and uploaded — unmodified
 sources keep their shards byte-for-byte and their ledger entries. `--full` (the
-default) remains the explicit fallback for a fresh authoritative snapshot, with
-the identical safety guarantees. Row parity is enforced per source in both
-modes (written shard rows == local row count, and the ledger's `sum(last_rows)`
-against the local total, with preserved unmerged CI shards warned about, not
-failed). The first incremental run after a long period without a full snapshot
-re-grounds every source with a stale or increment-pointed ledger entry to a
-fresh full `part-0` shard — the same work one full export would do, after which
-daily runs only touch genuinely changed sources.
+default) remains the explicit fallback for a fresh authoritative snapshot.
 
 **Weekly full + HF churn policy (P5.3).** `run_corpus_sync.cmd` takes an
-optional `full` argument; the daily (03:20) and logon triggers export
-incrementally, while a weekly `JMI Corpus Sync (weekly full)` task (Sundays
-04:20, registered by `register_backup_task.ps1`) runs the authoritative
-`--full` snapshot — replacing the historical daily full rewrite (~2.3 GB /
-10,802 shards) with one weekly recount. `scripts/monitor_hf_export.py` runs
-after every export and records commit churn, HF 429 retries, and any real HF
-error markers into `reports/hf_export_monitor_<date>.{json,md}` (exit 1 + the
-nightly `FINAL_RC` when a marker is found; timestamp/filename millis are
-excluded so there are no false positives). Full cadence details:
-`docs/export_schedule.md`.
+optional `full` argument; the daily (03:20) trigger exports incrementally, while
+a weekly `JMI Corpus Sync (weekly full)` task (Sundays 04:20, registered by
+`register_backup_task.ps1`) runs the authoritative `--full` snapshot.
+`scripts/monitor_hf_export.py` runs after every export and records commit
+churn, HF 429 retries, and any real HF error markers into
+`reports/hf_export_monitor_<date>.{json,md}`.
 
-**Export-state invariants (P2.2).** `_export_state.json` is committed in one
-atomic Hub commit *before* any superseded shard is deleted, and only after the
-ledger passes its invariant check: every `last_path` exists on the Hub, sits
-under its own `source=<code>/` partition, and is not shared by two entries;
-each `last_rows` equals the Parquet rows of the shard it names and
-`sum(last_rows)` equals those shard rows; every source with a shard file is in
-the ledger. Incremental runs deep-check the freshly written shards from local
-files and check untouched entries structurally; the nightly corpus watchdog
-reads every remote footer. A pre-delete guard refuses any delete list naming a
-path in the new ledger, and after the delete batches the repository is
-re-listed to re-verify the committed ledger (no dangling `last_path`). The
-quality gate runs `tests/unit/scripts/test_export_state_invariants.py` as its
-own `export_state_invariant` job, exercising both the exporter verifier and the
-watchdog sibling check on a synthetic repository.
+> **Known HF-state caveat (P2.2/P2.4, observed 2026-12-31):** the public
+> corpus is not the clean single snapshot docs once described. The remote held
+> **32,261 `shards/**` Parquet files / 5.25 GB** while `_export_state.json` had
+> 11,074 entries whose `last_rows` sum to only 488,796; **21,187 files /
+> 3.75 GB are not referenced by the ledger**, including 10,708 old full
+> `part-0.parquet` snapshots. A ledger `last_rows` is the row count of the
+> shard at `last_path` **only** — not a corpus total — so `sum(last_rows)`
+> must never be compared with the local DB count in hybrid mode. Fixing the
+> HF release model to a single versioned, row-counted manifest is Roadmap
+> Phase 3. No row loss was proven; snapshot semantics are simply ambiguous.
 
-**Rate-limit-proof pull (P2.3).** `sync_corpus_from_hf.py` replaced its
-DuckDB-driven row count (one HTTP HEAD per shard; collapsed into `429 Too Many
-Requests` on 2026-12-21) with one `list_repo_tree` call plus a single paced,
-retried Range GET per shard to read its Parquet footer. Footer reads run under
-bounded concurrency with a global request-rate cap and `Retry-After`/backoff on
-429/5xx. Completed counts are flushed to `corpus_backup/footer_rows.jsonl` as
-they land, so an interrupted pull resumes instead of restarting its footer pass,
-and the cache is compacted and reused across runs for unchanged files.
-`merge_incoming_shards.py` retries its Hub metadata calls with the same
-backoff, handles 5xx/transport errors on shard downloads, and isolates each
-shard in a `process_candidates` pass whose failures stay unrecorded -- so a
-re-run retries exactly the shards that failed, while every shard committed (with
-its atomic `public.ci_merged_shards` row) is never downloaded again.
-
-**Ledger row semantics (P2.4).** A ledger `last_rows` is the Parquet row count
-of the file at `last_path` — *all* of a source's rows for a `part-0.parquet`
-snapshot, only that batch's new rows for a timestamped CI increment shard. So
-`sum(last_rows)` is a shard-file sum (combined with the P2.2 `last_rows ==
-shard rows` invariant it reconciles exactly), not the corpus row total; the
-total is the sum over all shards. The merge's "shard holds N rows but the
-ledger recorded M" check applies only to the exact `last_path` (the 
-pre-2026-12-22 flood that compared every shard was removed in P0.12), and
-`process_candidates` now caps such warnings with a run summary.
+**Rate-limit-proof pull (P2.3).** `sync_corpus_from_hf.py` uses one
+`list_repo_tree` call plus a single paced, retried Range GET per shard to read
+its Parquet footer, under bounded concurrency with a global request-rate cap
+and `Retry-After`/backoff on 429/5xx. Completed counts are flushed to
+`corpus_backup/footer_rows.jsonl` so an interrupted pull resumes instead of
+restarting its footer pass. `merge_incoming_shards.py` retries its Hub metadata
+calls with the same backoff and isolates each shard in a `process_candidates`
+pass whose failures stay unrecorded — so a re-run retries exactly the shards
+that failed, while every shard committed (with its atomic
+`public.ci_merged_shards` row) is never downloaded again.
 
 ## The identity rule
 
@@ -145,28 +138,24 @@ sequence, so local job 12345 and CI job 12345 are unrelated postings. Keying on
 caught.
 
 `posting_date` is the partition key and publisher metadata, not identity. A
-re-scrape whose date moved (whether publisher-supplied or the
-`scrape_fallback` date substituted when the publisher omitted one) updates the
-existing row and keeps its original stored `posting_date`; it never inserts a
-second row. PostgreSQL requires any UNIQUE index on partitioned `core.jobs` to
-include `posting_date`, so uniqueness is enforced by the two write paths
-(`db/job_repository.py` and `scripts/merge_incoming_shards.py`) and supported by
-the non-unique identity index in `migrations/add_job_source_identity_index.sql`.
-Time-series analyses must still filter on `posting_date_source = 'source'`. A
-2026-11-08 labelling pass relabelled pre-existing fallback rows
-and collapsed the duplicates the old fallback had introduced, but undated boards
-keep producing more: **174,239 rows (21.5%)** currently carry the
-`scrape_fallback` label (publisher-supplied: 637,393 / 78.5%).
+re-scrape whose date moved updates the existing row and keeps its original
+stored `posting_date`; it never inserts a second row. PostgreSQL requires any
+UNIQUE index on partitioned `core.jobs` to include `posting_date`, so
+uniqueness is enforced by the two write paths (`db/job_repository.py` and
+`scripts/merge_incoming_shards.py`) and supported by the non-unique identity
+index in `migrations/add_job_source_identity_index.sql`. Time-series analyses
+must still filter on `posting_date_source = 'source'`. Verified 2026-12-31:
+**761,043 rows (81.1%)** carry `posting_date_source = 'source'` and
+**177,268 (18.9%)** carry `scrape_fallback`.
 
 ### Duplicate flags (`is_duplicate_of`)
 
 `core.jobs.is_duplicate_of` is a **one-hop** pointer to the canonical `job_id`
 of a duplicate component — never a chain, cycle or dangling target. Components
-join exact non-blank `content_hash` matches (same-source or cross-source) with
-existing valid `is_duplicate_of` edges. Within a component the canonical row
-has the highest `ref.sources.trust_score` (NULL sorts last), then the earliest
-`posting_date`, then the lowest `job_id`; every other row points directly to
-it. Dangling and self references are cleared. `scripts/backfill_content_hash_duplicates.py`
+join exact non-blank `content_hash` matches (same-source or cross-source). As of
+2026-12-31: **37,073 rows (3.95%) are duplicate-flagged**, with **901,238
+canonical rows**, **35,781 duplicate content-hash groups**, and no dangling or
+chained duplicate targets. `scripts/backfill_content_hash_duplicates.py`
 applies this rule idempotently: `--dry-run` writes the exact change set to an
 optional JSON report, and `--apply` updates only changed rows in one
 transaction and records one `audit.change_log` row per changed job. Flagged
@@ -174,20 +163,14 @@ rows remain in the corpus; the flag marks them for exclusion from
 deduplicated analyses.
 
 Near-duplicate detection (MinHash/LSH) is **deferred** (P1.5, 2026-12-23).
-`core.jobs.minhash_signature` is unpopulated (SQL `count(minhash_signature) = 0`),
-so flags cover exact duplicates only: canonical identity, exact non-blank
-`content_hash` matches, and the conservative cross-source title + company +
-3-day window match. A live 2026-12-23 evaluation on 162,445 unflagged rows in
-46,954 same-company/title groups found 353,059 MinHash candidate pairs at
+`core.jobs.minhash_signature` is unpopulated, so flags cover exact duplicates
+only. A live 2026-12-23 evaluation found 353,059 MinHash candidate pairs at
 similarity ≥0.5, but a 52-pair stratified labeled sample rejected automatic
-flagging: same-source pairs were mostly distinct multi-location/template
-postings (5 duplicate / 19 distinct / 1 ambiguous), while high-similarity
-cross-source pairs (≥0.9) reached only 15 duplicate of 18 non-ambiguous pairs
-(83.3%) — below the precision needed for automatic flags. The evaluation and
-labeled pairs are in `../P1.5_NEAR_DUP_EVALUATION_2026-12-23.md`,
-`../P1.5_MINHASH_EVAL_2026-12-23.json` and
-`../P1.5_LABELED_SAMPLE_2026-12-23.json`. Near-duplicate copies with small
-text edits or cross-location template reuse remain unflagged in the corpus.
+flagging (cross-source pairs at ≥0.9 reached only 15 duplicate of 18
+non-ambiguous pairs, 83.3% — below the needed precision). Evaluation artifacts:
+`../P1.5_NEAR_DUP_EVALUATION_2026-12-23.md` and associated JSON files.
+Near-copies with small text edits or cross-location template reuse remain
+unflagged.
 
 ## Per-source pipeline
 
@@ -203,143 +186,130 @@ Every scraper follows the same six stages, all under
 | Store | `db/job_repository.py` | upsert with SHA-256 change detection |
 | Resolve | `normalization/*` | company, geo, salary — inline at insert |
 
-`CleanedJob` is the source-agnostic contract all payloads funnel into, which is
-why adding a source is mechanical rather than architectural. The package holds
-**93 bespoke scraper packages** plus **3 generic engines** (`builtin`,
-`html_scraper`, `browser_scraper`), driven by **98 `run_*scraper*.py` runner
-scripts**.
-
-**Three fetch patterns** (counts from `config/sources.json`):
-- API: **51 registered / 48 enabled** — JSON over HTTP.
-- HTML: **11,033 registered / 10,789 enabled** — mostly the generic
+`CleanedJob` is the source-agnostic contract all payloads funnel into. The
+package holds **93 bespoke scraper packages** plus **3 generic engines**
+(`builtin`, `html_scraper`, `browser_scraper`):
+- **API:** 51 registered / 48 enabled — JSON over HTTP.
+- **HTML:** 11,033 registered / 10,789 enabled — mostly the generic
   config-driven engine, backed by **10,994 site JSON configs** under
   `scrapers/html_scraper/sites/`.
-- Browser: **35 registered / 21 enabled** — SeleniumBase/Playwright, with **35
+- **Browser:** 35 registered / 21 enabled — SeleniumBase/Playwright, with **35
   site configs** under `scrapers/browser_scraper/sites/`.
+
+All 93 bespoke packages are mapped to a config entry and their own
+`scripts/run_<code>_scraper.py`, and all 93 have live DB rows (total 409,668;
+range 5–61,192; `last_scraped` 2026-10-09..2026-12-30). 85 are enabled and
+8 disabled (`indeed`, `job_com_bd`, `jobinja`, `jobsireland`, `jobsplus_mt`,
+`themuse`, `work_ua`, `xpress_jobs`).
+
+> **Known scraping-health caveat (verified 2026-12-31):** the last **6 API
+> scrape workflow runs and last 5 browser scrape workflow runs all failed**.
+> The 2026-12-30 API run failed 8 source jobs (`emploi_ci`, `jobbkk_th`,
+> `jobkorea_kr`, `jobnet_mm`, `jobvision`, `maukerja_my`, `mojposao_hr`,
+> `reed`); the browser run failed 3 (`fne_cm`, `pracuj_pl`, `rozee_pk`). One
+> confirmed cause is CI schema drift — Reed failed on
+> `relation "ops.reed_search_queue" does not exist`. Restoring scraper health
+> is Roadmap Phase 2.
 
 ## The database
 
-`../SQL_Code/job_market_intelligence_schema.sql` — 9 application schemas (plus
-`public`; the laptop also carries a local `backup_fixes_20261207` backup schema)
-and **136 base tables/partitions** across non-system schemas.
+Schema applied via `../SQL_Code/job_market_intelligence_schema.sql` and 25
+migration files under `migrations/`. Verified 2026-12-31: **10 schemas, 122
+base tables** (including partitions), 1 populated materialized view
+(`analytics.job_facts`, 938,311 rows / ~262 MB), **1,419 indexes (all valid)**,
+**0 unvalidated constraints**.
 
 `core` (jobs monthly range-partitioned by `posting_date` — **60 monthly
-partitions, 2024-08 through 2029-07, plus `jobs_default` = 61 child tables**,
-descriptions, companies, aliases) · `ref` (17 lookup tables) · `bridge` (3
-job↔skill, benefit and primary-category association tables; P1.11 retired the
-empty `job_languages` and `company_industries` tables) · `salary` (current salaries +
+partitions, 2024-08 through 2029-07, plus `jobs_default` = 61 child tables**
+holding 10,682 legacy rows dated 2003-01-30..2024-07-31; descriptions,
+companies, aliases) · `ref` (17 lookup tables) · `bridge` (3 job↔skill, benefit
+and primary-category association tables) · `salary` (current salaries +
 append-only history + currency-rate table) · `ops` (sessions, logs, failures,
 query queues) · `audit` (append-only status and field-change history) ·
 `analytics` (facts, daily skill demand, active-jobs view) · `auth` · `system`.
+Database size ≈ 13 GB; `max_connections=100`.
 
-`core.jobs` also carries **`posting_date_source`**: `source` when the publisher
-supplied the date, `scrape_fallback` when the first scrape date was substituted.
-**174,239 rows (21.5%)** are fallbacks; time-series queries must filter on
-`source`.
-
-Design decisions and their rationale are in
-`../DesignPrompt/job_market_intelligence_db_design.md`.
+`core.jobs` carries `posting_date_source`: `source` when the publisher supplied
+the date (761,043 / 81.1%), `scrape_fallback` when the first scrape date was
+substituted (177,268 / 18.9%); time-series queries must filter on `source`.
 
 Runtime scraper access goes through `db/`; batch and corpus-sync scripts use
-their own SQLAlchemy connections by design (they must run without the app
-settings). See `docs/DATABASE_INTERFACE.md`.
+their own SQLAlchemy connections by design. See `docs/DATABASE_INTERFACE.md`.
 
 ## Normalization — the research value
 
 All six stages are conservative by design: they **propose**, a human approves.
-Nothing auto-merges entities or invents taxonomy terms.
 
-| Stage | Strategy | Measured coverage (2026-12-23) |
+| Stage | Strategy | Verified coverage (2026-12-31) |
 |---|---|---:|
-| Dedup | title+company+date-window cross-source match → `is_duplicate_of` | 5,102 rows (0.6%) flagged; 0 natural-key duplicate groups |
-| Company resolution | pg_trgm similarity → alias candidates; never auto-merged | 79.8% real employer; 5.9% sentinel; 14.3% Unknown employer |
-| Skill extraction | regex over `ref.skills` (524 skills) on description text | 454,257 (56.0%) |
-| Salary standardization | pay period × dated FX rate → USD annual | 142,959 (17.6%) disclosed amounts; 109,514 (13.5%) USD-normalized |
-| Geographic resolution | split `"Berlin, Germany · Remote"` → `ref.locations` | 802,952 (98.9%); 120 countries |
-| Title classification | local embeddings → a 2,192-title taxonomy (88 added P1.8), calibrated hybrid v2 (0.78 threshold) | 818,034 attempted (100%); 369,867 matched (45.2%); avg confidence 0.891 (P1.8 live 2026-12-24) |
+| Dedup | content-hash components → `is_duplicate_of` | 37,073 rows (3.95%) flagged; 35,781 groups; 901,238 canonical |
+| Company resolution | pg_trgm similarity → alias candidates; never auto-merged | 145,527 companies; 88,164 rows (9.4%) at 3 placeholder companies (47,577 / 23,087 / 17,500); 229 with domain/website; 3 verified |
+| Skill extraction | regex over `ref.skills` (524 skills) on description text | 453,932 jobs (48.4%) / 2,129,196 links; recall 0.3971 on automated proxy gold (report 2026-12-29) |
+| Salary standardization | pay period × dated FX rate → USD annual | 170,071 disclosed (18.1%); 168,629 USD-normalized (18.0%) — see salary caveat below |
+| Geographic resolution | split `"Berlin, Germany · Remote"` → `ref.locations` | 555,156 rows with country (120 countries); 374,311 location-but-no-country |
+| Title classification | local embeddings → 2,192-title taxonomy, calibrated 0.78 threshold | 409,858 matched (43.7%); 525,211 no_match (56.0%); 3,242 excluded |
 
-The salary USD-normalized count above is from the live 2026-12-24 DB after
-P1.6 dated-FX re-normalization and the P1.7 remediation: **145,419** bounded
-rows with a currency are normalized (out of 145,440 bounded; 21 disclosed
-bounded rows with NULL currency stay unnormalized and are documented, not
-guessed). P1.7's two fixes mattered: the 369 Computrabajo Peru rows that had
-no `ref.currencies` row for PEN are now normalized (145,050 → 145,419), and
-every row whose normalized annual bound exceeds $1,000,000 carries
-`is_salary_outlier = true` with a closed-set `salary_outlier_reason`
-(166 flagged, **0 unflagged** — enforced by CHECK constraints in the schema).
-The next corpus export carries the updated figures.
+**Salary caveat (verified 2026-12-31):** of 934,743 distinct jobs in
+`salary.job_salaries`, **6,278 rows have a nonpositive normalized bound**
+(zero min 6,288; zero max 5,937; both zero 6,065), **23,282 disclosed rows have
+a null or ≤0 bound**, and 344 rows are outlier-flagged (188 >$1M, 122 period
+mislabel, 34 currency mislabel) with maxima of **$469,024,196.94 /
+$526,240,000** (530 rows >$500k). Downstream consumers must filter on
+`is_salary_outlier` and bounds; the warehouse itself keeps flagged values.
+Quarantining invalid salary rows is Roadmap Phase 1.
 
-Translation is local (NLLB-200): descriptions on Kaggle GPU, published as an
-additive overlay; titles were backfilled locally. No hosted LLM API, so no
+Translation is local (NLLB): descriptions and titles are translated with local
+lazy-loaded NLLB (`normalization/translation.py`, default
+`facebook/nllb-200-distilled-1.3B`), with manual Qwen 2.5 7B GPU backfills in
+`notebooks/colab_qwen_translation.ipynb` and
+`notebooks/kaggle_qwen_title_backfill.ipynb`. No hosted LLM API, so no
 per-row cost.
 
-Provenance is **partial**: `title_classified_by` is set for all 811,632 rows
-(hybrid 655,375 / embedding 156,253 / legacy 4), but `translated_by` is NULL for
-**673,408 of 811,632 rows (83.0%; older backfills did not stamp it)**, and FX
-normalization resolves the newest dated row in `salary.currency_exchange_rates`
-with `rate_date <= posting_date` (populated by `scripts/sync_fx_rates.py`,
-provenance in `source`; USD is the identity, IRT is derived from IRR). No
-per-row `fx_date` column is stored, so the effective rate date is recoverable
-only through that carry-forward join. The dataset card states these gaps; it
-does not claim full provenance.
+Provenance is **partial**: `translated_by` is populated for **131,555 rows
+(14.0%)** with values `cache_backfill`, `pre_existing`,
+`qwen2.5-7b-title-backfill`, and `translation:nllb-200-distilled-600M:v1`
+(note: the tag references 600M while the code default is 1.3B — provenance
+tags are not fully consistent). `job_title_en` 384,508 rows, `description_en`
+269,372 rows. No per-row `fx_date` is stored, so the effective salary rate date
+is recoverable only through the carry-forward join.
 
 ## Limitations
 
-- **Not globally representative:** 41.5% of rows have no resolved country;
-  English 51.8%, Persian 10.1%, German 7.9%, Spanish 5.5% dominate language.
-- **Employer identity is incomplete:** after P1.9 (2026-12-24), **73,504 rows
-  (9.0%)** point at a flagged placeholder company — `(unknown -- merged from CI
-  shard)` 47,577, `Confidential employer` 15,470, `Unknown employer` 10,457 —
-  while **102,066 `*_careers` ATS rows were resolved to their real employers**
-  (the board's registered name; e.g. "Cvshealth", "Hitachi"; 1,784 companies
-  created). The three sentinel/placeholder companies carry
-  `core.companies.is_placeholder = true` (analytics can exclude/downweight).
-  Real employer now resolves for **744,530 rows (91.0%)** (was 79.8%).
-- **Dates:** 21.5% use the first scrape date (`scrape_fallback`); filter
-  `posting_date_source = 'source'` for time-series work. The latest
-  `posting_date` is 2027-02-01 (future-dated postings exist).
-- **PII (P1.10, 2026-12-25):** stored description text is scrubbed of email
-  addresses, `mailto:` links and phone numbers (`[REDACTED]`; **130,367 rows
-  redacted**, `pii_scrubbed = true` on all 815,702 description rows, ingestion
-  scrubs+flags going forward). Personal names and unrecognised formats are
-  deliberately **not** scrubbed (documented policy in
-  `cleaning/pii_redaction.py` and the dataset card).
-- **Sparse attribute backfills (P1.12, 2026-12-26):** `experience_level_id`,
-  `employment_type_id` and `remote_work_type_id` are backfilled **only** where
-  explicit, testable rules exist (`cleaning/sparse_attribute_rules.py`;
-  `scripts/backfill_sparse_attributes.py --dry-run|--apply`, NULL-only and
-  idempotent). Live NULL rates moved to **experience 52.66%** (was 54.97%),
-  **employment 36.69%** (was 38.84%), **remote work 90.12%** (was 91.57%) on
-  866,958 rows. Everything else stays NULL by design: titles carry no explicit
-  marker, the description has no structured label, or (remote) the posting
-  says "Remote" without naming a scope — the taxonomy has no "remote,
-  unspecified" code, so the scope is never invented.
-- **Coverage ceilings:** English descriptions 33.4%; salary amount 17.6% / USD
-  13.5%; skills 56.0%; title matched 45.2% on the live 2026-12-24 table (see
-  below). The P0-era 0.55 threshold and its 0.70-cutoff variant are historical:
-  the calibrated 0.78 hybrid v2 pipeline has been live since 2026-11-10 and
-  P1.8 re-stamped **every** row with it, so old `embedding:…:v1` matches were
-  re-graded honestly (matched fell 407,171 → 369,867 as hallucination-prone
-  sub-threshold matches became `no_match`) while the 88-title taxonomy
-  expansion rescued 17,793 rows. All 818,034 rows now carry
-  `title_classified_by = hybrid:paraphrase-multilingual-MiniLM-L12-v2:v2`,
-  0 NULL statuses, 0 hallucinated-title rows.
-- **Deduplication:** 5,102 rows (0.6%) carry a cross-source `is_duplicate_of`
-  flag and remain in the Parquet rows; natural-key duplicate groups are 0;
-  9,858 `(source, source_job_id)` groups span multiple `posting_date` values.
-- **Near-duplicates:** MinHash/LSH near-duplicate detection is deferred;
-  `core.jobs.minhash_signature` is unpopulated, so near-copies that differ by
-  small wording edits or reuse a multi-location template remain unflagged.
-  On the live 2026-12-23 database (separate from the published-snapshot counts
-  above: 800,321 jobs, 37,073 flagged, 763,248 unflagged), 52 labeled MinHash
-  candidate pairs gave 5/24 duplicate precision same-source and 15/18 at
-  similarity ≥0.9 cross-source — not enough to auto-flag. See
-  `../P1.5_NEAR_DUP_EVALUATION_2026-12-23.md`.
-- **HF viewer copy (refreshed P2.5):** `data/train-0000*-of-00005.parquet`
-  (5 files, 890,697 rows, ~1.44 GB, zstd) is rebuilt from the database of
-  record and uploaded together with the dataset card, so the HF viewer's
-  `default/train` split matches the local DB and the shard snapshot exactly
-  (`scripts/export_consolidated_parquet.py`).
+- **Not globally representative:** 374,311 rows (39.9%) have no resolved
+  country; language is dominated by English (472,980), Persian (81,253),
+  German (75,922), Spanish (65,440).
+- **Employer identity is incomplete:** 88,164 rows (9.4%) point at three
+  flagged placeholder companies (`core.companies.is_placeholder = true`);
+  only 229 companies carry domain/website and 3 are verified.
+- **Dates:** 18.9% use the first scrape date (`scrape_fallback`); filter
+  `posting_date_source = 'source'` for time-series work. Posting dates range
+  2003-01-30..2027-02-01; 12 future-dated postings exist.
+- **PII (P1.10):** stored description text is scrubbed of email addresses,
+  `mailto:` links and phone numbers; **935,655 of 938,311 rows are
+  `pii_scrubbed`**; `description_raw` is empty corpus-wide (no raw HTML
+  retained) and `empty_clean` = 3,445. One residual email-like pattern was
+  found in a residual check (0 phone-like). Personal names and unrecognised
+  formats are deliberately **not** scrubbed.
+- **Structured fields are sparse by design:** `ref.industries` is empty (0
+  rows); null rates on the live corpus: `normalized_title` 528,453 (56.3%),
+  `category` 703,711 (75.0%), `industry` 938,311 (100%), `experience` 508,551
+  (54.2%), `employment_type` 348,591 (37.2%), `remote` 852,697 (90.9%),
+  `education` 632,654 (67.4%), `closing_date` 287,053 (30.6%). Sparse
+  attribute backfills (P1.12) explicitly do **not** invent values.
+- **Title classification:** 56.0% `no_match` (525,211) — the largest
+  categorical gap; taxonomy is 2,192 curated titles; 56.0% of title rows
+  unmatched.
+- **Skills:** rule-based keyword scan, not ML/NER; all 2,129,196 links carry
+  identical tier/requirement/method metadata, so confidence and
+  required/preferred distinctions are **non-functional**; skill recall 0.3971
+  on an automated proxy gold set. Top skills are generic soft skills
+  (`Communication` 185,375, `Sales` 115,067, `Teamwork` 107,742). Treat
+  skill-demand findings as "keyword presence", not validated requirements.
+- **Deduplication:** 37,073 rows (3.95%) carry an `is_duplicate_of` flag and
+  remain in the corpus; near-duplicates remain unflagged (MinHash deferred).
+- **HF snapshot ambiguity:** the remote `shards/` tree mixes full snapshots
+  and CI increments; naive `shards/**/*.parquet` reading can double-count.
+  Prefer the ledger (`_export_state.json`) or Roadmap Phase 3's manifest.
 
 The full limitation list is in [`docs/DATASET_CARD.md`](docs/DATASET_CARD.md).
 
@@ -351,26 +321,38 @@ job-market-intel/
 │   ├── common/               # config, logging, HTTP, retry
 │   ├── db/                   # engine/session/transaction/repositories
 │   ├── scrapers/<source>/    # 93 bespoke packages + 3 generic engines
-│   ├── cleaning/             # per-source cleaners + shared text utils
+│   ├── cleaning/             # per-source cleaners + shared text utils (incl. PII)
 │   ├── validation/           # per-source validators
-│   ├── normalization/        # entity resolution + extraction
-│   ├── corpus/               # Parquet shard export to Hugging Face
-│   ├── scheduler/            # APScheduler orchestration
-│   └── analytics/ api/ dashboard/ ml/ xai/  # scaffolding; roadmap Phases 3–4
-├── tests/                    # 235 files, 4,055 test functions
-├── scripts/                  # 98 source runners (213 Python scripts total)
+│   ├── normalization/        # entity resolution + extraction (titles, skills, translation)
+│   ├── api/                  # stdlib ThreadingHTTPServer REST API (3 scoped endpoints)
+│   ├── dashboard/            # stdlib ThreadingHTTPServer read-only dashboard (127.0.0.1:8505)
+│   ├── ml/                   # salary benchmark, topics, demand forecast (offline)
+│   ├── xai/                  # permutation importance, linear attribution, tree ablation
+│   └── analytics/            # skill-demand aggregation
+├── tests/                    # 264 files, 5,509 tests (5,392 unit + 117 integration)
+├── scripts/                  # runners, sync, exporters, metrics, monitoring
 ├── seed/                     # reference-data seeders (`python -m seed.run_all`)
-├── migrations/               # 17 schema migration SQL files
-├── analysis/                 # step30 EDA, step31 Streamlit dashboard
+├── migrations/               # 25 schema migration SQL files
+├── analysis/                 # step30 EDA, legacy step31 Streamlit dashboard
 ├── diagnostics/              # read-only scoping queries (gitignored)
-├── reports/                  # generated coverage/metrics snapshots
+├── reports/                  # generated coverage/metrics/monitor snapshots
 ├── docs/                     # interface guide, dataset card, CI/DB runbook
 └── config/sources.json       # THE source registry — CI builds its matrix from this
 ```
 
+> The API is **not** FastAPI: `src/job_market_intel/api/server.py` is a
+> standard-library `ThreadingHTTPServer` with `/v1/health`,
+> `/v1/jobs/summary`, `/v1/skills/demand`, `/v1/ml/benchmark`, hashed-key
+> auth, and sanitized errors (loopback default). Rate limiting is
+> **auth-first and identity-keyed** (authenticated `api_key_id`, peer IP for
+> unauthenticated, bounded bucket map with expiry eviction, pre-auth IP
+> shield, capped concurrent request threads) — hardened 2027-01-01 (Phase 0.3).
+> Dashboard cold-query latency and related cache bounds remain Phase 4 work.
+
 ## Setup
 
-Requires Python 3.11+ and [`uv`](https://docs.astral.sh/uv/).
+Requires Python 3.11+ and [`uv`](https://docs.astral.sh/uv/) (the local venv is
+3.13; CI targets 3.11).
 
 ```bash
 uv venv
@@ -381,8 +363,7 @@ uv run python scripts/verify_env.py
 
 PostgreSQL **18+** must be running with the schema applied
 (`../SQL_Code/job_market_intelligence_schema.sql`) or the migration chain, and
-reference data seeded (`python -m seed.run_all`). The identity-on-partitioned-
-table feature in `core.jobs` requires 17+, but CI and the laptop use 18.
+reference data seeded (`python -m seed.run_all`).
 
 ## Daily commands
 
@@ -400,8 +381,10 @@ uv run pytest tests -q --no-cov
 uv run ruff check . && uv run ruff format .
 ```
 
-`verify_local_hf_parity.py` compares the full snapshot; CI shards published
-after an export legitimately show as pending until the next nightly merge.
+> `verify_local_hf_parity.py` currently reads **all** remote shards via
+> pyarrow into an in-memory dict; with today's 32k+ shard surface it is slow
+> and treats duplicate/superseded shards at face value. Until the manifest
+> work (Phase 3), treat its output as indicative, not authoritative.
 
 ## Adding a source
 
@@ -415,8 +398,28 @@ after an export legitimately show as pending until the next nightly merge.
    on HF; the HF copy is required or CI cannot run the source.
 5. `scripts/run_<name>_scraper.py`, then the test suite.
 
-`tests/README.md` has the long form. `scripts/check_sources_registry.py`
-catches the classic failure — built, seeded, working locally, but on no cron.
+13 of the 93 bespoke scrapers currently have **no test reference**
+(`adem_lu, ajira_tz, corporatestaffing_ke, finn_no, hiiraan_jobs, kariyer_net,
+karriere_at, mojposao_hr, nationalevacaturebank_nl, nea_gov_kh, philjobnet,
+shine, vrabotuvanje_mk`); 64 have directly named `test_<pkg>*` files. Add tests
+for every new scraper. `tests/README.md` has the long form.
+
+## Testing and quality (verified 2026-12-31)
+
+- **264 test files; 5,509 tests collected (5,392 unit + 117 integration).**
+- Full `pytest` with DB env unset: **5,410 passed / 99 skipped / 0 failed**
+  (rc 0); all 99 skips are 18 integration files requiring `TEST_DATABASE_URL`.
+- Integration run on test DB `job_market_intelligence_test`:
+  **114 passed / 3 skipped / 0 failed** (rc 0).
+- `ruff check .` clean; `ruff format --check .` clean over 1,437 files;
+  `mypy src` success in 872 files.
+- Targeted coverage (API + dashboard, 414 statements): **72% overall**;
+  `dashboard/queries.py` is the weak spot at **48%** (151 stmts / 79 missed).
+- `pip check` reports **3 dependency conflicts** (datasets/fsspec;
+  kaggle+certifi; kagglesdk+certifi). No dependency CVE audit has been run.
+
+**Known caveat:** scraper tests are fixture/parser tests and do not re-fetch
+live sites — passing tests coexist with repeatedly failing scheduled CI runs.
 
 ## Secrets
 
@@ -430,77 +433,94 @@ via `HF_TOKEN` in CI, or `CORPUS_HF_TOKEN` / `CORPUS_HF_TOKEN_FILE` locally.
 > while still reporting success, because the shard exporter is deliberately
 > fail-open. Rotate them all, then verify with a real run.
 
+## Known issues (independent re-audit, 2026-12-31)
+
+Highest-severity findings, in priority order (full detail in the audit report):
+
+1. **No verified current full backup / restore drill.** `docs/RESTORE.md`
+   calls the laptop the system of record; HF dumps are CI-ephemeral or stale;
+   the latest full local dump is `DataBase/P5.2_PRE_2026-12-30.dump`. No
+   automated fresh full dump or restore test is evidenced. → **Phase 0.**
+2. **HF corpus snapshot semantics are ambiguous** (32,261 shards vs ledger sum
+   488,796; 21,187 unreferenced files) and documented invariants are stale.
+   → **Phase 3.**
+3. **API rate limiter** — formerly bypassable/unbounded (`api/server.py`
+   `_rate_key` used the unauthenticated `X-API-Public-Key` header;
+   `rate_limit.py` `_hits` never evicted). **Fixed 2027-01-01 (Phase 0.3):**
+   auth-first identity-keyed buckets, bounded LRU with expiry eviction,
+   pre-auth per-IP shield, capped concurrent threads + socket timeout.
+   → Dashboard cold-query latency and cache bounds remain **Phase 4.**
+4. **Scheduled scraping is failing** (last 6 API runs, last 5 browser runs;
+   **CI schema drift fixed 2027-01-01 / Phase 0.4** — `ops.reed_search_queue`
+   was never applied to the live DB, so every CI `state/schema.sql` snapshot
+   lacked it; the migration is now applied and `scripts/check_schema_parity.py`
+   guards parity in the nightly sync + at state-snapshot publish. Remaining:
+   queue seeding + per-source triage of the failing scraper jobs). → **Phase 0.5/2.**
+5. **Data completeness/quality gaps** (56% title no_match, empty industry,
+   39.9% location-but-no-country, nonpositive salaries, flat skill
+   confidence). → **Phase 1.**
+6. **Dashboard cold queries 8.7–31.3 s and unbounded `_CACHE` / threads.**
+   → **Phase 4.**
+7. **ML/XAI claims exceed evidence** (demand forecast loses to seasonal naive
+   on most series; XAI is permutation/ablation, not SHAP). → **Phase 5.**
+8. **Stale/contradictory docs** (this file was the worst offender; also
+   `docs/final_verification.md`, `reports/current_metrics.md`). → **Phase 6.**
+
 ## Roadmap
 
-The data layer is operational. Production serving/model layers are not yet
-built (Phases 3–4 of the roadmap):
+The data layer is operational. The serving/model layers (**API, dashboard, ML,
+XAI**) exist and run but require hardening before production/publication use.
+Sequenced phases with acceptance criteria live in the audit report; summary:
 
-- **API** (FastAPI read layer over the warehouse) — scaffolding only.
-- **Forecasting / ML** (`ml/`) — scaffolding only.
-- **Explainability reporting** (`xai/`) — scaffolding only.
-- **Normalization depth** — skills 56.0%, salary USD 13.5%, real employer 79.8%
-  are the honest ceilings of the current extractors/rates, not missing runs.
-  The dataset card lists each limitation.
-- **Source coverage** — **11,119 registry entries (10,858 enabled)**; **11,074
-  boards have rows** (11,016 registry entries + 58 legacy DB-only codes). **103
-  registry entries have no rows yet**; **261 registry entries are disabled**.
-  `ref.sources` has 11,267 entries (11,126 active); 193 DB sources have zero
-  rows (111 active). Site configs under
-  `scrapers/html_scraper/sites/` (10,994) and `scrapers/browser_scraper/sites/`
-  (35) are the current target list; `docs/source_registration_list.md` and
-  `docs/backlog_disposition_2026-11-12.md` carry the measured per-site reasons.
-- **Quality gate** — `quality.yml` runs ruff, mypy, pytest and the
-  env-consistency test on push/PR, the `export_state_invariant` job runs the
-  export→verify→restore round-trip smoke test (P2.6), and a dedicated
-  `coverage` job gates analytics/dashboard/API coverage ≥ 50% with per-package
-  targets (P3.8). The HF corpus watchdog runs inline immediately after every
-  scheduled HTML export and as a scheduled 10:17 UTC daily fallback; the full
-  nightly sync itself runs on the laptop.
+- **Phase 0 — Protect/stabilize:** fresh verified backup + restore drill;
+  frozen audit baseline; fix API rate limiter; CI schema parity + failing-run
+  triage.
+- **Phase 1 — Data integrity:** salary quarantine/validation, DQ scorecards,
+  country/company resolution, posting-date provenance.
+- **Phase 2 — Scraper reliability/observability:** CI state parity, per-source
+  telemetry in `ops` tables, tests for the 13 untested scrapers, engine
+  canaries.
+- **Phase 3 — Atomic HF releases:** single versioned manifest, guarded
+  pruning, manifest-based parity.
+- **Phase 4 — API/dashboard performance:** bounded cache/threads/pool, latency
+  budgets.
+- **Phase 5 — ML/XAI re-baseline:** human-labelled gold sets, recursive
+  forecast evaluation, exact-vs-approximate XAI labeling, model cards.
+- **Phase 6 — Docs/tests/hygiene:** generated metrics, docs-accuracy CI, test
+  coverage closure, dependency/secret cleanup.
 
-**Recent activity.** As of 2026-12-28/29 the registry holds 11,119 entries
-(10,858 enabled) and the corpus holds **904,669 rows** across 11,074 boards.
-The 2026-12-28 P2.5 viewer refresh was followed by the P2.7 end-to-end cycle
-(2026-12-28/29): pull rc 0, merge rc 0 (10,276 unmerged CI shards folded,
-13,972 new rows), enrich/classify applied, and an incremental export that
-re-grounded 10,145 snapshot shards, pruned 15,384 superseded files, and
-verified HF mirrors **904,669** local rows (`sum(last_rows)` 904,669; all
-11,074 `last_path`s exist). That cycle also fixed the merge's P1.7 salary
-outlier flagging (58 previously-failing over-$1M shards now merge cleanly).
-The 2026-12-22/23 cycle (61,525 CI shards folded, 811,632 rows) remains the
-historical baseline; the system-map /runbook HTML in the parent folder is a
-**historical snapshot**; `reports/current_metrics.md` is the live source of
-truth.
+**Recent verified state.** Corpus **966,615 rows** / 11,074 boards-with-data (2027-01-01 README refresh; replaced the 2026-12-31 938,311 figure — the sync merged more CI rows); registry 11,119 entries (**10,850 enabled** after Phase 0.5 quarantines, 10,858 before); 25 migrations; 1,419 indexes; `analytics.job_facts` matview refreshed to match `core.jobs` (2027-01-01); nightly sync + weekly full task registered in Windows Task Scheduler. `reports/current_metrics.md` is regenerated by `scripts/publish_metrics.py` but still reflects the 2026-12-28 (904,669-row) snapshot — regenerate or treat as stale. `docs/final_verification.md` (45 of 52, Phase 4 1-of-6) and `docs/FINAL_PROJECT_COMPLETION_REPORT.md` (52/52) are **both stale and contradictory**; neither is a reliable readiness statement — see the re-audit.
 
-## Verification (2026-12-28)
+**Phase 0 status (2027-01-01):** 0.1 backup+restore ✅ · 0.2 baseline ✅ · 0.3 API rate limiter ✅ · 0.4 CI schema parity ✅ (`ops.reed_search_queue` migration applied; HF `state/` republish pending HF token) · 0.5 failure triage ✅ (7 API + 2 browser sources root-caused; 8 quarantined in `config/sources.json`; report `reports/scraper_failure_triage_2027-01-01.md`) · 0.6 alerting seed ✅ (`scripts/notify_sync_failure.py` wired into the nightly wrapper — local `SYNC_ALERT_<date>.{json,md}` artifact + optional `SYNC_ALERT_WEBHOOK_URL`). Detailed per-step evidence in `docs/AUTOMATION_MASTER_PLAN.md`.
 
-Verified on **2026-12-28** (local database query + `publish_metrics.py` at
-`2026-12-28T19:46:44Z`; HF API snapshot taken after the P2.7 end-to-end cycle)
-with:
+## Verification (2026-12-31)
+
+Verified on **2026-12-31** (read-only Postgres queries, `PYTHONDONTWRITEBYTECODE=1`;
+local DB `job_market_intelligence`; HF API listing; GitHub workflow run
+statuses) with an active nightly sync running (counts drift after the next
+merge cycle):
 
 ```bash
-uv run python scripts/publish_metrics.py --output reports/current_metrics.md
-# SQL against local Postgres: core.jobs, core.job_descriptions, ref.sources,
-# ref.locations/ref.countries, salary.job_salaries, public.ci_merged_shards,
-# information_schema/pg_class for schema/partition counts
-uv run python scripts/export_corpus_to_hf.py --incremental   # re-grounds shards/ledger to local
-uv run python scripts/verify_hf_corpus.py    # P2.7 watchdog run — 9/9 checks passed
+uv run python scripts/publish_metrics.py --output reports/current_metrics.md   # stale (2026-12-28) until regenerated
+# SQL against local Postgres (read-only): core.jobs=938,311; descriptions=938,311;
+# job_facts=938,311; job_salaries=934,743 distinct; sources=11,269 (11,128 active);
+# skills=524; skill_demand_daily=325,315; job_skills=2,129,196; benefits=175,267;
+# categories=234,600; normalized_titles=2,192; ci_merged_shards=231,575; migrations=25
+uv run python scripts/export_corpus_to_hf.py --incremental   # see HF caveat above
+uv run python scripts/verify_hf_corpus.py                     # watchdog (log shows HF 429 retries)
 ```
 
-Local DB of record: **904,669 jobs / 11,074 boards**, jobs == descriptions
-(no missing descriptions, 0 unclassified). After the P2.7 cycle the HF repo
-holds exactly **11,074 `part-0.parquet` snapshot shards (3,328,656,502
-bytes)** mirroring 904,669 rows; `_export_state.json` has 11,074 entries with
-`last_rows` sum **904,669 == local count**; 15,384 superseded shard files were
-pruned with the post-delete invariant re-verified. The viewer copy
-`data/train-*.parquet` (890,697 rows — rebuilt on demand by
-`export_consolidated_parquet.py`) and the `default` config/`dataset_info` are
-current as of the P2.5 refresh. Counts are live and drift as CI publishes and
-the nightly sync folds.
+Local DB of record: **938,311 jobs / 11,074 boards with data**; jobs ==
+descriptions (0 orphans). All test, lint, and integration figures above were
+produced during this audit. HF remote state (2026-12-31): 32,294 sibling files,
+32,261 `shards/**` Parquet files / 5,250,478,093 B, 5 `data/train-*.parquet`
+(1,537,484,662 B), 5 `dumps/` files (113,256,968 B), 18 `state/` files,
+`_export_state.json` = 11,074 entries / `sum(last_rows)` 488,796 /
+`sum(last_bytes)` 1,498,554,296, with 21,187 unreferenced files (3,751,923,797 B).
+Git HEAD `ea31490f` (`main`).
 
 ## License
 
 Code is **MIT** (see [`LICENSE`](LICENSE)); the published dataset is
 **CC-BY-4.0** (see [`docs/DATA_LICENSE.md`](docs/DATA_LICENSE.md)). The
 Hugging Face dataset card repeats the data license and the limitations above.
-The repository was previously marked “Proprietary” while being public; that
-contradiction is resolved here.

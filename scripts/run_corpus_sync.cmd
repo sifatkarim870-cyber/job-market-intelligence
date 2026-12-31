@@ -38,6 +38,14 @@ REM historically; rotation is best-effort and must not fail the run).
 "%REPO%\.venv\Scripts\python.exe" "%REPO%\scripts\sync_corpus_from_hf.py" --dest "%DEST%" --max-age-hours 20 >> "%LOG%" 2>&1
 set "PULL_RC=%ERRORLEVEL%"
 
+REM Phase 0.4: schema/migration parity gate (read-only). Every table the base
+REM schema and migrations/ declare must exist in the local DB BEFORE we spend a
+REM merge/export cycle building on it. A migration written but never applied
+REM would otherwise be silent locally and fail every CI scrape that touches the
+REM table ("relation does not exist") -- exactly the ops.reed_search_queue drift.
+"%REPO%\.venv\Scripts\python.exe" "%REPO%\scripts\check_schema_parity.py" --db >> "%LOG%" 2>&1
+set "PARITY_RC=%ERRORLEVEL%"
+
 REM Fold CI's shards back into local BEFORE pushing. Order is load-bearing.
 REM CI scrapes into an ephemeral container whose core.jobs starts empty, so its
 REM rows exist only as HF shards. export_corpus_to_hf.py rebuilds shards/ from
@@ -171,6 +179,7 @@ if errorlevel 1 (
 
 set "FINAL_RC=0"
 if not "%PULL_RC%"=="0"    set "FINAL_RC=1"
+if not "%PARITY_RC%"=="0"  set "FINAL_RC=1"
 if "%MERGE_RC%"=="1"      set "FINAL_RC=1"
 if "%TRANSLATE_RC%"=="1"  set "FINAL_RC=1"
 if "%SECTIONS_RC%"=="1"   set "FINAL_RC=1"
@@ -182,9 +191,16 @@ if "%EXPORT_RC%"=="1"     set "FINAL_RC=1"
 if "%MONITOR_RC%"=="1"    set "FINAL_RC=1"
 
 if "%FINAL_RC%"=="0" (
-  echo [run_corpus_sync] OK ^(pull^ merge^ enrich^ skill-demand^ job-facts^ export^ monitor^ all succeeded^)
+  echo [run_corpus_sync] OK ^(pull^ parity^ merge^ enrich^ skill-demand^ job-facts^ export^ monitor^ all succeeded^)
 ) else (
-  echo [run_corpus_sync] FAILED ^(pull=%PULL_RC% merge=%MERGE_RC% translate=%TRANSLATE_RC% sections=%SECTIONS_RC% title=%TITLE_RC% classify=%CLASSIFY_RC% skill=%SKILL_RC% matview=%MATVIEW_RC% export=%EXPORT_RC% monitor=%MONITOR_RC%^)
+  echo [run_corpus_sync] FAILED ^(pull=%PULL_RC% parity=%PARITY_RC% merge=%MERGE_RC% translate=%TRANSLATE_RC% sections=%SECTIONS_RC% title=%TITLE_RC% classify=%CLASSIFY_RC% skill=%SKILL_RC% matview=%MATVIEW_RC% export=%EXPORT_RC% monitor=%MONITOR_RC%^)
+)
+
+REM Phase 0.6 alert seed: a non-zero final rc must leave a visible alert
+REM artifact (reports/SYNC_ALERT_<date>.json/.md) and, if configured, post to a
+REM webhook. Never fails the sync: alerting returns 0 by design.
+if not "%FINAL_RC%"=="0" (
+  "%REPO%\.venv\Scripts\python.exe" "%REPO%\scripts\notify_sync_failure.py" --rc %FINAL_RC% --stage final --rc-by-stage "pull=%PULL_RC% parity=%PARITY_RC% merge=%MERGE_RC% translate=%TRANSLATE_RC% sections=%SECTIONS_RC% title=%TITLE_RC% classify=%CLASSIFY_RC% skill=%SKILL_RC% matview=%MATVIEW_RC% export=%EXPORT_RC% monitor=%MONITOR_RC%" >> "%LOG%" 2>&1
 )
 
 exit /b %FINAL_RC%

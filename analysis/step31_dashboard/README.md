@@ -1,5 +1,13 @@
 # Step 31 — Interactive Dashboard
 
+> **Superseded (status updated 2026-12-31).** This legacy Streamlit dashboard
+> (originally a Step-31 exploration tool, port 8501) has been **superseded by
+> the production dashboard** at `src/job_market_intel/dashboard/`, a
+> standard-library `ThreadingHTTPServer` app bound to `127.0.0.1:8505` with
+> read-only queries. This directory is retained as a historical artifact; the
+> live data caveats below are stale (see the Step-30 banner for current
+> coverage rates — e.g. salary disclosure is now 18.1%, `no_match` is 56.0%).
+
 A local Streamlit app for exploring the local corpus database interactively —
 filter by source and date range, search companies, adjust top-N sliders,
 all without re-running a script and re-reading a static report each time.

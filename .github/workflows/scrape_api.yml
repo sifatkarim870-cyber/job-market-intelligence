@@ -156,6 +156,17 @@ jobs:
           uv run python scripts/restore_state_snapshot.py --source dir --state-dir state_snapshot \
             --dsn "postgresql+psycopg://postgres:postgres@localhost:5432/jmi_ci"
 
+      - name: Seed the Reed search-query queue (CI ephemeral DB)
+        # The state snapshot ships schema + ref.* only (see export_state_snapshot.py),
+        # so ops.reed_search_queue exists but is EMPTY here. ReedPipeline claims its
+        # queries from that queue when store_db=True; with no rows it searches
+        # nothing and the run fails batch validation. Seed a working starter set
+        # before running (idempotent -- ON CONFLICT DO NOTHING). Phase 0.5.
+        if: matrix.code == 'reed'
+        env:
+          DATABASE_URL: postgresql+psycopg://postgres:postgres@localhost:5432/jmi_ci
+        run: uv run python scripts/seed_reed_queries.py
+
       - name: Apply the row-cap override
         # Each scraper reads its own env var (registry `max_env`); GitHub cannot
         # build env maps from matrix data, so write NAME=VALUE into $GITHUB_ENV.

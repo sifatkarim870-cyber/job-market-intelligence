@@ -1,5 +1,17 @@
 # Step 30 — Exploratory Data Analysis
 
+> **Legacy artifact (status updated 2026-12-31).** This is the Step-30 EDA
+> deliverable (originally built against a ~605-job snapshot on 2026-09-12). The
+> live corpus is now **938,311 rows**; the figures below that were measured
+> against production data on 2026-09-12 are historical and must not be read as
+> today's rates. Several data claims it records are now **out of date**:
+> `experience_level_id` (54.2% null), `employment_type_id` (37.2% null) and
+> `remote_work_type_id` (90.9% null) are no longer 100% null (sparse-attribute
+> backfills, P1.12); salary disclosure is now **18.1%** (170,071 rows), not
+> ~3%; title `no_match` is now **56.0%**. The active dashboard is
+> `src/job_market_intel/dashboard` (127.0.0.1:8505); this analysis remains
+> available as a historical report generator.
+
 Reads the local corpus database (read-only) and produces a data-completeness
 assessment plus a scoped EDA report. Two ways to run it: a fixed script that
 regenerates everything from scratch, and a notebook for follow-up questions

@@ -138,6 +138,29 @@ def _strip_session_settings(path: pathlib.Path) -> int:
     return removed
 
 
+def _parity_check(schema_sql: pathlib.Path) -> tuple[list[str], list[str]]:
+    """Compare the dumped schema against migrations + base schema (Phase 0.4).
+
+    Returns (missing, extra) where ``missing`` is every ``schema.table``
+    declared by the base schema or ``migrations/*.sql`` that the dump lacks.
+    """
+    try:
+        import importlib.util  # noqa: PLC0415
+
+        parity_path = pathlib.Path(__file__).resolve().parent / "check_schema_parity.py"
+        spec = importlib.util.spec_from_file_location("check_schema_parity", parity_path)
+        assert spec and spec.loader
+        parity = importlib.util.module_from_spec(spec)
+        spec.loader.exec_module(parity)
+    except Exception:  # noqa: BLE001 - surface any load problem clearly
+        raise SystemExit("schema parity check could not load scripts/check_schema_parity.py")
+
+    base = parity.BASE_SCHEMA if parity.BASE_SCHEMA.exists() else None
+    expected = parity.expected_tables(base, parity.MIGRATIONS_DIR)
+    actual = parity.actual_tables_from_schema_file(schema_sql)
+    return parity.check(expected, actual)
+
+
 def _import_subprocess():
     import subprocess
 
@@ -228,6 +251,25 @@ def main() -> int:
         schema = _dump_schema(work)
         kbytes = schema.stat().st_size / 1024
         logger.info("schema.sql  {:.1f} KB", kbytes)
+
+        # Phase 0.4 parity guard: refuse to publish a state snapshot whose DDL
+        # is missing a table that migrations (or the base schema) declare. If a
+        # migration was written but never applied locally, this fails HERE with
+        # "relation ... does not exist" instead of failing every CI scrape that
+        # touches the missing table. (ops.reed_search_queue was exactly this.)
+        missing, _extra = _parity_check(schema)
+        if missing:
+            for name in missing:
+                logger.error(
+                    "schema parity FAIL: {} is declared by migrations/base but missing from the "
+                    "dump -- apply its migration to the local DB first (e.g. "
+                    "psql -d job_market_intelligence -f migrations/<name>.sql)",
+                    name,
+                )
+            raise SystemExit(
+                f"refusing to publish state snapshot: {len(missing)} migrated table(s) missing: {', '.join(missing)}"
+            )
+        logger.info("schema parity OK: all migration/base tables present in the dump")
 
         ref_dir = work / "reference"
         total_ref = 0
