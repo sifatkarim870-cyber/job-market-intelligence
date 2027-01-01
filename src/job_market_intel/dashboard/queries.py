@@ -116,6 +116,59 @@ def cache_clear() -> None:
     _CACHE.clear()
 
 
+#: Phase 4.4: closed-enum filter allowlists. Values come from the ref.* tables
+#: (verified 2027-01-01); the server + queries only ever see "ALL" or one of
+#: these, so a hand-crafted filter cannot force an arbitrary scan / cache key.
+ALLOWED_REMOTE_TYPES = frozenset(
+    {
+        "Hybrid",
+        "On-site",
+        "Remote (City-restricted)",
+        "Remote (Country-restricted)",
+        "Remote (Global)",
+        "Remote (Region-restricted)",
+    }
+)
+ALLOWED_EXPERIENCE_LEVELS = frozenset(
+    {
+        "Entry-level",
+        "Executive/C-level",
+        "Junior",
+        "Lead",
+        "Mid-level",
+        "Principal/Staff",
+        "Senior",
+    }
+)
+#: Open-ended strings (country/source/language): cap length so a huge payload
+#: cannot bloat the cache key; exact sets come from the options endpoints and
+#: are bounded by the cache.
+MAX_FILTER_STRING_LEN = 64
+MAX_DAYS = 3650  # ~10 years
+
+
+def validate_filters(filters: DashboardFilters) -> DashboardFilters:
+    """Sanitize dashboard filter inputs (Phase 4.4).
+
+    - clamps ``days`` to ``[0, MAX_DAYS]``,
+    - coerces unknown ``remote_type`` / ``experience_level`` to ``ALL``
+      (an out-of-scope value no longer creates a distinct cache slot or a
+      scan that can never match),
+    - truncates oversized open-ended strings to ``ALL``.
+
+    Values are still bound via ``:param`` in ``_build_where`` (never
+    concatenated); this is a value-level gate.
+    """
+    return DashboardFilters(
+        days=min(max(0, int(filters.days)), MAX_DAYS),
+        country=filters.country if len(filters.country) <= MAX_FILTER_STRING_LEN else "ALL",
+        source=filters.source if len(filters.source) <= MAX_FILTER_STRING_LEN else "ALL",
+        language=filters.language if len(filters.language) <= MAX_FILTER_STRING_LEN else "ALL",
+        remote_type=filters.remote_type if filters.remote_type in ALLOWED_REMOTE_TYPES else "ALL",
+        experience_level=(filters.experience_level if filters.experience_level in ALLOWED_EXPERIENCE_LEVELS else "ALL"),
+    )
+
+
 def _build_where(filters: DashboardFilters) -> tuple[str, dict[str, Any]]:
     clauses: list[str] = []
     params: dict[str, Any] = {}

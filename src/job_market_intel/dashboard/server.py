@@ -23,6 +23,7 @@ from job_market_intel.dashboard.queries import (
     get_salary_insights,
     get_scraper_health,
     get_skills_and_roles,
+    validate_filters,
 )
 
 STATIC_DIR = Path(__file__).resolve().parent / "static"
@@ -45,7 +46,7 @@ def _parse_filters(query: dict[str, list[str]]) -> tuple[DashboardFilters, bool]
     except ValueError:
         days = 30
     force = _first("force", "0") == "1"
-    return (
+    filters = validate_filters(
         DashboardFilters(
             days=days,
             country=_first("country", "ALL"),
@@ -53,9 +54,9 @@ def _parse_filters(query: dict[str, list[str]]) -> tuple[DashboardFilters, bool]
             language=_first("language", "ALL"),
             remote_type=_first("remote_type", "ALL"),
             experience_level=_first("experience_level", "ALL"),
-        ),
-        force,
+        )
     )
+    return filters, force
 
 
 class DashboardHandler(BaseHTTPRequestHandler):

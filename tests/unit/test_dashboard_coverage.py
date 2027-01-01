@@ -41,7 +41,7 @@ def test_cache_bound_by_max_entries(monkeypatch):
     clock = {"t": 0.0}
     monkeypatch.setattr(q.time, "monotonic", lambda: clock["t"])
     for i in range(1000):
-        q._cached((f"k{i}",), 60.0, lambda: i)
+        q._cached((f"k{i}",), 60.0, lambda i=i: i)
     assert len(q._CACHE) <= 50
     q._CACHE._max_entries = saved
     q._CACHE.clear()
@@ -82,6 +82,28 @@ def test_build_where_emits_sql_and_params():
         "remote_type": "Remote",
         "experience_level": "Senior",
     }
+
+
+def test_validate_filters_coerces_unknown_enum_to_all():
+    """Phase 4.4: a hand-crafted remote_type/experience_level is coerced."""
+    from job_market_intel.dashboard.queries import validate_filters
+
+    f = validate_filters(
+        DashboardFilters(remote_type="Nonsense", experience_level="Totally Wrong", days=-5, source="x" * 200)
+    )
+    assert f.remote_type == "ALL"
+    assert f.experience_level == "ALL"
+    assert f.days == 0  # clamped
+    assert f.source == "ALL"  # oversized truncated
+
+
+def test_validate_filters_keeps_valid_values_and_allowlists():
+    from job_market_intel.dashboard.queries import validate_filters
+
+    f = validate_filters(DashboardFilters(days=30, remote_type="Remote (Global)", experience_level="Principal/Staff"))
+    assert f.remote_type == "Remote (Global)"
+    assert f.experience_level == "Principal/Staff"
+    assert f.days == 30
 
 
 def test_build_where_skips_all_and_handles_null_language():
