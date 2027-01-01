@@ -1,0 +1,52 @@
+{
+  "artifact_version": "523d42ce-dirty",
+  "caveats": [
+    "single origin-style fits per series; no cross-validation over hyper-parameters",
+    "counts are raw postings, not seasonally adjusted",
+    "evaluations limited to series with >= 35 daily points (min_train 14 + 3x7)"
+  ],
+  "conclusion": "recursive Ridge beats the best per-series naive on 784/2337 series (33.5%); deployment policy: default to the per-series naive and use the model only where it wins the backtest",
+  "data": {
+    "n_series_evaluated": 2337,
+    "source": "analytics.skill_demand_daily (joined ref.skills / ref.countries)",
+    "window": [
+      "2024-01-01",
+      "2026-12-23"
+    ]
+  },
+  "evaluation_protocol": {
+    "acceptance": "forecast beats or defers to the per-series naive baseline",
+    "baselines": [
+      "naive lag-7 (seasonal)",
+      "naive lag-1 (persistence)"
+    ],
+    "horizon_days": 7,
+    "n_origins": 3,
+    "name": "recursive_multi_horizon_rolling_origins",
+    "origins": "n-h, n-2h, ..., n-mh (last m*h points are the test grid)",
+    "recursion": "once inside the forecast window, lag features resolve to the model's own previous predictions"
+  },
+  "model": {
+    "estimator": "Ridge(alpha=1.0)",
+    "feature_note": "counts clipped to [0, max(1, 4 * training max)] at predict time (upper clip added 2027-01-01 to bound recursive trend extrapolation)",
+    "features": [
+      "trend index",
+      "lag-1 count",
+      "lag-7 count",
+      "day-of-week one-hot x7"
+    ],
+    "target": "daily job_count per skill x country series"
+  },
+  "results": {
+    "naive_lag1_mae_median": 2.0476190476190474,
+    "naive_lag7_mae_mean": 5.171546753061516,
+    "naive_lag7_mae_median": 2.238095238095238,
+    "ridge_beats_best_naive": 784,
+    "ridge_beats_naive1": 1066,
+    "ridge_beats_naive7": 1186,
+    "ridge_defers_to_naive": 1553,
+    "ridge_mae_p95": 16.114546027322312,
+    "ridge_recursive_mae_mean": 5.494392210343853,
+    "ridge_recursive_mae_median": 2.272440821005085
+  }
+}
