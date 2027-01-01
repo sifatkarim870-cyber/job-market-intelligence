@@ -92,6 +92,48 @@ def test_failure_never_leaks_exception_text(monkeypatch):
     assert "secret-dashboard-internals-xyz" not in raw
 
 
+def test_serve_dashboard_uses_bounded_server():
+    """Phase 4.2: the dashboard must not spawn unbounded threads."""
+    from job_market_intel.api.server import BoundedThreadingHTTPServer
+
+    server = srv.serve_dashboard(host="127.0.0.1", port=0)
+    assert isinstance(server, BoundedThreadingHTTPServer)
+    server.server_close()
+
+
+class _HeadersWithGet(dict):
+    """dict-based fake that also supports .get() with a default (like email.Message)."""
+
+    def __init__(self, content_length: str):
+        super().__init__({"Content-Length": content_length})
+
+
+def test_oversized_body_is_rejected(monkeypatch):
+    """Phase 4.2: a body over the cap is refused before any query runs."""
+    reached = {"query": False}
+
+    def _fail(**kwargs):
+        reached["query"] = True
+        return {}
+
+    monkeypatch.setattr(srv, "get_overview_metrics", _fail)
+    h = _Handler("/api/overview")
+    h.headers = _HeadersWithGet(str(srv.DASHBOARD_MAX_BODY_BYTES + 1))
+    h.do_GET()
+    assert h.status == 413
+    assert reached["query"] is False  # body rejected before the DB query
+
+
+def test_normal_get_passes_body_limit(monkeypatch):
+    from job_market_intel.dashboard import queries as q
+
+    monkeypatch.setattr(q, "get_overview_metrics", lambda *a, **k: {"ok": True})
+    h = _Handler("/api/overview")
+    h.headers = _HeadersWithGet("0")
+    h.do_GET()
+    assert h.status == 200
+
+
 def test_static_index_served(monkeypatch, tmp_path):
     index = tmp_path / "index.html"
     index.write_text("<h1>dashboard</h1>", encoding="utf-8")

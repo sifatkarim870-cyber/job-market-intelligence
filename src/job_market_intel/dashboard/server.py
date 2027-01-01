@@ -5,13 +5,14 @@ from __future__ import annotations
 import json
 import mimetypes
 from http import HTTPStatus
-from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
+from http.server import BaseHTTPRequestHandler
 from pathlib import Path
 from typing import Any
 from urllib.parse import parse_qs, urlparse
 
 from loguru import logger
 
+from job_market_intel.api.server import BoundedThreadingHTTPServer
 from job_market_intel.dashboard.queries import (
     DashboardFilters,
     get_daily_skill_demand,
@@ -25,6 +26,13 @@ from job_market_intel.dashboard.queries import (
 )
 
 STATIC_DIR = Path(__file__).resolve().parent / "static"
+
+#: Phase 4.2: cap on concurrent dashboard request threads (the API got this
+#: in Phase 0.3; the dashboard was still a raw ThreadingHTTPServer -> unbounded
+#: threads + per-request DB connections). Also bound request bodies.
+DASHBOARD_MAX_CONCURRENT = 16
+DASHBOARD_REQUEST_TIMEOUT = 30.0
+DASHBOARD_MAX_BODY_BYTES = 1_048_576
 
 
 def _parse_filters(query: dict[str, list[str]]) -> tuple[DashboardFilters, bool]:
@@ -51,8 +59,24 @@ def _parse_filters(query: dict[str, list[str]]) -> tuple[DashboardFilters, bool]
 
 
 class DashboardHandler(BaseHTTPRequestHandler):
+    #: Per-request socket timeout (Phase 4.2) so a stalled client cannot hold a
+    #: dashboard worker/DB connection indefinitely.
+    timeout = DASHBOARD_REQUEST_TIMEOUT
+    protocol_version = "HTTP/1.1"
+
     def log_message(self, format: str, *args: Any) -> None:
         logger.debug("dashboard HTTP: " + format, *args)
+
+    def _reject_oversized_body(self) -> bool:
+        """Refuse bodies above the cap (Phase 4.2); GET normally has none."""
+        try:
+            length = int(self.headers.get("Content-Length", "0"))
+        except (TypeError, ValueError):
+            length = 0
+        if length > DASHBOARD_MAX_BODY_BYTES:
+            self._send_json({"error": "Payload too large"}, status=HTTPStatus.REQUEST_ENTITY_TOO_LARGE)
+            return True
+        return False
 
     def _send_json(self, payload: Any, status: int = HTTPStatus.OK) -> None:
         body = json.dumps(payload, default=str).encode("utf-8")
@@ -77,6 +101,8 @@ class DashboardHandler(BaseHTTPRequestHandler):
         self.wfile.write(data)
 
     def do_GET(self) -> None:
+        if self._reject_oversized_body():
+            return
         parsed = urlparse(self.path)
         path = parsed.path
         query = parse_qs(parsed.query)
@@ -126,7 +152,9 @@ class DashboardHandler(BaseHTTPRequestHandler):
             self._send_json({"error": "Internal server error"}, status=HTTPStatus.INTERNAL_SERVER_ERROR)
 
 
-def serve_dashboard(host: str = "127.0.0.1", port: int = 8505) -> ThreadingHTTPServer:
-    server = ThreadingHTTPServer((host, port), DashboardHandler)
+def serve_dashboard(host: str = "127.0.0.1", port: int = 8505) -> BoundedThreadingHTTPServer:
+    server = BoundedThreadingHTTPServer(
+        (host, port), DashboardHandler, max_concurrent_requests=DASHBOARD_MAX_CONCURRENT
+    )
     logger.info("Dashboard listening at http://{}:{}", host, port)
     return server
