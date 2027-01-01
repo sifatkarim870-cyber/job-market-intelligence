@@ -101,7 +101,7 @@
 ### 2A. Scraper verification program (93 bespoke + 3 engines)
 
 - [ ] **2A.1 Inventory sign-off** — auto-reconcile `config/sources.json` ↔ `ref.sources` ↔ `run_<code>_scraper.py` ↔ tests ↔ CI matrix ↔ DB rows → `reports/scraper_status_<date>.md`.
-- [ ] **2A.2 Unit/fixture tests for all** — add direct `test_<pkg>*.py` for the 13 untested packages: `adem_lu, ajira_tz, corporatestaffing_ke, finn_no, hiiraan_jobs, kariyer_net, karriere_at, mojposao_hr, nationalevacaturebank_nl, nea_gov_kh, philjobnet, shine, vrabotuvanje_mk`.
+- [ ] **2A.2 Unit/fixture tests for all** — add direct `test_<pkg>*.py` for the 13 untested packages: `adem_lu, ajira_tz, corporatestaffing_ke, finn_no, hiiraan_jobs, kariyer_net, karriere_at, mojposao_hr, nationalevacaturebank_nl, nea_gov_kh, philjobnet, shine, vrabotuvanje_mk`. **[DONE 2027-01-01]:** generated one direct `test_<pkg>.py` per package from *verified* behavior (imports, required-field validation, empty-input tolerance, runner↔registry wiring; no fabricated site payloads). **58 passed / 7 skipped** (skips = parsers with no `parse_jobs`), ruff clean, 65 tests collected.
 - [ ] **2A.3 Live canary** — scheduled fetch of a small sample per scraper (rate-limited, no DB writes); classify site-up / layout-changed / blocked / parser-mismatch / empty.
 - [ ] **2A.4 Freshness SLA** — enabled sources scrape within 7 days; flag stale (`burzarada_hr, hiiraan_jobs, jobsearch_az, jobvision, philjobnet, reed`, …).
 - [ ] **2A.5 Error taxonomy + auto-quarantine** — class failures (401/403/429/5xx/parse/empty/schema); auto-disable after N consecutive; notify.
@@ -129,7 +129,7 @@
 ### 2B. Self-healing scraping operations
 
 - [ ] **2B.1 CI state parity enforced** (from 0.4) on every workflow.
-- [ ] **2B.2 Telemetry** — `ops.scraping_sessions` (+ `run_id`, counts, duration, error class); populate `ops.scraper_logs`; clear 50 unresolved `failed_scrapes`.
+- [ ] **2B.2 Telemetry** — `ops.scraping_sessions` (+ `run_id`, counts, duration, error class); populate `ops.scraper_logs`; clear 50 unresolved `failed_scrapes`. **[ROOT CAUSE FIXED 2027-01-01]:** the HTML/browser engine wrote `status="completed_with_issues"` on a failed batch, which **violates `ck_scraping_sessions_status`** (allowed: `running/completed/failed/partial`) — so the exact runs that failed (e.g., `fne_cm`, `rozee_pk`) could not record their session telemetry. Changed to the codebase's convention (`"completed" if report.passed else "partial"`). Regression guards in `tests/unit/scrapers/html_scraper/test_session_status_guard.py` (3 tests) keep the engine on the allowed vocabulary.
 - [ ] **2B.3 Circuit breakers/backoff** per engine; HTML `export` step hard timeout.
 - [ ] **2B.4 Dashboard** — upgrade `get_scraper_health` with canary + telemetry; alerts.
 

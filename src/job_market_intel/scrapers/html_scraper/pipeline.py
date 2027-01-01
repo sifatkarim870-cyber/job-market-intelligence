@@ -261,7 +261,7 @@ class HtmlScraperPipeline:
                     repo.finish_scraping_session(
                         session,
                         session_id,
-                        status="completed" if report.passed else "completed_with_issues",
+                        status="completed" if report.passed else "partial",
                         jobs_found=result.raw_count,
                         jobs_new=result.inserted_count,
                         jobs_updated=result.updated_count,
