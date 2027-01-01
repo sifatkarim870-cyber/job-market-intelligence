@@ -127,3 +127,31 @@ def test_seed_steps_name_a_dsn(path: pathlib.Path):
             assert "postgres:postgres@localhost:5432/jmi_ci" in run, (
                 f"{path.name}::{job_name}::{step.get('name')} restores without pointing at the CI container DSN"
             )
+
+
+#: Phase 2B.3: an export job must be bounded so a hung HF upload can never keep
+#: the whole run alive (a scrape_html export on 2026-12-31 ran 8h+ despite the
+#: declared 90 min ceiling -- regress that failure mode explicitly).
+EXPORT_JOB_TIMEOUT_CEILING_MINUTES = 120
+
+
+@pytest.mark.parametrize("path", workflow_files(), ids=lambda p: p.name)
+def test_export_jobs_declare_a_bounded_timeout(path: pathlib.Path):
+    """Every job whose runs include upload_corpus_export / export_corpus_shards
+    must declare a hard timeout-minutes at or below the Phase 2B.3 ceiling."""
+    doc = yaml.safe_load(path.read_text(encoding="utf-8"))
+    for job_name, job in (doc.get("jobs") or {}).items():
+        steps = job.get("steps") or []
+        is_export = any(
+            "upload_corpus_export" in str(s.get("run", "")) or "export_corpus_shards" in str(s.get("run", ""))
+            for s in steps
+        )
+        if not is_export:
+            continue
+        minutes = job.get("timeout-minutes")
+        assert minutes is not None, (
+            f"{path.name}::{job_name} runs an exporter without timeout-minutes (hang-protection, Phase 2B.3)"
+        )
+        assert int(minutes) <= EXPORT_JOB_TIMEOUT_CEILING_MINUTES, (
+            f"{path.name}::{job_name} timeout-minutes={minutes} exceeds ceiling {EXPORT_JOB_TIMEOUT_CEILING_MINUTES}"
+        )
