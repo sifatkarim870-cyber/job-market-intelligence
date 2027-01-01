@@ -43,6 +43,30 @@ def test_classify_tier_and_select_canary_sources() -> None:
     ]
 
 
+def test_select_canary_sources_full_sweep_skips_disabled() -> None:
+    # limit_per_tier=None = every enabled source; disabled (indeed) excluded.
+    picked = select_canary_sources(SAMPLE_SOURCES, tier="all", limit_per_tier=None)
+    codes = {s["code"] for _, s in picked}
+    assert codes == {"remoteok", "glints", "site_a", "site_b"}
+    assert len(picked) == 4
+
+
+def test_select_canary_only_list_is_not_truncated_by_limit() -> None:
+    """Three --only api sources must all be selected even with limit_per_tier=2."""
+    extra = [
+        {"code": "api_a", "group": "api", "script": "scripts/run_api_a_scraper.py", "enabled": True},
+        {"code": "api_b", "group": "api", "script": "scripts/run_api_b_scraper.py", "enabled": True},
+        {"code": "api_c", "group": "api", "script": "scripts/run_api_c_scraper.py", "enabled": True},
+    ]
+    picked = select_canary_sources(
+        SAMPLE_SOURCES + extra,
+        tier="all",
+        limit_per_tier=2,
+        only=["api_a", "api_b", "api_c"],
+    )
+    assert [s["code"] for _, s in picked] == ["api_a", "api_b", "api_c"]
+
+
 def test_build_canary_command_caps_jobs() -> None:
     cmd_api, env_api = build_canary_command(SAMPLE_SOURCES[0], python_exe="py")
     assert cmd_api == ["py", "scripts/run_remoteok_scraper.py", "--no-db"]

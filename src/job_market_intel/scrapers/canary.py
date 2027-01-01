@@ -87,11 +87,18 @@ def select_canary_sources(
     sources: list[dict[str, Any]],
     *,
     tier: str = "all",
-    limit_per_tier: int = 3,
+    limit_per_tier: int | None = 3,
     only: list[str] | None = None,
 ) -> list[tuple[str, dict[str, Any]]]:
-    """Select up to ``limit_per_tier`` enabled sources per requested tier."""
+    """Select up to ``limit_per_tier`` enabled sources per requested tier.
+
+    ``limit_per_tier=None`` selects **every** enabled source per tier (the
+    Phase 2A.3 full sweep).
+    """
     only_set = {c.strip() for c in (only or []) if c.strip()}
+    # An explicit --only list means "exactly these sources"; the per-tier
+    # limit must not truncate it (three --only api sources must all run).
+    full = limit_per_tier is None or bool(only_set)
     target_tiers = TIERS if tier == "all" else (tier,)
     selected: list[tuple[str, dict[str, Any]]] = []
 
@@ -108,7 +115,7 @@ def select_canary_sources(
             if classify_tier(src) != t:
                 continue
             bucket.append((t, src))
-            if len(bucket) >= limit_per_tier:
+            if not full and len(bucket) >= limit_per_tier:
                 break
         selected.extend(bucket)
     return selected
