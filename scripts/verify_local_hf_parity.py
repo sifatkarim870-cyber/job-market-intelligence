@@ -27,9 +27,11 @@ Run:  uv run python scripts/verify_local_hf_parity.py
 from __future__ import annotations
 
 import io
+import json
 import os
 import pathlib
 import sys
+from typing import Any
 
 import pyarrow.parquet as pq
 import requests
@@ -113,9 +115,25 @@ def read_shard(url: str, shard_path: str) -> dict[str, list]:
     ``source`` is a HIVE PARTITION: it lives in the directory name, not in the
     file's data columns, so requesting it from pyarrow raises. Sourced from the
     path instead, which is also what DuckDB's hive_partitioning does.
+
+    Retries transient HTTP errors (timeouts, 5xx, 429) with short backoff so a
+    single CDN blip does not abort the whole parity pass (Phase 3.4; observed
+    an HF CDN ReadTimeout on 2027-01-01).
     """
-    response = requests.get(url, timeout=120)
-    response.raise_for_status()
+    import time
+
+    for attempt in range(1, 4):
+        try:
+            response = requests.get(url, timeout=120)
+            response.raise_for_status()
+            break
+        except (requests.exceptions.RequestException, OSError):
+            if attempt == 3:
+                raise
+            time.sleep(1.5 * attempt)
+    else:  # pragma: no cover - loop only exits via break or raise
+        raise RuntimeError(f"failed to fetch {url}")
+
     table = pq.read_table(io.BytesIO(response.content), columns=list(DATA_COLUMNS))
     out = {name: table.column(name).to_pylist() for name in DATA_COLUMNS}
     # posting_date comes back as a date object from Arrow but the SQL side casts
@@ -126,7 +144,71 @@ def read_shard(url: str, shard_path: str) -> dict[str, list]:
     return out
 
 
-def main() -> int:
+def _manifest_referenced_shards(manifest_path: pathlib.Path) -> tuple[list[str], int, int]:
+    """Phase 3.4: return referenced shard files from the release manifest.
+
+    Returns (referenced_files, rows, unreferenced_count). Only the
+    referenced files participate in parity -- never the superseded
+    full/increment files -- so duplicate identities cannot be counted twice.
+    """
+    manifest = json.loads(manifest_path.read_text(encoding="utf-8"))
+    referenced = sorted(manifest.get("referenced_files") or [])
+    rows = int(manifest.get("rows") or 0)
+    unreferenced = len(manifest.get("unreferenced_files") or [])
+    return referenced, rows, unreferenced
+
+
+def _select_shards(api: Any, manifest_path: pathlib.Path | None) -> tuple[list[str], str, int]:
+    """Resolve the shard list + reporting note for a parity run.
+
+    With a manifest: use only its referenced files (Phase 3.4, so superseded
+    files are never read and identities cannot double count), and report the
+    unreferenced/missing counts. Without a manifest: the whole shards/ tree.
+    Returns (shards, note, manifest_rows).
+    """
+    if manifest_path is None:
+        shards = sorted(
+            f
+            for f in api.list_repo_files(REPO, repo_type="dataset")
+            if f.startswith("shards/") and f.endswith(".parquet")
+        )
+        return shards, "", 0
+    if not manifest_path.exists():
+        raise FileNotFoundError(f"manifest not found: {manifest_path}")
+    referenced, manifest_rows, unreferenced = _manifest_referenced_shards(manifest_path)
+    hub_files = set(api.list_repo_files(REPO, repo_type="dataset"))
+    missing = [s for s in referenced if s not in hub_files]
+    shards = [s for s in referenced if s in hub_files]
+    note = (
+        f" (manifest: {manifest_path.name}, rows={manifest_rows:,}, "
+        f"unreferenced={unreferenced:,}, missing_on_hub={len(missing)})"
+    )
+    if missing:
+        print(f"WARNING: {len(missing)} referenced shards missing on Hub (stale manifest):")
+        for f in missing[:10]:
+            print(f"  - {f}")
+    return shards, note, manifest_rows
+
+
+def main(argv: list[str] | None = None) -> int:
+    import argparse as _ap
+
+    ap = _ap.ArgumentParser(description=__doc__)
+    ap.add_argument(
+        "--manifest",
+        type=pathlib.Path,
+        default=None,
+        help="verify ONLY the shards referenced by this release manifest "
+        "(Phase 3.4); default: verify the whole shards/ tree as before",
+    )
+    ap.add_argument(
+        "--limit",
+        type=int,
+        default=0,
+        help="read at most this many shards (verification/dry checks; 0 = all)",
+    )
+    args = ap.parse_args(argv)
+
     from huggingface_hub import HfApi
 
     if TOKEN is None:
@@ -137,16 +219,10 @@ def main() -> int:
             "but will fail against a private fork."
         )
     api = HfApi(token=TOKEN)
-    shards = sorted(
-        f
-        for f in api.list_repo_files(REPO, repo_type="dataset")
-        # Only the corpus tree. The repo also holds state/reference*.parquet
-        # (the ref.* tables behind the CI seed) and the pg dumps; those have
-        # completely different columns, so feeding them to read_shard raised
-        #   No match for FieldRef.Name(source_job_id) in benefit_id: int64
-        if f.startswith("shards/") and f.endswith(".parquet")
-    )
-    print(f"{len(shards)} shards on HF")
+    shards, manifest_note, manifest_rows = _select_shards(api, args.manifest)
+    if args.limit > 0:
+        shards = shards[: args.limit]
+    print(f"{len(shards)} shards on HF{manifest_note}")
 
     # Aggregate across shards one file at a time -- see the module docstring on
     # why DuckDB's parallel glob reader over hf:// is not used.
@@ -220,6 +296,15 @@ def main() -> int:
         "\nRESULT:",
         "HF agrees with local" if ok else "DIVERGED -- re-run export_corpus_to_hf.py",
     )
+    if args.manifest is not None:
+        # Phase 3.4: the manifest's asserted row count must also match local,
+        # otherwise the reader contract (rows == corpus total) is broken.
+        manifest_ok = manifest_rows == len(local)
+        print(
+            f"manifest rows {manifest_rows:,} vs local {len(local):,} -> "
+            f"{'OK' if manifest_ok else 'MISMATCH -- regenerate the manifest'}"
+        )
+        ok = ok and manifest_ok
     return 0 if ok else 1
 
 
