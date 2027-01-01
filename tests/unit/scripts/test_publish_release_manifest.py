@@ -99,3 +99,21 @@ def test_pointer_names_snapshot_and_lists_parts(monkeypatch):
     assert "part-20270101T000000Z.parquet" in ptr["increment_parts"][0]
     assert "manifest_file" in ptr
     assert "reader_contract" in ptr
+
+
+def test_checksums_mode_hashes_referenced_files(monkeypatch):
+    # fake the hasher; build must record sha256 only for referenced files
+    monkeypatch.setattr(m, "_sha256", lambda repo, f, tok: f"sha-{f}")
+    with (
+        patch.object(m, "_download_ledger", side_effect=_fake_ledger),
+        patch.object(m, "_list_files", side_effect=_fake_list),
+        patch.object(m, "_db_rows", side_effect=_fake_rows),
+    ):
+        manifest = m.build(token=None, dsn="postgresql://x", checksums=True)
+    assert "sha256_referenced" in manifest
+    sha = manifest["sha256_referenced"]
+    assert sha["shards/source=a/dt=2027-01-01/part-20270101T000000Z.parquet"].startswith("sha-")
+    # every referenced file is hashed; every unreferenced one is not
+    assert len(sha) == len(manifest["referenced_files"])
+    for p in manifest["unreferenced_files"]:
+        assert p not in sha

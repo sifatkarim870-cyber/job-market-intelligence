@@ -70,6 +70,28 @@ def _list_files(token: str | None) -> list[str]:
     return list(list_repo_files(REPO_ID, repo_type="dataset", token=token))
 
 
+def _sha256(repo_id: str, filename: str, token: str | None) -> str:
+    """SHA-256 of a repo file (downloaded via the Hub; Phase 3.6)."""
+    import hashlib
+    import time
+
+    from huggingface_hub import hf_hub_download
+
+    for attempt in range(1, 4):
+        try:
+            local = hf_hub_download(repo_id=repo_id, filename=filename, repo_type="dataset", token=token)
+            h = hashlib.sha256()
+            with pathlib.Path(local).open("rb") as f:
+                for chunk in iter(lambda: f.read(8 * 1024 * 1024), b""):
+                    h.update(chunk)
+            return h.hexdigest()
+        except Exception:  # noqa: BLE001 - transient Hub errors
+            if attempt == 3:
+                raise
+            time.sleep(1.5 * attempt)
+    raise RuntimeError("unreachable")
+
+
 def _db_rows(dsn: str) -> dict[str, int]:
     from sqlalchemy import create_engine, text
 
@@ -100,7 +122,13 @@ def _rows_for(path: str, token: str | None) -> int | None:
         return None
 
 
-def build(token: str | None = None, dsn: str = DEFAULT_DSN, *, row_count: bool = False) -> dict:
+def build(
+    token: str | None = None,
+    dsn: str = DEFAULT_DSN,
+    *,
+    row_count: bool = False,
+    checksums: bool = False,
+) -> dict:
     ledger = _download_ledger(token)
     files = _list_files(token)
     shards = [f for f in files if f.startswith("shards/")]
@@ -109,6 +137,11 @@ def build(token: str | None = None, dsn: str = DEFAULT_DSN, *, row_count: bool =
     last_paths = {e.get("last_path") for e in ledger.values() if e.get("last_path")}
     referenced = sorted(p for p in shards if p in last_paths)
     unreferenced = sorted(p for p in shards if p not in last_paths)
+
+    sha: dict[str, str] = {}
+    if checksums:
+        for p in referenced:
+            sha[p] = _sha256(REPO_ID, p, token)
 
     entries: list[dict] = []
     for p in shards:
@@ -138,6 +171,7 @@ def build(token: str | None = None, dsn: str = DEFAULT_DSN, *, row_count: bool =
         "sources": {k: {"last_path": v.get("last_path"), "last_rows": v.get("last_rows")} for k, v in ledger.items()},
         "referenced_files": referenced,
         "unreferenced_files": unreferenced,
+        "sha256_referenced": sha if checksums else {},
         "reader_contract": (
             "use manifest.rows as the corpus total; for a complete snapshot import only "
             "manifest.referenced_files, applying kind=increment files in order on top of "
@@ -172,6 +206,11 @@ def main(argv: list[str] | None = None) -> int:
     ap.add_argument("--dsn", default=DEFAULT_DSN)
     ap.add_argument("--token", default=None, help="HF token (default: none; public reads)")
     ap.add_argument("--row-count", action="store_true", help="read parquet footers for per-file rows (slower)")
+    ap.add_argument(
+        "--checksums",
+        action="store_true",
+        help="compute SHA-256 of every referenced shard file (Phase 3.6; notably slower)",
+    )
     ap.add_argument("--publish", action="store_true", help="upload manifest to HF (needs write token)")
     ap.add_argument(
         "--pointer",
@@ -180,7 +219,7 @@ def main(argv: list[str] | None = None) -> int:
     )
     args = ap.parse_args(argv)
 
-    m = build(token=args.token, dsn=args.dsn, row_count=args.row_count)
+    m = build(token=args.token, dsn=args.dsn, row_count=args.row_count, checksums=args.checksums)
     manifest_path = REPORTS_DIR / f"release_manifest_{m['snapshot_id'].split('_', 2)[1]}.json"
     REPORTS_DIR.mkdir(parents=True, exist_ok=True)
     manifest_path.write_text(json.dumps(m, indent=2), encoding="utf-8")
