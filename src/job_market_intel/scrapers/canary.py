@@ -90,6 +90,8 @@ def select_canary_sources(
     limit_per_tier: int | None = 3,
     only: list[str] | None = None,
     include_disabled: bool = False,
+    shard_total: int = 0,
+    shard_idx: int = 0,
 ) -> list[tuple[str, dict[str, Any]]]:
     """Select up to ``limit_per_tier`` enabled sources per requested tier.
 
@@ -97,6 +99,13 @@ def select_canary_sources(
     Phase 2A.3 full sweep). ``include_disabled=True`` additionally allows
     explicitly listed (``only``) sources even when disabled -- used by the
     Phase 2A.6 revive path to probe a quarantined source before re-enabling.
+
+    Round-robin sweep sharding (Phase 2A.7): when ``shard_total > 0``, the
+    per-tier bucket is reduced to every ``shard_total``-th enabled source
+    starting at offset ``shard_idx``. ``--shard-total 6 --shard-idx 3`` on
+    consecutive days walks the ~10,800 generic configs in six ~1,800-site
+    batches without overlap. Sharding composes with ``limit_per_tier``
+    (shard first, then cap) and is ignored when ``only`` pins exact codes.
     """
     only_set = {c.strip() for c in (only or []) if c.strip()}
     # An explicit --only list means "exactly these sources"; the per-tier
@@ -109,6 +118,7 @@ def select_canary_sources(
         if t not in TIERS:
             raise ValueError(f"Unknown tier {t!r}; expected one of {TIERS + ('all',)}")
         bucket: list[tuple[str, dict[str, Any]]] = []
+        position = 0
         for src in sources:
             if not src.get("enabled") and not (include_disabled and only_set and str(src.get("code", "")) in only_set):
                 continue
@@ -117,6 +127,10 @@ def select_canary_sources(
                 continue
             if classify_tier(src) != t:
                 continue
+            if shard_total > 0 and not only_set and position % shard_total != shard_idx:
+                position += 1
+                continue
+            position += 1
             bucket.append((t, src))
             if limit_per_tier is not None and not full and len(bucket) >= limit_per_tier:
                 break

@@ -76,6 +76,29 @@ def test_select_canary_include_disabled_revive_path() -> None:
     assert [(t, s["code"]) for t, s in revived] == [("browser", "indeed")]
 
 
+def test_round_robin_shards_cover_all_without_overlap() -> None:
+    """Phase 2A.7: N shards each take every N-th source; union = all, disjoint."""
+    extra = [
+        {"code": f"g{i}", "group": "html", "script": "scripts/run_html_scraper.py", "enabled": True}
+        for i in range(9)  # 9 generic sources + site_a/site_b from SAMPLE
+    ]
+    sources = SAMPLE_SOURCES + extra
+    shards = [
+        {
+            s["code"]
+            for _, s in select_canary_sources(sources, tier="all", limit_per_tier=None, shard_total=3, shard_idx=i)
+        }
+        for i in range(3)
+    ]
+    union = set().union(*shards)
+    all_enabled = {s["code"] for s in sources if s.get("enabled")}
+    assert union == all_enabled  # every enabled source covered
+    for i, a in enumerate(shards):  # disjoint shards (no double-probe per cycle)
+        for b in shards[i + 1 :]:
+            assert not (a & b)
+    assert len(shards[0]) > 0
+
+
 def test_build_canary_command_caps_jobs() -> None:
     cmd_api, env_api = build_canary_command(SAMPLE_SOURCES[0], python_exe="py")
     # script path resolved to the repo root, not the caller's CWD

@@ -64,6 +64,14 @@ def main(argv: list[str] | None = None) -> int:
         action="store_true",
         help="allow --only to probe disabled (quarantined) sources; revive path",
     )
+    ap.add_argument(
+        "--shard-total",
+        type=int,
+        default=0,
+        metavar="N",
+        help="Phase 2A.7 rotating sweep: split each tier into N round-robin shards",
+    )
+    ap.add_argument("--shard-idx", type=int, default=0, metavar="i", help="run shard i (0..N-1) of the sweep")
     ap.add_argument("--timeout", type=int, default=45)
     ap.add_argument("--min-ok-ratio", type=float, default=0.5)
     ap.add_argument("--dry-run", action="store_true")
@@ -81,10 +89,13 @@ def main(argv: list[str] | None = None) -> int:
         limit_per_tier=limit,
         only=args.only,
         include_disabled=args.include_disabled,
+        shard_total=args.shard_total,
+        shard_idx=args.shard_idx,
     )
 
+    shard_note = f", shard {args.shard_idx}/{args.shard_total}" if args.shard_total else ""
     full = "" if limit is None else f" (limit {limit}/tier)"
-    print(f"Selected {len(selected)} canary source(s) (tier={args.tier}, dry_run={args.dry_run}){full}:")
+    print(f"Selected {len(selected)} canary source(s) (tier={args.tier}, dry_run={args.dry_run}){full}{shard_note}:")
     for tier, src in selected:
         print(f"  - [{tier}] {src['code']} -> {src['script']}")
 
