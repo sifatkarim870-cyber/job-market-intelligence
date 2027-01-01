@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import subprocess
+from pathlib import Path
 from unittest.mock import patch
 
 from job_market_intel.scrapers.canary import (
@@ -67,13 +68,36 @@ def test_select_canary_only_list_is_not_truncated_by_limit() -> None:
     assert [s["code"] for _, s in picked] == ["api_a", "api_b", "api_c"]
 
 
+def test_select_canary_include_disabled_revive_path() -> None:
+    """--only + --include-disabled lets a quarantined source be probed."""
+    disabled_only = select_canary_sources(SAMPLE_SOURCES, tier="all", only=["indeed"])
+    assert disabled_only == []  # ignored without include_disabled
+    revived = select_canary_sources(SAMPLE_SOURCES, tier="all", only=["indeed"], include_disabled=True)
+    assert [(t, s["code"]) for t, s in revived] == [("browser", "indeed")]
+
+
 def test_build_canary_command_caps_jobs() -> None:
     cmd_api, env_api = build_canary_command(SAMPLE_SOURCES[0], python_exe="py")
-    assert cmd_api == ["py", "scripts/run_remoteok_scraper.py", "--no-db"]
+    # script path resolved to the repo root, not the caller's CWD
+    assert cmd_api == [
+        "py",
+        str(Path(__file__).resolve().parents[3] / "scripts" / "run_remoteok_scraper.py"),
+        "--no-db",
+    ]
+    assert Path(cmd_api[1]).is_absolute()
     assert env_api["REMOTEOK_MAX"] == "3"
 
     cmd_html, _ = build_canary_command(SAMPLE_SOURCES[3], python_exe="py")
-    assert cmd_html == ["py", "scripts/run_html_scraper.py", "--source", "site_a", "--max-jobs", "3", "--no-db"]
+    assert cmd_html == [
+        "py",
+        str(Path(__file__).resolve().parents[3] / "scripts" / "run_html_scraper.py"),
+        "--source",
+        "site_a",
+        "--max-jobs",
+        "3",
+        "--no-db",
+    ]
+    assert "site_a" in cmd_html
 
 
 def test_classify_canary_output_variants() -> None:

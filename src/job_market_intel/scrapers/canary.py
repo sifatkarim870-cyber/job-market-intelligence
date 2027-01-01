@@ -89,11 +89,14 @@ def select_canary_sources(
     tier: str = "all",
     limit_per_tier: int | None = 3,
     only: list[str] | None = None,
+    include_disabled: bool = False,
 ) -> list[tuple[str, dict[str, Any]]]:
     """Select up to ``limit_per_tier`` enabled sources per requested tier.
 
     ``limit_per_tier=None`` selects **every** enabled source per tier (the
-    Phase 2A.3 full sweep).
+    Phase 2A.3 full sweep). ``include_disabled=True`` additionally allows
+    explicitly listed (``only``) sources even when disabled -- used by the
+    Phase 2A.6 revive path to probe a quarantined source before re-enabling.
     """
     only_set = {c.strip() for c in (only or []) if c.strip()}
     # An explicit --only list means "exactly these sources"; the per-tier
@@ -107,7 +110,7 @@ def select_canary_sources(
             raise ValueError(f"Unknown tier {t!r}; expected one of {TIERS + ('all',)}")
         bucket: list[tuple[str, dict[str, Any]]] = []
         for src in sources:
-            if not src.get("enabled"):
+            if not src.get("enabled") and not (include_disabled and only_set and str(src.get("code", "")) in only_set):
                 continue
             code = str(src.get("code", ""))
             if only_set and code not in only_set:
@@ -115,7 +118,7 @@ def select_canary_sources(
             if classify_tier(src) != t:
                 continue
             bucket.append((t, src))
-            if not full and len(bucket) >= limit_per_tier:
+            if limit_per_tier is not None and not full and len(bucket) >= limit_per_tier:
                 break
         selected.extend(bucket)
     return selected
@@ -127,18 +130,22 @@ def build_canary_command(source: dict[str, Any], *, python_exe: str | None = Non
     script = str(source["script"])
     code = str(source["code"])
     env = os.environ.copy()
-    env["PYTHONPATH"] = str(Path("src").resolve())
+    # Script paths in config/sources.json are repo-relative ("scripts/run_x.py");
+    # resolve against the repo root so the subprocess works from any CWD.
+    repo_root = Path(__file__).resolve().parents[3]
+    script_path = Path(script) if Path(script).is_absolute() else (repo_root / script)
+    env["PYTHONPATH"] = str(repo_root / "src")
 
     max_env = source.get("max_env")
     if max_env:
         env[str(max_env)] = "3"
 
     if script.endswith("run_html_scraper.py"):
-        cmd = [py, script, "--source", code, "--max-jobs", "3", "--no-db"]
+        cmd = [py, str(script_path), "--source", code, "--max-jobs", "3", "--no-db"]
     elif script.endswith("run_browser_scraper.py"):
-        cmd = [py, script, "--source", code, "--max-jobs", "3", "--no-db"]
+        cmd = [py, str(script_path), "--source", code, "--max-jobs", "3", "--no-db"]
     else:
-        cmd = [py, script, "--no-db"]
+        cmd = [py, str(script_path), "--no-db"]
     return cmd, env
 
 

@@ -59,6 +59,11 @@ def main(argv: list[str] | None = None) -> int:
     #: 0 = every enabled source in the tier (full sweep); >0 = that many.
     ap.add_argument("--limit-per-tier", type=int, default=2, metavar="N|0")
     ap.add_argument("--only", action="append", default=[])
+    ap.add_argument(
+        "--include-disabled",
+        action="store_true",
+        help="allow --only to probe disabled (quarantined) sources; revive path",
+    )
     ap.add_argument("--timeout", type=int, default=45)
     ap.add_argument("--min-ok-ratio", type=float, default=0.5)
     ap.add_argument("--dry-run", action="store_true")
@@ -75,6 +80,7 @@ def main(argv: list[str] | None = None) -> int:
         tier=args.tier,
         limit_per_tier=limit,
         only=args.only,
+        include_disabled=args.include_disabled,
     )
 
     full = "" if limit is None else f" (limit {limit}/tier)"
