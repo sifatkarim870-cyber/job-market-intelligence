@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+import json
 import re
 from typing import Any
 from urllib.parse import urlparse
@@ -257,6 +258,7 @@ class HtmlScraperPipeline:
                 if session_id is not None:
                     self._write_failed_scrapes(session, session_id, source_id, fetch_failures)
                 self._write_source_statistics(session, source_id, result)
+                self._write_scraper_log(session, session_id, source_id, result, report)
                 if session_id is not None:
                     repo.finish_scraping_session(
                         session,
@@ -269,6 +271,56 @@ class HtmlScraperPipeline:
                     )
         except Exception as exc:  # noqa: BLE001
             logger.warning("telemetry write failed for {}: {}", self._source_code, exc)
+
+    @staticmethod
+    def _write_scraper_log(
+        session: Any,
+        session_id: int | None,
+        source_id: int | None,
+        result: HtmlScraperPipelineRunResult,
+        report: Any,
+    ) -> None:
+        """Append one ops.scraper_logs row per run (Phase 2B.2 telemetry).
+
+        The table exists in the base schema but had no writer. Schema
+        invariants (discovered live 2027-01-01): session_id is NOT NULL (FK ->
+        ops.scraping_sessions) and log_level is a lowercase enum
+        (debug/info/warning/error/critical). A row is only written when a
+        session is available.
+        """
+        if session_id is None:
+            return
+        passed = bool(report.passed)
+        level = "info" if passed else "warning"
+        issues = list(getattr(result, "issues", None) or [])
+        detail = "; ".join(str(i) for i in issues[:3])
+        session.execute(
+            text(
+                "INSERT INTO ops.scraper_logs "
+                "(session_id, log_level, message, context) "
+                "VALUES (:sid, :level, :msg, :ctx)"
+            ),
+            {
+                "sid": session_id,
+                "level": level,
+                "msg": (
+                    f"scrape validation={'passed' if passed else 'failed'} for source_id={source_id}: "
+                    f"raw={result.raw_count} parsed={result.parsed_count} "
+                    f"cleaned={result.cleaned_count} fetch_failures={result.fetch_failures}"
+                )
+                + (f"; issues: {detail}" if detail else ""),
+                "ctx": json.dumps(
+                    {
+                        "source_id": source_id,
+                        "raw": result.raw_count,
+                        "parsed": result.parsed_count,
+                        "cleaned": result.cleaned_count,
+                        "validation_passed": passed,
+                        "fetch_failures": result.fetch_failures,
+                    }
+                ),
+            },
+        )
 
     @staticmethod
     def _classify_failure(message: str) -> tuple[str, int | None]:
