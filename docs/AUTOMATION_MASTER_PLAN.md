@@ -139,7 +139,7 @@
 
 ## Phase 3 — Atomic, Versioned Hugging Face Releases
 
-- [ ] **3.1 Manifest design** — `release_manifest.json`: `{snapshot_id, generated_at, rows, sha256 per file, full_shards[], increments[], schema_version}`.
+- [x] **3.1 Manifest design** — **DONE 2027-01-01.** `scripts/publish_release_manifest.py` builds `release_manifest_<date>.json` (CWD-independent, no token needed, optionally `--publish` to HF): `snapshot_id`, `generated_at`, `rows` (= local `core.jobs`), `canonical_rows`, `schema_version` (= migrations count, now 27), `bytes`, full `shards[]` with `kind` (full `part-0` vs increment) + `referenced` flags, `sources{}` (ledger copy), `referenced_files`/`unreferenced_files`, and a `reader_contract` ("use manifest.rows; import only referenced files, increments on top of fulls; never glob `shards/**/*`"). **Live 2027-01-01:** rows 983,097 (canonical 946,024) · schema v27 · 21,808 shards = 11,074 referenced + **10,734 unreferenced** (ledger now points at increments; full `part-0` are the unreferenced staging). Tests: `test_publish_release_manifest.py` (4, fakes Hub/DB). ruff clean.
 - [ ] **3.2 Full + delta semantics** — one immutable full snapshot per weekly release; increments beside it; `last_rows` = shard rows only (never corpus total).
 - [ ] **3.3 Guarded pruning** — delete 21,187 unreferenced files (incl. 10,708 stale `part-0`) only after manifest verification.
 - [ ] **3.4 Parity tooling** — manifest-driven `verify_local_hf_parity.py`; fail on duplicate identities; snapshots row counts.
