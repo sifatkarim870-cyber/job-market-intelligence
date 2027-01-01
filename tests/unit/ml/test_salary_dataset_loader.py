@@ -80,6 +80,9 @@ def test_sql_bounds_both_min_and_max_and_excludes_non_job():
     assert "excluded_non_job" in sql
     assert session.last_params["min_salary"] == SALARY_MIN_USD
     assert session.last_params["max_salary"] == SALARY_MAX_USD
+    # Phase 5.4: future-dated rows must be excluded by the default max_date
+    assert "j.posting_date <= :max_date" in sql
+    assert session.last_params["max_date"] == date.today()
     assert not df.empty and len(df) == 1
 
 
@@ -116,11 +119,27 @@ def test_result_is_sorted_and_carries_annual_mid_usd():
         {"min_salary": 0},
         {"min_salary": 1_000_000, "max_salary": 1_000},
         {"limit": 0},
+        {"min_date": date(2026, 1, 1), "max_date": date(2025, 1, 1)},  # Phase 5.4: max before min
     ],
 )
 def test_invalid_parameters_are_rejected(kwargs):
     with pytest.raises(ValueError):
         load_salary_dataset(_FakeSession([]), **kwargs)
+
+
+def test_explicit_max_date_bounds_posting_date():
+    """Phase 5.4: a caller-supplied max_date is bound in SQL (the fake session
+    doesn't implement WHERE, so we assert the SQL contract, not row filtering)."""
+    rows = [
+        _row(1, date(2026, 12, 31), 60_000),
+        _row(2, date(2027, 1, 15), 70_000),  # future-dated -> must be excluded by SQL
+        _row(3, date(2026, 12, 1), 80_000),
+    ]
+    session = _FakeSession(list(reversed(rows)))
+    df = load_salary_dataset(session, limit=10, max_date=date(2027, 1, 1))
+    assert "j.posting_date <= :max_date" in session.last_sql
+    assert session.last_params["max_date"] == date(2027, 1, 1)
+    assert len(df) == 3  # the fake passes everything; real WHERE applies max_date
 
 
 def test_split_never_straddles_a_posting_date():

@@ -25,11 +25,12 @@ def load_salary_dataset(
     limit: int | None = None,
     min_salary: float = SALARY_MIN_USD,
     max_salary: float = SALARY_MAX_USD,
+    max_date: date | None = None,
 ) -> pd.DataFrame:
     """Load deduplicated, USD-normalized salary postings from PostgreSQL.
 
     Sample definition (P3.1, documented so consumers know exactly what they
-    get):
+    get; Phase 5.4 adds ``max_date``):
 
     * deduplicated: ``j.is_duplicate_of IS NULL``;
     * a real posting: ``title_classification_status <> 'excluded_non_job'``;
@@ -39,7 +40,11 @@ def load_salary_dataset(
       (default 1,000–1,000,000), so an unbounded or over-threshold
       ``normalized_annual_max_usd`` cannot leak in; ``is_salary_outlier`` rows
       are excluded as a belt-and-suspenders guard;
-    * ``posting_date >= min_date``.
+    * ``posting_date >= min_date``;
+    * ``posting_date <= max_date`` (Phase 5.4, default today). The corpus
+      contains **future-dated postings**; ``most_recent`` sampling must not
+      select them because they are not yet "observed" (the 2026-12-29
+      benchmark's 25k window reached 2027-02-01 -- a real sample defect).
 
     When ``limit`` is set, the sample is the **most recent** ``limit``
     postings (``ORDER BY posting_date DESC``), not the oldest: the old
@@ -56,6 +61,9 @@ def load_salary_dataset(
     limit_n = int(limit) if limit is not None else None
     if limit_n is not None and limit_n < 1:
         raise ValueError("limit must be >= 1")
+    max_date = max_date or date.today()
+    if max_date < min_date:
+        raise ValueError("max_date must be >= min_date")
 
     recent = limit_n is not None
     order = "j.posting_date DESC, j.job_id DESC" if recent else "j.posting_date ASC, j.job_id ASC"
@@ -93,6 +101,7 @@ def load_salary_dataset(
             WHERE j.is_duplicate_of IS NULL
               AND COALESCE(j.title_classification_status, '') <> 'excluded_non_job'
               AND j.posting_date >= :min_date
+              AND j.posting_date <= :max_date
               AND sal.salary_disclosed = true
               AND sal.normalized_annual_min_usd IS NOT NULL
               AND sal.normalized_annual_min_usd BETWEEN :min_salary AND :max_salary
@@ -105,6 +114,7 @@ def load_salary_dataset(
             ),
             {
                 "min_date": min_date,
+                "max_date": max_date,
                 "min_salary": min_salary,
                 "max_salary": max_salary,
             },

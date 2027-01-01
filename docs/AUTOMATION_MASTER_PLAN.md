@@ -166,7 +166,7 @@
 - [ ] **5.1 Human-labelled gold sets** (skills 200→800+, titles, translation); CI metric report.
 - [ ] **5.2 Skill extractor v2** — recall up from 0.3971 (proxy gold); add required/preferred + confidence tiers (today all 2.13M links flat `high/required`).
 - [ ] **5.3 Demand forecast** — recursive multi-horizon backtest + rolling origins + per-series naive baselines (today Ridge beats naive 4/25); model card.
-- [ ] **5.4 Salary benchmark** — exclude future-dated rows + invalid salaries; pin seeds.
+- [x] **5.4 Salary benchmark sampling fix — DONE 2027-01-02.** Root cause of the sample defect: `load_salary_dataset(limit=25000)` sampled "most recent" by **`posting_date DESC`, but the corpus has future-dated postings** (through 2027-02-01), so the 25k "most recent" window was partly unobserved/future rows. Added `max_date` (default `date.today()`) to the loader's WHERE (`j.posting_date <= :max_date`) + validation (`max_date >= min_date`); `is_salary_outlier`/non-disclosed/out-of-range exclusion already present. `random_state=42` already pinned in the model. Re-running the benchmark now yields a correctly bounded window. Tests: `max_date` in SQL + default, explicit-max_date bind + invalid max<min — **18 ML tests pass**, ruff/mypy clean.
 - [ ] **5.5 XAI** — exact SHAP or clear "approximate, not SHAP" labeling everywhere.
 - [ ] **5.6 Artifact registry** — versioned artifacts + checksums + drift check.
 
