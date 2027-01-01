@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+import pathlib
 import threading
 import time
 from dataclasses import dataclass
@@ -10,6 +11,10 @@ from typing import Any
 from sqlalchemy import text
 
 from job_market_intel.db.engine import get_engine
+
+#: Repo-root reports directory, anchored to this module so dashboard reads work
+#: regardless of the process CWD (Phase 2B.4; the canary runner writes here).
+REPORTS_DIR = pathlib.Path(__file__).resolve().parents[3] / "reports"
 
 _CACHE_LOCK = threading.Lock()
 _CACHE: dict[tuple[Any, ...], tuple[float, Any]] = {}
@@ -648,16 +653,45 @@ def get_daily_skill_demand(limit: int = 30, force: bool = False) -> dict[str, An
 def get_ml_benchmark_summary() -> dict[str, Any]:
     """Return the latest saved ML benchmark JSON if present."""
     import json
-    from pathlib import Path
 
-    path = Path("reports/ml_artifacts/salary_benchmark.json")
+    path = REPORTS_DIR / "ml_artifacts" / "salary_benchmark.json"
     if not path.is_file():
         return {"status": "not_run", "results": []}
     return json.loads(path.read_text(encoding="utf-8"))
 
 
 def get_scraper_health(stale_hours: int = 6, force: bool = False) -> dict[str, Any]:
-    """Return scraper session health, recent failures, and stale ``running`` counts."""
+    """Return scraper session health, recent failures, stale ``running`` counts,
+    the latest canary verdict summary, and the last scraper_logs rows (Phase 2B.4)."""
+
+    def _latest_canary() -> dict[str, Any]:
+        import json as _json
+
+        # Anchored to the module; the canary runner writes reports/ under the
+        # repo root, so a CWD-indifferent lookup never misses it.
+        canaries = sorted(REPORTS_DIR.glob("canary_*.json"))
+        if not canaries:
+            return {"present": False, "counts": {}, "results": []}
+        blob = _json.loads(canaries[-1].read_text(encoding="utf-8"))
+        counts = dict(blob.get("counts") or {})
+        results = blob.get("results") or []
+        non_ok = [r for r in results if r.get("status") != "OK"]
+        return {
+            "present": True,
+            "file": canaries[-1].name,
+            "counts": counts,
+            "total": len(results),
+            "non_ok": [{"code": r.get("code"), "status": r.get("status")} for r in non_ok[:25]],
+        }
+
+    def _recent_logs(limit: int = 10) -> list[dict[str, Any]]:
+        engine = get_engine()
+        with engine.connect() as conn:
+            rows = conn.execute(
+                text("SELECT log_level, message, logged_at FROM ops.scraper_logs ORDER BY logged_at DESC LIMIT :limit"),
+                {"limit": limit},
+            ).all()
+        return [{"level": str(r[0]), "message": str(r[1]), "logged_at": str(r[2])} for r in rows]
 
     def _run() -> dict[str, Any]:
         engine = get_engine()
@@ -704,6 +738,8 @@ def get_scraper_health(stale_hours: int = 6, force: bool = False) -> dict[str, A
             "unresolved_failures": [
                 {"error_type": str(r[0]), "http_status": r[1], "count": int(r[2])} for r in recent_failures
             ],
+            "latest_canary": _latest_canary(),
+            "recent_scraper_logs": _recent_logs(),
         }
 
     return _cached(("scraper_health", stale_hours), DEFAULT_TTL_SECONDS, _run, force=force)

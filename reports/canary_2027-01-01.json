@@ -1,0 +1,35 @@
+{
+  "generated_at": "2027-01-01T10:13:03.329331+00:00",
+  "counts": {
+    "OK": 3
+  },
+  "results": [
+    {
+      "code": "remoteok",
+      "tier": "api",
+      "status": "OK",
+      "duration_s": 11.31,
+      "postings_count": 100,
+      "returncode": 0,
+      "detail": "\u001b[32m2027-01-01 16:12:52\u001b[0m | \u001b[1mINFO    \u001b[0m | \u001b[36mjob_market_intel.cleaning.remoteok_cleaner\u001b[0m:\u001b[36mclean_jobs\u001b[0m:\u001b[36m238\u001b[0m - \u001b[1mRemoteOK cleaning complete: 100 cleaned, 0 failed, 100 total records.\u001b[0m | \u001b[32m2027-01-01 16:12:5"
+    },
+    {
+      "code": "remotive",
+      "tier": "api",
+      "status": "OK",
+      "duration_s": 5.75,
+      "postings_count": 9,
+      "returncode": 0,
+      "detail": "\u001b[32m2027-01-01 16:12:57\u001b[0m | \u001b[1mINFO    \u001b[0m | \u001b[36mjob_market_intel.cleaning.remotive_cleaner\u001b[0m:\u001b[36mclean_jobs\u001b[0m:\u001b[36m199\u001b[0m - \u001b[1mRemotive cleaning complete: 9 cleaned, 0 failed, 9 total records.\u001b[0m | \u001b[32m2027-01-01 16:12:57\u001b[0"
+    },
+    {
+      "code": "greenhouse",
+      "tier": "api",
+      "status": "OK",
+      "duration_s": 5.11,
+      "postings_count": 3,
+      "returncode": 0,
+      "detail": "\u001b[32m2027-01-01 16:13:02\u001b[0m | \u001b[33m\u001b[1mWARNING \u001b[0m | \u001b[36mjob_market_intel.scrapers.greenhouse.client\u001b[0m:\u001b[36mfetch_all\u001b[0m:\u001b[36m182\u001b[0m - \u001b[33m\u001b[1mfetched 8 records, trimming to the 3-row budget\u001b[0m | \u001b[32m2027-01-01 16:13:02\u001b[0m | \u001b[33"
+    }
+  ]
+}

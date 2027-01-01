@@ -89,10 +89,13 @@ def test_get_ml_benchmark_summary_reads_or_reports_not_run(monkeypatch, tmp_path
 
     from job_market_intel.dashboard import queries as q
 
-    artifact = tmp_path / "reports" / "ml_artifacts" / "salary_benchmark.json"
-    artifact.parent.mkdir(parents=True)
+    # REPORTS_DIR is anchored to the module (CWD-independent, Phase 2B.4);
+    # redirect it to tmp_path for this test.
+    monkeypatch.setattr(q, "REPORTS_DIR", tmp_path)
+    artifact = tmp_path / "ml_artifacts" / "salary_benchmark.json"
+    artifact.parent.mkdir(parents=True, exist_ok=True)
     artifact.write_text(json.dumps({"best_model": "hist_gbrt"}), encoding="utf-8")
-    monkeypatch.chdir(tmp_path)
+
     assert q.get_ml_benchmark_summary() == {"best_model": "hist_gbrt"}
 
     artifact.unlink()
