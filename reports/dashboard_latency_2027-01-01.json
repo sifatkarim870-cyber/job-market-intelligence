@@ -1,0 +1,52 @@
+{
+  "generated_at": "2027-01-01T18:14:05.511214+00:00",
+  "rows_db_note": "983097 (core.jobs, 2027-01-01)",
+  "budget": {
+    "total_seconds": 90.0,
+    "worst_seconds": 45.0
+  },
+  "total_seconds": 87.36,
+  "worst_seconds": 28.53,
+  "results": [
+    {
+      "query": "filter_options",
+      "seconds": 17.04,
+      "status": "ok"
+    },
+    {
+      "query": "overview",
+      "seconds": 28.53,
+      "status": "ok"
+    },
+    {
+      "query": "skills_and_roles",
+      "seconds": 21.61,
+      "status": "ok"
+    },
+    {
+      "query": "salary_insights",
+      "seconds": 10.34,
+      "status": "ok"
+    },
+    {
+      "query": "pipeline_health",
+      "seconds": 8.93,
+      "status": "ok"
+    },
+    {
+      "query": "daily_skill_demand",
+      "seconds": 0.86,
+      "status": "ok"
+    },
+    {
+      "query": "scraper_health",
+      "seconds": 0.04,
+      "status": "ok"
+    },
+    {
+      "query": "ml_benchmark",
+      "seconds": 0.01,
+      "status": "ok"
+    }
+  ]
+}
