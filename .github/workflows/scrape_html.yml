@@ -179,6 +179,17 @@ jobs:
             --hard-max-minutes 78 \
             --rotation-offset "${{ needs.prepare.outputs.rotation }}"
 
+      - name: Schema parity gate (migrations vs restored CI DB)
+        # Phase 2B.1: every table the base schema + migrations/ declare must
+        # exist in the ephemeral DB after restore. The state snapshot ships
+        # schema.sql from the laptop of record; if a migration was written but
+        # not applied/published, this gate fails fast with a clear message
+        # instead of every scraper dying on "relation ... does not exist".
+        if: always()
+        env:
+          DATABASE_URL: postgresql+psycopg://postgres:postgres@localhost:5432/jmi_ci
+        run: uv run python scripts/check_schema_parity.py --db --dsn "$DATABASE_URL"
+
       - name: Did the shard persist any rows?
         id: persisted
         if: always()
@@ -270,3 +281,4 @@ jobs:
           set -e
           cat watchdog_output.txt
           exit $rc
+
