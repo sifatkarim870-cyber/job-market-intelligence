@@ -146,24 +146,57 @@ def build(token: str | None = None, dsn: str = DEFAULT_DSN, *, row_count: bool =
     }
 
 
+def build_pointer(m: dict) -> dict:
+    """Phase 3.2: the minimal release pointer -- what a reader should pin.
+
+    One immutable full snapshot per release + deltas beside it. The pointer
+    names the snapshot and lists the authoritative files; consumers should
+    import exactly survey these lists (fulls, then increments in order) and
+    use ``rows`` as the corpus total -- never a blind shards/** glob.
+    """
+    return {
+        "current_release": m["snapshot_id"],
+        "generated_at": m["generated_at"],
+        "rows": m["rows"],
+        "canonical_rows": m["canonical_rows"],
+        "schema_version": m["schema_version"],
+        "full_parts": m["full_parts"],
+        "increment_parts": m["increment_parts"],
+        "manifest_file": f"release_manifest_{m['snapshot_id'].split('_', 2)[1]}.json",
+        "reader_contract": m["reader_contract"],
+    }
+
+
 def main(argv: list[str] | None = None) -> int:
     ap = argparse.ArgumentParser(description=__doc__)
     ap.add_argument("--dsn", default=DEFAULT_DSN)
     ap.add_argument("--token", default=None, help="HF token (default: none; public reads)")
     ap.add_argument("--row-count", action="store_true", help="read parquet footers for per-file rows (slower)")
     ap.add_argument("--publish", action="store_true", help="upload manifest to HF (needs write token)")
+    ap.add_argument(
+        "--pointer",
+        action="store_true",
+        help="also write + (optionally publish) current_release.json (Phase 3.2)",
+    )
     args = ap.parse_args(argv)
 
     m = build(token=args.token, dsn=args.dsn, row_count=args.row_count)
-    path = REPORTS_DIR / f"release_manifest_{m['snapshot_id'].split('_', 2)[1]}.json"
+    manifest_path = REPORTS_DIR / f"release_manifest_{m['snapshot_id'].split('_', 2)[1]}.json"
     REPORTS_DIR.mkdir(parents=True, exist_ok=True)
-    path.write_text(json.dumps(m, indent=2), encoding="utf-8")
-    print(f"wrote {path}")
+    manifest_path.write_text(json.dumps(m, indent=2), encoding="utf-8")
+    print(f"wrote {manifest_path}")
     print(
         f"rows={m['rows']} (canonical {m['canonical_rows']}) | schema v{m['schema_version']} | "
         f"ledger entries {len(m['sources'])} | shards {len(m['shards'])} "
         f"(referenced {len(m['referenced_files'])}, unreferenced {len(m['unreferenced_files'])})"
     )
+
+    pointer_path = None
+    if args.pointer:
+        pointer = build_pointer(m)
+        pointer_path = REPORTS_DIR / "current_release.json"
+        pointer_path.write_text(json.dumps(pointer, indent=2), encoding="utf-8")
+        print(f"wrote {pointer_path}")
 
     if args.publish:
         from huggingface_hub import HfApi
@@ -172,10 +205,22 @@ def main(argv: list[str] | None = None) -> int:
         if not token:
             print("--publish needs a token (HF_TOKEN/CORPUS_HF_TOKEN or --token)", file=sys.stderr)
             return 2
-        HfApi(token=token).upload_file(
-            path_or_fileobj=str(path), path_in_repo="release_manifest.json", repo_id=REPO_ID, repo_type="dataset"
+        api = HfApi(token=token)
+        api.upload_file(
+            path_or_fileobj=str(manifest_path),
+            path_in_repo="release_manifest.json",
+            repo_id=REPO_ID,
+            repo_type="dataset",
         )
         print("published release_manifest.json to HF")
+        if pointer_path is not None:
+            api.upload_file(
+                path_or_fileobj=str(pointer_path),
+                path_in_repo="current_release.json",
+                repo_id=REPO_ID,
+                repo_type="dataset",
+            )
+            print("published current_release.json to HF")
     return 0
 
 

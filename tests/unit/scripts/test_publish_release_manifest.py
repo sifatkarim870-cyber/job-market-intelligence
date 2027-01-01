@@ -79,10 +79,23 @@ def test_manifest_reader_contract_present(monkeypatch):
 
 def test_latest_manifest_lookup(tmp_path):
     (tmp_path / "release_manifest_2027-01-01.json").write_text("{}", encoding="utf-8")
-    monkeypatch = type("P", (), {})()
     old = m.REPORTS_DIR
     m.REPORTS_DIR = tmp_path
     try:
         assert m.latest_manifest().name == "release_manifest_2027-01-01.json"
     finally:
         m.REPORTS_DIR = old
+
+
+def test_pointer_names_snapshot_and_lists_parts(monkeypatch):
+    manifest = _test_build(monkeypatch)
+    ptr = m.build_pointer(manifest)
+    assert ptr["current_release"] == manifest["snapshot_id"]
+    assert ptr["rows"] == 950
+    assert set(ptr["full_parts"]) == {
+        "shards/source=a/dt=2026-12-31/part-0.parquet",
+        "shards/source=b/dt=2027-01-01/part-0.parquet",
+    }
+    assert "part-20270101T000000Z.parquet" in ptr["increment_parts"][0]
+    assert "manifest_file" in ptr
+    assert "reader_contract" in ptr
