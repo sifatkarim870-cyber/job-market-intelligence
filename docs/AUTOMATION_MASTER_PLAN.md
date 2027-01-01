@@ -85,8 +85,8 @@
 
 ## Phase 1 — Data Integrity & Quality Gates
 
-- [ ] **1.1 Salary quarantine** — `is_valid_salary` flag + CHECK constraints; quarantine 6,278 nonpositive, 23,282 null/≤0-bound, 344 outlier rows; re-normalize; fix 118 no-currency rows.
-- [ ] **1.2 DQ scorecard** — SQL view + auto-report per source/day (titles, category, industry, country, dates, salary, dup rate, skills, employers).
+- [x] **1.1 Salary quarantine** — **DONE 2027-01-01.** `migrations/add_salary_validity_flag.sql` applied to the live DB: new `salary.job_salaries.is_salary_valid` (NOT NULL DEFAULT FALSE), idempotent backfill, one-direction CHECK (`valid` ⟹ disclosed + both normalized bounds > 0 + NOT outlier), partial index. Live result: **151,836 valid / 827,694 quarantined, 0 CHECK violations, 0 flag-vs-predicate mismatches**. `salary_is_valid()` helper added (mirrors the SQL predicate) and wired into all four salary write/update paths (`job_repository` INSERT + unchanged + changed UPDATE; `merge_incoming_shards` INSERT). Tests: `salary_is_valid` unit suite + `test_salary_dq_phase1.py` — 153 salary/repo/merge tests pass. Nothing deleted; raw values untouched (quarantine semantics).
+- [x] **1.2 DQ scorecard** — **DONE 2027-01-01.** `migrations/add_dq_scorecard_view.sql`: `analytics.v_dq_scorecard` (per-source, canonical jobs, 11,061 sources / 946,024 jobs) + `scripts/publish_dq_scorecard.py` writes `reports/dq_scorecard_<date>.{md,json}` (corpus rates: title 43.3%, category 24.5%, industry 0%, country 60.2%, date-source 81.9%, description 99.6%, skills 45.9%, salary disclosed 18.4%, **salary valid 85.5% of disclosed**). Tests: 6 (`test_salary_dq_phase1.py`), ruff/mypy clean.
 - [ ] **1.3 Geography** — raise resolved-country share (374,311 location-but-no-country → target >85%); decide `ref.industries` (empty) policy.
 - [ ] **1.4 Date provenance** — future-dated flagging (12 rows today); keep posting vs first-seen separation.
 - [ ] **1.5 Company resolution** — cut placeholder share (88,164 / 9.4%).

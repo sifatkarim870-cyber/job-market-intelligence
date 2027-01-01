@@ -249,14 +249,16 @@ All six stages are conservative by design: they **propose**, a human approves.
 | Geographic resolution | split `"Berlin, Germany · Remote"` → `ref.locations` | 555,156 rows with country (120 countries); 374,311 location-but-no-country |
 | Title classification | local embeddings → 2,192-title taxonomy, calibrated 0.78 threshold | 409,858 matched (43.7%); 525,211 no_match (56.0%); 3,242 excluded |
 
-**Salary caveat (verified 2026-12-31):** of 934,743 distinct jobs in
-`salary.job_salaries`, **6,278 rows have a nonpositive normalized bound**
-(zero min 6,288; zero max 5,937; both zero 6,065), **23,282 disclosed rows have
-a null or ≤0 bound**, and 344 rows are outlier-flagged (188 >$1M, 122 period
-mislabel, 34 currency mislabel) with maxima of **$469,024,196.94 /
-$526,240,000** (530 rows >$500k). Downstream consumers must filter on
-`is_salary_outlier` and bounds; the warehouse itself keeps flagged values.
-Quarantining invalid salary rows is Roadmap Phase 1.
+**Salary caveat (P1.1 quarantine applied 2027-01-01).** `salary.job_salaries`
+has **178,224 disclosed rows**; **151,836 (85.5% of disclosed) are
+`is_salary_valid`** — disclosed, both normalized bounds strictly positive, and
+not outlier-flagged. Everything else is `is_salary_valid = FALSE` (quarantined,
+never deleted): 7,407 nonpositive bounds, 18,589 disclosed with a NULL
+normalized bound, 397 outlier-flagged (242 over-$1M, 122 period-mislabel, 34
+currency-mislabel), 118 disclosed without currency. Consumers must filter
+`is_salary_valid = TRUE` (or recompute the same predicate); the raw values are
+never rewritten. A CHECK constraint guarantees a `TRUE` flag always satisfies
+the predicate; the schema still keeps the flagged values for remediation.
 
 Translation is local (NLLB): descriptions and titles are translated with local
 lazy-loaded NLLB (`normalization/translation.py`, default

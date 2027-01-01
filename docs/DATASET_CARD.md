@@ -133,13 +133,16 @@ a long tail (Georgian 9,392, Danish 8,159, …).
   200-job sample (report 2026-12-29) — not human-labelled gold. Top skills are
   generic soft skills: Communication 185,375, Sales 115,067, Teamwork 107,742,
   Leadership 78,355, Organization 72,000, Delivery 67,509.
-- **Salary.** 170,071 rows disclose an amount and 168,629 are USD-normalized.
-  **But the warehouse contains 6,278 nonpositive normalized rows** (zero min
-  6,288; zero max 5,937; both zero 6,065), **23,282 disclosed rows with a null
-  or ≤0 bound**, 344 outlier-flagged rows, and maxima of
-  **$469,024,196.94 / $526,240,000** (530 rows >$500k). No duplicate
-  (job, date) rows. Consumers **must** filter on positive bounds and
-  `is_salary_outlier`. Quarantining invalid salary rows is planned.
+- **Salary (P1.1 quarantine applied 2027-01-01).** **178,224 rows disclose an
+  amount** and **151,836 (85.5% of disclosed) are `is_salary_valid`** —
+  disclosed, both normalized bounds strictly positive, and not
+  outlier-flagged. Every other disclosed row is explicitly **quarantined**
+  (`is_salary_valid = FALSE`, never deleted): 7,407 nonpositive normalized
+  bounds, 18,589 disclosed rows with a NULL normalized bound, 397
+  outlier-flagged (242 over-$1M, 122 period-mislabel, 34 currency-mislabel),
+  and 118 disclosed without currency. A schema CHECK guarantees a `TRUE` flag
+  always satisfies the predicate. Consumers **must** filter
+  `is_salary_valid = TRUE` (or the equivalent predicate) for salary analyses.
 - **Industry dimension is empty:** `ref.industries` has 0 rows; `category` is
   null on 703,711 rows (75.0%); `remote` null on 852,697 (90.9%); `experience`
   508,551 (54.2%); `education` 632,654 (67.4%); `employment_type` 348,591

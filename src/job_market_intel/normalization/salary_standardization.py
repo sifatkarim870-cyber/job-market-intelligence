@@ -166,6 +166,31 @@ def classify_salary_outlier(
     return True, reason
 
 
+def salary_is_valid(
+    *,
+    salary_disclosed: bool,
+    normalized_min_usd: int | float | Decimal | None,
+    normalized_max_usd: int | float | Decimal | None,
+    is_salary_outlier: bool,
+) -> bool:
+    """Phase 1.1 quarantine predicate: is this salary part of the usable kernel?
+
+    ``True`` only for a disclosed salary whose normalized USD bounds are BOTH
+    strictly positive and which is not outlier-flagged. This must mirror
+    ``migrations/add_salary_validity_flag.sql`` and the ``is_salary_valid``
+    CHECK constraint exactly; every write path stores the flag so consumers can
+    filter ``WHERE is_salary_valid`` without re-checking the predicate.
+    """
+    return bool(
+        salary_disclosed
+        and normalized_min_usd is not None
+        and normalized_max_usd is not None
+        and normalized_min_usd > 0
+        and normalized_max_usd > 0
+        and not is_salary_outlier
+    )
+
+
 def resolve_rate_to_usd(
     session: Session,
     currency_id: int | None,

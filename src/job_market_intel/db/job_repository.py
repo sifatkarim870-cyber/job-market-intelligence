@@ -77,6 +77,7 @@ from job_market_intel.normalization.salary_standardization import (
     classify_salary_outlier,
     normalize_annual_salary,
     resolve_rate_to_usd,
+    salary_is_valid,
 )
 from job_market_intel.normalization.translation import detect_language
 
@@ -611,6 +612,16 @@ class JobRepository(AbstractRepository[Any]):
             normalized_annual_min_usd,
             normalized_annual_max_usd,
         )
+        # P1.1 (2027-01-01): quarantine flag -- part of the "usable salary
+        # kernel" only when disclosed, both normalized bounds strictly
+        # positive, and not outlier-flagged. Mirrors
+        # migrations/add_salary_validity_flag.sql and salary_is_valid().
+        is_salary_valid = salary_is_valid(
+            salary_disclosed=bool(job.salary_disclosed),
+            normalized_min_usd=normalized_annual_min_usd,
+            normalized_max_usd=normalized_annual_max_usd,
+            is_salary_outlier=is_salary_outlier,
+        )
 
         if existing:
             if existing_hash == content_hash:
@@ -707,7 +718,8 @@ class JobRepository(AbstractRepository[Any]):
                         "normalized_annual_min_usd = :normalized_annual_min_usd, "
                         "normalized_annual_max_usd = :normalized_annual_max_usd, "
                         "is_salary_outlier = :is_salary_outlier, "
-                        "salary_outlier_reason = :salary_outlier_reason "
+                        "salary_outlier_reason = :salary_outlier_reason, "
+                        "is_salary_valid = :is_salary_valid "
                         "WHERE job_id = :job_id AND posting_date = :posting_date"
                     ),
                     {
@@ -722,6 +734,7 @@ class JobRepository(AbstractRepository[Any]):
                         "normalized_annual_max_usd": normalized_annual_max_usd,
                         "is_salary_outlier": is_salary_outlier,
                         "salary_outlier_reason": salary_outlier_reason,
+                        "is_salary_valid": is_salary_valid,
                     },
                 )
                 sync_job_bridges(
@@ -885,6 +898,7 @@ class JobRepository(AbstractRepository[Any]):
                         "normalized_annual_max_usd = :normalized_annual_max_usd, "
                         "is_salary_outlier = :is_salary_outlier, "
                         "salary_outlier_reason = :salary_outlier_reason, "
+                        "is_salary_valid = :is_salary_valid, "
                         "salary_raw_string = COALESCE(:salary_raw_string, salary_raw_string), "
                         "updated_at = now() "
                         "WHERE job_id = :job_id AND posting_date = :posting_date"
@@ -897,6 +911,7 @@ class JobRepository(AbstractRepository[Any]):
                         "normalized_annual_max_usd": normalized_annual_max_usd,
                         "is_salary_outlier": is_salary_outlier,
                         "salary_outlier_reason": salary_outlier_reason,
+                        "is_salary_valid": is_salary_valid,
                         "salary_raw_string": job.salary_raw_string,
                         "job_id": job_id,
                         "posting_date": existing_posting_date,
@@ -1004,11 +1019,12 @@ class JobRepository(AbstractRepository[Any]):
                     "INSERT INTO salary.job_salaries "
                     "(job_id, posting_date, salary_min, salary_max, currency_id, "
                     "pay_period, salary_disclosed, normalized_annual_min_usd, "
-                    "normalized_annual_max_usd, salary_raw_string, is_salary_outlier, salary_outlier_reason) "
+                    "normalized_annual_max_usd, salary_raw_string, is_salary_outlier, salary_outlier_reason, "
+                    "is_salary_valid) "
                     "VALUES (:job_id, :posting_date, :salary_min, :salary_max, "
                     ":currency_id, :pay_period, :salary_disclosed, "
                     ":normalized_annual_min_usd, :normalized_annual_max_usd, :salary_raw_string, "
-                    ":is_salary_outlier, :salary_outlier_reason)"
+                    ":is_salary_outlier, :salary_outlier_reason, :is_salary_valid)"
                 ),
                 {
                     "job_id": job_id,
@@ -1023,6 +1039,7 @@ class JobRepository(AbstractRepository[Any]):
                     "salary_raw_string": job.salary_raw_string,
                     "is_salary_outlier": is_salary_outlier,
                     "salary_outlier_reason": salary_outlier_reason,
+                    "is_salary_valid": is_salary_valid,
                 },
             )
 

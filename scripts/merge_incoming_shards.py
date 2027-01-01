@@ -932,12 +932,12 @@ def _insert_salary(
                 job_id, posting_date, salary_min, salary_max, currency_id,
                 pay_period, salary_disclosed, is_negotiable,
                 normalized_annual_min_usd, normalized_annual_max_usd,
-                is_salary_outlier, salary_outlier_reason
+                is_salary_outlier, salary_outlier_reason, is_salary_valid
             ) VALUES (
                 :job_id, :posting_date, :salary_min, :salary_max, :currency_id,
                 :pay_period, :salary_disclosed, :is_negotiable,
                 :normalized_annual_min_usd, :normalized_annual_max_usd,
-                :is_salary_outlier, :salary_outlier_reason
+                :is_salary_outlier, :salary_outlier_reason, :is_salary_valid
             )
             ON CONFLICT (job_id) DO NOTHING
             """
@@ -957,6 +957,13 @@ def _insert_salary(
             "normalized_annual_max_usd": row.get("salary_annual_max_usd"),
             "is_salary_outlier": bool(is_outlier),
             "salary_outlier_reason": outlier_reason,
+            # P1.1 quarantine flag, mirroring salary_is_valid() / the schema.
+            "is_salary_valid": bool(
+                row.get("salary_disclosed")
+                and (row.get("salary_annual_min_usd") or 0) > 0
+                and (row.get("salary_annual_max_usd") or 0) > 0
+                and not bool(is_outlier)
+            ),
         },
     )
     return True

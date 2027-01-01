@@ -22,6 +22,7 @@ from job_market_intel.normalization.salary_standardization import (
     classify_salary_outlier,
     normalize_annual_salary,
     resolve_rate_to_usd,
+    salary_is_valid,
 )
 
 
@@ -210,3 +211,67 @@ class TestOutlierClassification:
         assert flag is True
         flag2, _r2 = classify_salary_outlier(Decimal("500000"), Decimal("900000.50"))
         assert flag2 is False
+
+
+class TestSalaryIsValid:
+    """P1.1 quarantine flag: mirrors migrations/add_salary_validity_flag.sql."""
+
+    def test_valid_kernel_requires_disclosed_positive_bounds(self) -> None:
+        assert salary_is_valid(
+            salary_disclosed=True,
+            normalized_min_usd=50_000.0,
+            normalized_max_usd=80_000.0,
+            is_salary_outlier=False,
+        )
+
+    def test_undisclosed_is_never_valid(self) -> None:
+        assert not salary_is_valid(
+            salary_disclosed=False,
+            normalized_min_usd=50_000.0,
+            normalized_max_usd=80_000.0,
+            is_salary_outlier=False,
+        )
+
+    def test_null_bound_is_never_valid(self) -> None:
+        assert not salary_is_valid(
+            salary_disclosed=True,
+            normalized_min_usd=None,
+            normalized_max_usd=80_000.0,
+            is_salary_outlier=False,
+        )
+        assert not salary_is_valid(
+            salary_disclosed=True,
+            normalized_min_usd=50_000.0,
+            normalized_max_usd=None,
+            is_salary_outlier=False,
+        )
+
+    def test_nonpositive_bound_is_never_valid(self) -> None:
+        assert not salary_is_valid(
+            salary_disclosed=True,
+            normalized_min_usd=0.0,
+            normalized_max_usd=80_000.0,
+            is_salary_outlier=False,
+        )
+        assert not salary_is_valid(
+            salary_disclosed=True,
+            normalized_min_usd=50_000.0,
+            normalized_max_usd=0.0,
+            is_salary_outlier=False,
+        )
+
+    def test_outlier_flagged_is_never_valid(self) -> None:
+        assert not salary_is_valid(
+            salary_disclosed=True,
+            normalized_min_usd=500_000.0,
+            normalized_max_usd=1_200_000.0,
+            is_salary_outlier=True,
+        )
+
+    def test_edge_positive_pennies(self) -> None:
+        assert salary_is_valid(
+            salary_disclosed=True,
+            normalized_min_usd=0.01,
+            normalized_max_usd=0.01,
+            is_salary_outlier=False,
+        )
