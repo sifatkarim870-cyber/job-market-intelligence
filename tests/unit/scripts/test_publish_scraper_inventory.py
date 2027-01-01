@@ -71,6 +71,7 @@ def test_render_has_signoff_table(mod):
             "dup_flag_rows": 1,
             "last_scraped": "2026-12-31 20:00:00+00:00",
             "stale_gt_30d": False,
+            "sla_breached_gt_7_d": False,
             "bespoke_package": True,
         }
     ]
@@ -82,6 +83,7 @@ def test_render_has_signoff_table(mod):
         "runner_missing": [],
         "bespoke_without_direct_test": ["occ_com_mx"],
         "stale_gt_30d_enabled": [],
+        "sla_breached_enabled": ["occ_com_mx"],
         "zero_db_rows_enabled": [],
         "db_only_no_registry": [],
         "registry_only_no_rows": [],
@@ -94,3 +96,4 @@ def test_render_has_signoff_table(mod):
     assert "Generic-engine sources" in md  # caveat row
     assert "| 120 |" in md
     assert "Missing runner script | 0 |" in md
+    assert "SLA>7d" in md

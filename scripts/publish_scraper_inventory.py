@@ -36,6 +36,9 @@ DEFAULT_DSN = os.environ.get(
     os.environ.get("DATABASE_URL", "postgresql+psycopg://app_user@localhost:5432/job_market_intelligence"),
 )
 STALE_DAYS = 30
+#: Phase 2A.4 freshness SLA: an enabled source must have been scraped within
+#: this many days to count as "fresh".
+SLA_DAYS = 7
 
 
 def _registry_entries() -> list[dict]:
@@ -103,13 +106,20 @@ def build_report(dsn: str) -> tuple[list[dict], dict]:
         dbrow = db.get(code, {})
         last = dbrow.get("last_scraped")
         stale = False
+        sla_breached = False
         if last and last != "None":
             try:
-                stale = (
+                age_days = (
                     _dt.datetime.now(_dt.UTC) - _dt.datetime.fromisoformat(str(last).replace("Z", "+00:00"))
-                ).days > STALE_DAYS
+                ).days
+                stale = age_days > STALE_DAYS
+                sla_breached = age_days > SLA_DAYS
             except ValueError:
                 stale = False
+        if enabled and not last and dbrow.get("rows", 0) == 0:
+            # Enabled but never produced a row: the freshness SLA is breached
+            # by definition (nothing to show).
+            sla_breached = True
         sources.append(
             {
                 "code": code,
@@ -124,6 +134,7 @@ def build_report(dsn: str) -> tuple[list[dict], dict]:
                 "dup_flag_rows": dbrow.get("dup_flag", 0),
                 "last_scraped": last if last and last != "None" else None,
                 "stale_gt_30d": stale,
+                f"sla_breached_gt_{SLA_DAYS}_d": sla_breached,
                 "bespoke_package": bool(
                     (ROOT / "src" / "job_market_intel" / "scrapers" / code).is_dir()
                     and (ROOT / f"scripts/run_{code}_scraper.py").exists()
@@ -141,6 +152,7 @@ def build_report(dsn: str) -> tuple[list[dict], dict]:
         "bespoke_without_direct_test": [
             s["code"] for s in sources if s["bespoke_package"] and not s["has_direct_test"]
         ],
+        "sla_breached_enabled": [s["code"] for s in sources if s["enabled"] and s[f"sla_breached_gt_{SLA_DAYS}_d"]],
         "stale_gt_30d_enabled": [s["code"] for s in sources if s["enabled"] and s["stale_gt_30d"]],
         "zero_db_rows_enabled": [s["code"] for s in sources if s["enabled"] and s["db_rows"] == 0],
         "db_only_no_registry": sorted(set(db.keys()) - {s["code"] for s in sources}),
@@ -165,6 +177,8 @@ def render(sources: list[dict], summary: dict) -> str:
         f"{', '.join(summary['bespoke_without_direct_test']) or '-'} |",
         f"| Enabled but stale >{STALE_DAYS}d | {len(summary['stale_gt_30d_enabled'])} | "
         f"{', '.join(summary['stale_gt_30d_enabled']) or '-'} |",
+        f"| Enabled SLA breached (> {SLA_DAYS}d since scrape) | {len(summary['sla_breached_enabled'])} | "
+        f"{', '.join(summary['sla_breached_enabled'][:60]) or '-'} |",
         f"| Enabled with zero DB rows | {len(summary['zero_db_rows_enabled'])} | "
         f"{', '.join(summary['zero_db_rows_enabled']) or '-'} |",
         f"| DB-only (no registry entry) | {len(summary['db_only_no_registry'])} | "
@@ -176,13 +190,14 @@ def render(sources: list[dict], summary: dict) -> str:
         "",
         "## Per-source status",
         "",
-        "| code | group | en | rows | dup | last_scraped | stale>30d | runner | test | bespoke |",
-        "|---|---|---|---:|---:|---|:---:|:---:|:---:|:---:|",
+        "| code | group | en | rows | dup | last_scraped | stale>30d | SLA>7d | runner | test | bespoke |",
+        "|---|---|---|---:|---:|---|:---:|:---:|:---:|:---:|:---:|",
     ]
     for s in sources:
         lines.append(
             f"| {s['code']} | {s['group']} | {'Y' if s['enabled'] else 'N'} | {s['db_rows']:,} | "
             f"{s['dup_flag_rows']:,} | {s['last_scraped'] or '-'} | {'Y' if s['stale_gt_30d'] else '-'} | "
+            f"{'Y' if s[f'sla_breached_gt_{SLA_DAYS}_d'] else '-'} | "
             f"{'Y' if s['runner_ok'] else 'MISS'} | {'Y' if s['has_direct_test'] else '-'} | "
             f"{'Y' if s['bespoke_package'] else '-'} |"
         )
