@@ -60,4 +60,6 @@ def explain_tree_prediction(
         prediction=pred,
         top_contributions=[FeatureContribution(feature=name, contribution=value) for name, value in ranked],
         all_contributions_sum=float(sum(v for _, v in contributions)),
+        # Phase 5.5: explicit label -- ablation is approximate, NOT SHAP.
+        method="ablation_approximate_not_shap",
     )

@@ -82,6 +82,8 @@ def test_salary_models_and_xai_additivity(tmp_path) -> None:
     expl = explain_linear_prediction(ridge_pipe, val_df.iloc[[0]], background_mean=bg_mean, top_k=5)
     assert abs((expl.base_value + expl.all_contributions_sum) - expl.prediction) < 1e-6
     assert len(expl.top_contributions) == 5
+    # Phase 5.5: the linear attribution is exact and must say so.
+    assert expl.method == "exact_additive_linear_shap_equivalent"
 
     imp = compute_global_permutation_importance(
         best_pipe,
@@ -90,6 +92,25 @@ def test_salary_models_and_xai_additivity(tmp_path) -> None:
         n_repeats=2,
     )
     assert len(imp) == len(val_df.columns)
+    assert all(d["method"] == "permutation_importance" for d in imp)  # Phase 5.5
+
+
+def test_tree_explanation_is_labelled_ablation_not_shap() -> None:
+    """Phase 5.5: the HGBRT explanation must not present as SHAP."""
+    from sklearn.ensemble import HistGradientBoostingRegressor
+
+    from job_market_intel.xai.tree_explainer import explain_tree_prediction
+
+    rng = np.random.default_rng(7)
+    X = rng.normal(size=(60, 4))
+    y = 2.0 * X[:, 0] - 1.0 * X[:, 1] + 0.5
+    model = HistGradientBoostingRegressor(max_depth=2, max_iter=20, random_state=1)
+    model.fit(X, y)
+
+    expl = explain_tree_prediction(model, X[0], X.mean(axis=0), [f"f{i}" for i in range(4)], top_k=2)
+    assert expl.method == "ablation_approximate_not_shap"  # never 'shap'
+    assert expl.base_value is not None
+    assert all("shap" not in c.feature.lower() for c in expl.top_contributions)
 
 
 def test_occupation_topics_and_demand_forecast() -> None:

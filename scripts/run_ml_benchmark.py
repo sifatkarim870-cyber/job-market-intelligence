@@ -129,6 +129,7 @@ def main() -> int:
                 "prediction": x.prediction,
                 "base_value": x.base_value,
                 "all_contributions_sum": x.all_contributions_sum,
+                "method": getattr(x, "method", ""),
                 "top_contributions": [
                     {"feature": c.feature, "contribution": c.contribution} for c in x.top_contributions
                 ],
@@ -136,6 +137,13 @@ def main() -> int:
 
         report = {
             "as_of": "2026-12-29",
+            # Phase 5.5: machine-readable method registry -- every XAI artifact
+            # must be labelled; no artifact may present as SHAP unless it is one.
+            "xai_methods": {
+                "linear_explanation_val_row0": "exact_additive_linear_shap_equivalent",
+                "tree_explanation_hgbrt_val_row0": "ablation_approximate_not_shap",
+                "global_permutation_importance": "permutation_importance",
+            },
             "salary_models": [asdict(r) for r in results],
             "best_model": min(results, key=lambda r: r.val_mae_usd).model_name,
             "global_permutation_importance": imp,

@@ -23,6 +23,9 @@ class LocalExplanation:
     prediction: float
     top_contributions: list[FeatureContribution]
     all_contributions_sum: float
+    #: Phase 5.5: self-describing attribution method so reports/artifacts never
+    #: masquerade as SHAP. Consumers must respect this label.
+    method: str = ""
 
 
 def explain_linear_prediction(
@@ -32,11 +35,15 @@ def explain_linear_prediction(
     *,
     top_k: int = 10,
 ) -> LocalExplanation:
-    """Compute exact additive Shapley-style attributions for a linear Pipeline.
+    """Compute exact SHAP-equivalent additive attributions for a linear Pipeline.
 
     For a linear regressor ``y = intercept + w^T x``, the attribution of feature
     ``i`` relative to background expectation ``E[x]`` is ``w_i * (x_i - E[x_i])``.
     By linearity, ``base_value + sum(all_contributions) == prediction`` exactly.
+    This is the exact SHAP value for linear models (method label
+    ``exact_additive_linear_shap_equivalent``). For tree/forest models the
+    ablations in :func:`explain_tree_prediction` are only an approximation and
+    are labelled as such -- SHAP itself is not a dependency of this package.
     """
     features_step = pipeline.named_steps["features"]
     reg_step = pipeline.named_steps["reg"]
@@ -62,6 +69,7 @@ def explain_linear_prediction(
         prediction=pred,
         top_contributions=top,
         all_contributions_sum=float(contribs.sum()),
+        method="exact_additive_linear_shap_equivalent",
     )
 
 
@@ -88,6 +96,9 @@ def compute_global_permutation_importance(
             "feature": cols[i],
             "importance_mean": float(res.importances_mean[i]),
             "importance_std": float(res.importances_std[i]),
+            # Phase 5.5: explicit method so a consumer cannot mistake
+            # permutation importance for SHAP.
+            "method": "permutation_importance",
         }
         for i in range(len(cols))
     ]
