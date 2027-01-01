@@ -1,0 +1,84 @@
+{
+  "as_of": "2027-01-02",
+  "cardinality": {
+    "links": 2129196,
+    "links_extracted_by_v2": 0,
+    "skills_used": 521,
+    "vocabulary": 524
+  },
+  "configurations": {
+    "v1_inprocess": {
+      "f1": 0.6158750398469875,
+      "false_negatives": 1179,
+      "false_positives": 26,
+      "links": 992,
+      "precision": 0.9737903225806451,
+      "recall": 0.45034965034965035,
+      "true_positives": 966
+    },
+    "v1_live_rows": {
+      "f1": 0.623709727869878,
+      "false_negatives": 1148,
+      "false_positives": 55,
+      "links": 1052,
+      "precision": 0.9477186311787072,
+      "recall": 0.4648018648018648,
+      "true_positives": 997
+    },
+    "v2_full": {
+      "f1": 0.6180776575429663,
+      "false_negatives": 1174,
+      "false_positives": 26,
+      "links": 997,
+      "precision": 0.9739217652958877,
+      "recall": 0.45268065268065266,
+      "true_positives": 971
+    }
+  },
+  "distribution_v2_full": {
+    "links": 997,
+    "requirement_split": {
+      "preferred": 53,
+      "required": 944
+    },
+    "tier_histogram": {
+      "high": 291,
+      "low": 0,
+      "medium": 706,
+      "unknown": 0
+    }
+  },
+  "sample_method": "deterministic 200-job sample (smallest job_id with skills); gold = vocabulary/alias mention in description+required+preferred text (automated proxy, not human labels)",
+  "tier_metrics_v2_full": {
+    "high": {
+      "f1": 0.22988505747126434,
+      "false_negatives": 1865,
+      "false_positives": 11,
+      "links": 291,
+      "precision": 0.9621993127147767,
+      "recall": 0.13053613053613053,
+      "true_positives": 280
+    },
+    "low": {
+      "f1": null,
+      "links": 0,
+      "precision": null,
+      "recall": null
+    },
+    "medium": {
+      "f1": 0.48474219572079974,
+      "false_negatives": 1454,
+      "false_positives": 15,
+      "links": 706,
+      "precision": 0.9787535410764873,
+      "recall": 0.32214452214452216,
+      "true_positives": 691
+    },
+    "unknown": {
+      "f1": null,
+      "links": 0,
+      "precision": null,
+      "recall": null
+    }
+  }
+}
