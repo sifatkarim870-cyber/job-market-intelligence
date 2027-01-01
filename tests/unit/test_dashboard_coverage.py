@@ -31,6 +31,41 @@ def test_cached_reuses_within_ttl_and_honours_force(monkeypatch):
     assert len(calls) == 3
 
 
+def test_cache_bound_by_max_entries(monkeypatch):
+    """Phase 4.1: a flood of distinct keys cannot grow the cache unbounded."""
+    from job_market_intel.dashboard import queries as q
+
+    saved = q.DEFAULT_CACHE_MAX_ENTRIES
+    q._CACHE._max_entries = 50
+    q._CACHE.clear()
+    clock = {"t": 0.0}
+    monkeypatch.setattr(q.time, "monotonic", lambda: clock["t"])
+    for i in range(1000):
+        q._cached((f"k{i}",), 60.0, lambda: i)
+    assert len(q._CACHE) <= 50
+    q._CACHE._max_entries = saved
+    q._CACHE.clear()
+
+
+def test_cache_sweeps_expired_entries(monkeypatch):
+    """Phase 4.1: expired entries are removed, not left to accumulate."""
+    from job_market_intel.dashboard import queries as q
+
+    q._CACHE.clear()
+    clock = {"t": 0.0}
+    monkeypatch.setattr(q.time, "monotonic", lambda: clock["t"])
+    q._cached(("a",), 10.0, lambda: 1)
+    q._cached(("b",), 10.0, lambda: 2)
+    assert len(q._CACHE) == 2
+    clock["t"] = 11.0  # both expired
+    q._cached(("c",), 10.0, lambda: 3)  # sweep runs on access
+    remaining = {k[0] for k in q._CACHE._data}
+    assert "c" in remaining
+    assert "a" not in remaining and "b" not in remaining  # swept
+    assert len(q._CACHE) == 1
+    q._CACHE.clear()
+
+
 def test_build_where_emits_sql_and_params():
     filters = DashboardFilters(
         days=30, country="US", source="remoteok", language="en", remote_type="Remote", experience_level="Senior"

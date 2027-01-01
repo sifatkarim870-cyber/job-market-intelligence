@@ -5,6 +5,7 @@ from __future__ import annotations
 import pathlib
 import threading
 import time
+from collections import OrderedDict
 from dataclasses import dataclass
 from typing import Any
 
@@ -16,9 +17,68 @@ from job_market_intel.db.engine import get_engine
 #: regardless of the process CWD (Phase 2B.4; the canary runner writes here).
 REPORTS_DIR = pathlib.Path(__file__).resolve().parents[3] / "reports"
 
-_CACHE_LOCK = threading.Lock()
-_CACHE: dict[tuple[Any, ...], tuple[float, Any]] = {}
 DEFAULT_TTL_SECONDS = 20.0
+#: Phase 4.1: hard cap on distinct cache keys. Dashboard filter combinations
+#: are a small finite set (~6 sections x filters); a cap prevents an unbounded
+#: map when arbitrary filter strings are submitted (the pre-4.1 `_CACHE` grew
+#: 7 -> 1,007 keys in a 1,000-key synthetic probe).
+DEFAULT_CACHE_MAX_ENTRIES = 512
+
+
+class _TTLCache:
+    """Small, thread-safe TTL + bounded-LRU cache for dashboard query results.
+
+    Phase 4.1. Each entry carries its own TTL (the old ``_cached`` honoured a
+    per-call ttl; keep that contract), expired entries are swept on access,
+    and insertion order (LRU) bounds the map at ``max_entries`` -- so a flood
+    of distinct filter tuples cannot grow memory without bound (the pre-4.1
+    ``_CACHE`` grew 7 -> 1,007 keys in a 1,000-key synthetic probe).
+    """
+
+    def __init__(self, max_entries: int = DEFAULT_CACHE_MAX_ENTRIES):
+        self._max_entries = max(1, int(max_entries))
+        self._lock = threading.Lock()
+        self._data: OrderedDict[tuple[Any, ...], tuple[float, float, Any]] = OrderedDict()
+
+    def _sweep(self, now: float) -> None:
+        stale = [k for k, (ts, ttl, _) in self._data.items() if (now - ts) >= ttl]
+        for k in stale:
+            self._data.pop(k, None)
+
+    def get(self, key: tuple[Any, ...], *, force: bool = False) -> tuple[bool, Any]:
+        """Return (hit, value) respecting each entry's TTL unless ``force``."""
+        now = time.monotonic()
+        with self._lock:
+            if force:
+                return False, None
+            self._sweep(now)
+            hit = self._data.get(key)
+            if hit is not None and (now - hit[0]) < hit[1]:
+                self._data.move_to_end(key)
+                return True, hit[2]
+            if hit is not None:
+                self._data.pop(key, None)
+            return False, None
+
+    def put(self, key: tuple[Any, ...], value: Any, ttl: float) -> None:
+        now = time.monotonic()
+        with self._lock:
+            self._sweep(now)
+            self._data[key] = (now, ttl, value)
+            self._data.move_to_end(key)
+            while len(self._data) > self._max_entries:
+                self._data.popitem(last=False)
+
+    def clear(self) -> None:
+        with self._lock:
+            self._data.clear()
+
+    def __len__(self) -> int:
+        with self._lock:
+            return len(self._data)
+
+
+_CACHE = _TTLCache()
 
 
 @dataclass(frozen=True)
@@ -43,16 +103,17 @@ class DashboardFilters:
 
 
 def _cached(key: tuple[Any, ...], ttl: float, fn: Any, force: bool = False) -> Any:
-    now = time.monotonic()
-    if not force:
-        with _CACHE_LOCK:
-            hit = _CACHE.get(key)
-            if hit is not None and (now - hit[0]) < ttl:
-                return hit[1]
+    hit, value = _CACHE.get(key, force=force)
+    if hit:
+        return value
     val = fn()
-    with _CACHE_LOCK:
-        _CACHE[key] = (now, val)
+    _CACHE.put(key, val, ttl)
     return val
+
+
+def cache_clear() -> None:
+    """Drop all cached dashboard results (used by tests and forced refreshes)."""
+    _CACHE.clear()
 
 
 def _build_where(filters: DashboardFilters) -> tuple[str, dict[str, Any]]:

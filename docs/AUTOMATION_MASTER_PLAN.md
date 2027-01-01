@@ -152,7 +152,7 @@
 
 ## Phase 4 — API & Dashboard Hardening + Performance
 
-- [ ] **4.1 Bounded LRU/TTL cache** replacing unbounded `_CACHE`; stable cache keys.
+- [x] **4.1 Bounded LRU/TTL cache** — **DONE 2027-01-01.** Replaced dashboard `_CACHE` (plain dict, TTL-checked-but-never-evicted; the audit's synthetic 1,000-key probe grew it 7→1,007) with a thread-safe `_TTLCache`: per-entry TTL (keeps the per-call-`ttl` contract), expired entries swept on access, insertion-order **LRU bounded at 512 entries** (matches the Phase 0.3 rate-limiter approach). Tests: cache `max_entries` bound (1,000 keys → ≤50), expired-entry sweep, and the original reuse/force/TTL test — **18 dashboard/server tests pass**, ruff + mypy clean.
 - [ ] **4.2 Shared bounded DB pool**; cap server threads; request timeouts/body limits.
 - [ ] **4.3 Query optimization** — indexes/matviews; consolidate scans; latency budgets (cold 8.7–31.3 s → p95 <5 s), timing regression tests.
 - [ ] **4.4 Filter allowlists**; keep loopback-only; document any remote-deploy path.
