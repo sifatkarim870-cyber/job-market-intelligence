@@ -350,6 +350,13 @@ job-market-intel/
 > unauthenticated, bounded bucket map with expiry eviction, pre-auth IP
 > shield, capped concurrent request threads) — hardened 2027-01-01 (Phase 0.3).
 > Dashboard cold-query latency and related cache bounds remain Phase 4 work.
+>
+> **HF release contract (Phase 3.5):** consumers must follow
+> [`docs/RELEASE_READER_CONTRACT.md`](docs/RELEASE_READER_CONTRACT.md) —
+> pin `current_release.json`, import `full_parts` then `increment_parts` in
+> order, and use `rows` as the corpus total. Never glob `shards/**/*`
+> (superseded files double-count). The `dumps/` tree is a transport/legacy
+> tree, not the backup of record.
 
 ## Setup
 
