@@ -409,10 +409,59 @@ _MARK_SCANNED_SQL = text(
 )
 
 
+def _fetch_v2_page(
+    session: Session, after_pd: object | None, after_jid: int, page_size: int
+) -> list[JobDescriptionRecordV2]:
+    """One keyset page of pending v2 jobs (Phase 5.2 batch).
+
+    The first live run fetched all ~450k descriptions into RAM at once.
+    Paging by ``(posting_date, job_id)`` keeps memory bounded and progress
+    steady; committed scan markers shrink the remaining set between pages
+    (and between runs -- resume is automatic).
+    """
+    cursor_clause = ""
+    params: dict = {"extracted_by": EXTRACTED_BY_V2, "n": int(page_size)}
+    if after_pd is not None:
+        cursor_clause = " AND (j.posting_date, j.job_id) > (:pd, :jid)"
+        params["pd"] = after_pd
+        params["jid"] = int(after_jid)
+    rows = session.execute(
+        text(
+            "SELECT j.job_id, j.posting_date, "
+            "COALESCE(jd.description_en, jd.description_clean) AS description_clean, "
+            "COALESCE(jd.required_skills_text, '') AS required_skills_text, "
+            "COALESCE(jd.preferred_skills_text, '') AS preferred_skills_text "
+            "FROM core.jobs j "
+            "JOIN core.job_descriptions jd ON jd.job_id = j.job_id AND jd.posting_date = j.posting_date "
+            "WHERE jd.description_clean IS NOT NULL "
+            "AND jd.skills_extracted_at IS NULL "
+            "AND NOT EXISTS ( "
+            "  SELECT 1 FROM bridge.job_skills bjs "
+            "  WHERE bjs.job_id = j.job_id AND bjs.extracted_by = :extracted_by "
+            ")"
+            f"{cursor_clause}"
+            " ORDER BY j.posting_date, j.job_id"
+            " LIMIT :n"
+        ),
+        params,
+    ).all()
+    return [
+        JobDescriptionRecordV2(
+            job_id=r.job_id,
+            posting_date=r.posting_date,
+            description_clean=r[2],
+            required_skills_text=str(r[3] or ""),
+            preferred_skills_text=str(r[4] or ""),
+        )
+        for r in rows
+    ]
+
+
 def run_skill_extraction_batch_v2(
     session: Session,
     *,
     chunk_jobs: int = 5000,
+    page_size: int = 25_000,
     limit: int | None = None,
 ) -> dict[str, int | str]:
     """End-to-end v2 batch run (entry point for the v2 batch script).
@@ -424,7 +473,10 @@ def run_skill_extraction_batch_v2(
     **in the same transaction** and committing -- so a crash loses at most
     one chunk and the next run resumes from the clean remainder (the ON
     CONFLICT writes stay idempotent). Extraction patterns are compiled once
-    per term via ``_pattern_for``.
+    per term via ``_pattern_for`` and once per vocab via
+    ``build_compiled_patterns``. Jobs are read in committed keyset pages of
+    ``page_size`` so memory stays bounded; progress prints on every flush.
+    ``limit`` caps the number of jobs scanned (timed slices / resume tests).
     """
     from job_market_intel.normalization.skill_extraction import build_term_index, fetch_skill_vocabulary
 
@@ -433,7 +485,6 @@ def run_skill_extraction_batch_v2(
     short_pattern, long_pattern = build_compiled_patterns(short_terms, long_terms)
     vocab_by_id = {entry.skill_id: (entry.skill_name, list(entry.aliases or [])) for entry in vocabulary}
 
-    jobs = fetch_unscanned_jobs_v2(session, limit=limit)
     scanned = 0
     associations = 0
     row_buf: list[dict] = []
@@ -451,33 +502,46 @@ def run_skill_extraction_batch_v2(
         row_buf.clear()
         key_buf.clear()
 
-    for job in jobs:
-        evidence = extract_skill_matches_v2(
-            job.description_clean,
-            short_terms,
-            long_terms,
-            vocab_by_id,
-            required_text=job.required_skills_text,
-            preferred_text=job.preferred_skills_text,
-            short_pattern=short_pattern,
-            long_pattern=long_pattern,
-        )
-        for skill_id, ev in evidence.items():
-            row_buf.append(
-                {
-                    "job_id": job.job_id,
-                    "posting_date": job.posting_date,
-                    "skill_id": skill_id,
-                    "requirement_type": ev.requirement_type,
-                    "confidence_score": ev.confidence,
-                    "extracted_by": EXTRACTED_BY_V2,
-                }
+    after_pd: object | None = None
+    after_jid = 0
+    while True:
+        page = _fetch_v2_page(session, after_pd, after_jid, page_size)
+        if not page:
+            break
+        for job in page:
+            evidence = extract_skill_matches_v2(
+                job.description_clean,
+                short_terms,
+                long_terms,
+                vocab_by_id,
+                required_text=job.required_skills_text,
+                preferred_text=job.preferred_skills_text,
+                short_pattern=short_pattern,
+                long_pattern=long_pattern,
             )
-        key_buf.append({"job_id": job.job_id, "posting_date": job.posting_date})
-        scanned += 1
-        if len(key_buf) >= chunk_jobs:
-            _flush()
-            print(f"v2 batch progress: {scanned}/{len(jobs)} jobs, {associations} rows", flush=True)
+            for skill_id, ev in evidence.items():
+                row_buf.append(
+                    {
+                        "job_id": job.job_id,
+                        "posting_date": job.posting_date,
+                        "skill_id": skill_id,
+                        "requirement_type": ev.requirement_type,
+                        "confidence_score": ev.confidence,
+                        "extracted_by": EXTRACTED_BY_V2,
+                    }
+                )
+            key_buf.append({"job_id": job.job_id, "posting_date": job.posting_date})
+            scanned += 1
+            if len(key_buf) >= chunk_jobs:
+                _flush()
+                print(f"v2 batch progress: {scanned} jobs, {associations} rows", flush=True)
+            if limit is not None and scanned >= limit:
+                break
+        after_pd, after_jid = page[-1].posting_date, page[-1].job_id
+        _flush()  # commit at the page boundary too (bounds unflushed rows)
+        print(f"v2 batch page done: {scanned} jobs, {associations} rows", flush=True)
+        if limit is not None and scanned >= limit:
+            break
 
     _flush()
     return {
