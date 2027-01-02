@@ -94,10 +94,15 @@ def main() -> int:
                 """
                 SELECT
                   (SELECT count(*) FROM bridge.job_skills) AS links,
-                  (SELECT count(DISTINCT bjs.skill_id) FROM bridge.job_skills bjs) AS skills_used,
+                  (SELECT count(DISTINCT bjs.skill_id) FROM bridge.job_skills bjs
+                     WHERE bjs.extracted_by LIKE 'rule_based:description_keyword_scan_v2%') AS v2_skills_used,
                   (SELECT count(*) FROM ref.skills) AS vocabulary,
-                  (SELECT count(*) FILTER (WHERE extracted_by LIKE '%~v2%')
-                     FROM bridge.job_skills) AS links_v2
+                  (SELECT count(*) FILTER (WHERE extracted_by LIKE 'rule_based:description_keyword_scan_v2%')
+                     FROM bridge.job_skills) AS links_v2,
+                  (SELECT count(*) FILTER (WHERE extracted_by LIKE 'rule_based:description_keyword_scan_v1%')
+                     FROM bridge.job_skills) AS links_v1,
+                  (SELECT count(DISTINCT job_id) FROM bridge.job_skills
+                     WHERE extracted_by LIKE 'rule_based:description_keyword_scan_v2%') AS v2_jobs
                 """
             )
         ).one()
@@ -119,6 +124,7 @@ def main() -> int:
             FROM bridge.job_skills bjs
             JOIN ref.skills sk ON sk.skill_id = bjs.skill_id
             WHERE bjs.job_id = ANY(CAST(:ids AS bigint[]))
+              AND bjs.extracted_by LIKE 'rule_based:description_keyword_scan_v1%'
             """
         ),
         {"ids": sample_ids},
@@ -170,10 +176,12 @@ def main() -> int:
         "sample_method": "deterministic 200-job sample (smallest job_id with skills); gold = "
         "vocabulary/alias mention in description+required+preferred text (automated proxy, not human labels)",
         "cardinality": {
-            "links": counts.links,
-            "skills_used": counts.skills_used,
+            "links_total": counts.links,
+            "links_v1": counts.links_v1,
+            "links_v2": counts.links_v2,
+            "v2_jobs": counts.v2_jobs,
+            "v2_skills_used": counts.v2_skills_used,
             "vocabulary": counts.vocabulary,
-            "links_extracted_by_v2": counts.links_v2,
         },
         "configurations": {
             # v1_live_rows = the persisted bridge.job_skills (what the 0.397

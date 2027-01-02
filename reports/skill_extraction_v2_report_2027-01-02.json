@@ -1,9 +1,11 @@
 {
   "as_of": "2027-01-02",
   "cardinality": {
-    "links": 2129196,
-    "links_extracted_by_v2": 0,
-    "skills_used": 521,
+    "links_total": 3752304,
+    "links_v1": 2129196,
+    "links_v2": 1623108,
+    "v2_jobs": 322863,
+    "v2_skills_used": 518,
     "vocabulary": 524
   },
   "configurations": {
