@@ -1,0 +1,37 @@
+{
+  "artifact_version": "4ba05550-dirty",
+  "artifacts": {
+    "reports/ml_artifacts/salary_benchmark.json": {
+      "kind": "benchmark",
+      "mtime": "2027-01-02T21:08:48.083409+00:00",
+      "sha256": "5c8bc2be1841e9f548b4c7a03e0a661301b78dee2e451635d55868856d780d8b",
+      "size": 961
+    },
+    "reports/ml_artifacts/salary_model.joblib": {
+      "kind": "model",
+      "mtime": "2027-01-02T21:08:48.081289+00:00",
+      "sha256": "74e99d85a45a551eed4232f078a98f9594a298e1ded5dd03ef11cf8676dd3602",
+      "size": 380241
+    },
+    "reports/salary_benchmark_2026-12-29.json": {
+      "kind": "report_evidence",
+      "mtime": "2026-12-28T21:31:15.845831+00:00",
+      "sha256": "eeaeaafffea00e72bdd14fcc58722a198a97bbad78a7b3c8ba7adcc541010e51",
+      "size": 1891
+    },
+    "reports/skill_extraction_report_2026-12-29.json": {
+      "kind": "report_evidence",
+      "mtime": "2026-12-29T08:40:50.175757+00:00",
+      "sha256": "3321cd6baf0efb461baa3f18033d447c02f477602094ec553879d8b526a08ace",
+      "size": 846
+    },
+    "reports/xai_report_2026-12-29.json": {
+      "kind": "report_evidence",
+      "mtime": "2027-01-02T21:13:07.277913+00:00",
+      "sha256": "9d1e8f5026f92aa24e390de923680acd58f597e88adab574c4388e0816fdc161",
+      "size": 7290
+    }
+  },
+  "generated_at": "2027-01-02T21:29:22.489342+00:00",
+  "registry_schema": 1
+}
