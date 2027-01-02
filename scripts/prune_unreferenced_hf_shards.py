@@ -117,7 +117,7 @@ def main(argv: list[str] | None = None) -> int:
     from huggingface_hub import CommitOperationDelete, HfApi
 
     api = HfApi(token=token)
-    ops = [CommitOperationDelete(path_in_repo=p, repo_type="dataset") for p in deletable]
+    ops = [CommitOperationDelete(path_in_repo=p) for p in deletable]
     try:
         api.create_commit(
             repo_id=REPO_ID,
