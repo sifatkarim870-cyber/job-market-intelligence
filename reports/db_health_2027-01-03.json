@@ -1,0 +1,281 @@
+{
+  "generated_at": "2027-01-02T21:15:37.789684+00:00",
+  "n_tables": 108,
+  "largest_tables": [
+    {
+      "relname": "job_skills",
+      "n_live_tup": 3752297,
+      "n_dead_tup": 0,
+      "bytes": 794132480,
+      "n_indexes": 5,
+      "last_vacuum": null,
+      "last_analyze": null
+    },
+    {
+      "relname": "job_descriptions_p4",
+      "n_live_tup": 61901,
+      "n_dead_tup": 1749,
+      "bytes": 737722368,
+      "n_indexes": 2,
+      "last_vacuum": null,
+      "last_analyze": null
+    },
+    {
+      "relname": "job_descriptions_p3",
+      "n_live_tup": 62220,
+      "n_dead_tup": 1664,
+      "bytes": 734609408,
+      "n_indexes": 2,
+      "last_vacuum": null,
+      "last_analyze": null
+    },
+    {
+      "relname": "job_descriptions_p14",
+      "n_live_tup": 62884,
+      "n_dead_tup": 2,
+      "bytes": 733233152,
+      "n_indexes": 2,
+      "last_vacuum": null,
+      "last_analyze": null
+    },
+    {
+      "relname": "job_descriptions_p9",
+      "n_live_tup": 62645,
+      "n_dead_tup": 1766,
+      "bytes": 717070336,
+      "n_indexes": 2,
+      "last_vacuum": null,
+      "last_analyze": null
+    },
+    {
+      "relname": "job_descriptions_p2",
+      "n_live_tup": 61736,
+      "n_dead_tup": 2338,
+      "bytes": 711360512,
+      "n_indexes": 2,
+      "last_vacuum": null,
+      "last_analyze": null
+    },
+    {
+      "relname": "job_descriptions_p1",
+      "n_live_tup": 62791,
+      "n_dead_tup": 2324,
+      "bytes": 709992448,
+      "n_indexes": 2,
+      "last_vacuum": null,
+      "last_analyze": null
+    },
+    {
+      "relname": "job_descriptions_p13",
+      "n_live_tup": 62504,
+      "n_dead_tup": 461,
+      "bytes": 708190208,
+      "n_indexes": 2,
+      "last_vacuum": null,
+      "last_analyze": null
+    },
+    {
+      "relname": "job_descriptions_p0",
+      "n_live_tup": 62264,
+      "n_dead_tup": 2375,
+      "bytes": 703086592,
+      "n_indexes": 2,
+      "last_vacuum": null,
+      "last_analyze": null
+    },
+    {
+      "relname": "job_descriptions_p6",
+      "n_live_tup": 62523,
+      "n_dead_tup": 1717,
+      "bytes": 693542912,
+      "n_indexes": 2,
+      "last_vacuum": null,
+      "last_analyze": null
+    }
+  ],
+  "high_dead_tuple_tables": [
+    {
+      "relname": "job_descriptions_p4",
+      "n_live_tup": 61901,
+      "n_dead_tup": 1749,
+      "bytes": 737722368,
+      "n_indexes": 2,
+      "last_vacuum": null,
+      "last_analyze": null
+    },
+    {
+      "relname": "job_descriptions_p3",
+      "n_live_tup": 62220,
+      "n_dead_tup": 1664,
+      "bytes": 734609408,
+      "n_indexes": 2,
+      "last_vacuum": null,
+      "last_analyze": null
+    },
+    {
+      "relname": "job_descriptions_p9",
+      "n_live_tup": 62645,
+      "n_dead_tup": 1766,
+      "bytes": 717070336,
+      "n_indexes": 2,
+      "last_vacuum": null,
+      "last_analyze": null
+    },
+    {
+      "relname": "job_descriptions_p2",
+      "n_live_tup": 61736,
+      "n_dead_tup": 2338,
+      "bytes": 711360512,
+      "n_indexes": 2,
+      "last_vacuum": null,
+      "last_analyze": null
+    },
+    {
+      "relname": "job_descriptions_p1",
+      "n_live_tup": 62791,
+      "n_dead_tup": 2324,
+      "bytes": 709992448,
+      "n_indexes": 2,
+      "last_vacuum": null,
+      "last_analyze": null
+    },
+    {
+      "relname": "job_descriptions_p0",
+      "n_live_tup": 62264,
+      "n_dead_tup": 2375,
+      "bytes": 703086592,
+      "n_indexes": 2,
+      "last_vacuum": null,
+      "last_analyze": null
+    },
+    {
+      "relname": "job_descriptions_p6",
+      "n_live_tup": 62523,
+      "n_dead_tup": 1717,
+      "bytes": 693542912,
+      "n_indexes": 2,
+      "last_vacuum": null,
+      "last_analyze": null
+    },
+    {
+      "relname": "job_descriptions_p12",
+      "n_live_tup": 62443,
+      "n_dead_tup": 2565,
+      "bytes": 686358528,
+      "n_indexes": 2,
+      "last_vacuum": null,
+      "last_analyze": null
+    },
+    {
+      "relname": "job_descriptions_p11",
+      "n_live_tup": 62024,
+      "n_dead_tup": 1425,
+      "bytes": 684400640,
+      "n_indexes": 2,
+      "last_vacuum": null,
+      "last_analyze": null
+    },
+    {
+      "relname": "job_descriptions_p7",
+      "n_live_tup": 62536,
+      "n_dead_tup": 1358,
+      "bytes": 677027840,
+      "n_indexes": 2,
+      "last_vacuum": null,
+      "last_analyze": null
+    },
+    {
+      "relname": "job_descriptions_p10",
+      "n_live_tup": 62311,
+      "n_dead_tup": 2562,
+      "bytes": 675315712,
+      "n_indexes": 2,
+      "last_vacuum": null,
+      "last_analyze": null
+    },
+    {
+      "relname": "job_descriptions_p5",
+      "n_live_tup": 61719,
+      "n_dead_tup": 1412,
+      "bytes": 657604608,
+      "n_indexes": 2,
+      "last_vacuum": null,
+      "last_analyze": null
+    },
+    {
+      "relname": "jobs_2026_12",
+      "n_live_tup": 442527,
+      "n_dead_tup": 77636,
+      "bytes": 554835968,
+      "n_indexes": 18,
+      "last_vacuum": "2026-12-23T18:17:31.481808+06:00",
+      "last_analyze": "2026-12-23T18:17:35.526786+06:00"
+    },
+    {
+      "relname": "jobs_2026_11",
+      "n_live_tup": 206261,
+      "n_dead_tup": 35187,
+      "bytes": 335691776,
+      "n_indexes": 18,
+      "last_vacuum": "2026-12-23T18:17:24.741909+06:00",
+      "last_analyze": "2026-12-23T18:17:29.257551+06:00"
+    },
+    {
+      "relname": "jobs_2026_10",
+      "n_live_tup": 135206,
+      "n_dead_tup": 19643,
+      "bytes": 242630656,
+      "n_indexes": 18,
+      "last_vacuum": "2026-12-23T18:17:18.084520+06:00",
+      "last_analyze": "2026-12-23T18:17:22.690049+06:00"
+    },
+    {
+      "relname": "jobs_2026_09",
+      "n_live_tup": 85864,
+      "n_dead_tup": 12583,
+      "bytes": 151265280,
+      "n_indexes": 18,
+      "last_vacuum": "2026-12-23T18:17:11.960507+06:00",
+      "last_analyze": "2026-12-23T18:17:16.487782+06:00"
+    },
+    {
+      "relname": "jobs_2026_07",
+      "n_live_tup": 15636,
+      "n_dead_tup": 3044,
+      "bytes": 19931136,
+      "n_indexes": 18,
+      "last_vacuum": "2026-12-23T18:17:05.188638+06:00",
+      "last_analyze": "2026-12-23T18:17:06.749510+06:00"
+    },
+    {
+      "relname": "jobs_default",
+      "n_live_tup": 11378,
+      "n_dead_tup": 1368,
+      "bytes": 13639680,
+      "n_indexes": 18,
+      "last_vacuum": "2026-12-23T18:17:36.951526+06:00",
+      "last_analyze": "2026-12-23T18:17:37.854067+06:00"
+    },
+    {
+      "relname": "jobs_2027_01",
+      "n_live_tup": 6994,
+      "n_dead_tup": 1018,
+      "bytes": 9691136,
+      "n_indexes": 18,
+      "last_vacuum": "2026-12-23T18:17:35.645281+06:00",
+      "last_analyze": "2026-12-23T18:17:35.687147+06:00"
+    },
+    {
+      "relname": "jobs_2026_04",
+      "n_live_tup": 5794,
+      "n_dead_tup": 1054,
+      "bytes": 7938048,
+      "n_indexes": 18,
+      "last_vacuum": "2026-12-23T18:17:02.071480+06:00",
+      "last_analyze": "2026-12-23T18:17:02.717422+06:00"
+    }
+  ],
+  "values_hidden": "sizes in bytes, dead tuples are row counts",
+  "vacuum_run": false,
+  "min_dead_tup_flag": 1000
+}

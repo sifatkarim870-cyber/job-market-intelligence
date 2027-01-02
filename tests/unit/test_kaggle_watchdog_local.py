@@ -295,7 +295,7 @@ class TestFixAndVerifyPulled:
             # Hardcoded HF token leaked into source (a token is ``hf_`` + a
             # long alphanumeric run, which the shape-based guard detects).
             (
-                _source("token = 'hf_AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA'"),
+                _source("token = 'hf_AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA'"),  # secret-scan-ignore: test fixture
                 "hardcoded HF token",
             ),
             # overlay_//file typo.

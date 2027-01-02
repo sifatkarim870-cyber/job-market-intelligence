@@ -13,7 +13,7 @@ from job_market_intel.api.server import serve_api
 
 
 def test_verify_api_key_hash_sha256() -> None:
-    secret = "test-secret-123"
+    secret = "test-secret-123"  # secret-scan-ignore: intentional test fixture, not a credential
     digest = hashlib.sha256(secret.encode("utf-8")).hexdigest()
     assert verify_api_key_hash(secret, digest) is True
     assert verify_api_key_hash("wrong", digest) is False
