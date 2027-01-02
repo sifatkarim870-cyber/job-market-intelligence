@@ -1,0 +1,52 @@
+{
+  "counts_by_kind": {
+    "skills": 200,
+    "titles": 60,
+    "translation": 40
+  },
+  "generated_at": "2027-01-02T07:30:10.613708+00:00",
+  "gold_file": "data/gold/gold_draft_2027-01-02_filled.json",
+  "gold_schema_version": 1,
+  "n_items": 300,
+  "skills": {
+    "n_labeled_jobs": 68,
+    "overall": {
+      "f1": 0.2245762711864407,
+      "false_negatives": 172,
+      "false_positives": 194,
+      "precision": 0.2145748987854251,
+      "recall": 0.23555555555555555,
+      "true_positives": 53
+    },
+    "per_tier": {
+      "high": {
+        "f1": 0.3569023569023569,
+        "false_negatives": 172,
+        "false_positives": 19,
+        "precision": 0.7361111111111112,
+        "recall": 0.23555555555555555,
+        "true_positives": 53
+      },
+      "low": null,
+      "medium": {
+        "f1": 0.0,
+        "false_negatives": 225,
+        "false_positives": 175,
+        "precision": 0.0,
+        "recall": 0.0,
+        "true_positives": 0
+      },
+      "unknown": null
+    }
+  },
+  "titles": {
+    "is_real_job_false": 0,
+    "is_real_job_true": 60,
+    "n_items": 60
+  },
+  "translation": {
+    "adequate_share": null,
+    "n_items": 40,
+    "n_marked": 0
+  }
+}
