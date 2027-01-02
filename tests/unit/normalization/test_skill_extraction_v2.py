@@ -116,3 +116,35 @@ def test_required_text_wins_over_preferred_text():
     vocab = {42: ("Python", ["python"])}
     ev = extract_skill_matches_v2("Backend work.", short, long, vocab, required_text="Python", preferred_text="Python")
     assert ev[42].requirement_type == "required" and ev[42].source == "required_text"
+
+
+def test_insert_sql_never_writes_generated_confidence_tier():
+    """Phase 5.2 regression: bridge.job_skills.confidence_tier is a DB
+    GENERATED column (from confidence_score; verified 2027-01-02) -- the
+    INSERT must not list it or PostgreSQL rejects every row."""
+    from job_market_intel.normalization.skill_extraction_v2 import (
+        MatchEvidence,
+        apply_skill_extractions_v2,
+    )
+
+    class _FakeResult:
+        rowcount = 1
+
+    class _FakeSession:
+        def __init__(self):
+            self.sql = ""
+
+        def execute(self, stmt, params=None):
+            self.sql = str(stmt)
+            return _FakeResult()
+
+    s = _FakeSession()
+    did_insert = apply_skill_extractions_v2(
+        s,
+        1,
+        "2027-01-01",
+        {42: MatchEvidence(0.8, "required", "medium", 1, 0)},
+    )
+    assert did_insert == 1
+    assert "confidence_tier" not in s.sql  # generated column must not be written
+    assert "confidence_score" in s.sql  # the source the DB derives the tier from

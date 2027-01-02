@@ -303,9 +303,12 @@ def apply_skill_extractions_v2(
     extracted_by_label: str = EXTRACTED_BY_V2,
 ) -> int:
     """Insert ``bridge.job_skills`` rows for v2 evidence (required/preferred +
-    scored). ``ON CONFLICT (job_id, skill_id, requirement_type) DO NOTHING``
-    keeps it idempotent; deterministic like v1: evidence order sorted by
-    skill_id so repeated runs produce identical insertion order.
+    scored). ``confidence_tier`` is NOT written: the column is DB-generated
+    from ``confidence_score`` (verified 2027-01-02; rule identical to
+    ``derive_confidence_tier``). ``ON CONFLICT (job_id, skill_id,
+    requirement_type) DO NOTHING`` keeps it idempotent; deterministic like
+    v1: evidence order sorted by skill_id so repeated runs produce identical
+    insertion order.
     """
     inserted = 0
     for skill_id in sorted(evidence):
@@ -314,9 +317,9 @@ def apply_skill_extractions_v2(
             text(
                 "INSERT INTO bridge.job_skills "
                 "(job_id, posting_date, skill_id, requirement_type, "
-                "confidence_score, extracted_by, confidence_tier) "
+                "confidence_score, extracted_by) "
                 "VALUES (:job_id, :posting_date, :skill_id, :requirement_type, "
-                ":confidence_score, :extracted_by, :confidence_tier) "
+                ":confidence_score, :extracted_by) "
                 "ON CONFLICT (job_id, skill_id, requirement_type) DO NOTHING"
             ),
             {
@@ -326,7 +329,6 @@ def apply_skill_extractions_v2(
                 "requirement_type": ev.requirement_type,
                 "confidence_score": ev.confidence,
                 "extracted_by": extracted_by_label,
-                "confidence_tier": ev.confidence_tier,
             },
         )
         if result.rowcount:  # type: ignore[attr-defined]
