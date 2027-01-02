@@ -67,6 +67,29 @@ def test_extract_matches_v2_returns_evidence_map():
     assert py.confidence < 1.0
 
 
+def test_precompiled_patterns_match_default_path():
+    """Phase 5.2: extract_skill_ids with precompiled boundary patterns returns
+    exactly what the per-call compile produces (on the v1 regression texts)."""
+    from job_market_intel.normalization.skill_extraction import (
+        build_compiled_patterns,
+        extract_skill_ids,
+    )
+
+    short_terms = {"R": 1, "Go": 2}
+    long_terms = {"c++": 3, "node.js": 4, "python": 5, "golang": 6}
+    sp, lp = build_compiled_patterns(short_terms, long_terms)
+    texts = [
+        "R&D is not a match for R. Experience with R required.",
+        "We use C++, Node.js and Python daily.",
+        "Go the extra mile; but Go lang is a skill, golang too.",
+        "Nothing here at all",
+    ]
+    for t in texts:
+        assert extract_skill_ids(t, short_terms, long_terms, short_pattern=sp, long_pattern=lp) == (
+            extract_skill_ids(t, short_terms, long_terms)
+        )
+
+
 def test_extract_matches_v2_preferred_signal():
     short: dict[str, int] = {}
     long = {"rust": 5}

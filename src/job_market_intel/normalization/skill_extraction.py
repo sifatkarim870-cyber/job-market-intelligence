@@ -254,10 +254,25 @@ def _compile_boundary_pattern(terms: list[str], block_chars: str, case_sensitive
     return re.compile(pattern, flags)
 
 
+def build_compiled_patterns(
+    short_terms: dict[str, int], long_terms: dict[str, int]
+) -> tuple[re.Pattern[str] | None, re.Pattern[str] | None]:
+    """Compile the short/long boundary patterns once per term index (Phase 5.2
+    perf: per-job compilation of ~600-term alternations was the dominant cost
+    in the corpus batch). The batch compiles these once and threads them
+    through ``extract_skill_ids``."""
+    short_pattern = _compile_boundary_pattern(list(short_terms.keys()), _SHORT_BOUNDARY_BLOCK, case_sensitive=True)
+    long_pattern = _compile_boundary_pattern(list(long_terms.keys()), _GENERAL_BOUNDARY_BLOCK, case_sensitive=False)
+    return short_pattern, long_pattern
+
+
 def extract_skill_ids(
     description_text: str,
     short_terms: dict[str, int],
     long_terms: dict[str, int],
+    *,
+    short_pattern: re.Pattern[str] | None = None,
+    long_pattern: re.Pattern[str] | None = None,
 ) -> set[int]:
     """Scans `description_text` for occurrences of any vocabulary term,
     returning the set of matched ``skill_id`` values.
@@ -275,18 +290,26 @@ def extract_skill_ids(
             strict-boundary matching.
         long_terms: From ``build_term_index`` -- case-insensitive,
             general-boundary matching.
+        short_pattern: Precompiled pattern from ``build_compiled_patterns``
+            (Phase 5.2 perf: batch callers compile once). When None the
+            pattern is compiled per call.
+        long_pattern: Precompiled pattern from ``build_compiled_patterns``.
     """
     if not description_text:
         return set()
 
     matched: set[int] = set()
 
-    short_pattern = _compile_boundary_pattern(list(short_terms.keys()), _SHORT_BOUNDARY_BLOCK, case_sensitive=True)
+    short_pattern = short_pattern or _compile_boundary_pattern(
+        list(short_terms.keys()), _SHORT_BOUNDARY_BLOCK, case_sensitive=True
+    )
     if short_pattern is not None:
         for match in short_pattern.finditer(description_text):
             matched.add(short_terms[match.group(0)])
 
-    long_pattern = _compile_boundary_pattern(list(long_terms.keys()), _GENERAL_BOUNDARY_BLOCK, case_sensitive=False)
+    long_pattern = long_pattern or _compile_boundary_pattern(
+        list(long_terms.keys()), _GENERAL_BOUNDARY_BLOCK, case_sensitive=False
+    )
     if long_pattern is not None:
         for match in long_pattern.finditer(description_text):
             matched.add(long_terms[match.group(0).lower()])

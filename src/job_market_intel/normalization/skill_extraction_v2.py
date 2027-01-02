@@ -53,6 +53,7 @@ from sqlalchemy import text
 from sqlalchemy.orm import Session
 
 from job_market_intel.normalization.skill_extraction import (
+    build_compiled_patterns,
     derive_confidence_tier,
     extract_skill_ids,
 )
@@ -102,6 +103,21 @@ _REPEAT_THRESHOLD = 2
 SOURCE_DESCRIPTION = "description"
 SOURCE_REQUIRED_TEXT = "required_text"
 SOURCE_PREFERRED_TEXT = "preferred_text"
+
+#: Per-term compiled patterns (Phase 5.2 batch): the batch scans ~450k jobs
+#: and ~10-25 term-rows per job; compiling a regex per (job, term) was a real
+#: cost. Keyed by (case_sensitive, term); vocab-sized (~600 entries) and
+#: single-threaded in the batch, so a plain dict is fine.
+_pattern_cache: dict[tuple[bool, str], re.Pattern[str]] = {}
+
+
+def _pattern_for(term: str, *, case_sensitive: bool) -> re.Pattern[str]:
+    key = (case_sensitive, term)
+    pat = _pattern_cache.get(key)
+    if pat is None:
+        pat = re.compile(re.escape(term), 0 if case_sensitive else re.IGNORECASE)
+        _pattern_cache[key] = pat
+    return pat
 
 
 @dataclass(frozen=True)
@@ -156,11 +172,11 @@ def classify_requirement(description_text: str, name: str) -> str:
 
 
 def _count_and_first(text: str, term: str, *, case_sensitive: bool) -> tuple[int, int]:
-    """(occurrence count, first index) for one term, boundary-free counting."""
+    """(occurrence count, first index) for one term, boundary-free counting.
+    Uses the module-level compiled-pattern cache (see ``_pattern_for``)."""
     if not text:
         return 0, -1
-    flags = 0 if case_sensitive else re.IGNORECASE
-    pattern = re.compile(re.escape(term), flags)
+    pattern = _pattern_for(term, case_sensitive=case_sensitive)
     count = 0
     first = -1
     for m in pattern.finditer(text):
@@ -224,6 +240,8 @@ def extract_skill_matches_v2(
     required_text: str = "",
     preferred_text: str = "",
     short_case_sensitive_terms: set[str] | None = None,
+    short_pattern: re.Pattern[str] | None = None,
+    long_pattern: re.Pattern[str] | None = None,
 ) -> dict[int, MatchEvidence]:
     """v2 extraction with per-skill evidence across three text sources.
 
@@ -232,12 +250,16 @@ def extract_skill_matches_v2(
     carry the exact case (v1 convention); their keys are the terms matched
     case-sensitively. ``required_text`` / ``preferred_text`` are the
     structured tag-list columns; a hit there sets the requirement explicitly
-    and boosts confidence.
+    and boosts confidence. ``short_pattern`` / ``long_pattern`` are
+    precompiled from ``build_compiled_patterns`` (Phase 5.2: the batch
+    compiles once; tests may omit them).
 
     Returns ``{skill_id: MatchEvidence}`` for every matched skill.
     """
     blob = "\n".join(part for part in (description_text, required_text, preferred_text) if part)
-    matched_ids = extract_skill_ids(blob, short_terms, long_terms)
+    matched_ids = extract_skill_ids(
+        blob, short_terms, long_terms, short_pattern=short_pattern, long_pattern=long_pattern
+    )
     if not matched_ids:
         return {}
 
@@ -336,11 +358,14 @@ def apply_skill_extractions_v2(
     return inserted
 
 
-def fetch_unscanned_jobs_v2(session: Session) -> list[JobDescriptionRecordV2]:
+def fetch_unscanned_jobs_v2(session: Session, limit: int | None = None) -> list[JobDescriptionRecordV2]:
     """Jobs pending v2 extraction, including the structured columns. Mirrors
     v1's ``fetch_unscanned_jobs`` (same zero-skill rescan semantics; idempotent
     writes) but also selects ``required_skills_text`` / ``preferred_skills_text``
-    so the v2 extractor can use explicit tag lists."""
+    so the v2 extractor can use explicit tag lists. ``limit`` exists for
+    timed test slices and resume-friendly chunking (not for production use --
+    the real run relies on the scan markers)."""
+    limit_sql = "LIMIT :limit" if limit is not None else ""
     rows = session.execute(
         text(
             "SELECT j.job_id, j.posting_date, "
@@ -355,8 +380,9 @@ def fetch_unscanned_jobs_v2(session: Session) -> list[JobDescriptionRecordV2]:
             "  SELECT 1 FROM bridge.job_skills bjs "
             "  WHERE bjs.job_id = j.job_id AND bjs.extracted_by = :extracted_by "
             ")"
+            f" {limit_sql}"
         ),
-        {"extracted_by": EXTRACTED_BY_V2},
+        {"extracted_by": EXTRACTED_BY_V2, **({"limit": int(limit)} if limit is not None else {})},
     ).all()
 
     return [
@@ -371,39 +397,91 @@ def fetch_unscanned_jobs_v2(session: Session) -> list[JobDescriptionRecordV2]:
     ]
 
 
-def run_skill_extraction_batch_v2(session: Session) -> dict[str, int | str]:
-    """End-to-end v2 batch run (entry point for the v2 batch script)."""
+_INSERT_V2_SQL = text(
+    "INSERT INTO bridge.job_skills "
+    "(job_id, posting_date, skill_id, requirement_type, confidence_score, extracted_by) "
+    "VALUES (:job_id, :posting_date, :skill_id, :requirement_type, :confidence_score, :extracted_by) "
+    "ON CONFLICT (job_id, skill_id, requirement_type) DO NOTHING"
+)
+_MARK_SCANNED_SQL = text(
+    "UPDATE core.job_descriptions SET skills_extracted_at = now() "
+    "WHERE job_id = :job_id AND posting_date = :posting_date"
+)
+
+
+def run_skill_extraction_batch_v2(
+    session: Session,
+    *,
+    chunk_jobs: int = 5000,
+    limit: int | None = None,
+) -> dict[str, int | str]:
+    """End-to-end v2 batch run (entry point for the v2 batch script).
+
+    Phase 5.2 perf: the first live run did ~4M individual INSERT round-trips
+    in one transaction and was killed at 90 min with nothing to show. This
+    version buffers rows and flushes with SQLAlchemy ``executemany`` every
+    ``chunk_jobs`` jobs, marking ``skills_extracted_at`` for the same chunk
+    **in the same transaction** and committing -- so a crash loses at most
+    one chunk and the next run resumes from the clean remainder (the ON
+    CONFLICT writes stay idempotent). Extraction patterns are compiled once
+    per term via ``_pattern_for``.
+    """
     from job_market_intel.normalization.skill_extraction import build_term_index, fetch_skill_vocabulary
 
     vocabulary = fetch_skill_vocabulary(session)
     short_terms, long_terms = build_term_index(vocabulary)
+    short_pattern, long_pattern = build_compiled_patterns(short_terms, long_terms)
     vocab_by_id = {entry.skill_id: (entry.skill_name, list(entry.aliases or [])) for entry in vocabulary}
 
-    jobs = fetch_unscanned_jobs_v2(session)
-    associations_created = 0
-    scanned_keys: list[dict[str, object]] = []
+    jobs = fetch_unscanned_jobs_v2(session, limit=limit)
+    scanned = 0
+    associations = 0
+    row_buf: list[dict] = []
+    key_buf: list[dict] = []
+
+    def _flush() -> None:
+        nonlocal associations
+        if not row_buf:
+            return
+        result = session.execute(_INSERT_V2_SQL, row_buf)
+        rc = result.rowcount  # type: ignore[attr-defined]
+        associations += int(rc) if isinstance(rc, int) and rc > 0 else len(row_buf)
+        session.execute(_MARK_SCANNED_SQL, key_buf)
+        session.commit()
+        row_buf.clear()
+        key_buf.clear()
+
     for job in jobs:
         evidence = extract_skill_matches_v2(
             job.description_clean,
             short_terms,
             long_terms,
             vocab_by_id,
-            required_text=getattr(job, "required_skills_text", ""),
-            preferred_text=getattr(job, "preferred_skills_text", ""),
+            required_text=job.required_skills_text,
+            preferred_text=job.preferred_skills_text,
+            short_pattern=short_pattern,
+            long_pattern=long_pattern,
         )
-        if evidence:
-            associations_created += apply_skill_extractions_v2(
-                session, job_id=job.job_id, posting_date=job.posting_date, evidence=evidence
+        for skill_id, ev in evidence.items():
+            row_buf.append(
+                {
+                    "job_id": job.job_id,
+                    "posting_date": job.posting_date,
+                    "skill_id": skill_id,
+                    "requirement_type": ev.requirement_type,
+                    "confidence_score": ev.confidence,
+                    "extracted_by": EXTRACTED_BY_V2,
+                }
             )
-        scanned_keys.append({"job_id": job.job_id, "posting_date": job.posting_date})
+        key_buf.append({"job_id": job.job_id, "posting_date": job.posting_date})
+        scanned += 1
+        if len(key_buf) >= chunk_jobs:
+            _flush()
+            print(f"v2 batch progress: {scanned}/{len(jobs)} jobs, {associations} rows", flush=True)
 
-    if scanned_keys:
-        session.execute(
-            text(
-                "UPDATE core.job_descriptions "
-                "SET skills_extracted_at = now() "
-                "WHERE job_id = :job_id AND posting_date = :posting_date"
-            ),
-            scanned_keys,
-        )
-    return {"jobs_scanned": len(jobs), "skill_associations_created": associations_created, "label": EXTRACTED_BY_V2}
+    _flush()
+    return {
+        "jobs_scanned": scanned,
+        "skill_associations_created": associations,
+        "label": EXTRACTED_BY_V2,
+    }
